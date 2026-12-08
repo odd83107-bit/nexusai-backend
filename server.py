@@ -1,5 +1,6 @@
 import asyncio
 import il_direct
+from catalog import index as catalog_index
 import builtins
 import html
 import json
@@ -24,7 +25,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v7-zapfix"
+BUILD_TAG = "2026-12-08-v8-catalog"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -526,6 +527,46 @@ async def open_amazon() -> dict[str, str]:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
+CATALOG_RESULT_LIMIT = 12
+CATALOG_MIN_HITS = 3
+
+
+def _catalog_search(query: str) -> list[ProductResponse]:
+    """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
+    try:
+        hits = catalog_index.search(query, CATALOG_RESULT_LIMIT)
+    except Exception as exc:
+        print(f"[Catalog] search failed: {exc}", flush=True)
+        return []
+    if len(hits) < CATALOG_MIN_HITS:
+        return []
+    results = [
+        ProductResult(
+            nexus_id=f"catalog_{h['store']}_{h['sku']}", site=h["store"], title=h["title"], price=h["price_text"],
+            url=h["url"], image=h["image"], variations=[], provider_name=h["store_name"],
+        )
+        for h in hits
+    ]
+    _store_products(results)
+    return [
+        ProductResponse(nexus_id=r.nexus_id, site=r.site, provider_name=r.provider_name or r.site,
+                        title=r.title, price=r.price, image=r.image, url=r.url)
+        for r in results
+    ]
+
+
+@app.get("/catalog/search")
+async def catalog_search(q: str, limit: int = 20) -> dict:
+    started = time.perf_counter()
+    hits = catalog_index.search(q, min(limit, 100))
+    return {"query": q, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
+
+
+@app.get("/catalog/stats")
+async def catalog_stats() -> dict:
+    return catalog_index.stats()
+
+
 @app.post("/amazon/search", response_model=SearchTaskResponse)
 async def search_amazon(request: SearchRequest, http_request: Request) -> SearchTaskResponse:
     print(
@@ -534,6 +575,11 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
         flush=True,
     )
     task_id = uuid.uuid4().hex
+    catalog_results = _catalog_search(request.query)
+    if catalog_results:
+        print(f"[Search] method=Catalog query='{request.query}' results={len(catalog_results)}", flush=True)
+        search_tasks[task_id] = {"status": "completed", "results": catalog_results, "error": None}
+        return SearchTaskResponse(task_id=task_id, status="completed")
     cache_key = _search_cache_key(request.query, min(request.limit, FAST_SEARCH_LIMIT_PER_SITE))
     cached_results = _read_cached_search(cache_key)
     if cached_results is not None:
