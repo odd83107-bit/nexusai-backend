@@ -101,7 +101,8 @@ async def search_zap(query: str, limit: int, timeout: float = 7.0) -> list[dict]
     r = await _get("https://www.zap.co.il/search.aspx?keyword=" + quote(query), timeout)
     if r is None:
         return []
-    items = parse_zap(r.text, limit)
+    body = r.content.decode("utf-8", errors="replace")
+    items = parse_zap(body, limit)
     print(f"[Zap] query={query!r} final={str(r.url)[:70]} items={len(items)}", flush=True)
     return items
 

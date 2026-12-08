@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v6-direct"
+BUILD_TAG = "2026-12-08-v7-zapfix"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -744,7 +744,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
                 if result.site not in (site, "shufersal", "shufersal_xml"):
                     continue
                 # Supermarket sources already filtered by keyword match
-                if result.site in ("shufersal", "shufersal_xml"):
+                if result.site in ("shufersal", "shufersal_xml", "zap"):
                     relevant_results.append(result)
                     continue
                 if _has_negative_match(query, result.title) or _has_negative_match(amazon_query, result.title):
