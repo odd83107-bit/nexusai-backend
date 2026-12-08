@@ -1,4 +1,5 @@
 import asyncio
+import il_direct
 import builtins
 import html
 import json
@@ -23,7 +24,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v4-fixed"
+BUILD_TAG = "2026-12-08-v5-direct"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -708,7 +709,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
 
         # food: search supermarket XML first, skip non-food providers
         shufersal_task = (
-            _run_with_timeout("shufersal_xml", _search_shufersal_xml(hebrew_query or query, per_site_limit * 3), 30.0)
+            _run_with_timeout("shufersal_xml", _search_shufersal(hebrew_query or query, per_site_limit * 3), 30.0)
             if category == "food" else _run_with_timeout("shufersal_xml", _noop(), 1.0)
         )
 
@@ -719,6 +720,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
             _run_with_timeout("aliexpress", _fast_search_aliexpress(amazon_query, per_site_limit) if "aliexpress" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
             _run_with_timeout("next", _fast_search_next(hebrew_query, per_site_limit) if "next" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
             _run_with_timeout("shopping_graph_il", _fast_search_shopping_graph_il(shopping_il_query, per_site_limit) if "shopping_graph_il" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
+            _run_with_timeout("zap", _fast_search_zap(shopping_il_query, per_site_limit) if category != "food" and "zap" not in skip_providers else _noop(), SLOW_PROVIDER_TIMEOUT_SECONDS),
             *[
                 _run_with_timeout(
                     site,
@@ -731,7 +733,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
         site_results = await asyncio.gather(*provider_tasks)
         results: list[ProductResult] = []
         counts: dict[str, int] = {}
-        sites = ["shufersal_xml", "amazon", "temu", "aliexpress", "next", "shopping_graph_il", *HTTP_PROVIDER_SITES]
+        sites = ["shufersal_xml", "amazon", "temu", "aliexpress", "next", "shopping_graph_il", "zap", *HTTP_PROVIDER_SITES]
         for index, site in enumerate(sites):
             provider_result = site_results[index]
             if not isinstance(provider_result, list):
@@ -772,6 +774,38 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
     except Exception as exc:
         search_tasks[task_id]["error"] = str(exc)
         search_tasks[task_id]["status"] = "failed"
+
+
+def _direct_to_results(items: list[dict]) -> list[ProductResult]:
+    return [
+        ProductResult(
+            nexus_id=i["nexus_id"], site=i["site"], title=i["title"], price=i["price"],
+            url=i["url"], image=i["image"], variations=[], provider_name=i["provider_name"],
+        )
+        for i in items
+    ]
+
+
+async def _fast_search_zap(query: str, limit: int) -> list[ProductResult]:
+    return _direct_to_results(await il_direct.search_zap(query, limit * 2))
+
+
+async def _search_shufersal(query: str, limit: int) -> list[ProductResult]:
+    """Live Shufersal catalogue first (prices + images + product links), XML price files as fallback."""
+    try:
+        live = _direct_to_results(await il_direct.search_shufersal_live(query, limit))
+    except Exception as exc:
+        print(f"[ShufersalLive] Failed: {exc}", flush=True)
+        live = []
+    return live or await _search_shufersal_xml(query, limit)
+
+
+@app.get("/debug/direct")
+async def debug_direct(q: str) -> dict:
+    import time as _t
+    t0 = _t.time(); zap = await il_direct.search_zap(q, 3); t1 = _t.time()
+    shuf = await il_direct.search_shufersal_live(q, 3); t2 = _t.time()
+    return {"zap": zap, "zap_seconds": round(t1 - t0, 2), "shufersal": shuf, "shufersal_seconds": round(t2 - t1, 2)}
 
 
 async def _fast_search_temu(query: str, limit: int) -> list[ProductResult]:
