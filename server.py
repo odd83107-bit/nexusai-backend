@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-06-26-shopping-graph-il"
+BUILD_TAG = "2026-12-08-category-routing"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -76,6 +76,161 @@ HTTP_PROVIDER_SITES = (
 
 # Fashion sites handle English queries better; Israeli retail sites need Hebrew translation.
 FASHION_HTTP_SITES = {"nike", "adidas", "terminal_x", "shein"}
+
+# ---- Category routing ----
+# אוכל: רק סופרמרקטים (XML ממשלתי)
+FOOD_KEYWORDS_HE = {
+    "חלב", "לחם", "ביצים", "גבינה", "יוגורט", "שמן", "קמח", "סוכר", "אורז", "פסטה",
+    "קפה", "תה", "מיץ", "שוקולד", "עוגיות", "חטיף", "בשר", "עוף", "דג", "ירק",
+    "פרי", "תפוח", "בננה", "תפוז", "עגבנייה", "מלפפון", "גזר", "בצל", "שום",
+    "תפוחי אדמה", "אבוקדו", "לימון", "מנגו", "אבטיח", "ענבים", "תות", "תמרים",
+    "אנשובי", "טונה", "שימורים", "ממרח", "חומוס", "טחינה", "שוקו", "מים מינרלים",
+    "שמנת", "חמאה", "מרגרינה", "ריבה", "דבש", "סלט", "פיתה", "חלה", "דגני בוקר",
+    "שקדים", "אגוזים", "פיסטוק", "קשיו",
+}
+FOOD_KEYWORDS_EN = {
+    "milk", "bread", "eggs", "cheese", "yogurt", "oil", "flour", "sugar", "rice",
+    "pasta", "coffee", "tea", "juice", "chocolate", "biscuit", "cookie", "meat",
+    "chicken", "fish", "vegetable", "fruit", "apple", "banana", "orange", "tomato",
+    "cucumber", "carrot", "onion", "garlic", "potato", "avocado", "lemon", "mango",
+    "tuna", "canned", "butter", "cream", "jam", "honey", "cereal", "nuts", "almonds",
+}
+FASHION_KEYWORDS_HE = {
+    "חולצה", "מכנסיים", "שמלה", "חצאית", "ג'ינס", "סווטשירט", "קפוצ'ון", "ז'קט",
+    "מעיל", "גרביים", "תחתונים", "חזיית", "חגורה", "כובע", "צעיף", "כפפות",
+    "בגד ים", "פיג'מה", "חליפה", "עניבה", "טי-שירט", "אסייה", "אדידס", "נייק",
+}
+FASHION_KEYWORDS_EN = {
+    "shirt", "pants", "dress", "skirt", "jeans", "sweatshirt", "hoodie", "jacket",
+    "coat", "socks", "underwear", "bra", "belt", "hat", "scarf", "gloves", "swimwear",
+    "pajama", "suit", "tie", "t-shirt", "blouse", "leggings",
+}
+SHOES_KEYWORDS_HE = {
+    "נעליים", "נעל", "סניקרס", "כפכפים", "מגפיים", "מגף", "נעלי ספורט", "נעלי ריצה",
+    "נעלי עקב", "נעלי בית", "כפכף", "סנדלים", "סנדל",
+}
+SHOES_KEYWORDS_EN = {
+    "shoes", "sneakers", "boots", "sandals", "slippers", "heels", "loafers",
+    "running shoes", "sport shoes", "flip flops", "clogs",
+}
+
+
+def _detect_category(query: str, hebrew_query: str) -> str:
+    """מחזיר: food | fashion | shoes | electronics | general"""
+    q_lower = query.lower().strip()
+    h_lower = hebrew_query.lower().strip() if hebrew_query else ""
+    for kw in FOOD_KEYWORDS_HE:
+        if kw in h_lower:
+            return "food"
+    for kw in FOOD_KEYWORDS_EN:
+        if kw in q_lower:
+            return "food"
+    for kw in SHOES_KEYWORDS_HE:
+        if kw in h_lower:
+            return "shoes"
+    for kw in SHOES_KEYWORDS_EN:
+        if kw in q_lower:
+            return "shoes"
+    for kw in FASHION_KEYWORDS_HE:
+        if kw in h_lower:
+            return "fashion"
+    for kw in FASHION_KEYWORDS_EN:
+        if kw in q_lower:
+            return "fashion"
+    return "general"
+
+
+# אתרים שלא רלוונטיים לכל קטגוריה
+CATEGORY_SKIP: dict[str, set[str]] = {
+    "food": {"amazon", "temu", "aliexpress", "next", "shopping_graph_il",
+             "nike", "adidas", "terminal_x", "shein", "ksp", "machsanei_hashmal",
+             "zol_stock", "ikea", "ivory", "be_pharm", "max_stock"},
+    "fashion": {"ksp", "machsanei_hashmal", "zol_stock", "ikea", "ivory",
+                "be_pharm", "shufersal"},
+    "shoes": {"ksp", "machsanei_hashmal", "zol_stock", "ikea", "ivory",
+              "be_pharm", "shufersal", "super_pharm"},
+    "general": set(),
+}
+
+
+# ---- Supermarket XML scraper (ממשלתי, חינמי, עובד מכל מקום) ----
+import gzip
+import xml.etree.ElementTree as ET
+import httpx as _httpx_module
+
+SHUFERSAL_INDEX = "https://prices.shufersal.co.il/FileObject/UpdateCategory"
+SHUFERSAL_PARAMS = {"catID": "2", "storeId": "001", "catName": "null", "shopId": "null"}
+
+
+async def _fetch_shufersal_xml_urls() -> list[str]:
+    try:
+        async with _httpx_module.AsyncClient(timeout=10, headers={"User-Agent": "Mozilla/5.0"}) as client:
+            resp = await client.get(SHUFERSAL_INDEX, params=SHUFERSAL_PARAMS)
+        raw = re.findall(
+            r'href="(https://pricesprodpublic\.blob\.core\.windows\.net/[^"]+\.gz[^"]*)"',
+            resp.text,
+        )
+        from html import unescape
+        return [unescape(u) for u in raw[:2]]
+    except Exception as exc:
+        print(f"[Shufersal] Index error: {exc}", flush=True)
+        return []
+
+
+async def _search_shufersal(search_term: str, limit: int) -> list[ProductResult]:
+    urls = await _fetch_shufersal_xml_urls()
+    if not urls:
+        return []
+
+    async def _one(url: str) -> list[ProductResult]:
+        products = []
+        try:
+            async with _httpx_module.AsyncClient(timeout=30, headers={"User-Agent": "Mozilla/5.0"}) as client:
+                resp = await client.get(url)
+            if resp.status_code != 200:
+                return []
+            xml_bytes = gzip.decompress(resp.content)
+            root = ET.fromstring(xml_bytes)
+            term_lower = search_term.lower()
+            for item in root.iter("Item"):
+                name_el = item.find("ItemName")
+                name = (name_el.text or "").strip() if name_el is not None else ""
+                if not name or term_lower not in name.lower():
+                    continue
+                price_el = item.find("ItemPrice")
+                price_str = (price_el.text or "").strip() if price_el is not None else ""
+                try:
+                    price = float(price_str)
+                    price_display = f"₪{price:.2f}"
+                except (ValueError, TypeError):
+                    price_display = None
+                nexus_id = f"shufersal_{uuid.uuid4().hex[:12]}"
+                products.append(ProductResult(
+                    nexus_id=nexus_id,
+                    site="shufersal",
+                    provider_name="שופרסל",
+                    title=name,
+                    price=price_display,
+                    url=None,
+                    image=None,
+                    variations=[],
+                ))
+                if len(products) >= limit:
+                    break
+        except Exception as exc:
+            print(f"[Shufersal] GZ parse error: {exc}", flush=True)
+        return products
+
+    all_results = await asyncio.gather(*[_one(u) for u in urls], return_exceptions=True)
+    merged: list[ProductResult] = []
+    seen_names: set[str] = set()
+    for r in all_results:
+        if isinstance(r, list):
+            for p in r:
+                if p.title not in seen_names:
+                    seen_names.add(p.title)
+                    merged.append(p)
+    return merged[:limit]
 
 
 class SearchRequest(BaseModel):
@@ -451,18 +606,30 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
             print(f"[Intent] Detected intent={intent['name']!r} skip={skip_providers}", flush=True)
         shopping_il_query = hebrew_query if hebrew_query else amazon_query
 
+        # ---- Category routing ----
+        category = _detect_category(query, hebrew_query)
+        cat_skip = CATEGORY_SKIP.get(category, set())
+        skip_providers = skip_providers | cat_skip
+        print(f"[Category] category={category!r} extra_skip={cat_skip}", flush=True)
+
         def _http_query_for_site(site: str) -> str:
-            # Fashion sites work best with English queries, even when the user typed in Hebrew.
             if site in FASHION_HTTP_SITES:
                 return amazon_query if source_language == "iw" else query
             return hebrew_query
 
+        # food: search supermarket XML first, skip non-food providers
+        shufersal_task = (
+            _run_with_timeout("shufersal_xml", _search_shufersal(hebrew_query or query, per_site_limit * 3), 25.0)
+            if category == "food" else _run_with_timeout("shufersal_xml", _noop(), 1.0)
+        )
+
         provider_tasks = [
-            _run_with_timeout("amazon", _fast_search_amazon(amazon_query, per_site_limit), AMAZON_PROVIDER_TIMEOUT_SECONDS),
-            _run_with_timeout("temu", _fast_search_temu(amazon_query, per_site_limit), PER_PROVIDER_TIMEOUT_SECONDS),
-            _run_with_timeout("aliexpress", _fast_search_aliexpress(amazon_query, per_site_limit), PER_PROVIDER_TIMEOUT_SECONDS),
+            shufersal_task,
+            _run_with_timeout("amazon", _fast_search_amazon(amazon_query, per_site_limit) if "amazon" not in skip_providers else _noop(), AMAZON_PROVIDER_TIMEOUT_SECONDS),
+            _run_with_timeout("temu", _fast_search_temu(amazon_query, per_site_limit) if "temu" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
+            _run_with_timeout("aliexpress", _fast_search_aliexpress(amazon_query, per_site_limit) if "aliexpress" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
             _run_with_timeout("next", _fast_search_next(hebrew_query, per_site_limit) if "next" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
-            _run_with_timeout("shopping_graph_il", _fast_search_shopping_graph_il(shopping_il_query, per_site_limit), PER_PROVIDER_TIMEOUT_SECONDS),
+            _run_with_timeout("shopping_graph_il", _fast_search_shopping_graph_il(shopping_il_query, per_site_limit) if "shopping_graph_il" not in skip_providers else _noop(), PER_PROVIDER_TIMEOUT_SECONDS),
             *[
                 _run_with_timeout(
                     site,
@@ -475,7 +642,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
         site_results = await asyncio.gather(*provider_tasks)
         results: list[ProductResult] = []
         counts: dict[str, int] = {}
-        sites = ["amazon", "temu", "aliexpress", "next", "shopping_graph_il", *HTTP_PROVIDER_SITES]
+        sites = ["shufersal_xml", "amazon", "temu", "aliexpress", "next", "shopping_graph_il", *HTTP_PROVIDER_SITES]
         for index, site in enumerate(sites):
             provider_result = site_results[index]
             if not isinstance(provider_result, list):
@@ -483,7 +650,11 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
                 continue
             relevant_results = []
             for result in provider_result:
-                if result.site != site:
+                if result.site not in (site, "shufersal"):
+                    continue
+                # Supermarket XML already filtered by keyword match inside the XML parser
+                if result.site == "shufersal":
+                    relevant_results.append(result)
                     continue
                 if _has_negative_match(query, result.title) or _has_negative_match(amazon_query, result.title):
                     print(f"[Filter] Negative match dropped from {site}: {result.title!r}", flush=True)
@@ -734,6 +905,8 @@ def _is_valid_nexus_product(result: ProductResult) -> bool:
         return result.nexus_id.startswith("aliexpress_") and bool(result.url and result.url.startswith("https://www.aliexpress.com/item/"))
     if result.site == "next":
         return result.nexus_id.startswith("next_") and bool(result.url and result.url.startswith("https://www.next.co.il/"))
+    if result.site == "shufersal":
+        return result.nexus_id.startswith("shufersal_") and bool(result.title)
     if result.site in HTTP_PROVIDER_SITES:
         return result.nexus_id.startswith(f"{result.site}_") and bool(result.url and result.url.startswith("https://"))
     return False
