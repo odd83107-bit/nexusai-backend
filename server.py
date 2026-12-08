@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v8-catalog"
+BUILD_TAG = "2026-12-08-v9-catalog"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -622,6 +622,15 @@ async def amazon_details(request: DetailsRequest, http_request: Request) -> Deta
     )
     received_nexus_id = request.nexus_id
     print(f"[Details] Received nexus_id repr={received_nexus_id!r}", flush=True)
+    if received_nexus_id.startswith("catalog_"):
+        store, _, sku = received_nexus_id[len("catalog_"):].partition("_")
+        hit = catalog_index.get(store, sku)
+        if hit is None:
+            raise HTTPException(status_code=404, detail="Product is no longer in the catalogue.")
+        return DetailsResponse(
+            nexus_id=received_nexus_id, site=hit["store"], provider_name=hit["store_name"], title=hit["title"],
+            price=hit["price_text"], image=hit["image"], url=hit["url"], variations=[],
+        )
     print(f"[Details] Registry size={len(product_registry)} contains={received_nexus_id in product_registry}", flush=True)
     result = product_registry.get(received_nexus_id)
     if result is None:

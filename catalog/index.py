@@ -186,14 +186,27 @@ def search(query: str, limit: int = 20, vertical: str | None = None) -> list[dic
         if key in seen:
             continue
         seen.add(key)
-        d = asdict(row.p)
-        d["url"] = _referral(d["url"])
-        d["price_text"] = f"₪{row.p.price:,.0f}" if row.p.price == int(row.p.price) else f"₪{row.p.price:,.2f}"
-        d["updated_at"] = row.updated_at
-        out.append(d)
+        out.append(_to_dict(row))
         if len(out) >= limit:
             break
     return out
+
+
+def _to_dict(row: _Row) -> dict:
+    d = asdict(row.p)
+    d["url"] = _referral(d["url"])
+    d["price_text"] = f"₪{row.p.price:,.0f}" if row.p.price == int(row.p.price) else f"₪{row.p.price:,.2f}"
+    d["updated_at"] = row.updated_at
+    return d
+
+
+def get(store: str, sku: str) -> dict | None:
+    if not _rows:
+        load()
+    for row in _rows:
+        if row.p.store == store and row.p.sku == sku:
+            return _to_dict(row)
+    return None
 
 
 def stats() -> dict:
