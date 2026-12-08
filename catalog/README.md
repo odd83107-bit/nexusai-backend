@@ -1,0 +1,49 @@
+# Catalogue — our own product index
+
+Stores are crawled in the background into `catalog.db`; user searches are answered
+from memory in a few milliseconds. No paid search API is involved.
+
+## Layout
+
+| File | Role |
+|---|---|
+| `stores/<store>.py` | One crawler per store. Exposes `KEY`, `NAME`, `async crawl(client)` yielding `Product`. |
+| `stores/__init__.py` | `STORES_BY_VERTICAL` — which stores belong to which vertical. |
+| `models.py` | `Product` record. |
+| `index.py` | SQLite storage, in-memory search, referral tag on outgoing links. |
+| `crawl.py` | Runs the crawl: `python -m catalog.crawl electronics [store_key ...]` |
+
+## Search rules (`index.py`)
+
+- Every word in the query must appear in the title (Hebrew prefixes and plural endings tolerated).
+- A bare number must appear as a whole number in the title (so "16" never matches "160" or "17").
+- Number + unit (`600 ליטר`, `8 קג`, `65 אינץ`) is a measure. Litres and watts allow ±5%; other units are exact.
+- Titles that start with the first query word rank first (the product before its accessories), then by price.
+- Outgoing links carry `utm_source=actolyx` so the store sees the visit came from us.
+
+## Stores — how each one works
+
+### First Price (`firstprice`) — electronics / appliances
+- WooCommerce Store API, public JSON: `/wp-json/wc/store/products?per_page=100&page=N`
+- Total pages in the `x-wp-totalpages` header. Price is in agorot (`prices.price` / 100).
+- Full catalogue ≈ 4,200 products, about 50 seconds.
+
+### Bug (`bug`) — electronics / appliances
+- No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.
+- Each product block starts at `data-prodID="…"`; title in `data-fullName`, image in `data-original`.
+- Collected through seed search terms (`SEED_QUERIES`); add a term to widen coverage.
+
+## Checked and not usable with plain requests (2026-12-08)
+
+| Store | Result |
+|---|---|
+| KSP, Machsanei Hashmal (payngo), Shekem Electric, TMS, Neto Neto | Cloudflare 403. Needs a product feed from the store. |
+| Ivory | Answers, but carries almost no large appliances. Candidate for the computers vertical. |
+| City Deal, Ace, Brimag, Dynamica, Azuri | Answer with prices in HTML. Not yet written. |
+| Shufersal live JSON search | Works from an Israeli IP only. |
+
+## Adding a store
+
+1. Copy the closest crawler in `stores/`, set `KEY` / `NAME`, yield `Product` rows.
+2. Register it under its vertical in `stores/__init__.py`.
+3. Run `python -m catalog.crawl <vertical> <key>` and check a few searches.
