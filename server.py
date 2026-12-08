@@ -340,6 +340,24 @@ async def health() -> dict[str, str]:
 
 
 
+@app.get("/debug/category")
+async def debug_category(q: str = "חלב תנובה") -> dict:
+    """בדיקת זיהוי קטגוריה"""
+    source_lang = _detect_source_language(q)
+    hebrew_q = _translate_text(q, source=source_lang, target="iw") if source_lang == "en" else q
+    category = _detect_category(q, hebrew_q)
+    skip = CATEGORY_SKIP.get(category, set())
+    return {
+        "query": q,
+        "source_language": source_lang,
+        "hebrew_query": hebrew_q,
+        "detected_category": category,
+        "skip_providers": sorted(skip),
+        "active_providers": sorted(set(["shufersal_xml", "amazon", "temu", "aliexpress", "next",
+                                         "shopping_graph_il", *HTTP_PROVIDER_SITES]) - skip),
+    }
+
+
 @app.get("/debug/serpapi")
 async def debug_serpapi(q: str = "אוזניות") -> dict:
     import os
