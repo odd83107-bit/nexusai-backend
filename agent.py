@@ -167,6 +167,23 @@ QUERY_SYNONYMS = {
     "table": {"שולחן", "שולחנות", "table", "desk"},
     "ארון": {"ארון", "ארונות", "wardrobe", "cabinet", "closet", "shelf"},
     "wardrobe": {"ארון", "ארונות", "wardrobe", "cabinet", "closet"},
+    # Hebrew brand/product → English equivalents (critical for filtering Amazon EN results)
+    "אייפון": {"אייפון", "iphone", "apple", "phone", "smartphone", "טלפון"},
+    "סמסונג": {"סמסונג", "samsung", "galaxy", "phone", "smartphone"},
+    "גלקסי": {"גלקסי", "galaxy", "samsung", "phone"},
+    "פלייסטיישן": {"פלייסטיישן", "playstation", "ps5", "ps4", "sony", "console"},
+    "אקסבוקס": {"אקסבוקס", "xbox", "microsoft", "console"},
+    "אייפד": {"אייפד", "ipad", "apple", "tablet", "טאבלט"},
+    "מקבוק": {"מקבוק", "macbook", "apple", "laptop", "notebook"},
+    "אדידס": {"אדידס", "adidas", "sneakers", "shoe"},
+    "נייק": {"נייק", "nike", "sneakers", "shoe"},
+    "אוזנייה": {"אוזנייה", "אוזניות", "headphones", "earbuds", "earphones"},
+    "פלאפון": {"פלאפון", "phone", "smartphone", "טלפון", "iphone", "samsung"},
+    "לפטופ": {"לפטופ", "laptop", "notebook", "מחשב", "computer"},
+    "אנדרואיד": {"אנדרואיד", "android", "samsung", "phone", "smartphone"},
+    "ג'ינס": {"ג'ינס", "jeans", "denim", "pants", "trousers"},
+    "סניקרס": {"סניקרס", "sneakers", "sneaker", "shoe", "shoes", "נעל"},
+    "מגפיים": {"מגפיים", "boots", "boot", "shoe", "shoes", "נעל"},
 }
 
 # Maps known brand/model names to product category tokens.
@@ -1616,12 +1633,22 @@ class AmazonAgent:
             return []
 
     async def fast_search_shopping_graph_il(self, query: str, limit: int = 3) -> list[ProductResult]:
-        """Google Shopping Israel via SerpApi — bypasses direct site blocks (e.g. 403 on machsanei_hashmal)."""
+        """Google Shopping Israel via SerpApi with DuckDuckGo fallback when quota exhausted."""
         api_key = os.getenv("SERPAPI_API_KEY")
         print(f"[ShoppingIL] Key found: {bool(api_key)} query={query!r}", flush=True)
-        if not api_key:
-            print("[ShoppingIL] Missing SERPAPI_API_KEY - returning empty", flush=True)
-            return []
+
+        # Try SerpAPI first
+        if api_key:
+            results = await self._shopping_via_serpapi(query, limit, api_key)
+            if results:
+                return results
+            print("[ShoppingIL] SerpAPI returned 0 results — trying DuckDuckGo fallback", flush=True)
+
+        # Fallback: DuckDuckGo Shopping
+        return await self._shopping_via_ddg(query, limit)
+
+    async def _shopping_via_serpapi(self, query: str, limit: int, api_key: str) -> list[ProductResult]:
+        """SerpAPI Google Shopping search."""
         url = "https://serpapi.com/search.json"
         params = {
             "engine": "google_shopping",
@@ -1635,40 +1662,100 @@ class AmazonAgent:
         try:
             async with httpx.AsyncClient(follow_redirects=True, timeout=8.0) as client:
                 response = await client.get(url, params=params)
-            print(f"[ShoppingIL] HTTP status={response.status_code}", flush=True)
+            print(f"[ShoppingIL/SerpAPI] HTTP status={response.status_code}", flush=True)
             if response.status_code >= 400:
-                print(f"[ShoppingIL] API error: {response.text[:300]}", flush=True)
+                body = response.text[:300]
+                print(f"[ShoppingIL/SerpAPI] Error: {body}", flush=True)
+                # Quota exhausted or auth error — don't retry
                 return []
             data = response.json()
+            # Check for quota exhaustion in response
+            if data.get("error") and ("out of searches" in data["error"].lower() or "credit" in data["error"].lower()):
+                print(f"[ShoppingIL/SerpAPI] Quota exhausted: {data['error']}", flush=True)
+                return []
             items = data.get("shopping_results", []) or []
-            print(f"[ShoppingIL] Google Shopping returned {len(items)} raw items", flush=True)
+            print(f"[ShoppingIL/SerpAPI] Got {len(items)} raw items", flush=True)
             results: list[ProductResult] = []
             for item in items:
                 if len(results) >= limit:
                     break
                 title = (item.get("title") or "").strip()
-                link = item.get("link") or item.get("product_link") or ""
+                link = item.get("link") or item.get("product_link") or item.get("serpapi_product_api") or ""
                 price = item.get("price") or None
                 thumbnail = item.get("thumbnail") or item.get("image") or None
                 source = (item.get("source") or "").strip()
-                if not title or not link:
+                if not title:
                     continue
-                url_id = self._generic_provider_item_id(link)
-                nexus_id = self._build_generic_provider_nexus_id("shopping_graph_il", url_id, link)
+                url_id = self._generic_provider_item_id(link or title)
+                nexus_id = self._build_generic_provider_nexus_id("shopping_graph_il", url_id, link or title)
                 results.append(ProductResult(
                     nexus_id=nexus_id,
                     site="shopping_graph_il",
                     title=title,
                     price=str(price) if price else None,
-                    url=link,
+                    url=link or None,
                     image=thumbnail,
                     variations=[],
                     provider_name=source or "Google Shopping ישראל",
                 ))
-            print(f"[ShoppingIL] Returning {len(results)} results", flush=True)
+            print(f"[ShoppingIL/SerpAPI] Returning {len(results)} results", flush=True)
             return results
         except Exception as exc:
-            print(f"[ShoppingIL] Failed: {exc}", flush=True)
+            print(f"[ShoppingIL/SerpAPI] Failed: {exc}", flush=True)
+            return []
+
+    async def _shopping_via_ddg(self, query: str, limit: int) -> list[ProductResult]:
+        """DuckDuckGo Shopping search — free fallback when SerpAPI quota exhausted."""
+        try:
+            from duckduckgo_search import DDGS
+            print(f"[ShoppingIL/DDG] Searching: {query!r}", flush=True)
+            results: list[ProductResult] = []
+            loop = asyncio.get_event_loop()
+
+            def _do_ddg_search():
+                with DDGS() as ddgs:
+                    # Try shopping results first
+                    items = list(ddgs.text(
+                        f"{query} קנה מחיר ₪",
+                        region="il-he",
+                        max_results=limit * 3
+                    ))
+                    return items
+
+            items = await loop.run_in_executor(None, _do_ddg_search)
+            print(f"[ShoppingIL/DDG] Got {len(items)} raw results", flush=True)
+
+            for item in items:
+                if len(results) >= limit:
+                    break
+                title = (item.get("title") or "").strip()
+                link = item.get("href") or item.get("url") or ""
+                body = item.get("body") or ""
+                # Try to extract price from body/title
+                import re as _re
+                price_match = _re.search(r'₪\s*[\d,]+(?:\.\d+)?|[\d,]+\s*₪|[\d,]+\s*שקל', body + " " + title)
+                price = price_match.group(0).strip() if price_match else None
+                if not title:
+                    continue
+                url_id = self._generic_provider_item_id(link or title)
+                nexus_id = self._build_generic_provider_nexus_id("shopping_graph_il", url_id, link or title)
+                results.append(ProductResult(
+                    nexus_id=nexus_id,
+                    site="shopping_graph_il",
+                    title=title,
+                    price=price,
+                    url=link or None,
+                    image=None,
+                    variations=[],
+                    provider_name="DuckDuckGo Shopping",
+                ))
+            print(f"[ShoppingIL/DDG] Returning {len(results)} results", flush=True)
+            return results
+        except ImportError:
+            print("[ShoppingIL/DDG] duckduckgo_search not installed", flush=True)
+            return []
+        except Exception as exc:
+            print(f"[ShoppingIL/DDG] Failed: {exc}", flush=True)
             return []
 
     async def fast_search_amazon_serpapi(self, query: str, limit: int = 3) -> list[ProductResult]:

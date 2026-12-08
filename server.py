@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v3-perfect"
+BUILD_TAG = "2026-12-08-v4-fixed"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -244,15 +244,21 @@ async def _search_shufersal_xml(search_term: str, limit: int) -> list[ProductRes
             xml_bytes = gzip.decompress(resp.content)
             root = ET.fromstring(xml_bytes)
             term_lower = search_term.lower()
-            # split search term to words, require all present
-            words = [w for w in term_lower.split() if len(w) > 1]
+            # split search term to words, require majority present (flexible matching)
+            # normalize: replace ״ ׳ with " and handle common variants
+            def normalize_heb(s: str) -> str:
+                return s.replace('״', '"').replace('׳', "'").replace("מ\"ל", "מל").replace("מ'ל", "מל")
+            words = [w for w in normalize_heb(term_lower).split() if len(w) > 1]
+            # require at least 60% of words to match (min 1)
+            min_match = max(1, int(len(words) * 0.6))
             for item in root.iter("Item"):
                 name_el = item.find("ItemName")
                 name = (name_el.text or "").strip() if name_el is not None else ""
                 if not name:
                     continue
-                name_lower = name.lower()
-                if not all(w in name_lower for w in words):
+                name_lower = normalize_heb(name.lower())
+                matched = sum(1 for w in words if w in name_lower)
+                if matched < min_match:
                     continue
                 price_el = item.find("ItemPrice")
                 price_str = (price_el.text or "").strip() if price_el is not None else ""
@@ -332,6 +338,7 @@ class ProductResponse(BaseModel):
     title: str
     price: str | None
     image: str | None
+    url: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -607,6 +614,7 @@ def _to_response(result: ProductResult, source_language: str) -> ProductResponse
         title=title,
         price=result.price,
         image=result.image,
+        url=result.url,
     )
 
 
@@ -1047,7 +1055,9 @@ def _read_cached_search(cache_key: str) -> list[ProductResponse] | None:
     cached_results = entry.get("results", [])
     if not cached_results:
         return None
-    original_query = cache_key.split("::", 1)[0]
+    # cache_key format: BUILD_TAG::query::limit — extract query (index 1)
+    parts = cache_key.split("::", 2)
+    original_query = parts[1] if len(parts) >= 2 else cache_key
     normalized_results = []
     for item in cached_results:
         if "provider_name" not in item:
