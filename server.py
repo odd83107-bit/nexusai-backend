@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-category-routing"
+BUILD_TAG = "2026-12-08-v3-perfect"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -113,6 +113,22 @@ SHOES_KEYWORDS_EN = {
     "shoes", "sneakers", "boots", "sandals", "slippers", "heels", "loafers",
     "running shoes", "sport shoes", "flip flops", "clogs",
 }
+ELECTRONICS_KEYWORDS_HE = {
+    "מחשב", "מחשב נייד", "לפטופ", "טלפון", "סמארטפון", "אייפון", "סמסונג", "אנדרואיד",
+    "טלוויזיה", "טלויזיה", "מסך", "מקרן", "אוזניות", "רמקול", "מקלדת", "עכבר",
+    "טאבלט", "אייפד", "שעון חכם", "מצלמה", "דרון", "נגן", "קונסולה", "פלייסטיישן",
+    "אקס בוקס", "מדפסת", "סורק", "ראוטר", "מצטרף", "חישמלי", "מכונת כביסה",
+    "מייבש כביסה", "מקרר", "מדיח", "תנור", "מיקרוגל", "מזגן", "מאוורר",
+    "שואב אבק", "מיקסר", "בלנדר", "מכונת קפה", "פלאפון", "מכשיר", "גיימינג",
+}
+ELECTRONICS_KEYWORDS_EN = {
+    "laptop", "computer", "phone", "smartphone", "iphone", "samsung", "tv",
+    "television", "monitor", "screen", "headphones", "speaker", "keyboard", "mouse",
+    "tablet", "ipad", "smartwatch", "camera", "drone", "console", "playstation",
+    "xbox", "printer", "router", "washing machine", "refrigerator", "dishwasher",
+    "microwave", "air conditioner", "vacuum", "blender", "gaming", "gpu", "cpu",
+    "ssd", "ram", "charger", "cable", "usb", "bluetooth", "wifi",
+}
 
 
 def _detect_category(query: str, hebrew_query: str) -> str:
@@ -125,6 +141,12 @@ def _detect_category(query: str, hebrew_query: str) -> str:
     for kw in FOOD_KEYWORDS_EN:
         if kw in q_lower:
             return "food"
+    for kw in ELECTRONICS_KEYWORDS_HE:
+        if kw in h_lower:
+            return "electronics"
+    for kw in ELECTRONICS_KEYWORDS_EN:
+        if kw in q_lower:
+            return "electronics"
     for kw in SHOES_KEYWORDS_HE:
         if kw in h_lower:
             return "shoes"
@@ -140,15 +162,25 @@ def _detect_category(query: str, hebrew_query: str) -> str:
     return "general"
 
 
+_ALL_PROVIDERS = {"amazon", "temu", "aliexpress", "next", "shopping_graph_il",
+                  "nike", "adidas", "super_pharm", "ksp", "machsanei_hashmal",
+                  "max_stock", "zol_stock", "ikea", "ivory", "terminal_x",
+                  "be_pharm", "shufersal", "shein"}
+_FOOD_ONLY = {"shufersal", "super_pharm"}
+_ELECTRONICS_ONLY = {"ksp", "machsanei_hashmal", "zol_stock", "ivory", "max_stock",
+                     "amazon", "aliexpress", "temu", "shopping_graph_il"}
+_FASHION_ONLY = {"nike", "adidas", "terminal_x", "shein", "next", "amazon",
+                 "temu", "aliexpress", "shopping_graph_il"}
+
 # אתרים שלא רלוונטיים לכל קטגוריה
 CATEGORY_SKIP: dict[str, set[str]] = {
-    "food": {"amazon", "temu", "aliexpress", "next", "shopping_graph_il",
-             "nike", "adidas", "terminal_x", "shein", "ksp", "machsanei_hashmal",
-             "zol_stock", "ikea", "ivory", "be_pharm", "max_stock"},
+    "food": _ALL_PROVIDERS - _FOOD_ONLY,
+    "electronics": {"nike", "adidas", "terminal_x", "shein", "shufersal",
+                    "super_pharm", "be_pharm", "ikea", "next"},
     "fashion": {"ksp", "machsanei_hashmal", "zol_stock", "ikea", "ivory",
-                "be_pharm", "shufersal"},
+                "be_pharm", "shufersal", "super_pharm", "max_stock"},
     "shoes": {"ksp", "machsanei_hashmal", "zol_stock", "ikea", "ivory",
-              "be_pharm", "shufersal", "super_pharm"},
+              "be_pharm", "shufersal", "super_pharm", "max_stock", "shein"},
     "general": set(),
 }
 
@@ -159,43 +191,68 @@ import xml.etree.ElementTree as ET
 import httpx as _httpx_module
 
 SHUFERSAL_INDEX = "https://prices.shufersal.co.il/FileObject/UpdateCategory"
-SHUFERSAL_PARAMS = {"catID": "2", "storeId": "001", "catName": "null", "shopId": "null"}
-
 
 async def _fetch_shufersal_xml_urls() -> list[str]:
+    """מביא URLs של קבצי XML ממחירי שופרסל - מנסה מספר חנויות"""
+    all_urls: list[str] = []
+    store_ids = ["001", "002", "003"]
     try:
-        async with _httpx_module.AsyncClient(timeout=10, headers={"User-Agent": "Mozilla/5.0"}) as client:
-            resp = await client.get(SHUFERSAL_INDEX, params=SHUFERSAL_PARAMS)
-        raw = re.findall(
-            r'href="(https://pricesprodpublic\.blob\.core\.windows\.net/[^"]+\.gz[^"]*)"',
-            resp.text,
-        )
-        from html import unescape
-        return [unescape(u) for u in raw[:2]]
+        async with _httpx_module.AsyncClient(
+            timeout=15,
+            headers={"User-Agent": "Mozilla/5.0"},
+            follow_redirects=True,
+        ) as client:
+            for store_id in store_ids:
+                try:
+                    resp = await client.get(
+                        SHUFERSAL_INDEX,
+                        params={"catID": "2", "storeId": store_id, "catName": "null", "shopId": "null"},
+                    )
+                    raw = re.findall(
+                        r'href="(https://pricesprodpublic\.blob\.core\.windows\.net/[^"]+\.gz[^"]*)"',
+                        resp.text,
+                    )
+                    from html import unescape
+                    urls = [unescape(u) for u in raw[:1]]
+                    if urls:
+                        all_urls.extend(urls)
+                        break
+                except Exception:
+                    continue
     except Exception as exc:
-        print(f"[Shufersal] Index error: {exc}", flush=True)
-        return []
+        print(f"[ShufersalXML] Index error: {exc}", flush=True)
+    return all_urls[:2]
 
 
-async def _search_shufersal(search_term: str, limit: int) -> list[ProductResult]:
+async def _search_shufersal_xml(search_term: str, limit: int) -> list[ProductResult]:
+    """חיפוש מוצרים בקובץ XML של שופרסל (ממשל)"""
     urls = await _fetch_shufersal_xml_urls()
     if not urls:
+        print("[ShufersalXML] No URLs found", flush=True)
         return []
 
     async def _one(url: str) -> list[ProductResult]:
         products = []
         try:
-            async with _httpx_module.AsyncClient(timeout=30, headers={"User-Agent": "Mozilla/5.0"}) as client:
+            async with _httpx_module.AsyncClient(
+                timeout=30, headers={"User-Agent": "Mozilla/5.0"}, follow_redirects=True
+            ) as client:
                 resp = await client.get(url)
             if resp.status_code != 200:
+                print(f"[ShufersalXML] HTTP {resp.status_code}", flush=True)
                 return []
             xml_bytes = gzip.decompress(resp.content)
             root = ET.fromstring(xml_bytes)
             term_lower = search_term.lower()
+            # split search term to words, require all present
+            words = [w for w in term_lower.split() if len(w) > 1]
             for item in root.iter("Item"):
                 name_el = item.find("ItemName")
                 name = (name_el.text or "").strip() if name_el is not None else ""
-                if not name or term_lower not in name.lower():
+                if not name:
+                    continue
+                name_lower = name.lower()
+                if not all(w in name_lower for w in words):
                     continue
                 price_el = item.find("ItemPrice")
                 price_str = (price_el.text or "").strip() if price_el is not None else ""
@@ -204,21 +261,22 @@ async def _search_shufersal(search_term: str, limit: int) -> list[ProductResult]
                     price_display = f"₪{price:.2f}"
                 except (ValueError, TypeError):
                     price_display = None
-                nexus_id = f"shufersal_{uuid.uuid4().hex[:12]}"
+                nexus_id = f"shufersal_xml_{uuid.uuid4().hex[:10]}"
                 products.append(ProductResult(
                     nexus_id=nexus_id,
-                    site="shufersal",
-                    provider_name="שופרסל",
+                    site="shufersal_xml",
+                    provider_name="שופרסל (מחירים)",
                     title=name,
                     price=price_display,
-                    url=None,
+                    url="https://www.shufersal.co.il",
                     image=None,
                     variations=[],
                 ))
                 if len(products) >= limit:
                     break
+            print(f"[ShufersalXML] Found {len(products)} for '{search_term}'", flush=True)
         except Exception as exc:
-            print(f"[Shufersal] GZ parse error: {exc}", flush=True)
+            print(f"[ShufersalXML] Parse error: {exc}", flush=True)
         return products
 
     all_results = await asyncio.gather(*[_one(u) for u in urls], return_exceptions=True)
@@ -646,7 +704,7 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
 
         # food: search supermarket XML first, skip non-food providers
         shufersal_task = (
-            _run_with_timeout("shufersal_xml", _search_shufersal(hebrew_query or query, per_site_limit * 3), 25.0)
+            _run_with_timeout("shufersal_xml", _search_shufersal_xml(hebrew_query or query, per_site_limit * 3), 30.0)
             if category == "food" else _run_with_timeout("shufersal_xml", _noop(), 1.0)
         )
 
@@ -677,10 +735,10 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
                 continue
             relevant_results = []
             for result in provider_result:
-                if result.site not in (site, "shufersal"):
+                if result.site not in (site, "shufersal", "shufersal_xml"):
                     continue
-                # Supermarket XML already filtered by keyword match inside the XML parser
-                if result.site == "shufersal":
+                # Supermarket sources already filtered by keyword match
+                if result.site in ("shufersal", "shufersal_xml"):
                     relevant_results.append(result)
                     continue
                 if _has_negative_match(query, result.title) or _has_negative_match(amazon_query, result.title):
@@ -932,7 +990,7 @@ def _is_valid_nexus_product(result: ProductResult) -> bool:
         return result.nexus_id.startswith("aliexpress_") and bool(result.url and result.url.startswith("https://www.aliexpress.com/item/"))
     if result.site == "next":
         return result.nexus_id.startswith("next_") and bool(result.url and result.url.startswith("https://www.next.co.il/"))
-    if result.site == "shufersal":
+    if result.site in ("shufersal", "shufersal_xml"):
         return result.nexus_id.startswith("shufersal_") and bool(result.title)
     if result.site in HTTP_PROVIDER_SITES:
         return result.nexus_id.startswith(f"{result.site}_") and bool(result.url and result.url.startswith("https://"))
@@ -940,7 +998,8 @@ def _is_valid_nexus_product(result: ProductResult) -> bool:
 
 
 def _search_cache_key(query: str, limit: int) -> str:
-    return f"{query.strip().lower()}::{limit}"
+    # Include BUILD_TAG so deployments auto-invalidate stale cache
+    return f"{BUILD_TAG}::{query.strip().lower()}::{limit}"
 
 
 def _read_cached_search(cache_key: str) -> list[ProductResponse] | None:
