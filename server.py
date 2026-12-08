@@ -660,10 +660,6 @@ async def _noop() -> list[ProductResult]:
     return []
 
 
-async def _noop() -> list[ProductResult]:
-    return []
-
-
 async def _run_with_timeout(name: str, coro, timeout: float) -> list[ProductResult]:
     try:
         result = await asyncio.wait_for(coro, timeout=timeout)
@@ -811,12 +807,20 @@ async def _fast_search_via_ec2_israel(site: str, query: str, limit: int) -> list
             data = r.json()
             results = []
             for item in data.get("results", [])[:limit]:
+                item_name = item.get("name", "") or ""
+                item_url = item.get("url", "") or ""
+                raw_price = item.get("price")
+                price_str = f"₪{float(raw_price):.2f}" if raw_price not in (None, "", 0) else None
+                nexus_id = AmazonAgent._build_nexus_id(site, item_url or item_name)
                 results.append(ProductResult(
-                    name=item.get("name", ""),
-                    price=float(item.get("price", 0)),
-                    store_name=item.get("store", site),
-                    product_url=item.get("url", ""),
-                    source=site,
+                    nexus_id=nexus_id,
+                    site=site,
+                    title=item_name,
+                    price=price_str,
+                    url=item_url if item_url.startswith("http") else None,
+                    image=item.get("image"),
+                    variations=[],
+                    provider_name=item.get("store") or PROVIDER_NAMES.get(site, site),
                 ))
             print(f"[EC2-IL {site}] Got {len(results)} results via Israeli IP", flush=True)
             return results
@@ -836,14 +840,6 @@ async def _fast_search_http_provider(site: str, query: str, limit: int) -> list[
         return await agent.fast_search_http_provider(site=site, query=query, limit=limit)
     except Exception as exc:
         print(f"[{site} Search] Failed: {exc}", flush=True)
-        return []
-
-
-async def _fast_search_shopping_graph_il(query: str, limit: int) -> list[ProductResult]:
-    try:
-        return await agent.fast_search_shopping_graph_il(query=query, limit=limit)
-    except Exception as exc:
-        print(f"[ShoppingIL] Wrapper failed: {exc}", flush=True)
         return []
 
 
