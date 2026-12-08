@@ -16,6 +16,7 @@ _HEADERS = {
 }
 _BIDI = re.compile(r"[‎‏‪-‮]")
 _client: httpx.AsyncClient | None = None
+LAST_ERRORS: list[str] = []
 
 
 def _get_client() -> httpx.AsyncClient:
@@ -39,8 +40,11 @@ async def _get(url: str, timeout: float) -> httpx.Response | None:
         r = await _get_client().get(url, timeout=timeout)
         if r.status_code == 200:
             return r
+        LAST_ERRORS.append(f"HTTP {r.status_code} server={r.headers.get('server')} {url[:60]} body={r.text[:120]!r}")
         print(f"[IL-Direct] HTTP {r.status_code} for {url[:80]}", flush=True)
     except Exception as exc:
+        LAST_ERRORS.append(f"{type(exc).__name__} {exc} {url[:60]}")
+        del LAST_ERRORS[:-20]
         print(f"[IL-Direct] {type(exc).__name__} for {url[:80]}: {exc}", flush=True)
     relay = os.environ.get("ISRAEL_FETCH_URL")
     if not relay:

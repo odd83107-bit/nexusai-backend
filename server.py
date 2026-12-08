@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-08-v5-direct"
+BUILD_TAG = "2026-12-08-v6-direct"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -244,23 +244,23 @@ async def _search_shufersal_xml(search_term: str, limit: int) -> list[ProductRes
                 return []
             xml_bytes = gzip.decompress(resp.content)
             root = ET.fromstring(xml_bytes)
-            term_lower = search_term.lower()
-            # split search term to words, require majority present (flexible matching)
-            # normalize: replace ״ ׳ with " and handle common variants
+            # Words that describe size/quantity only rank results; every other word must appear.
             def normalize_heb(s: str) -> str:
-                return s.replace('״', '"').replace('׳', "'").replace("מ\"ל", "מל").replace("מ'ל", "מל")
-            words = [w for w in normalize_heb(term_lower).split() if len(w) > 1]
-            # require at least 60% of words to match (min 1)
-            min_match = max(1, int(len(words) * 0.6))
+                return re.sub(r"[\"'׳״.]", "", s.lower())
+            _UNITS = {"מל", "ליטר", "גרם", "גר", "קג", "קילו", "יחידות", "יח", "ml", "kg", "gr", "l"}
+            tokens = [w for w in normalize_heb(search_term).split() if w]
+            optional = [w for w in tokens if w in _UNITS or re.fullmatch(r"[\d%x*]+", w)]
+            required = [w for w in tokens if w not in optional and len(w) > 1] or tokens
+            ranked: list[tuple[int, ProductResult]] = []
             for item in root.iter("Item"):
                 name_el = item.find("ItemName")
                 name = (name_el.text or "").strip() if name_el is not None else ""
                 if not name:
                     continue
-                name_lower = normalize_heb(name.lower())
-                matched = sum(1 for w in words if w in name_lower)
-                if matched < min_match:
+                name_lower = normalize_heb(name)
+                if not all(w in name_lower for w in required):
                     continue
+                rank = sum(1 for w in optional if w in name_lower)
                 price_el = item.find("ItemPrice")
                 price_str = (price_el.text or "").strip() if price_el is not None else ""
                 try:
@@ -269,7 +269,7 @@ async def _search_shufersal_xml(search_term: str, limit: int) -> list[ProductRes
                 except (ValueError, TypeError):
                     price_display = None
                 nexus_id = f"shufersal_xml_{uuid.uuid4().hex[:10]}"
-                products.append(ProductResult(
+                ranked.append((rank, ProductResult(
                     nexus_id=nexus_id,
                     site="shufersal_xml",
                     provider_name="שופרסל (מחירים)",
@@ -278,9 +278,9 @@ async def _search_shufersal_xml(search_term: str, limit: int) -> list[ProductRes
                     url="https://www.shufersal.co.il",
                     image=None,
                     variations=[],
-                ))
-                if len(products) >= limit:
-                    break
+                )))
+            ranked.sort(key=lambda pair: -pair[0])
+            products = [prod for _, prod in ranked[:limit]]
             print(f"[ShufersalXML] Found {len(products)} for '{search_term}'", flush=True)
         except Exception as exc:
             print(f"[ShufersalXML] Parse error: {exc}", flush=True)
@@ -805,7 +805,7 @@ async def debug_direct(q: str) -> dict:
     import time as _t
     t0 = _t.time(); zap = await il_direct.search_zap(q, 3); t1 = _t.time()
     shuf = await il_direct.search_shufersal_live(q, 3); t2 = _t.time()
-    return {"zap": zap, "zap_seconds": round(t1 - t0, 2), "shufersal": shuf, "shufersal_seconds": round(t2 - t1, 2)}
+    return {"last_errors": il_direct.LAST_ERRORS[-6:], "zap": zap, "zap_seconds": round(t1 - t0, 2), "shufersal": shuf, "shufersal_seconds": round(t2 - t1, 2)}
 
 
 async def _fast_search_temu(query: str, limit: int) -> list[ProductResult]:
