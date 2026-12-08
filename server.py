@@ -796,7 +796,42 @@ async def _fast_search_next(query: str, limit: int) -> list[ProductResult]:
         return []
 
 
+_ISRAEL_EC2_SITES = {"ksp", "ivory", "terminal_x", "nike", "adidas"}
+_ISRAEL_EC2_SITE_MAP = {"terminal_x": "terminal-x", "nike": "nike"}
+
+async def _fast_search_via_ec2_israel(site: str, query: str, limit: int) -> list[ProductResult]:
+    """Route to EC2 Israel VPS to bypass geo-blocking on Israeli stores."""
+    import os
+    base_url = os.environ.get("ISRAEL_SCRAPER_URL", "http://51.84.149.135:8000")
+    ec2_site = _ISRAEL_EC2_SITE_MAP.get(site, site.replace("_", "-"))
+    url = f"{base_url}/scrape/{ec2_site}"
+    try:
+        async with __import__("httpx").AsyncClient(timeout=12) as client:
+            r = await client.get(url, params={"q": query})
+            data = r.json()
+            results = []
+            for item in data.get("results", [])[:limit]:
+                results.append(ProductResult(
+                    name=item.get("name", ""),
+                    price=float(item.get("price", 0)),
+                    store_name=item.get("store", site),
+                    product_url=item.get("url", ""),
+                    source=site,
+                ))
+            print(f"[EC2-IL {site}] Got {len(results)} results via Israeli IP", flush=True)
+            return results
+    except Exception as exc:
+        print(f"[EC2-IL {site}] Failed: {exc}", flush=True)
+        return []
+
+
 async def _fast_search_http_provider(site: str, query: str, limit: int) -> list[ProductResult]:
+    # Try EC2 Israel first for geo-blocked Israeli stores
+    if site in _ISRAEL_EC2_SITES:
+        ec2_results = await _fast_search_via_ec2_israel(site, query, limit)
+        if ec2_results:
+            return ec2_results
+        # Fallback to direct scrape (may fail due to geo-block)
     try:
         return await agent.fast_search_http_provider(site=site, query=query, limit=limit)
     except Exception as exc:
