@@ -340,6 +340,15 @@ async def health() -> dict[str, str]:
 
 
 
+@app.post("/admin/clear-cache")
+async def clear_cache() -> dict:
+    """נקה את כל ה-cache (זיכרון + דיסק)"""
+    SEARCH_MEMORY_CACHE.clear()
+    if SEARCH_CACHE_PATH.exists():
+        SEARCH_CACHE_PATH.unlink()
+    return {"status": "cleared", "message": "Cache cleared"}
+
+
 @app.get("/debug/category")
 async def debug_category(q: str = "חלב תנובה") -> dict:
     """בדיקת זיהוי קטגוריה"""
