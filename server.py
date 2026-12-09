@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v30-comparison-guard"
+BUILD_TAG = "2026-12-10-v32-honest-comparison"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -392,8 +392,14 @@ agent_lock = asyncio.Lock()
 async def lifespan(app: FastAPI):
     async def _load_then_refresh() -> None:
         # In the background: a large catalogue takes many seconds to index and must not delay start-up.
-        loaded = await asyncio.to_thread(catalog_index.load)
-        print(f"[Catalog] Loaded {loaded} products", flush=True)
+        # A load that fails must not stop the refresh loop: it keeps trying the published catalogue,
+        # and the error is shown in /catalog/stats until a load succeeds.
+        try:
+            loaded = await asyncio.to_thread(catalog_index.load)
+            print(f"[Catalog] Loaded {loaded} products", flush=True)
+        except Exception as exc:
+            catalog_refresh.STATE["load_error"] = f"{type(exc).__name__}: {exc}"[:300]
+            print(f"[Catalog] LOAD FAILED: {catalog_refresh.STATE['load_error']}", flush=True)
         await catalog_refresh.run_forever()
 
     refresher = asyncio.create_task(_load_then_refresh())
@@ -567,14 +573,25 @@ _CONDITION_WORD = re.compile(r"תצוגה|מחודש|מוחדש|מציאון|י�
 _MAX_OFFER_RATIO = 1.5
 
 
-def _comparison_is_believable(hit: dict) -> bool:
+def _believable_comparison(hit: dict) -> dict:
+    """Keep a cross-store comparison only when it is honest: a real model code, a new unit in the lead, and offers
+    within reach of the group's median. An offer far above the median (a list or financed price) is dropped, not the
+    whole comparison; the saving is measured against the median of what remains, not the dearest store."""
     others = hit.get("other_offers") or []
     if not others:
-        return True
+        return hit
+    plain = {**hit, "other_offers": [], "saving": None, "stores_count": None, "best_instalments": None}
     if _GENERIC_MODEL.match(str(hit.get("model") or "").replace("-", "").replace(" ", "")) or _CONDITION_WORD.search(hit.get("title") or ""):
-        return False
+        return plain
     base = hit.get("price") or 0
-    return bool(base) and all((o.get("price") or 0) <= base * _MAX_OFFER_RATIO for o in others)
+    prices = sorted([base] + [o.get("price") or 0 for o in others])
+    median = prices[len(prices) // 2]
+    kept = [o for o in others if 0 < (o.get("price") or 0) <= median * _MAX_OFFER_RATIO]
+    if not base or not kept:
+        return plain
+    rest = sorted(o["price"] for o in kept)
+    saving = round(rest[len(rest) // 2] - base)
+    return {**hit, "other_offers": kept, "stores_count": len(kept) + 1, "saving": saving if saving > 0 else None}
 
 
 def _catalog_search(query: str) -> list[ProductResponse]:
@@ -596,8 +613,7 @@ def _catalog_search(query: str) -> list[ProductResponse]:
     _store_products(results)
     responses = []
     for r, h in zip(results, hits):
-        if not _comparison_is_believable(h):
-            h = {**h, "other_offers": [], "saving": None, "stores_count": None, "best_instalments": None}
+        h = _believable_comparison(h)
         others = h.get("other_offers") or []
         text = None
         if others:
@@ -694,7 +710,11 @@ async def monitor_searches(limit: int = 200, problems_only: bool = False) -> dic
 
 @app.get("/catalog/stats")
 async def catalog_stats() -> dict:
-    return catalog_index.stats()
+    stats = dict(catalog_index.stats())
+    state = catalog_refresh.STATE
+    stats["refresh"] = {k: state.get(k) for k in ("status", "last_check", "last_update", "source", "load_error")}
+    stats["healthy"] = stats.get("products", 0) > 0 and not str(state.get("status", "")).startswith(("error", "rejected", "download failed"))
+    return stats
 
 
 @app.post("/amazon/search", response_model=SearchTaskResponse)

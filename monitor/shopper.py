@@ -68,6 +68,7 @@ KINDS = {
     "junk":           (17, "זבל בשמות מוצרים", "טקסט פרסומי או קוד HTML בשם המוצר"),
     "store_drop":     (4, "חנות איבדה מוצרים", "מספר המוצרים של החנות ירד ביותר משליש"),
     "store_stale":    (6, "נתוני חנות ישנים", "החנות לא עודכנה יותר מ-12 שעות - המחירים עלולים להיות לא נכונים"),
+    "catalog_broken": (0, "הקטלוג ריק או לא נטען", "האתר עונה מקטלוג ריק, או שטעינת הקטלוג ורענונו נכשלים"),
     "catalog_stale":  (3, "הקטלוג כולו לא מתעדכן", "לא הייתה סריקה יותר מ-12 שעות"),
     "customer_error": (2, "חיפושים של לקוחות אמיתיים נכשלו", "לקוחות קיבלו שגיאה"),
     "monitor":        (18, "הבדיקה לא הושלמה", "חלק מהחיפושים לא רצו בזמן שהוקצב"),
@@ -722,6 +723,14 @@ async def run(base, out_dir, only_vertical=None, limit=None):
                     baseline.pop(s, None)
                 if age is not None and age > STALE_HOURS:
                     fault("store_stale", s, "עדכון בתוך %d שעות" % STALE_HOURS, "עודכן לפני %.0f שעות" % age)
+            # A backend that serves an empty catalogue, or whose load or refresh is failing, is severe at once.
+            tested.add("catalog_broken|catalog")
+            ref = stats.get("refresh") or {}
+            if not stats.get("products"):
+                fault("catalog_broken", "catalog", "קטלוג מלא", "הקטלוג ריק (0 מוצרים)")
+            elif ref.get("load_error") or stats.get("healthy") is False:
+                fault("catalog_broken", "catalog", "קטלוג שמתעדכן",
+                      "טעינת הקטלוג או רענונו נכשלו: " + str(ref.get("load_error") or ref.get("status"))[:120])
             tested.add("catalog_stale|catalog")
             lc = stats.get("last_crawl")
             if lc and (now_ts - lc) / 3600 > STALE_HOURS:
@@ -792,6 +801,8 @@ async def run(base, out_dir, only_vertical=None, limit=None):
     severe_why = []
     if "health|server" in found:
         severe_why.append("השרת לא עונה")
+    if "catalog_broken|catalog" in found:
+        severe_why.append("הקטלוג ריק או שטעינתו נכשלת")
     if ran_live and len(hard_now) >= max(5, 0.25 * len(ran_live)):
         severe_why.append("%d מתוך %d חיפושים נכשלו או חזרו ריקים" % (len(hard_now), len(ran_live)))
     if len(hard_confirmed) >= 10:

@@ -198,13 +198,16 @@ OLD_PORT=""; [ -n "$LIVE_COLOUR" ] && OLD_PORT=$(port_of "$LIVE_COLOUR")
 # A fresh backend starts on the small catalogue bundled in the image and loads the full one a little later.
 # Visitors are switched over only once it holds about as many products as the version it replaces.
 if [ -n "$OLD_PORT" ]; then
-  WANT=$(( $(products "$OLD_PORT") / 2 ))
+  # The new version must hold at least 80% of what the live one serves. When the live one holds nothing
+  # (it is broken), any loaded catalogue is better: wait for one, and switch anyway at the end.
+  LIVE_N=$(products "$OLD_PORT")
+  WANT=$(( LIVE_N * 8 / 10 )); [ "$WANT" -lt 1 ] && WANT=1
   for _ in $(seq 1 72); do
     [ "$(products "$NEW_PORT")" -ge "$WANT" ] && break
     sleep 5
   done
   HAVE=$(products "$NEW_PORT")
-  if [ "$HAVE" -lt "$WANT" ]; then
+  if [ "$HAVE" -lt "$WANT" ] && [ "$LIVE_N" -gt 0 ]; then
     # Never hand visitors a version that holds a fraction of the catalogue: the old one keeps serving.
     log "CATALOGUE NOT LOADED in $LATEST after 6 minutes ($HAVE products, the running version has $(products "$OLD_PORT")); still running $LIVE_SHA"
     docker logs --tail 15 "nexus-$NEW_COLOUR" >> "$LOG" 2>&1

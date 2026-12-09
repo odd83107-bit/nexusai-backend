@@ -30,7 +30,8 @@ DATA_URLS = [u for u in (os.environ.get("CATALOG_DATA_URL", "").strip(), *DEFAUL
 DATA_URL = DATA_URLS[0]
 CHECK_EVERY_SECONDS = 15 * 60
 MIN_SHARE_OF_CURRENT = 0.6
-STATE: dict = {"last_check": None, "last_update": None, "status": "not checked yet", "etag": None, "source": None}
+STATE: dict = {"last_check": None, "last_update": None, "status": "not checked yet", "etag": None, "source": None,
+               "load_error": None}
 
 
 def _count(path: str) -> int:
@@ -86,8 +87,16 @@ async def _refresh_from(DATA_URL: str) -> str:
     if new_count < current * MIN_SHARE_OF_CURRENT:
         os.remove(tmp)
         return f"rejected: {new_count} products vs {current} loaded"
-    # Index the new file first and only then swap it in, so no search waits for the load.
-    loaded = await asyncio.to_thread(index.install, tmp)
+    # Index the new file first and only then swap it in, so no search waits for the load. If indexing
+    # fails, the index already loaded keeps answering and the error is reported.
+    try:
+        loaded = await asyncio.to_thread(index.install, tmp)
+    except Exception as exc:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        STATE["load_error"] = f"{type(exc).__name__}: {exc}"[:300]
+        return f"error: indexing the new file failed, kept {index.size()} products: {STATE['load_error']}"
+    STATE["load_error"] = None
     STATE["etag"] = etag
     STATE["source"] = DATA_URL
     STATE["last_update"] = STATE["last_check"]
