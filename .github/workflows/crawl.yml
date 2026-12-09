@@ -2,7 +2,7 @@ name: Refresh catalogue
 
 on:
   schedule:
-    - cron: "15 3,9,15,21 * * *"   # four times a day (UTC)
+    - cron: "45 */2 * * *"   # every two hours: publish what the Tel Aviv server crawled
   workflow_dispatch:
     inputs:
       stores:
@@ -34,12 +34,8 @@ jobs:
           else
             echo "No data branch yet, starting from the bundled catalogue"
           fi
-      - name: Crawl stores
-        env:
-          STORES: ${{ github.event.inputs.stores }}
-        run: python -m catalog.crawl electronics ${STORES:-shukhashmal bestelectric topdeal miele tadiran kerenby homecenter bug citydeal brimag dynamica electricshop}
-      - name: Merge the stores crawled from Israel
-        run: python -m catalog.merge http://51.84.149.135:8000/catalog/il.db || echo "Israel server unavailable, keeping previous rows"
+      - name: Merge the catalogue crawled by the Tel Aviv server
+        run: python -m catalog.merge http://51.84.149.135:8000/catalog/il.db
       - name: Publish catalogue to the data branch (no redeploy)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

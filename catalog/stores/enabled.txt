@@ -1,0 +1,8 @@
+# Keys from discovered*.json that are crawled. One per line. The rest wait until the index works from disk.
+liorelectric
+petcom
+yaridbeitar
+iplace
+levelectric
+icell
+idigital

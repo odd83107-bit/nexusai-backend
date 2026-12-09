@@ -6,6 +6,7 @@ keeps its previous data, so one bad run never empties the catalogue.
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 import time
 
@@ -19,7 +20,8 @@ HEADERS = {
     "Accept": "text/html,application/json,*/*",
     "Accept-Language": "he-IL,he;q=0.9,en;q=0.8",
 }
-STORE_TIME_LIMIT_SECONDS = 40 * 60
+STORE_TIME_LIMIT_SECONDS = int(os.environ.get("CRAWL_STORE_MINUTES", "40")) * 60
+PARALLEL_STORES = int(os.environ.get("CRAWL_PARALLEL", "8"))
 MIN_SHARE_OF_PREVIOUS = 0.6      # a crawl that finds under 60% of last time's products is treated as broken
 
 
@@ -54,8 +56,15 @@ async def crawl_store(module) -> tuple[str, int, str]:
 
 
 async def main(vertical: str, only: list[str]) -> int:
-    modules = [m for m in STORES_BY_VERTICAL[vertical] if not only or m.KEY in only]
-    results = await asyncio.gather(*[crawl_store(m) for m in modules])
+    verticals = list(STORES_BY_VERTICAL) if vertical == "all" else [vertical]
+    modules = [m for v in verticals for m in STORES_BY_VERTICAL[v] if not only or m.KEY in only]
+    gate = asyncio.Semaphore(PARALLEL_STORES)
+
+    async def limited(module) -> tuple[str, int, str]:
+        async with gate:
+            return await crawl_store(module)
+
+    results = await asyncio.gather(*[limited(m) for m in modules])
     updated = sum(1 for _, n, _ in results if n)
     print(f"[crawl] done: {updated}/{len(results)} stores updated, {sum(n for _, n, _ in results)} products", flush=True)
     return 0 if updated else 1

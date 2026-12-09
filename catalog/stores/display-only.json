@@ -1,0 +1,269 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "checkit",
+    "name": "צ'ק איט Checkit",
+    "base_url": "https://checkit.co.il",
+    "site": "https://checkit.co.il",
+    "products": 6429,
+    "priced_share": 1.0,
+    "what_it_sells": "גאדג'טים, אביזרי צילום ומוצרים לבית",
+    "categories": [
+      "other",
+      "cameras"
+    ],
+    "sample_titles": [
+      "כיסא קמפינג מתקפל עם משענת וכרית",
+      "מברשת לניקוי גריל בלי סיבים, עם מגרד",
+      "תיק אוכל מבודד עם ציפוי אלומיניום"
+    ],
+    "notes": "מחיר חציוני כ-40 ש\"ח; חלק גדול אינו אלקטרוניקה.",
+    "why": "כל המוצרים מפנים לאלי אקספרס, אין קנייה באתר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ctop",
+    "name": "CTOP",
+    "base_url": "https://www.ctop.co.il",
+    "site": "https://www.ctop.co.il",
+    "products": 1432,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים, ציוד היקפי וציוד רשת",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "מתג Provision 16 PORT Giga full POE Switch avg 15.6W Max 30W",
+      "מתג PoE Provision – 4 יציאות 1Gbps ו-2 יציאות Uplink, עד 60W",
+      "כ. רשת ST Lab N-451 PCIe 4-Port Gigabit Net Controller PCIEX4"
+    ],
+    "notes": "",
+    "why": "כמעט כל המוצרים אזלו מהמלאי, אי אפשר להזמין"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "dssimport",
+    "name": "ד.ש.ש אלקטרוניקה",
+    "base_url": "https://dssimport.co.il",
+    "site": "https://dssimport.co.il",
+    "products": 1385,
+    "priced_share": 0.59,
+    "what_it_sells": "מוצרי חשמל קטנים למטבח (יבואן)",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר משרדי קומפקטי 93 ליטר GR-1090-DF",
+      "קומקום נירוסטה מעוצב BENATON BT-8640 2.3L",
+      "כיריים גז 4 להבות – זכוכית שחורה GERAMINE GR-404BG"
+    ],
+    "notes": "כ-40% מהמוצרים ללא מחיר.",
+    "why": "קטלוג יבואן, אין כפתור הזמנה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bdkgroup",
+    "name": "BDK GROUP",
+    "base_url": "https://bdk-group.com",
+    "site": "https://bdk-group.com",
+    "products": 440,
+    "priced_share": 0.97,
+    "what_it_sells": "טאבלטים, בידוריות, תחנות כוח ואביזרי סלולר",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "מקרן קול אלחוטי 2.1 ערוצים עם סאבוופר Sensor S20 1800W",
+      "שלט אוניברסלי למזגנים",
+      "גנרטור עם הנעת בנזין עוצמתי Champion 92001i-DF-EU – 2200W – אחריות לשנה ע”י היבואן הרשמי BDK"
+    ],
+    "notes": "חלק מהמוצרים לסיטונאים בלבד.",
+    "why": "רוב המוצרים לסיטונאים בלבד, לא ניתנים להזמנה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kupper",
+    "name": "Kupper",
+    "base_url": "https://kupper.co.il",
+    "site": "https://kupper.co.il",
+    "products": 109,
+    "priced_share": 1.0,
+    "what_it_sells": "תנורים, כיריים וקולטי אדים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מגירת חימום 15 ס\"מ דגם WD15 – עודפי יבוא",
+      "תנור KUPPER דגם 2515",
+      "קולט KUPPER דגם 630 FJ שחור (60 ס\"מ)"
+    ],
+    "notes": "",
+    "why": "קטלוג תצוגה, אין הזמנה באתר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "benda",
+    "name": "Benda",
+    "base_url": "https://www.benda.co.il",
+    "site": "https://www.benda.co.il",
+    "products": 7646,
+    "priced_share": 0.0,
+    "what_it_sells": "קטלוג יבואן: מסכים, אחסון, גיימינג ואביזרים",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "מסך גיימינג קעור 27 אינץ' דגם C27G42ZE מבית AOC",
+      "תושבת התקנה לקיר או למסד דגם 2K-0012 מבית ATEN",
+      "כיסוי ל-iPhone 18 Pro בצבע שקוף דגם MIRARING מבית Miracase"
+    ],
+    "notes": "",
+    "why": "קטלוג יבואן בלי מחירים; המכירה באתר bendastore.co.il"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "liebherr",
+    "name": "Liebherr",
+    "base_url": "https://liebherr.co.il",
+    "site": "https://liebherr.co.il",
+    "products": 95,
+    "priced_share": 0.0,
+    "what_it_sells": "מקררים ומקפיאים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר מקפיא ECBNei 9972",
+      "מקרר מקפיא CBNsda 5223",
+      "מקרר מקפיא ECBNe 8870"
+    ],
+    "notes": "כותרות הן קודי דגם.",
+    "why": "אתר יצרן, בלי מחירים ובלי הזמנה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "luxor",
+    "name": "לוקסור",
+    "base_url": "https://luxor.co.il",
+    "site": "https://luxor.co.il",
+    "products": 197,
+    "priced_share": 0.0,
+    "what_it_sells": "מקררים ומוצרי חשמל LUXOR ו-AIWA",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "שואב אבק AIWA 5 ב-1",
+      "מקרר יין 24 בקבוקים LUXOR JC-70",
+      "AHY-2750 AIR COOLER LUXOR"
+    ],
+    "notes": "",
+    "why": "קטלוג יבואן בלי מחירים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gastroline",
+    "name": "גסטרוליין",
+    "base_url": "https://www.gastroline.co.il",
+    "site": "https://www.gastroline.co.il",
+    "products": 1871,
+    "priced_share": 0.0,
+    "what_it_sells": "ציוד מטבח מקצועי",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "מכונת ברד עם מסך לד מואר, 3 מיכלים מבודדים",
+      "יחידת קירור מים חשמלית",
+      "משקולת למכונת שתייה CAPRI2M+CAPRI3M"
+    ],
+    "notes": "ציוד מסחרי.",
+    "why": "קטלוג בלי מחירים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kreizman",
+    "name": "קרייזמן מוצרי חשמל",
+    "base_url": "https://kreizman.co.il",
+    "site": "https://kreizman.co.il",
+    "products": 1,
+    "priced_share": 0.0,
+    "what_it_sells": "כיריים, תנורים ומקררים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "כיריים גז דגם KG 6236 Turbo קייזר Kaiser",
+      "כיריים גז דגם KG 9356 Turbo קייזר Kaiser",
+      "כיריים גז דגם KCG 4384 W קייזר Kaiser"
+    ],
+    "notes": "",
+    "why": "אין מחירים ב-API ואין כפתור הזמנה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "digitalhouse",
+    "name": "דיגיטל האוס",
+    "base_url": "https://digital-house.co.il",
+    "site": "https://digital-house.co.il",
+    "products": 4939,
+    "priced_share": 0.3,
+    "what_it_sells": "רכיבי מחשב וציוד רשת",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "ספק כוח Cooler Master Elite 1000W 80 PLUS Platinum Modular ATX3.1",
+      "זכרון לנייח Corsair Vengeance 16GB 1×16 DDR5 5600 CL40 Gray",
+      "כרטיס מסך INNO3D RTX 5060 Ti Twin X2 8GB GDDR7"
+    ],
+    "notes": "",
+    "why": "רוב המוצרים בלי מחיר ובלי הזמנה באתר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "agm",
+    "name": "א.ג מיכון",
+    "base_url": "https://www.ag-m.co.il",
+    "site": "https://www.ag-m.co.il",
+    "products": 1135,
+    "priced_share": 0.45,
+    "what_it_sells": "מדפסות ומכונות צילום משרדיות",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "מכונת צילום צבעונית A3 Xerox AltaLink C8235 זירוקס",
+      "מדפסת לייזר צבעונית A3 Xerox VersaLink C8000 זירוקס",
+      "מדפסת לייזר צבעונית Xerox C410 זירוקס"
+    ],
+    "notes": "",
+    "why": "יש מחירים חלקיים אך אין הזמנה באתר"
+  },
+  {
+    "platform": "ucp",
+    "key": "isfar",
+    "name": "ישפאר",
+    "endpoint": "https://isfar-catalog.myshopify.com/api/ucp/mcp",
+    "site": "https://www.isfar.co.il",
+    "products": null,
+    "priced_share": 0.16,
+    "what_it_sells": "יבואן סוני, פלייסטיישן, דרגון, אליקה ולנקו",
+    "categories": [
+      "tv_audio",
+      "gaming",
+      "appliances"
+    ],
+    "sample_titles": [
+      "אוזניות SONY בעיצוב רטרו בהשראת אוזניות ה-MDR-3RS Walkman",
+      "אוזניות SONY חוטיות בעיצוב רטרו בהשראת אוזניות ה-Walkman גרסת MDR-3RSI Stranger Things Limited Edition",
+      "אוזניות דינמיות IN EAR WI-C100"
+    ],
+    "notes": "רוב המוצרים ללא מחיר.",
+    "why": "קטלוג יבואן: לטלוויזיות אין מחיר"
+  }
+]

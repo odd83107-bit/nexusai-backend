@@ -33,7 +33,7 @@ _UNIT_ALIASES = {
 _TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05}
 # How people type it -> how stores write it.
 _QUERY_REWRITES = [
-    (r"אל[ -]?ג.?י(?![א-ת])", "lg"), (r"דה[ -]לונגי", "דלונגי"), (r"אייר ?פרייר|air ?fryer", "טיגון ללא שמן"),
+    (r"אל[ -]?ג.?י(?![א-ת])", "lg"), (r"דה[ -]לונגי", "דלונגי"), (r"אייר ?פרייר|air ?fryer", "סיר ללא שמן"),
     (r"washing machine", "מכונת כביסה"), (r"refrigerator|fridge", "מקרר"), (r"dishwasher", "מדיח כלים"),
     (r"vacuum( cleaner)?", "שואב אבק"), (r"air ?conditioner", "מזגן"), (r"microwave", "מיקרוגל"),
     (r"(?<![a-z])(oven)(?![a-z])", "תנור"), (r"freezer", "מקפיא"), (r"(?<![a-z])dryer(?![a-z])", "מייבש כביסה"),

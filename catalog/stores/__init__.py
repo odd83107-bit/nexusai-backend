@@ -1,6 +1,57 @@
+"""Which stores are crawled, per vertical. A store is only ever searched for its own verticals.
+
+Custom crawlers are listed by hand below. Stores on a known platform (WooCommerce Store API, Shopify UCP)
+come from the `discovered*.json` files written by the discovery sessions; only keys listed in `enabled.txt`
+are active, so the catalogue grows in steps the server's memory can take.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+
 from . import brimag, bug, citydeal, dynamica, electricshop, lastprice, ucp, woocommerce
 
-# vertical -> crawlers. A store is only ever searched for its own verticals.
-STORES_BY_VERTICAL = {
+_HERE = os.path.dirname(__file__)
+# file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
+_FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "fashion", "discovered-sports.json": "sports"}
+
+STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug, lastprice, citydeal, brimag, dynamica, electricshop],
 }
+
+
+def _enabled() -> set[str]:
+    try:
+        with open(os.path.join(_HERE, "enabled.txt"), encoding="utf-8") as fh:
+            return {line.strip() for line in fh if line.strip() and not line.startswith("#")}
+    except OSError:
+        return set()
+
+
+def _load_discovered() -> None:
+    enabled = _enabled()
+    taken = {s.KEY for stores in STORES_BY_VERTICAL.values() for s in stores}
+    for path in sorted(glob.glob(os.path.join(_HERE, "discovered*.json"))):
+        default_vertical = _FILE_VERTICAL.get(os.path.basename(path), "electronics")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                entries = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for e in entries:
+            key = e.get("key")
+            if not key or key not in enabled or key in taken:
+                continue
+            vertical = e.get("vertical") or default_vertical
+            if e.get("platform") == "woocommerce" and e.get("base_url"):
+                store = woocommerce.WooStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
+            elif e.get("platform") == "ucp" and e.get("endpoint"):
+                store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
+            else:
+                continue
+            taken.add(key)
+            STORES_BY_VERTICAL.setdefault(vertical, []).append(store)
+
+
+_load_discovered()

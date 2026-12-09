@@ -1,0 +1,2507 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "syncopeaudio",
+    "name": "סינקופה אודיו לרכב",
+    "base_url": "https://syncopeaudio.co.il",
+    "site": "https://syncopeaudio.co.il",
+    "products": 35685,
+    "priced_share": 0.95,
+    "what_it_sells": "מולטימדיה, שמע ואביזרים לרכב",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "סכמת קונקטור (צמה) מקורי ליונדאי וקיה",
+      "הסבר צמת חיבורים לרכבי מרצדס, BMW ואאודי מה כוללת הצמה ואיך מחברים אותה?",
+      "מגבים לרכב LAND ROVER Defender 1989-2016 | 14+14 אינץ׳"
+    ],
+    "notes": "רוב הקטלוג אביזרי רכב לפי דגם (צמות חיבור, מגבים); מחיר חציוני נמוך."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soundcheck",
+    "name": "סאונד-צ'ק",
+    "base_url": "https://www.sound-check.co.il",
+    "site": "https://www.sound-check.co.il",
+    "products": 33792,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, הגברה, רמקולים ומיקרופונים",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "ערכת אורגנית 54 קלידים עם סטנד X ואוזניות – 300 צלילים, 50 שירים ושני מצבי לימוד",
+      "כסא לפסנתר עם משענת Tokai PB WH-BACK REST-11 לבן מט – גובה מתכוונן 49–58 ס״מ",
+      "סקסופון טנור Legrand Basic Tenor – גוף פליז בלכה זהב, מנחת אגודל ממתכת וחריטה"
+    ],
+    "notes": "חנות כלי נגינה; רק ההגברה והאודיו רלוונטיים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "orielcar",
+    "name": "אוריאל מערכות",
+    "base_url": "https://orielcarsystems.com",
+    "site": "https://orielcarsystems.com",
+    "products": 22464,
+    "priced_share": 1.0,
+    "what_it_sells": "מערכות מולטימדיה ואביזרים לרכב",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "מערכת מולטימדיה לטויוטה פריוס 2015 – שחור",
+      "מערכת מולטימדיה לטויוטה פריוס 2012 – שחור",
+      "מערכת מולטימדיה לטויוטה פריוס 2013 – שחור"
+    ],
+    "notes": "מוצרים מוכפלים לפי דגם רכב."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "polack",
+    "name": "פולק כלי עבודה",
+    "base_url": "https://polack.co.il",
+    "site": "https://polack.co.il",
+    "products": 19995,
+    "priced_share": 0.99,
+    "what_it_sells": "כלי עבודה חשמליים, גינון, גנרטורים ותחנות כוח",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "מלחם חשמלי 90w כולל מעמד",
+      "רתכת אלקטרונית מיני 200A חד פאזי Inverter לאלקטרודה 2.5-3.25 מ\"מ",
+      "סוללה STIHL AP 36v 9Ah לכלי גינון נטענים STIHL 36v"
+    ],
+    "notes": "דף הבית מוגן ב-Cloudflare challenge אך ה-API ענה רגיל; ייתכן שיחסום שרתים בחו\"ל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "liorelectric",
+    "name": "ליאור מוצרי חשמל",
+    "base_url": "https://www.lior-electric.co.il",
+    "site": "https://www.lior-electric.co.il",
+    "products": 17484,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל גדולים וקטנים, טלוויזיות, סלולר ומחשבים",
+    "categories": [
+      "appliances",
+      "tv_audio",
+      "phones",
+      "computers",
+      "climate"
+    ],
+    "sample_titles": [
+      "מייבש כביסה 8 ק”ג עם משאבת חום JVC WG-NLDD08W6S בצבע לבן",
+      "גריל גז Napoleon נפוליאון דגם – ROGUE PRO-S PHANTOM 425 עם כירת צד אינפרא אדום ומבער אחורי",
+      "גריל גז Napoleon נפוליאון דגם – ROGUE 365 IL שחור (דור 2)"
+    ],
+    "notes": "רשת ארצית גדולה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shazar",
+    "name": "שזר",
+    "base_url": "https://www.shazartech.co.il",
+    "site": "https://www.shazartech.co.il",
+    "products": 16287,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי חשמל, תאורה, כלי עבודה, בית חכם ומולטימדיה",
+    "categories": [
+      "lighting_tools",
+      "smart_home",
+      "tv_audio",
+      "computers"
+    ],
+    "sample_titles": [
+      "מלחם עט נטען OMEGA 8W",
+      "שקע כח 2 מקום + מטען 2xT\\C 15W תואם גוויס OMEGA",
+      "מטען 1 מקום 1xT\\A + 2xT\\C PD20W תואם גוויס OMEGA"
+    ],
+    "notes": "דף הבית מוגן ב-Cloudflare challenge אך ה-API ענה רגיל; ייתכן שיחסום שרתים בחו\"ל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "directb2b",
+    "name": "DirectB2B",
+    "base_url": "https://directb2b.co.il",
+    "site": "https://directb2b.co.il",
+    "products": 11863,
+    "priced_share": 0.64,
+    "what_it_sells": "ציוד היקפי ואביזרי מחשב",
+    "categories": [
+      "computers",
+      "gaming",
+      "office"
+    ],
+    "sample_titles": [
+      "אוזניות גיימינג HyperX Cloud Stinger 3",
+      "מקלדת מיני קומפקטית Delux K310U עם חיבור USB ו-USB-C – אנגלית בלבד, לבן",
+      "עכבר אלחוטי ארגונומי לימניים ולשמאליים – Targus ErgoFlip EcoSmart AMB586GL"
+    ],
+    "notes": "אתר B2B; כשליש מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "officedist",
+    "name": "פריוריטי מחשבים",
+    "base_url": "https://officedist.co.il",
+    "site": "https://officedist.co.il",
+    "products": 10679,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים, רכיבים וחלקי חילוף",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "מחשב All-in-One Lenovo IdeaCentre AIO 27IRH9 | 27\" | i5-13420H | 16GB RAM | 1TB SSD | ללא מערכת הפעלה | אפור | F0HM0099IV",
+      "מאוורר למעבד למחשב נייד לנובו Lenovo Legion Y530-15ICH 81FV 81GT – מאוורר CPU בלבד, ללא גוף קירור – מק\"ט 5F10R44728 במתח DC5V",
+      "מאוורר למעבד למחשב נייד לנובו Lenovo Legion Pro 5 16IRX8 16ARX8 מדגמי 2023 – מאוורר CPU בלבד, ללא גוף קירור – דגם FQK8 DFSCL12E06486Y במתח DC12V"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "petcom",
+    "name": "פטקום אלקטריק אילת",
+    "base_url": "https://www.petcom.co.il",
+    "site": "https://www.petcom.co.il",
+    "products": 10352,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, מוצרי אפל, סלולר ואביזרים",
+    "categories": [
+      "appliances",
+      "phones",
+      "tv_audio",
+      "computers"
+    ],
+    "sample_titles": [
+      "שירותים רובוטיים לחתולים Litter-Robot 4 בצבע לבן",
+      "מקרר 4 דלתות 601 ליטר Blomberg KQD8301DX בצבע נירוסטה מושחרת",
+      "מקרר מקפיא תחתון 355 ליטר Blomberg KND2409DX בצבע נירוסטה מושחרת"
+    ],
+    "notes": "חנות באילת - לוודא אם המחירים כוללים מע\"מ לפני השוואה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "katom",
+    "name": "כתום",
+    "base_url": "https://katom.shop",
+    "site": "https://katom.shop",
+    "products": 7748,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד גיימינג, סימולטורים וציוד היקפי",
+    "categories": [
+      "gaming",
+      "computers"
+    ],
+    "sample_titles": [
+      "מקלדת מכנית אלחוטית דקה Keychron K3 Ultra 8K HS BNS-B",
+      "מקלדת מכנית אלחוטית Keychron K2 Ultra 8K HS A RS-B",
+      "מקלדת מכנית אלחוטית Keychron K10 Ultra 8K HS BRS-B"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "itechstore",
+    "name": "הייטקסטור iTechStore",
+    "base_url": "https://www.itech-store.co.il",
+    "site": "https://www.itech-store.co.il",
+    "products": 7483,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות, סלולר, גאדג'טים ומוצרי טיפוח",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "appliances"
+    ],
+    "sample_titles": [
+      "Apple iPhone 12 Mini 256GB מתצוגה",
+      "אביזר החלקה למייבש שיער Laifen SE Smooth Nozzle בצבע אפור כהה",
+      "אוזניות Bluetooth במהדורה מיוחדת Xiaomi Buds 3 Star Wars Edition"
+    ],
+    "notes": "כולל מכשירים מתצוגה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "printerdeal",
+    "name": "פרינטר דיל",
+    "base_url": "https://www.printerdeal.co.il",
+    "site": "https://www.printerdeal.co.il",
+    "products": 7202,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, סורקים, מחשבים ניידים ואוזניות למוקדים",
+    "categories": [
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "אוזניות USB Mairdi MRD-891DUC",
+      "כבל הדרכה Mairdi MRD-QD008",
+      "אוזניות Bluetooth Mairdi MRD-891BT"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yaridbeitar",
+    "name": "יריד ביתר",
+    "base_url": "https://yarid-b.co.il",
+    "site": "https://yarid-b.co.il",
+    "products": 6429,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, תנורים ומוצרי חשמל למטבח ולבית",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "תנור משולב כיריים גז 53 ליטר 4 מבערים 57 ס\"מ Electra EL5700WL – לבן",
+      "מקפיא 5 מגירות 168 ליטר נטו Electra EL195N – נירוסטה",
+      "מיקרוגל בנוי 20 ליטר עם גריל Electra AG820BS9 – שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "labama",
+    "name": "לבמה",
+    "base_url": "https://la-bama.co.il",
+    "site": "https://la-bama.co.il",
+    "products": 6168,
+    "priced_share": 0.67,
+    "what_it_sells": "הגברה, כלי נגינה וכבלי אודיו",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "מתאם כבל רשת לXLR נקבה ABC CABLES",
+      "כבל מידי אורך 5מ’ ABC ACBLES",
+      "אוזניות מוניטור מקצועיות BEYERDYNAMIC ON-EAR 45Ohm"
+    ],
+    "notes": "חנות כלי נגינה; כשליש מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sitonai",
+    "name": "הסיטונאי",
+    "base_url": "https://sitonai.co.il",
+    "site": "https://sitonai.co.il",
+    "products": 5135,
+    "priced_share": 1.0,
+    "what_it_sells": "טלוויזיות ומוצרי חשמל גדולים",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "טלוויזיה ‏98 אינץ' ⁦TCL 98C8L⁩",
+      "טלוויזיה ‏98 אינץ' ⁦TCL 98C7L⁩",
+      "טלוויזיה ‏55 אינץ' ⁦TCL 55C7L⁩"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hashmal100",
+    "name": "100-100 מבית 100% חשמל",
+    "base_url": "https://100-100.co.il",
+    "site": "https://100-100.co.il",
+    "products": 5116,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, טלוויזיות, חימום ומיזוג",
+    "categories": [
+      "appliances",
+      "tv_audio",
+      "climate"
+    ],
+    "sample_titles": [
+      "מקרן קול עם סאבוופר אלחוטי JBL CINEMA SB580MK2 ‏Dolby Atmos ‏440W",
+      "קמין חימום חשמלי דקורטיבי ריידיאנט Eco Euro 2000W אקו יורו ECH-2001",
+      "קיט חיבור למקרר ומקפיא BESPOKE דלת אחת (רוחב משולב 1.20 מ׳) Samsung סמסונג דגם RA-C07KAAGG"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ezone",
+    "name": "Ezone מוצרי חשמל",
+    "base_url": "https://www.e-zone.co.il",
+    "site": "https://www.e-zone.co.il",
+    "products": 5050,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל למטבח ולבית, טלוויזיות",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "כיריים גז 5 להבות 70 ס”מ LE IMPERIAL דגם IM7040",
+      "טלוויזיה Xiaomi TV S Mini 98 L98MC-SME שיאומי",
+      "מגהץ קיטור ידני Rotafly P7 דרימי DREAME"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "erlich",
+    "name": "ארליך מרכז הצילום",
+    "base_url": "https://www.erlich.co.il",
+    "site": "https://www.erlich.co.il",
+    "products": 4989,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות, עדשות, גימבלים ואביזרי צילום",
+    "categories": [
+      "cameras",
+      "phones"
+    ],
+    "sample_titles": [
+      "גימבל מייצב לסמארטפון DJI OSMO Mobile 8 Dvice Only",
+      "מקל תאורה מתנפחת RGB בהספק 30W ‏Ulanzi LA30 Air Tube L218",
+      "חצובה שולחנית נפתחת למקל סלפי מיני לצילום מלמעלה Ulanzi TT86 S089"
+    ],
+    "notes": "כולל מוצרי יד שנייה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "osher4u",
+    "name": "אושר מחשבים וסלולר",
+    "base_url": "https://osher4u.co.il",
+    "site": "https://osher4u.co.il",
+    "products": 4914,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, מסכים, סוללות וציוד היקפי",
+    "categories": [
+      "computers",
+      "phones",
+      "gaming"
+    ],
+    "sample_titles": [
+      "רמקולים למחשב HP DHS-2111 סטריאו 6W חיבור USB ו-AUX שחור",
+      "ראש דיו מקורי HP 937e EvoMore כחול (ציאן) – תפוקה גבוהה עד 1,650 דף (4S6W6NE)",
+      "מסך מחשב ארגונומי Acer Vero CB272 P6 בגודל 27 אינץ' | Full HD IPS | ‏144Hz | ‏1ms | מעמד מלא | רמקולים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "campus1",
+    "name": "קמפוס ציוד משרדי",
+    "base_url": "https://campus1.co.il",
+    "site": "https://campus1.co.il",
+    "products": 4394,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, דיו, אחסון וציוד משרדי",
+    "categories": [
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "מדפסת הזרקת דיו WorkForce WF-100W",
+      "מדפסת משולבת Epson EcoTank L5396",
+      "מדפסת משולבת EcoTank L6390 EPSON"
+    ],
+    "notes": "ל-22% מהדגימה אין תמונה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "com4tech",
+    "name": "Com4Tech",
+    "base_url": "https://www.com4tech.co.il",
+    "site": "https://www.com4tech.co.il",
+    "products": 4228,
+    "priced_share": 0.94,
+    "what_it_sells": "מצלמות אבטחה, אינטרקום ואזעקות",
+    "categories": [
+      "smart_home"
+    ],
+    "sample_titles": [
+      "מסך אינטרקום IP 10.1 אינץ’ Android 14 Wi-Fi 6 Hikvision DS-KH9570-WTE1",
+      "מצלמת כיפה IP 16MP Hikvision DS-2CD37167G3T-LIZSUY",
+      "מצלמת צינור 4MP לתנאי חוץ מסדרת EasyBasic-IR Uniview IPC2124LB-ADF28KM-H"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gadgetteam",
+    "name": "גאדג'ט טים",
+    "base_url": "https://gadget-team.co.il",
+    "site": "https://gadget-team.co.il",
+    "products": 3735,
+    "priced_share": 1.0,
+    "what_it_sells": "טלפונים, אביזרי סלולר ואוזניות",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות חוט טייפ סי TYPE-C EAR PODS 9PRO",
+      "מטען עוצמתי 100W עם כבל טייפ סי TYPE-C מתאים גם למחשב נייד",
+      "מחשב נייד Dell NoteBook | Core i5-1334U | 512GB SSD | 16GB RAM | 15.6\" FHD | TOUCHSCREEN | Win11 | CARBON BLACK | 3Y Warranty"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soferavi",
+    "name": "אבי סופר",
+    "base_url": "https://www.soferavi.co.il",
+    "site": "https://www.soferavi.co.il",
+    "products": 3698,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, מוצרי חשמל גדולים וקטנים",
+    "categories": [
+      "appliances",
+      "tv_audio",
+      "climate"
+    ],
+    "sample_titles": [
+      "שואב ספות BISSELL ביסל SPOTCLEAN MINI 4149N",
+      "מקפיא שוכב FAYNAMELI פאיינמלי RF-549PCPF",
+      "מקפיא ויטרינה FAYNAMELI פאיינמלי RF-302PFPG"
+    ],
+    "notes": "רשת ארצית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "touchstore",
+    "name": "טאצ' סטור Touch Store",
+    "base_url": "https://www.touchstore.co.il",
+    "site": "https://www.touchstore.co.il",
+    "products": 3480,
+    "priced_share": 1.0,
+    "what_it_sells": "סלולר, אוזניות, גיימינג וקונסולות",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "gaming",
+      "computers"
+    ],
+    "sample_titles": [
+      "ערכת אביזרים והגנה עבור Nintendo Switch 2",
+      "רדיו נייד אנלוגי Philips TAR2509 עם FM ו- AM",
+      "נגן דיסקים נייד Blaupunkt BP-4050 עם רדיו, Bluetooth ו- USB"
+    ],
+    "notes": "הקטלוג כולל גם שירותי תיקון - לסנן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "electroclick",
+    "name": "אלקטרו קליק",
+    "base_url": "https://electroclick.co.il",
+    "site": "https://electroclick.co.il",
+    "products": 3048,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, תנורים ומוצרי חשמל גדולים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר סיגרים תעשייתי ענק 1100 סיגרים FAYNAMELI RF-130CIGAR",
+      "מקרר ויטרינה דלת שקופה תעשייתי גדול 620 ליטר FAYNAMELI RF-630PS",
+      "מקרר/מקפיא דלפקי כפול נירוסטה FAYNAMELI RF-48FR"
+    ],
+    "notes": "כולל גם ציוד קירור תעשייתי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bestec",
+    "name": "בסטק Bestec",
+    "base_url": "https://bestec.co.il",
+    "site": "https://bestec.co.il",
+    "products": 2650,
+    "priced_share": 1.0,
+    "what_it_sells": "אייפונים ומחשבים מחודשים, אביזרי חיות מחמד",
+    "categories": [
+      "phones",
+      "computers",
+      "other"
+    ],
+    "sample_titles": [
+      "מגבונים לחים בצורת אצבעונים לניקוי עיניים לכלב ולחתול – 100 יחידות מבית MyPetAmor",
+      "מזרקת מים מנירוסטה לחתול ולכלב 3.2 ליטר דגם Charlie מבית MyPetAmor – שחור",
+      "מזרקת מים אלחוטית נטענת לחתול ולכלב 3 ליטר דגם Luca מבית MyPetAmor – שחור"
+    ],
+    "notes": "חלק גדול מהקטלוג מוצרים לחיות מחמד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "simphone",
+    "name": "סימפון סלולר",
+    "base_url": "https://simphone.co.il",
+    "site": "https://simphone.co.il",
+    "products": 2536,
+    "priced_share": 0.9,
+    "what_it_sells": "טלפונים ואביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "כיסוי פוליו TechWoven עם מעמד לאייפון דואו iPhone Duo – טאופ",
+      "כיסוי OtterBox Symmetry Google Pixel 10 Pro XL שקוף",
+      "מעמד טעינה אלחוטי 3 ב-1 OtterBox 3-in-1 Charging Stand for MagSafe – שחור"
+    ],
+    "notes": "הקטלוג כולל שירותי תיקון - לסנן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "guycomputers",
+    "name": "ג.א.י מחשבים",
+    "base_url": "https://guycomputers.co.il",
+    "site": "https://guycomputers.co.il",
+    "products": 2154,
+    "priced_share": 0.81,
+    "what_it_sells": "מחשבים ניידים, רכיבים וחומרה",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "כרטיס מסך INNO3D RTX 5060 Ti Twin X2 16GB GDDR7",
+      "כרטיס מסך Palit RTX 5060 Infinity 2 OC V1 8GB GDDR7",
+      "זכרון לנייח Corsair Vengeance 16GB 1×16 DDR5 5600 CL40 White"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cfix",
+    "name": "Cfix",
+    "base_url": "https://shop.cfix.co.il",
+    "site": "https://shop.cfix.co.il",
+    "products": 2128,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, ציוד רשת, קונסולות ומשחקים",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "כרטיס מסך INNO3D GeForce RTX 5060 Ti 16GB TWIN X2 GDDR7",
+      "Teenage Mutant Ninja Turtles: Splintered Fate – Legendary Edition ל־Nintendo Switch 2",
+      "Minecraft Dungeons II Deluxe Edition ל-PS5"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "asec",
+    "name": "א.ש מערכות אבטחה",
+    "base_url": "https://asec.co.il",
+    "site": "https://asec.co.il",
+    "products": 2026,
+    "priced_share": 0.76,
+    "what_it_sells": "מצלמות אבטחה, אזעקות ורמקולים",
+    "categories": [
+      "smart_home",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "סטנד אוניברסלי לרמקולים עד 50 ק\"ג ITC TS-01C",
+      "רמקול תקרתי מוסיקלי 50W 6.5\" גריל מגנטי ללא מסגרת ITC TS-206M",
+      "רמקול בוקסה מקצועי 300W וופר 10\" שחור ITC TS-610"
+    ],
+    "notes": "כרבע מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hashmalprice",
+    "name": "חשמל במחירים",
+    "base_url": "https://hashmal-price.co.il",
+    "site": "https://hashmal-price.co.il",
+    "products": 1963,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, חימום וריהוט",
+    "categories": [
+      "appliances",
+      "climate",
+      "other"
+    ],
+    "sample_titles": [
+      "ספה 120 ס\"מ נפתחת למיטה מרופדת בד קורדרוי דגם נינט 120",
+      "זוג כיסאות לפינת אוכל מרופדים בד רחיץ עם רגלי ברזל בגימור אגוז דגם שי",
+      "זוג כיסאות לפינת אוכל מרופדים בד רחיץ גוון קפוצ'ינו עם רגלי ברזל בגימור מוקה דגם שון"
+    ],
+    "notes": "חלק ניכר מהקטלוג רהיטים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tiamor",
+    "name": "טי.אם.מור מחשבים",
+    "base_url": "https://tiamor.co.il",
+    "site": "https://tiamor.co.il",
+    "products": 1746,
+    "priced_share": 0.97,
+    "what_it_sells": "מחשבים חדשים ומחודשים, ציוד רשת",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "קונסולת Xbox One S לבנה מחודשת עם שלט משחק",
+      "מחשב נייד מחודש HP ZBook Firefly 14 G8 14″ / i7-1165G7 / 16GB / 256GB SSD / NVIDIA T500 4GB / Windows 11 Pro",
+      "מתאם USB אלחוטי Cudy WU900 AX900 Wi-Fi 6"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "techzone",
+    "name": "TechZone",
+    "base_url": "https://techzone.co.il",
+    "site": "https://techzone.co.il",
+    "products": 1721,
+    "priced_share": 0.94,
+    "what_it_sells": "מוצרי חשמל קטנים למטבח ולבית",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מפיץ ריח Moodo נטען",
+      "קומקום איכותי BT-2218A",
+      "מכונת גילוח מקצועית BT-8000X8000"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tnage",
+    "name": "העידן החדש",
+    "base_url": "https://tnage.co.il",
+    "site": "https://tnage.co.il",
+    "products": 1710,
+    "priced_share": 0.92,
+    "what_it_sells": "מחשבים ניידים ונייחים, מחשבי גיימינג",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "מחשב נייח MINISFORUM MS-S1 MAX 395 – 128GB Max AI Compute Edition",
+      "מחשב נייח TNAGEAMD203 AI 3 מבוסס מעבד Ryzen 9 9950X3D זכרון 64GB, אחסון 1TB NVMe כרטיס מסך כפול NVIDIA RTX PRO 4500 Blackwell 32GB",
+      "כרטיס מסך Lenovo NVIDIA RTX PRO 4500 Blackwell 32GB DP*4 GDDR7 4X61T95637"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "piitel",
+    "name": "פייטל",
+    "base_url": "https://piitel.co.il",
+    "site": "https://piitel.co.il",
+    "products": 1427,
+    "priced_share": 1.0,
+    "what_it_sells": "רכיבי אלקטרוניקה למייקרים: רספברי פיי, ארדואינו, חיישנים",
+    "categories": [
+      "computers",
+      "smart_home",
+      "other"
+    ],
+    "sample_titles": [
+      "Arducam OV9281 1MP Monochrome Global Shutter Camera Module, M12 Mount, for Raspberry Pi 5/4/3B+/3",
+      "Seeed Studio 7.5″ Monochrome ePaper Display – 800×480, SPI, UC8179",
+      "Seeed Studio Grove Shield for Raspberry Pi Pico V1.0 – 10 Grove Ports"
+    ],
+    "notes": "חלק מהכותרות באנגלית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mkelectronics",
+    "name": "אמ קי אלקטרוניקס",
+    "base_url": "https://mkelectronics.co.il",
+    "site": "https://mkelectronics.co.il",
+    "products": 1425,
+    "priced_share": 0.54,
+    "what_it_sells": "רכיבי מחשב וציוד רשת",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "ספק כוח Cooler Master Elite 1000W 80 PLUS Platinum Modular ATX3.1",
+      "כרטיס מסך INNO3D RTX 5060 Ti Twin X2 8GB GDDR7",
+      "סט גיימינג ONIKUMA TZ5008 Keyboard Mouse Matt Headphones Stand"
+    ],
+    "notes": "כמחצית מהמוצרים ללא מחיר; קטלוג מפיץ זהה לזה של ADA Club ו-Turbo PC."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "autopower",
+    "name": "Auto Power",
+    "base_url": "https://autopower.co.il",
+    "site": "https://autopower.co.il",
+    "products": 1425,
+    "priced_share": 1.0,
+    "what_it_sells": "מולטימדיה, שמע ומצלמות דרך לרכב",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "מגבר 4 ערוצים קומפקטי לרכב Kicker VXA300.4 בהספק 350W Class D",
+      "מצלמת דרך כפולה לרכב CYRUX DY-701 2K עם צפייה מרחוק בזמן אמת וממשק בעברית מלאה כולל התקנה",
+      "רמקול נייד אלחוטי פרימיום Morel Biggie | צליל Hi-Fi עוצמתי, DSP מתקדם ועד 20 שעות נגינה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pastel",
+    "name": "פסטל ציוד משרדי",
+    "base_url": "https://www.pastel.co.il",
+    "site": "https://www.pastel.co.il",
+    "products": 1425,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד משרדי, מגרסות וריהוט משרדי",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "תיקיה סופרפייל 3 קומות",
+      "כוננית דלת 40",
+      "ארון 3 דלתות + 5 מגרות"
+    ],
+    "notes": "בעיקר ציוד משרדי כללי; האלקטרוניקה חלק קטן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ocpc",
+    "name": "OCPC",
+    "base_url": "https://www.ocpc.co.il",
+    "site": "https://www.ocpc.co.il",
+    "products": 1422,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים, מחשבים מורכבים ורכיבים",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "מחשב נייד Lenovo IdeaPad Slim 5 Ultra 14IWC11 Core 7 350 | 16GB | 512GB | 83YV008GIV",
+      "מחשב נייד Lenovo IdeaPad Slim 3 15IWC11 Core 5 320 | 8GB | 512GB | 83RR0127IV",
+      "מחשב נייד Lenovo Legion 9 18IAX10 Ultra 9 290HX Plus | 48GB | 2TB | 83EY009QIV"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "copysahar",
+    "name": "CS אלקטרוניקה",
+    "base_url": "https://copysahar.co.il",
+    "site": "https://copysahar.co.il",
+    "products": 1410,
+    "priced_share": 0.71,
+    "what_it_sells": "מתקני תלייה לטלוויזיה ומסכים מקצועיים",
+    "categories": [
+      "tv_audio",
+      "office"
+    ],
+    "sample_titles": [
+      "מתקן תקרה לטלוויזיה 37-80 אינץ' PLB-CE1046-02 – עד 50 ק\"ג",
+      "מסך שילוט דיגיטלי 98 אינץ' MAXHUB ND98CMB – 4K, 500 ניט, 24/7",
+      "מסך שילוט דיגיטלי 55 אינץ' MAXHUB ND55CMB – 4K, 500 ניט, 24/7"
+    ],
+    "notes": "כ-30% מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "superhashmal",
+    "name": "סופר חשמל",
+    "base_url": "https://superhashmal.co.il",
+    "site": "https://superhashmal.co.il",
+    "products": 1263,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, תנורים ומוצרי חשמל למטבח",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר 120 ס”מ מקפיא תחתון 660 ליטר NoFrost נירוסטה שחורה תוצרת LIEBHERR דגם CBNBDA 5223 BioFresh 120",
+      "מקרר 60 ס”מ 2 מטר גובה NoFrost נירוסטה פנים וחוץ טריקה שקטה מקפיא גמיש תוצרת LIEBHERR דגם CBNsda 575i Prime BioFresh",
+      "כיריים אינדוקציה 94 ס”מ FULL FLEX משטח גמיש מלא M Sense ready התקנה שטוחה תוצרת Miele דגם KM 8695 FL MattFinish"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bendastore",
+    "name": "Benda Store",
+    "base_url": "https://www.bendastore.co.il",
+    "site": "https://www.bendastore.co.il",
+    "products": 1245,
+    "priced_share": 1.0,
+    "what_it_sells": "גיימינג, מסכים, מיקרופונים ותחנות כוח",
+    "categories": [
+      "gaming",
+      "computers",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מיקרופון דינמי SHURE SM7B מבית SHURE",
+      "תחנת כוח APEX 300 + סוללת הרחבה B300K + שני פאנלים סולאריים PV200",
+      "מקלדת גיימינג מכנית אלחוטית דגם VANGUARD 96 Wireless מבית Corsair"
+    ],
+    "notes": "החנות הרשמית של בנדה; באתר benda.co.il עצמו אין מחירים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ycp",
+    "name": "YCP",
+    "base_url": "https://ycp.co.il",
+    "site": "https://ycp.co.il",
+    "products": 1216,
+    "priced_share": 0.98,
+    "what_it_sells": "קולנוע ביתי, רמקולים, רסיברים ומתקני טלוויזיה",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "רסיבר קולנוע ביתי 7.2 Yamaha RX500A",
+      "כבל HDMI 2.1 אופטי AOC 8K עם ראש נתיק",
+      "פטיפון עם הקלטה ל-USB ‏Denon DP-450USB"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "neshermobile",
+    "name": "נשר אביזרי סלולר",
+    "base_url": "https://neshermobile.co.il",
+    "site": "https://neshermobile.co.il",
+    "products": 1177,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי סלולר ואביזרי רכב",
+    "categories": [
+      "phones",
+      "other"
+    ],
+    "sample_titles": [
+      "דונגל Ai Box מבית Tbox דגם ARCTIC ארקטיק עם קירור אקטיבי",
+      "מתאם Ai Box מבית Tbox דגם Ultra3 BY96IU חוטי ואלחוטי",
+      "מצלמת דרך כפולה לרכב עם WiFi והקלטה באיכות 4K דגם one2out"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "fuse",
+    "name": "Fuse Stereo",
+    "base_url": "https://fuse.co.il",
+    "site": "https://fuse.co.il",
+    "products": 1174,
+    "priced_share": 0.99,
+    "what_it_sells": "רמקולים, רסיברים ומערכות שמע",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "MusicCast WX-021 – Yamaha | רמקול מוגבר אלחוטי חכם",
+      "MA710 – JBL | רסיבר קולנוע ביתי 7.2",
+      "Q11 Meta – KEF | רמקולים רצפתיים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "colorsil",
+    "name": "קולורס",
+    "base_url": "https://www.colors-il.com",
+    "site": "https://www.colors-il.com",
+    "products": 1155,
+    "priced_share": 0.99,
+    "what_it_sells": "דיו, טונרים, מדפסות מדבקות ומתאמי מתח",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "מתאם מתח Uprite ZL-A024W1801500-EU משומש ומחודש — 27W",
+      "מתאם מתח Nokia PA1210EU משומש ומחודש — 12W",
+      "מתאם מתח HP TPN-DA16 משומש ומחודש — 45W"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tpc",
+    "name": "Turbo PC",
+    "base_url": "https://tpc.co.il",
+    "site": "https://tpc.co.il",
+    "products": 1121,
+    "priced_share": 1.0,
+    "what_it_sells": "רכיבי מחשב ואביזרים למחשבים ניידים",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "זיכרון לנייח Corsair Vengeance RGB 64GB 2X32 DDR5 6000Mhz C40 AMD",
+      "זיכרון לנייח Corsair Vengeance 16GB 1×16 DDR5 5600 CL40 Gray",
+      "לוח אם Gigabyte B850 AORUS ELITE P ICE AM5 DDR5 WiFi 7 ATX"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shishar",
+    "name": "שישר טכנולוגיות",
+    "base_url": "https://shishar.co.il",
+    "site": "https://shishar.co.il",
+    "products": 1064,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, טונרים, ציוד מחשוב ותקשורת",
+    "categories": [
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "מתקן תלייה צמוד קיר למסכים בגודל 37 עד 86 אינטש Gold Touch AR-WF46",
+      "מתקן תלייה צמוד קיר עם הטיה למסכים בגודל 37 עד 86 אינץ' Gold Touch AR-WF75",
+      "מתג תעשייתי CUDY IG1008 8-Port Gigabit Industrial IG1008"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cheaphone",
+    "name": "צ'יפון",
+    "base_url": "https://www.cheaphone.co.il",
+    "site": "https://www.cheaphone.co.il",
+    "products": 1031,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי סלולר ואביזרים לאופניים וקורקינטים חשמליים",
+    "categories": [
+      "phones",
+      "other"
+    ],
+    "sample_titles": [
+      "מטען לאופניים חשמליים 48v 5a – סופר מהיר",
+      "פנס 16 לדים מלבן 12V-60V + תושבת התקנה",
+      "תיק לסבל אופניים 62L /80L – תיק משלוחים למזון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kevaonline",
+    "name": "קבע אונליין",
+    "base_url": "https://kevaonline.co.il",
+    "site": "https://kevaonline.co.il",
+    "products": 968,
+    "priced_share": 1.0,
+    "what_it_sells": "סלולר ומוצרי חשמל בהוראת קבע",
+    "categories": [
+      "phones",
+      "appliances"
+    ],
+    "sample_titles": [
+      "Samsung Galaxy S26 Ultra",
+      "Samsung Galaxy S26",
+      "Apple iPhone 18 Pro"
+    ],
+    "notes": "מכירה בהוראת קבע - לוודא שהמחיר המוצג הוא המחיר המלא."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "orsale",
+    "name": "אורסייל",
+    "base_url": "https://orsale.co.il",
+    "site": "https://orsale.co.il",
+    "products": 912,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל קטנים לבית ולמטבח",
+    "categories": [
+      "appliances",
+      "climate"
+    ],
+    "sample_titles": [
+      "מצנם 2 פרוסות דיגיטלי גולד ליין | Gold Line ATL040",
+      "מזגנית חימום עם שלט אקו יורו | ECO EURO HAH2005 2000W",
+      "מתלה כביסה חשמלי חכם בצבע כסוף Homex Wi-Fi HEATWING-250"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "giladiphone",
+    "name": "גלעדי פון דיגיטל",
+    "base_url": "https://giladiphone.co.il",
+    "site": "https://giladiphone.co.il",
+    "products": 905,
+    "priced_share": 0.93,
+    "what_it_sells": "טלפונים, טאבלטים ואוזניות",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מגבר קול אלחוטי Beetech | מדונה | מיקרופון ראש UHF לרמקול נייד – למורים ומדריכים",
+      "JBL Endurance Race 2 – אוזניות ספורט עם ANC ועד 48 שעות | לבן",
+      "פטיפון HARPER HRT-10 חום – Bluetooth, רמקולים מובנים ו-3 מהירויות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "trp",
+    "name": "T.R.P",
+    "base_url": "https://trp-elc.co.il",
+    "site": "https://trp-elc.co.il",
+    "products": 877,
+    "priced_share": 0.88,
+    "what_it_sells": "מצלמות אבטחה, אינטרקום, אודיו ואביזרי חשמל",
+    "categories": [
+      "smart_home",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מסך חכם נייד 24 אינץ' עם גלגלים על סוללה עם מערכת הפעלה Android",
+      "פטיפון אוטומטי HENSON עם ראש Audio-Technica, זרוע פחמן ו-Bluetooth",
+      "קיט NVR IP כולל 4 מצלמות 4MP"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "adaclub",
+    "name": "ADA Club",
+    "base_url": "https://ada-club.co.il",
+    "site": "https://ada-club.co.il",
+    "products": 867,
+    "priced_share": 1.0,
+    "what_it_sells": "רכיבי מחשב, אחסון וציוד רשת",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "ספק כוח Cooler Master Elite 1000W 80 PLUS Platinum Modular ATX3.1",
+      "זכרון לנייח Corsair Vengeance 16GB 1×16 DDR5 5600 CL40 Gray",
+      "כרטיס מסך INNO3D RTX 5060 Ti Twin X2 8GB GDDR7"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "crazyedi",
+    "name": "Crazyedi",
+    "base_url": "https://crazyedi.co.il",
+    "site": "https://crazyedi.co.il",
+    "products": 846,
+    "priced_share": 1.0,
+    "what_it_sells": "טלוויזיות, מקרנים, רמקולים ופטיפונים",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "זוג רמקולים אלחוטיים מסדרת KLIPSCH FLEXUS SURR 200",
+      "מקרן קולנוע אפסון 4K PRO-UHD EPSON EH-TW7100",
+      "טלוויזיה \"65 חכמה LG 4K OLED65C66LA"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mobicell",
+    "name": "Mobi Cell",
+    "base_url": "https://mobicell.co.il",
+    "site": "https://mobicell.co.il",
+    "products": 846,
+    "priced_share": 1.0,
+    "what_it_sells": "מכשירי סלולר ואוזניות",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "איירפודס 5 AirPods with Wireless Charging Case",
+      "IPHONE 18 PRO MAX 512GB",
+      "IPHONE 18 PRO 512GB"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "securegroup",
+    "name": "סקיור גרופ",
+    "base_url": "https://www.securegroup.co.il",
+    "site": "https://www.securegroup.co.il",
+    "products": 839,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות אבטחה וציוד רשת",
+    "categories": [
+      "smart_home",
+      "computers"
+    ],
+    "sample_titles": [
+      "SanDisk Ultra microSDXC 256GB Class 10",
+      "מתג תעשייתי 24 פורט ג'יגה POE מנוהל Hikvision DS-3T1528HP-SI-24P4F",
+      "מתג 48 פורט ג'יגה POE CCTV מנוהל Hikvision DS-3E1552P-SI"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sirius",
+    "name": "סיריוס אלקטרוניקה",
+    "base_url": "https://sel.co.il",
+    "site": "https://sel.co.il",
+    "products": 834,
+    "priced_share": 1.0,
+    "what_it_sells": "רמקולים, מוצרי חשמל וחימום",
+    "categories": [
+      "tv_audio",
+      "appliances",
+      "climate"
+    ],
+    "sample_titles": [
+      "מסגרת דיגיטלית \"15.6 עם שליטה WIFI, שחור",
+      "שואב אבק עוצמתי 800 ,600W מ\"ל, לכל סוג רצפה",
+      "מיקרוגל גריל שחור דיגיטלי 20 ,700W ליטר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kamchi",
+    "name": "קמחי תאורה",
+    "base_url": "https://www.kamchi.co.il",
+    "site": "https://www.kamchi.co.il",
+    "products": 803,
+    "priced_share": 0.99,
+    "what_it_sells": "גופי תאורה מעוצבים",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "מנורת קיר עם כדור חלבי וזרוע שחורה",
+      "מנורת קיר עם דיסק חלבי וזרוע שחורה, קוטר 25 ס״מ",
+      "מנורת תלייה עגולה בקוטר 80 ס״מ, בשחור או בלבן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "markshop",
+    "name": "MarkShop",
+    "base_url": "https://markshop.co.il",
+    "site": "https://markshop.co.il",
+    "products": 791,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל גדולים וקטנים, שואבי אבק",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מיקסר מקצועי 5 ליטר Kenwood KMX753ABK צבע שחור",
+      "מכונת כביסה פתח חזית 10 ק״ג AEG LF85066QM | סדרה 8000 עם AutoDose, לבן",
+      "מכונת כביסה פתח חזית 8 ק״ג BOSCH WAN2405MPL | Series 4 ו־Iron Assist, לבן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "maorled",
+    "name": "מאור המפרץ",
+    "base_url": "https://maor-led.co.il",
+    "site": "https://maor-led.co.il",
+    "products": 771,
+    "priced_share": 1.0,
+    "what_it_sells": "תאורת לד, תאורת גינה ואביזרי חשמל",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "פלפון צמו תיקרה גגם PAULO 100W עם שלט CCT",
+      "מפסק פקט IP-65 3PX100A",
+      "דוקרן לנורות PAR 30/38"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "merkazod",
+    "name": "מרכז העודפים",
+    "base_url": "https://www.merkazod.co.il",
+    "site": "https://www.merkazod.co.il",
+    "products": 763,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, טלוויזיות ותנורים",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מיקסר בוש",
+      "סיר טיגון ללא שמן בוש",
+      "מטחנת בשר בוש"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mandarin",
+    "name": "מנדרין חשמל",
+    "base_url": "https://mandarin-e.co.il",
+    "site": "https://mandarin-e.co.il",
+    "products": 694,
+    "priced_share": 0.97,
+    "what_it_sells": "מכונות כביסה, טלוויזיות ומוצרי חשמל",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "סיר טיגון כפול 7.6 ליטר ללא שמן Ninja DZ300EU",
+      "טלוויזיה חכמה 50 אינץ' Philips 50PUT7129/98 4K UHD",
+      "מכונת כביסה 6 ק\"ג SUZUKI WM60"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "chiccodicaffe",
+    "name": "קיקו קפה",
+    "base_url": "https://chiccodicaffe.co.il",
+    "site": "https://chiccodicaffe.co.il",
+    "products": 688,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות קפה, מטחנות, קפה ותה",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "אבקת מאצ'ה טקסית משיזואוקה יפן 30 גרם – Mix&Matcha Shizuoka Ceremonial Matcha",
+      "מטחנת קפה חשמלית לפילטר, מקינטה וקולד ברו Melitta Linea Coffee Grinder",
+      "מכונת קפה פילטר Melitta OPTIMA Timer Coffee Machine"
+    ],
+    "notes": "כולל מוצרי מזון (קפה, תה)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "danielight",
+    "name": "דניאל לייט דיזיין",
+    "base_url": "https://danielightdesign.co.il",
+    "site": "https://danielightdesign.co.il",
+    "products": 684,
+    "priced_share": 0.98,
+    "what_it_sells": "גופי תאורה ומאווררי תקרה",
+    "categories": [
+      "lighting_tools",
+      "climate"
+    ],
+    "sample_titles": [
+      "מנורת קיר בסגנון כפרי מפליז דגם ״סוזנה״",
+      "מנורת קיר בסגנון כפרי מפליז דגם ״לונה״",
+      "מנורת קיר בסגנון כפרי מפליז דגם ״לינאה״"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ylevcomputers",
+    "name": "יעד לב מחשבים",
+    "base_url": "https://y-levcomputers.online",
+    "site": "https://y-levcomputers.online",
+    "products": 586,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים, ציוד רשת וסלולר",
+    "categories": [
+      "computers",
+      "phones"
+    ],
+    "sample_titles": [
+      "מחשב נייד HP ProBook 440 G9 I5-12 16GB 512GB",
+      "מחשב נייד מסך מגע Asus VivoBook 15 I5-12 16GB SSD 512GB",
+      "לוח אם דור 11/10 Gigabyte H510M H 1.5 Micro-Atx LGA1200"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "artos",
+    "name": "ארטוס Camp&Go",
+    "base_url": "https://artos.co.il",
+    "site": "https://artos.co.il",
+    "products": 567,
+    "priced_share": 1.0,
+    "what_it_sells": "קמפינג, גאדג'טים ואביזרי סלולר",
+    "categories": [
+      "other",
+      "phones"
+    ],
+    "sample_titles": [
+      "ג’ק חשמלי",
+      "סט שלוש מזוודות קשיחות, כחול בהיר",
+      "רמקול אלחוטי נייד JBL דגם GO 4, צבע חול"
+    ],
+    "notes": "רק חלק מהקטלוג אלקטרוניקה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "surroundsound",
+    "name": "סראונד סאונד",
+    "base_url": "https://surround-sound.co.il",
+    "site": "https://surround-sound.co.il",
+    "products": 566,
+    "priced_share": 0.88,
+    "what_it_sells": "סטרימרים, רמקולים וכבלי אודיו",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "רמקולים מדפיים | Acoustic Energy AE2 40th Anniversary",
+      "Eversolo DMP-A8 Master Gen 2 | סטרימר/נגן מוזיקה מתקדם",
+      "פילטר ומפצל חשמל POWERGRIP YG-3"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hashmalor",
+    "name": "חשמלור",
+    "base_url": "https://hashmalor.co.il",
+    "site": "https://hashmalor.co.il",
+    "products": 542,
+    "priced_share": 0.99,
+    "what_it_sells": "אביזרי חשמל, תאורה ובית חכם",
+    "categories": [
+      "lighting_tools",
+      "smart_home"
+    ],
+    "sample_titles": [
+      "שקע כח מוגן מים SUPER WP",
+      "מגן ברקים עם השהייה לבן",
+      "לחצן פעמון מואר V12 SAPIR לבן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "goldline",
+    "name": "גולדליין",
+    "base_url": "https://www.goldline.co.il",
+    "site": "https://www.goldline.co.il",
+    "products": 536,
+    "priced_share": 0.94,
+    "what_it_sells": "מוצרי חשמל קטנים ביתיים",
+    "categories": [
+      "appliances",
+      "climate"
+    ],
+    "sample_titles": [
+      "מסחטת הדרים ורימונים מקצועית RETRO קרם / ATL-180C",
+      "סט בעיצוב כפרי – מערבל יד, בלנדר מוט, סוחט פרי הדר / ATL-555",
+      "כרית חימום חשמלית / ATL-001"
+    ],
+    "notes": "אתר המותג Gold Line."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "espressimo",
+    "name": "אספרסימו",
+    "base_url": "https://espressimo.co.il",
+    "site": "https://espressimo.co.il",
+    "products": 461,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות קפה ומטחנות",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "Jetinno JL06B",
+      "Eureka Mignon Manuale – שחור מתצוגה",
+      "Danesi Emerald – פולי קפה 1 ק”ג"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "electrichome",
+    "name": "אלקטריק הום",
+    "base_url": "https://electric-home.co.il",
+    "site": "https://electric-home.co.il",
+    "products": 443,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל למטבח ולבית, טלוויזיות",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "תנור אפייה בנוי 70 ליטר מכני שחור מידאה דגם 65DME30004B יבואן רשמי",
+      "בר מים קומפקטי עם לחצני מגע HDS הדס מים דגם Spirit Bar",
+      "מקרר מקפיא תחתון 680 ליטר שחור דגם MDRB905FGL45D MIDEA 6377 יבואן רשמי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "homelectric",
+    "name": "הום אלקטריק",
+    "base_url": "https://www.homelectric.co.il",
+    "site": "https://www.homelectric.co.il",
+    "products": 440,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות כביסה, מייבשים וטלוויזיות",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מכונת כביסה Siemens סימנס WG44G2Z0IL פתח קדמי 9 ק\"ג 1400 סל\"ד | SERIES iQ500 יבואן רשמי BSH",
+      "מכונת כביסה Bosch בוש WGB25403BY פתח קדמי 10 ק\"ג 1400 סל\"ד | SERIES 8",
+      "מכונת כביסה 10.5 ק\"ג פתח חזית דגם Toshiba TW-T25BZU115UWIL(MG)‏ טושיבה אפור כהה יבואן רשמי 3 שנות אחריות ע\"י קבוצת המילטון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "softride",
+    "name": "SOFTRIDE",
+    "base_url": "https://softride.co.il",
+    "site": "https://softride.co.il",
+    "products": 405,
+    "priced_share": 1.0,
+    "what_it_sells": "קורקינטים ואופניים חשמליים",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "קורקינט חשמלי LANGFEITE GT2 MINI 52V/18.2Ah לנגפייט",
+      "מנעול כבל 588 של רב-בריח לאופניים ולקורקינט",
+      "מנעול פרסה חכם 618 של רב-בריח, טביעת אצבע ואפליקציה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "camera2pic",
+    "name": "קאמרה טו פיק CAMERA2PIC",
+    "base_url": "https://2pic.co.il",
+    "site": "https://2pic.co.il",
+    "products": 401,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות, עדשות וציוד וידאו",
+    "categories": [
+      "cameras"
+    ],
+    "sample_titles": [
+      "גוף מצלמה Canon EOS R8 Mark II – רשמי",
+      "עדשה Sony FE 8-14mm f/3.5 Fisheye G",
+      "עדשה Sony FE 600mm f/6.3 GM OSS"
+    ],
+    "notes": "חנות באילת - לוודא אם המחירים כוללים מע\"מ לפני השוואה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "iplace",
+    "name": "iPlace",
+    "base_url": "https://iplace.co.il",
+    "site": "https://iplace.co.il",
+    "products": 395,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי אפל ואביזרים",
+    "categories": [
+      "phones",
+      "computers"
+    ],
+    "sample_titles": [
+      "Smart Folio for iPad mini (A20 Pro)",
+      "CRYSTAL FLURO iPhone 18 Pro & iPhone 18 Pro Max",
+      "MacBook Pro 16 inch PROLED XDR – Apple M5 Max chip with 2TB SSD"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tsgshop",
+    "name": "TS Shop",
+    "base_url": "https://shop.tsg.co.il",
+    "site": "https://shop.tsg.co.il",
+    "products": 374,
+    "priced_share": 1.0,
+    "what_it_sells": "כבלים, מתאמים ואוזניות למשרד",
+    "categories": [
+      "computers",
+      "office"
+    ],
+    "sample_titles": [
+      "מתאם אוזנייה אלחוטית Yealink EHS61",
+      "מתאם אוזנייה אלחוטית Yealink EHS35",
+      "מתאם אוזנייה RJ9 ל־USB Ergocom F080U"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "miniline",
+    "name": "מיניליין",
+    "base_url": "https://miniline.co.il",
+    "site": "https://miniline.co.il",
+    "products": 362,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות כביסה, כיריים ומדיחים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מכונת כביסה פתח עליון 6 ק”ג",
+      "מדיח כלים חצי אינטגרלי צר",
+      "מגירת אחסון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "wheele",
+    "name": "וויל אי Wheel-E",
+    "base_url": "https://wheel-e.co.il",
+    "site": "https://wheel-e.co.il",
+    "products": 361,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים וקורקינטים חשמליים",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "אופניים חשמליים צ'אלנג'רChallenger 7225, בולם טריפל וברקסים הידראוליים טקטרו 4 פיסטון",
+      "אופניים חשמליים RIDER CLASSIC PLUS 48V/13AH ריידר קלאסיק פלוס",
+      "קורקינט חשמלי one bike carbon 60/27 שני מנועים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "homecell",
+    "name": "Home Cell",
+    "base_url": "https://home-cell.co.il",
+    "site": "https://home-cell.co.il",
+    "products": 355,
+    "priced_share": 0.99,
+    "what_it_sells": "אוזניות, רמקולים ואביזרי סלולר",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "רמקול נייד XTREME 4 שחור",
+      "משטח לעכבר עם פד ג’ל שחור",
+      "טלפון אלחוטי בעברית Panasonic KX-TGD310MBB צבע שחור (העתק)"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "golanwestline",
+    "name": "גולן",
+    "base_url": "https://www.golan-westline.co.il",
+    "site": "https://www.golan-westline.co.il",
+    "products": 352,
+    "priced_share": 0.94,
+    "what_it_sells": "מוצרי חשמל למטבח של Smeg",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מכונת אספרסו אוטומטית BCC12",
+      "מקציף חלב מתקדם MFF02",
+      "בלנדר ידני עם סט אביזרים HBF03"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "allincell",
+    "name": "ALL In Cell",
+    "base_url": "https://allincell.co.il",
+    "site": "https://allincell.co.il",
+    "products": 346,
+    "priced_share": 1.0,
+    "what_it_sells": "שעונים חכמים, אוזניות וקוראי ספרים",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "כיסוי שחור ל-Bigme B6 Colorsoft ול-E-Reader 6",
+      "‏שעון ספורט Garmin ForeRunner 965 47.2 mm 010-02809-10H גרמין",
+      "שעון ספורט Garmin Lily 2 Classic 010-02839-01 – לילך"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "play4fun",
+    "name": "Play4Fun",
+    "base_url": "https://www.play4fun.co.il",
+    "site": "https://www.play4fun.co.il",
+    "products": 342,
+    "priced_share": 0.73,
+    "what_it_sells": "מחשבי גיימינג, קונסולות ואביזרים",
+    "categories": [
+      "gaming",
+      "computers"
+    ],
+    "sample_titles": [
+      "מחשב משרד ולימודים · Core i5-14400",
+      "מחשב גיימינג ועריכה · Core Ultra 7 270K Plus + RX 9070",
+      "מחשב גיימינג · Ryzen 7 9700X + RX 9060 XT 16GB"
+    ],
+    "notes": "כרבע מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "headphonesil",
+    "name": "headphones.co.il",
+    "base_url": "https://headphones.co.il",
+    "site": "https://headphones.co.il",
+    "products": 315,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות למשרד ולמוקדי שירות",
+    "categories": [
+      "tv_audio",
+      "office"
+    ],
+    "sample_titles": [
+      "אוזניות Yealink BH76 Teams אלחוטיות Bluetooth",
+      "אוזניות Yealink UH37 Mono חוטיות USB",
+      "אוזניות Yealink WH64 PRO Dual Teams אלחוטיות DECT"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "maxsale",
+    "name": "מקסייל MAXSALE",
+    "base_url": "https://maxsale.co.il",
+    "site": "https://maxsale.co.il",
+    "products": 292,
+    "priced_share": 0.99,
+    "what_it_sells": "מוצרי חשמל מתצוגה ועודפים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "נוזל סבון ניקוי רצפות מסיר כתמים ולא מקציף לשואבי אבק שוטפים ורובוטים",
+      "מגהץ Bosch TDS2170 בוש מתצוגה",
+      "מיקסר בוש 500W MUM4406 מתצוגה"
+    ],
+    "notes": "מוצרי תצוגה. רק כחמישית מהמוצרים במלאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pcphonix",
+    "name": "פיסיפוניקס",
+    "base_url": "https://pcphonix.com",
+    "site": "https://pcphonix.com",
+    "products": 289,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבי גיימינג ורכיבים",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "כרטיס מסך Gigabyte RTX 5060 Ti Gaming OC 8GB",
+      "מאורר למעבד Antec Frigus Air 400 ARGB 120mm ARGB FAN+Controller",
+      "מחשב גיימינג מעבד INTEL Ultra 7 265KF כרטיס מסך RTX 5070 זכרון 32G דיסק פנימי 1T"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "venta",
+    "name": "VENTA",
+    "base_url": "https://venta.co.il",
+    "site": "https://venta.co.il",
+    "products": 286,
+    "priced_share": 0.71,
+    "what_it_sells": "מאווררים, אוורור ומיזוג",
+    "categories": [
+      "climate"
+    ],
+    "sample_titles": [
+      "מזגן In-Row לדאטה סנטר VENTA – מים קרים (Chilled Water) עד 99 קו\"ט",
+      "מזגן מים קרים לדאטה סנטר VENTA (Chilled Water) – 38–157 קו\"ט",
+      "מזגן לחדר שרתים VENTA בקירור מים – סדרה קומפקטית 6.6–24 קו\"ט"
+    ],
+    "notes": "כ-30% ללא מחיר; כולל ציוד תעשייתי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "karcher",
+    "name": "קרשר ישראל",
+    "base_url": "https://www.karcher-shelldan.co.il",
+    "site": "https://www.karcher-shelldan.co.il",
+    "products": 276,
+    "priced_share": 0.78,
+    "what_it_sells": "מכונות שטיפה בלחץ, שואבים ואביזרים",
+    "categories": [
+      "appliances",
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "מברשת רולר FCV3",
+      "מברשת רולר ירוקה",
+      "שטיפה רצפות BD 80 /100"
+    ],
+    "notes": "כחמישית מהמוצרים ללא מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "comr",
+    "name": "ר.ר תקשורת",
+    "base_url": "https://comr.co.il",
+    "site": "https://comr.co.il",
+    "products": 260,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי סלולר, כבלים ומטענים",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "air pods 3",
+      "קוצץ ומכונת גילוח לנשים 4ב1 HP80",
+      "ממיר AXON HD 8K"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "audiovideo",
+    "name": "Audio Video",
+    "base_url": "https://audiovideo.co.il",
+    "site": "https://audiovideo.co.il",
+    "products": 259,
+    "priced_share": 1.0,
+    "what_it_sells": "רמקולים ומגברים High-End",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "סאב וופר פסיבי לקולנוע ביתי Fyne Audio F7-15TM Sub",
+      "זוג רמקולים רצפתיים Fyne Audio F1-10 Anniversary",
+      "זוג רמקולים רצפתיים Fyne Audio Vintage Classic Gold XV SP"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "levelectric",
+    "name": "לב החשמל",
+    "base_url": "https://lev-electric.com",
+    "site": "https://lev-electric.com",
+    "products": 240,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, מכונות כביסה, תנורים וטלוויזיות",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "מכונת כביסה פתח קדמי ניאון 10 ק”ג – 1400 סל”ד – 16 תוכניות כביסה – דגם Neon NE10KG",
+      "מקרר 4 דלתות מקפיא תחתון KMG ‏466 ליטר נירוסטה מושחרת – KMG-522 X/471",
+      "מקרר מקפיא עליון KMG ‏635 ליטר זכוכית שחורה – TMF-675 BLK/G-635-NF"
+    ],
+    "notes": "סניפים בחולון וביבנה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "homeetec",
+    "name": "Homeetec בית חכם",
+    "base_url": "https://www.homeetec.co.il",
+    "site": "https://www.homeetec.co.il",
+    "products": 239,
+    "priced_share": 0.94,
+    "what_it_sells": "מתגים חכמים ומוצרי בית חכם",
+    "categories": [
+      "smart_home"
+    ],
+    "sample_titles": [
+      "מארז מודול חכם נסתר לתאורה 2 הדלקות + לחצן (1 מודול) – Wi-Fi ניסקו (מק\"ט: 37027731)",
+      "מתג צילון כפול ZIGBEE 24V Nisko זכוכית לבנה",
+      "הוםמאסטר – בקר שליטה חכם HVAC תואם מזגני TIKA מבית הארגז יוניק"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gmxdirect",
+    "name": "GMX Direct",
+    "base_url": "https://gmx-direct.com",
+    "site": "https://gmx-direct.com",
+    "products": 205,
+    "priced_share": 0.87,
+    "what_it_sells": "רחפנים, מצלמות ואביזרי DJI",
+    "categories": [
+      "cameras"
+    ],
+    "sample_titles": [
+      "רמקול – Speaker for DJI Matrice 5T",
+      "מטען קיר – ENERGY GaN Premium 100W PD",
+      "דיסק קשיח חיצוני נייד Western Digital WD Elements Portable 1TB"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ehh",
+    "name": "אקופאן הוד השרון",
+    "base_url": "https://ehh.co.il",
+    "site": "https://ehh.co.il",
+    "products": 186,
+    "priced_share": 1.0,
+    "what_it_sells": "קורקינטים ואופניים חשמליים",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "CORTEZ MAX 3 2027",
+      "אופניים חשמליים 9 Cortez Max",
+      "Black Mamba Premium"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ecobar",
+    "name": "אקו בר",
+    "base_url": "https://www.eco-bar.co.il",
+    "site": "https://www.eco-bar.co.il",
+    "products": 157,
+    "priced_share": 1.0,
+    "what_it_sells": "ברי מים ומערכות סינון מים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "ברז מזיגה חכם עם הפעלה מלאה בטאצ' למערכת תת – כיורי KLEARBAR למים חמים, קרים וסודה",
+      "מתקן המשקור בנק מים דלפקי 120 ליטר לשעה מספק מים קרים בכמויות גדולות במיוחד",
+      "מערכת תת כיורי חם קר דגם אפיקים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ggadget",
+    "name": "ג'י גאדג'ט Ggadget",
+    "base_url": "https://ggadget.co.il",
+    "site": "https://ggadget.co.il",
+    "products": 151,
+    "priced_share": 1.0,
+    "what_it_sells": "גאדג'טים ומוצרי אלקטרוניקה קטנים",
+    "categories": [
+      "other",
+      "phones"
+    ],
+    "sample_titles": [
+      "מאוורר שולחני מתקפל עם רמקול ותאורה",
+      "Westinghouse Long Wood 42 – מאוורר תקרה מעוצב",
+      "Energizer BTS 258 – רמקול Bluetooth נייד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "superprice",
+    "name": "SuperPrice",
+    "base_url": "https://superprice.co.il",
+    "site": "https://superprice.co.il",
+    "products": 143,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים מחודשים וחדשים",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "מחשב חדש!!! Dell Precision 3490 Core Ultra 7 155H 512GB SSD 16GB 14″ NVIDIA RTX 500 Ada WIN11 Pro",
+      "Dell Pro Max 14 MC14250 Core Ultra 5 235H 512GB SSD 16GB 14″ TOUCHSCREEN WIN11 Pro",
+      "Dell Alienware Aurora i9-14900 2TB SSD 32GB RTX 4090 WIN11"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lumines",
+    "name": "לומינס תאורה",
+    "base_url": "https://www.lumines.co.il",
+    "site": "https://www.lumines.co.il",
+    "products": 138,
+    "priced_share": 1.0,
+    "what_it_sells": "גופי תאורה ופרופילי לד",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "מנורת קיר וולי עם מפסק – מנגנון שבת",
+      "מנורת קיר לד VEGO",
+      "שקוע בקלייט לתקרה אקוסטית"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "electraair",
+    "name": "אלקטרה מיזוג אוויר",
+    "base_url": "https://www.electra-air.co.il",
+    "site": "https://www.electra-air.co.il",
+    "products": 127,
+    "priced_share": 0.98,
+    "what_it_sells": "מזגנים",
+    "categories": [
+      "climate"
+    ],
+    "sample_titles": [
+      "מזגן ELCO INV 170",
+      "Coolair INV 240 מזגן",
+      "מזגן Electra EMD A SQ INV 70T R32"
+    ],
+    "notes": "אתר היצרן; ל-27% מהדגימה אין תמונה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "unlockit",
+    "name": "UNLOCKIT",
+    "base_url": "https://unlockit.co.il",
+    "site": "https://unlockit.co.il",
+    "products": 106,
+    "priced_share": 1.0,
+    "what_it_sells": "מנעולים חכמים, כספות וצילינדרים",
+    "categories": [
+      "smart_home",
+      "other"
+    ],
+    "sample_titles": [
+      "צילינדר MTL™700",
+      "מנעול חכם Nuki Ultra IL + חיישן דלת Nuki Door Sensor + קודן טביעת אצבע NFC Nuki Keypad 2.0 NFC",
+      "מנעול חכם Nuki Smart Lock Ultra IL"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "landers",
+    "name": "לנדרס",
+    "base_url": "https://www.landers.co.il",
+    "site": "https://www.landers.co.il",
+    "products": 102,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים קטנים ומקררי תצוגה",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר תצוגה 205 ליטר נירוסטה כולו",
+      "מקרר משקאות בנוי 76 ליטר בגימור שחור",
+      "מקרר 130 ליטר חזית שקופה מסגרת נירוסטה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "akolaudio",
+    "name": "הקול",
+    "base_url": "https://akol-audio.co.il",
+    "site": "https://akol-audio.co.il",
+    "products": 84,
+    "priced_share": 0.98,
+    "what_it_sells": "רמקולים ואוזניות",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות אלחוטיות Anker Soundcore AeroFit 2 – IP55 – צבע שחור",
+      "רמקול נייד JBL Go 5 עם Bluetooth, תאורה ועמידות IP68",
+      "אוזניות JBL Tune 530BT אלחוטיות עם Pure Bass ו-76 שעות – סגול"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cityrunner",
+    "name": "CityRunner",
+    "base_url": "https://cityrunner.co.il",
+    "site": "https://cityrunner.co.il",
+    "products": 50,
+    "priced_share": 1.0,
+    "what_it_sells": "קורקינטים חשמליים",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "קורקינט חשמלי Phoenix 48V יד 2",
+      "קורקינט חשמלי Runner Sport יד 2",
+      "סוללה לאופניים חשמליים 48V 15.6Ah"
+    ],
+    "notes": "רק 50 מוצרים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "houseofmarley",
+    "name": "House of Marley",
+    "base_url": "https://houseofmarley.co.il",
+    "site": "https://houseofmarley.co.il",
+    "products": 42,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות, רמקולים ופטיפונים",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות קשת אלחוטיות POSITIVE VIBRAITON RIDDIM",
+      "פטיפון STIR IT UP LUX + רמקול GET TOGETHER 3",
+      "רמקול נייד GET TOGETHER GO"
+    ],
+    "notes": "רק 42 מוצרים."
+  },
+  {
+    "platform": "ucp",
+    "key": "familyac",
+    "name": "מזגני פמילי Family",
+    "endpoint": "https://family-air-conditioner.myshopify.com/api/ucp/mcp",
+    "site": "https://familygroup.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזגנים",
+    "categories": [
+      "climate"
+    ],
+    "sample_titles": [
+      "Premium White Inverter Wifi 18",
+      "Comfort Inv 12",
+      "Comfort Inv 25"
+    ],
+    "notes": "כ-45 מוצרים; הכותרות הן שמות דגם בלי מותג (למשל Comfort Inv 12) - להוסיף \"מזגן Family\"."
+  },
+  {
+    "platform": "ucp",
+    "key": "homecinema",
+    "name": "הום סינמה Home Cinema",
+    "endpoint": "https://homecinemail.myshopify.com/api/ucp/mcp",
+    "site": "https://homecinema.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות, רמקולים וקולנוע ביתי",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות Focal Stellia",
+      "אוזניות Focal Azurys",
+      "אוזניות אלחוטיות Focal Bathys MG"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "maiz",
+    "name": "MAIZ",
+    "endpoint": "https://djwehw-qy.myshopify.com/api/ucp/mcp",
+    "site": "https://maiz.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות ואודיו",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות אוזן-מלאה עם ביטול רעשים Argon Quiet Storm",
+      "אוזניות סגורות Focal Azurys",
+      "אוזניות אלחוטיות צלילים חדים ועוצמתיים MARVO דגם MARVO-DEP001"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bambit",
+    "name": "במביט",
+    "endpoint": "https://gozu2.myshopify.com/api/ucp/mcp",
+    "site": "https://www.bambit.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות ואודיו היי-אנד",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "NOBLE Fokus Prestige Encore : אוזניות TWS הברידיות אלחוטיות פרימיום",
+      "64Audio - U4s: עם 4 דרייברים IEM אוזניות",
+      "NOBLE Rex 5 : אוזניות אלחוטיות פרימיום ANC"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "dugit",
+    "name": "דוגית",
+    "endpoint": "https://dugit-store.myshopify.com/api/ucp/mcp",
+    "site": "https://www.dugit.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שעוני ספורט, מצלמות אקסטרים וציוד ספורט",
+    "categories": [
+      "cameras",
+      "other"
+    ],
+    "sample_titles": [
+      "MOJAWA Run Plus Bone Conduction Earphone Orange אוזניות אלחוטיות לשחייה וריצה בטכנולוגיית הולכת עצם בצבע כתום",
+      "MOJAWA Run Plus Bone Conduction Earphone Blue אוזניות אלחוטיות לשחייה וריצה בטכנולוגיית הולכת עצם בצבע כחול",
+      "MOJAWA Run Plus 2026 Bone Conduction Earphone Grey אוזניות אלחוטיות לשחייה וריצה בטכנולוגיית הולכת עצם בצבע אפור"
+    ],
+    "notes": "חנות ספורט וצלילה; רק חלק רלוונטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "mobeess",
+    "name": "Mobeess",
+    "endpoint": "https://459bf1-f6.myshopify.com/api/ucp/mcp",
+    "site": "https://mobeess.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד גיימינג וציוד היקפי",
+    "categories": [
+      "gaming",
+      "computers"
+    ],
+    "sample_titles": [
+      "אוזניות UGREEN HiTune S3 Open Wearable TWS Earbuds",
+      "אוזניות גיימינג אלחוטיות SteelSeries Arctis Nova Elite",
+      "אוזניות UGREEN HiTune max 5C ANC"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "gamedrive",
+    "name": "GameDrive",
+    "endpoint": "https://3wwhe5-pd.myshopify.com/api/ucp/mcp",
+    "site": "https://gamedrive.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "עכברים, מקלדות ואוזניות גיימינג",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "Attack Shark R5 ULTRA עכבר גיימינג אלחוטי",
+      "משטח עכבר משחק גדול (שחור/לבן)",
+      "Attack Shark X11 עכבר גיימינג אלחוטי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "benkeepcs",
+    "name": "BenKeePcs",
+    "endpoint": "https://benkeepcs.myshopify.com/api/ucp/mcp",
+    "site": "https://www.benkeepcs.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד גיימינג: מקלדות, עכברים ואוזניות",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "אוזניות גיימינג אלחוטיות Attack Shark L30PRO",
+      "אוזניות גיימינג אלחוטיות Attack Shark G800",
+      "FIFINE H3 אוזניות גיימינג"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "mobilecenter",
+    "name": "מובייל סנטר",
+    "endpoint": "https://xn-e1hdfvniacj0apahbc7cqabql6d2as3m2bho.myshopify.com/api/ucp/mcp",
+    "site": "https://mobilecenter.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "אוזניות צינור אוויר אקוסטיות למכשירי קשר",
+      "PRO 4 אוזניות",
+      "ST-38M אוזניות חד קרן בלוטות עם תאורה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "icell",
+    "name": "iCell",
+    "endpoint": "https://icell25.myshopify.com/api/ucp/mcp",
+    "site": "https://www.i-cell.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "סלולר, מוצרי אפל ואביזרים",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "computers"
+    ],
+    "sample_titles": [
+      "אוזניות Apple AirPods Pro 3",
+      "אוזניות מקוריות לאייפון TYPE-C סי דאטה",
+      "אוזניות מקוריות איפון 7 סי דאטה"
+    ],
+    "notes": "רשת סניפים."
+  },
+  {
+    "platform": "ucp",
+    "key": "echut",
+    "name": "רשת מחסני איכות",
+    "endpoint": "https://echut.myshopify.com/api/ucp/mcp",
+    "site": "https://echut.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזגנים ומוצרי חשמל",
+    "categories": [
+      "climate",
+      "appliances"
+    ],
+    "sample_titles": [
+      "מזגן האייר עילי 3.5 כ\"ס Ozz Inv 35 WIFI",
+      "מזגן אוקס עילי 1 כ\"ס Aux Inv 12 X EU",
+      "מזגן אוקס עילי 2.5 כ\"ס Aux Inv 30 X EU"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "misradia",
+    "name": "משרדיה",
+    "endpoint": "https://misradia.myshopify.com/api/ucp/mcp",
+    "site": "https://www.misradia.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד משרדי, מדפסות, דיו וטונרים",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "אוזניות אלחוטיות TUNE T235NCTWS",
+      "אוזניות עם מיקרופון בחיבור USB - HYG-800/810/850",
+      "אוזניות JBL TUNE T530"
+    ],
+    "notes": "בעיקר ציוד משרדי כללי."
+  },
+  {
+    "platform": "ucp",
+    "key": "powercon",
+    "name": "Powercon",
+    "endpoint": "https://360-pro.myshopify.com/api/ucp/mcp",
+    "site": "https://powercon.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שרתי NAS, ציוד רשת, אחסון ואביזרים",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "אוזניות Gaming אלחוטיות מסביב לצוואר",
+      "אוזניות אלחוטיות JLab Epic Lux Lab Edition Over-Ear ANC",
+      "אוזניות אלחוטיות עם סינון רעשים פעיל JLab Go Pop ANC TWS"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "creama",
+    "name": "Creama+",
+    "endpoint": "https://creamaplus.myshopify.com/api/ucp/mcp",
+    "site": "https://creama.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות קפה ומטחנות",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מכונת אספרסו אוטומטית דלונגי - Delonghi Magnifica Start ECAM 220.60.B",
+      "מכונת אספרסו אוטומטית דלונגי - Delonghi Magnifica Start ECAM 220.22.GB",
+      "מכונת קפה ברוויל במבינו פלוס שחור - Breville (Sage) Bambino Plus Black BES500BTR"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "selmor",
+    "name": "סלמור",
+    "endpoint": "https://selmor-shop.myshopify.com/api/ucp/mcp",
+    "site": "https://selmor.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תנורי חימום, מאווררים ומוצרי חשמל קטנים (יבואן)",
+    "categories": [
+      "climate",
+      "appliances"
+    ],
+    "sample_titles": [
+      "תנור אינפרא לאמבטיה 3 ספירלות דגם SE-73",
+      "תנור חימום גז סלמור 4200BTU וחיישני בטיחות",
+      "תנור חימום אינפרא אדום סלמור 2400W לסלון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "shaoulian",
+    "name": "שאוליאן",
+    "endpoint": "https://xmdnzv-nn.myshopify.com/api/ucp/mcp",
+    "site": "https://shaoulian.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל של SOL ומולדת (יבואן)",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר ויטרינה משרדי 85 ליטר SOL GR-1085",
+      "מקרר ויטרינה משרדי 46 ליטר SOL GR-1049",
+      "כירה קרמית לשבת מולדת ML-1070"
+    ],
+    "notes": "שם החנות לא מופיע בעברית באתר - לאמת."
+  },
+  {
+    "platform": "ucp",
+    "key": "sodastream",
+    "name": "סודהסטרים ישראל",
+    "endpoint": "https://sodastream-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://sodastream.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מכשירי סודה, סירופים ואביזרים",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "שירות סודה עד הבית למשפיענים לשנה – מכשיר סודהסטרים",
+      "מארז קרם סודה צמד",
+      "צמד בקבוקי הגזה אישיים מפלסטיק לשימוש רב פעמי בנפח 0.5 ליטר*"
+    ],
+    "notes": "כולל סירופים ומנויים."
+  },
+  {
+    "platform": "ucp",
+    "key": "kravitz",
+    "name": "קרביץ",
+    "endpoint": "https://kravitz2.myshopify.com/api/ucp/mcp",
+    "site": "https://www.kravitz.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד משרדי, אוזניות, קוראי ספרים וגאדג'טים",
+    "categories": [
+      "office",
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "Sony WH-1000XM4CB Over Ear NFC אוזניות קשת אלחוטיות",
+      "אוזניות חוטיות עם מיקרופון חיבור 3.5 מ\"מ Philips in Ear",
+      "אוזניות קשת אלחוטיות עם ביטול רעשים Sony WH-CH730NB"
+    ],
+    "notes": "רשת כלי כתיבה; האלקטרוניקה חלק קטן."
+  },
+  {
+    "platform": "ucp",
+    "key": "dealteora",
+    "name": "דיל תאורה וחשמל",
+    "endpoint": "https://dteora.myshopify.com/api/ucp/mcp",
+    "site": "https://dealteora.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גופי תאורה ומאווררי תקרה",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "מנורת קיר חוץ הלסינקי – זכוכית שקופה ומתכת | E27 | שחור מט | IP44",
+      "מנורת תלייה ויטה– טרוונטין טבעי ועץ אגוז | דגם B",
+      "מנורת תלייה ריף דגם A| B"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "ledmarket",
+    "name": "לדמרקט",
+    "endpoint": "https://ledmarket-co-il.myshopify.com/api/ucp/mcp",
+    "site": "https://ledmarket.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גופי תאורה, נורות ואביזרי לד",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "גרילנדה מוגנת מים בית נורה E27 עד 100 מטר",
+      "בית נורה קרמי E27",
+      "בית נורה E27 מסיליקון - 13 צבעים !"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "brandtools",
+    "name": "בראנד אספקה טכנית",
+    "endpoint": "https://brandtoolsil.myshopify.com/api/ucp/mcp",
+    "site": "https://www.brandtools.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי עבודה חשמליים ונטענים",
+    "categories": [
+      "lighting_tools"
+    ],
+    "sample_titles": [
+      "אוזניות Bluetooth אלחוטיות נטענות USB-C",
+      "אוזניות מגן",
+      "אוזניות מגן נגד רעש"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "metav",
+    "name": "מיטב ציוד משרדי",
+    "endpoint": "https://metav2.myshopify.com/api/ucp/mcp",
+    "site": "https://www.metav.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד משרדי, מדפסות וטונרים",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "אוזניות בלוטות אלחוטית ZONE 300 ורוד",
+      "אוזניות תרגום חכמות מבוססות AI דגם W4 Pro",
+      "אוזניות אלחוטיות מתקפלות ZONE VIBE 100 לבן"
+    ],
+    "notes": "בעיקר ציוד משרדי כללי."
+  },
+  {
+    "platform": "ucp",
+    "key": "idigital",
+    "name": "איידיגיטל iDigital",
+    "endpoint": "https://idigital-b2c.myshopify.com/api/ucp/mcp",
+    "site": "https://www.idigital.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי אפל: אייפון, מק, אייפד ואביזרים",
+    "categories": [
+      "phones",
+      "computers",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "EarPods (USB-C)",
+      "Earpods (3.5mm Headphone Plug)",
+      "AirPods 5"
+    ],
+    "notes": "רשת אפל גדולה; חלק מהכותרות באנגלית."
+  }
+]
