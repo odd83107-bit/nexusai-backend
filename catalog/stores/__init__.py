@@ -1,6 +1,6 @@
-from . import bug, firstprice
+from . import bug, woocommerce
 
-# vertical -> crawler modules. A store is only ever searched for its own verticals.
+# vertical -> crawlers. A store is only ever searched for its own verticals.
 STORES_BY_VERTICAL = {
-    "electronics": [firstprice, bug],
+    "electronics": [*woocommerce.STORES, bug],
 }

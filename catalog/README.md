@@ -7,7 +7,7 @@ from memory in a few milliseconds. No paid search API is involved.
 
 | File | Role |
 |---|---|
-| `stores/<store>.py` | One crawler per store. Exposes `KEY`, `NAME`, `async crawl(client)` yielding `Product`. |
+| `stores/<store>.py` | One crawler per store or per platform. Exposes `KEY`, `NAME`, `async crawl(client)` yielding `Product`. |
 | `stores/__init__.py` | `STORES_BY_VERTICAL` — which stores belong to which vertical. |
 | `models.py` | `Product` record. |
 | `index.py` | SQLite storage, in-memory search, referral tag on outgoing links. |
@@ -23,10 +23,14 @@ from memory in a few milliseconds. No paid search API is involved.
 
 ## Stores — how each one works
 
-### First Price (`firstprice`) — electronics / appliances
-- WooCommerce Store API, public JSON: `/wp-json/wc/store/products?per_page=100&page=N`
-- Total pages in the `x-wp-totalpages` header. Price is in agorot (`prices.price` / 100).
-- Full catalogue ≈ 4,200 products, about 50 seconds.
+### WooCommerce stores (`stores/woocommerce.py`) — electronics / appliances
+One crawler for every store built on WooCommerce. To add one, append a `WooStore(key, name, base_url)` line.
+- Public Store API (JSON): `/wp-json/wc/store/products?per_page=100&page=N`
+- Total pages in the `x-wp-totalpages` header. Price = `prices.price` / 10^`currency_minor_unit`.
+- Products without a price are skipped (some manufacturer sites list models with no price).
+- Connected: First Price, Shuk HaHashmal, Best Electric, TopDeal, Fujicom, Miele, Tadiran.
+- Checked, not connected: Blomberg (no prices), Normande (titles are bare model codes), MegaDeal (9 products).
+- Quick test for a new site: open `<site>/wp-json/wc/store/products?per_page=3` — JSON with `prices` means it works.
 
 ### Bug (`bug`) — electronics / appliances
 - No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.
