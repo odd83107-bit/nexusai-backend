@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v29-type-map"
+BUILD_TAG = "2026-12-09-v30-comparison-guard"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -561,6 +561,22 @@ LEGACY_SEARCH = os.getenv("LEGACY_SEARCH", "0") == "1"
 LIVE_VERTICALS = ["electronics"]
 
 
+# Stop-gap until the index groups models strictly: a comparison is only shown when the group is believable.
+_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB|MB|MAH|HZ|MM|CM|W|V|BTU|MP|K|L)|(?:AX|AC|BE|DDR)\d+|\d+X\d+|I\d{4,}[A-Z]*|[BHXZ]\d{3}M?)$", re.I)
+_CONDITION_WORD = re.compile(r"תצוגה|מחודש|מוחדש|מציאון|יד שני|משומש|עודפים|תואם|refurbished|renewed|open box", re.I)
+_MAX_OFFER_RATIO = 1.5
+
+
+def _comparison_is_believable(hit: dict) -> bool:
+    others = hit.get("other_offers") or []
+    if not others:
+        return True
+    if _GENERIC_MODEL.match(str(hit.get("model") or "").replace("-", "").replace(" ", "")) or _CONDITION_WORD.search(hit.get("title") or ""):
+        return False
+    base = hit.get("price") or 0
+    return bool(base) and all((o.get("price") or 0) <= base * _MAX_OFFER_RATIO for o in others)
+
+
 def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
@@ -580,6 +596,8 @@ def _catalog_search(query: str) -> list[ProductResponse]:
     _store_products(results)
     responses = []
     for r, h in zip(results, hits):
+        if not _comparison_is_believable(h):
+            h = {**h, "other_offers": [], "saving": None, "stores_count": None, "best_instalments": None}
         others = h.get("other_offers") or []
         text = None
         if others:
