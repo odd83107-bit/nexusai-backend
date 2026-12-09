@@ -84,7 +84,7 @@ homelectric
 # camera2pic  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 tsgshop
 miniline
-homecell
+# homecell  -- off 2026-12-09 (inspector): wholesale site for businesses, trade prices a shopper cannot pay
 golanwestline
 allincell
 play4fun
@@ -147,5 +147,5 @@ modan
 # bestphone  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 # oriphone  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 we24
-tripley
+# tripley  -- off 2026-12-09 (inspector): every product has a VAT-free Eilat twin (pickup only) that wins the comparison
 sterns
