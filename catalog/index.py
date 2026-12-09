@@ -145,6 +145,7 @@ def _word_matches(q: str, row: _Row) -> bool:
     return any(len(w) > len(q) and w[0] in _HEB_PREFIXES and w[1:] == q for w in row.words)
 
 
+TYPICAL_PRICE_SHARE = 0.2
 _MODEL_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-/.~]{3,}")
 
 
@@ -252,10 +253,16 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
         offers = [_offer(r) for r in g["per_store"].values()]
         offers.sort(key=lambda o: (o["total"], not affiliates.is_active(o["store"])))
         summaries.append({"main": g["main"], "offers": offers, "price": offers[0]["total"]})
-    summaries.sort(key=lambda x: (not x["main"], x["price"]))
+    # A broad search ("מקרר") also matches miniature variants (a 7-litre car fridge). They stay in the list,
+    # but after the typical products: anything priced under 35% of the median counts as a miniature.
+    main_prices = sorted(x["price"] for x in summaries if x["main"])
+    floor = main_prices[len(main_prices) // 2] * TYPICAL_PRICE_SHARE if len(main_prices) >= 8 else 0
+    for x in summaries:
+        x["rank"] = 2 if not x["main"] else (1 if x["price"] < floor else 0)
+    summaries.sort(key=lambda x: (x["rank"], x["price"]))
 
     picks: list[tuple[str, str, dict]] = []
-    main = [x for x in summaries if x["main"]]
+    main = [x for x in summaries if x["rank"] == 0]
     if len(main) >= 4:
         picks.append(("cheapest", "הזול ביותר", main[0]))
         median = main[len(main) // 2]["price"]
