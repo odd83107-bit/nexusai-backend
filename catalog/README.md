@@ -42,6 +42,13 @@ from memory in a few milliseconds. No paid search API is involved.
   Hashmal HaKeren, Home Center, Bug, Ivory (its Admitad program is listed as closed), Traklin, City Deal.
 - Affiracle (affiracle.com): 53 programs, mostly small shops; none of our stores. Has AliExpress (up to 16%).
 
+## Keeping prices fresh (`crawl.py`, `refresh.py`, `publish.py`, `.github/workflows/crawl.yml`)
+- GitHub Actions crawls four times a day and force-pushes `catalog.db` to the `catalogue-data` branch.
+- The running server downloads that file every 15 minutes and swaps it in — no redeploy, no downtime.
+- A store whose crawl fails or shrinks below 60% of its previous size keeps its old rows.
+- First Price, Fujicom and LastPrice do not answer GitHub's servers; crawl them from Israel, then `python -m catalog.publish`.
+- `GET /monitor/searches` on the backend lists visitors' searches and flags failed, slow and empty ones.
+
 ## Stores — how each one works
 
 ### WooCommerce stores (`stores/woocommerce.py`) — electronics / appliances
@@ -68,6 +75,12 @@ One crawler for every store built on WooCommerce. To add one, append a `WooStore
 - Search page `category.asp?q=<term>`, 30 tiles (`infinite-item`); title and price in `sr-only` elements, specs in `shortdesc`.
 - robots.txt disallows the infinite-scroll endpoint, so only page 1 is read; coverage = category terms x brands.
 - Bug and LastPrice belong to the same group (Bug serves its images from lastprice.co.il).
+
+### City Deal, Brimag, Dynamica, Electric Shop (`stores/citydeal.py`, `brimag.py`, `dynamica.py`, `electricshop.py`)
+- Each file's docstring describes its method. City Deal reads the JSON embedded in category pages (`?page=N`, ~14 min).
+- Electric Shop shows a bot gate after a while; the crawler stops there and keeps what it collected.
+- Traklin Hashmal was not connected: the site answers automated requests with a captcha.
+- Delivery terms for these four are not in `shipping.json` yet.
 
 ### Bug (`bug`) — electronics / appliances
 - No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.
