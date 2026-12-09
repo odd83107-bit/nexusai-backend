@@ -1,28 +1,36 @@
 {
- "rows_fashion_sports": 18646,
- "with_image": 18635,
- "with_image_used": 900,
+ "rows_fashion_sports": 38665,
+ "with_image": 38649,
+ "with_image_used": 36340,
  "per_store": {
-  "footarmy": 150,
-  "mallshoes": 150,
-  "megasport": 150,
-  "sneakersonline": 150,
-  "underarmour": 150,
-  "weshoes": 150
+  "365mashbir": 4114,
+  "crocs": 784,
+  "factory54": 4176,
+  "footarmy": 1991,
+  "footlocker": 2482,
+  "fox": 2425,
+  "mallshoes": 6000,
+  "megasport": 1468,
+  "renuar": 1100,
+  "skechers": 1263,
+  "sneakersonline": 5439,
+  "stevemadden": 2363,
+  "underarmour": 431,
+  "weshoes": 2304
  },
- "with_identity": 281,
- "adopted": 0,
+ "with_identity": 3898,
+ "adopted": 48,
  "by_rule": {
-  "code": 228,
-  "sku": 2,
-  "adopted": 0,
-  "pilot": 51
+  "code": 3311,
+  "sku": 452,
+  "adopted": 48,
+  "pilot": 87
  },
- "identities_in_2plus_stores": 14,
- "products_in_shared_identities": 28,
+ "identities_in_2plus_stores": 246,
+ "products_in_shared_identities": 496,
  "by_kind": {
-  "shoes": 424,
-  "clothing": 386,
-  "other": 90
+  "shoes": 16066,
+  "clothing": 16052,
+  "other": 4222
  }
 }

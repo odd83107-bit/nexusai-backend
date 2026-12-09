@@ -1,9 +1,7 @@
 {
- "asked": 900,
- "ok": 769,
- "stopped_stores": {
-  "footarmy": "9 refusals in a row (last 429)"
- },
- "seconds": 51,
- "megabytes_fetched": 26
+ "asked": 36340,
+ "ok": 36336,
+ "stopped_stores": {},
+ "seconds": 2039,
+ "megabytes_fetched": 1648
 }

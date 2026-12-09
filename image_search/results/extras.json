@@ -1,20 +1,55 @@
 {
- "products_asked": 28,
- "extra_images": 0,
+ "products_asked": 496,
+ "extra_images": 1615,
  "per_store": {
+  "sneakersonline": {
+   "products": 1,
+   "refused": 0,
+   "ok": 1,
+   "failed": 0,
+   "stopped": ""
+  },
   "underarmour": {
    "products": 14,
-   "refused": 6,
-   "ok": 0,
+   "refused": 0,
+   "ok": 14,
    "failed": 0,
-   "stopped": "refused 429"
+   "stopped": ""
+  },
+  "footlocker": {
+   "products": 48,
+   "refused": 0,
+   "ok": 48,
+   "failed": 0,
+   "stopped": ""
+  },
+  "skechers": {
+   "products": 69,
+   "refused": 1,
+   "ok": 68,
+   "failed": 0,
+   "stopped": ""
   },
   "megasport": {
-   "products": 14,
-   "refused": 6,
-   "ok": 0,
+   "products": 104,
+   "refused": 0,
+   "ok": 89,
    "failed": 0,
-   "stopped": "refused 429"
+   "stopped": ""
+  },
+  "crocs": {
+   "products": 130,
+   "refused": 1,
+   "ok": 108,
+   "failed": 0,
+   "stopped": ""
+  },
+  "weshoes": {
+   "products": 130,
+   "refused": 2,
+   "ok": 108,
+   "failed": 0,
+   "stopped": ""
   }
  }
 }

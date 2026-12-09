@@ -1,53 +1,53 @@
 {
- "model": "dinov2-b14",
+ "model": "siglip2-b16",
  "rows": 400000,
  "threads": "1",
  "formats": {
   "float32, held as float32": {
    "dimensions": 768,
    "memory_mb": 1172,
-   "ms_per_search": 67.2
+   "ms_per_search": 53.0
   },
   "float32, held as float16": {
    "dimensions": 768,
    "memory_mb": 586,
-   "ms_per_search": 486.5
+   "ms_per_search": 715.2
   },
   "float32, held as int8": {
    "dimensions": 768,
    "memory_mb": 293,
-   "ms_per_search": 203.8
+   "ms_per_search": 166.5
   },
   "pca256, held as float32": {
    "dimensions": 256,
    "memory_mb": 391,
-   "ms_per_search": 22.7
+   "ms_per_search": 29.5
   },
   "pca256, held as float16": {
    "dimensions": 256,
    "memory_mb": 195,
-   "ms_per_search": 138.2
+   "ms_per_search": 240.3
   },
   "pca256, held as int8": {
    "dimensions": 256,
    "memory_mb": 98,
-   "ms_per_search": 50.3
+   "ms_per_search": 56.6
   },
   "pca128, held as float32": {
    "dimensions": 128,
    "memory_mb": 195,
-   "ms_per_search": 13.3
+   "ms_per_search": 9.6
   },
   "pca128, held as float16": {
    "dimensions": 128,
    "memory_mb": 98,
-   "ms_per_search": 63.8
+   "ms_per_search": 104.2
   },
   "pca128, held as int8": {
    "dimensions": 128,
    "memory_mb": 49,
-   "ms_per_search": 16.7
+   "ms_per_search": 12.8
   }
  },
- "peak_rss_mb": 4751
+ "peak_rss_mb": 5003
 }

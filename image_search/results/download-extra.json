@@ -1,7 +1,7 @@
 {
- "asked": 0,
- "ok": 0,
+ "asked": 1615,
+ "ok": 1615,
  "stopped_stores": {},
- "seconds": 0,
- "megabytes_fetched": 0
+ "seconds": 90,
+ "megabytes_fetched": 32
 }
