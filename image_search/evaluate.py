@@ -376,6 +376,20 @@ def run(work: str, out_dir: str, stage: str) -> None:
         results.setdefault("incomplete_models", {})[key] = int(matrices.pop(key)[1].sum())
     have_all = np.logical_and.reduce([h for _, h in matrices.values()])
     queries = np.where(f.shared & have_all)[0]
+    limit = int(os.environ.get("MAX_QUERIES") or 0)
+    results["ground_truth_available"] = int(len(queries))
+    if limit and len(queries) > limit:                  # a first small pass: whole identities, picked at random, until the limit
+        groups: dict[int, list[int]] = {}
+        for q in queries:
+            groups.setdefault(int(f.ident[q]), []).append(int(q))
+        keys = sorted(groups)
+        random.Random(5).shuffle(keys)
+        chosen: list[int] = []
+        for k in keys:
+            if len(chosen) >= limit:
+                break
+            chosen += groups[k]
+        queries = np.array(sorted(chosen))
     results["ground_truth"] = {
         "queries": int(len(queries)), "identities": int(len(set(f.ident[queries].tolist()))),
         "pairs": cross_store_pairs(f, queries),
