@@ -37,7 +37,9 @@ jobs:
       - name: Crawl stores
         env:
           STORES: ${{ github.event.inputs.stores }}
-        run: python -m catalog.crawl electronics $STORES
+        run: python -m catalog.crawl electronics ${STORES:-shukhashmal bestelectric topdeal miele tadiran kerenby homecenter bug citydeal brimag dynamica electricshop}
+      - name: Merge the stores crawled from Israel
+        run: python -m catalog.merge http://51.84.149.135:8000/catalog/il.db || echo "Israel server unavailable, keeping previous rows"
       - name: Publish catalogue to the data branch (no redeploy)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
