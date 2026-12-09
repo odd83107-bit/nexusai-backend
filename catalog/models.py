@@ -8,7 +8,7 @@ _BIDI = re.compile(r"[‎‏‪-‮]")
 
 
 def clean_text(text: str | None) -> str:
-    return re.sub(r"\s+", " ", _BIDI.sub("", html.unescape(text or ""))).strip()
+    return re.sub(r"\s+", " ", _BIDI.sub("", html.unescape(html.unescape(text or "")))).strip()
 
 
 @dataclass

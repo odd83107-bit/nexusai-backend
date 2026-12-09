@@ -1,6 +1,8 @@
 import asyncio
 import il_direct
 from catalog import index as catalog_index
+from catalog import refresh as catalog_refresh
+from collections import deque
 import builtins
 import html
 import json
@@ -26,7 +28,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v17-typical"
+BUILD_TAG = "2026-12-09-v18-monitor"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -387,8 +389,10 @@ agent_lock = asyncio.Lock()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print(f"[Catalog] Loaded {catalog_index.load()} products", flush=True)
+    refresher = asyncio.create_task(catalog_refresh.run_forever())
     await agent.start()
     yield
+    refresher.cancel()
     await agent.stop()
 
 
@@ -632,6 +636,33 @@ async def ucp_agent_profile() -> JSONResponse:
     return JSONResponse(UCP_AGENT_PROFILE, headers={"Cache-Control": "public, max-age=3600"})
 
 
+SEARCH_LOG: deque[dict] = deque(maxlen=1000)
+SLOW_SEARCH_SECONDS = 5.0
+
+
+def _log_search(query: str, source: str, started: float, results: int, error: str | None = None) -> None:
+    SEARCH_LOG.append({
+        "at": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()), "query": query, "source": source,
+        "seconds": round(time.perf_counter() - started, 2), "results": results, "error": error,
+    })
+
+
+@app.get("/monitor/searches")
+async def monitor_searches(limit: int = 200, problems_only: bool = False) -> dict:
+    """What visitors searched since the server started, and which searches went wrong."""
+    rows = list(SEARCH_LOG)
+    problems = [r for r in rows if r["error"] or r["results"] == 0 or r["seconds"] > SLOW_SEARCH_SECONDS]
+    shown = problems if problems_only else rows
+    return {
+        "build": BUILD_TAG, "catalogue": catalog_index.stats(), "catalogue_refresh": catalog_refresh.STATE,
+        "searches": len(rows), "failed": sum(1 for r in rows if r["error"]),
+        "no_results": sum(1 for r in rows if not r["error"] and r["results"] == 0),
+        "slow": sum(1 for r in rows if r["seconds"] > SLOW_SEARCH_SECONDS),
+        "from_catalogue": sum(1 for r in rows if r["source"] == "catalog"),
+        "rows": shown[-limit:][::-1],
+    }
+
+
 @app.get("/catalog/stats")
 async def catalog_stats() -> dict:
     return catalog_index.stats()
@@ -645,8 +676,10 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
         flush=True,
     )
     task_id = uuid.uuid4().hex
+    started = time.perf_counter()
     catalog_results = _catalog_search(request.query)
     if catalog_results:
+        _log_search(request.query, "catalog", started, len(catalog_results))
         print(f"[Search] method=Catalog query='{request.query}' results={len(catalog_results)}", flush=True)
         search_tasks[task_id] = {"status": "completed", "results": catalog_results, "error": None}
         return SearchTaskResponse(task_id=task_id, status="completed")
@@ -809,6 +842,7 @@ async def _run_with_timeout(name: str, coro, timeout: float) -> list[ProductResu
 
 async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str) -> None:
     search_tasks[task_id]["status"] = "running"
+    task_started = time.perf_counter()
     try:
         source_language = _detect_source_language(query)
         amazon_query = _search_query_for_amazon(query, source_language)
@@ -896,9 +930,11 @@ async def _run_search_task(task_id: str, query: str, limit: int, cache_key: str)
         if response_results:
             _write_cached_search(cache_key, response_results, results)
         search_tasks[task_id]["status"] = "completed"
+        _log_search(query, "live", task_started, len(response_results))
     except Exception as exc:
         search_tasks[task_id]["error"] = str(exc)
         search_tasks[task_id]["status"] = "failed"
+        _log_search(query, "live", task_started, 0, str(exc))
 
 
 def _direct_to_results(items: list[dict]) -> list[ProductResult]:

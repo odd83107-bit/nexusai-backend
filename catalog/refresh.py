@@ -1,0 +1,69 @@
+"""Keeps the running server's catalogue fresh without a redeploy.
+
+The crawl publishes `catalog.db` to the `catalogue-data` branch; the server downloads it from there
+every few minutes and swaps it in. A deploy is only needed for code changes.
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import sqlite3
+import time
+
+import httpx
+
+from . import index
+
+DATA_URL = os.environ.get(
+    "CATALOG_DATA_URL",
+    "https://raw.githubusercontent.com/odd83107-bit/nexusai-backend/catalogue-data/catalog/catalog.db",
+)
+CHECK_EVERY_SECONDS = 15 * 60
+MIN_SHARE_OF_CURRENT = 0.6
+STATE: dict = {"last_check": None, "last_update": None, "status": "not checked yet", "etag": None}
+
+
+def _count(path: str) -> int:
+    con = sqlite3.connect(path)
+    try:
+        return con.execute("SELECT COUNT(*) FROM products").fetchone()[0]
+    finally:
+        con.close()
+
+
+async def refresh_once() -> str:
+    STATE["last_check"] = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+    headers = {"If-None-Match": STATE["etag"]} if STATE["etag"] else {}
+    async with httpx.AsyncClient(follow_redirects=True, timeout=60) as client:
+        r = await client.get(DATA_URL, headers=headers)
+    if r.status_code == 304:
+        return "unchanged"
+    if r.status_code != 200:
+        return f"download failed: HTTP {r.status_code}"
+    tmp = index.DB_PATH + ".new"
+    with open(tmp, "wb") as fh:
+        fh.write(r.content)
+    try:
+        new_count = _count(tmp)
+    except sqlite3.Error as exc:
+        os.remove(tmp)
+        return f"downloaded file is not a valid catalogue: {exc}"
+    current = len(index._rows)
+    if new_count < current * MIN_SHARE_OF_CURRENT:
+        os.remove(tmp)
+        return f"rejected: {new_count} products vs {current} loaded"
+    os.replace(tmp, index.DB_PATH)
+    loaded = await asyncio.to_thread(index.load)
+    STATE["etag"] = r.headers.get("etag")
+    STATE["last_update"] = STATE["last_check"]
+    return f"updated: {loaded} products"
+
+
+async def run_forever() -> None:
+    while True:
+        try:
+            STATE["status"] = await refresh_once()
+        except Exception as exc:
+            STATE["status"] = f"error: {type(exc).__name__}: {exc}"
+        print(f"[Catalog] refresh: {STATE['status']}", flush=True)
+        await asyncio.sleep(CHECK_EVERY_SECONDS)

@@ -27,19 +27,27 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "httpx>=0.28.1"
+      - name: Start from the published catalogue
+        run: |
+          if git fetch origin catalogue-data --depth=1; then
+            git show FETCH_HEAD:catalog/catalog.db > catalog/catalog.db
+          else
+            echo "No data branch yet, starting from the bundled catalogue"
+          fi
       - name: Crawl stores
         env:
           STORES: ${{ github.event.inputs.stores }}
         run: python -m catalog.crawl electronics $STORES
-      - name: Commit refreshed catalogue
+      - name: Publish catalogue to the data branch (no redeploy)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- catalog/catalog.db; then
-            echo "No change"
-            exit 0
-          fi
+          mkdir -p /tmp/data/catalog
+          cp catalog/catalog.db /tmp/data/catalog/catalog.db
+          cd /tmp/data
+          git init -q
           git config user.name "catalogue-bot"
           git config user.email "catalogue-bot@users.noreply.github.com"
           git add catalog/catalog.db
-          git commit -m "Refresh catalogue prices"
-          git pull --rebase --autostash
-          git push
+          git commit -q -m "Catalogue $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:catalogue-data
