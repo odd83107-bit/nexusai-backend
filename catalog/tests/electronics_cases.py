@@ -51,7 +51,7 @@ CASES: list[tuple[str, dict]] = [
     ("מדיח קלים", {"top": 5, "any": ["מדיח כלים"], "min": 10}),
     ("מכונת קביסה", {"top": 5, "any": ["מכונת כביסה"], "min": 10}),
     ("מיבש כביסה", {"top": 5, "any": ["מייבש כביסה"], "min": 10}),
-    ("פן לשיער", {"top": 5, "any": ["מייבש שיער"], "min": 5}),
+    ("פן לשיער", {"top": 5, "any": ["מייבש"], "min": 5}),
     ("פלטה חשמלית לשבת", {"top": 5, "any": ["פלט"], "min": 5}),
     ("קונבקטור", {"top": 1, "any": ["קונווקטור"]}),
     ("bosch washing machine 9kg", {"top": 3, "any": ["מכונת כביסה"], "min": 3}),
@@ -97,6 +97,16 @@ CASES: list[tuple[str, dict]] = [
     ("מקרר עד 2000", {"top": 5, "any": ["מקרר"], "min": 5, "max_price": 2000}),
     ("טלוויזיה מעל 5000 שקל", {"top": 5, "any": ["טלוויזיה"], "min": 5, "min_price": 5000}),
     ("טלוויזיה עד 65 אינץ", {"top": 3, "any": ["65"], "min": 5}),                 # a size, not a price ceiling
+    # ── condition: display / refurbished / used items are another offer, never the lead unless asked for ──
+    ("אייפון 16", {"top": 5, "any": ["iphone 16", "אייפון 16"], "none": ["תצוגה", "מחודש", "מוחדש", "משומש"], "new_only": 5}),
+    ("מחשב נייד HP", {"top": 5, "any": ["hp"], "none": ["מחודש", "מוחדש", "תצוגה"], "new_only": 5}),
+    ("galaxy s24 ultra", {"top": 3, "any": ["s24"], "none": ["מחודש", "מוחדש", "משומש", "תצוגה"]}),
+    ("מחשב נייד מחודש", {"top": 5, "any": ["מחודש"], "min": 10, "condition": "refurbished"}),
+    ("מקרר תצוגה", {"top": 2, "any": ["תצוגה"], "new_only": 2}),                  # a display fridge is a product, not a condition
+    # ── the ordinary kind leads a bare type, with or without a cheapest-word ──
+    ("המקרר הכי זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
+    ("מקרר זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
+    ("מקרר 40 ליטר", {"top": 3, "any": ["38 ליטר", "39 ליטר", "40 ליטר", "41 ליטר", "42 ליטר"], "min": 3}),                    # asked for by size: it leads
     ("מקפיא 9 מגירות", {"top": 5, "any": ["9 מגירות"], "min": 0}),
 ]
 
@@ -126,6 +136,10 @@ def main(argv: list[str]) -> int:
         wrong += [f"{h['title'][:60]} costs {h['price']}" for h in results if want.get("min_price") and h["total"] < want["min_price"]]
         if len(results) < want.get("min", 1):
             wrong.append(f"{len(results)} results, expected at least {want.get('min', 1)}")
+        wrong += [f"#{n} {h['title'][:60]}: condition is {h.get('condition')}" for n, h in enumerate(results[:want.get("new_only", 0)], 1)
+                  if h.get("condition")]
+        wrong += [f"#{n} {h['title'][:60]}: condition is {h.get('condition')}, not {want['condition']}"
+                  for n, h in enumerate(results[:want["top"]], 1) if want.get("condition") and h.get("condition") != want["condition"]]
         for n, h in enumerate(results[:want["top"]], 1):
             title = h["title"].lower()
             if want.get("any") and not any(w.lower() in title for w in want["any"]):

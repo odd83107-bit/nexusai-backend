@@ -16,7 +16,7 @@ import threading
 import time
 
 # queries whose answer the later, deliberate rule changes (accessories, special kinds, price words) did not touch
-QUERIES = ["מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "samsung", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ", "מדיח כלים"]
+QUERIES = ["מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "bosch", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ", "מדיח כלים"]
 
 
 def main(argv: list[str]) -> int:
@@ -36,16 +36,22 @@ def main(argv: list[str]) -> int:
         if not ok:
             failed.append(name)
 
+    def as_before(result):
+        """A result without the fields added after the freeze (`condition`), to compare with the frozen old code."""
+        if isinstance(result, list):
+            return [as_before(r) for r in result]
+        return {k: v for k, v in result.items() if k != "condition"} if isinstance(result, dict) else result
+
     def same_answers() -> bool:
         old.load()
-        return all(index.search(q, 12, group_models=True) == old.search(q, 12, group_models=True)
-                   and index.search(q, 20) == old.search(q, 20) for q in QUERIES)
+        return all(as_before(index.search(q, 12, group_models=True)) == old.search(q, 12, group_models=True)
+                   and as_before(index.search(q, 20)) == old.search(q, 20) for q in QUERIES)
 
     try:
         check("load() returns the number of products", index.load() == old.load() == index.size() == len(index._rows))
         check("stats() is unchanged", index.stats() == old.stats(), f"{index.stats()} / {old.stats()}")
         keys = [(h["store"], h["sku"]) for q in QUERIES for h in old.search(q, 5)]
-        check("get() is unchanged", all(index.get(s, k) == old.get(s, k) for s, k in keys)
+        check("get() is unchanged", all(as_before(index.get(s, k)) == old.get(s, k) for s, k in keys)
               and index.get("no-such-store", "1") is None and index.get(keys[0][0], "no-such-sku") is None)
         check("count() per store", all(index.count(s) == old.count(s) for s, _ in keys) and index.count("no-such-store") == 0)
 

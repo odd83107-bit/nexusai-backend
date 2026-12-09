@@ -20,6 +20,7 @@ from ..models import Product, clean_text
 KEY = "hye"
 NAME = "קבוצת ח.י"
 BASE = "https://www.hye.co.il"
+MIN_PRICE = 10           # ILS; anything cheaper is a placeholder, not a price (the store lists a 24-inch monitor at 2 ILS; nothing real here costs under 10)
 ROOT_CATEGORY = 2
 PAGE_SIZE = 48
 MAX_PAGES = 60
@@ -86,7 +87,7 @@ def parse(data: dict, root: str) -> tuple[list[Product], int]:
         title = clean_text(it.get("name"))
         final = (((it.get("price_range") or {}).get("minimum_price") or {}).get("final_price") or {})
         price = final.get("value")
-        if not sku or not title or not it.get("url_key") or not price or final.get("currency") not in (None, "ILS"):
+        if not sku or not title or not it.get("url_key") or not price or float(price) < MIN_PRICE or final.get("currency") not in (None, "ILS"):
             continue
         image = (it.get("small_image") or {}).get("url") or ""
         text = re.sub(r"<[^>]+>", " | ", (it.get("short_description") or {}).get("html") or "")
