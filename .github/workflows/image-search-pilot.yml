@@ -22,6 +22,10 @@ on:
         description: "Use at most this many ground-truth test products (0 = all of them)"
         required: false
         default: "0"
+      data_run:
+        description: "Run id whose downloaded images to reuse (the stores are not asked again)"
+        required: false
+        default: ""
       reuse_run:
         description: "Run id whose images and fingerprints to reuse: only the measuring step runs again"
         required: false
@@ -38,10 +42,11 @@ concurrency:
 env:
   LIGHT_DEPS: "httpx==0.29.0 pillow==13.0.0 numpy==2.5.5 onnxruntime==1.32.0"
   MAX_QUERIES: ${{ inputs.max_queries }}
+  DATA_RUN: ${{ inputs.data_run || inputs.reuse_run || github.run_id }}
 
 jobs:
   data:
-    if: ${{ inputs.reuse_run == '' }}
+    if: ${{ inputs.reuse_run == '' && inputs.data_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -98,6 +103,7 @@ jobs:
 
   embed:
     needs: data
+    if: ${{ !cancelled() && inputs.reuse_run == '' && (needs.data.result == 'success' || inputs.data_run != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -132,10 +138,14 @@ jobs:
         with:
           name: meta
           path: work
+          run-id: ${{ env.DATA_RUN }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         if: ${{ env.WANTED == 'true' }}
         with:
           name: images
+          run-id: ${{ env.DATA_RUN }}
+          github-token: ${{ github.token }}
       - run: tar -xf images.tar -C work && rm images.tar
         if: ${{ env.WANTED == 'true' }}
       - name: Speed and memory, one image at a time
@@ -168,6 +178,8 @@ jobs:
         with:
           name: meta
           path: work
+          run-id: ${{ env.DATA_RUN }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: emb-*
@@ -208,9 +220,13 @@ jobs:
         with:
           name: meta
           path: work
+          run-id: ${{ env.DATA_RUN }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           name: images
+          run-id: ${{ env.DATA_RUN }}
+          github-token: ${{ github.token }}
       - run: tar -xf images.tar -C work && rm images.tar
       - name: Fingerprints of the cropped main images
         run: python -m image_search.embed work ${{ matrix.model }} main crop --shard ${{ matrix.shard }}/${{ matrix.shards }}
@@ -242,12 +258,12 @@ jobs:
         with:
           name: meta
           path: work
-          run-id: ${{ env.FROM_RUN }}
+          run-id: ${{ env.DATA_RUN }}
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           name: images
-          run-id: ${{ env.FROM_RUN }}
+          run-id: ${{ env.DATA_RUN }}
           github-token: ${{ github.token }}
       - run: tar -xf images.tar -C work && rm images.tar
       - uses: actions/download-artifact@v4
