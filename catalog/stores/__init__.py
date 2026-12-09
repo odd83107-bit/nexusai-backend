@@ -10,8 +10,8 @@ import glob
 import json
 import os
 
-from . import (brimag, bug_full, camera, citydeal, dynamica, electricshop, ivory, lastprice, officedepot, onepc,
-               ucp, woocommerce, xiaomi_il)
+from . import (ace, brimag, bug_full, camera, citydeal, dynamica, electricshop, hye, ivory, lastprice, officedepot,
+               onepc, samsung, ucp, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -19,7 +19,7 @@ _FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "
 
 STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug_full, lastprice, citydeal, brimag, dynamica, electricshop,
-                    ivory, camera, officedepot, onepc, xiaomi_il],
+                    ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung],
 }
 
 
