@@ -11,7 +11,7 @@
   "oven": {"any_of": ["תנור"], "not_lead": ["חימום", "פיצה"], "accessories": ["תבנית", "רשת"]},
   "cooktop": {"any_of": ["כיריים", "כירה", "כיריי"], "not_lead": ["ניידת", "בודדת"], "accessories": []},
   "hood": {"any_of": ["קולט"], "not_lead": [], "accessories": ["פילטר", "מסנן"]},
-  "microwave": {"any_of": ["מיקרוגל", "microwave"], "not_lead": [], "accessories": ["מכסה", "צלחת"]},
+  "microwave": {"any_of": ["מיקרוגל", "microwave", "מיקרו תנור"], "not_lead": [], "accessories": ["מכסה", "צלחת"]},
   "ac": {"any_of": ["מזגן", "מיזוג"], "not_lead": [], "accessories": ["שלט", "כיסוי"]},
   "tv": {"any_of": ["טלוויזיה", "טלויזיה", "tv", "מסך"], "not_lead": [], "accessories": ["זרוע", "מתקן", "שלט", "כבל", "מעמד", "מעלית"]},
   "vacuum": {"any_of": ["שואב"], "not_lead": [], "accessories": ["סוללה", "מוט", "מברשת", "שקיות", "פילטר", "מסנן"]},
