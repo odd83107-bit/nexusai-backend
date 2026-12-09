@@ -21,6 +21,20 @@ from memory in a few milliseconds. No paid search API is involved.
 - Titles that start with the first query word rank first (the product before its accessories), then by price.
 - Outgoing links carry `utm_source=actolyx` so the store sees the visit came from us.
 
+## Same model, cheapest store (`index.py`)
+- `model_key()` reads the manufacturer model code from the title (>=5 chars, >=2 letters, >=2 digits), normalised.
+- `search(..., group_models=True)` returns one result per model: the cheapest offer, `other_offers` (cheapest per
+  other store), `stores_count` and `saving`. Titles without a model code stay as single results.
+
+## Affiliate programs (`affiliates.py`)
+- Every outgoing link gets `utm_source=actolyx`. A store with a program also gets its affiliate parameter,
+  read from an environment variable — joining a program is a server setting, not a code change.
+- LastPrice: `aff=<code>` from `AFF_LASTPRICE`. Terms: up to 30% on selected products, 2-day cookie, last click wins,
+  min payout 100 ILS, no paid ads on the affiliate link, "make an offer" sales earn nothing.
+- Checked 2026-12-09, no public program found on their sites: First Price, Shuk HaHashmal, Best Electric, TopDeal,
+  Hashmal HaKeren, Home Center, Bug, Ivory (its Admitad program is listed as closed), Traklin, City Deal.
+- Affiracle (affiracle.com): 53 programs, mostly small shops; none of our stores. Has AliExpress (up to 16%).
+
 ## Stores — how each one works
 
 ### WooCommerce stores (`stores/woocommerce.py`) — electronics / appliances
@@ -42,6 +56,11 @@ One crawler for every store built on WooCommerce. To add one, append a `WooStore
 - Do NOT use Shopify's `/products.json` — these stores answer it with 429 and then a Cloudflare challenge.
 - Connected: Hashmal HaKeren (kerenby.co.il), 511 products = the full sitemap count.
 - Quick test for a new site: open `<site>/.well-known/ucp`.
+
+### LastPrice (`stores/lastprice.py`) — electronics / appliances, HAS AN AFFILIATE PROGRAM
+- Search page `category.asp?q=<term>`, 30 tiles (`infinite-item`); title and price in `sr-only` elements, specs in `shortdesc`.
+- robots.txt disallows the infinite-scroll endpoint, so only page 1 is read; coverage = category terms x brands.
+- Bug and LastPrice belong to the same group (Bug serves its images from lastprice.co.il).
 
 ### Bug (`bug`) — electronics / appliances
 - No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.

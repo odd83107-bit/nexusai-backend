@@ -91,4 +91,5 @@ class UcpStore:
 
 STORES = [
     UcpStore("kerenby", "חשמל הקרן", "https://keremby-il.myshopify.com/api/ucp/mcp"),
+    UcpStore("homecenter", "הום סנטר", "https://homecenter2.myshopify.com/api/ucp/mcp"),
 ]

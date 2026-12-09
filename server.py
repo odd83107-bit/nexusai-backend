@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v12-keren"
+BUILD_TAG = "2026-12-09-v13-models"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -342,6 +342,12 @@ class ProductResponse(BaseModel):
     price: str | None
     image: str | None
     url: str | None = None
+    # Same-model comparison across stores (catalogue results only)
+    model: str | None = None
+    stores_count: int | None = None
+    saving: float | None = None
+    comparison_text: str | None = None
+    other_offers: list[dict] | None = None
 
 
 class SearchResponse(BaseModel):
@@ -535,7 +541,7 @@ CATALOG_MIN_HITS = 3
 def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
-        hits = catalog_index.search(query, CATALOG_RESULT_LIMIT)
+        hits = catalog_index.search(query, CATALOG_RESULT_LIMIT, group_models=True)
     except Exception as exc:
         print(f"[Catalog] search failed: {exc}", flush=True)
         return []
@@ -549,11 +555,22 @@ def _catalog_search(query: str) -> list[ProductResponse]:
         for h in hits
     ]
     _store_products(results)
-    return [
-        ProductResponse(nexus_id=r.nexus_id, site=r.site, provider_name=r.provider_name or r.site,
-                        title=r.title, price=r.price, image=r.image, url=r.url)
-        for r in results
-    ]
+    responses = []
+    for r, h in zip(results, hits):
+        others = h.get("other_offers") or []
+        text = None
+        if others:
+            parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות"]
+            parts += [f"ב{o['store_name']} {o['price_text']}" for o in others[:3]]
+            if h.get("saving"):
+                parts.append(f"חיסכון עד ₪{h['saving']:,.0f}")
+            text = " · ".join(parts)
+        responses.append(ProductResponse(
+            nexus_id=r.nexus_id, site=r.site, provider_name=r.provider_name or r.site, title=r.title, price=r.price,
+            image=r.image, url=r.url, model=h.get("model"), stores_count=h.get("stores_count"),
+            saving=h.get("saving") or None, comparison_text=text, other_offers=others or None,
+        ))
+    return responses
 
 
 @app.get("/catalog/search")

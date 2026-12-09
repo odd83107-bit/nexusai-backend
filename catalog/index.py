@@ -6,12 +6,11 @@ import re
 import sqlite3
 import time
 from dataclasses import asdict
-from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
+from . import affiliates
 from .models import Product
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
-REFERRAL_TAG = {"utm_source": "actolyx", "utm_medium": "price_comparison"}
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
@@ -71,11 +70,12 @@ def save(products: list[Product], store: str) -> int:
 
 
 class _Row:
-    __slots__ = ("p", "words", "word_set", "numbers", "units", "updated_at")
+    __slots__ = ("p", "words", "word_set", "numbers", "units", "updated_at", "model")
 
     def __init__(self, p: Product, updated_at: int) -> None:
         self.p = p
         self.updated_at = updated_at
+        self.model = model_key(p.title)
         self.words = _words(p.title)
         self.word_set = set(self.words) | {_stem(w) for w in self.words}
         self.numbers: set[float] = set()
@@ -128,14 +128,22 @@ def _word_matches(q: str, row: _Row) -> bool:
     return any(len(w) > len(q) and w[0] in _HEB_PREFIXES and w[1:] == q for w in row.words)
 
 
-def _referral(url: str) -> str:
-    parts = urlsplit(url)
-    query = dict(parse_qsl(parts.query))
-    query.update(REFERRAL_TAG)
-    return urlunsplit(parts._replace(query=urlencode(query)))
+_MODEL_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-/.~]{3,}")
 
 
-def search(query: str, limit: int = 20, vertical: str | None = None) -> list[dict]:
+def model_key(title: str) -> str | None:
+    """Manufacturer model code in a title (e.g. RT42CG6004S9, SJ-5878-SL), normalised; None when there is none."""
+    best = ""
+    for token in _MODEL_TOKEN.findall(title):
+        code = re.sub(r"[^A-Za-z0-9]", "", token).upper()
+        letters = sum(c.isalpha() for c in code)
+        digits = sum(c.isdigit() for c in code)
+        if len(code) >= 5 and letters >= 2 and digits >= 2 and len(code) > len(best):
+            best = code
+    return best or None
+
+
+def search(query: str, limit: int = 20, vertical: str | None = None, group_models: bool = False) -> list[dict]:
     if os.path.exists(DB_PATH) and os.path.getmtime(DB_PATH) != _loaded_mtime:
         load()
     tokens = _words(query)
@@ -188,6 +196,8 @@ def search(query: str, limit: int = 20, vertical: str | None = None) -> list[dic
         hits.append((is_main, row.p.price, row))
     hits.sort(key=lambda h: (h[0], h[1]))
 
+    if group_models:
+        return _group_by_model(hits, limit)
     out: list[dict] = []
     seen: set[tuple[str, str]] = set()
     for _, _, row in hits:
@@ -201,10 +211,45 @@ def search(query: str, limit: int = 20, vertical: str | None = None) -> list[dic
     return out
 
 
+def _price_text(price: float) -> str:
+    return f"₪{price:,.0f}" if price == int(price) else f"₪{price:,.2f}"
+
+
+def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[dict]:
+    """One result per model: the cheapest offer, plus what the same model costs in the other stores."""
+    groups: dict[str, list[_Row]] = {}
+    order: list[str] = []
+    for _, _, row in hits:                       # hits are already sorted: main products first, then by price
+        key = row.model or f"{row.p.store}:{row.p.sku}"
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(row)
+    out: list[dict] = []
+    for key in order[:limit]:
+        per_store: dict[str, _Row] = {}
+        for row in groups[key]:                  # cheapest row of each store
+            if row.p.store not in per_store or row.p.price < per_store[row.p.store].p.price:
+                per_store[row.p.store] = row
+        offers = sorted(per_store.values(), key=lambda r: (r.p.price, not affiliates.is_active(r.p.store)))
+        best = offers[0]
+        d = _to_dict(best)
+        d["model"] = best.model
+        d["stores_count"] = len(offers)
+        d["other_offers"] = [
+            {"store": o.p.store, "store_name": o.p.store_name, "price": o.p.price, "price_text": _price_text(o.p.price),
+             "url": affiliates.tag(o.p.store, o.p.url)}
+            for o in offers[1:]
+        ]
+        d["saving"] = round(offers[-1].p.price - best.p.price, 2) if len(offers) > 1 else 0
+        out.append(d)
+    return out
+
+
 def _to_dict(row: _Row) -> dict:
     d = asdict(row.p)
     d.pop("specs", None)
-    d["url"] = _referral(d["url"])
+    d["url"] = affiliates.tag(row.p.store, d["url"])
     d["price_text"] = f"₪{row.p.price:,.0f}" if row.p.price == int(row.p.price) else f"₪{row.p.price:,.2f}"
     d["updated_at"] = row.updated_at
     return d
