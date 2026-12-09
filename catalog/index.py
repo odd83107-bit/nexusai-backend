@@ -30,6 +30,11 @@ _UNIT_ALIASES = {
 }
 # A fridge sold as "598 liters" still answers "600 liters"; model numbers get no tolerance.
 _TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05}
+# How people type it -> how stores write it.
+_QUERY_REWRITES = [
+    (r"כו?ח[ות]? סוס", "כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?", "קג"),
+    (r"אינצ'?", "אינץ"), (r"(?<![a-z])inch(es)?(?![a-z])", "אינץ"),
+]
 _HEB_PREFIXES = "הלבומכש"
 
 
@@ -158,6 +163,8 @@ def model_key(title: str) -> str | None:
 def search(query: str, limit: int = 20, vertical: str | None = None, group_models: bool = False) -> list[dict]:
     if os.path.exists(DB_PATH) and os.path.getmtime(DB_PATH) != _loaded_mtime:
         load()
+    for phrase, short in _QUERY_REWRITES:
+        query = re.sub(phrase, short, query, flags=re.IGNORECASE)
     tokens = _words(query)
     words: list[str] = []
     plain_numbers: list[float] = []
