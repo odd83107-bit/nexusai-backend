@@ -7,7 +7,7 @@ from typing import AsyncIterator
 
 import httpx
 
-from ..models import APPAREL_VERTICALS, Product, apparel_attrs, clean_text
+from ..models import Product, clean_text
 
 
 @dataclass(frozen=True)
@@ -37,40 +37,17 @@ class WooStore:
                     continue
                 images = it.get("images") or []
                 brands = it.get("brands") or []
-                extra = {}
-                if self.vertical in APPAREL_VERTICALS:      # electronics rows stay exactly as they were
-                    extra["attrs"] = _apparel(it, prices, price)
                 yield Product(
                     store=self.KEY, store_name=self.NAME, sku=str(it["id"]), title=title, price=price,
                     url=it["permalink"], image=images[0].get("src") if images else None,
                     brand=clean_text(brands[0].get("name")) if brands else "",
                     category=" > ".join(clean_text(c.get("name")) for c in it.get("categories") or []),
-                    vertical=self.vertical, in_stock=bool(it.get("is_in_stock", True)), **extra,
+                    vertical=self.vertical, in_stock=bool(it.get("is_in_stock", True)),
                 )
             if page >= int(r.headers.get("x-wp-totalpages", page)):
                 break
             page += 1
             await asyncio.sleep(0.3)
-
-
-def _apparel(it: dict, prices: dict, price: float) -> str:
-    """Sizes, colours, gender, SKU, tags and list price of a fashion / sports product, as the Store API lists them.
-    The product list has no stock per size: the sizes are the ones the model comes in."""
-    attributes = {}
-    for a in it.get("attributes") or []:
-        terms = [clean_text(t.get("name"))[:40] for t in a.get("terms") or []][:60]
-        if a.get("name") and terms:
-            attributes[clean_text(a["name"])[:30]] = terms
-    try:
-        regular = int(prices.get("regular_price") or 0) / (10 ** int(prices.get("currency_minor_unit", 2)))
-    except (TypeError, ValueError):
-        regular = 0
-    tags = [clean_text(t.get("name")) for t in it.get("tags") or []]
-    return apparel_attrs(
-        sku=clean_text(it.get("sku"))[:60], handle=str(it.get("slug") or "")[:120],
-        brand=", ".join(clean_text(b.get("name")) for b in (it.get("brands") or [])[:3]),
-        tags=[t for t in tags if 0 < len(t) <= 60][:40], list=regular if regular > price else None, attr=attributes,
-    )
 
 
 STORES = [
