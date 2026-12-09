@@ -1,0 +1,53 @@
+{
+ "model": "dinov2-b14",
+ "rows": 400000,
+ "threads": "2",
+ "formats": {
+  "float32, held as float32": {
+   "dimensions": 768,
+   "memory_mb": 1172,
+   "ms_per_search": 36.4
+  },
+  "float32, held as float16": {
+   "dimensions": 768,
+   "memory_mb": 586,
+   "ms_per_search": 422.2
+  },
+  "float32, held as int8": {
+   "dimensions": 768,
+   "memory_mb": 293,
+   "ms_per_search": 173.0
+  },
+  "pca256, held as float32": {
+   "dimensions": 256,
+   "memory_mb": 391,
+   "ms_per_search": 12.0
+  },
+  "pca256, held as float16": {
+   "dimensions": 256,
+   "memory_mb": 195,
+   "ms_per_search": 130.0
+  },
+  "pca256, held as int8": {
+   "dimensions": 256,
+   "memory_mb": 98,
+   "ms_per_search": 41.5
+  },
+  "pca128, held as float32": {
+   "dimensions": 128,
+   "memory_mb": 195,
+   "ms_per_search": 6.9
+  },
+  "pca128, held as float16": {
+   "dimensions": 128,
+   "memory_mb": 98,
+   "ms_per_search": 61.1
+  },
+  "pca128, held as int8": {
+   "dimensions": 128,
+   "memory_mb": 49,
+   "ms_per_search": 14.2
+  }
+ },
+ "peak_rss_mb": 4752
+}

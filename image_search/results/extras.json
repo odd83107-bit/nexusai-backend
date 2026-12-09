@@ -1,0 +1,20 @@
+{
+ "products_asked": 28,
+ "extra_images": 0,
+ "per_store": {
+  "underarmour": {
+   "products": 14,
+   "refused": 6,
+   "ok": 0,
+   "failed": 0,
+   "stopped": "refused 429"
+  },
+  "megasport": {
+   "products": 14,
+   "refused": 6,
+   "ok": 0,
+   "failed": 0,
+   "stopped": "refused 429"
+  }
+ }
+}

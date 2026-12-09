@@ -1,0 +1,28 @@
+{
+ "rows_fashion_sports": 18646,
+ "with_image": 18635,
+ "with_image_used": 900,
+ "per_store": {
+  "footarmy": 150,
+  "mallshoes": 150,
+  "megasport": 150,
+  "sneakersonline": 150,
+  "underarmour": 150,
+  "weshoes": 150
+ },
+ "with_identity": 281,
+ "adopted": 0,
+ "by_rule": {
+  "code": 228,
+  "sku": 2,
+  "adopted": 0,
+  "pilot": 51
+ },
+ "identities_in_2plus_stores": 14,
+ "products_in_shared_identities": 28,
+ "by_kind": {
+  "shoes": 424,
+  "clothing": 386,
+  "other": 90
+ }
+}

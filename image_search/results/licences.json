@@ -1,0 +1,37 @@
+{
+ "clip-b32": {
+  "hub": "timm/vit_base_patch32_clip_224.openai",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "siglip2-b32": {
+  "hub": "timm/ViT-B-32-SigLIP2-256",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "siglip2-b16": {
+  "hub": "timm/ViT-B-16-SigLIP2",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "siglip2-l16": {
+  "hub": "timm/ViT-L-16-SigLIP2-256",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "dinov2-s14": {
+  "hub": "timm/vit_small_patch14_dinov2.lvd142m",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "dinov2-b14": {
+  "hub": "timm/vit_base_patch14_dinov2.lvd142m",
+  "license": "apache-2.0",
+  "gated": false
+ },
+ "fashion-siglip": {
+  "hub": "Marqo/marqo-fashionSigLIP",
+  "license": "apache-2.0",
+  "gated": false
+ }
+}
