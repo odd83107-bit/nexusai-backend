@@ -27,6 +27,7 @@ flock -n 9 || exit 0
 log() { echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 port_of() { [ "$1" = blue ] && echo 8101 || echo 8102; }
 healthy() { curl -fsS -m 5 "http://127.0.0.1:$1/health" 2>/dev/null | grep -q '"status":"ok"'; }
+products() { curl -fsS -m 5 "http://127.0.0.1:$1/catalog/stats" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["products"])' 2>/dev/null || echo 0; }
 free_mb() { df -m --output=avail / | tail -1 | tr -d ' '; }
 
 public_host() {
@@ -193,8 +194,18 @@ if [ -z "$OK" ]; then
   echo "$LATEST" > "$STATE/failed"; exit 1
 fi
 
-NOW=$(date -u +%FT%TZ)
 OLD_PORT=""; [ -n "$LIVE_COLOUR" ] && OLD_PORT=$(port_of "$LIVE_COLOUR")
+# A fresh backend starts on the small catalogue bundled in the image and loads the full one a little later.
+# Visitors are switched over only once it holds about as many products as the version it replaces.
+if [ -n "$OLD_PORT" ]; then
+  WANT=$(( $(products "$OLD_PORT") * 8 / 10 ))
+  for _ in $(seq 1 60); do
+    [ "$(products "$NEW_PORT")" -ge "$WANT" ] && break
+    sleep 5
+  done
+  log "catalogue in the new version: $(products "$NEW_PORT") products (wanted at least $WANT)"
+fi
+NOW=$(date -u +%FT%TZ)
 write_caddy "$HOST" "$NEW_PORT" "$OLD_PORT" "$LATEST" "$NOW"
 ensure_caddy reload
 ensure_caddy
