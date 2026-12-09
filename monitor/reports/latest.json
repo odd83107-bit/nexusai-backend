@@ -1,42 +1,45 @@
 {
  "summary": {
-  "at": "2026-12-09T17:51+02:00",
-  "run": 2,
-  "status": "יש תקלות",
-  "severe_why": [],
+  "at": "2026-12-10T00:30+02:00",
+  "run": 3,
+  "status": "תקלה חמורה",
+  "severe_why": [
+   "3 חנויות איבדו יותר משליש מהמוצרים"
+  ],
   "build": "2026-12-09-v23-verticals",
   "api": "https://nexusai-backend-osr6.onrender.com",
   "searches": 237,
-  "passed": 206,
-  "failed": 15,
-  "transient": 16,
+  "passed": 195,
+  "failed": 37,
+  "transient": 5,
   "not_run": 0,
-  "median_seconds": 0.55,
-  "worst_seconds": 27.93,
-  "worst_query": "מכונת קביסה",
-  "search_wall_seconds": 167,
+  "median_seconds": 0.26,
+  "worst_seconds": 16.84,
+  "worst_query": "מכונת כביסה זולה",
+  "search_wall_seconds": 165,
   "not_live_checked": 40,
-  "faults": 25,
-  "transient_faults": 19,
-  "recovered": 7,
+  "faults": 55,
+  "transient_faults": 6,
+  "recovered": 10,
   "links": {
-   "ok_price": 25,
-   "blocked": 5
+   "ok_price": 26,
+   "blocked": 4
   },
-  "products": 271194,
-  "stores": 155,
+  "products": 278177,
+  "stores": 156,
   "fault_kinds": {
-   "wrong_type": 7,
-   "legacy": 4,
-   "price_outlier": 2,
-   "few_results": 2,
-   "wrong_size": 1,
+   "legacy": 3,
+   "wrong_type": 9,
+   "price_outlier": 3,
+   "few_results": 1,
+   "duplicate": 22,
+   "picks": 1,
    "no_results": 1,
-   "junk": 3,
-   "fields": 2,
-   "comparison": 1,
-   "store_stale": 1,
-   "store_drop": 1
+   "junk": 4,
+   "fields": 5,
+   "comparison": 2,
+   "store_drop": 3,
+   "store_stale": 1
   }
  },
  "faults": [
@@ -44,20 +47,10 @@
    "kind": "no_results",
    "subject": "מכונת לחם",
    "expected": "לפחות 2 תוצאות",
-   "got": "0 תוצאות אחרי 14.1 שניות",
+   "got": "0 תוצאות אחרי 4.8 שניות",
    "note": "בקטלוג זה נקרא אופה לחם (12 מוצרים)",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "fridge",
-   "expected": "בלי 'ויטרינה' בשלוש הראשונות",
-   "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
@@ -67,56 +60,86 @@
    "got": "מקום 1: טלפון סלולרי Apple iPhone 17 256GB (ועוד 2)",
    "note": null,
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "מקרר",
-   "expected": "בלי 'ויטרינה' בשלוש הראשונות",
-   "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור",
-   "note": "QA1+2: הזול ביותר מקרר לרכב / ויטרינה",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "wrong_type",
    "subject": "תנור",
    "expected": "בלי 'חימום' בשלוש הראשונות",
-   "got": "מקום 1: תנור חימום עומד IPX55 כסוף 2000W דגם 2048-S של SYENERGY",
+   "got": "מקום 1: תנור חימום קוביה AI חכם ועוצמתי עם שלט NRI-9310 UNIVERSE",
    "note": "QA2: הזול ביותר תנור חימום",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "wrong_type",
    "subject": "מייבש",
    "expected": "בלי 'שיער' בשלוש הראשונות",
-   "got": "מקום 1: מייבש וסטיילר לשיער 3 ב1 FlexStyle שארק Shark HD424DE",
+   "got": "מקום 1: מייבש שיער דיגיטלי רמינגטון Remington Hydraluxe Pro EC9001 …",
    "note": "QA2: הזול ביותר מייבש שיער",
    "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
+   "runs": 2,
    "transient": false
   },
   {
    "kind": "wrong_type",
-   "subject": "מכונת כביסה אלקטרה",
-   "expected": "בלי 'חבילת' בשלוש הראשונות",
-   "got": "מקום 2: חבילת מוצרי חשמל התחלה 100 מקרר סאוטר 400 ליטר +תנור משולב …",
-   "note": "QA2: 4 תוצאות, TCL וחבילות",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": false
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "סאונדבר",
-   "expected": "בלי 'מתקן' בשלוש הראשונות",
-   "got": "מקום 1: מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטלוויזיה, עד 15 ק…",
+   "subject": "microwave",
+   "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+   "got": "מקום 1: ״מיקרו R1״",
    "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "טלוויזיה 58 אינץ",
+   "expected": "בלי 'זרוע' בשלוש הראשונות",
+   "got": "מקום 3: זרוע לטלוויזיה 26-58 אינץ' דו מפרקית 3 תנועות V-Star CP402",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מייבש שיער",
+   "expected": "בכל 5 הראשונות: מייבש שיער / פן",
+   "got": "מקום 3: מייבש ומעצב שיער מתקפל דרימי Dreame Pocket",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מיקרוגאל",
+   "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+   "got": "מקום 1: ״מיקרו R1״",
+   "note": "QA1: שגיאת כתיב",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מיקרוגל",
+   "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+   "got": "מקום 1: ״מיקרו R1״",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מקפיא ארון",
+   "expected": "בלי 'מקרר' בשלוש הראשונות",
+   "got": "מקום 2: מקרר ללא מקפיא אינטגרלי 308 ליטר בדירוג אנרגטי A+ Gram KSI …",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
    "runs": 1,
    "transient": false
   },
@@ -126,6 +149,24 @@
    "expected": "כ-3146 מוצרים",
    "got": "0 מוצרים",
    "first_seen": "2026-12-09T17:51+02:00",
+   "runs": 2,
+   "transient": false
+  },
+  {
+   "kind": "store_drop",
+   "subject": "Home Cell",
+   "expected": "כ-312 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "store_drop",
+   "subject": "Triple Y",
+   "expected": "כ-147 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T00:30+02:00",
    "runs": 1,
    "transient": false
   },
@@ -133,77 +174,94 @@
    "kind": "legacy",
    "subject": "מדיח קלים",
    "expected": "תשובה מהקטלוג בתוך 5 שניות",
-   "got": "3 תוצאות מ-אלקטרו ביי (דרך זאפ), אלקטריק סייל (דרך  אחרי 21.1 שניות",
+   "got": "3 תוצאות מ-אלקטרו ביי (דרך זאפ), אלקטריק סייל (דרך  אחרי 14.0 שניות",
    "note": "QA2: אות חסרה",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "legacy",
    "subject": "מכונת כביסה זולה",
    "expected": "תשובה מהקטלוג בתוך 5 שניות",
-   "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 22.4 שניות",
+   "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 16.8 שניות",
    "note": null,
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "legacy",
    "subject": "מכונת קביסה",
    "expected": "תשובה מהקטלוג בתוך 5 שניות",
-   "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 27.9 שניות",
+   "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 14.5 שניות",
    "note": "QA2: החלפת אות נופלת לחיפוש הישן",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "legacy",
-   "subject": "קונבקטור",
-   "expected": "תשובה מהקטלוג בתוך 5 שניות",
-   "got": "2 תוצאות מ-אי דיפו (דרך זאפ) אחרי 17.9 שניות",
-   "note": "בקטלוג כתוב קונווקטור",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "store_stale",
    "subject": "אלקטריק שופ",
    "expected": "עדכון בתוך 12 שעות",
-   "got": "עודכן לפני 12 שעות",
+   "got": "עודכן לפני 19 שעות",
    "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
+   "runs": 2,
    "transient": false
   },
   {
-   "kind": "wrong_size",
-   "subject": "מסך טלוויזיה 50",
-   "expected": "48–51 אינץ' בכל 5 הראשונות",
-   "got": "מקום 4: 65 אינץ' – מעלית לטלוויזיה מהרהיט EAZO EFL65PRO למסך עד…",
+   "kind": "picks",
+   "subject": "שואב אבק לרכב",
+   "expected": "'רמה גבוהה' אינה זולה מהבחירות האחרות",
+   "got": "cheapest ₪59 · popular ₪245 · premium ₪239.92",
    "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
    "transient": false
   },
   {
    "kind": "fields",
    "subject": "חשמל הקרן",
    "expected": "כל כרטיס שלם",
-   "got": "2 כרטיסים ב-2 חיפושים; למשל `תנור משולב 90 סמ`: תמונה – תנור סאוטר משולב גז 5 להבות SAUTER SCO9035IX רחב …",
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `מזגן טורנדו 1 כס`: תמונה – מזגן טורנדו טופ אינורטר 1 כ\"ס Tornado TOP-INV-140…",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
   },
   {
    "kind": "fields",
-   "subject": "סיטי דיל",
+   "subject": "IT-SMART",
    "expected": "כל כרטיס שלם",
-   "got": "1 כרטיסים ב-1 חיפושים; למשל `מקרר מקפיא עליון`: תמונה – מקרר משרדי מקפיא עליון Midea MDRD142FGE50 93 ליטר…",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `מאוורר`: תמונה – מאוורר למארז CoolerMaster SickleFlow 140 ARGB",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "fields",
+   "subject": "MarkShop",
+   "expected": "כל כרטיס שלם",
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `אלקטרה`: תמונה – תנור אפייה משולב צר 50 ס”מ Electra EL5000W – צבע …",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "fields",
+   "subject": "יריד ביתר",
+   "expected": "כל כרטיס שלם",
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `מכונת כביסה פתח עליון`: תמונה – מכונת כביסה פתח עליון 7 ק\"ג Electra ETL10070WH – …",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "fields",
+   "subject": "פרינטר דיל",
+   "expected": "כל כרטיס שלם",
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `רמקול בלוטוס`: תמונה – רמקול נייד בלוטוס Monster GK600 RGB עם 2 מיקרופונ…",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
    "transient": false
   },
   {
@@ -213,8 +271,438 @@
    "got": "3 תוצאות",
    "note": "QA2: החזיר מתלה כביסה",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
+   "runs": 3,
    "transient": false
+  },
+  {
+   "kind": "comparison",
+   "subject": "כתוב 'לפי מחיר המוצר' אבל המחיר של החנות האחרת כולל משלוח (החיסכון מנופח)",
+   "expected": "שורת ההשוואה תואמת את רשימת החנויות",
+   "got": "60 כרטיסים ב-38 חיפושים; למשל `מקרר משרדי`: באג: מוצג ₪388, מחיר המוצר ₪369 – מקרר משרדי כולל תא הקפאה – 50 ליטר Prem…",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 3,
+   "transient": false
+  },
+  {
+   "kind": "comparison",
+   "subject": "סכום החיסכון לא תואם את המחירים",
+   "expected": "שורת ההשוואה תואמת את רשימת החנויות",
+   "got": "13 כרטיסים ב-13 חיפושים; למשל `טוסטר אובן`: כתוב ₪9, לפי מחירי המוצר ₪49.1 – טוסטר אובן 21 ליטר לבן ATL-6621W",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "בראון",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 1 ו-4: BRAUN LP-E12",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "טלוויזיה 58 אינץ",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 3 ו-4: כיסוי מגן לטלוויזיה 55-58 אינץ' - שחור - Ivory Di…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "טלוויזיה סוני",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 6 ו-11: טלוויזיה חכמה Sony 55 אינץ' BRAVIA KD-55X75K 4K U…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מאוורר",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 4 ו-5: מאוורר למארז Jonsbo XA-120B ARGB – בגודל 12 ס''מ …",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מגהץ טפאל",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 3 ו-7: מציאון - מגהץ קיטור אנכי Tefal Access Steam DT713…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מזגן אלקטרה",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-7: מזגן אלקטרה רילקס אינוורטר Electra Relax INVERTER…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מזגן נייד",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 4 ו-11: מזגן נייד אמבסדור Ambassador AMS PAC 12100 11000B…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מזגן תדיראן אינוורטר",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 1 ו-4: מזגן תדיראן עילי גלקסי אינוורטר Tadiran GALAXY IN…",
+   "note": "QA1: רק 3 תוצאות",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת אספרסו",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 5 ו-10: מכונת קפה ואספרסו דלונגי דדיקה דו Delonghi Dedica…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת אספרסו דלונגי",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 1 ו-4: מציאון - מכונת קפה אספרסו Delonghi Icona Vintage …",
+   "note": "QA1: 3 כרטיסי זאפ",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת גילוח",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-3: מכונת גילוח פיליפס Philips Shaver S9000 Prestige …",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת גילוח בראון",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 3 ו-5: מכונת גילוח בראון Braun Series 3 3000VS + קוצץ לא…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת קפה",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-9: מכונת קפה דלונגי דדיקה סטייל Delonghi Dedica Styl…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מכונת קפה נספרסו",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-4: מכונת קפה לקפסולות נספרסו - בעיצוב קומפקטי ולחץ ב…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "מקציף חלב",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 11 ו-12: מקציף חלב SEBE – נפח 300 מ''ל – עוצמה 500W – צבע …",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "נינג'ה",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 3 ו-5: נינג'ה בלנדר​ נייד Ninja Blast BC151BK 470ml בצבע…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "קומקום",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-6: קומקום חשמלי קטן 1 ליטר גולד ליין Gold Line ATL-1…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "קומקום חשמלי",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 1 ו-2: קומקום חשמלי סמג 1.7 ליטר - Smeg KLF03 (צבע ורוד)",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "קנווד",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 9 ו-10: מיקסר קנווד Kenwood kMix KMX751AWH 1000W לבן 5 לי…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "רובורוק",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 2 ו-3: רובורוק שואב שוטף ידני​ אלחוטי עם מוט Roborock F2…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "רמקול JBL",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 1 ו-4: רמקול JBL נייד בלוטוס Go Essential 2 כחול",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "duplicate",
+   "subject": "שואב אבק שארק",
+   "expected": "כל מוצר פעם אחת",
+   "got": "מקומות 7 ו-9: שואב אבק שארק אלחוטי Shark PowerPro IZ380EU",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "price_outlier",
+   "subject": "מכונת כביסה ומייבש",
+   "expected": "מחיר בסביבת ₪5,340 (החציון בתשובה)",
+   "got": "מקום 8: ₪118 – עגלה אוניברסלית למכונת כביסה ומייבש Gold Lin…",
+   "note": null,
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 3,
+   "transient": false
+  },
+  {
+   "kind": "price_outlier",
+   "subject": "מכונת קרח",
+   "expected": "מחיר בסביבת ₪324 (החציון בתשובה)",
+   "got": "מקום 3: ₪8,990 – <!--replace-to-bdi--><span><!--replace-to-bd…",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "price_outlier",
+   "subject": "רובורוק",
+   "expected": "מחיר בסביבת ₪926.50 (החציון בתשובה)",
+   "got": "מקום 6: ₪67 – חומר ניקוי רצפות לשואב רובורוק Roborock 480ml",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "junk",
+   "subject": "סיטי דיל",
+   "expected": "שמות נקיים",
+   "got": "75 שמות; למשל '| יבואן רשמי' ב: מכונת כביסה פתח קדמי 8 ק״ג 1400 סל״ד TCL P608FLG …",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 3,
+   "transient": false
+  },
+  {
+   "kind": "junk",
+   "subject": "שוק החשמל",
+   "expected": "שמות נקיים",
+   "got": "4 שמות; למשל '| יבואן רשמי' ב: מקרר 4 דלתות HISENSE RQ57S מקפיא תחתון, 427 ליטר,…",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 3,
+   "transient": false
+  },
+  {
+   "kind": "junk",
+   "subject": "אבי סופר",
+   "expected": "שמות נקיים",
+   "got": "34 שמות; למשל '<span>' ב: <!--replace-to-bdi--><span><!--replace-to-bdi-->מ…",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  },
+  {
+   "kind": "junk",
+   "subject": "הום אלקטריק",
+   "expected": "שמות נקיים",
+   "got": "3 שמות; למשל '| יבואן רשמי' ב: מכונת כביסה 9 ק\"ג Miele WSG663 WCS עם TwinDos | ת…",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": false
+  }
+ ],
+ "transient": [
+  {
+   "kind": "legacy",
+   "subject": "מקפיא ארון",
+   "expected": "תשובה מהקטלוג בתוך 5 שניות",
+   "got": "3 תוצאות מ-D9Shop (דרך זאפ), דיילי סייל (דרך זאפ),  אחרי 7.0 שניות",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  },
+  {
+   "kind": "legacy",
+   "subject": "מקרר אל גי דלת בדלת",
+   "expected": "תשובה מהקטלוג בתוך 5 שניות",
+   "got": "2 תוצאות מ-מבט אלקטריק (דרך זאפ), תוכי (דרך זאפ) אחרי 11.9 שניות",
+   "note": "QA1: נפל לחיפוש הישן",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  },
+  {
+   "kind": "slow",
+   "subject": "מדיח כילים",
+   "expected": "עד 5 שניות",
+   "got": "6.4 שניות",
+   "note": "QA1: שגיאת כתיב החזירה כרית וצעצוע",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  },
+  {
+   "kind": "few_results",
+   "subject": "bosch washing machine 9kg",
+   "expected": "לפחות 2 תוצאות",
+   "got": "1 תוצאות",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  },
+  {
+   "kind": "few_results",
+   "subject": "מקרר דלת בדלת",
+   "expected": "לפחות 5 תוצאות",
+   "got": "2 תוצאות",
+   "note": null,
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  },
+  {
+   "kind": "few_results",
+   "subject": "פלטה חשמלית לשבת",
+   "expected": "לפחות 5 תוצאות",
+   "got": "4 תוצאות",
+   "note": "QA2: נפל לחיפוש הישן",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 1,
+   "transient": true
+  }
+ ],
+ "recovered": [
+  {
+   "kind": "wrong_type",
+   "subject": "fridge",
+   "expected": "בלי 'ויטרינה' בשלוש הראשונות",
+   "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור",
+   "note": null,
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 2
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מקרר",
+   "expected": "בלי 'ויטרינה' בשלוש הראשונות",
+   "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור",
+   "note": "QA1+2: הזול ביותר מקרר לרכב / ויטרינה",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 2
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "מכונת כביסה אלקטרה",
+   "expected": "בלי 'חבילת' בשלוש הראשונות",
+   "got": "מקום 2: חבילת מוצרי חשמל התחלה 100 מקרר סאוטר 400 ליטר +תנור משולב …",
+   "note": "QA2: 4 תוצאות, TCL וחבילות",
+   "first_seen": "2026-12-09T17:51+02:00",
+   "runs": 1
+  },
+  {
+   "kind": "wrong_type",
+   "subject": "סאונדבר",
+   "expected": "בלי 'מתקן' בשלוש הראשונות",
+   "got": "מקום 1: מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטלוויזיה, עד 15 ק…",
+   "note": null,
+   "first_seen": "2026-12-09T17:51+02:00",
+   "runs": 1
+  },
+  {
+   "kind": "legacy",
+   "subject": "קונבקטור",
+   "expected": "תשובה מהקטלוג בתוך 5 שניות",
+   "got": "2 תוצאות מ-אי דיפו (דרך זאפ) אחרי 17.9 שניות",
+   "note": "בקטלוג כתוב קונווקטור",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 2
+  },
+  {
+   "kind": "wrong_size",
+   "subject": "מסך טלוויזיה 50",
+   "expected": "48–51 אינץ' בכל 5 הראשונות",
+   "got": "מקום 4: 65 אינץ' – מעלית לטלוויזיה מהרהיט EAZO EFL65PRO למסך עד…",
+   "note": null,
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 2
+  },
+  {
+   "kind": "fields",
+   "subject": "סיטי דיל",
+   "expected": "כל כרטיס שלם",
+   "got": "1 כרטיסים ב-1 חיפושים; למשל `מקרר מקפיא עליון`: תמונה – מקרר משרדי מקפיא עליון Midea MDRD142FGE50 93 ליטר…",
+   "first_seen": "2026-12-09T08:23+02:00",
+   "runs": 2
   },
   {
    "kind": "few_results",
@@ -223,27 +711,7 @@
    "got": "2 תוצאות",
    "note": "פן = מייבש שיער",
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "comparison",
-   "subject": "כתוב 'לפי מחיר המוצר' אבל המחיר של החנות האחרת כולל משלוח (החיסכון מנופח)",
-   "expected": "שורת ההשוואה תואמת את רשימת החנויות",
-   "got": "16 כרטיסים ב-16 חיפושים; למשל `קולט אדים`: הום סנטר: מוצג ₪1038.9, מחיר המוצר ₪999 – קולט אדים צמוד קיר - 60 ס\"מ Midea 60V71…",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "price_outlier",
-   "subject": "מכונת כביסה ומייבש",
-   "expected": "מחיר בסביבת ₪2,694.95 (החציון בתשובה)",
-   "got": "מקום 4: ₪118 – עגלה אוניברסלית למכונת כביסה ומייבש Gold Lin…",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
+   "runs": 2
   },
   {
    "kind": "price_outlier",
@@ -252,26 +720,7 @@
    "got": "מקום 1: ₪90 – מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטל…",
    "note": null,
    "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "junk",
-   "subject": "סיטי דיל",
-   "expected": "שמות נקיים",
-   "got": "268 שמות; למשל '| יבואן רשמי' ב: CHIQ MC-W708W - מכונת כביסה פתח קדמי חכמה 7 ק\"ג 1…",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
-  },
-  {
-   "kind": "junk",
-   "subject": "שוק החשמל",
-   "expected": "שמות נקיים",
-   "got": "5 שמות; למשל '| יבואן רשמי' ב: מקרר 4 דלתות HISENSE RQ57S מקפיא תחתון, 427 ליטר,…",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 2,
-   "transient": false
+   "runs": 2
   },
   {
    "kind": "junk",
@@ -279,263 +728,6 @@
    "expected": "שמות נקיים",
    "got": "2 שמות; למשל '<br />' ב: שעון חכם סמסונג גלקסי ווטש אולטרה 2 כסוף <br />Sa…",
    "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": false
-  }
- ],
- "transient": [
-  {
-   "kind": "no_results",
-   "subject": "bosch washing machine 9kg",
-   "expected": "לפחות 2 תוצאות",
-   "got": "0 תוצאות אחרי 16.4 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "no_results",
-   "subject": "מקפיא ארון",
-   "expected": "לפחות 3 תוצאות",
-   "got": "0 תוצאות אחרי 13.1 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "legacy",
-   "subject": "פלטה חשמלית לשבת",
-   "expected": "תשובה מהקטלוג בתוך 5 שניות",
-   "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 19.8 שניות",
-   "note": "QA2: נפל לחיפוש הישן",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "בוש",
-   "expected": "עד 5 שניות",
-   "got": "7.1 שניות",
-   "note": "QA1: בלנדר מוט ותבניות במקום מוצרים גדולים",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מיחם",
-   "expected": "עד 5 שניות",
-   "got": "9.1 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מייבש כביסה",
-   "expected": "עד 5 שניות",
-   "got": "15.5 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מייבש שיער",
-   "expected": "עד 5 שניות",
-   "got": "5.3 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מכונת כביסא",
-   "expected": "עד 5 שניות",
-   "got": "5.2 שניות",
-   "note": "QA1: שגיאת כתיב",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מכונת כביסה AEG 8 קילו",
-   "expected": "עד 5 שניות",
-   "got": "5.3 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מכונת כביסה מילה",
-   "expected": "עד 5 שניות",
-   "got": "5.3 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מכונת כביסה משולבת מייבש",
-   "expected": "עד 5 שניות",
-   "got": "5.2 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מפזר חום",
-   "expected": "עד 5 שניות",
-   "got": "5.3 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "מקפיא שוכב",
-   "expected": "עד 5 שניות",
-   "got": "9.0 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "סיר לחץ חשמלי",
-   "expected": "עד 5 שניות",
-   "got": "7.3 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "פלטת שבת",
-   "expected": "עד 5 שניות",
-   "got": "8.2 שניות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "פן לשיער",
-   "expected": "עד 5 שניות",
-   "got": "5.2 שניות",
-   "note": "פן = מייבש שיער",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "slow",
-   "subject": "תנור",
-   "expected": "עד 5 שניות",
-   "got": "8.9 שניות",
-   "note": "QA2: הזול ביותר תנור חימום",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "few_results",
-   "subject": "מכונת כביסה אלקטרה",
-   "expected": "לפחות 5 תוצאות",
-   "got": "4 תוצאות",
-   "note": "QA2: 4 תוצאות, TCL וחבילות",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  },
-  {
-   "kind": "few_results",
-   "subject": "רמקול בלוטוס",
-   "expected": "לפחות 5 תוצאות",
-   "got": "2 תוצאות",
-   "note": null,
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 1,
-   "transient": true
-  }
- ],
- "recovered": [
-  {
-   "kind": "wrong_type",
-   "subject": "bosch washing machine 9kg",
-   "expected": "בכל 3 הראשונות: מכונת כביסה / מכונות כביסה / washing",
-   "got": "מקום 1: Home | Bosch in the USA (ועוד 2)",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "microwave",
-   "expected": "בכל 5 הראשונות: מיקרוגל / microwave",
-   "got": "מקום 3: מיקרו-תנור בנוי Compact Oven דגם SAUTER CUISINE 6071W | יבו…",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "מיקרוגאל",
-   "expected": "בכל 5 הראשונות: מיקרוגל / microwave",
-   "got": "מקום 3: מיקרו-תנור בנוי Compact Oven דגם SAUTER CUISINE 6071W | יבו…",
-   "note": "QA1: שגיאת כתיב",
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "מיקרוגל",
-   "expected": "בכל 5 הראשונות: מיקרוגל / microwave",
-   "got": "מקום 3: מיקרו-תנור בנוי Compact Oven דגם SAUTER CUISINE 6071W | יבו…",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "wrong_type",
-   "subject": "מקפיא ארון",
-   "expected": "בלי 'מקרר' בשלוש הראשונות",
-   "got": "מקום 2: מקרר ללא מקפיא אינטגרלי 308 ליטר בדירוג אנרגטי A+ Gram KSI …",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "wrong_size",
-   "subject": "תנור משולב 60 סמ",
-   "expected": "55–62 ס\"מ בכל 5 הראשונות",
-   "got": "מקום 3: 45 ס\"מ – תנור משולב מיקרוגל בנוי ברטזוני Bertazzoni 6…",
-   "note": null,
-   "first_seen": "2026-12-09T08:23+02:00",
-   "runs": 1
-  },
-  {
-   "kind": "fields",
-   "subject": "יריד ביתר",
-   "expected": "כל כרטיס שלם",
-   "got": "4 כרטיסים ב-5 חיפושים; למשל `מכונת כביסה פתח עליון`: תמונה – מכונת כביסה פתח עליון 7 ק\"ג Electra ETL10070WH – …",
-   "first_seen": "2026-12-09T08:23+02:00",
    "runs": 1
   }
  ],
@@ -544,17 +736,17 @@
    "q": "מכונת כביסה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.41,
+   "seconds": 0.38,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה Fujicom FJWM2060T1 6 ק\"ג פוג'יקום"
+   "first": "מכונת כביסה 6 ק\"ג דגם WG-NLDF06W5S"
   },
   {
    "q": "מכונת כביסה 7 קילו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.41,
+   "seconds": 0.46,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -564,7 +756,7 @@
    "q": "מכונת כביסה 8 קג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.4,
+   "seconds": 0.67,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -574,7 +766,7 @@
    "q": "מכונת כביסה 9 ק\"ג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.4,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -584,7 +776,7 @@
    "q": "מכונת כביסה 10 קילו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -598,43 +790,43 @@
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה פתח חזית 11 ק''ג בטכנולוגיית EcoBubble דגם Sams…"
+   "first": "מכונת כביסה פתח חזית LUXOR לוקסור 11 ק\"ג מדגם:TWF110-G14306…"
   },
   {
    "q": "מכונת כביסה פתח עליון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.56,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה קריסטל פתח עליון 6 ק\"ג 1000 סל\"ד דגם WC6000"
+   "first": "Crystal WC6000 מכונת כביסה פתח עליון 6 ק''ג קריסטל"
   },
   {
    "q": "מכונת כביסה פתח קידמי בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה פתח חזית 9 קג 1400 סלד תוצרת פולין Bosch WAN282…"
+   "first": "מכונת כביסה פתח קידמי Bosch WAN20170GPL 7 ק”ג"
   },
   {
    "q": "מכונת כביסה בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.28,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה Bosch WAN28178IL 8 ק\"ג בוש"
+   "first": "מכונת כביסה Bosch WAN2428MPL בוש 8 ק”ג"
   },
   {
    "q": "מכונת כביסה סמסונג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
+   "seconds": 0.34,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -644,7 +836,7 @@
    "q": "מכונת כביסה LG",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -654,83 +846,54 @@
    "q": "מכונת כביסה אלקטרה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
-   "results": 4,
+   "seconds": 0.29,
+   "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'חבילת' בשלוש הראשונות",
-     "got": "מקום 2: חבילת מוצרי חשמל התחלה 100 מקרר סאוטר 400 ליטר +תנור משולב …"
-    },
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "4 תוצאות"
-    }
-   ],
-   "first": "מכונת כביסה TCL קילו 7 ק\"ג 1400 סלד P607FLW אחריות ושירות א…"
+   "fails": [],
+   "first": "מכונת כביסה פתח חזית 7 ק”ג Electra EL70 במהירות 1200 סל”ד –…"
   },
   {
    "q": "מכונת כביסה AEG 8 קילו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.25,
-   "results": 10,
+   "seconds": 0.24,
+   "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.3 שניות"
-    }
-   ],
+   "fails": [],
    "first": "מכונת כביסה AEG LFX6I8264B 8 ק\"ג"
   },
   {
    "q": "מכונת כביסה מילה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.27,
+   "seconds": 0.32,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.3 שניות"
-    }
-   ],
+   "fails": [],
    "first": "מכונת כביסה Miele WDB020 7 ק\"ג"
   },
   {
    "q": "מכונת כביסא",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.24,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.2 שניות"
-    }
-   ],
-   "first": "מכונת כביסה Fujicom FJWM2060T1 6 ק\"ג פוג'יקום"
+   "fails": [],
+   "first": "מכונת כביסה 6 ק\"ג דגם WG-NLDF06W5S"
   },
   {
    "q": "מכונת קביסה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 27.93,
+   "seconds": 14.47,
    "results": 3,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 27.9 שניות"
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 14.5 שניות"
     }
    ],
    "first": "מכונת כביסה Bosch WAN28278IL 8 ק\"ג"
@@ -739,14 +902,14 @@
    "q": "מכונת כביסה זולה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 22.44,
+   "seconds": 16.84,
    "results": 3,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 22.4 שניות"
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 16.8 שניות"
     },
     {
      "kind": "wrong_type",
@@ -760,14 +923,14 @@
    "q": "מכונת כביסה ומייבש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 4.65,
-   "results": 10,
+   "seconds": 3.64,
+   "results": 12,
    "source": "catalog",
    "fails": [
     {
      "kind": "price_outlier",
-     "expected": "מחיר בסביבת ₪2,694.95 (החציון בתשובה)",
-     "got": "מקום 4: ₪118 – עגלה אוניברסלית למכונת כביסה ומייבש Gold Lin…"
+     "expected": "מחיר בסביבת ₪5,340 (החציון בתשובה)",
+     "got": "מקום 8: ₪118 – עגלה אוניברסלית למכונת כביסה ומייבש Gold Lin…"
     }
    ],
    "first": "מכונת כביסה משולבת 8 ק\"ג ומייבש 6 ק\"ג דגם MFL80-DU1403B של …"
@@ -776,74 +939,63 @@
    "q": "מכונת כביסה משולבת מייבש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.25,
+   "seconds": 3.64,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.2 שניות"
-    }
-   ],
+   "fails": [],
    "first": "מכונת כביסה משולבת מייבש - 8/12 ק\"ג SCHNEIDER SCHCW0128G שנ…"
   },
   {
    "q": "samsung washing machine",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.54,
+   "seconds": 0.95,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה 9 קג סמסונג Samsung WW9ST4542TE"
+   "first": "Samsung מכונת כביסה פתח קדמי תוכנית קיטור, בקיבולת 7 ק\"ג לב…"
   },
   {
    "q": "washing machine",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.04,
+   "seconds": 0.93,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת כביסה Fujicom FJWM2060T1 6 ק\"ג פוג'יקום"
+   "first": "מכונת כביסה 6 ק\"ג דגם WG-NLDF06W5S"
   },
   {
    "q": "bosch washing machine 9kg",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 16.36,
-   "results": 0,
-   "source": "none",
+   "seconds": 1.67,
+   "results": 1,
+   "source": "catalog",
    "fails": [
     {
-     "kind": "no_results",
+     "kind": "few_results",
      "expected": "לפחות 2 תוצאות",
-     "got": "0 תוצאות אחרי 16.4 שניות"
+     "got": "1 תוצאות"
     }
-   ]
+   ],
+   "first": "מכונת כביסה בוש 9KG WAN282E9PL BOSCH"
   },
   {
    "q": "מייבש כביסה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 15.54,
+   "seconds": 1.65,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "15.5 שניות"
-    }
-   ],
-   "first": "מייבש כביסה 7 ק\"ג Neon NE-DRP7GW – צבע לבן"
+   "fails": [],
+   "first": "מייבש כביסה 8 קג לבן PR-80WL1V פירלס Peerless"
   },
   {
    "q": "מיבש כביסה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.38,
    "results": 3,
    "source": "catalog",
    "fails": [
@@ -859,17 +1011,17 @@
    "q": "מייבש קונדנסור 8 קילו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.48,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מייבש כביסה קונדנסור 8 ק\"ג דגם GALANZ DC-80S5C"
+   "first": "מייבש כביסה קונדנסור 8 ק\"ג- Hyundai HAQ-85M"
   },
   {
    "q": "מייבש כביסה משאבת חום",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.47,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -879,7 +1031,7 @@
    "q": "מייבש כביסה בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.66,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -889,63 +1041,63 @@
    "q": "מייבש כביסה 9 קג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
+   "seconds": 0.28,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מייבש כביסה 9 קילו דגם CSEV9DFS קנדי CANDY"
+   "first": "מייבש כביסה 9 ק\"ג צינור פליטה קנדי CANDY CSV9DFS יבואן רשמי"
   },
   {
    "q": "מייבש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.35,
    "results": 12,
    "source": "catalog",
    "fails": [
     {
      "kind": "wrong_type",
      "expected": "בלי 'שיער' בשלוש הראשונות",
-     "got": "מקום 1: מייבש וסטיילר לשיער 3 ב1 FlexStyle שארק Shark HD424DE"
+     "got": "מקום 1: מייבש שיער דיגיטלי רמינגטון Remington Hydraluxe Pro EC9001 …"
     }
    ],
-   "first": "מייבש וסטיילר לשיער 3 ב1 FlexStyle שארק Shark HD424DE"
+   "first": "מייבש שיער דיגיטלי רמינגטון Remington Hydraluxe Pro EC9001 …"
   },
   {
    "q": "מייבש כביסה סמסונג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
-   "results": 9,
+   "seconds": 0.39,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מייבש כביסה קונדנסור 7 קילו Samsung DV7ST4200TE Heat Pump ל…"
+   "first": "מייבש כביסה Samsung DV90DG52A0AE 9 ק”ג סמסונג"
   },
   {
    "q": "מדיח כלים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.74,
+   "seconds": 0.28,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מדיח כלים רחב Fujicom FJDW24BK פוג'יקום"
+   "first": "מדיח כלים על השיש Crystal MTD-556S קריסטל"
   },
   {
    "q": "מדיח",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מדיח כלים רחב Fujicom FJDW24BK פוג'יקום"
+   "first": "מדיח כלים על השיש Crystal MTD-556S קריסטל"
   },
   {
    "q": "מדיח כלים צר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.85,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -955,17 +1107,17 @@
    "q": "מדיח כלים אינטגרלי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.63,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מדיח אינטגרלי צר 10 מערכות כלים דגם WQP8-W7704M מבית MIDEA …"
+   "first": "PEERLESS PR-BIDW-14 מדיח כלים 14 מערכות אינטגרלי מלא"
   },
   {
    "q": "מדיח רחב בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 4.45,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -975,24 +1127,30 @@
    "q": "מדיח כילים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 4.33,
+   "seconds": 6.35,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מדיח כלים רחב Fujicom FJDW24BK פוג'יקום"
+   "fails": [
+    {
+     "kind": "slow",
+     "expected": "עד 5 שניות",
+     "got": "6.4 שניות"
+    }
+   ],
+   "first": "מדיח כלים על השיש Crystal MTD-556S קריסטל"
   },
   {
    "q": "מדיח קלים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 21.06,
+   "seconds": 14.04,
    "results": 3,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-אלקטרו ביי (דרך זאפ), אלקטריק סייל (דרך  אחרי 21.1 שניות"
+     "got": "3 תוצאות מ-אלקטרו ביי (דרך זאפ), אלקטריק סייל (דרך  אחרי 14.0 שניות"
     }
    ],
    "first": "מדיח כלים Miele G4264 SCVi מילה"
@@ -1001,7 +1159,7 @@
    "q": "מדיח כלים 45 סמ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 4.26,
+   "seconds": 2.52,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1011,17 +1169,17 @@
    "q": "מדיח כלים סימנס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.51,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מדיח כלים רחב Siemens SN636X00CE סימנס"
+   "first": "<!--replace-to-bdi--><span><!--replace-to-bdi-->מדיח כלים א…"
   },
   {
    "q": "מדיח כלים מילה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.14,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1031,7 +1189,7 @@
    "q": "dishwasher bosch",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.35,
+   "seconds": 0.47,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1041,59 +1199,47 @@
    "q": "מקרר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.4,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'ויטרינה' בשלוש הראשונות",
-     "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור"
-    }
-   ],
-   "first": "מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור"
+   "fails": [],
+   "first": "מקרר 48 ליטר סופר שקט BCH48"
   },
   {
    "q": "fridge",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.44,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'ויטרינה' בשלוש הראשונות",
-     "got": "מקום 1: מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור"
-    }
-   ],
-   "first": "מקרר ויטרינה מסחרי 46 ליטר DE-FROST שחור"
+   "fails": [],
+   "first": "מקרר 48 ליטר סופר שקט BCH48"
   },
   {
    "q": "מקרר 500 ליטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.39,
+   "seconds": 0.42,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר 2 דלתות LUXOR DF 480 מקפיא עליון, 480 ליטר-לבן | יבואן…"
+   "first": "מקרר מקפיא עליון 508 ליטר BCD-508W GW INV NO FROST זכוכית ל…"
   },
   {
    "q": "מקרר 437 ליטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.77,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר מקפיא עליון Amcor HR491 416 ליטר אמקור"
+   "first": "מקרר מקפיא עליון 423 ליטר BCD-423W GW INV זכוכית לבנה PROSO…"
   },
   {
    "q": "מקרר 4 דלתות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1103,7 +1249,7 @@
    "q": "מקרר סמסונג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.31,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1113,67 +1259,73 @@
    "q": "מקרר סמסונג 500 ליטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
-   "results": 1,
+   "seconds": 0.2,
+   "results": 8,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר סמסונג RB50DG601ES9 עם מקפיא תחתון, 508 ליטר בגימור ני…"
+   "first": "מקרר מקפיא עליון 476 ליטר Samsung RT46K6331WW לבן סמסונג יב…"
   },
   {
    "q": "מקרר משרדי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.33,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר משרדי כולל תא הקפאה - 50 ליטר Premier PR50W לבן פרימיי…"
+   "first": "מקרר משרדי כולל תא הקפאה – 50 ליטר Premier פרימייר PR50W לבן"
   },
   {
    "q": "מקרר יין",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 1.66,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר יין 12 בקבוקים Electro Hanan EL-4012 אלקטרו חנן - Elec…"
+   "first": "מקרר יין פרימיום ל-12 בקבוקים לאחסון יוקרתי ושימור מושלם דג…"
   },
   {
    "q": "מקרר אל גי דלת בדלת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.87,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מקרר 2 דלתות LG GR-B445XE בנפח 395 ליטר עם מקפיא עליון, רוח…"
+   "seconds": 11.88,
+   "results": 2,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "2 תוצאות מ-מבט אלקטריק (דרך זאפ), תוכי (דרך זאפ) אחרי 11.9 שניות"
+    }
+   ],
+   "first": "LG מקרר 4 דלתות דגם GRB608BDID זכוכית שחורה אל גי"
   },
   {
    "q": "מקרר LG",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.84,
+   "seconds": 4.84,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר 2 דלתות LG GR-B445XE בנפח 395 ליטר עם מקפיא עליון, רוח…"
+   "first": "מקרר מקפיא עליון דגם GE210LG גנרל GENERAL ירוק בהיר רטרו"
   },
   {
    "q": "מקרר מקפיא תחתון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.86,
+   "seconds": 3.34,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר מקפיא תחתון Fujicom FJNF380BK 341 ליטר פוג'יקום"
+   "first": "מקרר מקפיא תחתון DE-FROST פירלס BCD-258 W לבן Peerless"
   },
   {
    "q": "מקרר מקפיא עליון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.55,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1183,57 +1335,63 @@
    "q": "מקרר דלת בדלת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
-   "results": 12,
+   "seconds": 0.33,
+   "results": 2,
    "source": "catalog",
-   "fails": [],
-   "first": "מקרר משרדי 86 ליטר DE – FROST דלת זכוכית לבנה"
+   "fails": [
+    {
+     "kind": "few_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "2 תוצאות"
+    }
+   ],
+   "first": "חוצץ למדף אחסון מוצרי מזון בדלת המקרר למקררי שארפ SHARP 4 ד…"
   },
   {
    "q": "מקרר בלומברג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.26,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר עם מקפיא תחתון נפח 554 ליטר בגימור נירוסטה תוצרת Blomb…"
+   "first": "מקרר מקפיא 220 ליטר לבן בלומברג BLOMBERG FNT3661WP יבואן רש…"
   },
   {
    "q": "מקרר שארפ 4 דלתות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.28,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר שארפ 4 דלתות 472 ליטר ברוטו נירוסטה SJ-8420SL"
+   "first": "מקרר 4 דלתות מקפיא תחתון גימור נירוסטה מבית SHARP דגם SJ-FH…"
   },
   {
    "q": "מקרר מיני בר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.27,
-   "results": 8,
+   "seconds": 0.22,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר מיני בר לבן דגם WES-1051W"
+   "first": "מקרר מיני בר 50 ליטר לבן SUZUKI"
   },
   {
    "q": "מקרר לבן 600 ליטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.25,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר מקפיא תחתון 580 ליטר Beko בקו CN160238W לבן"
+   "first": "מקרר מקפיא תחתון NO-FROST 588 ליטר FJ-NF766WE לבן פוגיקום F…"
   },
   {
    "q": "מקרר האייר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.75,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1243,7 +1401,7 @@
    "q": "מקרר בקו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.32,
+   "seconds": 0.71,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1253,17 +1411,17 @@
    "q": "מקפיא",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
+   "seconds": 0.63,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקפיא 3 מגירות 97 ליטר דגם FREEZ 120L WH"
+   "first": "מקפיא 30 ליטר לשטח"
   },
   {
    "q": "מקפיא 6 מגירות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.37,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1273,139 +1431,134 @@
    "q": "מקפיא 7 מגירות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקפיא 7 מגירות 242 ליטר Normande נורמנדה ND298 נירוסטה מושח…"
+   "first": "מקפיא עומד 195 ליטר Premier פרימייר PF195W | 7 מגירות נשלפו…"
   },
   {
    "q": "פריזר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.26,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מקפיא 3 מגירות 97 ליטר דגם FREEZ 120L WH"
+   "first": "מקפיא 30 ליטר לשטח"
   },
   {
    "q": "מקפיא ארון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 13.12,
-   "results": 0,
-   "source": "none",
+   "seconds": 7.0,
+   "results": 3,
+   "source": "legacy",
    "fails": [
     {
-     "kind": "no_results",
-     "expected": "לפחות 3 תוצאות",
-     "got": "0 תוצאות אחרי 13.1 שניות"
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-D9Shop (דרך זאפ), דיילי סייל (דרך זאפ),  אחרי 7.0 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בלי 'מקרר' בשלוש הראשונות",
+     "got": "מקום 2: מקרר ללא מקפיא אינטגרלי 308 ליטר בדירוג אנרגטי A+ Gram KSI …"
     }
-   ]
+   ],
+   "first": "מקפיא מתחת לשיש 3 תאים Defrost נפח 95 ליטר SMEG U8F082DE1"
   },
   {
    "q": "מקפיא שוכב",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 8.97,
+   "seconds": 1.72,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "9.0 שניות"
-    }
-   ],
-   "first": "מקפיא/מקרר שוכב - 200 ליטר Eco Euro HARC-L200 אקו יורו - Ec…"
+   "fails": [],
+   "first": "מקפיא/מקרר שוכב 200 ליטר לבן ECO EURO דגם HARC-L200 יבואן ר…"
   },
   {
    "q": "תנור",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 8.94,
+   "seconds": 1.7,
    "results": 12,
    "source": "catalog",
    "fails": [
     {
      "kind": "wrong_type",
      "expected": "בלי 'חימום' בשלוש הראשונות",
-     "got": "מקום 1: תנור חימום עומד IPX55 כסוף 2000W דגם 2048-S של SYENERGY"
-    },
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "8.9 שניות"
+     "got": "מקום 1: תנור חימום קוביה AI חכם ועוצמתי עם שלט NRI-9310 UNIVERSE"
     }
    ],
-   "first": "תנור חימום עומד IPX55 כסוף 2000W דגם 2048-S של SYENERGY"
+   "first": "תנור חימום קוביה AI חכם ועוצמתי עם שלט NRI-9310 UNIVERSE"
   },
   {
    "q": "תנור בנוי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור בנוי 60 סמ זכוכית שחורה בנפח 60 ליטר דגם WES-BI60S"
+   "first": "תנור בנוי NAKASUMI NAK נקסומי BI70BGL"
   },
   {
    "q": "תנור משולב גז",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.66,
+   "seconds": 1.95,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור משולב צר סול SOL GSB56SF – 50 ס״מ, 4 להבות גז, שחור"
+   "first": "תנור משולב גז 50 פירלס PR 5005 IX סילבר Peerless"
   },
   {
    "q": "תנור בנוי בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 1.65,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור בנוי Bosch HBA514BB3 בוש שחור 60 ס\"מ בנפח 71 ליטר עם ט…"
+   "first": "תנור בנוי Bosch דגם HBF113BR0Y"
   },
   {
    "q": "תנור אפייה פירוליטי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 2.91,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור אפייה בנוי פירוליטי 66 ליטר Sauter CUSINE 5050B שחור -…"
+   "first": "תנור אפייה בנוי פירוליטי 66 ליטר Sauter Cuisine 5050B – צבע…"
   },
   {
    "q": "תנור משולב 60 סמ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 2.9,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור אפייה משולב שחור Meister מייסטר אחריות אלקטרה M6060B ס…"
+   "first": "תנור אפייה משולב עומד ברוחב 60 ס\"מ דגם 24DMS4G113/6777 צבע …"
   },
   {
    "q": "תנור משולב 90 סמ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.43,
+   "seconds": 2.71,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור משולב גז 90 ס''מ Lenco LFS9021SIX"
+   "first": "תנור משולב כיריים גז - 5 להבות 90 ס\"מ Normande ND-9262 נורמ…"
   },
   {
    "q": "תנור בנוי סאוטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.56,
+   "seconds": 0.35,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1415,7 +1568,7 @@
    "q": "תנור בנוי אלקטרולוקס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1425,7 +1578,7 @@
    "q": "טוסטר אובן",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1435,37 +1588,37 @@
    "q": "תנור אפיה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.74,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "תנור אפיה בילד אין MIDEA 65DME30007S 6770"
+   "first": "תנור אפיה בילד אין MIDEA מידאה 65DME30004 6772"
   },
   {
    "q": "כיריים אינדוקציה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
+   "seconds": 0.33,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "כיריים אינדוקציה Midea MCID3592A1C מידאה"
+   "first": "כיריים דומינו אינדוקציה כולל אזור גמיש Midea מידאה MC-ID359…"
   },
   {
    "q": "כיריים גז 5 להבות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
+   "seconds": 0.32,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "כיריים גז 5 להבות 70 סמ נירוסטה דגם WES-GH500IX של WESTIN"
+   "first": "כיריים גז 5 להבות נירוסטה לוקסור Luxor LUX-705 CI"
   },
   {
    "q": "כיריים קרמיות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1475,17 +1628,17 @@
    "q": "כיריים גז",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "כיריים גז - 4 להבות Eco Euro ECS-604B"
+   "first": "כיריים גז - 4 להבות Pilot PILGH60ENB שחור פיילוט"
   },
   {
    "q": "כיריים חשמליות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1495,17 +1648,17 @@
    "q": "כיריים אינדוקציה בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.58,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "כיריים אינדוקציה Bosch PIE611BB5E – ברוחב 60 ס״מ עם PowerBo…"
+   "first": "כיריים אינדוקציה 60 ס\"מ BOSCH בוש דגם PUG611AA5E | 4 אזורי …"
   },
   {
    "q": "כיריים גז 4 להבות",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
+   "seconds": 0.34,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1515,48 +1668,48 @@
    "q": "כיריים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "Beko HIGG64124SX - כיריים גז 4 מבערי SABAF נירוסטה 60 ס״מ ב…"
+   "first": "כיריים אינדוקציה כפולות על השיש CHROMEX CHP-2242 כרומקס"
   },
   {
    "q": "קולט אדים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.35,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "קולט אדים להתקנה מתחת לארון מטבח Midea 60F49-W לבן"
+   "first": "קולט אדים טלסקופי מובנה Turbo Air טורבו אייר TILLY IX/F/60 …"
   },
   {
    "q": "קולט אדים 90 סמ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "קולט אדים 90 ס׳׳מ Fujicom FJ-CHT74W פוג'יקום"
+   "first": "קולט אדים ארובה 90 ס\"מ דגם FJ-CHT90BL פוג'יקום FUJICOM זכוכ…"
   },
   {
    "q": "קולט אדים 60 סמ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.43,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "קולט אדים Midea 60F49 - רוחב 60 ס״מ לבן עם יניקה 380 מק״ש |…"
+   "first": "קולט אדים טלסקופי מובנה Turbo Air טורבו אייר TILLY WH/F/60 …"
   },
   {
    "q": "קולט אדים אי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
-   "results": 1,
+   "seconds": 0.26,
+   "results": 12,
    "source": "catalog",
    "fails": [],
    "first": "קולט אדים אי AEG א.א.ג. X71453MI10"
@@ -1568,78 +1721,96 @@
    "seconds": 0.35,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מיקרוגל מכני - 20 ליטר Meister BY ELECTRA MWM200B שחור"
+   "fails": [
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+     "got": "מקום 1: ״מיקרו R1״"
+    }
+   ],
+   "first": "״מיקרו R1״"
   },
   {
    "q": "מיקרוגל בנוי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.34,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקרוגל בנוי דיגיטלי משולב גריל Sauter דגם MW6623B יבואן רש…"
+   "first": "מיקרוגל בנוי משולב גריל 25 ליטר לבן SAUTER יבואן רשמי – דגם…"
   },
   {
    "q": "מיקרוגאל",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.58,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מיקרוגל מכני - 20 ליטר Meister BY ELECTRA MWM200B שחור"
+   "fails": [
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+     "got": "מקום 1: ״מיקרו R1״"
+    }
+   ],
+   "first": "״מיקרו R1״"
   },
   {
    "q": "מיקרוגל סאוטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.47,
+   "seconds": 0.34,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקרוגל מכני נפח 20 ליטר SAUTER MWS4020W סאוטר לבן"
+   "first": "מיקרוגל Sauter MW3020 20 ליטר סאוטר מתצוגה"
   },
   {
    "q": "מיקרוגל 30 ליטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
-   "results": 10,
+   "seconds": 0.3,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקרוגל MIDEA EG9P032MX 29 ליטר"
+   "first": "מיקרוגל דיגיטלי - 30 ליטר Premier PM305B שחור פרימייר"
   },
   {
    "q": "מיקרוגל משולב גריל",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.26,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקרוגל משולב גריל 29 ליטר Midea EG9P032MX | פאנל בעברית | …"
+   "first": "מיקרוגל דיגיטלי 23 ליטר משולב גריל כרומקס | Chromex Chef CH…"
   },
   {
    "q": "microwave",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מיקרוגל מכני - 20 ליטר Meister BY ELECTRA MWM200B שחור"
+   "fails": [
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 5 הראשונות: מיקרוגל / microwave / מיקרו תנור",
+     "got": "מקום 1: ״מיקרו R1״"
+    }
+   ],
+   "first": "״מיקרו R1״"
   },
   {
    "q": "מזגן",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן עילי Haier Ozz Inv WiFi 11 1.0 כ\"ס האייר"
+   "first": "מזגן נייד Prosonic PER-09CPH 9000BTU"
   },
   {
    "q": "מזגן 1 כ\"ס",
@@ -1655,7 +1826,7 @@
    "q": "מזגן 1.5 כוח סוס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.32,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1665,78 +1836,96 @@
    "q": "מזגן 12000 BTU",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
-   "results": 3,
+   "seconds": 0.23,
+   "results": 4,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן נייד TORNADO TO GO-16 EU טורנדו לחימום וקירור עם צינור…"
+   "first": "16000-AI דגם Aiwa 12000BTU מזגן נייד"
   },
   {
    "q": "מזגן נייד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מזגן נייד Saga Move 16 סאגה"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 4 ו-11: מזגן נייד אמבסדור Ambassador AMS PAC 12100 11000B…"
+    }
+   ],
+   "first": "מזגן נייד Prosonic PER-09CPH 9000BTU"
   },
   {
    "q": "מזגן אלקטרה 2.5 כס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
-   "results": 10,
+   "seconds": 0.29,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן עילי אלקטרה רילקס אינוורטר 2.5 כ\"ס - BTU 24,260 - מצב …"
+   "first": "מזגן אלקטרה עילי 2.5 כ\"ס Relax Inverter 340"
   },
   {
    "q": "מזגן תדיראן אינוורטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.28,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מזגן עילי תדיראן TADIRAN APOLLO N INVERTER 140NG אפולו אינו…"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 1 ו-4: מזגן תדיראן עילי גלקסי אינוורטר Tadiran GALAXY IN…"
+    }
+   ],
+   "first": "מזגן תדיראן אמקור אינוורטר Tadiran Amcor Inverter 14NG 8,53…"
   },
   {
    "q": "מזגן 3.2 כוח סוס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן עילי Haier Ozz Inv WiFi 35 3.5 כ\"ס"
+   "first": "מזגן טורנדו עילי 3 כ\"ס Iska Inv 30 X WIFI EU"
   },
   {
    "q": "מזגן תדיראן",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן נייד 1.0 כ\"ס Tadiran Move Air 10NG"
+   "first": "מזגן עילי Tadiran Sfera Inverter 10 NG 1.0 כ”ס תדיראן"
   },
   {
    "q": "מזגן אלקטרה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מזגן עילי אלקטרה רילקס אינוורטר 1 כ\"ס - BTU 9,365 - מצב שבת…"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-7: מזגן אלקטרה רילקס אינוורטר Electra Relax INVERTER…"
+    }
+   ],
+   "first": "מזגן עילי אינוורטר RELAX INV 140 אלקטרה"
   },
   {
    "q": "מזגן טורנדו 1 כס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.25,
-   "results": 10,
+   "seconds": 0.22,
+   "results": 12,
    "source": "catalog",
    "fails": [],
    "first": "מזגן נייד Tornado To Go 14 EU 1.0 כ\"ס טורנדו"
@@ -1745,7 +1934,7 @@
    "q": "מזגן עילי 2 כח סוס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.24,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1755,18 +1944,18 @@
    "q": "מזגן מיני מרכזי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מזגן מיני מרכזי SUPER SLIM INV 16 שנת 2024 Tornado טורנדו"
+   "first": "מזגן מיני מרכזי Tadiran Slim INV-G 12/1 1.25 כ”ס תדיראן"
   },
   {
    "q": "מזגן אינוורטר 1.25 כס",
    "vertical": "appliances",
    "expected_today": true,
    "seconds": 0.44,
-   "results": 6,
+   "results": 8,
    "source": "catalog",
    "fails": [],
    "first": "מזגן עילי Haier OZZ INV WiFi 15 – אינוורטר 1.25 כ״ס שקט וחס…"
@@ -1775,17 +1964,17 @@
    "q": "טלוויזיה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.53,
+   "seconds": 0.31,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה Masimo LE32FD HD Ready"
+   "first": "טלוויזיה חכמה TCL 32\" HD 32S4500"
   },
   {
    "q": "טלוויזיה 55 אינץ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.34,
+   "seconds": 0.37,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1795,27 +1984,27 @@
    "q": "טלוויזיה 65\"",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.27,
+   "seconds": 0.41,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה 65 4K smart אנדרויד 15 WSV-65U4KSM"
+   "first": "Lenco Google TV LD-655GEL 4 65 מערכתK טלוויזיה חכמה"
   },
   {
    "q": "טלוויזיה 75 אינץ׳",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.25,
+   "seconds": 0.33,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה QLED 75 4K smart WEBOS AI 75QWEB"
+   "first": "טלוויזיה חכמה 75 אינץ 4K LED Premier פרימייר 75P500 | Googl…"
   },
   {
    "q": "tv 50 inch",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.25,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1825,7 +2014,7 @@
    "q": "טלויזיה 43",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1835,17 +2024,17 @@
    "q": "טלוויזיה OLED",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה חכמה Samsung 55\" QE55S85D OLED 4K Smart TV"
+   "first": "טלוויזיה חכמה 55 אינץ’ סמסונג Samsung QE55S85D OLED 4K"
   },
   {
    "q": "טלוויזיה QLED סמסונג 65",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1855,37 +2044,48 @@
    "q": "טלוויזיה LG",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
+   "seconds": 0.33,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מסך טלוויזיה LG HD בגודל 32 אינץ חכמה דגם: 32LQ630B6LB"
+   "first": "טלוויזיה \"55 חכמה LG UHD ברזולוציית 4K דגם: 55UA73006LA מתצ…"
   },
   {
    "q": "טלוויזיה 58 אינץ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.25,
-   "results": 2,
+   "seconds": 0.18,
+   "results": 4,
    "source": "catalog",
-   "fails": [],
+   "fails": [
+    {
+     "kind": "wrong_type",
+     "expected": "בלי 'זרוע' בשלוש הראשונות",
+     "got": "מקום 3: זרוע לטלוויזיה 26-58 אינץ' דו מפרקית 3 תנועות V-Star CP402"
+    },
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 3 ו-4: כיסוי מגן לטלוויזיה 55-58 אינץ' - שחור - Ivory Di…"
+    }
+   ],
    "first": "טלוויזיה Samsung UE58U8000F 4K 58 אינץ'"
   },
   {
    "q": "טלוויזיה סמסונג 55",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.32,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "Samsung UE55U8000F - טלוויזיה חכמה 55 אינץ' Crystal UHD 4K …"
+   "first": "<!--replace-to-bdi--><span><!--replace-to-bdi-->טלוויזיה 55…"
   },
   {
    "q": "טלוויזיה 32 אינץ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.26,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1895,7 +2095,7 @@
    "q": "טלוויזיה 85 אינץ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1905,7 +2105,7 @@
    "q": "טלוויזיה הייסנס",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1915,27 +2115,33 @@
    "q": "טלוויזיה TCL 65",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה TCL 65V6B 4K 65 אינץ'"
+   "first": "טלוויזיה חכמה TCL 65P69K 65״ 4K LED Google TV"
   },
   {
    "q": "טלוויזיה סוני",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.44,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
-   "fails": [],
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 6 ו-11: טלוויזיה חכמה Sony 55 אינץ' BRAVIA KD-55X75K 4K U…"
+    }
+   ],
    "first": "טלוויזיה חכמה 43 Sony Direct LED סוני BRAVIA 2II K43S25M2PB"
   },
   {
    "q": "טלוויזיה שיאומי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -1945,53 +2151,47 @@
    "q": "מסך טלוויזיה 50",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
-   "results": 5,
+   "seconds": 0.24,
+   "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_size",
-     "expected": "48–51 אינץ' בכל 5 הראשונות",
-     "got": "מקום 4: 65 אינץ' – מעלית לטלוויזיה מהרהיט EAZO EFL65PRO למסך עד…"
-    }
-   ],
+   "fails": [],
    "first": "מסך טלוויזיה 50 FHD smart עם Android 14 דגם REV-50H1080SM"
   },
   {
    "q": "smart tv",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה MAG CRD32 SMART HD Ready"
+   "first": "טלוויזיה חכמה 32\" Fujicom FJ-32UIL900 Smart LED TV Framless"
   },
   {
    "q": "טלוויזיה חכמה 4K",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
+   "seconds": 0.36,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה חכמה 50\" JTV 4K UHD 50JTV79G"
+   "first": "Lenco Google TV LD-435GEL 4 43 מערכתK טלוויזיה חכמה"
   },
   {
    "q": "שואב אבק",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.57,
+   "seconds": 0.35,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "שואב אבק תעשייתי Karcher WD3 קארשר"
+   "first": "שואב אבק תעשייתי יונדאי Hyundai HAV-12820"
   },
   {
    "q": "שואב רובוטי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
+   "seconds": 0.32,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2001,27 +2201,27 @@
    "q": "שואב אבק אלחוטי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.56,
+   "seconds": 0.42,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "שואב אבק אלחוטי ציקלוני Gold Line DUSTER C8 ATL-885"
+   "first": "שואב אבק אלחוטי נטען נייד Mi Vacuum Cleaner Mini"
   },
   {
    "q": "שואב שוטף",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "שואב אבק רובוטי שוטף Xiaomi Robot Vacuum S10 עם ניווט לייזר…"
+   "first": "שואב אבק רובוטי שוטף יוריקה Eureka NER450"
   },
   {
    "q": "שואב אבק דיסון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2031,7 +2231,7 @@
    "q": "שואב אבק דייסון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.53,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2041,7 +2241,7 @@
    "q": "vacuum cleaner dyson",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2051,37 +2251,54 @@
    "q": "שואב אבק רובוטי שיאומי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "שואב אבק רובוטי Xiaomi Mi Robot Vacuum E10 שיאומי"
+   "first": "שואב אבק רובוטי שיאומי Xiaomi Robot Vacuum S40"
   },
   {
    "q": "רובורוק",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
-   "results": 3,
+   "seconds": 0.23,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "שואב אבק רובוטי Roborock Saros 20 Sonic רובורוק שחור עם שאי…"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-3: רובורוק שואב שוטף ידני​ אלחוטי עם מוט Roborock F2…"
+    },
+    {
+     "kind": "price_outlier",
+     "expected": "מחיר בסביבת ₪926.50 (החציון בתשובה)",
+     "got": "מקום 6: ₪67 – חומר ניקוי רצפות לשואב רובורוק Roborock 480ml"
+    }
+   ],
+   "first": "רובורוק ROBOROCK ערכת אביזרים מקורית לשואב אבק רובוטי SAROS…"
   },
   {
    "q": "שואב אבק שארק",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.57,
-   "results": 10,
+   "seconds": 0.21,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "שואב אבק אלחוטי שארק Shark IZ380EU"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 7 ו-9: שואב אבק שארק אלחוטי Shark PowerPro IZ380EU"
+    }
+   ],
+   "first": "שואב אבק ידני נטען שארק ULTRACYCLONE SHARK CH953 אחריות 5 ש…"
   },
   {
    "q": "שואב אבק נגרר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.14,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2091,7 +2308,7 @@
    "q": "שואב אבק עומד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.15,
+   "seconds": 0.3,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2101,48 +2318,54 @@
    "q": "שואב אבק לרכב",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.05,
-   "results": 3,
+   "seconds": 0.2,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "שואב אבק עוצמתי נטען לבית ולרכב"
+   "fails": [
+    {
+     "kind": "picks",
+     "expected": "'רמה גבוהה' אינה זולה מהבחירות האחרות",
+     "got": "cheapest ₪59 · popular ₪245 · premium ₪239.92"
+    }
+   ],
+   "first": "שואב אבק ידני לרכב עם חיבור למצת"
   },
   {
    "q": "מיקסר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.03,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקסר מקצועי סלמור Selmor SE-7343"
+   "first": "מיקסר ידני עוצמתי Bosch Styline MFQ40301"
   },
   {
    "q": "מיקסר קנווד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקסר קנווד KENWOOD דגם KMX753ABK"
+   "first": "מיקסר Kenwood HomeBake KHH01.120SI 1000W עם קערת נירוסטה 5 …"
   },
   {
    "q": "מיקסר קיטשן אייד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
-   "results": 5,
+   "seconds": 0.27,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מיקסר שולחני בעל קערה בנפח 4.8 ליטר דגם KSM125EOB קיטשן איי…"
+   "first": "מיקסר KitchenAid 5KSM125 קיטשן אייד"
   },
   {
    "q": "מיקסר יד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.63,
-   "results": 4,
+   "seconds": 0.19,
+   "results": 12,
    "source": "catalog",
    "fails": [],
    "first": "מיקסר יד 200W Bush Y-242"
@@ -2151,7 +2374,7 @@
    "q": "בלנדר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2161,7 +2384,7 @@
    "q": "בלנדר מוט",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.97,
+   "seconds": 0.18,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2171,57 +2394,69 @@
    "q": "בלנדר נינג'ה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.95,
+   "seconds": 0.29,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "בלנדר שייקר נוטרי נינג'ה Ninja QB3001"
+   "first": "בלנדר Ninja Blast BC151 נינג’ה"
   },
   {
    "q": "קומקום",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.94,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
-   "fails": [],
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-6: קומקום חשמלי קטן 1 ליטר גולד ליין Gold Line ATL-1…"
+    }
+   ],
    "first": "קומקום מיני 0.6 ליטר Gold Line ATL-1901"
   },
   {
    "q": "קומקום חשמלי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.95,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "קומקום חשמלי 1.7 ליטר Gold Line ATL-742 שחור ניקל"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 1 ו-2: קומקום חשמלי סמג 1.7 ליטר - Smeg KLF03 (צבע ורוד)"
+    }
+   ],
+   "first": "קומקום חשמלי קטן 1 ליטר גולד ליין Gold Line ATL-1903 850W"
   },
   {
    "q": "קומקום זכוכית",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "קומקום זכוכית לבן מבית HEMILTON דגם HEM-164"
+   "first": "קומקום זכוכית נשלף / PU-44"
   },
   {
    "q": "טוסטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
+   "seconds": 0.26,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טוסטר לחיצה דגם TG250 סאוטר Sauter"
+   "first": "טוסטר לחיצה 2 פרוסות | אומס Omas OM100"
   },
   {
    "q": "מצנם",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.72,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2231,108 +2466,138 @@
    "q": "טוסטר לחיצה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טוסטר לחיצה דגם TG250 סאוטר Sauter"
+   "first": "טוסטר לחיצה 2 פרוסות | אומס Omas OM100"
   },
   {
    "q": "מכונת קפה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת קפה NESPRESSO Vertuo POP GCV2 אדום"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-9: מכונת קפה דלונגי דדיקה סטייל Delonghi Dedica Styl…"
+    }
+   ],
+   "first": "מכונת קפה NESPRESSO Vertuo POP GCV2 אדום נספרסו"
   },
   {
    "q": "מכונת אספרסו דלונגי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
-   "results": 8,
+   "seconds": 0.32,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת אספרסו אוטומטית DeLonghi Magnifica S ECAM22.117.B"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 1 ו-4: מציאון - מכונת קפה אספרסו Delonghi Icona Vintage …"
+    }
+   ],
+   "first": "מכונת קפה דלונגי סטילוסה אספרסו ידנית Delonghi Stilosa EC26…"
   },
   {
    "q": "מכונת אספרסו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.83,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת אספרסו עם מקציף מבית סאוטר SAUTER דגם BARISTA100"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 5 ו-10: מכונת קפה ואספרסו דלונגי דדיקה דו Delonghi Dedica…"
+    }
+   ],
+   "first": "מכונת אספרסו אוטומטית כולל מקציף Caso Espresso Gourmet Latt…"
   },
   {
    "q": "מכונת קפה נספרסו",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
-   "results": 9,
+   "seconds": 0.21,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת קפה ניידת נטענת 3-ב-1 – מושלמת לקפסולות נספרסו גדולות…"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-4: מכונת קפה לקפסולות נספרסו - בעיצוב קומפקטי ולחץ ב…"
+    }
+   ],
+   "first": "מכונת קפה אספרסו קפסולות תואם נספרסו GOLD LINE"
   },
   {
    "q": "מכונת קפה טוחנת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.74,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת קפה אוטומטית, טוחנת וקומפקטית ברוחב 15 ס\"מ Krups Coff…"
+   "first": "מכונת קפה אוטומטית טוחנת עם סנן בצבע שחור MCM1000 מבית MIRA"
   },
   {
    "q": "מקציף חלב",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מקציף חלב חשמלי Hemilton HEM-243"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 11 ו-12: מקציף חלב SEBE – נפח 300 מ''ל – עוצמה 500W – צבע …"
+    }
+   ],
+   "first": "מקציף חלב קפיצי על סוללות Latte-Whip"
   },
   {
    "q": "אייר פרייר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
-   "results": 9,
+   "seconds": 0.2,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "סיר טיגון ללא שמן נינג'ה Ninja AF100"
+   "first": "סיר טיגון ללא שמן דיגיטלי 5.4 ליטר דגם EL-5200"
   },
   {
    "q": "סיר טיגון ללא שמן",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.65,
-   "results": 9,
+   "seconds": 0.24,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "סיר טיגון ללא שמן נינג'ה Ninja AF100"
+   "first": "סיר טיגון ללא שמן דיגיטלי 5.4 ליטר דגם EL-5200"
   },
   {
    "q": "air fryer",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.74,
-   "results": 9,
+   "seconds": 0.21,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "סיר טיגון ללא שמן נינג'ה Ninja AF100"
+   "first": "סיר טיגון ללא שמן דיגיטלי 5.4 ליטר דגם EL-5200"
   },
   {
    "q": "אייר פרייר נינג'ה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.76,
-   "results": 3,
+   "seconds": 0.23,
+   "results": 12,
    "source": "catalog",
    "fails": [],
    "first": "סיר טיגון ללא שמן נינג'ה Ninja AF100"
@@ -2341,27 +2606,27 @@
    "q": "מעבד מזון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.75,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מעבד מזון Mini Processor דגם ATL-667"
+   "first": "מעבד מזון דגם EL-906"
   },
   {
    "q": "מגהץ",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.78,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מגהץ קיטור אנכי Gold Line 1200W PANASUSHI ATL-729Q"
+   "first": "מגהץ אדים לטיולים UFESA"
   },
   {
    "q": "מגהץ קיטור",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.85,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2371,27 +2636,39 @@
    "q": "מגהץ טפאל",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.95,
+   "seconds": 0.26,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מגהץ אדים Tefal 1200W Easy Steam FV1953L3"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 3 ו-7: מציאון - מגהץ קיטור אנכי Tefal Access Steam DT713…"
+    }
+   ],
+   "first": "מגהץ אדים טפל Tefal FV1054"
   },
   {
    "q": "מאוורר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.84,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מאוורר רצפתי רוטורי 12\" Hemilton HEM-603"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 4 ו-5: מאוורר למארז Jonsbo XA-120B ARGB – בגודל 12 ס''מ …"
+    }
+   ],
+   "first": "מאוורר למארז GAMDIAS NOTUS M1-1201 ARGB שחור"
   },
   {
    "q": "מאוורר עמוד",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.82,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2401,7 +2678,7 @@
    "q": "מאוורר תקרה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.36,
+   "seconds": 0.18,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2411,265 +2688,231 @@
    "q": "מאוורר מגדל",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מאוורר מגדל דיגיטלי כולל שלט Electro Hanan 60W EL-3690"
+   "first": "Midea FZ10-18TRB – מאוורר מגדל דיגיטלי עם שלט"
   },
   {
    "q": "תנור חימום",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.34,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "תנור חימום 800W סלמור Selmor SE9103"
-  },
-  {
-   "q": "רדיאטור",
    "vertical": "appliances",
    "expected_today": true,
    "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "רדיאטור 7 צלעות Arrow 600702-001"
+   "first": "תנור חימום קוורץ 800W דגם HAH-8090 יונדאי"
+  },
+  {
+   "q": "רדיאטור",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.23,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "רדיאטור פסיבי Arctic Alpine 11"
   },
   {
    "q": "מפזר חום",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.35,
+   "seconds": 0.23,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.3 שניות"
-    }
-   ],
+   "fails": [],
    "first": "מפזר חום עומד Matrix MX-FANH-S"
   },
   {
    "q": "קונבקטור",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 17.86,
-   "results": 2,
-   "source": "legacy",
-   "fails": [
-    {
-     "kind": "legacy",
-     "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "2 תוצאות מ-אי דיפו (דרך זאפ) אחרי 17.9 שניות"
-    }
-   ],
-   "first": "קונבקטור L לביצה"
+   "seconds": 0.21,
+   "results": 1,
+   "source": "catalog",
+   "fails": [],
+   "first": "תנור חימום חשמלי דגם קונבקטור SMARTER Convector XT2000"
   },
   {
    "q": "מייבש שיער",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.26,
+   "seconds": 0.22,
    "results": 12,
    "source": "catalog",
    "fails": [
     {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.3 שניות"
+     "kind": "wrong_type",
+     "expected": "בכל 5 הראשונות: מייבש שיער / פן",
+     "got": "מקום 3: מייבש ומעצב שיער מתקפל דרימי Dreame Pocket"
     }
    ],
-   "first": "מייבש שיער מתקפל לנסיעות Gold Line 1500W ATL-568"
+   "first": "מייבש שיער מקצועי Gold Line 2100W ATL-860"
   },
   {
    "q": "פן לשיער",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 5.24,
-   "results": 2,
+   "seconds": 0.21,
+   "results": 10,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "few_results",
-     "expected": "לפחות 3 תוצאות",
-     "got": "2 תוצאות"
-    },
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "5.2 שניות"
-    }
-   ],
-   "first": "מברשת פן חשמלית לשיער 1200W"
+   "fails": [],
+   "first": "פן לשיער, מייבש שיער מקצועי | Topson TP4000S"
   },
   {
    "q": "מכונת גילוח",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 2.07,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
-   "fails": [],
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 2 ו-3: מכונת גילוח פיליפס Philips Shaver S9000 Prestige …"
+    }
+   ],
    "first": "מכונת תספורת וגילוח לגוף Hyundai HAHC-5042"
   },
   {
    "q": "מכונת גילוח בראון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 2.04,
-   "results": 7,
+   "seconds": 0.24,
+   "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת גילוח מקצועית עם מתקן שטיפה בראון Braun 7171CC"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 3 ו-5: מכונת גילוח בראון Braun Series 3 3000VS + קוצץ לא…"
+    }
+   ],
+   "first": "מכונת גילוח בראון Braun 310s"
   },
   {
    "q": "מכונת תספורת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 2.35,
+   "seconds": 0.18,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת תספורת וגילוח לגוף Hyundai HAHC-5042"
+   "first": "מכונת תספורת מקצועית EL-207 צבע כסף אלקטרו חנן"
   },
   {
    "q": "מחליק שיער",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.16,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מחליק שיער קרמי רמינגטון Remington S3500"
+   "first": "מחליק שיער מיני קרמי"
   },
   {
    "q": "בר מים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.82,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "בר מים אולימפיק מים חמים וקרים דיגיטלי שולחני עם מסנן פחם"
+   "first": "בר מים חמים קאסו CASO HW630"
   },
   {
    "q": "תמי 4",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.53,
-   "results": 2,
+   "seconds": 0.28,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "נורת UV לתמי 4 התואמת למכשירי פמילי, טאצ' וקלאסיק Water Line"
+   "first": "מנורת UV תואמת לבר מים תמי 4 Family"
   },
   {
    "q": "פלטה חשמלית לשבת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 19.76,
-   "results": 3,
-   "source": "legacy",
+   "seconds": 0.27,
+   "results": 4,
+   "source": "catalog",
    "fails": [
     {
-     "kind": "legacy",
-     "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 19.8 שניות"
+     "kind": "few_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "4 תוצאות"
     }
    ],
-   "first": "פלטה חשמלית EL-670 פלטת שבת בינוני Electro Hanan"
+   "first": "פלטה חשמלית לשבת Novo NOV-175 נובו"
   },
   {
    "q": "פלטת שבת",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 8.16,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "8.2 שניות"
-    }
-   ],
+   "fails": [],
    "first": "פלטת שבת בינונית Gold Line ATL-300 - בראשית"
   },
   {
    "q": "מיחם",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 9.06,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "9.1 שניות"
-    }
-   ],
-   "first": "מיחם לשבת Sauter WB1230S – מיחם שבת נירוסטה 6.8 ליטר עם מכס…"
+   "fails": [],
+   "first": "מיחם 30 כוסות אלקטרו חנן"
   },
   {
    "q": "גריל חשמלי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 1.45,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "גריל חשמלי ללא עשן סלמור Selmor SE480"
+   "first": "גריל חשמלי נורמנדיNormande YQ-2001"
   },
   {
    "q": "מסחטת מיצים",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.95,
+   "seconds": 0.2,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מסחטת מיצים קשים מקצועית סאוטר Sauter JE910"
+   "first": "מסחטת מיצים מורפי ריצ'ארד 48152"
   },
   {
    "q": "מטהר אוויר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.83,
+   "seconds": 0.24,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מטהר אוויר מיני Levoit Hepa LAP-C161-MINI"
+   "first": "מטהר אוויר מיני פילטר LEVOIT LAP-C161-MINI – HEPA"
   },
   {
    "q": "סאונדבר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
-   "results": 7,
+   "seconds": 0.22,
+   "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'מתקן' בשלוש הראשונות",
-     "got": "מקום 1: מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטלוויזיה, עד 15 ק…"
-    },
-    {
-     "kind": "price_outlier",
-     "expected": "מחיר בסביבת ₪1,291 (החציון בתשובה)",
-     "got": "מקום 1: ₪90 – מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטל…"
-    }
-   ],
-   "first": "מתקן תלייה לסאונדבר EAZO ESB מעל או מתחת לטלוויזיה, עד 15 ק…"
+   "fails": [],
+   "first": "סאונדבר 20Wx2 AUX+USB+ARC+IR BT עמיד במים שחור – סאונד בר M…"
   },
   {
    "q": "מקרן קול סמסונג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.46,
+   "seconds": 0.19,
    "results": 12,
    "source": "catalog",
    "fails": [],
@@ -2680,85 +2923,85 @@
    "vertical": "appliances",
    "expected_today": true,
    "seconds": 0.25,
-   "results": 2,
+   "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "2 תוצאות"
-    }
-   ],
-   "first": "רמקול אקטיבי בלוטוס' נייד Maverick MV3"
+   "fails": [],
+   "first": "רמקול בלוטוס BLUETOOTH אלחוטי מיני דגם ZQS-1202"
   },
   {
    "q": "רמקול JBL",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.26,
+   "seconds": 0.21,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "רמקול אלחוטי JBL GO 5"
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 1 ו-4: רמקול JBL נייד בלוטוס Go Essential 2 כחול"
+    }
+   ],
+   "first": "רמקול JBL נייד בלוטוס Go Essential 2 שחור"
   },
   {
    "q": "משקל אדם",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.45,
-   "results": 3,
+   "seconds": 0.19,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "משקל אדם דיגיטלי שיאומי Xiaomi Smart Scale S200"
+   "first": "משקל אדם תמונה עם תאורה OMEGA"
   },
   {
    "q": "מכונת תפירה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.33,
-   "results": 1,
+   "seconds": 1.13,
+   "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "מכונת תפירה Singer Simple 3223 לבן משולב סגול"
+   "first": "מכונת תפירה SINGER M1005"
   },
   {
    "q": "מכונת קרח",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.33,
+   "seconds": 1.03,
    "results": 12,
    "source": "catalog",
-   "fails": [],
-   "first": "מכונת קרח ביתית בורמן Burman B700"
+   "fails": [
+    {
+     "kind": "price_outlier",
+     "expected": "מחיר בסביבת ₪324 (החציון בתשובה)",
+     "got": "מקום 3: ₪8,990 – <!--replace-to-bdi--><span><!--replace-to-bd…"
+    }
+   ],
+   "first": "מכונת קוביות קרח דגם ATL-8040W של GOLDLINE"
   },
   {
    "q": "סיר לחץ חשמלי",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 7.27,
-   "results": 1,
+   "seconds": 1.02,
+   "results": 3,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "7.3 שניות"
-    }
-   ],
+   "fails": [],
    "first": "סיר לחץ חשמלי סלמור Selmor IND007"
   },
   {
    "q": "מכונת לחם",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 14.13,
+   "seconds": 4.8,
    "results": 0,
    "source": "none",
    "fails": [
     {
      "kind": "no_results",
      "expected": "לפחות 2 תוצאות",
-     "got": "0 תוצאות אחרי 14.1 שניות"
+     "got": "0 תוצאות אחרי 4.8 שניות"
     }
    ]
   },
@@ -2766,233 +3009,245 @@
    "q": "בוש",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 7.15,
+   "seconds": 0.32,
    "results": 12,
    "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "7.1 שניות"
-    }
-   ],
-   "first": "BOSCH SMS2ITW09E - מדיח כלים 60 ס\"מ 13 מערכות כלים לבן שקט …"
+   "fails": [],
+   "first": "BOSCH Serie 2 BGC05AAA2 שואב אבק נגרר"
   },
   {
    "q": "דייסון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.18,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "Dyson Wash G1 – שואב שוטף אלחוטי חכם לניקוי רטוב ויבש | יבו…"
+   "first": "Dyson V8 cyclone שואב אבק אלחוטי דייסון"
   },
   {
    "q": "דיסון",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.17,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "Dyson Wash G1 – שואב שוטף אלחוטי חכם לניקוי רטוב ויבש | יבו…"
+   "first": "Dyson V8 cyclone שואב אבק אלחוטי דייסון"
   },
   {
    "q": "LG",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.84,
+   "seconds": 0.83,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "LG מיקרוגל 20 ליטר דיגיטלי מדגם MS2032GAS"
+   "first": "LG MS2535GISS מיקרוגל דיגיטלי 25 ליטר"
   },
   {
    "q": "סמסונג",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.77,
+   "seconds": 0.71,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "Samsung MS23T5018AW - מיקרוגל Bespoke דיגיטלי 23 ליטר בצבע …"
+   "first": "מיקרוגל Samsung MS23K3513AS 23 ליטר סמסונג"
   },
   {
    "q": "samsung",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.82,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Samsung MS23T5018AW - מיקרוגל Bespoke דיגיטלי 23 ליטר בצבע …"
-  },
-  {
-   "q": "מילה",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.35,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Miele G5150 SCVI - מדיח כלים אינטגרלי מלא 60 ס\"מ 14 מערכות"
-  },
-  {
-   "q": "אלקטרולוקס",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.35,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Electrolux EGH7253SOX – כיריים גז 75 ס״מ עם 5 להבות, מבער ו…"
-  },
-  {
-   "q": "שיאומי",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.25,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Xiaomi Air Fryer Essential 6L - סיר טיגון באוויר חם 6 ליטר …"
-  },
-  {
-   "q": "נינג'ה",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.77,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "נינג'ה TWISTI בלנדר 2 ב- 1 דגם CB153 אחריות יבואן רשמי | מש…"
-  },
-  {
-   "q": "אל גי",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.65,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "LG מיקרוגל 20 ליטר דיגיטלי מדגם MS2032GAS"
-  },
-  {
-   "q": "דלונגי",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.63,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "DeLonghi מסיר אבנית לניקוי מכונות קפה דגם DLSC500"
-  },
-  {
-   "q": "סימנס",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.55,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "כיריים גז Siemens EP6A6HI10Y סימנס"
-  },
-  {
-   "q": "תדיראן",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.46,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "TADIRAN VRF BOX ALPHA 11 NS"
-  },
-  {
-   "q": "אלקטרה",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.43,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Electra EL10390BL - מדיח כלים רחב 14 מערכות כלים גימור שחור…"
-  },
-  {
-   "q": "קנווד",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.64,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מיני קוצץ חשמלי 0.5 ליטר Kenwood CHP61.000WH"
-  },
-  {
-   "q": "bosch",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.45,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "BOSCH SMS2ITW09E - מדיח כלים 60 ס\"מ 13 מערכות כלים לבן שקט …"
-  },
-  {
-   "q": "פיליפס",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 1.45,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "Philips HR2291/01 - בלנדר פיליפס עם כד זכוכית – מנוע 600W ו…"
-  },
-  {
-   "q": "בראון",
-   "vertical": "appliances",
-   "expected_today": true,
-   "seconds": 0.56,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "BRAUN מוט בלנדר דגם MQ10.001MWH"
-  },
-  {
-   "q": "האייר",
    "vertical": "appliances",
    "expected_today": true,
    "seconds": 0.66,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "טלוויזיה Haier 55K85F H55K85FUX 4K 55 אינץ' האייר"
+   "first": "מיקרוגל Samsung MS23K3513AS 23 ליטר סמסונג"
+  },
+  {
+   "q": "מילה",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.34,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "Miele שואב אבק נגרר"
+  },
+  {
+   "q": "אלקטרולוקס",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.28,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "כיריים גז Electrolux KGG6437K אלקטרולוקס"
+  },
+  {
+   "q": "שיאומי",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.32,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "XIAOMI WIFI RANGE EXTENDER- מגדיל טווח"
+  },
+  {
+   "q": "נינג'ה",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.3,
+   "results": 12,
+   "source": "catalog",
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 3 ו-5: נינג'ה בלנדר​ נייד Ninja Blast BC151BK 470ml בצבע…"
+    }
+   ],
+   "first": "מגן נתזים לנינג'ה גריל NINJA GRILL לדגם AG653"
+  },
+  {
+   "q": "אל גי",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.35,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "LG MS2535GISS מיקרוגל דיגיטלי 25 ליטר"
+  },
+  {
+   "q": "דלונגי",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.25,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "DeLonghi Nespresso EN85.R Kapselmaschine נספרסו צבע אדום"
+  },
+  {
+   "q": "סימנס",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 1.15,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "כיריים גז 60 ס\"מ Siemens סימנס EP6A6HI10Y זכוכית שחורה | 4 …"
+  },
+  {
+   "q": "תדיראן",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 1.04,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "כיריים גז 4 מבערים 60 זכוכית לבנה TADGH60GW תדיראן TADIRAN"
+  },
+  {
+   "q": "אלקטרה",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 1.03,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "Electra אלקטרה EL100170BL תנור אפייה בנוי 70 ליטר בצבע שחור"
+  },
+  {
+   "q": "קנווד",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.25,
+   "results": 12,
+   "source": "catalog",
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 9 ו-10: מיקסר קנווד Kenwood kMix KMX751AWH 1000W לבן 5 לי…"
+    }
+   ],
+   "first": "מעבד מזון קומפקטי 1.3 ליטר Kenwood FDP22.130GY MultiPro Go …"
+  },
+  {
+   "q": "bosch",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.26,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "BOSCH Serie 2 BGC05AAA2 שואב אבק נגרר"
+  },
+  {
+   "q": "פיליפס",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.26,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "Philips Shaver 1000 S1134/00 מכונת גילוח נטענת רטוב/יבש"
+  },
+  {
+   "q": "בראון",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.2,
+   "results": 12,
+   "source": "catalog",
+   "fails": [
+    {
+     "kind": "duplicate",
+     "expected": "כל מוצר פעם אחת",
+     "got": "מקומות 1 ו-4: BRAUN LP-E12"
+    }
+   ],
+   "first": "BRAUN EN-EL20"
+  },
+  {
+   "q": "האייר",
+   "vertical": "appliances",
+   "expected_today": true,
+   "seconds": 0.26,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "Haier HMW20DB מיקרוגל דיגיטלי - 20 ליטר"
   },
   {
    "q": "סאוטר",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.27,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "בלנדר עוצמתי משולב קוצץ מזון מבית SAUTER סאוטר דגם BLF2160"
+   "first": "טוסטר אובן 23 ליטר Sauter סאוטר TO2323B"
   },
   {
    "q": "מידאה",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.54,
+   "seconds": 0.25,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "רדיאטור 9 צלעות Midea NY2009-20M"
+   "first": "תנור חימום אינפרא אדום – 3 גופי חימום Midea מידאה NS12-13C1"
   },
   {
    "q": "WAN2418GPL",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.37,
+   "seconds": 0.18,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3002,7 +3257,7 @@
    "q": "מקרר LG GR-929B",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.37,
+   "seconds": 0.23,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3012,7 +3267,7 @@
    "q": "WAN28222IL",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.19,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3022,7 +3277,7 @@
    "q": "LF61844BM",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.32,
+   "seconds": 0.21,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3032,7 +3287,7 @@
    "q": "65QNED93A6A",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.33,
+   "seconds": 0.19,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3042,8 +3297,8 @@
    "q": "EG9P032MX",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
-   "results": 1,
+   "seconds": 0.24,
+   "results": 2,
    "source": "catalog",
    "fails": [],
    "first": "מיקרוגל MIDEA EG9P032MX 29 ליטר"
@@ -3052,17 +3307,17 @@
    "q": "HBA571BB4",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.35,
+   "seconds": 0.19,
    "results": 1,
    "source": "catalog",
    "fails": [],
-   "first": "BOSCH HBA571BB4 - תנור אפייה בנוי פירוליטי 60 ס\"מ בוש מסדרת…"
+   "first": "תנור בנוי BOSCH HBA571BB4 שחור 71 ליטר עם ניקוי פירוליטי – …"
   },
   {
    "q": "SMS2ITW09E",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.33,
+   "seconds": 0.2,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3072,7 +3327,7 @@
    "q": "UE65U8000F",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.64,
+   "seconds": 0.18,
    "results": 4,
    "source": "catalog",
    "fails": [],
@@ -3082,7 +3337,7 @@
    "q": "NRKI619EA3",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.56,
+   "seconds": 0.18,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3092,7 +3347,7 @@
    "q": "בוש WAN28222IL",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.66,
+   "seconds": 0.2,
    "results": 1,
    "source": "catalog",
    "fails": [],
@@ -3102,43 +3357,89 @@
    "q": "GV9810",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 0.55,
+   "seconds": 0.19,
    "results": 2,
    "source": "catalog",
    "fails": [],
-   "first": "מגהץ קיטור מקצועי 3000W טפאל Tefal GV9810"
+   "first": "מציאון - מגהץ קיטור טפאל פרו אקספרס וויז'ן Tefal Pro Expres…"
   },
   {
    "q": "HD273FN",
    "vertical": "appliances",
    "expected_today": true,
-   "seconds": 4.46,
+   "seconds": 0.21,
    "results": 1,
    "source": "catalog",
    "fails": [],
-   "first": "מקרר מקפיא עליון מידאה Midea HD273FN"
+   "first": "<!--replace-to-bdi--><span><!--replace-to-bdi-->מקרר מקפיא …"
   },
   {
-   "q": "טאבלט סמסונג",
+   "q": "מטען לאייפון",
    "vertical": "computers",
    "expected_today": false,
-   "seconds": 4.46,
-   "results": 8,
+   "seconds": 2.28,
+   "results": 12,
    "source": "catalog",
+   "fails": [],
+   "first": "מטען רכב לאייפון 1A"
+  },
+  {
+   "q": "סטרימר",
+   "vertical": "computers",
+   "expected_today": false,
+   "seconds": 3.14,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "סטרימר עם שליטה קולית 4k"
+  },
+  {
+   "q": "אדידס שחור",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 11.12,
+   "results": 3,
+   "source": "legacy",
    "fails": [
     {
-     "kind": "price_outlier",
-     "expected": "מחיר בסביבת ₪2,344.50 (החציון בתשובה)",
-     "got": "מקום 8: ₪149 – כיסוי מגנטי לטאבלט Nordic Samsung Galaxy S9 …"
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-וואלה שופס (דרך זאפ), מחסני הנעלה מותגים אחרי 11.1 שניות"
     }
    ],
-   "first": "טאבלט 8.7\" Samsung Galaxy Tab A11 SM-X135 64GB/4GB LTE סילבר"
+   "first": "שורט לילדים בצבע שחור Adidas"
   },
   {
-   "q": "טאבלט לילדים",
-   "vertical": "computers",
+   "q": "נייקי אייר פורס 42",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 4.47,
+   "seconds": 12.38,
+   "results": 1,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "1 תוצאות מ-שחק אותה (דרך זאפ) אחרי 12.4 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 1 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: דגם להרכבה מטוס בואינג 747 אייר פורס 1 - COBI"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-1 הראשונות של נייקי",
+     "got": "0 מתוך 1; למשל: דגם להרכבה מטוס בואינג 747 אייר פורס 1 - COBI"
+    }
+   ],
+   "first": "דגם להרכבה מטוס בואינג 747 אייר פורס 1 - COBI"
+  },
+  {
+   "q": "נעלי ריצה נשים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 2.76,
    "results": 1,
    "source": "catalog",
    "fails": [
@@ -3148,243 +3449,452 @@
      "got": "1 תוצאות"
     }
    ],
-   "first": "טאבלט ילדים חכם 10\" כולל שעון לילדים Smart Tab SmartKids A1…"
+   "first": "נעלי ריצה נשים SALOMON Speedcross 6 blue"
   },
   {
-   "q": "פלייסטיישן 5",
-   "vertical": "computers",
+   "q": "ג'ינס ליוויס 501",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 18.54,
+   "seconds": 7.96,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 8.0 שניות"
+    }
+   ]
+  },
+  {
+   "q": "שמלה שחורה",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 13.34,
    "results": 3,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 18.5 שניות"
-    }
-   ],
-   "first": "Sony PlayStation 5 825GB Digital Edition"
-  },
-  {
-   "q": "ps5",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 6.36,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'משחק' בשלוש הראשונות",
-     "got": "מקום 2: משחק PS5 Rise Of The Ronin"
+     "got": "3 תוצאות מ-FetishDeal (דרך זאפ), בית הצעצוע (דרך זא אחרי 13.3 שניות"
     },
     {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "6.4 שניות"
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: שמלה / שמלת",
+     "got": "מקום 1: חד קרן שחורה ילדות/נערות"
     }
    ],
-   "first": "מתקן תלייה ל-PS5 כולל מתלה לשלטים ואוזניות Eazo 2576"
+   "first": "חד קרן שחורה ילדות/נערות"
   },
   {
-   "q": "ps5 slim",
-   "vertical": "computers",
+   "q": "נעלי אדעדס",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 12.65,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 12.6 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: טלפון סלולרי Apple iPhone 17 256GB (ועוד 2)"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-3 הראשונות של אדידס",
+     "got": "0 מתוך 3; למשל: טלפון סלולרי Apple iPhone 17 256GB"
+    }
+   ],
+   "first": "טלפון סלולרי Apple iPhone 17 256GB"
+  },
+  {
+   "q": "נעליים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 4.94,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "נעלי גברים TRAK דגם פאול שחור"
+  },
+  {
+   "q": "נעלי ספורט גברים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 3.96,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "נעלי ספורט גברים הוקה קליפטון 10 רחבות בצבע אפרפר/ירוק נאון…"
+  },
+  {
+   "q": "נעלי נייקי",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 9.55,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 9.6 שניות"
+    }
+   ]
+  },
+  {
+   "q": "נעלי אדידס",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 11.64,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 11.6 שניות"
+    }
+   ]
+  },
+  {
+   "q": "אדידס סמבה",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 17.64,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 17.6 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: טלפון סלולרי Apple iPhone 17 256GB (ועוד 2)"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-3 הראשונות של אדידס",
+     "got": "0 מתוך 3; למשל: טלפון סלולרי Apple iPhone 17 256GB"
+    }
+   ],
+   "first": "טלפון סלולרי Apple iPhone 17 256GB"
+  },
+  {
+   "q": "אדידס גאזל",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 15.34,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 15.3 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: טלפון סלולרי Apple iPhone 17 256GB (ועוד 2)"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-3 הראשונות של אדידס",
+     "got": "0 מתוך 3; למשל: טלפון סלולרי Apple iPhone 17 256GB"
+    }
+   ],
+   "first": "טלפון סלולרי Apple iPhone 17 256GB"
+  },
+  {
+   "q": "נייקי",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 15.65,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-טוב לי לתינוק (דרך זאפ), צוציק (דרך זאפ) אחרי 15.7 שניות"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-3 הראשונות של נייקי",
+     "got": "0 מתוך 3; למשל: חדר ניקי"
+    }
+   ],
+   "first": "חדר ניקי"
+  },
+  {
+   "q": "nike air max",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 13.46,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-וואלה שופס (דרך זאפ) אחרי 13.5 שניות"
+    }
+   ],
+   "first": "סניקרס Nike Air Max 1 HQ3607-687"
+  },
+  {
+   "q": "nike dunk low",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 15.65,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 15.7 שניות"
+    }
+   ]
+  },
+  {
+   "q": "נעלי ריצה אסיקס",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 10.24,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 10.2 שניות"
+    }
+   ]
+  },
+  {
+   "q": "ניו באלאנס 530",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 17.46,
+   "results": 1,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "1 תוצאות מ-וואלה שופס (דרך זאפ) אחרי 17.5 שניות"
+    }
+   ],
+   "first": "נעלי סניקרס לנשים מבית New Balance - מידה: 36"
+  },
+  {
+   "q": "נעלי ניו באלאנס",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 12.24,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-מחסני הנעלה מותגים (דרך זאפ) אחרי 12.2 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 3: גלישה New Balance K2013PKG"
+    }
+   ],
+   "first": "נעלי ספורט New Balance MO990BK4"
+  },
+  {
+   "q": "נעלי הוקה",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 0.17,
+   "results": 12,
+   "source": "catalog",
+   "fails": [],
+   "first": "נעלי הוקה ספידגוט 5 רחבות לנשים כחול/כתום Hoka Speedgoat 5 …"
+  },
+  {
+   "q": "נעלי סאקוני",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 12.13,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-מחסני הנעלה מותגים (דרך זאפ) אחרי 12.1 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: סאקוני ריצה נשיםם ספייקס Sauconu velocity mp"
+    }
+   ],
+   "first": "סאקוני ריצה נשיםם ספייקס Sauconu velocity mp"
+  },
+  {
+   "q": "נעלי פומה",
+   "vertical": "fashion",
    "expected_today": false,
    "seconds": 14.05,
-   "results": 3,
-   "source": "legacy",
-   "fails": [
-    {
-     "kind": "legacy",
-     "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-ג'נסיס (דרך זאפ), זאפ השוואת מחירים אחרי 14.0 שניות"
-    }
-   ],
-   "first": "Sony PlayStation 5 Slim 1TB Blu-ray Edition 2 Controllers"
-  },
-  {
-   "q": "xbox",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 6.33,
-   "results": 3,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'בקר' בשלוש הראשונות",
-     "got": "מקום 1: בקר אלחוטי 2026 XBOX Series S | X למחשב ,אנדרואיד ו-iOS"
-    },
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "3 תוצאות"
-    },
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "6.3 שניות"
-    }
-   ],
-   "first": "בקר אלחוטי 2026 XBOX Series S | X למחשב ,אנדרואיד ו-iOS"
-  },
-  {
-   "q": "xbox series x",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 6.76,
-   "results": 2,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בלי 'בקר' בשלוש הראשונות",
-     "got": "מקום 1: בקר אלחוטי 2026 XBOX Series S | X למחשב ,אנדרואיד ו-iOS"
-    },
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "2 תוצאות"
-    },
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "6.8 שניות"
-    }
-   ],
-   "first": "בקר אלחוטי 2026 XBOX Series S | X למחשב ,אנדרואיד ו-iOS"
-  },
-  {
-   "q": "נינטנדו סוויץ",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 6.75,
-   "results": 1,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "1 תוצאות"
-    },
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "6.7 שניות"
-    }
-   ],
-   "first": "קונסולת נינטנדו סוויץ Nintendo Switch Console Neon Blue Red…"
-  },
-  {
-   "q": "nintendo switch 2",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.45,
-   "results": 11,
-   "source": "catalog",
-   "fails": [],
-   "first": "Nintendo Switch 2 & Pokemon Pokopia"
-  },
-  {
-   "q": "שלט ps5",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.42,
-   "results": 1,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "few_results",
-     "expected": "לפחות 5 תוצאות",
-     "got": "1 תוצאות"
-    }
-   ],
-   "first": "שלט מולטימדיה PS5"
-  },
-  {
-   "q": "מצלמה",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 12.18,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "12.2 שניות"
-    }
-   ],
-   "first": "מצלמה דיגיטלית לילדים בעיצוב חד קרן 2SurpriseU 2su1529"
-  },
-  {
-   "q": "מצלמת קנון",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 13.47,
    "results": 0,
    "source": "none",
    "fails": [
     {
      "kind": "no_results",
      "expected": "לפחות 5 תוצאות",
-     "got": "0 תוצאות אחרי 13.5 שניות"
+     "got": "0 תוצאות אחרי 14.0 שניות"
     }
    ]
   },
   {
-   "q": "מצלמה ניקון",
-   "vertical": "computers",
+   "q": "אולסטאר",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 29.84,
-   "results": 3,
+   "seconds": 15.05,
+   "results": 1,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-סטודיו לנד (דרך זאפ), קאמרה סיטי (דרך זא אחרי 29.8 שניות"
+     "got": "1 תוצאות מ-קינג בייבי (דרך זאפ) אחרי 15.0 שניות"
     },
     {
      "kind": "wrong_type",
-     "expected": "בכל 3 הראשונות: מצלמה / מצלמת / camera",
-     "got": "מקום 1: Nikon Z6 III Body זמינה במלאי!"
+     "expected": "בכל 1 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: מתקן אולסטאר ST ארהב"
     }
    ],
-   "first": "Nikon Z6 III Body זמינה במלאי!"
+   "first": "מתקן אולסטאר ST ארהב"
   },
   {
-   "q": "גו פרו",
-   "vertical": "computers",
+   "q": "נעלי ואנס",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 29.84,
+   "seconds": 11.73,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 11.7 שניות"
+    }
+   ]
+  },
+  {
+   "q": "נעלי סקצ'רס נשים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 14.25,
    "results": 3,
    "source": "legacy",
    "fails": [
     {
      "kind": "legacy",
      "expected": "תשובה מהקטלוג בתוך 5 שניות",
-     "got": "3 תוצאות מ-BrandsOnSale (דרך זאפ), הצלצול (דרך זאפ) אחרי 29.8 שניות"
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 14.3 שניות"
+    },
+    {
+     "kind": "wrong_type",
+     "expected": "בכל 3 הראשונות: נעל / סניקרס / sneaker",
+     "got": "מקום 1: טלפון סלולרי Apple iPhone 17 256GB (ועוד 2)"
+    },
+    {
+     "kind": "wrong_brand",
+     "expected": "60% מ-3 הראשונות של סקצרס",
+     "got": "0 מתוך 3; למשל: טלפון סלולרי Apple iPhone 17 256GB"
     }
    ],
-   "first": "מצלמת אקסטרים GoPro Hero13 Black"
+   "first": "טלפון סלולרי Apple iPhone 17 256GB"
   },
   {
-   "q": "מצלמת אבטחה",
-   "vertical": "computers",
+   "q": "נעלי כדורגל",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 1.54,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מצלמת אבטחה אלחוטית 2K Xiaomi Smart Camera C100"
+   "seconds": 11.76,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-וואלה שופס (דרך זאפ), מחסני הנעלה מותגים אחרי 11.8 שניות"
+    }
+   ],
+   "first": "נעלי ספורט Diadora Calcio"
   },
   {
-   "q": "מצלמת רכב",
-   "vertical": "computers",
+   "q": "נעלי כדורסל",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 0.93,
+   "seconds": 10.75,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 10.7 שניות"
+    }
+   ]
+  },
+  {
+   "q": "נעלי הליכה גברים 44",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 14.66,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 14.7 שניות"
+    }
+   ],
+   "first": "נעלי עבודה 585 Blundstone"
+  },
+  {
+   "q": "נעלי ילדים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 12.05,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-רוזנפלד (דרך זאפ) אחרי 12.0 שניות"
+    }
+   ],
+   "first": "Blundstone 565 - נעלי בלנסטון 565 ילדים מידה 25.5 בצבע Rust…"
+  },
+  {
+   "q": "נעלי טיולים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 1.44,
    "results": 2,
    "source": "catalog",
    "fails": [
@@ -3394,286 +3904,60 @@
      "got": "2 תוצאות"
     }
    ],
-   "first": "מצלמת רכב חכמה 70mai 2K Dash Cam M310"
+   "first": "נעלי טיולים הוקה לגברים דגם אנאקפה לואו גורטקס בצבע שחור Ho…"
   },
   {
-   "q": "sony a7 iv",
-   "vertical": "computers",
+   "q": "נעלי סלומון",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 16.25,
+   "seconds": 10.95,
    "results": 0,
    "source": "none",
    "fails": [
     {
      "kind": "no_results",
      "expected": "לפחות 5 תוצאות",
-     "got": "0 תוצאות אחרי 16.3 שניות"
+     "got": "0 תוצאות אחרי 10.9 שניות"
     }
    ]
   },
   {
-   "q": "מסך מחשב 27",
-   "vertical": "computers",
+   "q": "קרוקס",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 14.97,
-   "results": 11,
+   "seconds": 1.56,
+   "results": 1,
    "source": "catalog",
    "fails": [
     {
-     "kind": "slow",
-     "expected": "עד 5 שניות",
-     "got": "15.0 שניות"
+     "kind": "few_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "1 תוצאות"
     }
    ],
-   "first": "מסך מחשב Xiaomi Monitor A27i 27 אינץ׳ Full HD IPS 100Hz – ד…"
+   "first": "נעלי קרוקס InMotion Clog נייבי"
   },
   {
-   "q": "מסך גיימינג",
-   "vertical": "computers",
+   "q": "סנדלים",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 0.36,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מסך גיימינג Acer Nitro KG240Y P0 בגודל 23.8 אינץ' | Full HD…"
-  },
-  {
-   "q": "מסך מחשב",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.27,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מסך מפירוק למחשב נייד 12.5 אינץ' | HD 1366×768 | חיבור 30PI…"
-  },
-  {
-   "q": "מדפסת",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.33,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מדפסת דיו משולבת Canon Pixma MG3650BK"
-  },
-  {
-   "q": "מדפסת HP",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.2,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מציאון - מדפסת HP ביתית משולבת אלחוטית צבעונית HP DeskJet 4…"
-  },
-  {
-   "q": "מדפסת לייזר",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.22,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מדפסת לייזר HP LaserJet M110w Printer (7MD66F)"
-  },
-  {
-   "q": "airpods",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.23,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "AirPods 4 with ANC"
-  },
-  {
-   "q": "airpods pro 2",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.21,
-   "results": 12,
+   "seconds": 0.34,
+   "results": 1,
    "source": "catalog",
    "fails": [
     {
-     "kind": "wrong_type",
-     "expected": "בלי 'כיסוי' בשלוש הראשונות",
-     "got": "מקום 2: כיסוי מגן קשיח Ivory Mobile עם בולם זעזועים לאוזניות Apple …"
-    },
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 2 ו-10: מתאמי סיליקון לאוזניות Apple AirPods Pro ו- AirPo…"
-    },
-    {
-     "kind": "price_outlier",
-     "expected": "מחיר בסביבת ₪37 (החציון בתשובה)",
-     "got": "מקום 1: ₪1,162 – AirPods Pro (2nd generation) with MagSafe Ca…"
+     "kind": "few_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "1 תוצאות"
     }
    ],
-   "first": "AirPods Pro (2nd generation) with MagSafe Case"
+   "first": "סנדל Oscars FELIX גברים-חול"
   },
   {
-   "q": "אוזניות בלוטוס",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.18,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "אוזניות בלוטוס צוואר HE-16 לנובו"
-  },
-  {
-   "q": "אוזניות בלוטות'",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.25,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "אוזניות אלחוטיות UGREEN HiTune A3 TWS בלוטות’ 6.0 וצליל Hi-…"
-  },
-  {
-   "q": "אוזניות סוני",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.27,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 1 ו-2: מציאון - אוזניות אלחוטיות Sony Over-Ear WH-1000XM…"
-    }
-   ],
-   "first": "אוזניות בלוטוס אלחוטיות סוני - קלות משקל לספורט - צבע שחור …"
-  },
-  {
-   "q": "אוזניות JBL",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.21,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "אוזניות חוטיות JBL Tune 310C עם USB-C בצבע שחור"
-  },
-  {
-   "q": "אוזניות גיימינג",
-   "vertical": "computers",
+   "q": "כפכפים",
+   "vertical": "fashion",
    "expected_today": false,
    "seconds": 0.19,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "אוזניות גיימינג עם מיקרופון Turtle Beach Recon 50"
-  },
-  {
-   "q": "אפל ווטש",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.24,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "wrong_type",
-     "expected": "בכל 5 הראשונות: שעון / watch",
-     "got": "מקום 2: רצועה Native Union Active Band לאפל ווטש 38/40/41 מ\"מ — ירוק"
-    }
-   ],
-   "first": "רצועת מתכת לאפל ווטש זהב ורוד 40/41 מ\"מ Sol Watch Band"
-  },
-  {
-   "q": "שעון חכם",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.18,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 8 ו-9: שעון חכם לילדים מצלמה כפולה Nubi Smart S35 GPS 4G…"
-    }
-   ],
-   "first": "שעון חכם/אוזניית בלוטוס דגם TFL2"
-  },
-  {
-   "q": "שעון גרמין",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.16,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "שעון ספורט Garmin Forerunner 55 010-02562-11 גרמין לבן"
-  },
-  {
-   "q": "גלקסי ווטש",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.2,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 1 ו-5: מציאון - שעון חכם סמסונג גלקסי ווטש 9 אפור Samsun…"
-    }
-   ],
-   "first": "מציאון - שעון חכם סמסונג גלקסי ווטש 8 כסוף Samsung Galaxy W…"
-  },
-  {
-   "q": "מקלדת",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.24,
-   "results": 12,
-   "source": "catalog",
-   "fails": [],
-   "first": "מקלדת מולטימדיה חוטית עבריתאנגלית"
-  },
-  {
-   "q": "עכבר לוגיטק",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.18,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 1 ו-7: עכבר אלחוטי לוג'יטק Logitech M190 Full-Size Wirel…"
-    }
-   ],
-   "first": "עכבר חוטי לוג'יטק Logitech B100 Optical USB שחור"
-  },
-  {
-   "q": "ראוטר",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.25,
-   "results": 12,
-   "source": "catalog",
-   "fails": [
-    {
-     "kind": "duplicate",
-     "expected": "כל מוצר פעם אחת",
-     "got": "מקומות 4 ו-7: מציאון - ראוטר Cudy LT400 WIFI 4 N300 4G LTE 300 …"
-    }
-   ],
-   "first": "ראוטר סלולרי 4G נטען עם צג Olax MF982"
-  },
-  {
-   "q": "כרטיס מסך rtx 4070",
-   "vertical": "computers",
-   "expected_today": false,
-   "seconds": 0.2,
    "results": 1,
    "source": "catalog",
    "fails": [
@@ -3683,46 +3967,81 @@
      "got": "1 תוצאות"
     }
    ],
-   "first": "כרטיס מסך – ZOTAC GeForce RTX 4070 12GB AMP AIRO SPIDER MAN"
+   "first": "נעלי הוקה כפכפים יוניסקס 1141570 אפור/אפור לווין Hoka ORA P…"
   },
   {
-   "q": "דיסק ssd 1tb",
-   "vertical": "computers",
+   "q": "בירקנשטוק",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 0.2,
+   "seconds": 17.29,
+   "results": 0,
+   "source": "none",
+   "fails": [
+    {
+     "kind": "no_results",
+     "expected": "לפחות 5 תוצאות",
+     "got": "0 תוצאות אחרי 17.3 שניות"
+    }
+   ]
+  },
+  {
+   "q": "מגפיים נשים",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 13.85,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-זאפ השוואת מחירים אחרי 13.8 שניות"
+    }
+   ],
+   "first": "מגפיים 587 Blundstone"
+  },
+  {
+   "q": "בלנדסטון",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 1.95,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "דיסק Crucial P3 CT1000P3SSD8 1TB M.2 SSD NVMe PCIe 3D NAND"
+   "first": "חגורת עור חומה בלנדסטון"
   },
   {
-   "q": "דיסק קשיח חיצוני",
-   "vertical": "computers",
+   "q": "טימברלנד",
+   "vertical": "fashion",
    "expected_today": false,
-   "seconds": 0.22,
+   "seconds": 12.75,
+   "results": 3,
+   "source": "legacy",
+   "fails": [
+    {
+     "kind": "legacy",
+     "expected": "תשובה מהקטלוג בתוך 5 שניות",
+     "got": "3 תוצאות מ-וואלה שופס (דרך זאפ), מרכז האלקטרוניקה ו אחרי 12.7 שניות"
+    }
+   ],
+   "first": "סנדלים Timberland A4349"
+  },
+  {
+   "q": "ג'ינס",
+   "vertical": "fashion",
+   "expected_today": false,
+   "seconds": 2.45,
    "results": 12,
    "source": "catalog",
    "fails": [],
-   "first": "דיסק קשיח חיצוני נייד Intenso Memory Case | נפח 500GB | חיב…"
+   "first": "Tester Pepe Jeans London For Him EDT 100 ml טסטר פפה ג'ינס …"
   }
  ],
  "links": [
   {
-   "url": "https://yoyodigital.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99%d7%99%d7%9d-logitech-wireless-combo-mk270-%d7%a2%d7%91%d7%a8%d7%99%d7%aa-%d7%90%d7%a0/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 149.0,
-   "title": "מציאון - מקלדת ועכבר אלחוטי Logitech Wireless Combo MK270 עברית אנגלית - מוחדש",
-   "site": "yoyodigital",
-   "model": "MK270",
-   "store": "YoYo Digital",
-   "q": "מקלדת",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
    "url": "https://www.dynamica.co.il/items/9758907-Samsung-55-UE55U8000HUXIL-Crystal-UHD-4K-Smart?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1685.0,
-   "title": "טלוויזיה חכמה Samsung 55\" UE55U8000HUXIL - Crystal UHD 4K Smart TV",
+   "price": 1990.0,
+   "title": "טלוויזיה חכמה 55\" Samsung 4K UHD סמסונג Crystal UHD UE55U8000HUXIL",
    "site": "dynamica",
    "model": "UE55U8000HUXIL",
    "store": "דינמיקה",
@@ -3732,337 +4051,349 @@
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://bestec.co.il/חנות/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%92%d7%99%d7%99%d7%9e%d7%99%d7%a0%d7%92-fantech-eg1/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 89.0,
-   "title": "אוזניות גיימינג FANTECH EG1",
-   "site": "bestec",
-   "model": null,
-   "store": "בסטק Bestec",
-   "q": "אוזניות גיימינג",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.bug.co.il/%D7%9E%D7%A7%D7%A8%D7%A8-%D7%93%D7%9C%D7%AA-%D7%9C%D7%99%D7%93-%D7%93%D7%9C%D7%AA-635-%D7%9C%D7%99%D7%98%D7%A8-%D7%9B%D7%95%D7%9C%D7%9C-%D7%94%D7%AA%D7%A7%D7%9F-%D7%A9%D7%91%D7%AA-%D7%9E%D7%95%D7%91%D7%A0%D7%94-%D7%9E%D7%94%D7%93%D7%A8%D7%99%D7%9F-samsung-5102203rs70f64ket?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 7490.0,
-   "title": "מקרר דלת ליד דלת Samsung RS70F64KET 635 ליטר סמסונג",
-   "site": "bug",
-   "model": "RS70F64KET",
-   "store": "באג",
-   "q": "סמסונג",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://techzone.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%a2%d7%a6%d7%9d-%d7%91%d7%9c%d7%95%d7%98%d7%95%d7%a1-treqa-bt-32/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 49.0,
-   "title": "אוזניות עצם בלוטוס TREQA BT-32",
-   "site": "techzone",
-   "model": null,
-   "store": "TechZone",
-   "q": "אוזניות בלוטוס",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://tnage.co.il/product/27r73q/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 2049.0,
-   "title": "מסך מחשב גיימינג \"27 27R73Q Mini Led TCL",
-   "site": "tnage",
-   "model": "27R73Q",
-   "store": "העידן החדש",
-   "q": "מסך מחשב",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.i-cell.co.il/products/33942?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 529.0,
-   "title": "AirPods 5",
-   "site": "icell",
-   "model": null,
-   "store": "iCell",
-   "q": "airpods",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.soferavi.co.il/מוצרים/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%a1%d7%95%d7%a0%d7%99-%e2%81%a6wh-1000xm6%e2%81%a9/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1163.0,
-   "title": "מציאון - אוזניות אלחוטיות Sony Over-Ear WH-1000XM6 מבטלות רעשים – בצבע כסוף - מוחדשות",
-   "site": "soferavi",
-   "model": "WH1000XM6",
-   "store": "אבי סופר",
-   "q": "אוזניות סוני",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://artos.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%91%d7%9c%d7%95%d7%98%d7%95%d7%aa%d7%b3-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99%d7%95%d7%aa-%d7%91%d7%a2%d7%99%d7%a6%d7%95%d7%91-%d7%a8%d7%98%d7%a8%d7%95/?utm_source=actolyx&utm_medium=price_comparison",
+   "url": "https://gadget-team.co.il/product/pepe-jeans-celebrate-her-75-ml-edp-l-%d7%a4%d7%a4%d7%94-%d7%92%d7%a0%d7%a1-%d7%a1%d7%9c%d7%91%d7%a8%d7%99%d7%99%d7%98-75-%d7%9e%d7%9c-%d7%90-%d7%93-%d7%a4/?utm_source=actolyx&utm_medium=price_comparison",
    "price": 129.0,
-   "title": "אוזניות בלוטות׳ אלחוטיות בעיצוב רטרו",
-   "site": "artos",
-   "model": null,
-   "store": "ארטוס Camp&Go",
-   "q": "אוזניות בלוטות'",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.best-electric.co.il/product/6789768/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 5799.0,
-   "title": "מזגן עילי אינוורטר תדיראן דגם SUPREME INV 240 שנת 2023",
-   "site": "bestelectric",
-   "model": null,
-   "store": "בסט אלקטריק",
-   "q": "מזגן תדיראן אינוורטר",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://gadget-team.co.il/product/%d7%a8%d7%90%d7%95%d7%98%d7%a8-%d7%a1%d7%9c%d7%95%d7%9c%d7%a8%d7%99-%d7%91%d7%99%d7%aa%d7%99-cudy-p2-5g-ax3000-wifi-6-dual-band/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1009.0,
-   "title": "ראוטר אלחוטי Cudy AX3000 Wi-Fi 6 WR3000",
+   "title": "Pepe Jeans Celebrate Her 80 ml Edp פפה ג'ינס לונדון סלברייט אדפ לאישה 80 מ\"ל",
    "site": "gadgetteam",
-   "model": "AX3000",
+   "model": null,
    "store": "גאדג'ט טים",
-   "q": "ראוטר",
+   "q": "ג'ינס",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://www.itech-store.co.il/product/%d7%a1%d7%98-%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%95%d7%a2%d7%9b%d7%91%d7%a8-asus-cw100/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 98.0,
-   "title": "ASUS CW100 – סט מקלדת ועכבר אלחוטי בעברית ואנגלית",
-   "site": "itechstore",
-   "model": "CW100",
-   "store": "הייטקסטור iTechStore",
-   "q": "מקלדת",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://ipro.co.il/product/wd-elements-1tb-external-hard-drive-usb-3-0/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 349.0,
-   "title": "דיסק קשיח חיצוני נייד WD Elements 1TB USB 3.0",
+   "url": "https://ipro.co.il/product/jbl-go-4/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 135.0,
+   "title": "רמקול נייד JBL Go 4",
    "site": "ipro",
    "model": null,
    "store": "אייפרו מודיעין",
-   "q": "דיסק קשיח חיצוני",
+   "q": "רמקול JBL",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://www.brimag.co.il/kenwood-%D7%9E%D7%A2%D7%91%D7%93-%D7%9E%D7%96%D7%95%D7%9F-multipro-%D7%93%D7%92%D7%9D-fdp22-130gy?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 399.0,
-   "title": "KENWOOD מעבד מזון קומפקטי MultiPro דגם FDP22.130GY",
-   "site": "brimag",
-   "model": "FDP22130GY",
-   "store": "ברימאג",
-   "q": "קנווד",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.ivory.co.il/samsung-galaxy-watch-ultra-2-49mm-lte-silver.html?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1749.0,
-   "title": "שעון חכם סמסונג גלקסי ווטש אולטרה 2 כסוף <br />Samsung Galaxy Watch Ultra 2 4G LTE 49mm",
-   "site": "ivory",
+   "url": "https://www.eco-bar.co.il/product/smartfilter-%d7%aa%d7%9e%d7%99-4/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 339.0,
+   "title": "SmartFilter תמי 4",
+   "site": "ecobar",
    "model": null,
-   "store": "אייבורי",
-   "q": "גלקסי ווטש",
+   "store": "אקו בר",
+   "q": "תמי 4",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://www.electricshop.co.il/product/%D7%9E%D7%92%D7%94%D7%A5-%D7%90%D7%93%D7%99%D7%9D-%D7%90%D7%A0%D7%9B%D7%99-philips-2000w-%D7%A4%D7%99%D7%9C%D7%99%D7%A4%D7%A1-series-3000-styleboard-ste317080?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1159.0,
-   "title": "Philips STE3170/80 – מגהץ אדים אנכי עם StyleBoard, MyEssence ומיכל 2 ליטר | יבואן רשמי-משלוח מהיר",
-   "site": "electricshop",
-   "model": "STE317080",
-   "store": "אלקטריק שופ",
-   "q": "פיליפס",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.homecenter.co.il/products/1778491583798?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 2399.9,
-   "title": "טלוויזיה 85 QLED 4K smart WEBOS AI 85QWEB",
-   "site": "homecenter",
-   "model": "85QWEB",
-   "store": "הום סנטר",
-   "q": "טלוויזיה 85 אינץ",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.touchstore.co.il/product/sony-wh-1000xm6/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1289.0,
-   "title": "מציאון - אוזניות אלחוטיות Sony Over-Ear WH-1000XM6 מבטלות רעשים – בצבע כסוף - מוחדשות",
-   "site": "touchstore",
-   "model": "WH1000XM6",
-   "store": "טאצ' סטור Touch Store",
-   "q": "אוזניות סוני",
-   "http": 403,
-   "outcome": "blocked",
-   "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
-  },
-  {
-   "url": "https://1pc.co.il/web/item/192134?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1159.0,
-   "title": "מציאון - אוזניות אלחוטיות Sony Over-Ear WH-1000XM6 מבטלות רעשים – בצבע כסוף - מוחדשות",
-   "site": "onepc",
-   "model": "WH1000XM6",
-   "store": "א&א מחשבים",
-   "q": "אוזניות סוני",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://guycomputers.co.il/product/%d7%93%d7%99%d7%a1%d7%a7-%d7%a4%d7%a0%d7%99%d7%9e%d7%99-samsung-990-1tb-nvme-pcie-4-0-m-2-2280-ssd/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 815.0,
-   "title": "דיסק פנימי Samsung 990 1TB NVMe PCIe 4.0 M.2 2280 SSD",
-   "site": "guycomputers",
+   "url": "https://www.electra-air.co.il/product/electra-a-inverter-140/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 1370.0,
+   "title": "ELECTRA A Inverter 140",
+   "site": "electraair",
    "model": null,
-   "store": "ג.א.י מחשבים",
-   "q": "דיסק ssd 1tb",
+   "store": "אלקטרה מיזוג אוויר",
+   "q": "אלקטרה",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://orsale.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%90%d7%99%d7%a0%d7%93%d7%95%d7%a7%d7%a6%d7%99%d7%94-%d7%99%d7%97%d7%99%d7%93-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%aa-%d7%9c%d7%9e%d7%a1%d7%a2%d7%93%d7%95/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 799.0,
+   "title": "כיריים אינדוקציה יחיד מקצועית למסעדות 3500W",
+   "site": "orsale",
+   "model": null,
+   "store": "אורסייל",
+   "q": "כיריים אינדוקציה",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.i-cell.co.il/products/31910?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 379.0,
+   "title": "שייקר חכם מקצועי Ninja דגם BN503",
+   "site": "icell",
+   "model": "BN503",
+   "store": "iCell",
+   "q": "נינג'ה",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.goldline.co.il/product/electric-slicer-3/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 239.0,
+   "title": "מעבד מזון כסוף + בלנדר / ATL-602",
+   "site": "goldline",
+   "model": "ATL602",
+   "store": "גולדליין",
+   "q": "מעבד מזון",
    "http": 403,
    "outcome": "blocked",
    "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
   },
   {
-   "url": "https://www.officedepot.co.il/catalog/product/view/id/49007/s/arctis-gamebuds-tws-xbox-black/category/67/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 669.9,
-   "title": "אוזניות גיימינג אלחוטיות Logitech G321 2.4GHZ",
-   "site": "officedepot",
-   "model": "24GHZ",
-   "store": "אופיס דיפו",
-   "q": "אוזניות גיימינג",
-   "http": 403,
-   "outcome": "blocked",
-   "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
-  },
-  {
-   "url": "https://osher4u.co.il/product/xiaomi-gaming-mini-led-monitor-g-pro-27i-27-inch-2k-180hz/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 1038.0,
-   "title": "מסך גיימינג קעור \"MSI MAG 244C FHD 180Hz 24",
+   "url": "https://osher4u.co.il/product/midea-fs50-12p-stand-fan-20-inch/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 216.0,
+   "title": "מאוורר עמוד \"20 דגם FS50-12P",
    "site": "osher4u",
-   "model": "180HZ",
+   "model": "FS5012P",
    "store": "אושר מחשבים וסלולר",
-   "q": "מסך גיימינג",
+   "q": "מאוורר עמוד",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://giladiphone.co.il/product/philips-24e1n1100a/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 359.0,
-   "title": "מסך Philips 24E1N1100A 24″ | IPS 120Hz לעבודה וגיימינג עם רמקולים",
+   "url": "https://electric-home.co.il/product/%d7%a9%d7%95%d7%90%d7%91-%d7%90%d7%91%d7%a7-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-power-detect-%d7%a9%d7%90%d7%a8%d7%a7-hz4000-%d7%99%d7%91%d7%95%d7%90%d7%9f-%d7%a8%d7%a9%d7%9e%d7%99/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 819.0,
+   "title": "שואב אבק חוטי Power Detect דגם Shark HZ4000 שארק – יבואן רשמי",
+   "site": "electrichome",
+   "model": "HZ4000",
+   "store": "אלקטריק הום",
+   "q": "שואב אבק שארק",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.electricshop.co.il/product/%E2%80%8F%D7%9B%D7%99%D7%A8%D7%99%D7%99%D7%9D-%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%95%D7%AA-candy-ch64ccb-%D7%A7%D7%A0%D7%93%D7%99--%D7%97%D7%93-%D7%A4%D7%90%D7%96%D7%99?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 855.0,
+   "title": "כיריים חשמליות Candy CH64CCB קנדי",
+   "site": "electricshop",
+   "model": "CH64CCB",
+   "store": "אלקטריק שופ",
+   "q": "כיריים חשמליות",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.bug.co.il/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA-%D7%A7%D7%A4%D7%94-%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%98%D7%99%D7%AA-delonghi-978635246?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 3344.0,
+   "title": "מכונת קפה דלונגי ריביליה Delonghi Rivelia EXAM440.55.G בצבע אפור",
+   "site": "bug",
+   "model": "EXAM44055G",
+   "store": "באג",
+   "q": "מכונת קפה",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://danielightdesign.co.il/product/mykrw-r1/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 150.0,
+   "title": "״מיקרו R1״",
+   "site": "danielight",
+   "model": null,
+   "store": "דניאל לייט דיזיין",
+   "q": "מיקרוגל",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.dugit.co.il/products/mares-booties-classic?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 196.0,
+   "title": "נעלי צלילה Mares Classic",
+   "site": "dugit",
+   "model": null,
+   "store": "דוגית",
+   "q": "נעליים",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.soferavi.co.il/מוצרים/%d7%9e%d7%99%d7%a7%d7%a8%d7%95%d7%92%d7%9c-%d7%a1%d7%90%d7%95%d7%98%d7%a8-mwg3030/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 569.0,
+   "title": "מיקרוגל דיגיטלי משולב גריל SAUTER סאוטר דגם MWG3030",
+   "site": "soferavi",
+   "model": "MWG3030",
+   "store": "אבי סופר",
+   "q": "מיקרוגל סאוטר",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://homecinema.co.il/products/%D7%98%D7%9C%D7%95%D7%95%D7%99%D7%96%D7%99%D7%94-55-samsung-neo-qled-4k-qe55qn80ha?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 3690.0,
+   "title": "טלוויזיה \"55 Samsung Neo QLED 4K QE55QN80HA",
+   "site": "homecinema",
+   "model": "QE55QN80HA",
+   "store": "הום סינמה Home Cinema",
+   "q": "טלוויזיה 55 אינץ",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.ace.co.il/4491418?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 1999.0,
+   "title": "מכונת קרח תעשייתית - 45 ק\"ג FAYNAMELI RF-45PICE פיינמלי",
+   "site": "ace",
+   "model": "RF45PICE",
+   "store": "אייס",
+   "q": "מכונת קרח",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.golan-westline.co.il/product/%d7%a7%d7%95%d7%9e%d7%a7%d7%95%d7%9d-%d7%97%d7%a9%d7%9e%d7%9c%d7%99/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 1190.0,
+   "title": "קומקום חשמלי סמג 1.7 ליטר - Smeg KLF03 (צבע ורוד)",
+   "site": "golanwestline",
+   "model": "KLF03",
+   "store": "גולן",
+   "q": "קומקום",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://yoyodigital.co.il/product/%d7%a1%d7%90%d7%95%d7%a0%d7%93%d7%91%d7%a8-3-1ch-%d7%a7%d7%95%d7%9e%d7%a4%d7%a7%d7%98%d7%99-%d7%a2%d7%9d-dolby-atmos-sony-ht-s2000/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 1799.0,
+   "title": "סאונדבר SONY HT-S2000 | מקרן קול 3.1ch עם Dolby Atmos ו־DTS:X",
+   "site": "yoyodigital",
+   "model": "HTS2000",
+   "store": "YoYo Digital",
+   "q": "סאונדבר",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://giladiphone.co.il/product/neatogo-20w-iphone-car-charger-with-cable/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 169.0,
+   "title": "מטען רכב Neatogo 20W לאייפון (עם כבל)",
    "site": "giladiphone",
-   "model": "24E1N1100A",
+   "model": null,
    "store": "גלעדי פון דיגיטל",
-   "q": "מסך גיימינג",
+   "q": "מטען לאייפון",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://iplace.co.il/product/%d7%9b%d7%99%d7%a1%d7%95%d7%99-tpu-%d7%9c%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-apple-airpods-pro-2nd-gen-%d7%95%d7%a8%d7%95%d7%93/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 49.0,
-   "title": "כיסוי TPU לאוזניות Apple AirPods Pro (2nd Gen) -ורוד",
-   "site": "iplace",
-   "model": null,
-   "store": "iPlace",
-   "q": "airpods pro 2",
+   "url": "https://1pc.co.il/web/item/206504?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 189.0,
+   "title": "בלנדר Ninja Blast BC151 נינג’ה",
+   "site": "onepc",
+   "model": "BC151",
+   "store": "א&א מחשבים",
+   "q": "בלנדר נינג'ה",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://www.homelectric.co.il/product/%d7%98%d7%9c%d7%95%d7%95%d7%99%d7%96%d7%99%d7%94-%d7%97%d7%9b%d7%9e%d7%94-65-%d7%90%d7%99%d7%a0%d7%a5-mini-led-4k-%d7%94%d7%99%d7%99%d7%a1%d7%a0%d7%a1-hisense-65u72q-1000-nits-144hz-%d7%99%d7%91%d7%95/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 2223.0,
+   "title": "טלוויזיה Hisense 65U72Q 4K 65 אינץ' הייסנס",
+   "site": "homelectric",
+   "model": "65U72Q",
+   "store": "הום אלקטריק",
+   "q": "טלוויזיה הייסנס",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://guycomputers.co.il/product/%d7%9e%d7%90%d7%95%d7%95%d7%a8%d7%a8-noctua-nh-d15-250w-tdp-dual-140mm-fan-intel-amd-brown/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 505.0,
+   "title": "מאוורר/קירור למעבד NOCTUA NH-D15 CPU COOLER",
+   "site": "guycomputers",
+   "model": "NHD15",
+   "store": "ג.א.י מחשבים",
+   "q": "מאוורר",
    "http": 403,
    "outcome": "blocked",
    "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
   },
   {
-   "url": "https://www.idigital.co.il/products/airpods-4-with-active-noise-cancellation-mxp93zm-a?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 549.0,
-   "title": "AirPods 4 with Active Noise Cancellation",
-   "site": "idigital",
+   "url": "https://artos.co.il/product/%d7%9e%d7%9b%d7%95%d7%a0%d7%aa-%d7%aa%d7%a1%d7%a4%d7%95%d7%a8%d7%aa/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 89.0,
+   "title": "מכונת תספורת",
+   "site": "artos",
    "model": null,
-   "store": "איידיגיטל iDigital",
-   "q": "airpods",
+   "store": "ארטוס Camp&Go",
+   "q": "מכונת תספורת",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://www.zol4u.co.il/product/%d7%a8%d7%90%d7%95%d7%98%d7%a8-%d7%a1%d7%9c%d7%95%d7%9c%d7%a8%d7%99-cudy-lt400-4g-lte-n300-wi-fi-%d7%92%d7%a8%d7%a1%d7%aa-eu/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 349.0,
-   "title": "מציאון - ראוטר Cudy LT400 WIFI 4 N300 4G LTE 300 Mbps Wireless N Wi-Fi כולל אפליקציה בעברית - מוחדש",
-   "site": "zol4u",
-   "model": "LT400",
-   "store": "זול 4 יו ZOL4U",
-   "q": "ראוטר",
+   "url": "https://ggadget.co.il/product/%d7%98%d7%95%d7%a1%d7%98%d7%a8-%d7%9c%d7%97%d7%99%d7%a6%d7%94-%d7%a4%d7%a1%d7%99%d7%9d-goldline-atl-269/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 75.0,
+   "title": "טוסטר לחיצה Gold Line ATL269",
+   "site": "ggadget",
+   "model": "ATL269",
+   "store": "ג'י גאדג'ט Ggadget",
+   "q": "טוסטר",
+   "http": 200,
+   "outcome": "ok_price",
+   "detail": "המחיר בדף תואם"
+  },
+  {
+   "url": "https://electroclick.co.il/product/samsung-rt43cg6424b1/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 2840.0,
+   "title": "מקרר מקפיא עליון Samsung RT43CG6424B1 420 ליטר סמסונג",
+   "site": "electroclick",
+   "model": "RT43CG6424B1",
+   "store": "אלקטרו קליק",
+   "q": "מקרר סמסונג",
    "http": 403,
    "outcome": "blocked",
    "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
   },
   {
-   "url": "https://tpc.co.il/product/%d7%9e%d7%93%d7%a4%d7%a1%d7%aa-hp-deskjet-4320-all-in-one-a24jkb/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 340.0,
-   "title": "מציאון - מדפסת HP ביתית משולבת אלחוטית צבעונית HP DeskJet 4320 All-in-One (A24JKB) - מוחדש",
-   "site": "tpc",
-   "model": "A24JKB",
-   "store": "Turbo PC",
-   "q": "מדפסת HP",
-   "http": 200,
-   "outcome": "ok_price",
-   "detail": "המחיר בדף תואם"
-  },
-  {
-   "url": "https://www.tripley.co.il/products/airpods-4-with-anc-eilat?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 450.0,
-   "title": "AirPods 4 with ANC",
-   "site": "tripley",
+   "url": "https://www.officedepot.co.il/mvcri-hwml-26/4718152?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 199.9,
+   "title": "XIAOMI מכונת גילוח UniBlade",
+   "site": "officedepot",
    "model": null,
-   "store": "Triple Y",
-   "q": "airpods",
+   "store": "אופיס דיפו",
+   "q": "שיאומי",
+   "http": 403,
+   "outcome": "blocked",
+   "detail": "HTTP 403 – החנות חוסמת בדיקה אוטומטית"
+  },
+  {
+   "url": "https://www.best-electric.co.il/product/7940027/?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 2690.0,
+   "title": "BOSCH SMS2ITW09E - מדיח כלים 60 ס\"מ 13 מערכות כלים לבן שקט במיוחד",
+   "site": "bestelectric",
+   "model": "SMS2ITW09E",
+   "store": "בסט אלקטריק",
+   "q": "SMS2ITW09E",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://www.topdeal.co.il/product/%d7%a7%d7%95%d7%9e%d7%a7%d7%95%d7%9d-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-%d7%a1%d7%9c%d7%9e%d7%95%d7%a8-selmor-om18/?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 99.0,
-   "title": "קומקום חשמלי סלמור Selmor OM18",
-   "site": "topdeal",
-   "model": null,
-   "store": "טופדיל",
-   "q": "קומקום חשמלי",
+   "url": "https://www.brimag.co.il/%D7%9E%D7%99%D7%A7%D7%A1%D7%A8-%D7%A7%D7%A0%D7%95%D7%95%D7%93-kenwood-%D7%93%D7%92%D7%9D-kmx753awh?utm_source=actolyx&utm_medium=price_comparison",
+   "price": 999.0,
+   "title": "מיקסר דגם KMX753AWH קנווד KENWOOD לבן",
+   "site": "brimag",
+   "model": "KMX753AWH",
+   "store": "ברימאג",
+   "q": "מיקסר קנווד",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
   },
   {
-   "url": "https://kerenby.co.il/products/%D7%9E%D7%A7%D7%A8%D7%A8-%D7%9E%D7%A7%D7%A4%D7%99%D7%90-%D7%AA%D7%97%D7%AA%D7%95%D7%9F-blomberg-%D7%A2%D7%95%D7%A6%D7%9E%D7%AA%D7%99-580-%D7%9C%D7%99%D7%98%D7%A8-%D7%91%D7%9C%D7%95%D7%9E%D7%91%D7%A8%D7%92-knd3968w-%D7%A9%D7%91%D7%AA-%D7%9E%D7%94%D7%93%D7%A8%D7%99%D7%9F-%D7%90%D7%98%D7%95%D7%9E%D7%98%D7%99?utm_source=actolyx&utm_medium=price_comparison",
-   "price": 5030.0,
-   "title": "מקרר מקפיא תחתון – 580 ליטר Blomberg בלומברג KND3968W לבן – שנת 2025 נובמבר SALE",
-   "site": "kerenby",
-   "model": "KND3968W",
-   "store": "חשמל הקרן",
-   "q": "מקרר בלומברג",
+   "url": "https://www.ivory.co.il/catalog.php?id=144302&utm_source=actolyx&utm_medium=price_comparison",
+   "price": 1176.0,
+   "title": "מזגן נייד עם שלט רחוק Premier PAC-12 9000BTU צבע לבן",
+   "site": "ivory",
+   "model": "9000BTU",
+   "store": "אייבורי",
+   "q": "מזגן נייד",
    "http": 200,
    "outcome": "ok_price",
    "detail": "המחיר בדף תואם"
@@ -4073,7 +4404,7 @@
    "store": "100-100 מבית 100% חשמל",
    "products": 5102,
    "was": 5102,
-   "age_hours": 3.2
+   "age_hours": 1.9
   },
   {
    "store": "2click",
@@ -4107,7 +4438,7 @@
   },
   {
    "store": "Benda Store",
-   "products": 1243,
+   "products": 1238,
    "was": 1243,
    "age_hours": null
   },
@@ -4119,13 +4450,13 @@
   },
   {
    "store": "Cfix",
-   "products": 2108,
+   "products": 2107,
    "was": 2108,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "Com4Tech",
-   "products": 3564,
+   "products": 3566,
    "was": 3564,
    "age_hours": null
   },
@@ -4145,7 +4476,7 @@
    "store": "Ezone מוצרי חשמל",
    "products": 5022,
    "was": 5022,
-   "age_hours": 3.3
+   "age_hours": 1.9
   },
   {
    "store": "FootArmy",
@@ -4155,13 +4486,13 @@
   },
   {
    "store": "Fuse Stereo",
-   "products": 1006,
+   "products": 1009,
    "was": 1006,
    "age_hours": null
   },
   {
    "store": "GMX Direct",
-   "products": 63,
+   "products": 62,
    "was": 63,
    "age_hours": null
   },
@@ -4169,7 +4500,7 @@
    "store": "GSM טכנולוגיות",
    "products": 1022,
    "was": 1022,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "GameDrive",
@@ -4179,7 +4510,7 @@
   },
   {
    "store": "Home Cell",
-   "products": 312,
+   "products": 0,
    "was": 312,
    "age_hours": null
   },
@@ -4187,7 +4518,7 @@
    "store": "Homeetec בית חכם",
    "products": 176,
    "was": 176,
-   "age_hours": 3.1
+   "age_hours": null
   },
   {
    "store": "House of Marley",
@@ -4197,15 +4528,15 @@
   },
   {
    "store": "IT-SMART",
-   "products": 1217,
+   "products": 1216,
    "was": 1217,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "MAIZ",
-   "products": 1685,
+   "products": 1840,
    "was": 1685,
-   "age_hours": 2.9
+   "age_hours": null
   },
   {
    "store": "MallShoes קניון המותגים",
@@ -4217,13 +4548,13 @@
    "store": "MarkShop",
    "products": 780,
    "was": 780,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "Miele",
    "products": 53,
    "was": 53,
-   "age_hours": 3.7
+   "age_hours": 2.4
   },
   {
    "store": "Mobeess",
@@ -4241,23 +4572,23 @@
    "store": "NexTech",
    "products": 865,
    "was": 865,
-   "age_hours": 3.4
+   "age_hours": null
   },
   {
    "store": "PCone",
-   "products": 7259,
+   "products": 7254,
    "was": 7259,
    "age_hours": null
   },
   {
    "store": "Play4Fun",
-   "products": 108,
+   "products": 144,
    "was": 108,
    "age_hours": null
   },
   {
    "store": "Powercon",
-   "products": 2291,
+   "products": 3700,
    "was": 2291,
    "age_hours": null
   },
@@ -4265,7 +4596,7 @@
    "store": "ShopElectrons",
    "products": 2769,
    "was": 2769,
-   "age_hours": 3.5
+   "age_hours": 2.0
   },
   {
    "store": "Sneakers Online",
@@ -4281,13 +4612,13 @@
   },
   {
    "store": "T.R.P",
-   "products": 609,
+   "products": 610,
    "was": 609,
    "age_hours": null
   },
   {
    "store": "TS Shop",
-   "products": 337,
+   "products": 342,
    "was": 337,
    "age_hours": null
   },
@@ -4295,17 +4626,17 @@
    "store": "TechZone",
    "products": 1428,
    "was": 1428,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "Triple Y",
-   "products": 147,
+   "products": 0,
    "was": 147,
    "age_hours": null
   },
   {
    "store": "Turbo PC",
-   "products": 963,
+   "products": 970,
    "was": 963,
    "age_hours": null
   },
@@ -4329,9 +4660,9 @@
   },
   {
    "store": "WeShoes",
-   "products": 1950,
+   "products": 1702,
    "was": 1950,
-   "age_hours": 1.3
+   "age_hours": 3.2
   },
   {
    "store": "YCP",
@@ -4343,7 +4674,7 @@
    "store": "YoYo Digital",
    "products": 1258,
    "was": 1258,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "headphones.co.il",
@@ -4365,19 +4696,19 @@
   },
   {
    "store": "א&א מחשבים",
-   "products": 9138,
+   "products": 9132,
    "was": 9138,
-   "age_hours": 3.5
+   "age_hours": 2.1
   },
   {
    "store": "אבי סופר",
-   "products": 3700,
+   "products": 3701,
    "was": 3700,
-   "age_hours": 3.2
+   "age_hours": 1.9
   },
   {
    "store": "אופיס דיפו",
-   "products": 2069,
+   "products": 1492,
    "was": 2069,
    "age_hours": null
   },
@@ -4385,35 +4716,41 @@
    "store": "אורסייל",
    "products": 840,
    "was": 840,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "אושר מחשבים וסלולר",
    "products": 3936,
    "was": 3936,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "אייבורי",
-   "products": 6192,
+   "products": 6186,
    "was": 6192,
-   "age_hours": 3.5
+   "age_hours": 2.1
   },
   {
    "store": "איידיגיטל iDigital",
-   "products": 468,
-   "was": 460,
+   "products": 462,
+   "was": 468,
    "age_hours": null
   },
   {
+   "store": "אייס",
+   "products": 4991,
+   "was": 4991,
+   "age_hours": 2.0
+  },
+  {
    "store": "אייפרו מודיעין",
-   "products": 1004,
+   "products": 1002,
    "was": 1004,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "אלקטרה מיזוג אוויר",
-   "products": 79,
+   "products": 80,
    "was": 79,
    "age_hours": null
   },
@@ -4421,23 +4758,23 @@
    "store": "אלקטרו קליק",
    "products": 2980,
    "was": 2980,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "אלקטריק הום",
-   "products": 445,
+   "products": 446,
    "was": 445,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "אלקטריק שופ",
    "products": 1677,
    "was": 1677,
-   "age_hours": 12.5
+   "age_hours": 19.1
   },
   {
    "store": "אנדר ארמור",
-   "products": 428,
+   "products": 463,
    "was": 428,
    "age_hours": null
   },
@@ -4455,21 +4792,21 @@
   },
   {
    "store": "ארטוס Camp&Go",
-   "products": 420,
+   "products": 419,
    "was": 420,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "ארליך מרכז הצילום",
-   "products": 1820,
+   "products": 1822,
    "was": 1820,
    "age_hours": null
   },
   {
    "store": "באג",
-   "products": 8662,
-   "was": 598,
-   "age_hours": 3.6
+   "products": 8655,
+   "was": 8662,
+   "age_hours": 2.3
   },
   {
    "store": "במביט",
@@ -4479,9 +4816,9 @@
   },
   {
    "store": "בסט אלקטריק",
-   "products": 1485,
+   "products": 1486,
    "was": 1485,
-   "age_hours": 3.7
+   "age_hours": 6.4
   },
   {
    "store": "בסטק Bestec",
@@ -4492,32 +4829,32 @@
   {
    "store": "ברימאג",
    "products": 368,
-   "was": 370,
+   "was": 368,
    "age_hours": null
   },
   {
    "store": "ג'י גאדג'ט Ggadget",
    "products": 96,
    "was": 96,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "ג.א.י מחשבים",
-   "products": 1871,
+   "products": 1864,
    "was": 1871,
    "age_hours": null
   },
   {
    "store": "גאדג'ט טים",
-   "products": 3556,
+   "products": 3442,
    "was": 3556,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "גולדליין",
    "products": 374,
    "was": 374,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "גולן",
@@ -4527,61 +4864,61 @@
   },
   {
    "store": "גלעדי פון דיגיטל",
-   "products": 541,
+   "products": 539,
    "was": 541,
    "age_hours": null
   },
   {
    "store": "דוגית",
-   "products": 1515,
+   "products": 1517,
    "was": 1515,
    "age_hours": null
   },
   {
    "store": "דינמיקה",
-   "products": 549,
-   "was": 552,
-   "age_hours": 3.6
+   "products": 550,
+   "was": 549,
+   "age_hours": 2.2
   },
   {
    "store": "דניאל לייט דיזיין",
    "products": 666,
    "was": 666,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "הום אלקטריק",
    "products": 389,
    "was": 389,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "הום סינמה Home Cinema",
-   "products": 2047,
+   "products": 2048,
    "was": 2047,
    "age_hours": null
   },
   {
    "store": "הום סנטר",
-   "products": 5081,
+   "products": 5009,
    "was": 5081,
-   "age_hours": 9.7
+   "age_hours": 4.6
   },
   {
    "store": "היבואנים",
    "products": 1005,
    "was": 1005,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "הייטקסטור iTechStore",
-   "products": 7605,
+   "products": 7540,
    "was": 7605,
-   "age_hours": 3.3
+   "age_hours": 1.9
   },
   {
    "store": "המשביר 365",
-   "products": 4075,
+   "products": 4167,
    "was": 4075,
    "age_hours": null
   },
@@ -4589,7 +4926,7 @@
    "store": "הסיטונאי",
    "products": 2667,
    "was": 2667,
-   "age_hours": 3.3
+   "age_hours": 1.9
   },
   {
    "store": "העידן החדש",
@@ -4605,39 +4942,39 @@
   },
   {
    "store": "זול 4 יו ZOL4U",
-   "products": 1354,
+   "products": 1356,
    "was": 1354,
    "age_hours": null
   },
   {
    "store": "חשמל הקרן",
-   "products": 376,
-   "was": 511,
+   "products": 511,
+   "was": 376,
    "age_hours": null
   },
   {
    "store": "חשמל עודפים אאוטלט",
    "products": 301,
    "was": 301,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "חשמלור",
-   "products": 519,
+   "products": 524,
    "was": 519,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "טאצ' סטור Touch Store",
-   "products": 2989,
+   "products": 3031,
    "was": 2989,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "טופדיל",
    "products": 662,
    "was": 662,
-   "age_hours": 3.7
+   "age_hours": 2.4
   },
   {
    "store": "טקמובייל TecMobile",
@@ -4647,9 +4984,9 @@
   },
   {
    "store": "טרוניק Tronic",
-   "products": 3923,
+   "products": 4027,
    "was": 3923,
-   "age_hours": 3.5
+   "age_hours": 2.0
   },
   {
    "store": "י. שלום",
@@ -4661,37 +4998,37 @@
    "store": "יעד לב מחשבים",
    "products": 527,
    "was": 527,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "יריד ביתר",
    "products": 5265,
-   "was": 5266,
-   "age_hours": 3.2
+   "was": 5265,
+   "age_hours": 1.9
   },
   {
    "store": "כתום",
-   "products": 7746,
+   "products": 7744,
    "was": 7746,
-   "age_hours": 3.3
+   "age_hours": 1.9
   },
   {
    "store": "לאסט פרייס",
    "products": 1488,
-   "was": 1492,
-   "age_hours": 3.7
+   "was": 1488,
+   "age_hours": 2.3
   },
   {
    "store": "לב החשמל",
    "products": 228,
    "was": 228,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "לנדרס",
    "products": 77,
    "was": 77,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "מגה ספורט",
@@ -4703,13 +5040,13 @@
    "store": "מובייל מרקט MobileMarket",
    "products": 804,
    "was": 804,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "מובייל סנטר",
    "products": 415,
    "was": 415,
-   "age_hours": 3.1
+   "age_hours": 1.7
   },
   {
    "store": "מודן אלקטרוניקה Modan",
@@ -4725,13 +5062,13 @@
   },
   {
    "store": "מיטב ציוד משרדי",
-   "products": 1040,
+   "products": 1043,
    "was": 1040,
-   "age_hours": 2.8
+   "age_hours": 1.4
   },
   {
    "store": "מיניליין",
-   "products": 229,
+   "products": 231,
    "was": 229,
    "age_hours": null
   },
@@ -4739,35 +5076,35 @@
    "store": "מנדרין חשמל",
    "products": 691,
    "was": 691,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "מקסייל MAXSALE",
    "products": 49,
    "was": 49,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "מרכז העודפים",
    "products": 728,
    "was": 728,
-   "age_hours": 3.1
+   "age_hours": 1.8
   },
   {
    "store": "משרדיה",
    "products": 3447,
    "was": 3447,
-   "age_hours": 1.9
+   "age_hours": 4.6
   },
   {
    "store": "נינטנדו ישראל",
-   "products": 906,
+   "products": 917,
    "was": 906,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "סודהסטרים ישראל",
-   "products": 128,
+   "products": 115,
    "was": 128,
    "age_hours": null
   },
@@ -4779,15 +5116,15 @@
   },
   {
    "store": "סטיב מאדן",
-   "products": 2300,
+   "products": 2249,
    "was": 2300,
    "age_hours": null
   },
   {
    "store": "סיטי דיל",
-   "products": 4157,
-   "was": 4154,
-   "age_hours": 3.5
+   "products": 4154,
+   "was": 4157,
+   "age_hours": 2.1
   },
   {
    "store": "סים תקשורת",
@@ -4797,7 +5134,7 @@
   },
   {
    "store": "סימפון סלולר",
-   "products": 2058,
+   "products": 2059,
    "was": 2058,
    "age_hours": null
   },
@@ -4805,7 +5142,13 @@
    "store": "סלמור",
    "products": 299,
    "was": 299,
-   "age_hours": 2.8
+   "age_hours": 1.5
+  },
+  {
+   "store": "סמסונג ישראל",
+   "products": 365,
+   "was": 365,
+   "age_hours": null
   },
   {
    "store": "סקיור גרופ",
@@ -4815,7 +5158,7 @@
   },
   {
    "store": "סקצ'רס",
-   "products": 1261,
+   "products": 1298,
    "was": 1261,
    "age_hours": null
   },
@@ -4829,17 +5172,17 @@
    "store": "פוג'יקום",
    "products": 163,
    "was": 163,
-   "age_hours": 3.7
+   "age_hours": 2.4
   },
   {
    "store": "פוט לוקר",
-   "products": 2458,
+   "products": 2395,
    "was": 2458,
    "age_hours": null
   },
   {
    "store": "פוקס",
-   "products": 2379,
+   "products": 2083,
    "was": 2379,
    "age_hours": null
   },
@@ -4851,7 +5194,7 @@
   },
   {
    "store": "פייטל",
-   "products": 984,
+   "products": 994,
    "was": 984,
    "age_hours": null
   },
@@ -4863,33 +5206,39 @@
   },
   {
    "store": "פירסט פרייס",
-   "products": 4034,
-   "was": 4026,
-   "age_hours": 3.7
+   "products": 4035,
+   "was": 4034,
+   "age_hours": 2.4
   },
   {
    "store": "פסטל ציוד משרדי",
-   "products": 1319,
+   "products": 1354,
    "was": 1319,
-   "age_hours": 3.2
+   "age_hours": 1.8
   },
   {
    "store": "פקטורי 54",
-   "products": 4078,
+   "products": 4866,
    "was": 4078,
    "age_hours": null
   },
   {
    "store": "פריוריטי מחשבים",
-   "products": 7408,
+   "products": 7405,
    "was": 7408,
-   "age_hours": 3.3
+   "age_hours": null
   },
   {
    "store": "פרינטר דיל",
    "products": 6966,
    "was": 6966,
-   "age_hours": 3.3
+   "age_hours": 1.9
+  },
+  {
+   "store": "קבוצת ח.י",
+   "products": 728,
+   "was": 728,
+   "age_hours": null
   },
   {
    "store": "קבע אונליין",
@@ -4913,23 +5262,23 @@
    "store": "קמפוס ציוד משרדי",
    "products": 1997,
    "was": 1997,
-   "age_hours": 3.2
+   "age_hours": 1.9
   },
   {
    "store": "קמרה",
-   "products": 8042,
+   "products": 7996,
    "was": 8042,
    "age_hours": null
   },
   {
    "store": "קרביץ",
-   "products": 1374,
+   "products": 1385,
    "was": 1374,
-   "age_hours": 2.8
+   "age_hours": 1.4
   },
   {
    "store": "קרוקס",
-   "products": 517,
+   "products": 534,
    "was": 517,
    "age_hours": null
   },
@@ -4941,7 +5290,7 @@
   },
   {
    "store": "רנואר",
-   "products": 1100,
+   "products": 1094,
    "was": 1100,
    "age_hours": null
   },
@@ -4949,29 +5298,29 @@
    "store": "רשת מחסני איכות",
    "products": 1045,
    "was": 1045,
-   "age_hours": 2.9
+   "age_hours": 1.5
   },
   {
    "store": "שאוליאן",
-   "products": 282,
+   "products": 281,
    "was": 282,
    "age_hours": null
   },
   {
    "store": "שוק החשמל",
    "products": 1827,
-   "was": 1824,
-   "age_hours": 3.7
+   "was": 1827,
+   "age_hours": 2.4
   },
   {
    "store": "שזר",
-   "products": 11950,
+   "products": 11967,
    "was": 11950,
-   "age_hours": 3.2
+   "age_hours": 1.9
   },
   {
    "store": "שטרנ'ס קפה",
-   "products": 728,
+   "products": 724,
    "was": 728,
    "age_hours": null
   },
@@ -4979,13 +5328,13 @@
    "store": "שיאומי ישראל",
    "products": 331,
    "was": 331,
-   "age_hours": 3.5
+   "age_hours": 2.1
   },
   {
    "store": "שיפי",
-   "products": 9118,
+   "products": 9114,
    "was": 9118,
-   "age_hours": 3.4
+   "age_hours": 2.0
   },
   {
    "store": "שירות מרום",
@@ -5002,8 +5351,8 @@
   {
    "store": "תדיראן",
    "products": 83,
-   "was": 82,
-   "age_hours": 3.7
+   "was": 83,
+   "age_hours": 2.4
   }
  ],
  "customers": {
@@ -5494,6 +5843,246 @@
    "vertical": "computers",
    "ok": true,
    "at": "2026-12-09T17:51+02:00",
+   "why": ""
+  },
+  "מטען לאייפון": {
+   "vertical": "computers",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "סטרימר": {
+   "vertical": "computers",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "אדידס שחור": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נייקי אייר פורס 42": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי ריצה נשים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "מעט מדי תוצאות"
+  },
+  "ג'ינס ליוויס 501": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "שמלה שחורה": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי אדעדס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעליים": {
+   "vertical": "fashion",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "נעלי ספורט גברים": {
+   "vertical": "fashion",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "נעלי נייקי": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "נעלי אדידס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "אדידס סמבה": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "אדידס גאזל": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נייקי": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "nike air max": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "nike dunk low": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "נעלי ריצה אסיקס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "ניו באלאנס 530": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי ניו באלאנס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי הוקה": {
+   "vertical": "fashion",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "נעלי סאקוני": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי פומה": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "אולסטאר": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי ואנס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "נעלי סקצ'רס נשים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי כדורגל": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי כדורסל": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "נעלי הליכה גברים 44": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי ילדים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "נעלי טיולים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "מעט מדי תוצאות"
+  },
+  "נעלי סלומון": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "קרוקס": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "מעט מדי תוצאות"
+  },
+  "סנדלים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "מעט מדי תוצאות"
+  },
+  "כפכפים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "מעט מדי תוצאות"
+  },
+  "בירקנשטוק": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "אין תוצאות למוצר שאמור להיות"
+  },
+  "מגפיים נשים": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "בלנדסטון": {
+   "vertical": "fashion",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
+   "why": ""
+  },
+  "טימברלנד": {
+   "vertical": "fashion",
+   "ok": false,
+   "at": "2026-12-10T00:30+02:00",
+   "why": "נפל לחיפוש הישן (איטי, כרטיסי זאפ)"
+  },
+  "ג'ינס": {
+   "vertical": "fashion",
+   "ok": true,
+   "at": "2026-12-10T00:30+02:00",
    "why": ""
   }
  }
