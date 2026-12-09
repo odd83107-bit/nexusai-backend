@@ -35,14 +35,15 @@ CREATE TABLE IF NOT EXISTS products (
 _QUOTES = re.compile(r"[\"'׳״`]")
 _UNIT_ALIASES = {
     "ליטר": "ליטר", "ליטרים": "ליטר", "ל": "ליטר",
-    "קג": "קג", "קילו": "קג", "קילוגרם": "קג",
+    "קג": "קג", "קילו": "קג", "קילוגרם": "קג", "kg": "קג",
+    "סמ": "סמ", "cm": "סמ", "סנטימטר": "סמ",
     "אינץ": "אינץ", "אינטש": "אינץ", "inch": "אינץ",
     "כס": "כס", "כח": "כס", "כוח": "כס",
     "gb": "gb", "גיגה": "gb", "tb": "tb", "טרה": "tb",
     "וואט": "w", "ואט": "w", "w": "w",
 }
 # A fridge sold as "598 liters" still answers "600 liters"; model numbers get no tolerance.
-_TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05}
+_TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05, "סמ": 0.05}
 # How people type it -> how stores write it.
 _QUERY_REWRITES = [
     (r"אל[ -]?ג.?י(?![א-ת])", "lg"), (r"דה[ -]לונגי", "דלונגי"), (r"אייר ?פרייר|air ?fryer", "סיר ללא שמן"),
@@ -51,6 +52,9 @@ _QUERY_REWRITES = [
     (r"(?<![a-z])(oven)(?![a-z])", "תנור"), (r"freezer", "מקפיא"), (r"(?<![a-z])dryer(?![a-z])", "מייבש כביסה"),
     (r"כו?ח[ות]? סוס", "כס"), (r"(?<=\d) ?כו?ח(?![א-ת])", " כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
     (r"אינצ'?", "אינץ"), (r"(?<![a-z])inch(es)?(?![a-z])", "אינץ"),
+    # names shoppers use that no store writes
+    (r"(?:playstation|פלייסטיישן) ?([45])(?![0-9])", r"ps\1"), (r"מכונ[תה] לחם", "אופה לחם"), (r"מקפיא ארון", "מקפיא שוכב"), (r"מדיח קלים", "מדיח כלים"),
+    (r"^\s*פן( לשיער| שיער)?\s*$", "מייבש שיער"), (r"פלט[הת] (חשמלית )?ל?שבת", "פלטת שבת"),
 ]
 # Words that mean the same thing: a brand in Hebrew and Latin letters, or two names for one product.
 _ALIAS_GROUPS = [
@@ -61,8 +65,42 @@ _ALIAS_GROUPS = [
     ("whirlpool", "וירלפול"), ("kenwood", "קנווד"), ("tefal", "טפאל"), ("braun", "בראון"), ("ninja", "נינגה"),
     ("aeg", "אאג"), ("tcl", "טיסיאל"), ("candy", "קנדי"), ("blomberg", "בלומברג"), ("smeg", "סמג"),
     ("מקפיא", "פריזר"), ("קדמי", "קידמי", "חזית"), ("טלוויזיה", "טלויזיה"), ("מיקרוגל", "מיקרו"),
+    # product lines and their sub-names, as shoppers type them in Hebrew
+    ("iphone", "אייפון"), ("galaxy", "גלקסי"), ("airpods", "איירפודס"), ("ipad", "אייפד"), ("macbook", "מקבוק"),
+    ("playstation", "פלייסטיישן"), ("xbox", "אקסבוקס"), ("nintendo", "נינטנדו"), ("apple", "אפל"), ("watch", "ווטש"),
+    ("pro", "פרו"), ("max", "מקס"), ("plus", "פלוס"), ("ultra", "אולטרה", "אולטרא"),
+    ("מייבש", "מיבש"), ("קונווקטור", "קונבקטור", "קונוקטור"), ("פלטת", "פלטה"),
+    # accessory names, so "כיסוי לאייפון" also finds "Case for iPhone"
+    ("כיסוי", "case", "קייס"), ("מטען", "charger"), ("כבל", "cable"), ("רצועה", "strap", "band"),
 ]
 _ALIASES: dict[str, tuple[str, ...]] = {w: group for group in _ALIAS_GROUPS for w in group}
+
+# A product line: its accessories outnumber it, and its own titles seldom start with its name
+# ("טלפון סלולרי Apple iPhone 16"), so "the title starts with the query's first word" cannot tell them apart.
+_LINES = {"iphone": ("iphone", "אייפון"), "galaxy": ("galaxy", "גלקסי"), "airpods": ("airpods", "איירפודס"),
+          "ipad": ("ipad", "אייפד"), "macbook": ("macbook", "מקבוק"), "playstation": ("playstation", "פלייסטיישן", "ps5", "ps4"),
+          "xbox": ("xbox", "אקסבוקס"), "nintendo": ("nintendo", "נינטנדו"), "watch": ("watch", "ווטש")}
+_LINE_OF = {form: line for line, forms in _LINES.items() for form in forms}
+# Words that name an accessory. Before the product's name ("מגן מסך לאייפון") they settle it; after it
+# ("Apple Watch ... Titanium Case") only together with a price far below the products themselves.
+_ACCESSORY_WORDS = frozenset((
+    "מגן כיסוי כיסויים כבל כבלים מטען מעמד רצועה רצועת נרתיק סוללה סוללת מדבקה מדבקות מתאם קייס עט מתקן ערכה ערכת זכוכית "
+    "מחזיק בקר משחק מקלדת מארז עמדת עמדה טעינה case cases cover glass protector cable charger adapter strap band stand holder shell "
+    "backcover sleeve folio lens skin kit pencil keyboard magsafe wallet mount dock hub film bumper controller").split())
+_NOT_AN_ACCESSORY_AFTER = frozenset("ללא כולל עם בלי with without including incl".split())    # "כולל מטען" is not a charger
+_FOR = frozenset(("for", "ל", "עבור", "תואם", "compatible"))                               # "for iPhone", "ל-iPhone"
+_UNSURE_PRICE_SHARE = 0.35
+# A broad word also matches its special-purpose kinds. Unless asked for, they come after the ordinary ones.
+_SPECIAL_KINDS = {"מקרר": ("משרדי", "מיני", "לרכב", "יין", "צידנית", "קמפינג", "נייד", "ויטרינה", "מסחרי", "תעשייתי", "דלפקי"),
+                  "תנור": ("פיצה", "פיצות", "חימום", "טוסטר")}
+# Words about price and quality: never required in a title. The answer is ordered cheapest first anyway.
+_FILLERS = frozenset((
+    "זול זולה זולים זולות בזול הכי במבצע מבצע מבצעים מומלץ מומלצת מומלצים מומלצות טוב טובה טובים טובות איכותי איכותית "
+    "איכותיים חדש חדשה חדשים משתלם משתלמת הנחה בהנחה מחיר מחירים במחיר לקנות לקניה קניה איפה עולה כמה השוואה השוואת "
+    "cheap cheapest best sale new recommended price buy good").split())
+# Letters that sound alike: a slip in the first letter ("קביסה") hides the word from the same-letter search.
+_SOUND_ALIKE = {"ק": "כ", "כ": "קח", "ח": "כ", "ט": "ת", "ת": "ט", "ס": "שצ", "ש": "ס", "צ": "ס", "א": "עה", "ע": "אה",
+                "ה": "אע", "ו": "ב", "ב": "ו"}
 _HEB_PREFIXES = "הלבומכש"
 
 
@@ -185,6 +223,8 @@ def _read_sizes(words: list[str], specs: str) -> tuple[set, dict]:
         unit = _UNIT_ALIASES.get(words[i + 1]) if i < last else None
         if unit:
             units.setdefault(unit, []).append(value)
+        elif i and words[i - 1] == "סמ" and not (i > 1 and words[i - 2][:1].isdigit()):
+            units.setdefault("סמ", []).append(value)        # written the other way round: "ס"מ 60"
     if specs:
         source = _words(specs)
         found: dict[str, list[float]] = {}
@@ -195,6 +235,7 @@ def _read_sizes(words: list[str], specs: str) -> tuple[set, dict]:
                 except ValueError:
                     continue
                 found.setdefault(_UNIT_ALIASES[source[i]], []).append(value)
+        found.pop("סמ", None)                 # a description is full of centimetres: height, depth, cable length
         for unit, values in found.items():
             units.setdefault(unit, values)
     return numbers, units
@@ -354,6 +395,20 @@ class _Builder:
                 have.append(n)
         for w in {w[:-2] for w in seen if len(w) > 4 and w.endswith(_PLURALS)} - seen:
             _add(self.stems_p, w, n)                 # a plural's stem, where the title lacks the singular itself
+        facts: set[str] = set()
+        accessory_at = -1
+        for i, w in enumerate(words):
+            if w in _FOR and i + 1 < len(words):
+                facts.add(_FACET + "f:" + words[i + 1])                  # "for iphone": made for it, not it
+            if accessory_at < 0 and w in _ACCESSORY_WORDS and not (i and words[i - 1] in _NOT_AN_ACCESSORY_AFTER):
+                accessory_at = i
+        if accessory_at >= 0:
+            for i, w in enumerate(words):
+                line = _LINE_OF.get(w) or (_LINE_OF.get(w[1:]) if w[:1] == "ל" else None)
+                if line:
+                    facts.add(_FACET + ("a:" if accessory_at < i else "u:") + line)
+        for w in facts:
+            _add(words_p, w, n)
         numbers, units = _read_sizes(words, specs or "")
         for value in numbers:
             if value == value:                       # a title word "nan" never equals a number that is asked for
@@ -637,6 +692,8 @@ def _word_spans(ix: _Index, q: str, aliases: dict = _ALIASES, prefixes: str = _H
     forms = aliases.get(q, (q,))
     if len(q) >= 4 and q[0] in prefixes and q not in ix.vocab:           # query-side prefix: "בדלת" -> "דלת"
         forms = (*forms, q[1:])
+    if q[:1] == "ל" and q[1:] in _LINE_OF and aliases is _ALIASES:        # "לאייפון" also means "for iPhone"
+        forms = (*forms, *aliases.get(q[1:], (q[1:],)))
     spans = []
     wanted: set[str] = set()
     for form in forms:
@@ -686,19 +743,64 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
         table = ix.units.get(unit)
         needs.append(table.spans_near(value, tol) if table else [])
     found = _rows_in_all(ix, needs, vertical)
+    hits = _Hits()
+    if not found:
+        return hits
 
     price = ix.price.__getitem__
-    mains = _main_words(ix, words[0] if words else None)
-    if not mains:
-        found.sort(key=price)
-        return found
-    first = ix.first
-    main, rest = [], []
-    for r in found:
-        (main if first[r] in mains else rest).append(r)
-    main.sort(key=price)
-    rest.sort(key=price)
-    return main + rest
+    head = words[0] if words else None
+    # "כיסוי לאייפון", "מדף למקרר": the shopper asks for the accessory itself
+    wants_accessory = any(w in _ACCESSORY_WORDS or (len(w) >= 4 and w[0] == "ל" and (w[1:] in _LINE_OF or w[1:] in ix.vocab))
+                          for w in words)
+    line = next((_LINE_OF[w] for w in words if w in _LINE_OF), None)
+
+    def made_for(forms) -> set[int]:
+        """Rows whose title says they are *for* the product: "לאייפון", "for iPhone", "ל-iPhone"."""
+        spans = []
+        for form in forms:
+            spans += [span for span in (ix.words.span("ל" + form), ix.words.span(_FACET + "f:" + form)) if span]
+        return _rows_of(spans)
+
+    if line and not wants_accessory:
+        # A product line: everything that is not an accessory is the product, wherever its name stands in the title.
+        have = set(found)
+        accessory = have & (made_for(_LINES[line]) | _rows_of([sp for sp in (ix.words.span(_FACET + "a:" + line),) if sp]))
+        unsure = (have & _rows_of([sp for sp in (ix.words.span(_FACET + "u:" + line),) if sp])) - accessory
+        clean = sorted(price(r) for r in found if r not in accessory and r not in unsure)
+        if clean and unsure:                             # "… Case" after the name: an accessory only if it is priced like one
+            limit = clean[len(clean) // 2] * _UNSURE_PRICE_SHARE
+            accessory |= {r for r in unsure if price(r) < limit}
+        main = [r for r in found if r not in accessory]
+        rest: list[int] = []
+        last = [r for r in found if r in accessory]
+    else:
+        mains = _main_words(ix, head)
+        first = ix.first
+        main, rest = [], []
+        for r in found:
+            (main if first[r] in mains else rest).append(r)
+        last = []
+        if rest and head and not wants_accessory:        # "מתקן תלייה לסאונדבר" comes after every soundbar
+            accessory = set(rest) & made_for([form for w in words for form in _ALIASES.get(w, (w,))])
+            if accessory:
+                last = [r for r in rest if r in accessory]
+                rest = [r for r in rest if r not in accessory]
+    for part in (main, rest, last):
+        part.sort(key=price)
+        hits.extend(part)
+    kinds = [k for k in _SPECIAL_KINDS.get(head, ()) if k not in words]
+    if kinds and len(kinds) == len(_SPECIAL_KINDS[head]):
+        hits.special = set(main) & _rows_of([span for span in (ix.words.span(k) for k in kinds) if span])
+    hits.main, hits.last, hits.line = set(main), set(last), bool(line and not wants_accessory)
+    return hits
+
+
+class _Hits(list):
+    """Matching rows in the order they are shown: the product itself, then other products, then accessories for it."""
+    main: set = frozenset()
+    last: set = frozenset()
+    special: set = frozenset()
+    line = False
 
 
 def _rows_in_all(ix: _Index, needs: list[list[tuple[array, int, int]]], vertical: str | None) -> list[int]:
@@ -745,7 +847,13 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
     # Only words of a similar length can pass the 0.74 cutoff; difflib itself applies the same test first.
     pool = [w for size, bucket in ix.vocab_by_letter.get(word[0], {}).items()
             if 2.0 * min(size, len(word)) / (size + len(word)) >= _SPELLING_CUTOFF for w in bucket]
-    return difflib.get_close_matches(word, pool, n=4, cutoff=_SPELLING_CUTOFF)
+    found = difflib.get_close_matches(word, pool, n=4, cutoff=_SPELLING_CUTOFF)
+    for letter in _SOUND_ALIKE.get(word[0], ""):         # tried after them: the same word with a sound-alike first letter
+        twin = letter + word[1:]
+        pool = [w for size, bucket in ix.vocab_by_letter.get(letter, {}).items()
+                if 2.0 * min(size, len(word)) / (size + len(word)) >= _SPELLING_CUTOFF for w in bucket]
+        found += [w for w in difflib.get_close_matches(twin, pool, n=2, cutoff=_SPELLING_CUTOFF) if w not in found]
+    return found
 
 
 _SPELLING_CUTOFF = 0.74
@@ -782,13 +890,16 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
     parsed = _parse(rewritten)
     words, plain_numbers, measures = parsed
+    wanted = [w for w in words if w not in _FILLERS]     # "זולה", "מומלץ", "במבצע" steer nothing and are never required
+    if wanted or plain_numbers or measures:
+        words = wanted
     asks = bool(words or plain_numbers or measures)
     clothes = cat.apparel
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
         if not asks:
             return []
         hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical)
-        return _present(cat.electronics, hits, _main_words(cat.electronics, words[0] if words else None), limit, group_models)
+        return _present(cat.electronics, hits, hits.main, limit, group_models)
 
     asked = _understand(clothes, query)
     wears = asked.anything()
@@ -824,8 +935,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         if which == "electronics" and asks and not vertical:
             hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None)
             if hits:
-                return _present(cat.electronics, hits, _main_words(cat.electronics, found_words[0] if found_words else None),
-                                limit, group_models)
+                return _present(cat.electronics, hits, hits.main, limit, group_models)
         elif which == "apparel":
             hits, main, asked_now = _find_apparel(clothes, asked, vertical, reread)
             if hits:
@@ -876,7 +986,11 @@ def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool,
 def _understand(ix: _Index, query: str, known=None):
     def is_model_number(before: str, number: str) -> bool:
         return ix.words.find(_FACET + "m:" + before + " " + number) >= 0
-    return apparel.understand(query, is_model_number, known)
+    asked = apparel.understand(query, is_model_number, known)
+    wanted = [w for w in asked.words if w not in _FILLERS]
+    if wanted or asked.brands or asked.colours or asked.genders or asked.types:
+        asked.words = wanted
+    return asked
 
 
 def _match_apparel(ix: _Index, asked, vertical: str | None) -> tuple[list[int], set[int]]:
@@ -992,8 +1106,7 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
     They rest on price and on how many stores carry the model — we hold no quality ratings.
     """
     group, store, price, total = ix.group, ix.store, ix.price, ix.total
-    # electronics: `mains` are ids of first words; clothes: `mains` are the certain rows themselves
-    first_word = range(ix.n) if ix.apparel else ix.first
+    last = getattr(hits, "last", ())                  # rows that are accessories for what was asked
     # hits are already sorted: main products first, then by price. `lead` keeps each model's first row;
     # `shared` holds, for models with more than one row, the cheapest row of every store.
     lead: dict[int, int] = {}
@@ -1014,6 +1127,9 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
     g_rows: list = []                                 # per model: its row, or its rows ordered cheapest total first
     g_price: list[float] = []
     g_main: list[bool] = []
+    g_last: list[bool] = []
+    g_special: list[bool] = []
+    special = getattr(hits, "special", ())
     for g, f in lead.items():
         per_store = shared.get(g) if shared else None
         if per_store is None or len(per_store) == 1:
@@ -1024,17 +1140,23 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
             offers = sorted(per_store.values(), key=lambda r: (total[r], unpaid[store[r]]))
             g_rows.append(offers)
             g_price.append(total[offers[0]])
-        g_main.append(first_word[f] in mains)
+        g_main.append(f in mains)
+        g_last.append(f in last)
+        g_special.append(f in special)
     count = len(g_rows)
     # A broad search ("מקרר") also matches miniature variants (a 7-litre car fridge). They stay in the list,
     # but after the typical products: anything priced under a share of the median counts as a miniature.
     if True not in g_main:                               # a brand-only search ("בוש"): no title starts with it
-        g_main = [True] * count
+        g_main = [not x for x in g_last]
     main_prices = sorted(p for p, m in zip(g_price, g_main) if m)
     floor = main_prices[len(main_prices) // 2] * TYPICAL_PRICE_SHARE if len(main_prices) >= 8 else 0
-    ranked: tuple[list[int], list[int], list[int]] = ([], [], [])
+    if getattr(hits, "line", False) and len(main_prices) >= 3:
+        # A product line ("אייפון 16"): a case whose title has no accessory word is still priced like a case.
+        # Measured against the dearer products, so that a majority of such cases cannot set the standard.
+        floor = max(floor, main_prices[len(main_prices) * 3 // 4] * TYPICAL_PRICE_SHARE)
+    ranked: tuple[list[int], list[int], list[int], list[int]] = ([], [], [], [])
     for k in range(count):
-        ranked[2 if not g_main[k] else (1 if g_price[k] < floor else 0)].append(k)
+        ranked[3 if g_last[k] else 2 if not g_main[k] else (1 if g_price[k] < floor or g_special[k] else 0)].append(k)
     by_price = g_price.__getitem__
     for bucket in ranked:
         bucket.sort(key=by_price)

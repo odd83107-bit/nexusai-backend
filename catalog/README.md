@@ -26,6 +26,26 @@ from memory in a few milliseconds. No paid search API is involved.
 - `search(..., group_models=True)` returns one result per model: the cheapest offer, `other_offers` (cheapest per
   other store), `stores_count` and `saving`. Titles without a model code stay as single results.
 
+## Fashion, shoes and sports (`apparel.py`, verticals "fashion" and "sports")
+
+- Two indexes in memory: electronics (rules above, untouched) and apparel. They share no word list or vocabulary.
+- One search box: a `vertical` argument decides; otherwise the catalogue with exact matches answers. If both have
+  them: a measure ("500 ליטר") means electronics; a fashion brand, a gender or a garment / shoe type means apparel;
+  with neither, the catalogue with more products named by the query's first word.
+- An apparel query is read as filters: brand (Hebrew / Latin spellings), colour (base colour; the main colour ranks
+  first), gender / age, product type, size, and leftover words (model names, with Hebrew transliterations).
+- A number 17-56 is a size, unless the catalogue has it as part of a model name right after the previous word
+  ("pegasus 41"). With a size asked, a product whose stock data lacks the size is dropped; one whose store gives no
+  stock per size stays, marked `size_status = "not_confirmed"` and ranked after the confirmed ones.
+- Same item across stores = same identity, and only these make one: (1) the manufacturer's style code, cleaned by
+  a rule per brand (`_CODE_RULES`); (2) for other known brands, an identical SKU that looks like a manufacturer
+  code; (3) brand + Latin model name + colour + gender, all known. No brand (own label) = never grouped. A store
+  that names no brand (Foot Locker) joins a branded product of another store when its SKU carries exactly that code.
+- Crawlers store the raw facts in `Product.attrs` (JSON, see `models.apparel_attrs`); the index interprets them, so
+  rules can improve without a re-crawl. Shopify (UCP) gives stock per size; WooCommerce only lists the sizes.
+- Tests: `python -m catalog.tests.fashion_search --db <sample.db>` (153 shopper queries with stated expectations),
+  `fashion_groups` (what is grouped, and what deliberately is not), `fashion_sample_crawl` (builds the sample).
+
 ## Final price: delivery, instalments, pickup (`shipping.py`, `shipping.json`)
 - `shipping.json` holds each store's published terms, collected from its own policy and product pages (with sources).
 - Offers of the same model are ranked by product price + delivery fee. A store that does not publish its fee is

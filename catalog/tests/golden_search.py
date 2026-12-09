@@ -8,6 +8,10 @@
               --random <n>    (--diff only) add n queries generated from the catalogue's own titles
               --legacy        (--write only) answer with legacy_index.py instead of index.py
 
+Since 2026-12-09 the golden file holds the answers AFTER three deliberate rule changes (product lines against their
+accessories, price / quality words, shoppers' names — see electronics_cases.py), so `--diff` against the frozen
+pre-rewrite code now reports those queries (42 of the original 362 on the database of that day) and nothing else.
+
 `--check` needs the very database the golden file was written from (its SHA-1 is stored in the file);
 after a crawl the database differs, and `--diff` is the test to run. Exit code 0 = no differences.
 """
@@ -60,6 +64,12 @@ EXTRA_QUERIES = [
     # nothing should come back, and odd input
     "asdfqwer", "זזזזזז", "מקרר asdfqwer", "12345678901", "מקרר 99999 ליטר", "nan", "inf", "", " ", "!!!", "ל", "x",
     "מ", "\"", "5", "מקרר  ", "  מקרר סמסונג  ", "מקרר,סמסונג", "מקרר-יין", "מקרר/מקפיא", "50%", "3.5", "1,000",
+    # added 2026-12-09 with the phone stores: product lines against accessories, price words, shoppers' names
+    "אייפון 16 פרו", "אייפון", "גלקסי", "איירפודס", "מקבוק", "apple watch", "כיסוי לאייפון 16", "מגן מסך לאייפון 16",
+    "מטען לאייפון", "מעמד לטלוויזיה", "סאונדבר", "מכונת כביסה זולה", "מכונת כביסה הכי זולה", "המקרר הכי זול",
+    "טלוויזיה 55 אינץ במבצע", "מדיח כלים מומלץ", "שואב אבק טוב", "מזגן איכותי", "מיקרוגל חדש", "cheap tv", "מכונת לחם",
+    "מקפיא ארון", "פן לשיער", "קונבקטור", "bosch washing machine 9kg", "תנור משולב 60 סמ", "מקרר משרדי", "תנור פיצה",
+    "מסך טלוויזיה 50",
 ]
 
 

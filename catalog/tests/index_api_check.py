@@ -15,7 +15,8 @@ import tempfile
 import threading
 import time
 
-QUERIES = ["מקרר", "מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "samsung", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ"]
+# queries whose answer the later, deliberate rule changes (accessories, special kinds, price words) did not touch
+QUERIES = ["מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "samsung", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ", "מדיח כלים"]
 
 
 def main(argv: list[str]) -> int:
