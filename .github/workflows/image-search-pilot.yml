@@ -1,0 +1,271 @@
+name: Image search pilot
+
+# A measured pilot of search-by-photo for fashion and shoes. Manual only. Everything heavy (image downloads, model
+# inference) happens on these runners; results (small JSON / Markdown files) go to the branch `image-pilot-data`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Catalogue file (SQLite) with the fashion / sports rows"
+        required: false
+        default: "http://51.17.133.113:8000/catalog/il.db"
+      max_per_store:
+        description: "At most this many products per store (small number = quick trial run)"
+        required: false
+        default: "6000"
+      reuse_run:
+        description: "Run id whose images and fingerprints to reuse: only the measuring step runs again"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: image-search-pilot
+  cancel-in-progress: false
+
+env:
+  LIGHT_DEPS: "httpx==0.29.0 pillow==13.0.0 numpy==2.5.5 onnxruntime==1.32.0"
+
+jobs:
+  data:
+    if: ${{ inputs.reuse_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install $LIGHT_DEPS
+      - name: Catalogue rows (fashion and sports)
+        env:
+          SOURCE: ${{ inputs.source }}
+          MAX_PER_STORE: ${{ inputs.max_per_store }}
+        run: |
+          mkdir -p work
+          curl -fsS --retry 3 -o /tmp/catalogue.db "$SOURCE"
+          python -m image_search.prepare /tmp/catalogue.db work --max-per-store "$MAX_PER_STORE"
+          python -c "import json,sys; n=json.load(open('work/prepare.json'))['with_image_used']; sys.exit('The catalogue file has no fashion / sports products with an image.' if n == 0 else 0)"
+      - name: Model licences as published on Hugging Face
+        run: |
+          python - <<'EOF'
+          import json, httpx
+          from image_search.common import MODELS
+          out = {}
+          for key, spec in MODELS.items():
+              r = httpx.get(f"https://huggingface.co/api/models/{spec['hub']}", timeout=30)
+              card = r.json().get("cardData") or {} if r.status_code == 200 else {}
+              out[key] = {"hub": spec["hub"], "license": card.get("license"), "gated": r.json().get("gated") if r.status_code == 200 else None}
+          json.dump(out, open("work/licences.json", "w"), indent=1)
+          print(json.dumps(out, indent=1))
+          EOF
+      - name: Main images (one per product, politely)
+        run: python -m image_search.download work main
+      - name: The stores' other images of the ground-truth products
+        run: |
+          python -m image_search.extras work
+          python -m image_search.download work extra
+      - name: Where the product is in each image (small U2-Net)
+        run: |
+          curl -fsSL --retry 3 -o /tmp/u2netp.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+          python -m image_search.crop work main /tmp/u2netp.onnx
+          python -m image_search.crop work extra /tmp/u2netp.onnx
+      - run: tar -cf images.tar -C work img && du -sh images.tar && rm -rf work/img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta
+          path: work
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images
+          path: images.tar
+          compression-level: 0
+          retention-days: 7
+
+  embed:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { model: clip-b32, shard: 0, shards: 1 }
+          - { model: siglip2-b32, shard: 0, shards: 1 }
+          - { model: siglip2-b16, shard: 0, shards: 1 }
+          - { model: dinov2-s14, shard: 0, shards: 1 }
+          - { model: dinov2-b14, shard: 0, shards: 1 }
+          - { model: fashion-siglip, shard: 0, shards: 1 }
+          - { model: siglip2-l16, shard: 0, shards: 4 }
+          - { model: siglip2-l16, shard: 1, shards: 4 }
+          - { model: siglip2-l16, shard: 2, shards: 4 }
+          - { model: siglip2-l16, shard: 3, shards: 4 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: image_search/requirements.txt
+      - run: pip install -r image_search/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+      - run: tar -xf images.tar -C work && rm images.tar
+      - name: Speed and memory, one image at a time
+        if: ${{ matrix.shard == 0 }}
+        run: python -m image_search.embed work ${{ matrix.model }} --bench
+      - name: Fingerprints of the main images
+        run: python -m image_search.embed work ${{ matrix.model }} main full --shard ${{ matrix.shard }}/${{ matrix.shards }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emb-${{ matrix.model }}-${{ matrix.shard }}
+          path: work/emb
+          retention-days: 7
+
+  pick:
+    needs: embed
+    if: ${{ !cancelled() && inputs.reuse_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.best.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install $LIGHT_DEPS
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: emb-*
+          path: work/emb
+          merge-multiple: true
+      - run: python -m image_search.evaluate work out base
+      - id: best
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          best = json.load(open("out/best_two.json"))
+          include = [{"model": m, "shard": s, "shards": 4 if m == "siglip2-l16" else 1} for m in best for s in range(4 if m == "siglip2-l16" else 1)]
+          print("matrix=" + json.dumps({"include": include}))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base-results
+          path: out
+          retention-days: 7
+
+  embed-extra:
+    needs: pick
+    if: ${{ !cancelled() && needs.pick.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.pick.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: image_search/requirements.txt
+      - run: pip install -r image_search/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+      - run: tar -xf images.tar -C work && rm images.tar
+      - name: Fingerprints of the cropped main images
+        run: python -m image_search.embed work ${{ matrix.model }} main crop --shard ${{ matrix.shard }}/${{ matrix.shards }}
+      - name: Fingerprints of the stores' other images (whole and cropped)
+        if: ${{ matrix.shard == 0 }}
+        run: |
+          python -m image_search.embed work ${{ matrix.model }} extra full
+          python -m image_search.embed work ${{ matrix.model }} extra crop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: embx-${{ matrix.model }}-${{ matrix.shard }}
+          path: work/emb
+          retention-days: 7
+
+  report:
+    needs: embed-extra
+    if: ${{ !cancelled() && (inputs.reuse_run != '' || needs.embed-extra.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FROM_RUN: ${{ inputs.reuse_run || github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install $LIGHT_DEPS
+      - uses: actions/download-artifact@v4
+        with:
+          name: meta
+          path: work
+          run-id: ${{ env.FROM_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: images
+          run-id: ${{ env.FROM_RUN }}
+          github-token: ${{ github.token }}
+      - run: tar -xf images.tar -C work && rm images.tar
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: emb*
+          path: work/emb
+          merge-multiple: true
+          run-id: ${{ env.FROM_RUN }}
+          github-token: ${{ github.token }}
+      - name: Measure
+        run: python -m image_search.evaluate work out full
+      - name: Exact search over 400,000 fingerprints, two threads and one
+        run: |
+          best=$(python -c "import json; print(json.load(open('out/best_two.json'))[0])")
+          OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m image_search.bench_search work "$best" out/search-speed-2-threads.json
+          OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m image_search.bench_search work "$best" out/search-speed-1-thread.json
+      - name: Pictures for the reviewer (artifact only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: out/review
+          retention-days: 14
+      - name: Publish the numbers to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data; then
+            mkdir -p /tmp/data && cd /tmp/data && git init -q && git checkout -q -b image-pilot-data && git remote add origin "$remote" && cd -
+          fi
+          mkdir -p /tmp/data/image_search/results
+          rm -rf out/review
+          cp out/*.json out/*.md /tmp/data/image_search/results/
+          cp work/*.json /tmp/data/image_search/results/
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search pilot results $(date -u +%Y-%m-%dT%H:%MZ), run ${GITHUB_RUN_ID}, data from run ${FROM_RUN}"
+          git push -q origin HEAD:image-pilot-data
