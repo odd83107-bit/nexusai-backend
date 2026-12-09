@@ -24,6 +24,7 @@ from ..models import Product, clean_text
 KEY = "samsung"
 NAME = "סמסונג ישראל"
 BASE = "https://www.samsung.com"
+MIN_PRICE = 20           # ILS; anything cheaper is a placeholder, not a price (two chargers are listed at 10 ILS (an add-on price); the cheapest real accessory is about 49)
 FINDER = "https://searchapi.samsung.com/v6/front/b2c/product/finder/newhybris"
 SHOP = "https://api.shop.samsung.com/tokocommercewebservices/v2/il/products"
 DELAY = 0.8
@@ -119,7 +120,7 @@ def parse_prices(items: list) -> dict[str, tuple[float, bool]]:
     for it in items if isinstance(items, list) else []:
         price = (it or {}).get("price") or {}
         value = price.get("value")
-        if not it.get("code") or not value or price.get("currencyIso") != "ILS":
+        if not it.get("code") or not value or float(value) < MIN_PRICE or price.get("currencyIso") != "ILS":
             continue
         stock = ((it.get("stock") or {}).get("stockLevelStatus") or "").lower()
         out[it["code"]] = (float(value), stock != "outofstock")
