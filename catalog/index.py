@@ -7,7 +7,7 @@ import sqlite3
 import time
 from dataclasses import asdict
 
-from . import affiliates
+from . import affiliates, shipping
 from .models import Product
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
@@ -32,7 +32,7 @@ _UNIT_ALIASES = {
 _TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05}
 # How people type it -> how stores write it.
 _QUERY_REWRITES = [
-    (r"כו?ח[ות]? סוס", "כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?", "קג"),
+    (r"כו?ח[ות]? סוס", "כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
     (r"אינצ'?", "אינץ"), (r"(?<![a-z])inch(es)?(?![a-z])", "אינץ"),
 ]
 _HEB_PREFIXES = "הלבומכש"
@@ -249,8 +249,9 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
             g["per_store"][row.p.store] = row
     summaries = []
     for g in groups.values():
-        offers = sorted(g["per_store"].values(), key=lambda r: (r.p.price, not affiliates.is_active(r.p.store)))
-        summaries.append({"main": g["main"], "offers": offers, "price": offers[0].p.price})
+        offers = [_offer(r) for r in g["per_store"].values()]
+        offers.sort(key=lambda o: (o["total"], not affiliates.is_active(o["store"])))
+        summaries.append({"main": g["main"], "offers": offers, "price": offers[0]["total"]})
     summaries.sort(key=lambda x: (not x["main"], x["price"]))
 
     picks: list[tuple[str, str, dict]] = []
@@ -274,19 +275,37 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
     for x, code, label in ordered[:limit]:
         offers = x["offers"]
         best = offers[0]
-        d = _to_dict(best)
-        d["model"] = best.model
+        d = _to_dict(best["row"])
+        for key in ("shipping_fee", "shipping_text", "total", "total_text", "instalments", "pickup", "delivery_days"):
+            d[key] = best[key]
+        d["model"] = best["row"].model
         d["stores_count"] = len(offers)
-        d["other_offers"] = [
-            {"store": o.p.store, "store_name": o.p.store_name, "price": o.p.price, "price_text": _price_text(o.p.price),
-             "url": affiliates.tag(o.p.store, o.p.url)}
-            for o in offers[1:]
-        ]
-        d["saving"] = round(offers[-1].p.price - best.p.price, 2) if len(offers) > 1 else 0
+        d["other_offers"] = [{k: v for k, v in o.items() if k != "row"} for o in offers[1:]]
+        d["saving"] = round(max(o["total"] for o in offers) - best["total"], 2) if len(offers) > 1 else 0
+        with_plan = [o for o in offers if o["instalments"]]
+        top = max(with_plan, key=lambda o: o["instalments"]) if with_plan else None
+        d["best_instalments"] = (
+            {"store_name": top["store_name"], "instalments": top["instalments"], "url": top["url"]}
+            if top and top["store"] != best["store"] and top["instalments"] > (best["instalments"] or 0) else None
+        )
         d["pick"] = code
         d["pick_label"] = label
         out.append(d)
     return out
+
+
+def _offer(row: "_Row") -> dict:
+    """One store's offer for a model, priced as the buyer pays it: product plus published delivery fee."""
+    inches = (row.units.get("אינץ") or [None])[0]
+    fee, text = shipping.delivery(row.p.store, row.p.price, row.p.title, inches)
+    total = row.p.price + (fee or 0)
+    return {
+        "row": row, "store": row.p.store, "store_name": row.p.store_name, "price": row.p.price,
+        "price_text": _price_text(row.p.price), "url": affiliates.tag(row.p.store, row.p.url),
+        "shipping_fee": fee, "shipping_text": text, "total": total, "total_text": _price_text(total),
+        "instalments": shipping.instalments(row.p.store), "pickup": shipping.pickup(row.p.store),
+        "delivery_days": shipping.delivery_days(row.p.store),
+    }
 
 
 def _to_dict(row: _Row) -> dict:

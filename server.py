@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v15-picks"
+BUILD_TAG = "2026-12-09-v16-shipping"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -350,6 +350,12 @@ class ProductResponse(BaseModel):
     other_offers: list[dict] | None = None
     pick: str | None = None          # cheapest | popular | premium
     pick_label: str | None = None
+    # Final price as the buyer pays it
+    shipping_text: str | None = None      # "משלוח חינם" / "משלוח ₪29" / "דמי משלוח נקבעים בקופה"
+    total_text: str | None = None         # product + delivery, only when delivery costs money
+    instalments_text: str | None = None
+    pickup_text: str | None = None
+    delivery_text: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -563,16 +569,28 @@ def _catalog_search(query: str) -> list[ProductResponse]:
         others = h.get("other_offers") or []
         text = None
         if others:
-            parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות"]
-            parts += [f"ב{o['store_name']} {o['price_text']}" for o in others[:3]]
+            parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות כולל משלוח"]
+            parts += [f"ב{o['store_name']} {o['total_text']}" for o in others[:3]]
             if h.get("saving"):
                 parts.append(f"חיסכון עד ₪{h['saving']:,.0f}")
             text = " · ".join(parts)
+        fee = h.get("shipping_fee")
+        instalments_text = f"עד {h['instalments']} תשלומים" if h.get("instalments") else None
+        better = h.get("best_instalments")
+        if better:
+            extra = f"ב{better['store_name']} עד {better['instalments']} תשלומים"
+            instalments_text = f"{instalments_text} · {extra}" if instalments_text else extra
+        pickup = h.get("pickup")
         responses.append(ProductResponse(
             nexus_id=r.nexus_id, site=r.site, provider_name=r.provider_name or r.site, title=r.title, price=r.price,
             image=r.image, url=r.url, model=h.get("model"), stores_count=h.get("stores_count"),
             saving=h.get("saving") or None, comparison_text=text, other_offers=others or None,
             pick=h.get("pick"), pick_label=h.get("pick_label"),
+            shipping_text=h.get("shipping_text") or None,
+            total_text=f"סה\"כ כולל משלוח {h['total_text']}" if fee else None,
+            instalments_text=instalments_text,
+            delivery_text=f"אספקה: {h['delivery_days']}" if h.get("delivery_days") else None,
+            pickup_text="יש איסוף עצמי" if pickup else ("אין איסוף עצמי, משלוח בלבד" if pickup is False else None),
         ))
     return responses
 

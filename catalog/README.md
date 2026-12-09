@@ -26,6 +26,13 @@ from memory in a few milliseconds. No paid search API is involved.
 - `search(..., group_models=True)` returns one result per model: the cheapest offer, `other_offers` (cheapest per
   other store), `stores_count` and `saving`. Titles without a model code stay as single results.
 
+## Final price: delivery, instalments, pickup (`shipping.py`, `shipping.json`)
+- `shipping.json` holds each store's published terms, collected from its own policy and product pages (with sources).
+- Offers of the same model are ranked by product price + delivery fee. A store that does not publish its fee is
+  compared on product price alone and labelled "דמי משלוח נקבעים בקופה" — never guessed.
+- Price decides the ranking; delivery time, instalments and pickup are shown next to it, not ranked on.
+- Three picks lead each search (cheapest / sold in most stores / ~80th price percentile). No quality ratings exist yet.
+
 ## Affiliate programs (`affiliates.py`)
 - Every outgoing link gets `utm_source=actolyx`. A store with a program also gets its affiliate parameter,
   read from an environment variable — joining a program is a server setting, not a code change.

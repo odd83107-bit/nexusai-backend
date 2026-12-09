@@ -1,0 +1,187 @@
+{
+  "firstprice": {
+    "free_shipping": "always",
+    "free_above_ils": null,
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "המשלוח עד הבית כלול במחיר לרוב חלקי הארץ. מוצרים גדולים עד קומה 3 ללא מעלית בלי תוספת; מעל קומה 3 תיתכן תוספת 30-50 ₪ לקומה, ישירות למוביל. פירוק דלתות מקרר ומנוף בתשלום לנותן השירות. אזורים מרוחקים (מעבר לקו הירוק, רמת הגולן, הערבה, אילת) – תיתכן תוספת. התקנה/הרכבה – שירות בתשלום בחלק מהמוצרים, המחיר בדף המוצר.",
+    "delivery_days_he": "עד 14 ימי עסקים מאישור התשלום",
+    "max_instalments": 12,
+    "instalments_note_he": "עד 12 תשלומים בכרטיס אשראי, בכפוף לאישור חברת האשראי. האתר מציג את המחיר מחולק ל-12 בדיוק, אך המילים 'ללא ריבית' אינן מופיעות. לא פורסם סכום מינימום.",
+    "pickup": true,
+    "source_urls": [
+      "https://firstprice.co.il/",
+      "https://firstprice.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%aa%d7%a7%d7%a0%d7%94/",
+      "https://firstprice.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9e%d7%a7%d7%a4%d7%99%d7%90-%d7%aa%d7%97%d7%aa%d7%95%d7%9f-haier-hrf472fb-fw-401-%d7%9c%d7%99%d7%98%d7%a8/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "high"
+  },
+  "shukhashmal": {
+    "free_shipping": "always",
+    "free_above_ils": null,
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "לפי התקנון הובלה חינם ניתנת למוצרים המסומנים 'הובלה חינם', ובאותו סעיף נכתב שהמבצע תקף לכלל המוצרים באתר. לא כולל: קומה מעל קומה ב' בבניין ללא מעלית – 40 ₪ למוצר לבן, 50 ₪ למקרר דלת מעל דלת, 70 ₪ למקרר דלת ליד דלת; קומה בתוך בית פרטי 100 ₪; פירוק דלתות מקרר 120-160 ₪; מזגנים 50 ₪ לקומה; מנוף ותוספת מעבר לקו הירוק על חשבון הלקוח.",
+    "delivery_days_he": "עד 7 ימי עסקים (בדף המוצר: משלוח עד 5 ימי עסקים); אזורים מרוחקים – ארוך יותר",
+    "max_instalments": 3,
+    "instalments_note_he": "עד 12 תשלומים, מתוכם עד 3 ללא ריבית; מעל 3 תשלומים כל תשלום נושא ריבית. לא פורסם סכום מינימום.",
+    "pickup": true,
+    "source_urls": [
+      "https://shukhashmal.co.il/",
+      "https://shukhashmal.co.il/refund_returns",
+      "https://shukhashmal.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9e%d7%a7%d7%a4%d7%99%d7%90-%d7%aa%d7%97%d7%aa%d7%95%d7%9f-5-%d7%93%d7%9c%d7%aa%d7%95%d7%aa-sharp-661-%d7%9c%d7%99%d7%98%d7%a8-sj9732wh",
+      "https://shukhashmal.co.il/product/%d7%aa%d7%90%d7%95%d7%a8%d7%aa-%d7%97%d7%99%d7%a8%d7%95%d7%9d-omega-om-8016s-3-7v-15"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "bestelectric": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": 29,
+    "extras_he": "לפי מדיניות המשלוחים העלות משתנה לפי סוג המשלוח ומוצגת רק בעמוד התשלום; 'ייתכן' משלוח חינם מעל סכום מסוים, בלי לציין סכום. במוצר קטן שנבדק: לתיבת BOX חינם, לבית הלקוח תוספת 29 ₪. דמי הובלה למקרר לא פורסמו בדף המוצר. תוספות קומה/התקנה לא פורסמו.",
+    "delivery_days_he": "3-10 ימי עסקים לפי המדיניות; במקרר שנבדק צוין 14 ימי עסקים",
+    "max_instalments": null,
+    "instalments_note_he": "לא פורסם",
+    "pickup": true,
+    "source_urls": [
+      "https://www.best-electric.co.il/info/shipping-policy/",
+      "https://www.best-electric.co.il/info/terms/",
+      "https://www.best-electric.co.il/product/2332389/",
+      "https://www.best-electric.co.il/product/6028108/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "low"
+  },
+  "topdeal": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": null,
+    "extras_he": "האתר לא מפרסם כלל גורף. בשני המוצרים שנבדקו (מקרר ב-4,789 ₪ ומיחם ב-319 ₪) צוין 'משלוח חינם עד הבית'. בתקנון מוזכרים דמי משלוח של 19 ₪ לנקודת איסוף ו-29 ₪ עד הבית (בהקשר של החזרת מוצר). מוצרים מעל 20 ק\"ג: קומה ג' ומעלה ללא מעלית, מנוף ופירוק – בתוספת תשלום לפי דף המוצר. יישובים מרוחקים/מעבר לקו הירוק – תיתכן תוספת. לא כולל פירוק דלתות או התקנה.",
+    "delivery_days_he": "מוצרים גדולים 3-7 ימי עסקים; מוצר קטן שנבדק – עד 10 ימי עסקים; אזורים מרוחקים עד 14 ימי עסקים",
+    "max_instalments": 12,
+    "instalments_note_he": "תשלומים שווים ללא ריבית: עד 5 בעסקה מתחת ל-1,000 ₪, עד 12 בעסקה של 1,000 ₪ ומעלה",
+    "pickup": false,
+    "source_urls": [
+      "https://www.topdeal.co.il/faq/",
+      "https://www.topdeal.co.il/policy/",
+      "https://www.topdeal.co.il/product/fujicom-fjnf820dx/",
+      "https://www.topdeal.co.il/product/%d7%9e%d7%99%d7%97%d7%9d-%d7%9c%d7%a9%d7%91%d7%aa-10-%d7%9c%d7%99%d7%98%d7%a8-%d7%a1%d7%9c%d7%9e%d7%95%d7%a8-selmor-se155/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "fujicom": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": 279,
+    "fee_small_ils": 19,
+    "extras_he": "לפי דף השאלות הנפוצות: מקרר, מכונת כביסה, מייבש, תנור, מדיח – 279 ₪; מסך עד 55 אינץ' – 149 ₪, מעל 55 אינץ' – 250 ₪; שאר המוצרים החל מ-19 ₪. יישובים מרוחקים/מעבר לקו הירוק – תוספת 100-250 ₪. סתירה: בשני דפי המוצר שנבדקו (מקרר וקוצץ) הופיעה תווית 'משלוח חינם', ולכן המחיר בפועל נקבע בדף המוצר. תוספות קומה לא פורסמו.",
+    "delivery_days_he": "עד 7 ימי עסקים ברוב המוצרים",
+    "max_instalments": null,
+    "instalments_note_he": "לא פורסם",
+    "pickup": null,
+    "source_urls": [
+      "https://fujicom.co.il/faq/",
+      "https://fujicom.co.il/מוצר/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%9e%d7%a7%d7%a4%d7%99%d7%90-%d7%aa%d7%97%d7%aa%d7%95%d7%9f-588-no-frost%d7%9c%d7%99%d7%98%d7%a8-%d7%a9%d7%97%d7%95%d7%a8-%d7%9e%d7%98/",
+      "https://fujicom.co.il/מוצר/%d7%a7%d7%95%d7%a6%d7%a5-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-multi-400w-max/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "low"
+  },
+  "miele": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": null,
+    "extras_he": "",
+    "delivery_days_he": "",
+    "max_instalments": null,
+    "instalments_note_he": "לא פורסם",
+    "pickup": null,
+    "source_urls": [
+      "https://miele.co.il/",
+      "https://miele.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/",
+      "https://miele.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%99%d7%99%d7%9f-kwt-7112-ig-clst/",
+      "https://miele.co.il/product/%d7%9e%d7%91%d7%a9%d7%9d-%d7%9b%d7%91%d7%99%d7%a1%d7%94-%d7%9c%d7%9e%d7%99%d7%99%d7%91%d7%a9-3-%d7%99%d7%97-miele-dryfresh/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "low"
+  },
+  "tadiran": {
+    "free_shipping": "always",
+    "free_above_ils": null,
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "משלוח בעלות 120 ₪ שכבר מגולם במחיר המוצר (אין תוספת בקופה); בהזמנה של כמה מוצרים מחויבת הובלה אחת, ו-120 ₪ מופחתים מכל מוצר נוסף. עד קומה שלישית ללא מעלית בלי תוספת; מעל – מקררים ומזגנים 60 ₪ לקומה, מוצרים אחרים 40 ₪ לקומה, ישירות למוביל. פירוק דלתות מקרר 60 ₪ לדלת. מנוף על חשבון הלקוח. המדיניות נקראה בדף מוצר קטן אחד.",
+    "delivery_days_he": "תוך 5 ימי עסקים לפי דף המוצר; עד 7 ימי עסקים לפי תנאי השימוש",
+    "max_instalments": null,
+    "instalments_note_he": "מפורסם מסלול ליסינג של עד 48 תשלומים ללא תפיסת מסגרת אשראי; לא נכתב שהוא ללא ריבית. מספר תשלומים רגיל ללא ריבית לא פורסם.",
+    "pickup": null,
+    "source_urls": [
+      "https://www.tadiran-group.co.il/",
+      "https://www.tadiran-group.co.il/term-of-use/",
+      "https://www.tadiran-group.co.il/faqs/",
+      "https://www.tadiran-group.co.il/product/tadiran-smart-ir/"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "kerenby": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": null,
+    "extras_he": "דמי המשלוח מחושבים בקופה ולא מפורסמים. ההובלה עד דלת הבית בקומת כניסה. מעל קומה 2: מוצר רגיל 50 ₪ לקומה, מקרר/מקפיא 80 ₪ לקומה. כל 5 מדרגות חיצוניות נחשבות קומה; מרחק הליכה מעל 20 מ' – כעלות קומה. פירוק דלתות מקרר 60 ₪ לדלת. מנוף בתשלום. פינוי מוצר ישן חינם בתנאים. האתר חסם בקשות (429) ולכן לא נבדק דף מוצר.",
+    "delivery_days_he": "עד 14 ימי עסקים מאישור העסקה, אלא אם צוין אחרת בדף המוצר",
+    "max_instalments": 24,
+    "instalments_note_he": "ליד המוצרים בדף הבית מופיע '24 תשלומים ללא ריבית'. לא פורסם סכום מינימום.",
+    "pickup": null,
+    "source_urls": [
+      "https://kerenby.co.il/",
+      "https://kerenby.co.il/policies/shipping-policy"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "bug": {
+    "free_shipping": "above_amount",
+    "free_above_ils": 399,
+    "fee_large_ils": 0,
+    "fee_small_ils": 29,
+    "extras_he": "משלוח עד הבית: 29 ₪ בהזמנה עד 248 ₪, 19 ₪ בין 249 ל-398 ₪, חינם מ-399 ₪ (לחברי MyBug Ultra חינם מעל 249 ₪). במקרר שנבדק (5,490 ₪) צוין משלוח חינם. במוצרים מסוימים יש דמי משלוח גם מעל הסף – מצוין בדף המוצר. מעל קומת כניסה ללא מעלית: 100 ₪ לכל קומה. אקספרס מהיום להיום: 39 ₪ עד 499 ₪, 10 ₪ בין 499 ל-799 ₪, חינם מעל 799 ₪. לוקר: 15 ₪ עד 99 ₪, חינם מעל 99 ₪.",
+    "delivery_days_he": "1-10 ימי עסקים עד הבית (בדפי המוצר שנבדקו: 7 ימי עסקים); איסוף מסניף 7-10 ימי עסקים; לוקר 1-4 ימי עסקים",
+    "max_instalments": 18,
+    "instalments_note_he": "בשני דפי המוצר שנבדקו (399 ₪ ו-5,490 ₪): עד 18 תשלומים ללא ריבית. לא פורסם סכום מינימום. בדף הבית מבצע של עד 24 תשלומים למוצר מסוים.",
+    "pickup": true,
+    "source_urls": [
+      "https://www.bug.co.il/delivery/",
+      "https://www.bug.co.il/terms/",
+      "https://www.bug.co.il/%D7%9E%D7%A7%D7%A8%D7%A8-4-%D7%93%D7%9C%D7%AA%D7%95%D7%AA-601-%D7%9C%D7%99%D7%98%D7%A8-blomberg-957783006011",
+      "https://www.bug.co.il/%D7%9E%D7%A7%D7%A8%D7%9F-%D7%A7%D7%95%D7%9C-21-%D7%9B%D7%95%D7%9C%D7%9C-%D7%A1%D7%90%D7%91%D7%95%D7%95%D7%A4%D7%A8-%D7%90%D7%9C%D7%97%D7%95%D7%98%D7%99-premier-92632550"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "high"
+  },
+  "lastprice": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": null,
+    "extras_he": "לפי התקנון תנאי ודמי המשלוח נקבעים לכל מוצר בדף המוצר. בשני המוצרים שנבדקו (מקרר ב-10,490 ₪ ומוצר ב-140 ₪) צוין 'משלוח חינם'. מוצרים גדולים מסופקים עד קומה שנייה ללא מעלית; מעבר לכך תשלום למובילים במעמד המסירה (סכום לא פורסם). לא כולל פירוק דלתות מקרר, מנוף וסבלות. מחוץ לקו הירוק תיתכן תוספת.",
+    "delivery_days_he": "1-10 ימי עסקים; מעבר לקו הירוק עד 7 ימי עסקים נוספים",
+    "max_instalments": 12,
+    "instalments_note_he": "עד 12 תשלומים שווים ללא ריבית; עד 24 תשלומים בריבית (תוספת 0.3% לתשלום). לא פורסם סכום מינימום.",
+    "pickup": true,
+    "source_urls": [
+      "https://www.lastprice.co.il/userTerms",
+      "https://www.lastprice.co.il/p/100010275/%D7%9E%D7%A7%D7%A8%D7%A8%2D5%2D%D7%93%D7%9C%D7%AA%D7%95%D7%AA%2D%2D%2D668%2D%D7%9C%D7%99%D7%98%D7%A8%2DSharp/SHARP-SJ%7ER9630%7ESL%2D%D7%A0%D7%99%D7%A8%D7%95%D7%A1%D7%98%D7%94%2D%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%AA",
+      "https://www.lastprice.co.il/p/100004503/%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D%D7%A2%D7%9E%D7%99%D7%93%2D%D7%9C%D7%92%D7%A9%D7%9D%2DPlaya/Playa-%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D3X4"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  }
+}
