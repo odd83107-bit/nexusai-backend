@@ -1,0 +1,2 @@
+# reports are published to the monitor-data branch by the workflow, never to main
+reports/

@@ -1,0 +1,75 @@
+name: Shopper monitor
+
+# Searches the live site the way customers do and publishes a report to the monitor-data branch.
+# Never commits to main (a push to main would redeploy the backend).
+# The job ends as failed when the status is "תקלה חמורה", so GitHub emails the owner.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      api:
+        description: "Backend base URL (empty = the ACTOLYX_API variable, or the default in shopper.py)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  shopper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "httpx>=0.28.1"
+      - name: Bring the previous reports (what was failing last run)
+        run: |
+          if git fetch origin monitor-data --depth=1; then
+            git archive FETCH_HEAD monitor/reports | tar -x || echo "No earlier reports"
+          else
+            echo "No monitor-data branch yet: first run"
+          fi
+      - name: Search like a customer
+        id: shop
+        env:
+          ACTOLYX_API: ${{ inputs.api || vars.ACTOLYX_API }}
+        run: |
+          set +e
+          python monitor/shopper.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat monitor/reports/latest.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish the report to the monitor-data branch (no redeploy)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f monitor/reports/latest.md
+          rm -rf /tmp/data && mkdir -p /tmp/data && cd /tmp/data
+          git init -q
+          git config user.name "monitor-bot"
+          git config user.email "monitor-bot@users.noreply.github.com"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 "$remote" monitor-data; then
+            git checkout -q -b monitor-data FETCH_HEAD
+          else
+            git checkout -q --orphan monitor-data
+          fi
+          mkdir -p monitor/reports
+          cp "$GITHUB_WORKSPACE"/monitor/reports/* monitor/reports/
+          printf '%s\n' '<div dir="rtl">' '' '# דוח הקונה האוטומטי' '' 'הדוח האחרון: [monitor/reports/latest.md](monitor/reports/latest.md)' '' '</div>' > README.md
+          git add -A
+          git commit -q -m "Monitor $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q "$remote" HEAD:monitor-data
+      - name: Fail the job on a severe fault (GitHub emails the owner)
+        if: steps.shop.outputs.code != '0'
+        run: |
+          echo "The shopper ended with code ${{ steps.shop.outputs.code }} - see monitor/reports/latest.md on the monitor-data branch"
+          exit 1
