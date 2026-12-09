@@ -48,7 +48,7 @@ from memory in a few milliseconds. No paid search API is involved.
 - A store whose crawl fails or shrinks below 60% of its previous size keeps its old rows.
 - First Price, Fujicom and LastPrice refuse GitHub's (foreign) servers. The Tel Aviv EC2 box crawls them four times
   a day (`~/il_crawl.sh`, systemd timer `ilcrawl.timer`, 45 minutes before each GitHub run; log `~/il_crawl.log`) and
-  serves the result at `http://51.84.250.133:8000/catalog/il.db`; the GitHub run pulls it in with `catalog.merge`.
+  serves the result at `http://51.17.133.113:8000/catalog/il.db`; the GitHub run pulls it in with `catalog.merge`.
   The box downloads the code fresh from GitHub on every run and holds no credentials.
 - Manual fallback from any computer in Israel: crawl, then `python -m catalog.publish`.
 - `GET /monitor/searches` on the backend lists visitors' searches and flags failed, slow and empty ones.

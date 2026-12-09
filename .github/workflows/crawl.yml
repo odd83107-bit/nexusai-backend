@@ -35,7 +35,7 @@ jobs:
             echo "No data branch yet, starting from the bundled catalogue"
           fi
       - name: Merge the catalogue crawled by the Tel Aviv server
-        run: python -m catalog.merge http://51.84.250.133:8000/catalog/il.db
+        run: python -m catalog.merge http://51.17.133.113:8000/catalog/il.db
       - name: Publish catalogue to the data branch (no redeploy)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

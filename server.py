@@ -1009,7 +1009,7 @@ _ISRAEL_EC2_SITE_MAP = {"terminal_x": "terminal-x", "nike": "nike"}
 async def _fast_search_via_ec2_israel(site: str, query: str, limit: int) -> list[ProductResult]:
     """Route to EC2 Israel VPS to bypass geo-blocking on Israeli stores."""
     import os
-    base_url = os.environ.get("ISRAEL_SCRAPER_URL", "http://51.84.250.133:8000")
+    base_url = os.environ.get("ISRAEL_SCRAPER_URL", "http://51.17.133.113:8000")
     ec2_site = _ISRAEL_EC2_SITE_MAP.get(site, site.replace("_", "-"))
     url = f"{base_url}/scrape/{ec2_site}"
     try:
