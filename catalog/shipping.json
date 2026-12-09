@@ -41,7 +41,7 @@
     "free_above_ils": null,
     "fee_large_ils": null,
     "fee_small_ils": 29,
-    "extras_he": "לפי מדיניות המשלוחים העלות משתנה לפי סוג המשלוח ומוצגת רק בעמוד התשלום; 'ייתכן' משלוח חינם מעל סכום מסוים, בלי לציין סכום. במוצר קטן שנבדק: לתיבת BOX חינם, לבית הלקוח תוספת 29 ₪. דמי הובלה למקרר לא פורסמו בדף המוצר. תוספות קומה/התקנה לא פורסמו.",
+    "extras_he": "לפי מדיניות המשלוחים העלות משתנה לפי סוג המשלוח ומוצגת רק בעמוד התשלום; 'ייתכן' משלוח חינם מעל סכום מסוים, בלי לציין סכום. בחלק מהמוצרים הקטנים המחיר כתוב בתיאור המוצר (בקומקום שנבדק: לתיבת BOX חינם, לבית הלקוח תוספת 29 ₪). במקרר ובמוצר ב-799 ₪ שנבדקו אין מחיר משלוח בדף – הכותרת 'מחיר הובלה' מופיעה בלי סכום. תוספות קומה/התקנה לא פורסמו.",
     "delivery_days_he": "3-10 ימי עסקים לפי המדיניות; במקרר שנבדק צוין 14 ימי עסקים",
     "max_instalments": null,
     "instalments_note_he": "לא פורסם",
@@ -50,17 +50,18 @@
       "https://www.best-electric.co.il/info/shipping-policy/",
       "https://www.best-electric.co.il/info/terms/",
       "https://www.best-electric.co.il/product/2332389/",
-      "https://www.best-electric.co.il/product/6028108/"
+      "https://www.best-electric.co.il/product/6028108/",
+      "https://www.best-electric.co.il/product/%d7%9e%d7%a2%d7%91%d7%93-%d7%9e%d7%96%d7%95%d7%9f-%d7%a2%d7%95%d7%a6%d7%9e%d7%aa%d7%99-bosch-%d7%91%d7%95%d7%a9-mcm3501m-%d7%9b%d7%95%d7%9c%d7%9c-%d7%91%d7%9c%d7%a0%d7%93%d7%a8-%d7%97%d7%93/"
     ],
     "checked_on": "2026-12-09",
     "confidence": "low"
   },
   "topdeal": {
-    "free_shipping": "unknown",
+    "free_shipping": "always",
     "free_above_ils": null,
-    "fee_large_ils": null,
-    "fee_small_ils": null,
-    "extras_he": "האתר לא מפרסם כלל גורף. בשני המוצרים שנבדקו (מקרר ב-4,789 ₪ ומיחם ב-319 ₪) צוין 'משלוח חינם עד הבית'. בתקנון מוזכרים דמי משלוח של 19 ₪ לנקודת איסוף ו-29 ₪ עד הבית (בהקשר של החזרת מוצר). מוצרים מעל 20 ק\"ג: קומה ג' ומעלה ללא מעלית, מנוף ופירוק – בתוספת תשלום לפי דף המוצר. יישובים מרוחקים/מעבר לקו הירוק – תיתכן תוספת. לא כולל פירוק דלתות או התקנה.",
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "בכל שלושת דפי המוצר שנבדקו (188 ₪, 319 ₪ ו-4,789 ₪) מופיע 'משלוח חינם עד הבית' עם ההערה 'אפשרויות משלוח נוספות בקופה'. זו תווית קבועה של תבנית דף המוצר ולא נתון לכל מוצר, ואין באתר כלל כתוב נוסף. בתקנון מוזכרים דמי משלוח של 19 ₪ לנקודת איסוף ו-29 ₪ עד הבית רק בהקשר של החזרת מוצר עד 600 ₪ שנשלח חינם. מוצרים מעל 20 ק\"ג: קומה ג' ומעלה ללא מעלית, מנוף ופירוק – בתוספת תשלום לפי דף המוצר. יישובים מרוחקים/מעבר לקו הירוק – תיתכן תוספת. לא כולל פירוק דלתות או התקנה.",
     "delivery_days_he": "מוצרים גדולים 3-7 ימי עסקים; מוצר קטן שנבדק – עד 10 ימי עסקים; אזורים מרוחקים עד 14 ימי עסקים",
     "max_instalments": 12,
     "instalments_note_he": "תשלומים שווים ללא ריבית: עד 5 בעסקה מתחת ל-1,000 ₪, עד 12 בעסקה של 1,000 ₪ ומעלה",
@@ -69,7 +70,8 @@
       "https://www.topdeal.co.il/faq/",
       "https://www.topdeal.co.il/policy/",
       "https://www.topdeal.co.il/product/fujicom-fjnf820dx/",
-      "https://www.topdeal.co.il/product/%d7%9e%d7%99%d7%97%d7%9d-%d7%9c%d7%a9%d7%91%d7%aa-10-%d7%9c%d7%99%d7%98%d7%a8-%d7%a1%d7%9c%d7%9e%d7%95%d7%a8-selmor-se155/"
+      "https://www.topdeal.co.il/product/%d7%9e%d7%99%d7%97%d7%9d-%d7%9c%d7%a9%d7%91%d7%aa-10-%d7%9c%d7%99%d7%98%d7%a8-%d7%a1%d7%9c%d7%9e%d7%95%d7%a8-selmor-se155/",
+      "https://www.topdeal.co.il/product/%d7%9e%d7%97%d7%91%d7%aa-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-%d7%a0%d7%95%d7%a8%d7%9e%d7%a0%d7%93%d7%99-normande-efp002/"
     ],
     "checked_on": "2026-12-09",
     "confidence": "medium"
@@ -171,15 +173,109 @@
     "free_above_ils": null,
     "fee_large_ils": null,
     "fee_small_ils": null,
-    "extras_he": "לפי התקנון תנאי ודמי המשלוח נקבעים לכל מוצר בדף המוצר. בשני המוצרים שנבדקו (מקרר ב-10,490 ₪ ומוצר ב-140 ₪) צוין 'משלוח חינם'. מוצרים גדולים מסופקים עד קומה שנייה ללא מעלית; מעבר לכך תשלום למובילים במעמד המסירה (סכום לא פורסם). לא כולל פירוק דלתות מקרר, מנוף וסבלות. מחוץ לקו הירוק תיתכן תוספת.",
-    "delivery_days_he": "1-10 ימי עסקים; מעבר לקו הירוק עד 7 ימי עסקים נוספים",
+    "extras_he": "דמי המשלוח נקבעים לכל מוצר ומופיעים בדף המוצר בשורה עם סמל משאית: 'משלוח חינם באמצעות…' או 'דמי משלוח: ₪X באמצעות…'. בארבעה מוצרים שנבדקו: מקרר ב-10,490 ₪, מוצר ב-540 ₪ ומוצר ב-140 ₪ – משלוח חינם; מוצר ב-116 ₪ – דמי משלוח 9 ₪ לנקודת מסירה (אפשרויות נוספות בעמוד התשלום). כלל הסף לא פורסם. מוצרים גדולים מסופקים עד קומה שנייה ללא מעלית; מעבר לכך תשלום למובילים במעמד המסירה (סכום לא פורסם). לא כולל פירוק דלתות מקרר, מנוף וסבלות. מחוץ לקו הירוק תיתכן תוספת.",
+    "delivery_days_he": "לפי דף המוצר: 1-10 ימי עסקים בהובלה או שליח, 1-7 ימי עסקים לנקודת מסירה; מעבר לקו הירוק עד 7 ימי עסקים נוספים",
     "max_instalments": 12,
     "instalments_note_he": "עד 12 תשלומים שווים ללא ריבית; עד 24 תשלומים בריבית (תוספת 0.3% לתשלום). לא פורסם סכום מינימום.",
     "pickup": true,
     "source_urls": [
       "https://www.lastprice.co.il/userTerms",
       "https://www.lastprice.co.il/p/100010275/%D7%9E%D7%A7%D7%A8%D7%A8%2D5%2D%D7%93%D7%9C%D7%AA%D7%95%D7%AA%2D%2D%2D668%2D%D7%9C%D7%99%D7%98%D7%A8%2DSharp/SHARP-SJ%7ER9630%7ESL%2D%D7%A0%D7%99%D7%A8%D7%95%D7%A1%D7%98%D7%94%2D%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%AA",
-      "https://www.lastprice.co.il/p/100004503/%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D%D7%A2%D7%9E%D7%99%D7%93%2D%D7%9C%D7%92%D7%A9%D7%9D%2DPlaya/Playa-%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D3X4"
+      "https://www.lastprice.co.il/p/100004503/%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D%D7%A2%D7%9E%D7%99%D7%93%2D%D7%9C%D7%92%D7%A9%D7%9D%2DPlaya/Playa-%D7%91%D7%A8%D7%96%D7%A0%D7%98%2D3X4",
+      "https://www.lastprice.co.il/p/99307142/%D7%9E%D7%92%D7%A8%D7%A1%D7%AA%2D%D7%A0%D7%99%D7%99%D7%A8%2DSemicom/Semicom-SM%7E518B",
+      "https://www.lastprice.co.il/p/98969705/%D7%9E%D7%92%D7%94%D7%A5%2D%D7%90%D7%93%D7%99%D7%9D%2DTefal%2D3200W/Tefal-Ultimate%2DPure%2DFV9848E0"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "homecenter": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": 39.9,
+    "extras_he": "דמי המשלוח נקבעים לכל מוצר לפי משקלו ומופיעים בדף המוצר ('מחיר משלוח לפריט'); המחיר הסופי מחושב בסיום הרכישה. במוצר קטן שנבדק (149.90 ₪): 39.90 ₪ לפריט. דף מוצר גדול לא נקרא (האתר חסם, 429). ללא מעלית, משלוחים מעל 25 ק\"ג מסופקים רק עד הכניסה לבניין. הובלה חריגה (קומות גבוהות, כוח אדם נוסף) בתוספת תשלום, בלי סכום. איסוף מסניף ללא עלות.",
+    "delivery_days_he": "עד 7 ימי עסקים; באיסוף מסניף עד 7 ימי עסקים, ועד 14 אם המוצר מגיע מסניף אחר; אזורים חריגים – ארוך יותר",
+    "max_instalments": null,
+    "instalments_note_he": "לא פורסם",
+    "pickup": true,
+    "source_urls": [
+      "https://www.homecenter.co.il/policies/shipping-policy",
+      "https://www.homecenter.co.il/products/1708431589026"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "low"
+  },
+  "citydeal": {
+    "free_shipping": "always",
+    "free_above_ils": null,
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "באנר האתר: 'המשלוח עלינו'; בשני דפי המוצר שנבדקו (מכונת כביסה ב-2,899 ₪ ומוצר ב-119 ₪) מופיע 'משלוח חינם'. אזור אספקה רגיל: בין גדרה לחדרה; יישובים מרוחקים – עיכוב, ומעבר לקו הירוק ייתכנו תוספות תשלום. כולל עד קומה שלישית ללא מעלית (עד 45 מדרגות); מעל – תוספת לכל קומה לפי סוג המוצר, ישירות למוביל. פירוק דלתות מקרר 60 ₪ לדלת. מנוף על חשבון הלקוח. התקנה ע\"י טכנאי היבואן – ייתכן תשלום נוסף. פינוי מוצר ישן מעל קומה שנייה ללא מעלית: מקרר 80 ₪ לקומה, מוצר אחר 50 ₪ לקומה.",
+    "delivery_days_he": "מכונת כביסה שנבדקה: עד 7 ימי עסקים; מוצר קטן: עד 3 ימי עסקים; יישובים מרוחקים 2-10 ימי עסקים נוספים",
+    "max_instalments": 18,
+    "instalments_note_he": "עד 18 תשלומים ללא ריבית (מופיע גם במוצר של 119 ₪). לא פורסם סכום מינימום.",
+    "pickup": true,
+    "source_urls": [
+      "https://www.citydeal.co.il/shipping-policy",
+      "https://www.citydeal.co.il/terms",
+      "https://www.citydeal.co.il/product/aeg-lfr61144b-washing-machine",
+      "https://www.citydeal.co.il/product/tineco-multi-surface-cleaning-solution-2x1l"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "brimag": {
+    "free_shipping": "unknown",
+    "free_above_ils": null,
+    "fee_large_ils": null,
+    "fee_small_ils": null,
+    "extras_he": "בטבלת המשלוחים עלות שליח עד הבית רשומה 'כמפורט באתר' בלי סכום, וגם בשני דפי המוצר שנבדקו לא מופיע סכום. איסוף עצמי חינם. מקרר/מקפיא מעל קומה שלישית: 80 ₪ לקומה; מוצר לבן אחר: 50 ₪ לקומה; קומה נוספת בבית פרטי 50/80 ₪. פירוק דלתות מקרר 60 ₪ לדלת. מרחק הליכה מעל 50 מטר: כ-50 ₪ לכל 50 מטר. מנוף/גישה מיוחדת – לפי דרישת המוביל.",
+    "delivery_days_he": "עד 7 ימי עסקים; עד 14 ימי עסקים דרומית לבאר שבע, אילת והערבה, ים המלח ומעבר לקו הירוק",
+    "max_instalments": null,
+    "instalments_note_he": "לא פורסם",
+    "pickup": true,
+    "source_urls": [
+      "https://www.brimag.co.il/customer-service/shipping",
+      "https://www.brimag.co.il/customer-service/faq",
+      "https://www.brimag.co.il/%D7%9E%D7%A7%D7%A8%D7%A8-%D7%9E%D7%A7%D7%A4%D7%99%D7%90-%D7%AA%D7%97%D7%AA%D7%95%D7%9F-lg-%D7%93%D7%92%D7%9D-gv-b85ste-1",
+      "https://www.brimag.co.il/graetz-%D7%9E%D7%A4%D7%96%D7%A8-%D7%97%D7%95%D7%9D-%D7%A9%D7%95%D7%9B%D7%91-%D7%A2%D7%95%D7%9E%D7%93-%D7%93%D7%92%D7%9D-gr861"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "medium"
+  },
+  "dynamica": {
+    "free_shipping": "above_amount",
+    "free_above_ils": 350,
+    "fee_large_ils": 0,
+    "fee_small_ils": 50,
+    "extras_he": "משלוח עד הבית: 50 ₪ ברכישה עד 200 ₪, 30 ₪ בין 200 ל-350 ₪, חינם מעל 350 ₪ – למעט קטגוריית הטלוויזיות, שדמי המשלוח שלה לא פורסמו. במקרר שנבדק (6,700 ₪): משלוח חינם עד הבית, בכפוף לאזורי החלוקה. לפי השאלות הנפוצות, בהזמנה מתחת ל-350 ₪ ליישובים שברשימת האתר – 25 ₪. תוספות קומה/הובלה חריגה לא פורסמו.",
+    "delivery_days_he": "עד 3 ימי עסקים במשלוח רגיל, 4-5 ליישובים מרוחקים; מקרר שנבדק: עד 7 ימי עסקים; טלוויזיות עד 8 ימי עסקים (עד 15 באזורים מרוחקים)",
+    "max_instalments": 24,
+    "instalments_note_he": "בדפי המוצר: אפשרות לעד 24 תשלומים ללא ריבית. לא פורסם סכום מינימום.",
+    "pickup": true,
+    "source_urls": [
+      "https://www.dynamica.co.il/pages/33568-shipping",
+      "https://www.dynamica.co.il/pages/22802-questions",
+      "https://www.dynamica.co.il/items/9806028-%D7%9E%D7%A7%D7%A8%D7%A8-RF60C7012SL-",
+      "https://www.dynamica.co.il/items/9873036-PG-Flex-Shell-Z-Fold-8-CASE"
+    ],
+    "checked_on": "2026-12-09",
+    "confidence": "high"
+  },
+  "electricshop": {
+    "free_shipping": "always",
+    "free_above_ils": null,
+    "fee_large_ils": 0,
+    "fee_small_ils": 0,
+    "extras_he": "בדף הבית: 'אספקות מהירות בחינם לכל חלקי הארץ' ו'משלוחים בחינם'; בדפי המוצר באנר 'משלוח חינם'. לשונית 'מדיניות הובלה' בדף המוצר לא נקראה (נטענת בנפרד), ולכן תוספות קומה, מנוף ואזורים מרוחקים אינן ידועות.",
+    "delivery_days_he": "מקרר שנבדק: עד 7 ימי עסקים; מוצר קטן: עד 3 ימי עסקים",
+    "max_instalments": 18,
+    "instalments_note_he": "בשני דפי המוצר שנבדקו (193 ₪ ו-3,298 ₪): מספר תשלומים ללא ריבית – 18. לא פורסם סכום מינימום.",
+    "pickup": null,
+    "source_urls": [
+      "https://www.electricshop.co.il/",
+      "https://www.electricshop.co.il/product/%D7%9E%D7%A7%D7%A8%D7%A8-4-%D7%93%D7%9C%D7%AA%D7%95%D7%AA-midea-hq627wens",
+      "https://www.electricshop.co.il/product/%D7%9B%D7%99%D7%A8%D7%99%D7%99%D7%9D-%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%95%D7%AA-%D7%A7%D7%A8%D7%9E%D7%99%D7%95%D7%AA-%D7%9E%D7%95%D7%A7%D7%93-%D7%91%D7%99%D7%A9%D7%95%D7%9C-%D7%90%D7%97%D7%93-midea-%D7%9E%D7%99%D7%93%D7%90%D7%94-%D7%93%D7%92%D7%9D-mc-hw2210"
     ],
     "checked_on": "2026-12-09",
     "confidence": "medium"
