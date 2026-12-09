@@ -24,3 +24,4 @@ class Product:
     category: str       # store's own category path, " > " separated
     vertical: str       # our vertical, e.g. "electronics"
     in_stock: bool = True
+    specs: str = ""   # extra text (tags, description) used only to read sizes such as litres

@@ -16,7 +16,7 @@ REFERRAL_TAG = {"utm_source": "actolyx", "utm_medium": "price_comparison"}
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
     store TEXT, store_name TEXT, sku TEXT, title TEXT, price REAL, url TEXT, image TEXT,
-    brand TEXT, category TEXT, vertical TEXT, in_stock INTEGER, updated_at INTEGER,
+    brand TEXT, category TEXT, vertical TEXT, in_stock INTEGER, updated_at INTEGER, specs TEXT DEFAULT '',
     PRIMARY KEY (store, sku)
 )"""
 
@@ -55,13 +55,16 @@ def save(products: list[Product], store: str) -> int:
     """Replace one store's rows atomically, so a failed crawl never empties the index."""
     con = sqlite3.connect(DB_PATH)
     con.execute(_SCHEMA)
+    if "specs" not in [c[1] for c in con.execute("PRAGMA table_info(products)")]:
+        con.execute("ALTER TABLE products ADD COLUMN specs TEXT DEFAULT ''")
     now = int(time.time())
     with con:
         con.execute("DELETE FROM products WHERE store = ?", (store,))
         con.executemany(
-            "INSERT OR REPLACE INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO products (store, store_name, sku, title, price, url, image, brand, category,"
+            " vertical, in_stock, updated_at, specs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             [(p.store, p.store_name, p.sku, p.title, p.price, p.url, p.image, p.brand, p.category,
-              p.vertical, int(p.in_stock), now) for p in products],
+              p.vertical, int(p.in_stock), now, p.specs) for p in products],
         )
     con.close()
     return len(products)
@@ -77,16 +80,21 @@ class _Row:
         self.word_set = set(self.words) | {_stem(w) for w in self.words}
         self.numbers: set[float] = set()
         self.units: dict[str, list[float]] = {}
-        for i, w in enumerate(self.words):
-            try:
-                value = float(w.replace(",", ""))
-            except ValueError:
-                continue
-            self.numbers.add(value)
-            nxt = self.words[i + 1] if i + 1 < len(self.words) else ""
-            unit = _UNIT_ALIASES.get(nxt)
-            if unit:
-                self.units.setdefault(unit, []).append(value)
+        # Sizes are read from the title first; the store's tags/description only fill in units the title lacks.
+        for source, in_title in ((self.words, True), (_words(p.specs) if p.specs else [], False)):
+            found: dict[str, list[float]] = {}
+            for i, w in enumerate(source):
+                try:
+                    value = float(w.replace(",", ""))
+                except ValueError:
+                    continue
+                if in_title:
+                    self.numbers.add(value)
+                unit = _UNIT_ALIASES.get(source[i + 1]) if i + 1 < len(source) else None
+                if unit:
+                    found.setdefault(unit, []).append(value)
+            for unit, values in found.items():
+                self.units.setdefault(unit, values)
 
 
 _rows: list[_Row] = []
@@ -105,6 +113,7 @@ def load() -> int:
         d = dict(r)
         updated = d.pop("updated_at")
         d["in_stock"] = bool(d["in_stock"])
+        d["specs"] = d.get("specs") or ""
         rows.append(_Row(Product(**d), updated))
     con.close()
     _rows = rows
@@ -194,6 +203,7 @@ def search(query: str, limit: int = 20, vertical: str | None = None) -> list[dic
 
 def _to_dict(row: _Row) -> dict:
     d = asdict(row.p)
+    d.pop("specs", None)
     d["url"] = _referral(d["url"])
     d["price_text"] = f"₪{row.p.price:,.0f}" if row.p.price == int(row.p.price) else f"₪{row.p.price:,.2f}"
     d["updated_at"] = row.updated_at

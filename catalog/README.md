@@ -32,6 +32,17 @@ One crawler for every store built on WooCommerce. To add one, append a `WooStore
 - Checked, not connected: Blomberg (no prices), Normande (titles are bare model codes), MegaDeal (9 products).
 - Quick test for a new site: open `<site>/wp-json/wc/store/products?per_page=3` — JSON with `prices` means it works.
 
+### UCP stores (`stores/ucp.py`) — the official agent API of every Shopify store
+- The store publishes `/.well-known/ucp` (lists its MCP endpoint) and `/agents.md` (rules for agents).
+- We call the `search_catalog` tool on the MCP endpoint (JSON-RPC `tools/call`), 50 products per page, cursor paging.
+- We must identify ourselves: `meta["ucp-agent"].profile` points at our profile, served by the backend at
+  `/ucp/agent-profile.json` (HTTPS, no redirect, `Cache-Control: public`). No key and no fee on the anonymous tier.
+- No "list all" call, so the catalogue is collected through category search terms (`SEEDS`).
+- Prices come in agorot. Sizes (litres etc.) are often only in tags/description, kept in `Product.specs`.
+- Do NOT use Shopify's `/products.json` — these stores answer it with 429 and then a Cloudflare challenge.
+- Connected: Hashmal HaKeren (kerenby.co.il), 511 products = the full sitemap count.
+- Quick test for a new site: open `<site>/.well-known/ucp`.
+
 ### Bug (`bug`) — electronics / appliances
 - No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.
 - Each product block starts at `data-prodID="…"`; title in `data-fullName`, image in `data-original`.
