@@ -18,6 +18,8 @@ import re
 from functools import lru_cache
 from urllib.parse import unquote
 
+from . import taxo
+
 # ── spelling dictionaries ────────────────────────────────────────────────────────────────────────────────────────
 
 # canonical brand -> every way it is written (lower case; Hebrew without geresh, as the tokenizer leaves it)
@@ -460,6 +462,12 @@ def describe(title: str, brand: str, category: str, attrs: str, default_brand: s
                 break
     if not f.brand:
         f.brand = next((canon for kind, canon, _, _ in title_tags if kind == "brand"), None)
+    if not f.brand:                                      # the model line names its maker: "Air Force 1", "Samba", "Clifton"
+        line = taxo.line_in(taxo.norm(title).split(" "))
+        if line and set(taxo.LINES[line]["verticals"]) & set(taxo.APPAREL_VERTICALS):
+            maker = taxo.LINES[line]["brand_names"]
+            known = [t for t in read(maker[0], False) if t[0] == "brand"] if maker else []
+            f.brand = known[0][1] if known else taxo.LINES[line]["brand"]
     if not f.brand and default_brand:
         f.brand = default_brand
 

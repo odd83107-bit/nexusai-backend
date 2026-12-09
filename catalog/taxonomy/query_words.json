@@ -1,0 +1,2380 @@
+{
+ "version": 1,
+ "generated": "2026-12-09",
+ "about": "Words and phrases in a shopper's query that are not product words, and what the engine should do with each. Match longest phrase first, after the same normalisation as types.json. A phrase that is also (part of) a type name or brand line in types.json / brands.json loses to it.",
+ "actions": {
+  "ignore": "להסיר מהשאילתה לפני ההתאמה; המילה אינה חלק משם מוצר ואינה משנה את הסדר.",
+  "sort_cheapest": "להסיר מהשאילתה ולמיין מהזול ליקר — אבל רק אחרי שאביזרים וסוגים מיוחדים ירדו לסוף (ראו README סעיף ב).",
+  "sort_expensive": "להסיר ולמיין מהיקר לזול.",
+  "prefer_quality": "להסיר; אין אצלנו דירוגי איכות, לכן: להציג את שלוש הבחירות (הזול / נמכר בהכי הרבה חנויות / רמה גבוהה) ולהעדיף דגמים שנמכרים ביותר חנויות.",
+  "prefer_newest": "להסיר; להעדיף את הדגם החדש בקו (מספר דגם גבוה / updated_at חדש). אם המילה מופיעה גם בשמות מוצרים של הסוג — לא לדרוש אותה.",
+  "filter": "להסיר מהמילים הנדרשות ולהפוך לסינון על שדה (value אומר איזה). אם לסוג המוצר אין את השדה — להתעלם בשקט.",
+  "price_filter": "ביטוי עם מספר: להפוך לתקרת / רצפת מחיר. המספר אינו מידה ואינו חלק מדגם.",
+  "question": "צורת שאלה על מחיר: להסיר, לזהות את המוצר, ולענות ישירות עם המחיר הזול ביותר ומספר החנויות.",
+  "compare": "השוואה בין שני מוצרים: לפצל לפי המילה ולהציג את שניהם זה לצד זה (או פשוט שתי קבוצות תוצאות).",
+  "connector": "מילת קישור שמשנה את משמעות המילה שאחריה (value: with / without / for). 'ל' / 'עבור' לפני שם מוצר = מחפשים אביזר לאותו מוצר.",
+  "size_hint": "רמז לגודל בלי מספר: לבחור תת-סוג או קצה של טווח המידות (value). למשל 'מקרר קטן' -> mini_fridge.",
+  "use_hint": "רמז לשימוש / עונה / אירוע: יכול להפוך סוג כללי לסוג מדויק (טבלת use_to_type) או להישאר כמילת כותרת רכה.",
+  "service_filter": "משלוח / התקנה / תשלומים / אחריות: לא מילת מוצר. להסיר, ולהציג את המידע הזה ליד כל הצעה (לא לדרג לפיו).",
+  "store_name": "שם של חנות או אתר: אם זו חנות שלנו — סינון לפי חנות; אחרת להסיר (אנחנו לא מחפשים שם).",
+  "not_a_product_search": "השאילתה אינה חיפוש מוצר (תיקון, הוראות, סקירה, יד שנייה): לומר בפשטות שהאתר משווה מחירי מוצרים חדשים, ולהציע את המוצר עצמו אם זוהה.",
+  "pack_hint": "כמות / מארז: מילה רכה. להעדיף כותרות שמכילות אותה, לא לדרוש.",
+  "negation": "שלילה: המילה שאחריה אסור שתופיע (או שהתכונה צריכה להיות כבויה)."
+ },
+ "hebrew_prefixes": {
+  "letters": [
+   "ל",
+   "ב",
+   "ה",
+   "ו",
+   "מ",
+   "ש",
+   "כ"
+  ],
+  "combinations": [
+   "ול",
+   "וה",
+   "וב",
+   "לה",
+   "מה",
+   "שה",
+   "של",
+   "כש",
+   "בה"
+  ],
+  "rule": "להסיר תחילית (אחת או צירוף) רק אם מה שנשאר הוא מילה מוכרת: שם סוג, מותג, קו מוצר או מילה מקובץ זה. 'למקרר' -> ל + מקרר (מוכר); 'לפטופ' נשאר כמות שהוא כי 'פטופ' אינו מילה.",
+  "meaning": {
+   "ל": "לפני שם סוג / קו מוצר = 'עבור' (אביזר). לפני קהל או שימוש (לגברים, לריצה) = סינון.",
+   "ב": "לפני צבע / מחיר / מקום = סינון ('בשחור', 'במבצע', 'בזול').",
+   "ה": "יידוע: להסיר ('המקרר', 'הכי').",
+   "ו": "חיבור: שני מוצרים או צירוף שהוא שם סוג ('ומייבש').",
+   "מ": "'מ-X עד Y' = טווח מחיר; אחרת חלק מהמילה.",
+   "ש": "'ש' הזיקה ('שיש לו'): להסיר יחד עם המילה הקצרה שאחריה.",
+   "כ": "'כמו' — נדיר, להתעלם."
+  },
+  "gendered_forms": "שמות תואר באים בארבע צורות (זול / זולה / זולים / זולות). הקובץ מונה את כולן במפורש; אין לגזור אותן אוטומטית כי 'ה' סופית היא גם חלק משמות עצם (שמלה, חולצה).",
+  "plural_and_construct": "שמות סוג רשומים ביחיד, ברבים ובסמיכות (נעל / נעליים / נעלי, שמלה / שמלות / שמלת) בתוך types.json — אין צורך בגזירה.",
+  "final_letters": "לנרמל אותיות סופיות רק בהשוואה מקורבת (כתיב שגוי), לא בהתאמה מדויקת."
+ },
+ "price_pattern": {
+  "max": "(?:עד|מתחת ל|פחות מ|לא יותר מ|בתקציב של|תקציב של|מקסימום|under|below|less than|up to|max)\\s*-?\\s*(\\d[\\d,.]*)\\s*(?:שקל|שקלים|ש\\\"?ח|שח|₪|nis|ils)?",
+  "min": "(?:מעל|יותר מ|החל מ|מינימום|over|above|more than)\\s*-?\\s*(\\d[\\d,.]*)\\s*(?:שקל|שקלים|ש\\\"?ח|שח|₪|nis|ils)?",
+  "range": "(?:בין|מ)\\s*-?\\s*(\\d[\\d,.]*)\\s*(?:ל|עד|-|to)\\s*-?\\s*(\\d[\\d,.]*)\\s*(?:שקל|שקלים|ש\\\"?ח|שח|₪|nis|ils)?",
+  "bare_price": "(\\d[\\d,.]*)\\s*(?:שקל|שקלים|ש\\\"?ח|שח|₪|nis|ils)",
+  "note": "מספר שאחריו יחידת מטבע, או שלפניו ביטוי מחיר, הוא מחיר — גם אם נראה כמו מידה ('עד 500' לעומת '500 ליטר'). 'עד 65 אינץ' הוא תקרת מידה, לא מחיר: יחידת מידה גוברת."
+ },
+ "entries": [
+  {
+   "id": "bring_me",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "תביא לי",
+    "תביאו לי",
+    "תביא",
+    "תביאי לי",
+    "תן לי",
+    "תני לי",
+    "תנו לי",
+    "תמצא לי",
+    "תמצאו לי",
+    "תמצאי לי",
+    "מצא לי",
+    "תחפש לי",
+    "חפש לי",
+    "תחפשו לי",
+    "תראה לי",
+    "תראו לי",
+    "תראי לי",
+    "תציג לי",
+    "הצג לי",
+    "הראה לי",
+    "תשיג לי",
+    "find me",
+    "show me",
+    "get me",
+    "bring me",
+    "give me"
+   ]
+  },
+  {
+   "id": "looking_for",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "אני מחפש",
+    "אני מחפשת",
+    "מחפש",
+    "מחפשת",
+    "מחפשים",
+    "מחפשות",
+    "אנחנו מחפשים",
+    "חיפוש",
+    "לחפש",
+    "מחפש לקנות",
+    "אני בחיפוש אחר",
+    "בחיפוש אחר",
+    "looking for",
+    "i am looking for",
+    "im looking for",
+    "search for",
+    "searching for",
+    "search"
+   ]
+  },
+  {
+   "id": "want_need",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "אני רוצה",
+    "אני רוצה לקנות",
+    "רוצה",
+    "רוצה לקנות",
+    "רוצים",
+    "רוצים לקנות",
+    "אני צריך",
+    "אני צריכה",
+    "צריך",
+    "צריכה",
+    "צריכים",
+    "מעוניין",
+    "מעוניינת",
+    "מעוניין ב",
+    "מתעניין",
+    "מתעניינת",
+    "בא לי",
+    "i want",
+    "i need",
+    "i would like",
+    "want",
+    "need",
+    "wanna"
+   ]
+  },
+  {
+   "id": "buy",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "לקנות",
+    "קניית",
+    "קנייה",
+    "קניה",
+    "לקניה",
+    "לקנייה",
+    "לרכישה",
+    "רכישת",
+    "רכישה",
+    "לרכוש",
+    "להזמין",
+    "הזמנת",
+    "הזמנה",
+    "קונים",
+    "buy",
+    "purchase",
+    "order",
+    "shop",
+    "shopping"
+   ]
+  },
+  {
+   "id": "where_to_buy",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "איפה קונים",
+    "איפה אפשר לקנות",
+    "איפה לקנות",
+    "איפה כדאי לקנות",
+    "איפה משיגים",
+    "איפה אפשר להשיג",
+    "איפה יש",
+    "איפה מוצאים",
+    "איפה אפשר למצוא",
+    "היכן קונים",
+    "היכן ניתן לרכוש",
+    "מאיפה קונים",
+    "where to buy",
+    "where can i buy",
+    "where can i find",
+    "where to get"
+   ]
+  },
+  {
+   "id": "do_you_have",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "יש לכם",
+    "יש אצלכם",
+    "יש לך",
+    "האם יש",
+    "האם יש לכם",
+    "יש",
+    "אפשר",
+    "אפשר לקבל",
+    "ניתן",
+    "קיים",
+    "יש במלאי",
+    "do you have",
+    "have you got",
+    "is there",
+    "any"
+   ]
+  },
+  {
+   "id": "politeness",
+   "action": "ignore",
+   "group": "politeness",
+   "forms": [
+    "בבקשה",
+    "בבקשה ממך",
+    "תודה",
+    "תודה רבה",
+    "אשמח",
+    "אשמח ל",
+    "אשמח לקבל",
+    "אשמח לדעת",
+    "אודה",
+    "פליז",
+    "please",
+    "pls",
+    "plz",
+    "thanks",
+    "thank you",
+    "שלום",
+    "היי",
+    "הי",
+    "אהלן",
+    "בוקר טוב",
+    "ערב טוב",
+    "hello",
+    "hi",
+    "hey"
+   ]
+  },
+  {
+   "id": "help",
+   "action": "ignore",
+   "group": "request",
+   "forms": [
+    "עזרה",
+    "תעזרו לי",
+    "תעזור לי",
+    "עזרו לי",
+    "מישהו יודע",
+    "מישהו מכיר",
+    "למישהו יש",
+    "help",
+    "help me"
+   ]
+  },
+  {
+   "id": "generic_nouns",
+   "action": "ignore",
+   "group": "filler",
+   "forms": [
+    "מוצר",
+    "מוצרים",
+    "פריט",
+    "פריטים",
+    "דגם",
+    "דגמים",
+    "סוג",
+    "סוגי",
+    "סוגים",
+    "משהו",
+    "איזה",
+    "איזו",
+    "אילו",
+    "כזה",
+    "כזאת",
+    "כל",
+    "כל ה",
+    "אחד",
+    "אחת",
+    "product",
+    "products",
+    "item",
+    "items",
+    "model",
+    "models",
+    "type",
+    "kind",
+    "some",
+    "a",
+    "an",
+    "the"
+   ]
+  },
+  {
+   "id": "online",
+   "action": "ignore",
+   "group": "filler",
+   "forms": [
+    "אונליין",
+    "און ליין",
+    "באינטרנט",
+    "ברשת",
+    "אינטרנט",
+    "אתר",
+    "אתרים",
+    "באתר",
+    "חנות",
+    "חנויות",
+    "בחנות",
+    "חנות אונליין",
+    "ישראל",
+    "בישראל",
+    "בארץ",
+    "online",
+    "website",
+    "site",
+    "store",
+    "shop online",
+    "israel"
+   ]
+  },
+  {
+   "id": "glue",
+   "action": "ignore",
+   "group": "filler",
+   "forms": [
+    "של",
+    "את",
+    "זה",
+    "זו",
+    "הזה",
+    "הזאת",
+    "אני",
+    "לי",
+    "שלי",
+    "לנו",
+    "גם",
+    "רק",
+    "או משהו",
+    "וכו",
+    "ממש",
+    "מאוד",
+    "מאד",
+    "קצת",
+    "די",
+    "ביותר",
+    "of",
+    "my",
+    "me",
+    "is",
+    "it",
+    "this",
+    "that",
+    "very",
+    "really"
+   ]
+  },
+  {
+   "id": "gift",
+   "action": "ignore",
+   "group": "filler",
+   "forms": [
+    "מתנה",
+    "מתנות",
+    "מתנה ל",
+    "כמתנה",
+    "רעיון למתנה",
+    "מתנה ליום הולדת",
+    "מתנה לחג",
+    "gift",
+    "present",
+    "gift for"
+   ],
+   "note": "אין אצלנו קטגוריית מתנות; המילה שאחרי 'מתנה ל' (אבא, אמא, ילד) היא רמז מגדר / גיל חלש בלבד."
+  },
+  {
+   "id": "cheap",
+   "action": "sort_cheapest",
+   "group": "price",
+   "forms": [
+    "זול",
+    "זולה",
+    "זולים",
+    "זולות",
+    "בזול",
+    "בזיל הזול",
+    "הכי זול",
+    "הכי זולה",
+    "הכי זולים",
+    "הכי זולות",
+    "הזול ביותר",
+    "הזולה ביותר",
+    "הזולים ביותר",
+    "הזול",
+    "הזולה",
+    "לא יקר",
+    "לא יקרה",
+    "במחיר זול",
+    "מחיר זול",
+    "מחיר נמוך",
+    "המחיר הנמוך",
+    "המחיר הזול",
+    "הכי פחות",
+    "cheap",
+    "cheapest",
+    "low price",
+    "lowest price",
+    "inexpensive",
+    "budget",
+    "affordable"
+   ],
+   "note": "'זולה' גרמה לכישלון 'מכונת כביסה זולה' (נדרשה ככותרת). לעולם לא מילת כותרת."
+  },
+  {
+   "id": "deal",
+   "action": "sort_cheapest",
+   "group": "price",
+   "forms": [
+    "מבצע",
+    "במבצע",
+    "מבצעים",
+    "מבצע על",
+    "הנחה",
+    "בהנחה",
+    "הנחות",
+    "מוזל",
+    "מוזלת",
+    "מוזלים",
+    "סייל",
+    "עודפים",
+    "אאוטלט",
+    "דיל",
+    "דילים",
+    "חיסול",
+    "חיסול מלאי",
+    "סוף עונה",
+    "בלאק פריידי",
+    "בלק פריידי",
+    "סייבר מאנדיי",
+    "שופינג איל",
+    "יום הרווקים",
+    "sale",
+    "on sale",
+    "deal",
+    "deals",
+    "discount",
+    "outlet",
+    "clearance",
+    "black friday",
+    "cyber monday",
+    "offer"
+   ],
+   "value": "discount",
+   "note": "אם יש list_price (מחיר לפני הנחה) — להעדיף מוצרים שבאמת בהנחה; אחרת פשוט מהזול ליקר."
+  },
+  {
+   "id": "worth_it",
+   "action": "sort_cheapest",
+   "group": "price",
+   "forms": [
+    "משתלם",
+    "משתלמת",
+    "משתלמים",
+    "הכי משתלם",
+    "הכי משתלמת",
+    "מחיר טוב",
+    "במחיר טוב",
+    "מחיר הוגן",
+    "תמורה למחיר",
+    "תמורה טובה למחיר",
+    "שווה את המחיר",
+    "חסכוני במחיר",
+    "תקציבי",
+    "best price",
+    "best deal",
+    "value for money",
+    "best value"
+   ],
+   "note": "תמורה למחיר: מהזול ליקר, אבל מתוך הדגמים שנמכרים ב-2 חנויות ומעלה כשיש כאלה."
+  },
+  {
+   "id": "expensive",
+   "action": "sort_expensive",
+   "group": "price",
+   "forms": [
+    "הכי יקר",
+    "הכי יקרה",
+    "היקר ביותר",
+    "היקרה ביותר",
+    "יקר",
+    "יקרה",
+    "יוקרתי",
+    "יוקרתית",
+    "יוקרה",
+    "most expensive",
+    "expensive",
+    "luxury",
+    "high end"
+   ]
+  },
+  {
+   "id": "price_cap",
+   "action": "price_filter",
+   "group": "price",
+   "forms": [
+    "עד",
+    "עד מחיר",
+    "מתחת ל",
+    "פחות מ",
+    "לא יותר מ",
+    "בתקציב של",
+    "תקציב",
+    "תקציב של",
+    "מקסימום",
+    "under",
+    "below",
+    "less than",
+    "up to",
+    "max",
+    "budget of"
+   ],
+   "value": "max_price",
+   "note": "תבנית: <ביטוי> <מספר> [שקל|שקלים|ש\"ח|שח|₪|nis|ils]. דוגמה: 'מקרר עד 3000 שקל'. המספר לא מידה."
+  },
+  {
+   "id": "price_floor",
+   "action": "price_filter",
+   "group": "price",
+   "forms": [
+    "מעל",
+    "יותר מ",
+    "החל מ",
+    "מינימום",
+    "over",
+    "above",
+    "more than",
+    "from"
+   ],
+   "value": "min_price"
+  },
+  {
+   "id": "price_range",
+   "action": "price_filter",
+   "group": "price",
+   "forms": [
+    "בין",
+    "בטווח",
+    "בסביבות",
+    "בערך",
+    "באזור ה",
+    "around",
+    "between",
+    "about"
+   ],
+   "value": "price_range",
+   "note": "'בין 1000 ל-2000', 'בסביבות 500 שקל' (±20%)."
+  },
+  {
+   "id": "currency",
+   "action": "ignore",
+   "group": "price",
+   "forms": [
+    "שקל",
+    "שקלים",
+    "ש\"ח",
+    "₪",
+    "nis",
+    "ils",
+    "shekel",
+    "shekels"
+   ],
+   "note": "מסמן שהמספר שלפניו הוא מחיר ולא מידה."
+  },
+  {
+   "id": "good",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "טוב",
+    "טובה",
+    "טובים",
+    "טובות",
+    "הכי טוב",
+    "הכי טובה",
+    "הכי טובים",
+    "הכי טובות",
+    "הטוב ביותר",
+    "הטובה ביותר",
+    "הטובים ביותר",
+    "מעולה",
+    "מעולים",
+    "מצוין",
+    "מצויין",
+    "מצוינת",
+    "אחלה",
+    "שווה",
+    "הכי שווה",
+    "good",
+    "best",
+    "the best",
+    "great",
+    "top",
+    "excellent"
+   ]
+  },
+  {
+   "id": "recommended",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "מומלץ",
+    "מומלצת",
+    "מומלצים",
+    "מומלצות",
+    "הכי מומלץ",
+    "הכי מומלצת",
+    "המומלץ",
+    "המומלצים",
+    "המלצה",
+    "המלצות",
+    "המלצה על",
+    "המלצות על",
+    "מה מומלץ",
+    "איזה מומלץ",
+    "recommended",
+    "recommendation",
+    "recommend",
+    "top rated",
+    "best rated"
+   ]
+  },
+  {
+   "id": "quality",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "איכותי",
+    "איכותית",
+    "איכותיים",
+    "איכותיות",
+    "איכות",
+    "באיכות גבוהה",
+    "איכות גבוהה",
+    "אמין",
+    "אמינה",
+    "אמינים",
+    "עמיד",
+    "עמידה",
+    "חזק",
+    "חזקה",
+    "פרימיום",
+    "quality",
+    "high quality",
+    "premium",
+    "reliable",
+    "durable",
+    "powerful"
+   ],
+   "note": "'חזק' ו'מקצועי' מופיעים גם בשמות מוצרים ('מיקסר מקצועי', 'שואב חזק'): קודם לנסות כמילת כותרת רכה, ורק אם אין התאמה — להתייחס כהעדפת איכות."
+  },
+  {
+   "id": "professional",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "מקצועי",
+    "מקצועית",
+    "מקצועיים",
+    "מקצועיות",
+    "professional",
+    "pro grade"
+   ],
+   "note": "מילת כותרת רכה: 'מיקסר מקצועי' הוא שם קטגוריה אצל החנויות."
+  },
+  {
+   "id": "reviews",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "ביקורות",
+    "ביקורת",
+    "חוות דעת",
+    "דירוג",
+    "מדורג",
+    "דירוגים",
+    "סקירה",
+    "סקירות",
+    "reviews",
+    "review",
+    "rating",
+    "ratings"
+   ],
+   "note": "אין אצלנו ביקורות: להציג מוצרים, לא לדרוש את המילה."
+  },
+  {
+   "id": "popular",
+   "action": "prefer_quality",
+   "group": "quality",
+   "forms": [
+    "פופולרי",
+    "פופולרית",
+    "פופולריים",
+    "הכי נמכר",
+    "הנמכר ביותר",
+    "רב מכר",
+    "הכי פופולרי",
+    "טרנדי",
+    "באופנה",
+    "ויראלי",
+    "popular",
+    "best seller",
+    "bestseller",
+    "best selling",
+    "trending",
+    "viral"
+   ],
+   "note": "יש לנו נתון אחד שקרוב לזה: בכמה חנויות המוצר נמכר."
+  },
+  {
+   "id": "new",
+   "action": "prefer_newest",
+   "group": "condition",
+   "forms": [
+    "חדש",
+    "חדשה",
+    "חדשים",
+    "חדשות",
+    "הכי חדש",
+    "הכי חדשה",
+    "החדש",
+    "החדשה",
+    "חדיש",
+    "חדישה",
+    "הדגם החדש",
+    "דגם חדש",
+    "דגם אחרון",
+    "האחרון",
+    "העדכני",
+    "עדכני",
+    "קולקציה חדשה",
+    "new",
+    "newest",
+    "latest",
+    "new model",
+    "new collection"
+   ],
+   "note": "כל המוצרים אצלנו חדשים (לא יד שנייה). 'ניו' בתוך שם מותג (ניו באלאנס) אינו המילה הזו."
+  },
+  {
+   "id": "year",
+   "action": "prefer_newest",
+   "group": "condition",
+   "forms": [
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "דגם 2025",
+    "דגם 2026",
+    "מודל 2026"
+   ],
+   "note": "שנה: מילה רכה. לדרוש רק אם מופיעה בכותרות של הסוג (טלוויזיות, אופניים)."
+  },
+  {
+   "id": "original",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "מקורי",
+    "מקורית",
+    "מקוריים",
+    "מקוריות",
+    "אורגינל",
+    "אורגינלי",
+    "אורגינלית",
+    "אותנטי",
+    "לא חיקוי",
+    "לא זיוף",
+    "original",
+    "genuine",
+    "authentic",
+    "oem"
+   ],
+   "value": "authenticity:original",
+   "note": "באביזרים ('מטען מקורי לאייפון'): להעדיף כותרות עם 'מקורי' / מותג היצרן. באופנה: להעדיף חנויות מורשות; אין לנו עדיין סימון לכך — ראו README 'איפה הנתונים דלים'."
+  },
+  {
+   "id": "official_import",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "יבואן רשמי",
+    "יבוא רשמי",
+    "אחריות יבואן",
+    "אחריות יבואן רשמי",
+    "יבואן",
+    "official importer",
+    "official warranty"
+   ],
+   "value": "import:official",
+   "note": "מופיע בכותרות ('/ יבואן רשמי') אבל לא כשדה. מילה רכה עד שיהיה שדה."
+  },
+  {
+   "id": "parallel_import",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "יבוא מקביל",
+    "ייבוא מקביל",
+    "יבוא אישי",
+    "parallel import"
+   ],
+   "value": "import:parallel"
+  },
+  {
+   "id": "refurbished",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "מחודש",
+    "מחודשת",
+    "מחודשים",
+    "מוחדש",
+    "מוחדשת",
+    "refurbished",
+    "renewed",
+    "refurb"
+   ],
+   "value": "condition:refurbished",
+   "note": "חנויות אייפונים מחזיקות מכשירים מחודשים; לסנן לפי המילה בכותרת."
+  },
+  {
+   "id": "display_item",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "תצוגה",
+    "מוצר תצוגה",
+    "מתצוגה",
+    "עודפי תצוגה",
+    "סוג ב",
+    "פגום",
+    "open box",
+    "b-stock"
+   ],
+   "value": "condition:display"
+  },
+  {
+   "id": "used",
+   "action": "not_a_product_search",
+   "group": "condition",
+   "forms": [
+    "יד שנייה",
+    "יד שניה",
+    "יד 2",
+    "יד2",
+    "משומש",
+    "משומשת",
+    "משומשים",
+    "מיד שנייה",
+    "יד שנייה למכירה",
+    "used",
+    "second hand",
+    "2nd hand",
+    "pre owned"
+   ],
+   "note": "אין אצלנו יד שנייה: לומר זאת, ולהציע את המוצר החדש אם זוהה."
+  },
+  {
+   "id": "in_stock",
+   "action": "filter",
+   "group": "condition",
+   "forms": [
+    "במלאי",
+    "זמין",
+    "זמינה",
+    "זמין במלאי",
+    "מיידי",
+    "אספקה מיידית",
+    "in stock",
+    "available"
+   ],
+   "value": "in_stock:true"
+  },
+  {
+   "id": "how_much",
+   "action": "question",
+   "group": "question",
+   "forms": [
+    "כמה עולה",
+    "כמה עולים",
+    "כמה עולות",
+    "כמה זה עולה",
+    "כמה עולה ה",
+    "כמה כסף",
+    "כמה כסף עולה",
+    "בכמה",
+    "בכמה כסף",
+    "כמה יעלה",
+    "כמה אמור לעלות",
+    "how much",
+    "how much is",
+    "how much does",
+    "how much for"
+   ]
+  },
+  {
+   "id": "what_price",
+   "action": "question",
+   "group": "question",
+   "forms": [
+    "מה המחיר של",
+    "מה המחיר",
+    "מה מחיר",
+    "מחיר",
+    "מחירים",
+    "מחיר של",
+    "מחירי",
+    "מחירון",
+    "המחיר של",
+    "עלות",
+    "עלות של",
+    "מה העלות",
+    "כמה",
+    "price",
+    "prices",
+    "price of",
+    "cost",
+    "cost of",
+    "pricing"
+   ]
+  },
+  {
+   "id": "compare_prices",
+   "action": "ignore",
+   "group": "question",
+   "forms": [
+    "השוואת מחירים",
+    "השוואה",
+    "השוואת",
+    "להשוות",
+    "להשוות מחירים",
+    "השוואת מחיר",
+    "השווה",
+    "compare",
+    "comparison",
+    "price comparison",
+    "compare prices"
+   ],
+   "note": "זה מה שהאתר עושה ממילא."
+  },
+  {
+   "id": "versus",
+   "action": "compare",
+   "group": "question",
+   "forms": [
+    "או",
+    "מול",
+    "לעומת",
+    "נגד",
+    "vs",
+    "versus",
+    "or"
+   ],
+   "note": "רק כשמשני צדי המילה יש מוצר / דגם מזוהה ('אייפון 16 או 17', 'דייסון מול שארק'). 'או' בתוך 'מיקרוגל או תנור' — שני סוגים: להציג את שניהם."
+  },
+  {
+   "id": "which",
+   "action": "prefer_quality",
+   "group": "question",
+   "forms": [
+    "איזה לקנות",
+    "איזו לקנות",
+    "מה לקנות",
+    "איזה כדאי",
+    "מה כדאי",
+    "מה עדיף",
+    "מה הכי טוב",
+    "איזה הכי טוב",
+    "איזה הכי כדאי",
+    "מה ההבדל בין",
+    "כדאי",
+    "כדאי לקנות",
+    "שווה לקנות",
+    "האם שווה",
+    "which",
+    "which one",
+    "what is the best",
+    "should i buy",
+    "worth buying"
+   ]
+  },
+  {
+   "id": "how_to",
+   "action": "not_a_product_search",
+   "group": "question",
+   "forms": [
+    "איך",
+    "איך ל",
+    "כיצד",
+    "למה",
+    "מדוע",
+    "מתי",
+    "מה זה",
+    "מה זאת",
+    "מה ההבדל",
+    "how to",
+    "how do i",
+    "why",
+    "when",
+    "what is"
+   ],
+   "note": "שאלת מידע ('איך מנקים מכונת כביסה'). אם זוהה סוג מוצר — להציג אותו עם שורת הסבר קצרה שאנחנו אתר השוואת מחירים."
+  },
+  {
+   "id": "with",
+   "action": "connector",
+   "group": "connector",
+   "forms": [
+    "עם",
+    "כולל",
+    "הכולל",
+    "שכולל",
+    "בעל",
+    "בעלת",
+    "משולב",
+    "משולבת",
+    "פלוס",
+    "with",
+    "including",
+    "incl",
+    "plus",
+    "w/"
+   ],
+   "value": "with",
+   "note": "המילה שאחריה היא תכונה נדרשת ('מקרר עם קיוסק', 'תנור עם אידוי'), לא אביזר."
+  },
+  {
+   "id": "without",
+   "action": "negation",
+   "group": "connector",
+   "forms": [
+    "בלי",
+    "ללא",
+    "חסר",
+    "נטול",
+    "לא",
+    "without",
+    "no",
+    "w/o",
+    "non",
+    "free"
+   ],
+   "value": "without",
+   "note": "'ללא שמן' הוא חלק משם סוג (סיר טיגון ללא שמן) — קודם לבדוק אם הצירוף כולו הוא שם סוג. 'No Frost' / 'נו פרוסט' הוא תכונה חיובית."
+  },
+  {
+   "id": "for",
+   "action": "connector",
+   "group": "connector",
+   "forms": [
+    "ל",
+    "עבור",
+    "בשביל",
+    "מתאים ל",
+    "תואם",
+    "תואם ל",
+    "המתאים ל",
+    "for",
+    "compatible with",
+    "fits"
+   ],
+   "value": "for",
+   "note": "'X ל-Y' כאשר Y הוא סוג מוצר / קו מוצר ו-X מילת אביזר: מחפשים את האביזר. 'ל' + קהל (לגברים, לילדים) או שימוש (לריצה) הוא סינון, לא אביזר."
+  },
+  {
+   "id": "and",
+   "action": "connector",
+   "group": "connector",
+   "forms": [
+    "ו",
+    "וגם",
+    "and",
+    "&",
+    "\\+"
+   ],
+   "value": "and",
+   "note": "'מכונת כביסה ומייבש' — קודם לבדוק אם הצירוף הוא שם סוג (washer_dryer); אחרת שני סוגים."
+  },
+  {
+   "id": "small",
+   "action": "size_hint",
+   "group": "size",
+   "forms": [
+    "קטן",
+    "קטנה",
+    "קטנים",
+    "קטנות",
+    "קטנטן",
+    "מיני",
+    "קומפקטי",
+    "קומפקטית",
+    "צר",
+    "צרה",
+    "נמוך",
+    "נמוכה",
+    "small",
+    "mini",
+    "compact",
+    "slim",
+    "narrow"
+   ],
+   "value": "small",
+   "note": "'מיני' הוא גם חלק משמות דגמים (iPad mini, מזגן מיני מרכזי): קודם שם סוג / קו מוצר, אחר כך רמז גודל."
+  },
+  {
+   "id": "large",
+   "action": "size_hint",
+   "group": "size",
+   "forms": [
+    "גדול",
+    "גדולה",
+    "גדולים",
+    "גדולות",
+    "ענק",
+    "ענקית",
+    "רחב",
+    "רחבה",
+    "משפחתי",
+    "משפחתית",
+    "זוגי",
+    "זוגית",
+    "large",
+    "big",
+    "huge",
+    "wide",
+    "family",
+    "xl size"
+   ],
+   "value": "large",
+   "note": "'רחב' בנעליים = רוחב (wide), בביגוד = גזרה."
+  },
+  {
+   "id": "portable",
+   "action": "size_hint",
+   "group": "size",
+   "forms": [
+    "נייד",
+    "ניידת",
+    "ניידים",
+    "נישא",
+    "נטען",
+    "אלחוטי",
+    "אלחוטית",
+    "portable",
+    "cordless",
+    "wireless",
+    "rechargeable"
+   ],
+   "value": "portable",
+   "note": "בדרך כלל חלק משם סוג (מזגן נייד, רמקול נייד, מחשב נייד): לבדוק צירוף לפני שמתייחסים כרמז."
+  },
+  {
+   "id": "size_word",
+   "action": "filter",
+   "group": "size",
+   "forms": [
+    "מידה",
+    "מידות",
+    "במידה",
+    "גודל",
+    "size",
+    "sizes",
+    "מספר",
+    "eu",
+    "us",
+    "uk"
+   ],
+   "value": "size",
+   "note": "המספר / האות שאחריה היא מידה. 'מידות גדולות' / 'plus size' / 'אוברסייז' = סינון גזרה."
+  },
+  {
+   "id": "pack",
+   "action": "pack_hint",
+   "group": "size",
+   "forms": [
+    "זוג",
+    "סט",
+    "מארז",
+    "שלישיית",
+    "שלישייה",
+    "רביעיית",
+    "חבילת",
+    "חבילה",
+    "ערכת",
+    "ערכה",
+    "pack",
+    "set",
+    "pair",
+    "bundle",
+    "kit",
+    "2 pack",
+    "3 pack"
+   ]
+  },
+  {
+   "id": "use_running",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לריצה",
+    "ריצה",
+    "לרוץ",
+    "לג'וגינג",
+    "running",
+    "for running",
+    "jogging"
+   ],
+   "value": "running"
+  },
+  {
+   "id": "use_walking",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "להליכה",
+    "הליכה",
+    "ללכת",
+    "walking"
+   ],
+   "value": "walking"
+  },
+  {
+   "id": "use_gym",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לחדר כושר",
+    "לאימון",
+    "לאימונים",
+    "לכושר",
+    "לספורט",
+    "אימון",
+    "כושר",
+    "gym",
+    "training",
+    "workout",
+    "for the gym"
+   ],
+   "value": "training"
+  },
+  {
+   "id": "use_hiking",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לטיולים",
+    "לטיול",
+    "לשטח",
+    "להרים",
+    "לטרק",
+    "טיולים",
+    "hiking",
+    "trekking",
+    "outdoor"
+   ],
+   "value": "hiking"
+  },
+  {
+   "id": "use_football",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לכדורגל",
+    "כדורגל",
+    "לקטרגל",
+    "קטרגל",
+    "football",
+    "soccer",
+    "futsal"
+   ],
+   "value": "football"
+  },
+  {
+   "id": "use_basketball",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לכדורסל",
+    "כדורסל",
+    "basketball"
+   ],
+   "value": "basketball"
+  },
+  {
+   "id": "use_tennis",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לטניס",
+    "טניס",
+    "לפאדל",
+    "פאדל",
+    "tennis",
+    "padel"
+   ],
+   "value": "tennis"
+  },
+  {
+   "id": "use_beach",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לים",
+    "לבריכה",
+    "לחוף",
+    "ים",
+    "בריכה",
+    "beach",
+    "pool",
+    "swimming"
+   ],
+   "value": "beach"
+  },
+  {
+   "id": "use_home",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לבית",
+    "ביתי",
+    "ביתית",
+    "בבית",
+    "home",
+    "for home",
+    "household"
+   ],
+   "value": "home"
+  },
+  {
+   "id": "use_work",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לעבודה",
+    "למשרד",
+    "משרדי",
+    "לסטודנט",
+    "לסטודנטים",
+    "ללימודים",
+    "לבית ספר",
+    "לגן",
+    "office",
+    "for work",
+    "student",
+    "school"
+   ],
+   "value": "work_school"
+  },
+  {
+   "id": "use_event",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לאירוע",
+    "לחתונה",
+    "לערב",
+    "לחג",
+    "למסיבה",
+    "לבר מצווה",
+    "לבת מצווה",
+    "לברית",
+    "אלגנטי",
+    "אלגנטית",
+    "חגיגי",
+    "חגיגית",
+    "event",
+    "wedding",
+    "party",
+    "formal",
+    "elegant"
+   ],
+   "value": "event"
+  },
+  {
+   "id": "use_everyday",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "ליומיום",
+    "יומיומי",
+    "יומיומית",
+    "קז'ואל",
+    "casual",
+    "everyday",
+    "daily"
+   ],
+   "value": "casual"
+  },
+  {
+   "id": "use_car",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לרכב",
+    "לאוטו",
+    "למכונית",
+    "car",
+    "for car"
+   ],
+   "value": "car"
+  },
+  {
+   "id": "use_gaming",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לגיימינג",
+    "גיימינג",
+    "לגיימרים",
+    "למשחקים",
+    "gaming",
+    "for gaming"
+   ],
+   "value": "gaming"
+  },
+  {
+   "id": "season_winter",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לחורף",
+    "חורף",
+    "חורפי",
+    "חורפית",
+    "חם",
+    "חמה",
+    "חמים",
+    "winter",
+    "warm"
+   ],
+   "value": "winter"
+  },
+  {
+   "id": "season_summer",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "לקיץ",
+    "קיץ",
+    "קיצי",
+    "קיצית",
+    "קליל",
+    "summer",
+    "lightweight"
+   ],
+   "value": "summer"
+  },
+  {
+   "id": "comfort",
+   "action": "use_hint",
+   "group": "use",
+   "forms": [
+    "נוח",
+    "נוחה",
+    "נוחים",
+    "נוחות",
+    "קל",
+    "קלה",
+    "שקט",
+    "שקטה",
+    "comfortable",
+    "comfy",
+    "light",
+    "quiet",
+    "silent"
+   ],
+   "value": "comfort",
+   "note": "מילה רכה: 'נעליים נוחות' הוא שם קטגוריה באתרים (נעלי הליכה / נוחות)."
+  },
+  {
+   "id": "women",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "נשים",
+    "לנשים",
+    "אישה",
+    "לאישה",
+    "אשה",
+    "לאשה",
+    "נשי",
+    "נשית",
+    "נשיות",
+    "בנות נוער",
+    "גברת",
+    "women",
+    "womens",
+    "woman",
+    "ladies",
+    "female",
+    "wmns",
+    "for her",
+    "לה",
+    "לאמא",
+    "לסבתא",
+    "לחברה",
+    "לאשתי"
+   ],
+   "value": "gender:women"
+  },
+  {
+   "id": "men",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "גברים",
+    "לגברים",
+    "גבר",
+    "לגבר",
+    "גברי",
+    "גברית",
+    "men",
+    "mens",
+    "man",
+    "male",
+    "for him",
+    "לו",
+    "לאבא",
+    "לסבא",
+    "לבעל",
+    "לבעלי",
+    "לחבר"
+   ],
+   "value": "gender:men"
+  },
+  {
+   "id": "unisex",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "יוניסקס",
+    "לשני המינים",
+    "unisex"
+   ],
+   "value": "gender:unisex"
+  },
+  {
+   "id": "kids",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "ילדים",
+    "לילדים",
+    "ילד",
+    "לילד",
+    "ילדה",
+    "לילדה",
+    "ילדות",
+    "לילדות",
+    "בנים",
+    "בנות",
+    "בן",
+    "לבן שלי",
+    "בת",
+    "לבת",
+    "נוער",
+    "לנוער",
+    "נערים",
+    "נערות",
+    "לנערות",
+    "לנערים",
+    "ג'וניור",
+    "kids",
+    "kid",
+    "children",
+    "child",
+    "boys",
+    "boy",
+    "girls",
+    "girl",
+    "junior",
+    "jr",
+    "youth",
+    "teen",
+    "gs",
+    "ps"
+   ],
+   "value": "age:kids",
+   "note": "'לבן' = צבע (white) הרבה יותר מ'לַבֵּן': לפרש כצבע אלא אם אחריו 'שלי' / גיל. 'בנות' / 'בנים' מוסיפים גם מגדר."
+  },
+  {
+   "id": "baby",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "תינוק",
+    "לתינוק",
+    "תינוקת",
+    "לתינוקת",
+    "תינוקות",
+    "לתינוקות",
+    "פעוט",
+    "פעוטות",
+    "לפעוטות",
+    "בייבי",
+    "ניו בורן",
+    "יילוד",
+    "baby",
+    "babies",
+    "infant",
+    "toddler",
+    "newborn",
+    "td"
+   ],
+   "value": "age:baby"
+  },
+  {
+   "id": "age_years",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "גיל",
+    "לגיל",
+    "שנים",
+    "שנה",
+    "חודשים",
+    "years",
+    "months",
+    "yo"
+   ],
+   "value": "age:number",
+   "note": "'לגיל 6', 'בן 3', '12-18 חודשים' -> מידת ילדים / תינוקות."
+  },
+  {
+   "id": "adults",
+   "action": "filter",
+   "group": "audience",
+   "forms": [
+    "מבוגרים",
+    "למבוגרים",
+    "מבוגר",
+    "adults",
+    "adult"
+   ],
+   "value": "age:adult",
+   "note": "'טלפון למבוגרים' הוא שם סוג (feature_phone) — לבדוק צירוף קודם."
+  },
+  {
+   "id": "colour_black",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "שחור",
+    "שחורה",
+    "שחורים",
+    "שחורות",
+    "black",
+    "blk",
+    "noir",
+    "שחור מט"
+   ],
+   "value": "colour:black"
+  },
+  {
+   "id": "colour_white",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "לבן",
+    "לבנה",
+    "לבנים",
+    "לבנות",
+    "white",
+    "wht",
+    "שמנת",
+    "קרם",
+    "cream",
+    "אופוויט",
+    "off white",
+    "ivory"
+   ],
+   "value": "colour:white"
+  },
+  {
+   "id": "colour_grey",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "אפור",
+    "אפורה",
+    "אפורים",
+    "אפורות",
+    "grey",
+    "gray",
+    "כסף",
+    "כסוף",
+    "כסופה",
+    "silver",
+    "פחם",
+    "charcoal",
+    "אנטרציט",
+    "גרפיט",
+    "graphite",
+    "space gray",
+    "טיטניום",
+    "titanium"
+   ],
+   "value": "colour:grey"
+  },
+  {
+   "id": "colour_blue",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "כחול",
+    "כחולה",
+    "כחולים",
+    "כחולות",
+    "blue",
+    "נייבי",
+    "navy",
+    "תכלת",
+    "טורקיז",
+    "turquoise",
+    "רויאל",
+    "כחול כהה",
+    "כחול בהיר"
+   ],
+   "value": "colour:blue"
+  },
+  {
+   "id": "colour_red",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "אדום",
+    "אדומה",
+    "אדומים",
+    "אדומות",
+    "red",
+    "בורדו",
+    "burgundy",
+    "יין"
+   ],
+   "value": "colour:red"
+  },
+  {
+   "id": "colour_green",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "ירוק",
+    "ירוקה",
+    "ירוקים",
+    "ירוקות",
+    "green",
+    "זית",
+    "olive",
+    "חאקי",
+    "khaki",
+    "מנטה",
+    "mint"
+   ],
+   "value": "colour:green"
+  },
+  {
+   "id": "colour_yellow",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "צהוב",
+    "צהובה",
+    "צהובים",
+    "צהובות",
+    "yellow",
+    "חרדל",
+    "mustard"
+   ],
+   "value": "colour:yellow"
+  },
+  {
+   "id": "colour_orange",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "כתום",
+    "כתומה",
+    "כתומים",
+    "כתומות",
+    "orange",
+    "קורל",
+    "coral",
+    "אפרסק"
+   ],
+   "value": "colour:orange"
+  },
+  {
+   "id": "colour_pink",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "ורוד",
+    "ורודה",
+    "ורודים",
+    "ורודות",
+    "pink",
+    "פוקסיה",
+    "fuchsia",
+    "פודרה",
+    "rose"
+   ],
+   "value": "colour:pink"
+  },
+  {
+   "id": "colour_purple",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "סגול",
+    "סגולה",
+    "סגולים",
+    "סגולות",
+    "purple",
+    "לילך",
+    "lilac",
+    "לבנדר"
+   ],
+   "value": "colour:purple"
+  },
+  {
+   "id": "colour_brown",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "חום",
+    "חומה",
+    "חומים",
+    "חומות",
+    "brown",
+    "קאמל",
+    "camel",
+    "שוקולד",
+    "מוקה",
+    "קוניאק",
+    "tan"
+   ],
+   "value": "colour:brown"
+  },
+  {
+   "id": "colour_beige",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "בז'",
+    "beige",
+    "חול",
+    "sand",
+    "ניוד",
+    "nude",
+    "אבן",
+    "taupe"
+   ],
+   "value": "colour:beige"
+  },
+  {
+   "id": "colour_gold",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "זהב",
+    "מוזהב",
+    "מוזהבת",
+    "gold",
+    "rose gold",
+    "רוז גולד",
+    "שמפניה",
+    "champagne"
+   ],
+   "value": "colour:gold"
+  },
+  {
+   "id": "colour_multi",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "צבעוני",
+    "צבעונית",
+    "צבעוניים",
+    "מולטי",
+    "multicolor",
+    "multi",
+    "בצבעים"
+   ],
+   "value": "colour:multi"
+  },
+  {
+   "id": "colour_stainless",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "נירוסטה",
+    "נירוסטא",
+    "אינוקס",
+    "inox",
+    "stainless",
+    "stainless steel",
+    "נירוסטה מושחרת",
+    "black inox"
+   ],
+   "value": "colour:stainless",
+   "note": "גימור של מוצרי חשמל (מקרר נירוסטה). לא צבע של בגד."
+  },
+  {
+   "id": "colour_glass",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "זכוכית שחורה",
+    "זכוכית לבנה",
+    "זכוכית",
+    "מראה",
+    "glass",
+    "mirror"
+   ],
+   "value": "colour:glass",
+   "note": "גימור של מוצרי חשמל (מקרר זכוכית שחורה, כיריים זכוכית). 'כיסוי זכוכית' / 'מגן זכוכית' הם אביזר — לבדוק צירוף קודם."
+  },
+  {
+   "id": "colour_transparent",
+   "action": "filter",
+   "group": "colour",
+   "forms": [
+    "שקוף",
+    "שקופה",
+    "clear",
+    "transparent"
+   ],
+   "value": "colour:transparent"
+  },
+  {
+   "id": "colour_word",
+   "action": "ignore",
+   "group": "colour",
+   "forms": [
+    "צבע",
+    "בצבע",
+    "צבעים",
+    "גוון",
+    "colour",
+    "color",
+    "in color"
+   ],
+   "note": "המילה שאחריה היא הצבע."
+  },
+  {
+   "id": "delivery",
+   "action": "service_filter",
+   "group": "service",
+   "forms": [
+    "משלוח",
+    "משלוחים",
+    "משלוח חינם",
+    "משלוח מהיר",
+    "משלוח עד הבית",
+    "עם משלוח",
+    "כולל משלוח",
+    "משלוח היום",
+    "הובלה",
+    "כולל הובלה",
+    "שילוח",
+    "delivery",
+    "free delivery",
+    "free shipping",
+    "shipping",
+    "express"
+   ],
+   "value": "delivery"
+  },
+  {
+   "id": "pickup",
+   "action": "service_filter",
+   "group": "service",
+   "forms": [
+    "איסוף עצמי",
+    "איסוף",
+    "איסוף מהחנות",
+    "נקודת איסוף",
+    "pickup",
+    "pick up",
+    "collect"
+   ],
+   "value": "pickup"
+  },
+  {
+   "id": "installation",
+   "action": "service_filter",
+   "group": "service",
+   "forms": [
+    "התקנה",
+    "כולל התקנה",
+    "עם התקנה",
+    "התקנה חינם",
+    "מתקין",
+    "installation",
+    "install",
+    "installed"
+   ],
+   "value": "installation",
+   "note": "'ללא התקנה' במזגנים = portable_ac."
+  },
+  {
+   "id": "payments",
+   "action": "service_filter",
+   "group": "service",
+   "forms": [
+    "תשלומים",
+    "בתשלומים",
+    "ללא ריבית",
+    "תשלומים ללא ריבית",
+    "10 תשלומים",
+    "12 תשלומים",
+    "36 תשלומים",
+    "קרדיט",
+    "installments",
+    "payments",
+    "interest free"
+   ],
+   "value": "instalments"
+  },
+  {
+   "id": "warranty",
+   "action": "service_filter",
+   "group": "service",
+   "forms": [
+    "אחריות",
+    "עם אחריות",
+    "אחריות לשנה",
+    "שנתיים אחריות",
+    "3 שנות אחריות",
+    "אחריות מורחבת",
+    "warranty",
+    "guarantee"
+   ],
+   "value": "warranty"
+  },
+  {
+   "id": "location",
+   "action": "ignore",
+   "group": "service",
+   "forms": [
+    "בתל אביב",
+    "תל אביב",
+    "בירושלים",
+    "ירושלים",
+    "בחיפה",
+    "חיפה",
+    "בבאר שבע",
+    "באר שבע",
+    "בראשון לציון",
+    "בפתח תקווה",
+    "בנתניה",
+    "באשדוד",
+    "באילת",
+    "במרכז",
+    "בצפון",
+    "בדרום",
+    "בשרון",
+    "קרוב אליי",
+    "קרוב אלי",
+    "בסביבה",
+    "באזור",
+    "באזור שלי",
+    "סניף",
+    "סניפים",
+    "near me",
+    "nearby",
+    "tel aviv",
+    "jerusalem",
+    "haifa"
+   ],
+   "note": "האתר מקוון בלבד; אין סינון לפי עיר. 'אילת' מרמז על קנייה בלי מע\"מ — לא נתמך."
+  },
+  {
+   "id": "coupon",
+   "action": "sort_cheapest",
+   "group": "service",
+   "forms": [
+    "קופון",
+    "קוד קופון",
+    "קוד הנחה",
+    "שובר",
+    "קופונים",
+    "coupon",
+    "promo code",
+    "voucher"
+   ],
+   "note": "אין לנו קופונים; למיין לפי מחיר."
+  },
+  {
+   "id": "repair",
+   "action": "not_a_product_search",
+   "group": "service_intent",
+   "forms": [
+    "תיקון",
+    "תיקון של",
+    "לתקן",
+    "טכנאי",
+    "מעבדה",
+    "מעבדת תיקונים",
+    "שירות תיקונים",
+    "שירות לקוחות",
+    "מוקד שירות",
+    "החלפת מסך",
+    "החלפת סוללה",
+    "repair",
+    "fix",
+    "technician",
+    "service center"
+   ],
+   "note": "'החלפת מסך לאייפון' הוא שירות, לא מוצר (ראו QA: 'החלפת מיקרופון Galaxy S24' הוצג כמוצר)."
+  },
+  {
+   "id": "parts",
+   "action": "connector",
+   "group": "service_intent",
+   "forms": [
+    "חלקי חילוף",
+    "חלק חילוף",
+    "חלפים",
+    "חלקים ל",
+    "spare parts",
+    "replacement parts",
+    "parts for"
+   ],
+   "value": "for",
+   "note": "כמו 'ל': מחפשים אביזר / חלק של הסוג שאחריו."
+  },
+  {
+   "id": "rent",
+   "action": "not_a_product_search",
+   "group": "service_intent",
+   "forms": [
+    "השכרה",
+    "להשכרה",
+    "השכרת",
+    "לשכור",
+    "ליסינג",
+    "rent",
+    "rental",
+    "lease"
+   ]
+  },
+  {
+   "id": "manual",
+   "action": "not_a_product_search",
+   "group": "service_intent",
+   "forms": [
+    "הוראות הפעלה",
+    "חוברת הפעלה",
+    "מדריך",
+    "מדריך למשתמש",
+    "הוראות",
+    "מפרט",
+    "מפרט טכני",
+    "מידות של",
+    "תקלה",
+    "תקלות",
+    "קוד תקלה",
+    "שגיאה",
+    "לא עובד",
+    "לא נדלק",
+    "manual",
+    "user manual",
+    "instructions",
+    "specs",
+    "error code",
+    "not working"
+   ]
+  },
+  {
+   "id": "sell",
+   "action": "not_a_product_search",
+   "group": "service_intent",
+   "forms": [
+    "למכירה",
+    "מוכר",
+    "למכור",
+    "מכירה",
+    "טרייד אין",
+    "trade in",
+    "for sale",
+    "sell"
+   ],
+   "note": "'למכירה' לעתים פשוט 'אני רוצה לקנות': אם זוהה מוצר — להציג אותו."
+  },
+  {
+   "id": "other_sites",
+   "action": "store_name",
+   "group": "store",
+   "forms": [
+    "זאפ",
+    "zap",
+    "קספ",
+    "ksp",
+    "קיי אס פי",
+    "איביי",
+    "ebay",
+    "עלי אקספרס",
+    "עליאקספרס",
+    "אלי אקספרס",
+    "aliexpress",
+    "אמזון",
+    "amazon",
+    "טמו",
+    "temu",
+    "וואלה שופס",
+    "וואלה שופ",
+    "אייבורי",
+    "מחסני חשמל",
+    "שקם אלקטריק",
+    "טרקלין חשמל",
+    "א.ל.מ",
+    "אלם",
+    "המשביר",
+    "סופר פארם",
+    "עזריאלי"
+   ],
+   "value": "external",
+   "note": "חנות שאינה אצלנו: להסיר את השם ולחפש את המוצר. הרשימה של החנויות שכן אצלנו נמצאת ב-our_stores (נבנתה מהקטלוג)."
+  }
+ ],
+ "our_stores": [
+  {
+   "key": "bestelectric",
+   "name": "בסט אלקטריק"
+  },
+  {
+   "key": "brimag",
+   "name": "ברימאג"
+  },
+  {
+   "key": "bug",
+   "name": "באג"
+  },
+  {
+   "key": "citydeal",
+   "name": "סיטי דיל"
+  },
+  {
+   "key": "dynamica",
+   "name": "דינמיקה"
+  },
+  {
+   "key": "eurosport",
+   "name": "יורוספורט"
+  },
+  {
+   "key": "firstprice",
+   "name": "פירסט פרייס"
+  },
+  {
+   "key": "footlocker",
+   "name": "פוט לוקר"
+  },
+  {
+   "key": "fujicom",
+   "name": "פוג'יקום"
+  },
+  {
+   "key": "homecenter",
+   "name": "הום סנטר"
+  },
+  {
+   "key": "icell",
+   "name": "iCell"
+  },
+  {
+   "key": "idigital",
+   "name": "איידיגיטל iDigital"
+  },
+  {
+   "key": "iplace",
+   "name": "iPlace"
+  },
+  {
+   "key": "kerenby",
+   "name": "חשמל הקרן"
+  },
+  {
+   "key": "lastprice",
+   "name": "לאסט פרייס"
+  },
+  {
+   "key": "leejeans",
+   "name": "Lee"
+  },
+  {
+   "key": "levelectric",
+   "name": "לב החשמל"
+  },
+  {
+   "key": "mallshoes",
+   "name": "MallShoes קניון המותגים"
+  },
+  {
+   "key": "miele",
+   "name": "Miele"
+  },
+  {
+   "key": "newstar",
+   "name": "ניו סטאר"
+  },
+  {
+   "key": "orangeclub",
+   "name": "OrangeClub"
+  },
+  {
+   "key": "petcom",
+   "name": "פטקום אלקטריק אילת"
+  },
+  {
+   "key": "posh",
+   "name": "POSH"
+  },
+  {
+   "key": "ricco",
+   "name": "Ricco מותגים"
+  },
+  {
+   "key": "shoesonline",
+   "name": "Shoesonline"
+  },
+  {
+   "key": "shukhashmal",
+   "name": "שוק החשמל"
+  },
+  {
+   "key": "sneakersonline",
+   "name": "Sneakers Online"
+  },
+  {
+   "key": "stor75",
+   "name": "STOR75"
+  },
+  {
+   "key": "tadiran",
+   "name": "תדיראן"
+  },
+  {
+   "key": "topdeal",
+   "name": "טופדיל"
+  },
+  {
+   "key": "vans",
+   "name": "ואנס"
+  },
+  {
+   "key": "yaridbeitar",
+   "name": "יריד ביתר"
+  }
+ ]
+}

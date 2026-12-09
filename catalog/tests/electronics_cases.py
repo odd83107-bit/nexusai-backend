@@ -88,6 +88,15 @@ CASES: list[tuple[str, dict]] = [
     ("שיאומי 14T", {"top": 3, "any": ["14t"]}), ("זיכרון RAM 16GB DDR5", {"top": 3, "any": ["ddr5"]}),
     ("מחשב נייד HP 14", {"top": 3, "any": ["hp"]}),
     ("אייפון 16", {"top": 4, "none": ["החלפת", "תיקון"]}), ("גלקסי S24", {"top": 3, "none": ["החלפת", "תיקון"]}),
+    # ── with catalog/taxonomy: lines and accessory words per product type, query words that are not products ──
+    ("airtag", {"top": 3, "any": ["airtag", "אייר טאג"], "none": ["loop", "holder", "מחזיק"], "min": 5}),
+    ("samsung galaxy", {"top": 5, "any": ["galaxy"], "none": ["כיסוי", "מגן"]}),
+    ("אני מחפש מקרר זול", {"top": 5, "any": ["מקרר"], "min": 10}),
+    ("כמה עולה אייפון 16", {"top": 3, "any": ["iphone 16", "אייפון 16"], "none": ["כיסוי", "מגן"], "min": 5}),
+    ("איפה קונים מכונת כביסה", {"top": 5, "any": ["מכונת כביסה"], "min": 10}),
+    ("מקרר עד 2000", {"top": 5, "any": ["מקרר"], "min": 5, "max_price": 2000}),
+    ("טלוויזיה מעל 5000 שקל", {"top": 5, "any": ["טלוויזיה"], "min": 5, "min_price": 5000}),
+    ("טלוויזיה עד 65 אינץ", {"top": 3, "any": ["65"], "min": 5}),                 # a size, not a price ceiling
     ("מקפיא 9 מגירות", {"top": 5, "any": ["9 מגירות"], "min": 0}),
 ]
 
@@ -114,6 +123,7 @@ def main(argv: list[str]) -> int:
                 print(f"        expected nothing (not in stock), got {len(results)}: {results[0]['title'][:60]}")
             continue
         wrong += [f"{h['title'][:60]} costs {h['price']}" for h in results if want.get("max_price") and h["price"] > want["max_price"]]
+        wrong += [f"{h['title'][:60]} costs {h['price']}" for h in results if want.get("min_price") and h["total"] < want["min_price"]]
         if len(results) < want.get("min", 1):
             wrong.append(f"{len(results)} results, expected at least {want.get('min', 1)}")
         for n, h in enumerate(results[:want["top"]], 1):

@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v28-no-repair-services"
+BUILD_TAG = "2026-12-09-v29-type-map"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -375,6 +375,7 @@ class SearchStatusResponse(BaseModel):
     status: str
     results: list[ProductResponse] | None = None
     error: str | None = None
+    message: str | None = None      # a plain sentence for the shopper when there is nothing to show
 
 
 class DetailsResponse(ProductResponse):
@@ -696,7 +697,13 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
     if not LEGACY_SEARCH:      # the old web-search path is switched off, not removed: LEGACY_SEARCH=1 brings it back
         _log_search(request.query, "none", started, 0)
         print(f"[Search] method=None query='{request.query}' results=0 (not in catalogue)", flush=True)
-        search_tasks[task_id] = {"status": "completed", "results": [], "error": None}
+        missing = None
+        try:
+            missing = catalog_index.known_type_not_stocked(request.query, vertical="electronics")
+        except Exception as exc:
+            print(f"[Search] known_type_not_stocked failed: {exc}", flush=True)
+        note = f"אין לנו כרגע {missing}" if missing else None
+        search_tasks[task_id] = {"status": "completed", "results": [], "error": None, "message": note}
         return SearchTaskResponse(task_id=task_id, status="completed")
     cache_key = _search_cache_key(request.query, min(request.limit, FAST_SEARCH_LIMIT_PER_SITE))
     cached_results = _read_cached_search(cache_key)
@@ -727,6 +734,7 @@ async def amazon_search_status(task_id: str) -> SearchStatusResponse:
         status=task["status"],
         results=task["results"],
         error=task["error"],
+        message=task.get("message"),
     )
 
 

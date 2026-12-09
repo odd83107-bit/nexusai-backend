@@ -20,7 +20,7 @@ import zlib
 from array import array
 from bisect import bisect_left
 
-from . import affiliates, apparel, shipping
+from . import affiliates, apparel, shipping, taxo
 from .models import APPAREL_VERTICALS, Product, clean_text
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
@@ -95,7 +95,7 @@ _FOR = frozenset(("for", "ל", "עבור", "תואם", "compatible"))           
 _UNSURE_PRICE_SHARE = 0.35
 _SPEC_WORDS = frozenset("wi fi wifi bluetooth בלוטוס lte אלחוטי אלחוטית חכם חכמה".split())   # a title may omit them
 # A broad word also matches its special-purpose kinds. Unless asked for, they come after the ordinary ones.
-_SPECIAL_KINDS = {"מקרר": ("משרדי", "מיני", "לרכב", "יין", "צידנית", "קמפינג", "נייד", "ויטרינה", "מסחרי", "תעשייתי", "דלפקי"),
+_SPECIAL_KINDS = {"מקרר": ("משרדי", "מיני", "לרכב", "יין", "יינות", "צידנית", "קמפינג", "נייד", "ויטרינה", "מסחרי", "תעשייתי", "דלפקי"),
                   "תנור": ("פיצה", "פיצות", "חימום", "טוסטר")}
 # Words about price and quality: never required in a title. The answer is ordered cheapest first anyway.
 _FILLERS = frozenset((
@@ -134,6 +134,61 @@ def _same_ending(hebrew: str, latin: str) -> bool:
     open_he = hebrew[-1] in "אהויע"
     open_la = latin[-1] in "aeiouy"
     return open_he == open_la or (latin[-1] == "e" and not open_he)        # a silent e: "bose", "apple", "google"
+
+
+def _join_taxonomy() -> None:
+    """Brand lines, their accessory words and the non-product query words of `catalog/taxonomy/`, added to the short
+    built-in lists above. Without the taxonomy files the built-in lists stand alone."""
+    global _FILLERS
+    for key, line in taxo.LINES.items():
+        if "electronics" not in line["verticals"]:
+            continue
+        # a one-word name must be distinctive: four letters, or letters with a digit ("ps5", "xm5")
+        forms = tuple(f for f in line["forms"] if " " in f or (len(f) >= 4 and not f.isdigit())
+                      or (any(c.isdigit() for c in f) and any(c.isalpha() for c in f)))
+        if not forms:
+            continue
+        name = next((own for own, known in _LINES.items() if set(known) & set(forms)), key)
+        _LINES[name] = tuple(dict.fromkeys((*_LINES.get(name, ()), *forms)))
+        _LINE_WORDS[name] = _LINE_WORDS.get(name, _ACCESSORY_WORDS) | taxo.accessory_words(key)
+        if line["needs_brand"]:
+            _LINE_BRAND[name] = line["brand_names"]
+        # spellings of the line that sound the same are one word: "גלקסי", "גאלקסי", "galaxy"
+        by_sound: dict[str, list[str]] = {}
+        for f in forms:
+            if " " not in f and f.isalpha():
+                by_sound.setdefault(_latin_key(f) if f.isascii() else _hebrew_key(f), []).append(f)
+        for same in by_sound.values():
+            group = tuple(dict.fromkeys(w for f in same for w in _ALIASES.get(f, (f,))))
+            if len(group) > 1:
+                for w in group:
+                    _ALIASES[w] = group
+    for line, forms in _LINES.items():
+        _LINE_WORDS.setdefault(line, _ACCESSORY_WORDS)
+        for form in forms:
+            _LINE_OF.setdefault(form, line)
+    _FILLERS = _FILLERS | (taxo.IGNORED_WORDS - set(_ALIASES) - set(_LINE_OF) - set(_UNIT_ALIASES))
+
+
+_LINE_WORDS: dict[str, frozenset] = {}                  # line -> the words that mark an accessory of it
+_LINE_BRAND: dict[str, tuple] = {}                      # line whose name is an ordinary word -> its brand's names
+_join_taxonomy()
+_LINE_STARTS = frozenset(form.split(" ")[0] for form in _LINE_OF)
+
+
+def _lines_in(words: list[str], strict: bool = False, every: bool = False) -> list[tuple[int, str]]:
+    """(position, line) of every brand line named in a word list, two-word names included. `strict`: a line whose
+    name is an ordinary word counts only next to its brand. `every`: "galaxy tab" is reported as Galaxy Tab and as Galaxy."""
+    found = []
+    for i, w in enumerate(words):
+        if w in _LINE_STARTS or (w[:1] == "ל" and w[1:] in _LINE_STARTS):
+            bare = w if w in _LINE_STARTS else w[1:]
+            two = _LINE_OF.get(bare + " " + words[i + 1]) if i + 1 < len(words) else None
+            one = _LINE_OF.get(bare)
+            for line in ((two, one) if every else (two or one,)):
+                if line and (i, line) not in found                         and not (strict and line in _LINE_BRAND and not any(b in words for b in _LINE_BRAND[line])):
+                    found.append((i, line))
+    return found
 
 
 # Letters that sound alike: a slip in the first letter ("קביסה") hides the word from the same-letter search.
@@ -437,17 +492,16 @@ class _Builder:
         for w in {w[:-2] for w in seen if len(w) > 4 and w.endswith(_PLURALS)} - seen:
             _add(self.stems_p, w, n)                 # a plural's stem, where the title lacks the singular itself
         facts: set[str] = set()
-        accessory_at = -1
         for i, w in enumerate(words):
             if w in _FOR and i + 1 < len(words):
                 facts.add(_FACET + "f:" + words[i + 1])                  # "for iphone": made for it, not it
-            if accessory_at < 0 and w in _ACCESSORY_WORDS and not (i and words[i - 1] in _NOT_AN_ACCESSORY_AFTER):
-                accessory_at = i
-        if accessory_at >= 0:
-            for i, w in enumerate(words):
-                line = _LINE_OF.get(w) or (_LINE_OF.get(w[1:]) if w[:1] == "ל" else None)
-                if line:
-                    facts.add(_FACET + ("a:" if accessory_at < i else "u:") + line)
+        named = not seen.isdisjoint(_LINE_STARTS) or any(w[:1] == "ל" and w[1:] in _LINE_STARTS for w in seen)
+        for at, line in _lines_in(words, every=True) if named else ():
+            marks = _LINE_WORDS[line]
+            accessory_at = next((i for i, w in enumerate(words)
+                                 if w in marks and not (i and words[i - 1] in _NOT_AN_ACCESSORY_AFTER)), -1)
+            if accessory_at >= 0:
+                facts.add(_FACET + ("a:" if accessory_at < at else "u:") + line)
         if category and any(c.isdigit() for c in category):
             for part in category.split(" > "):                           # a part number kept only there: "MFHP4ZM/A"
                 if 6 <= len(part) <= 24 and " " not in part and part.isascii() and any(c.isdigit() for c in part)                         and any(c.isalpha() for c in part):
@@ -789,7 +843,7 @@ def _main_words(ix: _Index, head: str | None, aliases: dict = _ALIASES) -> set[i
 
 
 def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-           vertical: str | None, wide: bool, cap: float | None = None, also: dict | None = None) -> list[int]:
+           vertical: str | None, wide: bool, cap: tuple | None = None, also: dict | None = None) -> list[int]:
     """Rows that satisfy the whole query, ordered as results: the product itself before accessories, then by price."""
     needs: list[list[tuple[array, int, int]]] = []       # each entry: row lists of which a product must be in one
     for w in words:
@@ -809,7 +863,8 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     found = _rows_in_all(ix, needs, vertical)
     if cap is not None:
         total = ix.total
-        found = [r for r in found if total[r] <= cap]
+        low, high = cap
+        found = [r for r in found if low <= total[r] <= high]
     hits = _Hits()
     if not found:
         return hits
@@ -817,9 +872,11 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     price = ix.price.__getitem__
     head = words[0] if words else None
     # "כיסוי לאייפון", "מדף למקרר": the shopper asks for the accessory itself
-    wants_accessory = any(w in _ACCESSORY_WORDS or (len(w) >= 4 and w[0] == "ל" and (w[1:] in _LINE_OF or w[1:] in ix.vocab))
+    named = _lines_in(words, strict=True)
+    line = named[0][1] if named else None
+    marks = _LINE_WORDS.get(line, _ACCESSORY_WORDS) if line else _ACCESSORY_WORDS
+    wants_accessory = any(w in marks or (len(w) >= 4 and w[0] == "ל" and (w[1:] in _LINE_STARTS or w[1:] in ix.vocab))
                           for w in words)
-    line = next((_LINE_OF[w] for w in words if w in _LINE_OF), None)
 
     def made_for(forms) -> set[int]:
         """Rows whose title says they are *for* the product: "לאייפון", "for iPhone", "ל-iPhone"."""
@@ -911,6 +968,8 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
     """Catalogue words close to one it has never seen ("כביסא" -> "כביסה"); empty when the word is known."""
     if word in ix.vocab or word in aliases or len(word) < 4 or any(c.isdigit() for c in word):
         return []
+    if word in taxo.BRAND_WORDS:                         # a brand we do not stock is not a typo: "נייקי" is not "נייבי"
+        return []
     # Only words of a similar length can pass the 0.74 cutoff; difflib itself applies the same test first.
     pool = [w for size, bucket in ix.vocab_by_letter.get(word[0], {}).items()
             if 2.0 * min(size, len(word)) / (size + len(word)) >= _SPELLING_CUTOFF for w in bucket]
@@ -924,6 +983,26 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
 
 
 _SPELLING_CUTOFF = 0.74
+
+
+def _price_limits(query: str) -> tuple[str, tuple[float, float] | None]:
+    """("the query without its price words", (lowest, highest) or None). "עד 1000 שקל", "מעל 500 ₪", "עד 2000".
+    A number followed by a unit is a size, not a price ("עד 65 אינץ"); without a currency word it must be 100 or more."""
+    low, high = 0.0, float("inf")
+    for pattern, is_max in ((taxo.PRICE_MAX, True), (taxo.PRICE_MIN, False)):
+        m = pattern.search(query)
+        if not m:
+            continue
+        value = float(m.group(1).replace(",", ""))
+        after = _words(query[m.end():])[:1]
+        if (after and after[0] in _UNIT_ALIASES) or (not m.group(2) and value < 100):
+            continue
+        if is_max:
+            high = value
+        else:
+            low = value
+        query = (query[:m.start()] + " " + query[m.end():]).strip()
+    return query, ((low, high) if (low, high) != (0.0, float("inf")) else None)
 
 
 class _Stale(Exception):
@@ -952,11 +1031,11 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
       type means fashion and sports; with neither sign, the catalogue with more products *named* by the first word;
     - if neither has: the same signs pick whose spelling repair is tried first, and the other is tried after it.
     """
-    cap = None
-    ceiling = _PRICE_CAP.search(query)
-    if ceiling:
-        cap = float(ceiling.group(1).replace(",", ""))
-        query = (query[:ceiling.start()] + " " + query[ceiling.end():]).strip()
+    query, cap = _price_limits(query)
+    if taxo.IGNORED_PHRASES is not None:                 # "אני מחפש", "כמה עולה", "איפה קונים": not product words
+        bare = taxo.IGNORED_PHRASES.sub(" ", _norm(query))
+        if re.search(r"[a-zא-ת0-9]", bare):
+            query = bare
     rewritten = query
     for phrase, short in _QUERY_REWRITES:
         rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
@@ -970,7 +1049,8 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             tail.add(float(token))
         except ValueError:
             pass
-    wanted = [w for w in words if w not in _FILLERS]     # "זולה", "מומלץ", "במבצע" steer nothing and are never required
+    named = {i for at, _ in _lines_in(words) for i in (at, at + 1)}        # "galaxy s": a line's name is never a filler
+    wanted = [w for i, w in enumerate(words) if w not in _FILLERS or i in named]   # "זולה", "מומלץ": never required
     if wanted or plain_numbers or measures:
         words = wanted
     asks = bool(words or plain_numbers or measures)
@@ -989,8 +1069,12 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         electronics = cat.electronics
         return _understand(clothes, query, lambda w: w in clothes.vocab or clothes.words.find(w) >= 0
                            or w in electronics.vocab or w in _ALIASES or electronics.words.find(w) >= 0)
+    kind = taxo.TYPES.get(taxo.type_of(query) or "", {}).get("vertical")
+    only = None if not kind else "apparel" if kind in APPAREL_VERTICALS else "electronics"
     if vertical or not cat.electronics.n:
         choice = "apparel"
+    elif only:                                           # the type's own catalogue answers, and the other never does:
+        choice = only                                    # a dress is not searched among appliances, nor a fridge among shirts
     else:
         e_hits = _match(cat.electronics, words, plain_numbers, measures, None, wide=False) if asks else []
         a_hits = _match_apparel(clothes, asked, None)[0] if wears else []
@@ -1011,7 +1095,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             choice = "apparel" if named_a > named_e else "electronics"
         else:
             choice = "electronics"
-    for which in ((choice, "apparel") if choice == "electronics" else (choice, "electronics")):
+    for which in ((choice,) if only and not vertical else (choice, "apparel") if choice == "electronics" else (choice, "electronics")):
         if which == "electronics" and asks and not vertical:
             hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail)
             if hits:
@@ -1023,6 +1107,15 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     return []
 
 
+def known_type_not_stocked(query: str, vertical: str | None = None) -> str | None:
+    """The Hebrew name of the product type a query asks for, when the catalogue knows the type but has nothing to
+    show for this query — so the page can say "אין לנו כרגע לוח אם" instead of an empty list. None otherwise."""
+    kind = taxo.type_of(_price_limits(query)[0])
+    if not kind or search(query, 1, vertical):
+        return None
+    return taxo.TYPES[kind]["name_he"] or None
+
+
 def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
     """How many of the hits have a title that starts with the query's first word."""
     first = ix.first
@@ -1030,7 +1123,7 @@ def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
 
 
 def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-          vertical: str | None, cap: float | None = None, tail: set | None = None) -> tuple[list[int], list[str]]:
+          vertical: str | None, cap: tuple | None = None, tail: set | None = None) -> tuple[list[int], list[str]]:
     """Electronics, each step only if the one before found nothing: the query as typed; Hebrew words read as the
     Latin words they sound like; one misspelled word repaired; a wider size range; and last, the query with the
     words a title may simply not state left out. Returns the rows and the query words as finally used."""
@@ -1067,7 +1160,7 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
 
 
 def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-                 vertical: str | None, cap: float | None = None) -> tuple[list[int], list[str]]:
+                 vertical: str | None, cap: tuple | None = None) -> tuple[list[int], list[str]]:
     hits = _match(ix, words, plain_numbers, measures, vertical, False, cap)
     if not hits and words:                               # "לוגיטק", "גלאקסי", "גופרו": written in Hebrew, sold in Latin
         also = {}
