@@ -6,6 +6,7 @@ database file. The scheduled crawl pulls it in with this command before publishi
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -18,6 +19,8 @@ from .stores import STORES_BY_VERTICAL
 
 MAX_AGE_HOURS = 36
 MIN_SHARE_OF_PREVIOUS = 0.6
+# a title that states a monthly payment ("ב 199₪ בחודש ל 36 חודשים") carries the instalment as its price, not the product's price
+_MONTHLY = re.compile(r"(?:₪|ש\"?ח)\s*(?:ב|ל)חודש|(?:ב|ל)חודש\s+ל\s*-?\s*\d+\s+חודשים|ל\s*-?\s*\d+\s+חודשים\s+בהוראת\s+קבע")
 
 
 def merge(source: str) -> int:
@@ -44,9 +47,15 @@ def merge(source: str) -> int:
         if store not in active:
             continue
         rows = [dict(r) for r in src.execute("SELECT * FROM products WHERE store = ?", (store,))]
+        if not rows:
+            continue
         age_hours = (time.time() - max(r["updated_at"] for r in rows)) / 3600
         previous = index.count(store)
-        if age_hours > MAX_AGE_HOURS or len(rows) < previous * MIN_SHARE_OF_PREVIOUS:
+        full = len(rows)
+        rows = [r for r in rows if not _MONTHLY.search(r["title"] or "")]
+        if len(rows) < full:
+            print(f"[merge] {store}: dropped {full - len(rows)} monthly-payment rows", flush=True)
+        if age_hours > MAX_AGE_HOURS or full < previous * MIN_SHARE_OF_PREVIOUS:
             print(f"[merge] {store}: KEPT OLD ({len(rows)} rows, {age_hours:.0f}h old, {previous} stored)", flush=True)
             continue
         dst = sqlite3.connect(index.DB_PATH)
