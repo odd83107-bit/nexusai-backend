@@ -14,7 +14,7 @@ from typing import AsyncIterator
 
 import httpx
 
-from ..models import Product, clean_text
+from ..models import APPAREL_VERTICALS, Product, apparel_attrs, clean_text
 
 AGENT_PROFILE = "https://nexusai-backend-osr6.onrender.com/ucp/agent-profile.json"
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
@@ -81,6 +81,13 @@ class UcpStore:
                     media = [m.get("url") for m in it.get("media") or [] if m.get("type") == "image" and m.get("url")]
                     tags = [clean_text(t) for t in it.get("tags") or []]
                     description = clean_text(re.sub(r"<[^>]+>", " ", (it.get("description") or {}).get("html") or ""))
+                    if self.vertical in APPAREL_VERTICALS:      # electronics rows stay exactly as they were
+                        yield Product(
+                            store=self.KEY, store_name=self.NAME, sku=pid, title=title, price=min(amounts) / 100,
+                            url=it["url"], image=media[0] if media else None, brand="", category=" > ".join(tags[:4]),
+                            vertical=self.vertical, in_stock=bool(available), attrs=_apparel(it, variants, tags, min(amounts) / 100),
+                        )
+                        continue
                     yield Product(
                         store=self.KEY, store_name=self.NAME, sku=pid, title=title, price=min(amounts) / 100,
                         url=it["url"], image=media[0] if media else None, brand="", category=" > ".join(tags[:4]),
@@ -93,6 +100,30 @@ class UcpStore:
                     break
                 await asyncio.sleep(1.0)
             await asyncio.sleep(1.0)
+
+
+def _apparel(it: dict, variants: list, tags: list, price: float) -> str:
+    """Every size / colour variant with its stock and price, the variant SKUs, the tags and the list price."""
+    names: list[str] = []
+    for v in variants:
+        for o in v.get("options") or []:
+            if o.get("name") and o["name"] not in names:
+                names.append(o["name"])
+    rows, skus = [], []
+    for v in variants[:120]:
+        labels = {o.get("name"): clean_text(str(o.get("label") or ""))[:40] for o in v.get("options") or []}
+        amount = (v.get("price") or {}).get("amount")
+        rows.append([[labels.get(n, "") for n in names], 1 if (v.get("availability") or {}).get("available") else 0,
+                     amount / 100 if amount else None])
+        sku = clean_text(str(v.get("sku") or ""))[:60]
+        if sku and sku not in skus and len(skus) < 60:
+            skus.append(sku)
+    listed = [((v.get("list_price") or {}).get("amount") or 0) / 100 for v in variants]
+    top = max(listed, default=0)
+    return apparel_attrs(
+        skus=skus, handle=str(it.get("handle") or "")[:120], tags=[t for t in tags if 0 < len(t) <= 60][:40],
+        list=top if top > price else None, on=[clean_text(n)[:30] for n in names], v=rows,
+    )
 
 
 STORES = [

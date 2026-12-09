@@ -1,0 +1,2664 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "mallshoes",
+    "name": "MallShoes קניון המותגים",
+    "base_url": "https://mallshoes.co.il",
+    "site": "https://mallshoes.co.il",
+    "products": 8327,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (נייקי, אסיקס, הוקה, לקוסט)",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי נייק- Nike Air Max Liquid Cream White",
+      "נעלי נייק- Nike Air Max Liquid Black Green",
+      "נעלי נייק- Nike Air Max Liquid Black Blue"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "allbikes",
+    "name": "ALL BIKES",
+    "base_url": "https://allbikes.co.il",
+    "site": "https://allbikes.co.il",
+    "products": 6095,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים, חלקים ואביזרי רכיבה",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "פדלים שטוחים לאופני הרים Blackspire SUB420 אלומיניום – שחור",
+      "משאבת בולמי זעזועים מקצועית לאופניים SUMART AMP-1L עד 300 PSI",
+      "משאבת רצפה מקצועית לבולמים וצמיגים SUMART FRP-300 עד 300 PSI"
+    ],
+    "notes": "רוב הקטלוג חלקי אופניים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "fanshop",
+    "name": "FanShop",
+    "base_url": "https://www.fanshop.co.il",
+    "site": "https://www.fanshop.co.il",
+    "products": 5617,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל ו-NBA",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת משחק ספורטינג קריסטל בית 2026",
+      "חולצת משחק סלובקיה חוץ 26/27",
+      "חולצת משחק סלובקיה בית 26/27"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zolpo",
+    "name": "זולפה",
+    "base_url": "https://zolpo.co.il",
+    "site": "https://zolpo.co.il",
+    "products": 5605,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ואקססוריז מותגי ספורט (אדידס, Alo, ג'ורדן)",
+    "categories": [
+      "sportswear",
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "alo גומיות שיער Untangled Hair Tie 6-Pack",
+      "adidas מכנסי טרנינג לגברים עם פסים צבעוניים",
+      "adidas Originals ז'קט טרנינג קלאסי עם פסים"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sneakersonline",
+    "name": "Sneakers Online",
+    "base_url": "https://sneakersonline.co.il",
+    "site": "https://sneakersonline.co.il",
+    "products": 5446,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס מותגים (אדידס, הוקה, און)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי אדידס | Adidas Samba OG Mule Slippers Core Black/Cloud White",
+      "נעלי אדידס | Adidas Samba OG Mule Slippers Cloud White/Core Black",
+      "נעלי און קלאוד | On Cloudtilt Arc Ox/Pebble"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "footarmy",
+    "name": "FootArmy",
+    "base_url": "https://footarmy.net",
+    "site": "https://footarmy.net",
+    "products": 5215,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת כדורגל מנצ'סטר סיטי רביעית 26/27",
+      "חולצת כדורגל רטרו מנצ’סטר סיטי חוץ 11/12",
+      "חולצת כדורגל רטרו פריז סן ז'רמן חוץ 20/21"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zaboos",
+    "name": "Zaboos Sports",
+    "base_url": "https://zaboos.com",
+    "site": "https://zaboos.com",
+    "products": 4857,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת עבר ארוכה מילאן בית 10/11",
+      "חולצת משחק רומא שלישית 26/27",
+      "חולצת משחק ארוכה רומא בית 26/27"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "trekomania",
+    "name": "טרקומניה",
+    "base_url": "https://trekomania.co.il",
+    "site": "https://trekomania.co.il",
+    "products": 4148,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וציוד טיולים (Merrell, Salomon), ביגוד תרמי",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "נעל Merrell Moab 3 Mid Gtx Olivine נשים",
+      "נעל Merrell Moab 3 Mid Gtx Talus/Ember גברים",
+      "כוס וקום קרמית Stanley 0.47 סלמון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "aminbike",
+    "name": "אמין אופניים",
+    "base_url": "https://aminbike.co.il",
+    "site": "https://aminbike.co.il",
+    "products": 4082,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים, חלקים, אביזרים וביגוד רכיבה",
+    "categories": [
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "קליטים כביש SHIMANO SM-SH10 אדום",
+      "קליטים LOOK KEO אפור",
+      "קליטים SHIMANO CL-MT001"
+    ],
+    "notes": "רוב הקטלוג חלקי אופניים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "walks",
+    "name": "Walks",
+    "base_url": "https://walks.co.il",
+    "site": "https://walks.co.il",
+    "products": 3931,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (און, נייקי)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי און On Cloud Green",
+      "נעלי און On Cloud Black",
+      "נעלי און On Cloud Cream"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה. הקטלוג כמעט זהה לזה של newshoes / mayers / shoesx / walks / minimog (אותן כותרות) - כנראה ספק אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "minimog",
+    "name": "minimog",
+    "base_url": "https://minimog.co.il",
+    "site": "https://minimog.co.il",
+    "products": 3751,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (נייקי, ניו באלאנס, הוקה)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Nike 24.7 Black Anthracite – נעלי הליכה נוחות בשחור",
+      "Nike 24.7 Cream Phantom – נעלי הליכה נוחות בגוון שמנת",
+      "New Balance 9060 Breakfast Tea Angora נעלי סניקרס בשמנת וחום"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה. הקטלוג כמעט זהה לזה של newshoes / mayers / shoesx / walks / minimog (אותן כותרות) - כנראה ספק אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pakalhagor",
+    "name": "פקל חגור",
+    "base_url": "https://pakalhagor.co.il",
+    "site": "https://pakalhagor.co.il",
+    "products": 3022,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד קמפינג וטיולים, ביגוד והנעלת שטח",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מעיל פוך עמיד למים לגברים RAB MICROLIGHT SHIELD JACKET",
+      "כפפות פליז GORE-TEX® WINDSTOPPER®",
+      "סט ביגוד תרמי לגברים IN THE ZONE BASE LAYER II DARE 2B"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tzz",
+    "name": "טקטיקל זון",
+    "base_url": "https://tzz.co.il",
+    "site": "https://tzz.co.il",
+    "products": 2986,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טקטי, טיולים ומחנאות, ביגוד והנעלה",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "bags_accessories",
+      "other"
+    ],
+    "sample_titles": [
+      "1342 – תרמיל מוצ’ילה מסעות נשים לנשיאת 25 ק”ג Yukon 60+10",
+      "1344 / 1303 – תרמיל מוצ’ילה מסעות לנשיאת 25 ק”ג Yukon 60+10 – צבע אפור בהיר",
+      "1606 – תרסיס לניקוי פיח 500 מ\"ל"
+    ],
+    "notes": "חלק גדול ציוד צבאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mayers",
+    "name": "MAYERS",
+    "base_url": "https://mayers.co.il",
+    "site": "https://mayers.co.il",
+    "products": 2658,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (נייקי, ניו באלאנס)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Nike 24.7 Cream/Phantom נעלי הליכה",
+      "Nike 24.7 Black/Anthracite נעלי הליכה",
+      "UGG Quill Slip-On Chestnut נעלי בית האג"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה. הקטלוג כמעט זהה לזה של newshoes / mayers / shoesx / walks / minimog (אותן כותרות) - כנראה ספק אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "arba4",
+    "name": "ארבע4 אאוטלט",
+    "base_url": "https://arba4.co.il",
+    "site": "https://arba4.co.il",
+    "products": 2605,
+    "priced_share": 1.0,
+    "what_it_sells": "אאוטלט ביגוד ונעלי ספורט (אדידס, פילה)",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי בית פילה",
+      "מחבט פאדל נוקס racket NOX AT10 Genius 18K Tapia 24",
+      "מחבט פאדל אדידס Metalbone Red 2027"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "newshoes",
+    "name": "NewShoes",
+    "base_url": "https://newshoes.co.il",
+    "site": "https://newshoes.co.il",
+    "products": 2542,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (נייקי, ניו באלאנס, אסיקס)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Nike 24.7 Black/Anthracite – נעלי נייק",
+      "Nike 24.7 Cream/Phantom – נעלי נייק",
+      "New Balance 9060 Mono Cortado – נעלי ניו באלנס 9060"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה. הקטלוג כמעט זהה לזה של newshoes / mayers / shoesx / walks / minimog (אותן כותרות) - כנראה ספק אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "alpinestyle",
+    "name": "אלפיין סטייל",
+    "base_url": "https://alpinestyle.co.il",
+    "site": "https://alpinestyle.co.il",
+    "products": 2488,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד וציוד סקי, טיולים ומחנאות",
+    "categories": [
+      "outdoor",
+      "men",
+      "women",
+      "kids",
+      "shoes"
+    ],
+    "sample_titles": [
+      "סט חליפת סקי נשים outdoor Crest/Breeze",
+      "מעיל סקי נשים Outdoor Crest",
+      "מעיל סקי לגבר Outdoor Slope"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoesx",
+    "name": "ShoesX",
+    "base_url": "https://shoesx.co.il",
+    "site": "https://shoesx.co.il",
+    "products": 2377,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (נייקי, ניו באלאנס)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי Nike 24.7 Black/Anthracite – נעלי נוחות יומיומיות בצבע שחור",
+      "נעלי Nike 24.7 Cream/Phantom – נעלי נוחות יומיומיות בצבע שמנת",
+      "נעלי New Balance 9060 Mono Cortado – סניקרס מונוכרום בחום כהה"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה. הקטלוג כמעט זהה לזה של newshoes / mayers / shoesx / walks / minimog (אותן כותרות) - כנראה ספק אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "eurosport",
+    "name": "יורוספורט",
+    "base_url": "https://euro-sport.co.il",
+    "site": "https://euro-sport.co.il",
+    "products": 2354,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (פלדיום, אדידס, אסיקס, ד\"ר מרטינס)",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Palladium PAMPA HI~METAL~M 02352-082",
+      "Palladium BAGGY~MOONROCK~M 02353-070",
+      "Palladium PAMPA SP20 CUFF WP+~WOODLIN~M 76835-209"
+    ],
+    "notes": "קוד היצרן בכותרת (02352-082)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "outsiders",
+    "name": "Outsiders",
+    "base_url": "https://www.outsiders.co.il",
+    "site": "https://www.outsiders.co.il",
+    "products": 2301,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד והנעלת שטח וטיולים, רב-מותגי",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "DUSK CREEK RELAXED",
+      "LEUPP SHERPA",
+      "CHINLE SS T"
+    ],
+    "notes": "כותרות באנגלית, שמות דגם."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "outdoorrevolution",
+    "name": "Outdoor",
+    "base_url": "https://outdoorrevolution.co.il",
+    "site": "https://outdoorrevolution.co.il",
+    "products": 1810,
+    "priced_share": 1.0,
+    "what_it_sells": "מעילים וביגוד שטח",
+    "categories": [
+      "outdoor",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "מעיל פליס נשים Alice",
+      "מעיל סקי נשים Crest",
+      "מעיל סקי גברים Slope"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "funkiershop",
+    "name": "Funkier",
+    "base_url": "https://funkiershop.co.il",
+    "site": "https://funkiershop.co.il",
+    "products": 1807,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד וציוד רכיבת אופניים",
+    "categories": [
+      "sportswear",
+      "other",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Specialized Rib Cage II מחזיק בקבוק – שחור",
+      "Joe’s No-Flat Suspension & Dropper Post Cleaner – נוזל ניקוי ושימון לבולמים ולמוט אוכף מתכוונן",
+      "POWER BAR Recovery Max אבקת חלבון להתאוששות – פטל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "prorunner",
+    "name": "פרוראנר",
+    "base_url": "https://prorunner.co.il",
+    "site": "https://prorunner.co.il",
+    "products": 1775,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ריצה, ביגוד ואביזרי ריצה (Hoka, Altra, Ronhill)",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men",
+      "women",
+      "other"
+    ],
+    "sample_titles": [
+      "מכנס ריצה קצר לגברים רונהיל Ronhill Men`s Core Twin Short",
+      "חגורת ריצה רונהיל Ronhill Speed 360",
+      "נרתיק זרוע לריצה רונהיל Ronhill Large Phone Armband"
+    ],
+    "notes": "חנות ריצה מתמחה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zzol",
+    "name": "ספורט אנד זול",
+    "base_url": "https://z-zol.co.il",
+    "site": "https://z-zol.co.il",
+    "products": 1679,
+    "priced_share": 0.98,
+    "what_it_sells": "ציוד ספורט וכושר, מתקני סל, בריכות",
+    "categories": [
+      "fitness_gear",
+      "other"
+    ],
+    "sample_titles": [
+      "מתקן סל 48 אינץ' Spalding Pro-Glide",
+      "זוג משקולות צמיד מתכווננות 1 ק\"ג מסיליקון – YORK",
+      "משאבה טבולה MUSTANG עם מצוף רגיל 600W"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sportonline",
+    "name": "ספורט אונליין",
+    "base_url": "https://sportonline.co.il",
+    "site": "https://sportonline.co.il",
+    "products": 1610,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד וביגוד ספורט: ג'ודו, כדורעף, אינדור (Mizuno, Head, Hoka)",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "other"
+    ],
+    "sample_titles": [
+      "חליפת ג'ודו לנוער – Hayato(C)",
+      "חגורת ג'ודו צבעונית – Obi PK(U)",
+      "XA PRO 3D V9 – נשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "eshetach",
+    "name": "איש שטח",
+    "base_url": "https://e-shetach.co.il",
+    "site": "https://e-shetach.co.il",
+    "products": 1568,
+    "priced_share": 0.97,
+    "what_it_sells": "ביגוד ונעלי ריצת שטח וטיולים (Salomon)",
+    "categories": [
+      "outdoor",
+      "sportswear",
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "טייץ צמר תרמי לנשים Salomon Essential Wool",
+      "גופיית אימון לגברים Salomon Sense Aero Singlet",
+      "חולצת טי לגברים Salomon SAL Logo Perf Tee"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yamitsport",
+    "name": "ימית ספורט",
+    "base_url": "https://yamitsport.co.il",
+    "site": "https://yamitsport.co.il",
+    "products": 1472,
+    "priced_share": 0.98,
+    "what_it_sells": "ציוד ספורט לאימון, בתי ספר ומועדונים",
+    "categories": [
+      "fitness_gear",
+      "other"
+    ],
+    "sample_titles": [
+      "סט 10 ספוטים",
+      "סט 10 ספוטים תנועות ספורט עגולים + תיק רשת",
+      "שער כדורגל מאלומיניום מתקפל 1.5×1 מטר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "trekmarket",
+    "name": "Trek Market",
+    "base_url": "https://trekmarket.co.il",
+    "site": "https://trekmarket.co.il",
+    "products": 1460,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טיולים, תרמילים, ביגוד תרמי",
+    "categories": [
+      "outdoor",
+      "bags_accessories",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "תרמיל טיולים- Persist Mens 45L Endless Promise",
+      "גרבי סקי לגברים- Heat Holders Ultra Lite",
+      "מחמם האצבעות – My HOT"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "newstar",
+    "name": "ניו סטאר",
+    "base_url": "https://newstar.co.il",
+    "site": "https://newstar.co.il",
+    "products": 1454,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד ריצה (הוקה, סאקוני)",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "חולצת ריצה לחורף נשים שרוול ארוך חצי רוכסן הוקה | HOKA Women 1/2 ZIP LS SHIRT",
+      "חולצת ריצה גברים שרוול קצר סאקוני | ירוק כהה | Saucony STOPWATCH SHORT SLEEVE FTH",
+      "כובע מצחייה ניו-יורק יאנקיז | BASE RUNNER LEGEND 47 MVP NEW YORK YANKEES BLACK"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sportyil",
+    "name": "SPORTY.IL",
+    "base_url": "https://sportyil.co.il",
+    "site": "https://sportyil.co.il",
+    "products": 1410,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקי Sprayground, חולצות כדורגל ותיקי ספורט",
+    "categories": [
+      "bags_accessories",
+      "sportswear",
+      "kids"
+    ],
+    "sample_titles": [
+      "תיק גב ספרייגראונד – Sprayground Black Checkered Sharks In Paris",
+      "תיק גב ספרייגראונד – Sprayground The 305 Shark Island Bank Heist Backpack",
+      "תיק גב ספרייגראונד – Sprayground Create Another Day Backpack"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mastersport",
+    "name": "מאסטר ספורט",
+    "base_url": "https://mastersport.co.il",
+    "site": "https://mastersport.co.il",
+    "products": 1222,
+    "priced_share": 1.0,
+    "what_it_sells": "חליפות כדורגל לילדים ונוער וביגוד קבוצות",
+    "categories": [
+      "sportswear",
+      "kids",
+      "men"
+    ],
+    "sample_titles": [
+      "חליפת כדורגל ארוכה לילדים ונוער מדריד MADRID TRACKSUIT",
+      "חליפת כדורגל ארוכה לילדים ונוער ברצלונה BARCELONA TRACKSUIT",
+      "חליפת טרנינג ברצלונה לילדים ונוער BARCELONA TRACKSUIT"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "jerseyniho",
+    "name": "ג'רזי ניחו",
+    "base_url": "https://jerseyniho.com",
+    "site": "https://jerseyniho.com",
+    "products": 1197,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "מיסטרי בוקס",
+      "ברצלונה X טיילר דה קריאייטור חולצת קלאסיקו מהדורה מוגבלת 26/27",
+      "ברצלונה X טיילר דה קריאייטור מהדורה מוגבלת 26/27"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sportsokolov",
+    "name": "ספורט סוקולוב",
+    "base_url": "https://sportsokolov.co.il",
+    "site": "https://sportsokolov.co.il",
+    "products": 1050,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ונעלי ספורט ואופנה של מותגים",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "חליפת פוטר לגבר REPLAY | ריפליי",
+      "יומברו ג'קט תרמי לגברים עם בטנת פליז וקפוצ'ון | UMBRO",
+      "יומברו ג'קט תרמי לגברים עם בטנת פליז – UMBRO"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "thenorthface",
+    "name": "דה נורת' פייס",
+    "base_url": "https://thenorthface.co.il",
+    "site": "https://thenorthface.co.il",
+    "products": 1030,
+    "priced_share": 1.0,
+    "what_it_sells": "מעילים, ביגוד והנעלת שטח",
+    "categories": [
+      "outdoor",
+      "men",
+      "women",
+      "kids",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "ג'קט סופטשל גברים DIABLO DETACHABLE HOOD",
+      "כובע גרב SALTY LINED SPECIAL EDITION",
+      "חגורה BASIN"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "selabike",
+    "name": "סלע בייק",
+    "base_url": "https://selabike.co.il",
+    "site": "https://selabike.co.il",
+    "products": 1000,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים, אביזרים ומשקפי ספורט",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "משקפי שמש לילדים UVEX Sportstyle 514",
+      "משקפי שמש לילדים UVEX Sportstyle 508",
+      "עדשה חלופית למשקפי אבק ABUS Buteo"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "idosport",
+    "name": "עידו ספורט",
+    "base_url": "https://idosport.co.il",
+    "site": "https://idosport.co.il",
+    "products": 973,
+    "priced_share": 0.99,
+    "what_it_sells": "מכשירי כושר, אגרוף ואומנויות לחימה",
+    "categories": [
+      "fitness_gear",
+      "other"
+    ],
+    "sample_titles": [
+      "חצי כלוב כוח מקצועי עם מסגרת פלדה SD08",
+      "אופני ספינינג כושר 4741 SPORT מבית PACIFIX",
+      "שק איגרוף דמוי עור במשקל 32 ק״ג ואורך 120 ס״מ"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "liberokits",
+    "name": "ליברו",
+    "base_url": "https://liberokits.com",
+    "site": "https://liberokits.com",
+    "products": 963,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת כדורגל ארוכה פריז סן ז'רמן רביעית 26/27",
+      "חולצת כדורגל ריאל בטיס – ספיישל איסקו #22",
+      "חליפת כדורגל לילדים ברצלונה x טיילר דה קרייאטור 26/27"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "wind",
+    "name": "פריגל",
+    "base_url": "https://wind.co.il",
+    "site": "https://wind.co.il",
+    "products": 928,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד גלישת רוח, קייט ווינג",
+    "categories": [
+      "other",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "טרפז גלישת רוח ישיבה Prolimit Race",
+      "כנף wing יד 2 Ga-Wings Cross 5.7M",
+      "כנף wing יד 2 Starboard Source 5.0M"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "intersurf",
+    "name": "אינטרסרף",
+    "base_url": "https://intersurf.co.il",
+    "site": "https://intersurf.co.il",
+    "products": 884,
+    "priced_share": 1.0,
+    "what_it_sells": "גלשנים, חליפות וציוד גלישה",
+    "categories": [
+      "other",
+      "underwear_swim",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "סרף סקייט דגם דולפין",
+      "סרף סקייט דגם מנטה",
+      "סרף סקייט דגם כריש"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "saharashop",
+    "name": "סהרה שופ",
+    "base_url": "https://saharashop.co.il",
+    "site": "https://saharashop.co.il",
+    "products": 826,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טיולים, כפפות, גרביים וביגוד חורף",
+    "categories": [
+      "outdoor",
+      "bags_accessories",
+      "men"
+    ],
+    "sample_titles": [
+      "כפפות פליז טאץ' לגברים – שחור",
+      "גרבי כותנה צבעוניות חלקות – צבע כחול מארין",
+      "גרביון ללא רכבות – בארוק"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "vans",
+    "name": "ואנס",
+    "base_url": "https://vans.co.il",
+    "site": "https://vans.co.il",
+    "products": 819,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד ואנס",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women",
+      "kids",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "נעלי ילדים KPop Demon Hunters x Vans Old Skool V (גיל 1-4)",
+      "נעלי ילדים KPop Demon Hunters x Vans Authentic Hi 2.0 Zip (גיל 4-8)",
+      "נעלי ילדים KPop Demon Hunters x Vans Authentic Hi 2.0 (גיל 8-14)"
+    ],
+    "notes": "אתר מותג; sku = קוד היצרן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "giliskateshop",
+    "name": "גילי סקייטשופ",
+    "base_url": "https://www.giliskateshop.co.il",
+    "site": "https://www.giliskateshop.co.il",
+    "products": 806,
+    "priced_share": 1.0,
+    "what_it_sells": "סקייטבורדים, נעלי סקייט וביגוד (Nike SB, Vans)",
+    "categories": [
+      "other",
+      "sneakers",
+      "men"
+    ],
+    "sample_titles": [
+      "Santa Cruz Pay Off Dot Shark Cruiser 8.81",
+      "Santa Cruz Meek OG Slasher Reissue Cruiser 10.1",
+      "Nike SB Air Force 1 – Navy / Black / Navy"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "udilevi",
+    "name": "ספורט ישיר (אודי לוי)",
+    "base_url": "https://www.udilevi.co.il",
+    "site": "https://www.udilevi.co.il",
+    "products": 784,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד כדורגל, נעלי כדורגל וביגוד ספורט",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "men",
+      "kids",
+      "other"
+    ],
+    "sample_titles": [
+      "מכנסי ספורט לגברים של אדידס",
+      "ז'קט קפוצ'ון לגברים",
+      "מכנסי אימון לגברים של אדידס"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "inspireint",
+    "name": "אינספייר",
+    "base_url": "https://inspire-int.co.il",
+    "site": "https://inspire-int.co.il",
+    "products": 775,
+    "priced_share": 1.0,
+    "what_it_sells": "אקדחי עיסוי, אביזרי ריצה והתאוששות",
+    "categories": [
+      "fitness_gear",
+      "other"
+    ],
+    "sample_titles": [
+      "Tratac ActiveGun אקדח עיסוי עוצמתי במיוחד לשחרור והרפיה",
+      "Tratac ActiveGun Pod אקדח עיסוי קומפקטי בצבע אפור",
+      "נעלי כביש גברים ESCALANTE 5 ALTRA"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "stepzone",
+    "name": "STEPZONE",
+    "base_url": "https://stepzone.co.il",
+    "site": "https://stepzone.co.il",
+    "products": 775,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס מותגים (ניו באלאנס, אדידס סמבה, UGG)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "New Balance 530 x Miu Miu Ecru",
+      "UGG Women’s GoldenGlow Toggle Mustard Seed",
+      "UGG Women’s GoldenGlow Toggle Black"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sneakers",
+    "name": "Sneakers",
+    "base_url": "https://sneakers.co.il",
+    "site": "https://sneakers.co.il",
+    "products": 768,
+    "priced_share": 0.73,
+    "what_it_sells": "סניקרס, מגפיים וביגוד מותגים",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "בלנדסטון 500 סדרת אוריג'ינל מגף יוניסקס, חום כהה",
+      "מגפי צ'לסי יוניסקס בלנדסטון 510 סדרה מקורית, שחור",
+      "בלונדסטון 1609 מגף צ'לסי קלאסי יוניסקס, עור עמיד במים, חום עתיק"
+    ],
+    "notes": "כ-73% מהמוצרים עם מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "propassion",
+    "name": "Pro Passion",
+    "base_url": "https://propassion.co.il",
+    "site": "https://propassion.co.il",
+    "products": 702,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד רכיבת אופניים וריצה",
+    "categories": [
+      "sportswear",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "NIGHTvision Tempest Women's Jacket",
+      "NIGHTvision Women's Wind Gilet",
+      "Tempest Women's Jacket Grey"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "head",
+    "name": "HEAD",
+    "base_url": "https://head.co.il",
+    "site": "https://head.co.il",
+    "products": 637,
+    "priced_share": 1.0,
+    "what_it_sells": "מחבטי וציוד טניס ופאדל",
+    "categories": [
+      "other",
+      "sportswear",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "תיק טניס Pro X Duffle Bag L Zverev LTD NV",
+      "מחבט טניס Gravity MP L Zverev 2026",
+      "מחבט טניס Gravity MP Zverev 2026"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "brooks",
+    "name": "ברוקס",
+    "base_url": "https://brooks.co.il",
+    "site": "https://brooks.co.il",
+    "products": 634,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד ריצה ברוקס, ביגוד רכיבה ASSOS",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Dash Hat",
+      "Addiction GTS 16",
+      "Glycerin 24"
+    ],
+    "notes": "אתר מותג/יבואן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "matzok",
+    "name": "מצוק",
+    "base_url": "https://matzok.com",
+    "site": "https://matzok.com",
+    "products": 607,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד טיפוס, טיולים ומחנאות",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "other"
+    ],
+    "sample_titles": [
+      "נעלי טיפוס Scarpa – Origin VS",
+      "משקפת Bushnell – 8x42mm",
+      "נעלי טיולים – Salomon – X ULTRA 360 EDGE GORE-TEX"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sportstock",
+    "name": "ספורט סטוק",
+    "base_url": "https://sportstock.co.il",
+    "site": "https://sportstock.co.il",
+    "products": 602,
+    "priced_share": 0.98,
+    "what_it_sells": "ציוד כושר, פיזיו ויציבה",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "כיסא פיטבול – פיזיו על גלגלים לישיבה ולאימון",
+      "סטנד מעמד 3 קומות למשקולות יד דאמבל משושה גדול אורך: 134 ס\"מ",
+      "חיסול מלאי משקולת קטלבלס מצופה ויניל 3-18 ק\"ג"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sportball",
+    "name": "ספורטבול",
+    "base_url": "https://sportball.co.il",
+    "site": "https://sportball.co.il",
+    "products": 591,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי כדורגל, כפפות שוער וציוד כדורגל",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "other"
+    ],
+    "sample_titles": [
+      "רולאון דבק לכפפות שוער – Gloveglu MEGAgrip GO",
+      "תכשיר ניקוי והכנה לכפפות שוער – Gloveglu Wash & Prepare XL",
+      "ספריי מנטה לנטרול ריח נעליים – Gloveglu Clean Kick Stop ’em Smelling"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "garmin",
+    "name": "גרמין",
+    "base_url": "https://www.garmin.co.il",
+    "site": "https://www.garmin.co.il",
+    "products": 586,
+    "priced_share": 1.0,
+    "what_it_sells": "שעוני ספורט ו-GPS",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "Forerunner® 165 Music | Turquoise/Aqua",
+      "Forerunner® 165 | Black/Slate Gray",
+      "Forerunner® 265S | Black Bezel and Case with Black/Amp Yellow Silicone Band"
+    ],
+    "notes": "אתר מותג; שעונים בלבד, לא ביגוד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "evengear",
+    "name": "אבן גיר",
+    "base_url": "https://evengear.co.il",
+    "site": "https://evengear.co.il",
+    "products": 561,
+    "priced_share": 0.97,
+    "what_it_sells": "ציוד טיפוס ועבודה בגובה",
+    "categories": [
+      "outdoor",
+      "other"
+    ],
+    "sample_titles": [
+      "קסדת מטפסים ECLIPSE במגוון צבעים",
+      "תופסן חבל משולב גלגלת CRIC תוצרת CT",
+      "טבעת פלדה מפותלת DNA עם עומס קריעה 40kN מבית CMC"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "playersix",
+    "name": "PlayerSix",
+    "base_url": "https://playersix.co.il",
+    "site": "https://playersix.co.il",
+    "products": 540,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי כדורסל וסניקרס (נייקי, ג'ורדן, אדידס)",
+    "categories": [
+      "sneakers",
+      "men",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "Nike A'Two \"Vegas Sunrise\" IH1135-425",
+      "Nike Sabrina 4 \"Light Work\" II0402-101",
+      "Nike Sabrina 4 \"Light Work\" II0402-800"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "spartatactical",
+    "name": "ספרטה טקטיקל",
+    "base_url": "https://sparta-tactical.co.il",
+    "site": "https://sparta-tactical.co.il",
+    "products": 533,
+    "priced_share": 0.98,
+    "what_it_sells": "ביגוד וציוד טקטי",
+    "categories": [
+      "outdoor",
+      "men",
+      "other"
+    ],
+    "sample_titles": [
+      "חולצת DutyGuard HT (Hybrid Technology) Pullover",
+      "מעיל חורף טקטי Pentagon LCP",
+      "M65 2.0 Field Jacket- פנטגון"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "rabona",
+    "name": "ראבונה",
+    "base_url": "https://rabona.co.il",
+    "site": "https://rabona.co.il",
+    "products": 490,
+    "priced_share": 1.0,
+    "what_it_sells": "כפפות שוער וציוד כדורגל",
+    "categories": [
+      "sportswear",
+      "other"
+    ],
+    "sample_titles": [
+      "כפפות שוער אדידס PREDATOR GOALKEEPER GLOVE PRO",
+      "כפפות שוער אדידס ADIDAS Predator Training Goalkeeper Gloves",
+      "כפפות שוער אדידס לילדים – Predator Training Goalkeeper Gloves Kids"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salomonsports",
+    "name": "סלומון",
+    "base_url": "https://salomonsports.co.il",
+    "site": "https://salomonsports.co.il",
+    "products": 466,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ריצת שטח וטיולים סלומון",
+    "categories": [
+      "sneakers",
+      "outdoor",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "SPEEDCROSS 6",
+      "AERO BLAZE 4",
+      "ADV SKIN 12 GRADIENT SET"
+    ],
+    "notes": "האתר הרשמי של סלומון בישראל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "magicboardsco",
+    "name": "מג'יק בורדס",
+    "base_url": "https://magicboardsco.co.il",
+    "site": "https://magicboardsco.co.il",
+    "products": 455,
+    "priced_share": 1.0,
+    "what_it_sells": "סקייטבורד, סאפ וציוד גלישה",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "סאפ '9 קרבון",
+      "מאש אפ – MASH UP",
+      "תיק חוף"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "maccabi",
+    "name": "חנות מכבי תל אביב",
+    "base_url": "https://shop.maccabi.co.il",
+    "site": "https://shop.maccabi.co.il",
+    "products": 435,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות ומוצרי אוהדים של מכבי ת\"א",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids",
+      "bags_accessories",
+      "other"
+    ],
+    "sample_titles": [
+      "נעלי SAMBA OG X MTA",
+      "חולצת רטרו adidas כחולה 1977",
+      "גופיה צהובה רשמית adidas חתומה – בונזי קולסון 2026-27"
+    ],
+    "notes": "חנות רשמית של מועדון."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "icamp",
+    "name": "I CAMP",
+    "base_url": "https://icamp.co.il",
+    "site": "https://icamp.co.il",
+    "products": 427,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד קמפינג, מקררי רכב",
+    "categories": [
+      "outdoor",
+      "other"
+    ],
+    "sample_titles": [
+      "מקרר / מקפיא לרכב Alpicool ST60-E",
+      "מקרר / מקפיא לרכב Alpicool ST45-E",
+      "מקרר / מקפיא לרכב Alpicool ST30-E"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "speedo",
+    "name": "ספידו",
+    "base_url": "https://speedo.co.il",
+    "site": "https://speedo.co.il",
+    "products": 423,
+    "priced_share": 0.99,
+    "what_it_sells": "בגדי ים, משקפות וציוד שחייה",
+    "categories": [
+      "underwear_swim",
+      "sportswear",
+      "men",
+      "women",
+      "kids",
+      "other"
+    ],
+    "sample_titles": [
+      "תיק שחיין | Speedo 40L Backpack",
+      "מעיל שחיינים Unisex | Parka",
+      "מעיל שחיינים בורדו Unisex | Parka"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "wilson",
+    "name": "וילסון",
+    "base_url": "https://wilson.co.il",
+    "site": "https://wilson.co.il",
+    "products": 382,
+    "priced_share": 1.0,
+    "what_it_sells": "מחבטי וציוד טניס, פאדל וכדורים",
+    "categories": [
+      "other",
+      "sportswear",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "בולמי זעזועים | DEFYER DAMPENER 2PK",
+      "מחבט טניס | Defyer 100UL",
+      "מחבט טניס | Defyer 100L"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ironfitness",
+    "name": "IRON",
+    "base_url": "https://ironfitness.co.il",
+    "site": "https://ironfitness.co.il",
+    "products": 372,
+    "priced_share": 0.86,
+    "what_it_sells": "משקולות, מתקנים וציוד כושר",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "מעמד 2 קומות ל-10 זוגות משקולות יד עגולות",
+      "מוט משיכה אלומיניום קעור",
+      "מכשיר לאנג' בולגרי – IRON Bulgarian Split Squat Stand"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sneakerboxtlv",
+    "name": "סניקרבוקס",
+    "base_url": "https://sneakerboxtlv.com",
+    "site": "https://sneakerboxtlv.com",
+    "products": 358,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס וביגוד אופנת רחוב",
+    "categories": [
+      "sneakers",
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "Walker Webbing Belt",
+      "Signature Cotton Beanie",
+      "LD Check Baseball Cap"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "jomasport",
+    "name": "Joma",
+    "base_url": "https://joma-sport.co.il",
+    "site": "https://joma-sport.co.il",
+    "products": 349,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד ספורט Joma",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי ספורט לילדים Joma Camba Jr נייבי, גבוהות עם סקוץ’",
+      "עליונית תכלת לילדים Joma Championship 20 תכלת נייבי, חצי רוכסן",
+      "עליונית אימון כדורגל לילדים Joma Championship 20 נייבי צהוב זוהר, חצי רוכסן"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "isravelo",
+    "name": "Isravelo",
+    "base_url": "https://isravelo.com",
+    "site": "https://isravelo.com",
+    "products": 333,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד רכיבת אופניים",
+    "categories": [
+      "sportswear",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "CORE SEAMLESS BASELAYER ls",
+      "NEBULA Thermal LS Jersey",
+      "SEAMLESS KNee Leg Warmer"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "thesportshop",
+    "name": "The Sport Shop",
+    "base_url": "https://thesportshop.co.il",
+    "site": "https://thesportshop.co.il",
+    "products": 258,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי אימון וביגוד נייקי",
+    "categories": [
+      "sportswear",
+      "fitness_gear",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "כפפות צמר צבע בורדו NIKE",
+      "כפפות צמר צבע אפור בהיר NIKE",
+      "כפפות צמר צבע כחול בהיר NIKE"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "surfo",
+    "name": "Surf Cycle",
+    "base_url": "https://surfo.co.il",
+    "site": "https://surfo.co.il",
+    "products": 248,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד וחליפות גלישה",
+    "categories": [
+      "other",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "משומש FLITE 14.5 מ אלולה מלא",
+      "Classic BZ 3/2mm Black",
+      "TENDER SHIELD 6.6 V12 אדום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "totalfitness",
+    "name": "טוטאל פיטנס",
+    "base_url": "https://totalfitness.co.il",
+    "site": "https://totalfitness.co.il",
+    "products": 228,
+    "priced_share": 0.65,
+    "what_it_sells": "ציוד כושר מקצועי למתחמים ולבית",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "אליפטיקל מקצועי",
+      "מעמד למוטות",
+      "מעמד משקולות 2 קומות ארוך"
+    ],
+    "notes": "כ-65% מהמוצרים עם מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "padelzone",
+    "name": "Padel Zone",
+    "base_url": "https://padel-zone.co.il",
+    "site": "https://padel-zone.co.il",
+    "products": 192,
+    "priced_share": 1.0,
+    "what_it_sells": "מחבטי וציוד פאדל",
+    "categories": [
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "אוברגריפ Bullpadel Smooth לבן",
+      "מגן זיעה Nox Long לבן 2 יחידות",
+      "מחבט פאדל Babolat Veron Juan Lebron 3.1 2027"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tortuga",
+    "name": "טורטוגה",
+    "base_url": "https://tortuga.co.il",
+    "site": "https://tortuga.co.il",
+    "products": 181,
+    "priced_share": 0.96,
+    "what_it_sells": "ציוד טיולים ומחנאות, נעלי טיולים",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "תיק כלי רחצה לטיולים ונסיעות",
+      "נעלי טיולים Scarpa ZG TRK GTX",
+      "כוס מבודדת 473 מ״ל Klean Kanteen Rise Tumbler"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nsports",
+    "name": "NSPORTS",
+    "base_url": "https://nsports.co.il",
+    "site": "https://nsports.co.il",
+    "products": 164,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד ספורט ומוצרי אוהדים",
+    "categories": [
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "כובע ריאל מדריד",
+      "כדור המונדיאל במארז מהודר",
+      "שער כדורגל מקצועי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hagor",
+    "name": "חגור",
+    "base_url": "https://hagor.co.il",
+    "site": "https://hagor.co.il",
+    "products": 158,
+    "priced_share": 0.99,
+    "what_it_sells": "ציוד מחנאות, טיולים וציוד טקטי",
+    "categories": [
+      "outdoor",
+      "bags_accessories",
+      "other"
+    ],
+    "sample_titles": [
+      "Oryx | שדרה לחגורת אגן",
+      "מערכת לחימה 528",
+      "מסכת פנים סרוגה עבה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "justpadel",
+    "name": "Just Padel",
+    "base_url": "https://justpadel.co.il",
+    "site": "https://justpadel.co.il",
+    "products": 155,
+    "priced_share": 1.0,
+    "what_it_sells": "מחבטי פאדל וביגוד",
+    "categories": [
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "Siux Diablo Pro 2027 Tino Libaak",
+      "Siux Pegasus Pro 2027 Alex Chozas",
+      "Siux Obsidian Pro 2027"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mizuno",
+    "name": "מיזונו",
+    "base_url": "https://isr.mizuno.com",
+    "site": "https://isr.mizuno.com",
+    "products": 135,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד ספורט מיזונו, ג'ודו וכדורעף",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men",
+      "women",
+      "other"
+    ],
+    "sample_titles": [
+      "IJF Black Belt RB(U)",
+      "Obi PK(U)",
+      "Yusho IJF 2023(U)"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tshsport",
+    "name": "TSH Sport",
+    "base_url": "https://tsh-sport.co.il",
+    "site": "https://tsh-sport.co.il",
+    "products": 134,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טניס, פאדל ופיקלבול",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "Ultimate Max Light 2027",
+      "Ultimate Max 2027",
+      "Pure Tour X 2027"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yousport",
+    "name": "YouSport",
+    "base_url": "https://yousport.co.il",
+    "site": "https://yousport.co.il",
+    "products": 94,
+    "priced_share": 1.0,
+    "what_it_sells": "שעוני ספורט COROS וציוד מותגי ספורט",
+    "categories": [
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "COROS VERTIX 2 Lava – שעון GPS להרפתקאות",
+      "COROS VERTIX 2 Obsidian – שעון GPS להרפתקאות",
+      "COROS PACE 3 Eliud Kipchoge Edition – שעון GPS ספורט"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kettlebell",
+    "name": "קטלבלס",
+    "base_url": "https://kettlebell.co.il",
+    "site": "https://kettlebell.co.il",
+    "products": 91,
+    "priced_share": 0.99,
+    "what_it_sells": "קטלבלים וציוד אימון ביתי",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "מארז 10 סטים של 3 גומיות התנגדות לולאה לירכיים מבד מגומם",
+      "ערכת אימון ביתית מלאה | מזרון יוגה + מתח ביתי + גומיות התנגדות",
+      "סט קטלבלס קלאסי 4, 6 ו-8 ק\"ג – קטלבל מקצועי לאימון פונקציונלי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ifashop",
+    "name": "חנות נבחרת ישראל",
+    "base_url": "https://ifa-shop.org.il",
+    "site": "https://ifa-shop.org.il",
+    "products": 82,
+    "priced_share": 0.99,
+    "what_it_sells": "חולצות ומוצרי אוהדים של נבחרת ישראל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "כובע מצחיה-לבן",
+      "כובע מצחיה-כחול",
+      "מכנס משחק שחקנית PUMA-תכלת"
+    ],
+    "notes": "חנות רשמית של ההתאחדות לכדורגל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "camptown",
+    "name": "קאמפטאון",
+    "base_url": "https://www.camptown.co.il",
+    "site": "https://www.camptown.co.il",
+    "products": 65,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד קמפינג ופנאי",
+    "categories": [
+      "outdoor",
+      "other"
+    ],
+    "sample_titles": [
+      "בקבוקר מידנית כפול 1.5 ל’ ל-2 בקבוקים CAMPTOWN",
+      "טרמפולינה אישית 48″ בשלושה צבעים לבחירה",
+      "טרמפולינה אישית 48″ אדום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hubboards",
+    "name": "HUBBOARDS",
+    "base_url": "https://hubboards.co.il",
+    "site": "https://hubboards.co.il",
+    "products": 48,
+    "priced_share": 0.98,
+    "what_it_sells": "בוגי בורד וחליפות גלישה",
+    "categories": [
+      "other",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "חליפת גלישה Air Hubb שחורה 4/3 מ״מ, Medium Tall – עודפים",
+      "מכנס גלישה דור שני",
+      "עודפים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "footlocker",
+    "name": "פוט לוקר",
+    "endpoint": "https://footlocker-il.myshopify.com/api/ucp/mcp",
+    "site": "https://footlocker.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס ונעלי ספורט של מותגים (נייקי, אדידס, ניו באלאנס, פומה) וביגוד",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "sportswear",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "CAMPUS 00s סניקרס",
+      "9060 סניקרס",
+      "530 סניקרס"
+    ],
+    "notes": "רשת בינלאומית; מק\"ט הווריאנט הוא קוד היצרן + מידה (HQ8708040)."
+  },
+  {
+    "platform": "ucp",
+    "key": "shoesonline",
+    "name": "Shoesonline",
+    "endpoint": "https://shoesonline-shop.myshopify.com/api/ucp/mcp",
+    "site": "https://shoesonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ספורט וסניקרס רב-מותגי",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי ספורט Nike Machomai 3 ליוניסקס - לבן שחור",
+      "נעלי ספורט Nike Machomai 3 ליוניסקס - שחור לבן",
+      "נעלי סניקרס Skechers Slipins Glidestep Altus לנשים - אפור בהיר"
+    ],
+    "notes": "שם המותג והדגם בכותרת; מק\"ט = קוד היצרן."
+  },
+  {
+    "platform": "ucp",
+    "key": "weshoes",
+    "name": "WeShoes",
+    "endpoint": "https://weshoes2.myshopify.com/api/ucp/mcp",
+    "site": "https://weshoes.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים לכל המשפחה, רב-מותגי (נוחות, ספורט, אופנה)",
+    "categories": [
+      "shoes",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "Seventy Nine - נעלי סניקרס פלטפורמה שיקגו מעור סבנטי ניין לנשים בצבע לבן מלוכלך",
+      "Seventy Nine - נעלי סניקרס פלטפורמה שיקגו מעור סבנטי ניין לנשים בצבע שחור",
+      "Seventy Nine - נעלי סניקרס סליפ און לנשים סבנטי ניין דגם ולנסיה בצבע לבן"
+    ],
+    "notes": "רשת נעליים גדולה."
+  },
+  {
+    "platform": "ucp",
+    "key": "megasport",
+    "name": "מגה ספורט",
+    "endpoint": "https://mega-sport-mgs.myshopify.com/api/ucp/mcp",
+    "site": "https://www.megasport.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ספורט, ביגוד וציוד ספורט רב-מותגי",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "shoes",
+      "men",
+      "women",
+      "kids",
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "נעלי ספורט CITY RESPONSE (GS) - ילדים",
+      "נעלי ספורט METCON 10 - גברים",
+      "נעלי ספורט STELLAR RIDE - ילדים"
+    ],
+    "notes": "רשת ספורט ארצית; מק\"ט = קוד נייקי/אדידס עם קידומת."
+  },
+  {
+    "platform": "ucp",
+    "key": "skechers",
+    "name": "סקצ'רס",
+    "endpoint": "https://skechersil.myshopify.com/api/ucp/mcp",
+    "site": "https://www.skechers.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי סקצ'רס",
+    "categories": [
+      "shoes",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי ספורט גזרה רחבה | Relaxed Fit Oak Canyon",
+      "נעליים פתוחות | Skech-Light Pro",
+      "נעליים פתוחות | Easy Going - Open Flow"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "underarmour",
+    "name": "אנדר ארמור",
+    "endpoint": "https://sportm-ua.myshopify.com/api/ucp/mcp",
+    "site": "https://underarmour.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ונעלי ספורט אנדר ארמור",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעליים יוניסקס",
+      "נעליים לגברים",
+      "נעלי ריצה לגברים"
+    ],
+    "notes": "אתר מותג; כותרות כלליות (\"נעליים לגברים\"), שם הדגם לא תמיד בכותרת."
+  },
+  {
+    "platform": "ucp",
+    "key": "columbia",
+    "name": "קולומביה",
+    "endpoint": "https://columbiail.myshopify.com/api/ucp/mcp",
+    "site": "https://columbia.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד והנעלת שטח וטיולים",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "Crestwood Waterproof M",
+      "Peakfreak 3 Mid Outdry",
+      "Snowtrot Shorty"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "saucony",
+    "name": "סאקוני",
+    "endpoint": "https://sportandmore-il.myshopify.com/api/ucp/mcp",
+    "site": "https://saucony.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ריצה וסניקרס סאקוני",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "sportswear",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי אופנה Unisex Grid Legacy",
+      "נעלי ריצה גברים Cohesion 19 Wide",
+      "נעלי ריצה גברים Echelon 11 Wide"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "energym",
+    "name": "אנרג'ים",
+    "endpoint": "https://energym-sports.myshopify.com/api/ucp/mcp",
+    "site": "https://energym.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד כושר ביתי, משקולות ואומנויות לחימה",
+    "categories": [
+      "fitness_gear",
+      "other"
+    ],
+    "sample_titles": [
+      "זוג משקולות קרסול (0.5-2.5 ק\"ג)",
+      "נעלי איגרוף -Venum Contender Boxing Shoes - Black/White",
+      "משקולת יד בציפוי ניאופרן (0.5-10 ק\"ג)"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "ripcurl",
+    "name": "ריפ קרל",
+    "endpoint": "https://ripcurl-il.myshopify.com/api/ucp/mcp",
+    "site": "https://ripcurl.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד גלישה, בגדי ים וחליפות גלישה",
+    "categories": [
+      "underwear_swim",
+      "sportswear",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "REEFER BOOT 1.5MM S/TOE - blk/charcoal",
+      "POCKET REEF BOOT 1MM - black",
+      "REVIVAL LEATHER OPEN TOE - dark brown"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "machsanhayevuan42",
+    "name": "מחסן היבואן 42",
+    "endpoint": "https://machsanhayevuan.myshopify.com/api/ucp/mcp",
+    "site": "https://machsanhayevuan42.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ספורט ונוחות זולות",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעל בצבע שחור עם סמל זהב בחזית",
+      "נעלי ספורט – בז'",
+      "נעלי ספורט – כחול/לבן"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "elital",
+    "name": "עלית אל",
+    "endpoint": "https://elital.myshopify.com/api/ucp/mcp",
+    "site": "https://elital.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ספורט וסניקרס מותגים",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי סניקרס ECLYPTIX BASE - גברים",
+      "נעלי סניקרס ECLYPTIX 2000 - גברים",
+      "נעלי סניקרס BREAKNET SLEEK - נשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "platinexpress",
+    "name": "פלטין אקספרס",
+    "endpoint": "https://platinexpress1.myshopify.com/api/ucp/mcp",
+    "site": "https://www.platinexpress.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס מותגים (אדידס, פומה, קונברס)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי אדידס Handball Spezial נשים",
+      "נעלי אדידס Campus 00S נשים",
+      "נעלי UGG נשים Lowmel"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "bashgal",
+    "name": "בשגל",
+    "endpoint": "https://bashgal.myshopify.com/api/ucp/mcp",
+    "site": "https://bashgal.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טניס שולחן, כושר וספורט",
+    "categories": [
+      "fitness_gear",
+      "other",
+      "sneakers"
+    ],
+    "sample_titles": [
+      "נעלי טנ\"ש בטרפליי Lezoline Unizes II Shoes Navy",
+      "נעלי טנ\"ש בטרפליי Butterfly Lezoline Shoes Unizes White/Black",
+      "נעלי איגרוף -Venum Contender Boxing Shoes - White/Grey"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "fitbander",
+    "name": "FitBander",
+    "endpoint": "https://waggingham.myshopify.com/api/ucp/mcp",
+    "site": "https://www.fitbander.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גומיות התנגדות וציוד כושר ביתי",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "ערכת גומיות התנגדות מקצועית - 11 חלקים, לפלג גוף עליון ולרגליים",
+      "משקולות לרגליים (זוג) 1 ק\"ג - זוג משקולות קרסול מבית פיטבנדר",
+      "משקולות לרגליים (זוג) 3 ק\"ג - זוג משקולות קרסול מבית פיטבנדר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "strongful",
+    "name": "Strongful",
+    "endpoint": "https://strongfulclothing.myshopify.com/api/ucp/mcp",
+    "site": "https://strongful.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט לנשים (טייצים, טופים)",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "כפכפים",
+      "Oasis טייץ מתרחב",
+      "Brush מכנסיים מתקפלים מתרחבים"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "zsport",
+    "name": "Z Sport",
+    "endpoint": "https://zsport-il.myshopify.com/api/ucp/mcp",
+    "site": "https://www.zsport.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "Touch 503A - מכנסיים עם סיומת רחבה",
+      "Four Way Leggings - Midnight blue",
+      "Z SOCKS"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "raven",
+    "name": "RAVEN",
+    "endpoint": "https://ravensportwear.myshopify.com/api/ucp/mcp",
+    "site": "https://raven.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט וטייצים לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "טייץ LIRUX ארוך גבוה - BLACK",
+      "טייץ YALUUP.PRO מתרחב - SNOW WHITE",
+      "טייץ LIRUX ארוך גבוה - COFFEE"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "juvactivewear",
+    "name": "JUV Activewear",
+    "endpoint": "https://juv-activewearil.myshopify.com/api/ucp/mcp",
+    "site": "https://www.juv-activewear.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט ופילאטיס לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "PILATES SOCKS-WHITE",
+      "PILATES SOCKS-BLACK",
+      "מכנס פוטר לבן Cozy"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "dpactivewear",
+    "name": "DP Activewear",
+    "endpoint": "https://d-p-activewear.myshopify.com/api/ucp/mcp",
+    "site": "https://dp-activewear.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט וטייצים לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "Black Edition טייץ מתרחב",
+      "טייץ DORAIR",
+      "טייץ ASTRA"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "deer",
+    "name": "Deer",
+    "endpoint": "https://derecheretz.myshopify.com/api/ucp/mcp",
+    "site": "https://deer.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי הרים, טיפוס וציוד טיולים",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "גומי נגד החלקה לנעליים",
+      "נעלי טיולים Kepler 27",
+      "נעליים טקטיות Classic II 6.0"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "aztec",
+    "name": "Aztec",
+    "endpoint": "https://aztec1.myshopify.com/api/ucp/mcp",
+    "site": "https://aztec.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וסנדלי שטח",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Outback Boot",
+      "Orion X M",
+      "Orion IV M"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "omersport",
+    "name": "עומר ספורט",
+    "endpoint": "https://adidas-omer.myshopify.com/api/ucp/mcp",
+    "site": "https://omersport.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ריצה, הליכה וספורט (אדידס, ניו באלאנס)",
+    "categories": [
+      "sneakers",
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "ADIDAS ULTRABOUNCE RUNNING נעלי ריצה לגברים",
+      "New Balance MW577VK נעלי הליכה עם סקוץ לגברים",
+      "Adidas Duramo SL M נעלי ריצה ואימון לגברים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "arosport",
+    "name": "ארו ספורט",
+    "endpoint": "https://arosport.myshopify.com/api/ucp/mcp",
+    "site": "https://arosport.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ריצה (הוקה, און)",
+    "categories": [
+      "sneakers",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעלי ריצה הוקה אראהי 7 לנשים Hoka 1147851/VRM ARAHI 7 VANILLA /CREAM",
+      "נעלי ריצה תומכות הוקה אראהי 9 לנשים Hoka ARAHI 9 1176570/ALK ALABASTER/OAT MILK",
+      "נעלי ריצה הוקה אראהי 8 Hoka ARAHI 8 1168690/TYS TRUFFLE SALT"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "sportxisrael",
+    "name": "SportX",
+    "endpoint": "https://sportx-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://sportx-israel.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות וביגוד כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "גרבי ספורט גבוהות – שחור",
+      "חולצת טי-שרט ברצלונה | אליפות 28 לה ליגה",
+      "גרבי כדורגל נייק - צבע כחול כהה"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "thefutbolistacloset",
+    "name": "The Futbolista Closet",
+    "endpoint": "https://143f82.myshopify.com/api/ucp/mcp",
+    "site": "https://thefutbolistacloset.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת משחק חוץ נבחרת נורווגיה מונדיאל 2026",
+      "סט ילדים נבחרת ברזיל חוץ מונדיאל 2026",
+      "חולצת משחק בית נבחרת צרפת מונדיאל 2026"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "penaltees",
+    "name": "Penaltees",
+    "endpoint": "https://n0fzn1-ri.myshopify.com/api/ucp/mcp",
+    "site": "https://penaltees.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי כדורגל וסניקרס",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "men"
+    ],
+    "sample_titles": [
+      "סניקרס Spezial",
+      "NIKE - WHITE BLACK GOLD TF",
+      "סניקרס Gazelle"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "hoopers",
+    "name": "Hoopers",
+    "endpoint": "https://b34490-32.myshopify.com/api/ucp/mcp",
+    "site": "https://hoopers.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד כדורסל (ג'ורדן, NBA)",
+    "categories": [
+      "sportswear",
+      "men"
+    ],
+    "sample_titles": [
+      "מכנסי Jordan Cream Vintage (קרם/שחור) | HOOPERS",
+      "מכנסי Jordan Ice Smoke (אפור קרח) | HOOPERS",
+      "גרבי כדורסל ארוכות – טורקיז לבן | HOOPERS"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "jerseys",
+    "name": "Jerseys",
+    "endpoint": "https://ruwjgj-0f.myshopify.com/api/ucp/mcp",
+    "site": "https://www.jerseys.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "חולצות וחליפות כדורגל",
+    "categories": [
+      "sportswear",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצת כדורגל מנצ'סטר יונייטד מהדורה מיוחדת שחורה 26/27",
+      "חולצת כדורגל ברצלונה ספיידרמן 26/27",
+      "חולצת כדורגל ריבר פלייט חוץ 26/27"
+    ],
+    "notes": "מוכר מוצרי מותגים בינלאומיים; לא אומת שמדובר במוכר מורשה או בסחורה מקורית - לבדוק לפני הפעלה."
+  },
+  {
+    "platform": "ucp",
+    "key": "marsportwear",
+    "name": "MAR Sportwear",
+    "endpoint": "https://mar-sportwear.myshopify.com/api/ucp/mcp",
+    "site": "https://marsportwear.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "טייצים ובגדי ספורט לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "טייץ פדלפון מתרחב מחטב - דגם היילי | MAR SPORTWEAR",
+      "טייץ ארוך מתרחב מחטב לנשים - דגם סופיה | MAR SPORTWEAR",
+      "טייץ ארוך מחטב לנשים - דגם מדיסון | MAR SPORTWEAR"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "anjaly",
+    "name": "Anjaly",
+    "endpoint": "https://anjalynew.myshopify.com/api/ucp/mcp",
+    "site": "https://anjaly.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי יוגה",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "מכנסי לוטוס",
+      "מכנסי יסמין פיקה",
+      "מכנסי פונה"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "yogastore",
+    "name": "Yoga Store",
+    "endpoint": "https://yogastoreil.myshopify.com/api/ucp/mcp",
+    "site": "https://www.yogastore.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרני וציוד יוגה",
+    "categories": [
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "חדש -מזרן כושר דגם Movement עם רצועת נשיאה - עבה במיוחד",
+      "קוביית יוגה ספוג סטנדרטית אפור כהה",
+      "קוביית ספוג יוגה סטור שחור/אפור בהיר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "vlinksshop",
+    "name": "V Links",
+    "endpoint": "https://vlinks-7333.myshopify.com/api/ucp/mcp",
+    "site": "https://vlinksshop.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "שורט ללא כיווצים V Flower",
+      "טייץ מתקפל Folded Flare",
+      "טייץ מתקפל Contrast Foldover Flare"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "talisport",
+    "name": "Tali Sport",
+    "endpoint": "https://tali-sport-25.myshopify.com/api/ucp/mcp",
+    "site": "https://talisport.com",
+    "products": null,
+    "priced_share": 0.94,
+    "what_it_sells": "גרבי פילאטיס ובגדי ספורט לנשים",
+    "categories": [
+      "sportswear",
+      "women"
+    ],
+    "sample_titles": [
+      "גרבי פילאטיס גבוהות",
+      "גרבי פילאטיס",
+      "תחתון רב פעמי לשיקום במים"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "dugit2",
+    "name": "דוגית",
+    "endpoint": "https://dugit-store.myshopify.com/api/ucp/mcp",
+    "site": "https://www.dugit.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד צלילה, שחייה וספורט ימי",
+    "categories": [
+      "other",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "ADVENTURE 2mm Camo Socks גרבי צלילה וספורט ימי מניאופרן בעובי 2 מ\"מ",
+      "ADVENTURE diving shoe נעלי צלילה 5 מ\"מ",
+      "נעלי צלילה Mares Classic"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "tennistore",
+    "name": "Tennistore",
+    "endpoint": "https://tennisstoreil.myshopify.com/api/ucp/mcp",
+    "site": "https://www.tennistore.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי טניס, מחבטים וביגוד טניס",
+    "categories": [
+      "sneakers",
+      "sportswear",
+      "other"
+    ],
+    "sample_titles": [
+      "נעלי טניס גברים ASICS ASICS Solution Speed FF 3 Night Energy Black/Prism Blue",
+      "נעלי טניס גברים ASICS ASICS Solution Speed FF 4 GREY BLUE/IRONCLAD",
+      "נעלי טניס גברים ASICS GEL-DEDICATE 9 WHITE VINTAGE KHAKI"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "smashitpadel",
+    "name": "Smash It Padel",
+    "endpoint": "https://6994a8-d2.myshopify.com/api/ucp/mcp",
+    "site": "https://smashitpadel.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מחבטי, נעלי וציוד פאדל",
+    "categories": [
+      "other",
+      "sneakers"
+    ],
+    "sample_titles": [
+      "נעלי פאדל- adidas Courtquick Padel Shoes - Gold Met",
+      "נעלי פאדל - Crazyquick LS Padel Shoes - Ftwr White",
+      "נעלי פאדל adidas Crazyquick Boost Padel M White/Black/Gold 2026"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "tennisguys",
+    "name": "Tennis Guys",
+    "endpoint": "https://fe64a4-a6.myshopify.com/api/ucp/mcp",
+    "site": "https://tennisguys.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וציוד טניס",
+    "categories": [
+      "sneakers",
+      "other",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "נעלי טניס לילדים Babolat Propulse AC Junior Boy Blue | בבולט",
+      "נעלי טניס נשים Babolat SFX4 AC Women White | בבולט",
+      "נעלי וילסון פאדל לנשים | Hurakn Lite Wilson טורקיז"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "allforpadelisrael",
+    "name": "All For Padel",
+    "endpoint": "https://ddec90-fb.myshopify.com/api/ucp/mcp",
+    "site": "https://allforpadelisrael.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ומחבטי פאדל (אדידס)",
+    "categories": [
+      "sneakers",
+      "other"
+    ],
+    "sample_titles": [
+      "נעלי פאדל Crazyquick LS Padel Shoes - Ftwr White",
+      "נעלי פאדל adidas Crazyquick Boost - Core Black",
+      "נעלי פאדל adidas Courtquick - Gold Met"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bikesonline",
+    "name": "Bikes Online",
+    "endpoint": "https://ebikeparts.myshopify.com/api/ucp/mcp",
+    "site": "https://bikesonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי רכיבה, קסדות וציוד אופניים",
+    "categories": [
+      "other",
+      "sneakers"
+    ],
+    "sample_titles": [
+      "נעלי רכיבה לאופני כביש שימאנו Shimano RC7 (RC703)",
+      "נעלי רכיבה לאופני כביש שימאנו Shimano RC1 (RC102) שחור",
+      "נעלי רכיבה Crankbrothers Stamp Lace"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "zilkasport",
+    "name": "Zilka Sport",
+    "endpoint": "https://leatt-protectives.myshopify.com/api/ucp/mcp",
+    "site": "https://www.zilkasport.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וביגוד רכיבה",
+    "categories": [
+      "sneakers",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "Flat 1.0 | נעלי רכיבה - שחור",
+      "Flat 2.0 | נעלי רכיבה - שחור",
+      "Flat 1.0 | נעלי רכיבה - חום חולי"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "lapidot",
+    "name": "לפידות",
+    "endpoint": "https://lapi-me.myshopify.com/api/ucp/mcp",
+    "site": "https://lapidot.net",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי וציוד טיפוס",
+    "categories": [
+      "outdoor",
+      "shoes",
+      "other"
+    ],
+    "sample_titles": [
+      "ALPHA - נעל טיפוס למתחילים - נוחה ועמידה עם רצועה חיצונית רפויה",
+      "INDO - נעל טיפוס טכנית המותאמת לטיפוס אינדור/קירות טיפוס",
+      "CRUX - נעל טיפוס טכנית לביצועים גבוהים וורסטיליות גבוהה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "ultrawave",
+    "name": "Ultrawave",
+    "endpoint": "https://ultrawave-new.myshopify.com/api/ucp/mcp",
+    "site": "https://ultrawave.co.il",
+    "products": null,
+    "priced_share": 0.98,
+    "what_it_sells": "חליפות ונעלי גלישה",
+    "categories": [
+      "underwear_swim",
+      "other"
+    ],
+    "sample_titles": [
+      "נעלי גלישה לסלעים Superfreak",
+      "⁠Pocket Booties של Rip Curl - נעלי ריף",
+      "נעלי גלישה לחורף Oneill - Heat"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "ghostpro",
+    "name": "Ghost Pro",
+    "endpoint": "https://zwpir9-em.myshopify.com/api/ucp/mcp",
+    "site": "https://www.ghost-pro.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד אגרוף ואומנויות לחימה",
+    "categories": [
+      "fitness_gear",
+      "other",
+      "sneakers"
+    ],
+    "sample_titles": [
+      "Hayabusa Pro Boxing Shoes - נעלי איגרוף היאבוסה",
+      "Mayweather Champ Boxing Shoes - נעלי איגרוף מיוואתר",
+      "Hayabusa Talon Boxing Shoes- נעלי איגרוף טאלון היאבוסה"
+    ],
+    "notes": ""
+  }
+]

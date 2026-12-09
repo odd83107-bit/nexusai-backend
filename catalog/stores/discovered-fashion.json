@@ -1,0 +1,4226 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "mommyshop",
+    "name": "הממלכה הקסומה MommyShop",
+    "base_url": "https://www.mommyshop.co.il",
+    "site": "https://www.mommyshop.co.il",
+    "products": 19484,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ומוצרי תינוקות",
+    "categories": [
+      "baby",
+      "kids"
+    ],
+    "sample_titles": [
+      "מארז שני כובעי פלנל מידה 0-3 בז'",
+      "מארז שני כובעי פלנל מידה 0-3 ורוד בהיר",
+      "מארז שני כובעי פלנל מידה 0-3 כחול נייבי"
+    ],
+    "notes": "קטלוג גדול מאוד; כולל גם ציוד לבית ובטיחות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "duomo",
+    "name": "DUOMO",
+    "base_url": "https://duomo.co.il",
+    "site": "https://duomo.co.il",
+    "products": 2770,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים וביגוד מותגי יוקרה (טומי הילפיגר, ארמאני, אולסיינטס)",
+    "categories": [
+      "shoes",
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "נעלי סניקרס עור טומי הילפיגר",
+      "סניקרס זמש טומי הילפיגר",
+      "סוויטשירט חצי רוכסן BALR"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "via0101",
+    "name": "Via",
+    "base_url": "https://via0101.co.il",
+    "site": "https://via0101.co.il",
+    "products": 2513,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "LUAR מחוך MM11 – שחור",
+      "LUAR מיקרו שורט MM14- שחור",
+      "LUAR מחוך MM11 – קרוקודיל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "blueheart",
+    "name": "הלב הכחול",
+    "base_url": "https://blueheart.co.il",
+    "site": "https://blueheart.co.il",
+    "products": 2155,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נוחות (ברקמן, קפריס ועוד)",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "נעלי בית דגם Bond בצבע בז׳",
+      "נעלי בית דגם Bond בצבע טאופ",
+      "נעלי בית דגם Bond בצבע כחול"
+    ],
+    "notes": "רב-מותגי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hermosa",
+    "name": "הרמוסה",
+    "base_url": "https://hermosa.co.il",
+    "site": "https://hermosa.co.il",
+    "products": 2016,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה והלבשת לילה",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "סט סקסי דגם \"Petal Poetry\"",
+      "סט סקסי דגם \"Bluebell Muse\" – תכלת",
+      "Vinyl Muse – סט הלבשה תחתונה סקסית דמוי עור"
+    ],
+    "notes": "כולל מוצרי מבוגרים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lfyt",
+    "name": "לאפייט",
+    "base_url": "https://lfyt.co.il",
+    "site": "https://lfyt.co.il",
+    "products": 1515,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים, תיקים וארנקים",
+    "categories": [
+      "shoes",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מוקסין זמש עם פרנזים בגוון קוניאק",
+      "מוקסין זמש תכלת עם פרנזים",
+      "נעלי מוקסין זמש עם פרנזים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zipnet",
+    "name": "ZIP",
+    "base_url": "https://zipnet.co.il",
+    "site": "https://zipnet.co.il",
+    "products": 1514,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וילדות",
+    "categories": [
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלת סריג בסגנון טניס",
+      "סריג פסים קלאסי",
+      "סריג בשילוב חולצה"
+    ],
+    "notes": "רשת חנויות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yodfat",
+    "name": "יודפת",
+    "base_url": "https://yodfat.shop",
+    "site": "https://yodfat.shop",
+    "products": 1433,
+    "priced_share": 1.0,
+    "what_it_sells": "גרביים יפניים ואקססוריז",
+    "categories": [
+      "underwear_swim",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "גרבי כותנה עבה CHIYOJI דגם Marbel Marled צבע אפור בהיר",
+      "גרבי כותנה עבה CHIYOJI דגם Marbel Marled צבע כחול ירוק",
+      "גרבי כותנה עבה CHIYOJI דגם Marbel Marled צבע צ'ילי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "purpleilat",
+    "name": "Purple",
+    "base_url": "https://purpleilat.co.il",
+    "site": "https://purpleilat.co.il",
+    "products": 1402,
+    "priced_share": 0.98,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "סט סוהו",
+      "סריג סופי",
+      "סריג שייה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sandisrael",
+    "name": "Sand",
+    "base_url": "https://sandisrael.co.il",
+    "site": "https://sandisrael.co.il",
+    "products": 1381,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ילדים ונעלי ברפוט",
+    "categories": [
+      "shoes",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי ברפוט לילדים ביומכניקס גרוולין כחול 251850 A008",
+      "נעלי ברפוט לילדים ביומכניקס גרוולין בג 251320 A103",
+      "נעלי ספורט לילדים ביומכניקס גרוולין כחול 261730 A008"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gant",
+    "name": "GANT",
+    "base_url": "https://www.gant.co.il",
+    "site": "https://www.gant.co.il",
+    "products": 1342,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women",
+      "shoes"
+    ],
+    "sample_titles": [
+      "St Fairkon",
+      "Cuzmo Suede Sneakers",
+      "Teen Girls Striped Cardigan"
+    ],
+    "notes": "אתר מותג; כותרות באנגלית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "erroca",
+    "name": "אירוקה",
+    "base_url": "https://erroca.co.il",
+    "site": "https://erroca.co.il",
+    "products": 1322,
+    "priced_share": 1.0,
+    "what_it_sells": "משקפי שמש וראייה של מותגים",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "משקפי שמש Prada PRS D10S 29J80W 24",
+      "משקפי שמש Miu Miu MUS C51S ZVN70O 54",
+      "משקפי שמש RAY-BAN RBS 3686 186/3R 57"
+    ],
+    "notes": "כ-67% במלאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "annnafashion",
+    "name": "אופנת אנה",
+    "base_url": "https://annna-fashion.co.il",
+    "site": "https://annna-fashion.co.il",
+    "products": 1199,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "עליונית אובסידאן",
+      "סט אלינה",
+      "תיק צד גלורי קטן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "rudi",
+    "name": "רודי",
+    "base_url": "https://www.rudi.co.il",
+    "site": "https://www.rudi.co.il",
+    "products": 1184,
+    "priced_share": 1.0,
+    "what_it_sells": "מזוודות, תיקים ומוצרי עור (סמסונייט)",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "צמיד עור עגול לגבר בעובי 7 מ״מ, דגם RD-BRC-004",
+      "צמיד עור קלוע לגבר RUDI בעובי 5 מ״מ, דגם RD-BRC-003",
+      "צמיד עור לגבר RUDI ברוחב 1 ס״מ עם סוגר וו, דגם RD-BRC-002"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "francobane",
+    "name": "Franco Bane",
+    "base_url": "https://francobane.com",
+    "site": "https://francobane.com",
+    "products": 1167,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי גברים",
+    "categories": [
+      "shoes",
+      "men"
+    ],
+    "sample_titles": [
+      "נעל מוקסין לגבר אלגנט 4005 יין",
+      "נעל מוקסין לגבר 15086 חום כהה",
+      "נעל מוקסין לגבר 15086 אוף ווייט"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ricco",
+    "name": "Ricco מותגים",
+    "base_url": "https://ricco.co.il",
+    "site": "https://ricco.co.il",
+    "products": 1157,
+    "priced_share": 1.0,
+    "what_it_sells": "מותגי אופנה לגברים ונשים (דיזל ועוד)",
+    "categories": [
+      "men",
+      "women",
+      "shoes",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "סניקרס עור שחורות Star Line",
+      "תיק צד ג’ינס 1DR Dome-Mini",
+      "תיק צד עור שחור 7 Leather Crossbody Bag"
+    ],
+    "notes": "רב-מותגי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tik4u",
+    "name": "TIK4U",
+    "base_url": "https://tik4u.co.il",
+    "site": "https://tik4u.co.il",
+    "products": 1135,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים, מזוודות ותיקי גב (JanSport)",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מטרייה מתקפלת ידנית Impliva Falconetti",
+      "תיק גב ג'נספורט ביג סטודנט Jansport Big Student",
+      "תיק גב ג'נספורט ביג סטודנט ורוד Jansport Big Student Pink Ice"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "celio",
+    "name": "סליו",
+    "base_url": "https://celio.co.il",
+    "site": "https://celio.co.il",
+    "products": 1120,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "מעיל קפוצ'ון DRYCORE בגזרת אוברסייז – ירוק חאקי",
+      "חולצת טי Street Fighter בגזרת אוברסייז – לבן",
+      "סווטשירט קפוצ'ון Street Fighter בגזרת אוברסייז – אפור"
+    ],
+    "notes": "רשת בינלאומית, מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "orangeclub",
+    "name": "OrangeClub",
+    "base_url": "https://orangeclub.co.il",
+    "site": "https://orangeclub.co.il",
+    "products": 1098,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וגברים",
+    "categories": [
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "מעיל פאפר נשים בגזרה משוחררת עם דוגמת סריגה צמתית TH",
+      "ז'קט בלוזון נשים עם גימור מצופה צמר אדרה A/X",
+      "ז'קט ג'ינס נשים עם פפלום ומותן מהודקת CK"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "diesel",
+    "name": "דיזל",
+    "base_url": "https://diesel.co.il",
+    "site": "https://diesel.co.il",
+    "products": 1092,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים, ביגוד ואקססוריז דיזל",
+    "categories": [
+      "men",
+      "women",
+      "bags_accessories",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "שלישיית תחתוני בוקסר מכותנה אלסטית עם חגורת לוגו – שחור/כחול",
+      "2032 – די קרולי בי דאבליו ג׳וג ג׳ינס בגזרה רגילה – שחור/אפור כהה",
+      "2024 – די מאקס ג׳ינס בגזרה רגילה – שחור/אפור כהה"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "uvsunway",
+    "name": "SUNWAY",
+    "base_url": "https://uvsunway.com",
+    "site": "https://uvsunway.com",
+    "products": 1085,
+    "priced_share": 0.98,
+    "what_it_sells": "בגדי ים וביגוד עם הגנה מהשמש",
+    "categories": [
+      "underwear_swim",
+      "kids",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "בגדי ים וחתירה תרמיים – איך בוחרים מידה ודגם",
+      "חולצת בגד ים לייקרה פליז תרמית – לוגו סמל כיס",
+      "בגד ים ארוך לילדות 171"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "biktataor",
+    "name": "בקתת העור",
+    "base_url": "https://biktataor.co.il",
+    "site": "https://biktataor.co.il",
+    "products": 1070,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נוחות וכפכפים",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "כפכפי קלוגס נוחות Aeroflexy דגם 7712 – אבזם וניטים | שחור",
+      "כפכפי קלוגס נוחות Aeroflexy דגם 7712 – אבזם וניטים | חום קפה",
+      "כפכפי קלוגס נוחות Aeroflexy דגם 7712 – אבזם וניטים | טאופ"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "stor75",
+    "name": "STOR75",
+    "base_url": "https://stor75.co.il",
+    "site": "https://stor75.co.il",
+    "products": 1055,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים וביגוד מותגים (דיזל ועוד)",
+    "categories": [
+      "men",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "ג'ינס דיזל D-AKEMI 007FD כחול כהה משופשף לנשים",
+      "ג'ינס דיזל D-SIRE 0DLDC כחול בינוני לנשים",
+      "ג'ינס דיזל E-KROOLEY 09R17 כחול משופשף לגברים"
+    ],
+    "notes": "רב-מותגי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bianconero",
+    "name": "ביאנקונרו",
+    "base_url": "https://bianconero.co.il",
+    "site": "https://bianconero.co.il",
+    "products": 1038,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "A-BELLS-top-gold",
+      "A-BELLS-top-ivory",
+      "A-DALAS"
+    ],
+    "notes": "כותרות באנגלית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "alter",
+    "name": "אלטר",
+    "base_url": "https://alter.co.il",
+    "site": "https://alter.co.il",
+    "products": 1037,
+    "priced_share": 1.0,
+    "what_it_sells": "מזוודות, תיקים ומטריות",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מטריה 3 פילים אוטומטית Three Elephants Umbrella",
+      "מטריה 3 פילים אוטומטית- מופע פרחים במגע מים- Three Elephants",
+      "סט טרולי פרימיום לעסקים + תיק גב למחשב 15.6\" Travelpro Platinum Elite"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nitichic",
+    "name": "Niti Chic",
+    "base_url": "https://nitichic.com",
+    "site": "https://nitichic.com",
+    "products": 999,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "סריג שחור CROP",
+      "שמלת סריג שווה",
+      "מעיל שווה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kiwikids",
+    "name": "קיווי קידס (הוניגמן קידס)",
+    "base_url": "https://kiwi-kids.co.il",
+    "site": "https://kiwi-kids.co.il",
+    "products": 975,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים ותינוקות",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "ג'ינס אפור",
+      "ג'ינס שחור עם כוכבים",
+      "ג'ינס עם תפרים"
+    ],
+    "notes": "רשת ארצית; honigman.co.il מפנה לכאן. כ-79% מהמוצרים עם תמונה ב-API. robots.txt מבקש 15 שניות בין בקשות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nappa",
+    "name": "NAPPA",
+    "base_url": "https://nappa.co.il",
+    "site": "https://nappa.co.il",
+    "products": 971,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים וארנקים",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "תיק אלכסון לנשים כרם גדול חום | נטע שדה",
+      "תיק לנשים כרם גדול שחור | נטע שדה",
+      "תיק גב קומסי קומסה מיני חום בהיר נובוק | נטע שדה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "brook36",
+    "name": "Brook 36",
+    "base_url": "https://brook36.co.il",
+    "site": "https://brook36.co.il",
+    "products": 912,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ותיקי מותגי רחוב (BALR, Sprayground)",
+    "categories": [
+      "men",
+      "bags_accessories",
+      "kids"
+    ],
+    "sample_titles": [
+      "תיק גב BALR",
+      "תיק גב SPRAYGROUND",
+      "תיק רחצה SPRAYGROUND"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "menzone",
+    "name": "MenZone",
+    "base_url": "https://menzone.co.il",
+    "site": "https://menzone.co.il",
+    "products": 909,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "סווטפנטב בגזרה רחבה כותנת פיגמנט ביטנת פליז 681",
+      "סווטפנטס בגזרה רחבה ומרקם רך סיומת צמודה 677",
+      "סווטםנטס בגזרה רחבה ומעוקלת כותנת פיגמנט 675"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "posh",
+    "name": "POSH",
+    "base_url": "https://www.posh.co.il",
+    "site": "https://www.posh.co.il",
+    "products": 898,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב ונעלי ערב",
+    "categories": [
+      "women",
+      "shoes"
+    ],
+    "sample_titles": [
+      "נעלי עקב ערב כסופות אלגנטיות עם רצועות ואבזמי אבנים",
+      "שמלת ערב ארוכה מקטיפה בגוון ירוק בקבוק עם כתפיים חשופות",
+      "שמלת ערב מקסי שחורה עם פרחים כסופים וכתפיים חשופות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "assafpelleg",
+    "name": "אסף פלג",
+    "base_url": "https://assafpelleg.com",
+    "site": "https://assafpelleg.com",
+    "products": 860,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מעצב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "פאנטום פרינט פרחים פטרול",
+      "חולצה פירואט נייבי",
+      "חולצה פירואט חומה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "leaderkids",
+    "name": "לידר",
+    "base_url": "https://leaderkids.co.il",
+    "site": "https://leaderkids.co.il",
+    "products": 850,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ונעלי ילדים",
+    "categories": [
+      "kids",
+      "baby",
+      "shoes"
+    ],
+    "sample_titles": [
+      "מגף DR פפיון",
+      "גרביון כותנה בייבי",
+      "נעל בית פרווה נערות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kbfashion",
+    "name": "KB",
+    "base_url": "https://kbfashion.co.il",
+    "site": "https://kbfashion.co.il",
+    "products": 842,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים ונשים",
+    "categories": [
+      "kids",
+      "women"
+    ],
+    "sample_titles": [
+      "בגד ים עוגן",
+      "תיק מותג KB בצבע ג’ינס",
+      "חולצת פופלין ואפודת סריג"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kalgav",
+    "name": "קל גב",
+    "base_url": "https://kalgav.co.il",
+    "site": "https://kalgav.co.il",
+    "products": 841,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקי גב, ילקוטים ומזוודות",
+    "categories": [
+      "bags_accessories",
+      "kids"
+    ],
+    "sample_titles": [
+      "קלמר CANVAS",
+      "Turbo Stitch טרולי ורוד \"18",
+      "Turbo Stitch טרולי תכלת \"18"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lamorin",
+    "name": "Lamorin",
+    "base_url": "https://lamorin.co.il",
+    "site": "https://lamorin.co.il",
+    "products": 815,
+    "priced_share": 0.99,
+    "what_it_sells": "אופנת נשים וג'ינסים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "בגד גוף Mm-15",
+      "בגד גוף מנומר Mm-15",
+      "בגד גוף Mm-19"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "readyonline",
+    "name": "Ready Online",
+    "base_url": "https://www.readyonline.co.il",
+    "site": "https://www.readyonline.co.il",
+    "products": 796,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקי גב Sprayground ואקססוריז",
+    "categories": [
+      "bags_accessories",
+      "kids"
+    ],
+    "sample_titles": [
+      "תיק גב ספרייגראונד SPRAYGROUND MARVEL AVENGERS DOOMSDAY COMIC PANELS DLXSR BACKPACK",
+      "תיק גב ספרייגראונד SPRAYGROUND MARVEL AVENGERS DOOMSDAY TEAR REVEAL DLXSV BACKPACK",
+      "תיק גב ספרייגראונד SPRAYGROUND SHARK CENTRAL ACRYLIC TAGS DLXSV BACKPACK"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shiloronen",
+    "name": "בוטיק שילה רונן",
+    "base_url": "https://shilo-ronen.com",
+    "site": "https://shilo-ronen.com",
+    "products": 787,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וילדות",
+    "categories": [
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "מעיל פרווה חום",
+      "ג׳קט דמוי עור אלגנט שמנת",
+      "ג׳קט דמוי עור אלגנט חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "leejeans",
+    "name": "Lee",
+    "base_url": "https://leejeans.co.il",
+    "site": "https://leejeans.co.il",
+    "products": 774,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים ואופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "ג׳ינס David בגזרת Regular",
+      "מכנסי Henry",
+      "ג׳ינס Stella בגזרה מתרחבת"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sockstohome",
+    "name": "גרביים עד הבית",
+    "base_url": "https://sockstohome.co.il",
+    "site": "https://sockstohome.co.il",
+    "products": 761,
+    "priced_share": 1.0,
+    "what_it_sells": "גרביים, טייצים והלבשה תרמית",
+    "categories": [
+      "underwear_swim",
+      "women",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "טייץ טרמי נשים",
+      "טייץ ארוך רייב דגם 90600",
+      "כובע דגם IMRA"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "galityaccoby",
+    "name": "גלית יעקובי",
+    "base_url": "https://www.galityaccoby.co.il",
+    "site": "https://www.galityaccoby.co.il",
+    "products": 689,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה צנועה – אלומה (שחור)",
+      "שמלה צנועה – אלומה (חום)",
+      "שמלה צנועה – אלומה (בורדו)"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoesandwhos",
+    "name": "Shoes & Who's",
+    "base_url": "https://shoesandwhos.co.il",
+    "site": "https://shoesandwhos.co.il",
+    "products": 688,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ילדים",
+    "categories": [
+      "shoes",
+      "kids"
+    ],
+    "sample_titles": [
+      "מגפון JAVITO",
+      "מגפון FITO",
+      "מוקסין FIJO"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shreibers",
+    "name": "גרבי שרייבר",
+    "base_url": "https://shop.shreibers.com",
+    "site": "https://shop.shreibers.com",
+    "products": 687,
+    "priced_share": 0.99,
+    "what_it_sells": "גרביים, טישרטים והלבשה בסיסית",
+    "categories": [
+      "underwear_swim",
+      "women",
+      "kids",
+      "men"
+    ],
+    "sample_titles": [
+      "חולצת טישרט כותנה נערות/ נשים חום",
+      "חולצת טישרט כותנה נערות/ נשים מוקה",
+      "חולצת תלבושת אור לציון יסודי רחובות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "edith",
+    "name": "Edith",
+    "base_url": "https://edith.co.il",
+    "site": "https://edith.co.il",
+    "products": 675,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה (טריומף ועוד)",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "תחתון חוטיני כותנה רחב במותן",
+      "חזיית תחרה בראלט ללא קשת וללא ריפוד Triumph Love in Lace N",
+      "חזיית מינימייזר Comfort Contour W01 טריומף – 40% הנחה!"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "goluggage",
+    "name": "גו לאגג'",
+    "base_url": "https://goluggage.co.il",
+    "site": "https://goluggage.co.il",
+    "products": 671,
+    "priced_share": 1.0,
+    "what_it_sells": "מזוודות ותיקי נסיעה",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מזוודת בד גדולה קלת משקל משקל, דוחה מים 32\" מבית המותג היוקרתי דגם PAMIR",
+      "מזוודה ענקית קשיחה ואיכותית 32\" דגם NEVADA מותג TROOPER",
+      "סט מזוודות קשיחות ואיכותיות 20\"/28\"/32\" דגם NEVADA מותג TROOPER"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cameleon",
+    "name": "קמיליון",
+    "base_url": "https://cameleon.co.il",
+    "site": "https://cameleon.co.il",
+    "products": 653,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה ובגדי הנקה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חצאית דרור",
+      "חצאית שיר",
+      "חצאית נוי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "laborsa",
+    "name": "לה בורסה",
+    "base_url": "https://laborsa.co.il",
+    "site": "https://laborsa.co.il",
+    "products": 636,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים, ארנקים ומזוודות",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "תיק ללפטופ דמוי עור \"LB2055 13 שחור",
+      "תיק ללפטופ דמוי עור \"LB2055 13 חום",
+      "תיק למחשב נייד דמוי עור \"LB2055 13 בז'"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "simplylove",
+    "name": "בא מאהבה Simply Love",
+    "base_url": "https://simplylove.com",
+    "site": "https://simplylove.com",
+    "products": 594,
+    "priced_share": 0.99,
+    "what_it_sells": "אופנת נשים בסגנון בוהו",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "LET THE LIGHT IN ✨",
+      "חולצה מנומרת Gypsy bloom",
+      "חולצה Easy days כחול"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoestore",
+    "name": "ShoeStore",
+    "base_url": "https://shoestore.co.il",
+    "site": "https://shoestore.co.il",
+    "products": 574,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ילדים, גברים ונעלי נוחות",
+    "categories": [
+      "shoes",
+      "kids",
+      "men"
+    ],
+    "sample_titles": [
+      "נעלי בנות דגם 112C",
+      "נעלי בנות דגם 120H",
+      "נעלי בנות דגם 116H"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "wranglerjeans",
+    "name": "רנגלר",
+    "base_url": "https://wranglerjeans.co.il",
+    "site": "https://wranglerjeans.co.il",
+    "products": 572,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים ואופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "ג׳ינס Montana",
+      "ג׳ינס בגזרת Bootcut",
+      "ג׳ינס בגזרת Flare"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mshoes",
+    "name": "מרתף ההנעלה",
+    "base_url": "https://mshoes.co.il",
+    "site": "https://mshoes.co.il",
+    "products": 560,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "נעליים לנשים יערית חום -BEAUTIFUL",
+      "נעליים לנשים יערית קוניאק -BEAUTIFUL",
+      "נעליים לנשים גפנית שחור -BEAUTIFUL"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shirahadasha",
+    "name": "שירה חדשה",
+    "base_url": "https://shira-hadasha.com",
+    "site": "https://shira-hadasha.com",
+    "products": 559,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "טייץ ארוך",
+      "חליפת פרשנטרי",
+      "ג'קט טרנץ' גינס"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "arnakrishon",
+    "name": "ארנקי ראשון",
+    "base_url": "https://arnakrishon.co.il",
+    "site": "https://arnakrishon.co.il",
+    "products": 545,
+    "priced_share": 0.98,
+    "what_it_sells": "ארנקים, תיקים ומזוודות",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "מטריות איכותיות וקלות של 3 פילים חברה יפנית",
+      "מזוודה קשיחה 28 איינץ VIGOR דגם 004-28-1",
+      "מזוודה קשיחה 24 אינץ VIGOR דגם 004-24-2"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "princessafashion",
+    "name": "פרינססה",
+    "base_url": "https://princessafashion.com",
+    "site": "https://princessafashion.com",
+    "products": 529,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "גרבון טייץ עם רגלית – שחור",
+      "אוברול ארוך מונה – שחור",
+      "ג׳קט דמוי עור מאלטה – חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "embrya",
+    "name": "אמבריא",
+    "base_url": "https://www.embrya.co.il",
+    "site": "https://www.embrya.co.il",
+    "products": 515,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי הריון והנקה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "טוניקת סריג להריון מאמי – שחור",
+      "צמד חמד של בייסיק להריון",
+      "Essências de Portugal Azulejos מארז סבונים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "babybasic",
+    "name": "Babybasic",
+    "base_url": "https://babybasic.co.il",
+    "site": "https://babybasic.co.il",
+    "products": 510,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי תינוקות וילדים בסיסיים",
+    "categories": [
+      "baby",
+      "kids"
+    ],
+    "sample_titles": [
+      "חמישיית סטים – בגד גוף ורגלית פלנל – חלקים | פיל | היפופוטם | ציטה | מגוון מידות",
+      "חמישיית סטים – בגד גוף ורגלית פלנל – חלקים | פיל | אסטרונאוט | ציטה | מגוון מידות",
+      "שלישיית סדינים – לבן | שמנת | מוקה – מיטת תינוק/מיטת מעבר | לול | עריסה | עגלת \"אמבטיה\""
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tamnoon",
+    "name": "תמנון",
+    "base_url": "https://tamnoon.com",
+    "site": "https://tamnoon.com",
+    "products": 501,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנה לכל המשפחה במחירים נמוכים",
+    "categories": [
+      "women",
+      "men",
+      "kids"
+    ],
+    "sample_titles": [
+      "קפוצ'ון עם הדפס",
+      "סריג פסים בנות",
+      "מעיל פרווה בנות"
+    ],
+    "notes": "רשת ארצית (TNT), מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nofbendrimer",
+    "name": "נוף בנדרימר",
+    "base_url": "https://nofbendrimer.co.il",
+    "site": "https://nofbendrimer.co.il",
+    "products": 497,
+    "priced_share": 1.0,
+    "what_it_sells": "מטפחות וכיסויי ראש",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "מטפחת לונג ספארי צמר ופרנזים חום כחול",
+      "מטפחת לונג ספארי צמר ופרנזים ירוק מוקה",
+      "מטפחת לונג ספארי צמר ופרנזים אפור שמנת שחור"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "operaltd",
+    "name": "אופנת אופרה",
+    "base_url": "https://operaltd.co.il",
+    "site": "https://operaltd.co.il",
+    "products": 481,
+    "priced_share": 0.99,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "סריג דפוס פרחים",
+      "סריג עם צווארון וכפתורים",
+      "חולצה קטיפה מפתח וי"
+    ],
+    "notes": "מוצר בדיקה (\"test product\") בראש הקטלוג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoes2u",
+    "name": "Shoes2u",
+    "base_url": "https://www.shoes2u.co.il",
+    "site": "https://www.shoes2u.co.il",
+    "products": 408,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים לגברים, נשים וילדים, רב-מותגי",
+    "categories": [
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "מגף אוסטרלי עבודה לגברים עור SOL",
+      "DOCKERS – נעל קז׳ואל עם שרוכים צבע חום",
+      "DOCKERS – נעל קז׳ואל עם שרוכים צבע שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "roberto",
+    "name": "Roberto",
+    "base_url": "https://roberto.online",
+    "site": "https://roberto.online",
+    "products": 408,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "מכנסי ספורט עם כיס קרגו – חום",
+      "מכנסי ספורט עם כיס קרגו – אפור/כחול",
+      "מכנסי ספורט עם כיס קרגו – שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mekimi",
+    "name": "מקימי",
+    "base_url": "https://mekimi.co.il",
+    "site": "https://mekimi.co.il",
+    "products": 401,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה, כולל מידות גדולות",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "סריג חורפי עם דוגמה",
+      "ג'קט דמוי עור קצר",
+      "חצאית קורדרוי עם קפל"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zedekfashion",
+    "name": "צדק פאשן",
+    "base_url": "https://zedek-fashion.co.il",
+    "site": "https://zedek-fashion.co.il",
+    "products": 381,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד לכל המשפחה",
+    "categories": [
+      "kids",
+      "baby",
+      "men"
+    ],
+    "sample_titles": [
+      "שלישיית גרבי מגבת בייבי בנים נגד החלקה",
+      "חליפת קופר לגבר",
+      "חליפת פוטר רוכסן לגבר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sdebar",
+    "name": "Sdebar",
+    "base_url": "https://sdebar.co.il",
+    "site": "https://sdebar.co.il",
+    "products": 378,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת פלאש בורדו",
+      "שמלת גאמבל מוקה",
+      "שמלת בורד שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoes24",
+    "name": "Shoes24",
+    "base_url": "https://shoes24.co.il",
+    "site": "https://shoes24.co.il",
+    "products": 372,
+    "priced_share": 0.59,
+    "what_it_sells": "נעלי נוחות (בירקנשטוק, FitFlop, אסיקס)",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "FitFlop | E4P-001 נעלי סניקרס סופר שחור",
+      "ARO JAQ Stone סניקרס זמש ובד לנשים",
+      "ARO JAQ Grey סניקרס זמש ובד לנשים"
+    ],
+    "notes": "כ-59% מהמוצרים עם מחיר ובמלאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hadas",
+    "name": "HADAS",
+    "base_url": "https://hadas.co.il",
+    "site": "https://hadas.co.il",
+    "products": 371,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "עליונית בל",
+      "מכנס בל",
+      "אפודה בל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "thestoreil",
+    "name": "The Store",
+    "base_url": "https://thestore-il.com",
+    "site": "https://thestore-il.com",
+    "products": 364,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וילדות צנועה",
+    "categories": [
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלת ערב צנועה ריין – חום/יין",
+      "שמלת מקסי בת הים – בורדו",
+      "שמלת מקסי בת הים – חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "afarseck",
+    "name": "אפרסק",
+    "base_url": "https://afarseck.co.il",
+    "site": "https://afarseck.co.il",
+    "products": 344,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדים ותינוקות חגיגיים",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "חליפת ברית ARTHUR",
+      "סניקרס LOGAN",
+      "כתר SALI"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "prettyballerinas",
+    "name": "Pretty Ballerinas",
+    "base_url": "https://prettyballerinas.co.il",
+    "site": "https://prettyballerinas.co.il",
+    "products": 337,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי בלרינה ונעלי נשים",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "Gretschen",
+      "Ella",
+      "Nicole"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "maayanshtub",
+    "name": "מעיין שטוב",
+    "base_url": "https://maayanshtub.co.il",
+    "site": "https://maayanshtub.co.il",
+    "products": 331,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה (טריומף, סלוגי)",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "סלוגי חזיית טי-שרט חלקה ללא קשת – sloggi ZERO Feel 2.0 THE UP TShirt Bra",
+      "טריומף ברלט ללא קשת וללא ריפוד – Triumph Love in Lace N",
+      "סלוגי חזיית טי-שרט ללא קשת – sloggi ZERO Feel Pure THE UP TShirt Bra"
+    ],
+    "notes": "רב-מותגי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bash",
+    "name": "ba&sh",
+    "base_url": "https://ba-sh.co.il",
+    "site": "https://ba-sh.co.il",
+    "products": 323,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מותג צרפתי",
+    "categories": [
+      "women",
+      "shoes",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "ZOLIE SHIRT",
+      "COLOW COLIVIA ANKLE BOOTS",
+      "delta 2"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salinka",
+    "name": "Salinka",
+    "base_url": "https://salinka.co.il",
+    "site": "https://salinka.co.il",
+    "products": 321,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ותיקי ערב",
+    "categories": [
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "תיק ערב אמה זהב",
+      "תיק ערב בריטני זהב",
+      "תיק ערב אמה כסף"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gayaboutique",
+    "name": "גאיה בוטיק",
+    "base_url": "https://gaya-boutique.co.il",
+    "site": "https://gaya-boutique.co.il",
+    "products": 300,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וחליפות",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חליפת קנדי – לבן",
+      "חליפת קנדי – חום",
+      "חליפת קנדי – שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "almaonline",
+    "name": "Alma",
+    "base_url": "https://almaonline.co.il",
+    "site": "https://almaonline.co.il",
+    "products": 300,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים ונעליים",
+    "categories": [
+      "women",
+      "shoes"
+    ],
+    "sample_titles": [
+      "סניקרס זמש RAY | טורקיז",
+      "סניקרס זמש RAY | אבן",
+      "סניקרס זמש RAY | חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "aprilfashion",
+    "name": "אפריל",
+    "base_url": "https://april-fashion.com",
+    "site": "https://april-fashion.com",
+    "products": 293,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה קולר שילוב",
+      "שמלה מידי אילנית",
+      "שמלה מולי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salinafashion",
+    "name": "SALINA",
+    "base_url": "https://salinafashion.com",
+    "site": "https://salinafashion.com",
+    "products": 283,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "מעיל/ שמלה טרנץ מנומר",
+      "מעיל פרווה ארוך בשילוב אבזם עור קרם בהיר",
+      "מעיל פרווה ארוך בשילוב אבזם עור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "iritirit",
+    "name": "אירית",
+    "base_url": "https://irit-irit.com",
+    "site": "https://irit-irit.com",
+    "products": 272,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חליפת קלריס אבן",
+      "שמלת מיאמי מנומרת",
+      "שמלת נועה שחורה"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kisim",
+    "name": "Kisim",
+    "base_url": "https://kisim.com",
+    "site": "https://kisim.com",
+    "products": 260,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים וארנקים מעור",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "ארנק מתקפל – בז׳ עם טורקיז (תכלת)",
+      "ארנק מתקפל – טורקיז עם בז׳",
+      "ארנק מתקפל – חום עם בז׳"
+    ],
+    "notes": "מותג ישראלי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "reel",
+    "name": "REEL",
+    "base_url": "https://reel.co.il",
+    "site": "https://reel.co.il",
+    "products": 251,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "סריג פריזי סלומון",
+      "REbEL טי שיפון",
+      "בלייזר צבאי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "comfortzoneboutique",
+    "name": "קומפורט זון",
+    "base_url": "https://comfortzoneboutique.com",
+    "site": "https://comfortzoneboutique.com",
+    "products": 250,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים במידות גדולות",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "תיק צד | טיגריס לבן",
+      "תיק צד | טיגריס אדום",
+      "תיק גב | סתיו בוורוד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "brachaonline",
+    "name": "ברצ'ה",
+    "base_url": "https://bracha-online.co.il",
+    "site": "https://bracha-online.co.il",
+    "products": 250,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה פפלום שרוכים",
+      "שמלה כיווצים לרוחב הבטן",
+      "שמלת מקסי פונפונים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "grassshoes",
+    "name": "נעלי גראס",
+    "base_url": "https://grass-shoes.co.il",
+    "site": "https://grass-shoes.co.il",
+    "products": 245,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים וגברים",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "מגפי גרב מעל הברך עם עקב קיילי",
+      "מגף קפלים לינדי",
+      "מגף קפלים מירנדה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "orligolan",
+    "name": "אורלי גולן",
+    "base_url": "https://orligolan.online",
+    "site": "https://orligolan.online",
+    "products": 204,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מעצבת",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חולצת פסים קלילה בגוונים אפורים -דגם נעימה",
+      "חולצת פסים חרדליים-דגם נעימה",
+      "חולצה עם מחשף V-דגם נעימה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bogart",
+    "name": "בוגרט",
+    "base_url": "https://bogart.co.il",
+    "site": "https://bogart.co.il",
+    "products": 203,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "מעיל CORDAROY QUILTED",
+      "חולצה ש.א CUSTOM FIT",
+      "CARDIGAN NYLON CH"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "triumph",
+    "name": "טריומף",
+    "base_url": "https://triumph.co.il",
+    "site": "https://triumph.co.il",
+    "products": 202,
+    "priced_share": 1.0,
+    "what_it_sells": "חזיות והלבשה תחתונה",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "סלוגי תחתונים מותן גבוה – sloggi ZERO Feel 2.0 High waist",
+      "טריומף תחתונים בגזרת היפסטר חוטיני – Triumph Amourette Hipster String",
+      "סלוגי חזיית טי-שרט חלקה ללא קשת – sloggi ZERO Feel 2.0 THE UP TShirt Bra"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ringobag",
+    "name": "Ringo",
+    "base_url": "https://ringobag.co.il",
+    "site": "https://ringobag.co.il",
+    "products": 200,
+    "priced_share": 0.97,
+    "what_it_sells": "תיקים, ארנקים ועגלות קנייה",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "עגלת שוק עולה מדרגות מאלומיניום",
+      "עגלת שוק פשוטה מבד קורדורה הדפסים",
+      "עגלת שוק מאלומיניום עם בד גדול"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "manhattango",
+    "name": "מנהטן GO",
+    "base_url": "https://manhattan-go.co.il",
+    "site": "https://manhattan-go.co.il",
+    "products": 192,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים אופנתיות",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "נעל נשים אופנתית \"בונטני\" דגם מחורר צבע ניוד – *מבצע רק 189 ש\"ח בלבד*",
+      "נעל נשים אופנתית \"בונטני\" דגם מחורר צבע לבן – *מבצע רק 189 ש\"ח בלבד*",
+      "סקוני INTEGRITY METRO WIDE שחור עור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bonbonfashion",
+    "name": "בונבון",
+    "base_url": "https://bonbon-fashion.co.il",
+    "site": "https://bonbon-fashion.co.il",
+    "products": 168,
+    "priced_share": 0.97,
+    "what_it_sells": "אופנת ילדים",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלת ריקמה בשרוול",
+      "תיק הצלה- איחוד הצלה",
+      "תיק הצלה- מד'א"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "vanzen",
+    "name": "Vanzen & Friends",
+    "base_url": "https://vanzen.co.il",
+    "site": "https://vanzen.co.il",
+    "products": 136,
+    "priced_share": 0.97,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "גופיית עטלף ELYSÉE",
+      "חולצה ארוכה גזרה צמודה Stucco",
+      "חולצה ארוכה גזרה צמודה SINNERS"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shoester",
+    "name": "Shoester",
+    "base_url": "https://shoester.co.il",
+    "site": "https://shoester.co.il",
+    "products": 124,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ילדים של מותגים (מייקל קורס)",
+    "categories": [
+      "shoes",
+      "kids"
+    ],
+    "sample_titles": [
+      "מגפי Michael Kors ילדות ונערות | KALINA",
+      "סניקרס Michael Kors ילדות ונערות | ALINE",
+      "מגפי Michael Kors ילדות ונערות | PAYTON KAMRYN"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "littleamore",
+    "name": "Little Amore",
+    "base_url": "https://littleamore.co.il",
+    "site": "https://littleamore.co.il",
+    "products": 111,
+    "priced_share": 0.97,
+    "what_it_sells": "בגדי ומוצרי תינוקות",
+    "categories": [
+      "baby",
+      "kids"
+    ],
+    "sample_titles": [
+      "כרית ברית- פשתן לבן מלמלה",
+      "Fabric Mist – מבשם בדים",
+      "שמיכת אינטרלוק מלמלה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hnr",
+    "name": "HNR",
+    "base_url": "https://hnr.co.il",
+    "site": "https://hnr.co.il",
+    "products": 106,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדים חגיגיים",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "מכנס הראל | כחול נייבי",
+      "ג'קט הראל | כחול נייבי",
+      "פפיון הראל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "jansport",
+    "name": "JanSport",
+    "base_url": "https://jansport.co.il",
+    "site": "https://jansport.co.il",
+    "products": 105,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקי גב",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "Big Day Pack",
+      "Agave Backpack",
+      "All Around Pack Medium"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "newsshoes",
+    "name": "נעלי ניוז",
+    "base_url": "https://news-shoes.co.il",
+    "site": "https://news-shoes.co.il",
+    "products": 104,
+    "priced_share": 0.99,
+    "what_it_sells": "נעלי נשים, הוואיאנס",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "מגפון זמש עור יגואר",
+      "כפכף פרווה טבעוני",
+      "מגפון זיפ קלאסי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "oritvezehava",
+    "name": "אורית וזהבה",
+    "base_url": "https://oritvezehava.co.il",
+    "site": "https://oritvezehava.co.il",
+    "products": 97,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "אלנה",
+      "איזבלה",
+      "נואר"
+    ],
+    "notes": "שמות מוצרים הם שמות פרטיים (\"אלנה\")."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "morie",
+    "name": "MORIÉ",
+    "base_url": "https://morie.co.il",
+    "site": "https://morie.co.il",
+    "products": 91,
+    "priced_share": 0.99,
+    "what_it_sells": "בגדי ים צנועים",
+    "categories": [
+      "underwear_swim",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "בגד ים שרוול קצר- זברה",
+      "בגד גוף עם שרוול קצר- מנומר",
+      "בגד ים עם שרוול קצר- NAYA- שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sman",
+    "name": "S-MAN",
+    "base_url": "https://s-man.co.il",
+    "site": "https://s-man.co.il",
+    "products": 88,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס וביגוד לגברים",
+    "categories": [
+      "sneakers",
+      "men"
+    ],
+    "sample_titles": [
+      "סניקרס ASICS GEL-NYC \"Cream / Putty\"",
+      "סניקרס ASICS GEL-NYC \"Cream / White\"",
+      "סניקרס ASICS GEL-NYC \"White / Smoke Grey\""
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "dreamcatcher",
+    "name": "Dreamcatcher",
+    "base_url": "https://dreamcatcher.co.il",
+    "site": "https://dreamcatcher.co.il",
+    "products": 79,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "Minerva Dress",
+      "Diana dress",
+      "Joanna Dress"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hadasaayash",
+    "name": "SOLEIL הדסה עייש",
+    "base_url": "https://hadasaayash.co.il",
+    "site": "https://hadasaayash.co.il",
+    "products": 73,
+    "priced_share": 0.97,
+    "what_it_sells": "בגדי ים, בגדי גוף ומחול לילדות ונשים",
+    "categories": [
+      "underwear_swim",
+      "kids",
+      "women"
+    ],
+    "sample_titles": [
+      "קופיפי koh phi phi בגד גוף שרוול קצר",
+      "שמלת וולאן שחורה+טייץ",
+      "בגד ים פרובנס Provence ארוך"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "familyshoes",
+    "name": "Family Shoes",
+    "base_url": "https://familyshoes.co.il",
+    "site": "https://familyshoes.co.il",
+    "products": 72,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ילדים",
+    "categories": [
+      "shoes",
+      "kids"
+    ],
+    "sample_titles": [
+      "812",
+      "799",
+      "795"
+    ],
+    "notes": "כותרות הן מספרי דגם בלבד (\"812\")."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salinafashion2",
+    "name": "סאלינה",
+    "base_url": "https://salina-fashion.com",
+    "site": "https://salina-fashion.com",
+    "products": 60,
+    "priced_share": 1.0,
+    "what_it_sells": "חליפות ואופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "חליפת חתן אפורה",
+      "חליפת חתן אוברסייז שמנת",
+      "חליפת חתן אוברסייז שחורה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nefartiti",
+    "name": "נפרטיטי",
+    "base_url": "https://www.nefartiti.co.il",
+    "site": "https://www.nefartiti.co.il",
+    "products": 46,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "מכנסיים הודיים One Size – פרחים בחום וכחול",
+      "חצאית קיסרית ורודה",
+      "חולצת קרמבולה בשחור ועיגולים – מידה 44 בלבד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hannypisante",
+    "name": "חני פיזנטה",
+    "base_url": "https://hannypisante.com",
+    "site": "https://hannypisante.com",
+    "products": 44,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי הריון והנקה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת הריון והנקה טוויסט קדמי שמנת פרחים",
+      "שמלת הריון והנקה טוויסט קדמי סגול מג’נטה",
+      "שמלת בוהו משבצות להריון והנקה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "originals",
+    "name": "אוריג'ינלס",
+    "endpoint": "https://originals-il.myshopify.com/api/ucp/mcp",
+    "site": "https://originals.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי UGG, Gabor ומותגי נוחות",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "Gabor Loafer נעליים לנשים גאבור",
+      "Gabor Slippers blue נעליים לנשים גאבור שחור",
+      "UGG Women's Lowmel Chestnut נעלי סניקרס לנשים לואמל חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "nako",
+    "name": "נאקו",
+    "endpoint": "https://nakobrands.myshopify.com/api/ucp/mcp",
+    "site": "https://nako.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (פלדיום, קרוקס, אולסטאר)",
+    "categories": [
+      "shoes",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "Palladium מגפוני פלדיום Pampa בצבע שחור לנערים ונשים",
+      "נעלי קרוקס קלאסי בצבע נייבי יוניסקס",
+      "סנדלי עקב סירה Kittie לנשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "xtazy",
+    "name": "אקסטזי",
+    "endpoint": "https://17f75d-9b.myshopify.com/api/ucp/mcp",
+    "site": "https://xtazy.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ד\"ר מרטינס ומותגי רחוב",
+    "categories": [
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "נעל LOGAN PUFF TAUPE BEVEL SLG1527 STRAYE",
+      "נעל דר מרטינס BLK גיידון - BLK 25566001",
+      "נעל ריפלי גבוה RV980050T-003"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "adikastyle",
+    "name": "עדיקה",
+    "endpoint": "https://adika-online.myshopify.com/api/ucp/mcp",
+    "site": "https://adikastyle.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צעירה",
+    "categories": [
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה Sweet Talk",
+      "חולצה ארוכה Color Block",
+      "חולצה ארוכה Sugar Rush"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "twentyfourseven",
+    "name": "TwentyFourSeven",
+    "endpoint": "https://twentyfourseven-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://twentyfourseven.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וגברים",
+    "categories": [
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "חולצת דמוי רזיל",
+      "חולצת לייקרה כפתורים משובצת",
+      "חולצת בלון משבצות"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "renuar",
+    "name": "רנואר",
+    "endpoint": "https://renuar-shop.myshopify.com/api/ucp/mcp",
+    "site": "https://renuar.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים וגברים",
+    "categories": [
+      "women",
+      "men",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "חולצה משובצת פרומה",
+      "חולצת נויה רזיל",
+      "חולצת פרשוט עם תיקתקים"
+    ],
+    "notes": "רשת ארצית, מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "fox",
+    "name": "פוקס",
+    "endpoint": "https://ade851-5.myshopify.com/api/ucp/mcp",
+    "site": "https://fox.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנה לכל המשפחה",
+    "categories": [
+      "women",
+      "men",
+      "kids",
+      "baby",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "חולצה ממותגת סטיץ'",
+      "חולצת בייסיק צווארון עגול",
+      "חולצת בייסיק עם הדפס"
+    ],
+    "notes": "רשת ארצית, מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "maniajeans",
+    "name": "מאניה ג'ינס",
+    "endpoint": "https://mania-bq9c6x30.myshopify.com/api/ucp/mcp",
+    "site": "https://www.maniajeans.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים ואופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה במרקם טקסטורלי",
+      "חולצה מכופתרת קלאסית בגזרה צמודה",
+      "חולצה טי שירט לגבר VERSION"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "noizz",
+    "name": "נויז",
+    "endpoint": "https://noizz-2.myshopify.com/api/ucp/mcp",
+    "site": "https://www.noizz.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים ונוער",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצה מכופתרת מחוייטת",
+      "חולצה בגזרה רחבה לילד 98",
+      "חולצה מעוצבת בשילוב פוטר לילד 00"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "shilav",
+    "name": "שילב",
+    "endpoint": "https://shilav-prod.myshopify.com/api/ucp/mcp",
+    "site": "https://www.shilav.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ומוצרי תינוקות וילדים",
+    "categories": [
+      "baby",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצה בהדפס פרחים",
+      "חולצה באפקט טטרה",
+      "חולצה בהדפס דובדבנים"
+    ],
+    "notes": "רשת ארצית."
+  },
+  {
+    "platform": "ucp",
+    "key": "factory54",
+    "name": "פקטורי 54",
+    "endpoint": "https://factory54coil.myshopify.com/api/ucp/mcp",
+    "site": "https://factory54.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מותגי יוקרה ואופנה רב-מותגי (ראלף לורן, ועוד)",
+    "categories": [
+      "women",
+      "men",
+      "shoes",
+      "bags_accessories",
+      "kids"
+    ],
+    "sample_titles": [
+      "חולצה מכופתרת כותנה",
+      "חולצה מכופתרת ג'ינס טראוויס",
+      "חולצה מכופתרת זהב פיט סטרץ' כותנה"
+    ],
+    "notes": "מק\"ט פנימי; קוד היצרן בכתובת המוצר (211664427-010)."
+  },
+  {
+    "platform": "ucp",
+    "key": "storyonline",
+    "name": "סטורי",
+    "endpoint": "https://story-il.myshopify.com/api/ucp/mcp",
+    "site": "https://storyonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנה ונעליים רב-מותגי",
+    "categories": [
+      "women",
+      "men",
+      "shoes",
+      "sneakers"
+    ],
+    "sample_titles": [
+      "חולצה מכופתרת ארוכה לנשים Must Have",
+      "חולצה מכופתרת לנשים Fits To All Button Down",
+      "חולצה ארוכה לנשים Meryl"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "razili",
+    "name": "רזילי",
+    "endpoint": "https://razili-fashion.myshopify.com/api/ucp/mcp",
+    "site": "https://www.razili.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מעצבים ומותגי אופנה לנשים",
+    "categories": [
+      "women",
+      "shoes",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה Free בצבע שמנת",
+      "חולצה ארוכה EASY TOP בצבע שחור",
+      "חולצה ארוכה EASY TOP בצבע חום"
+    ],
+    "notes": "רב-מותגי."
+  },
+  {
+    "platform": "ucp",
+    "key": "ronenchen",
+    "name": "רונן חן",
+    "endpoint": "https://ronen-chen-site.myshopify.com/api/ucp/mcp",
+    "site": "https://ronenchen.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מעצב ישראלי",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חולצת יולי",
+      "חולצת בלה",
+      "חולצת מירה"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "commeilfaut",
+    "name": "קום איל פו",
+    "endpoint": "https://comme-il-faut-il.myshopify.com/api/ucp/mcp",
+    "site": "https://comme-il-faut.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "LUNA Button-Up Shirt",
+      "חולצת במבוק ניקי לבן",
+      "PRINTED NOTEBOOK SHIRT"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "maskit",
+    "name": "משכית",
+    "endpoint": "https://maskit-com.myshopify.com/api/ucp/mcp",
+    "site": "https://maskit.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, בית אופנה ישראלי",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "Liv Shirt Blue",
+      "Yula Shirt Black",
+      "Suka Shirt Black"
+    ],
+    "notes": "מותג פרטי; כותרות באנגלית."
+  },
+  {
+    "platform": "ucp",
+    "key": "alembika",
+    "name": "אלמביקה",
+    "endpoint": "https://alembika-store.myshopify.com/api/ucp/mcp",
+    "site": "https://alembika.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חולצה גברית מודפסים",
+      "חולצה מיהל'ה חומה",
+      "חולצה פולו גילי אפורה"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "hagara",
+    "name": "הגרה",
+    "endpoint": "https://2a0780-d1.myshopify.com/api/ucp/mcp",
+    "site": "https://www.hagara.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חולצת כוורת",
+      "חולצת וי בייסיק",
+      "חולצת פסקל פרומו"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "bananhot",
+    "name": "בננהוט",
+    "endpoint": "https://bananhotbikinis-co-il.myshopify.com/api/ucp/mcp",
+    "site": "https://bananhot.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים ואופנת חוף",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "LIGIA WHITE - SHIRT",
+      "PALOMA ROCKROSE PAISLEY - SHIRT",
+      "PALOMA SAVANNAH - SHIRT"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "gottex",
+    "name": "גוטקס",
+    "endpoint": "https://gottex-swimwear2019.myshopify.com/api/ucp/mcp",
+    "site": "https://gottex.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים ואופנת חוף",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "חולצה מכופתרת ריב שחור",
+      "חולצה ארוכה וופל שחור",
+      "חולצה חצי רוכסן וופל חום"
+    ],
+    "notes": "מותג ישראלי ותיק."
+  },
+  {
+    "platform": "ucp",
+    "key": "nimrod",
+    "name": "נמרוד",
+    "endpoint": "https://nimrodandmore.myshopify.com/api/ucp/mcp",
+    "site": "https://www.nimrod.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים לכל המשפחה",
+    "categories": [
+      "shoes",
+      "sneakers",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "נעלי סניקרס אדידס נשים ונוער מנומר Breaknet Sleek",
+      "נעלי ספורט מפרץ ההרפתקאות",
+      "נעלי צעד ראשון מיקי מאוס דיסני"
+    ],
+    "notes": "רשת נעליים ארצית; מוכרת גם מותגים (אדידס)."
+  },
+  {
+    "platform": "ucp",
+    "key": "tevanaot",
+    "name": "טבע נאות",
+    "endpoint": "https://naot-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://www.tevanaot.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "סנדלים ונעלי נוחות",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "נועם גבר כחול",
+      "מאקי חום",
+      "דני גור כחול"
+    ],
+    "notes": "מותג ישראלי."
+  },
+  {
+    "platform": "ucp",
+    "key": "blundstone",
+    "name": "בלנדסטון",
+    "endpoint": "https://blundstone2.myshopify.com/api/ucp/mcp",
+    "site": "https://blundstone.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מגפי בלנדסטון",
+    "categories": [
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "Blundstone 500- נעלי בלנסטון נשים 500 בצבע חום כהה",
+      "Blundstone 510- מגפי בלנסטון נשים 510 בצבע שחור",
+      "Blundstone 122 - נעלי בלנסטון נשים 122 בצבע חום"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "crocs",
+    "name": "קרוקס",
+    "endpoint": "https://crocsnew2.myshopify.com/api/ucp/mcp",
+    "site": "https://crocs.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי קרוקס",
+    "categories": [
+      "shoes",
+      "men",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "Crocs Classic Evo Clog - כפכפי קרוקס קלאסיק איבו קלוג בצבע נייבי",
+      "Crocs Disney and Pixar's Lightning McQueen Dinoco Crocband Clog - כפכפי קרוקס ספידי מקווין דינוקו בצבע כחול",
+      "Crocs Jibbitz Blooming Cherry Blossom - מארז 5 ג'יביטים קרוקס פריחת דובדבן"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "stevemadden",
+    "name": "סטיב מאדן",
+    "endpoint": "https://stevemadden-il.myshopify.com/api/ucp/mcp",
+    "site": "https://stevemadden.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים, תיקים וביגוד",
+    "categories": [
+      "shoes",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה לנשים CHARLOTTE בשחור",
+      "חולצה מכופרת לנשים DANIELLA בלבן",
+      "חולצה ארוכה מכופתרת לנשים DANIELLA בחום"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "daniellalehavi",
+    "name": "דניאלה להבי",
+    "endpoint": "https://daniella-lehavi.myshopify.com/api/ucp/mcp",
+    "site": "https://daniellalehavi.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים, נעליים וארנקים",
+    "categories": [
+      "bags_accessories",
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "Tokyo Clutch",
+      "Tokyo Crossbody Bag",
+      "Cancun Mesh Ballerina"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "nununuworld",
+    "name": "NUNUNU",
+    "endpoint": "https://nununu-store.myshopify.com/api/ucp/mcp",
+    "site": "https://nununu.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים ותינוקות",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "embroidered skull shirt",
+      "twenty 25 t-shirt",
+      "wonderland t-shirt"
+    ],
+    "notes": "מותג פרטי; כותרות באנגלית."
+  },
+  {
+    "platform": "ucp",
+    "key": "afrodita",
+    "name": "אפרודיטה",
+    "endpoint": "https://afrodita-by-extra-underwear.myshopify.com/api/ucp/mcp",
+    "site": "https://afrodita.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה, פיג'מות וביגוד תרמי",
+    "categories": [
+      "underwear_swim",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "חולצת בייסיק שחורה שרוול ארוך",
+      "חולצה טרמית וי בצוורון - שחור",
+      "חולצה בייסיק לבנה שרוול ארוך"
+    ],
+    "notes": "רשת ארצית."
+  },
+  {
+    "platform": "ucp",
+    "key": "bonitademas",
+    "name": "בוניטה דה מאס",
+    "endpoint": "https://bonita-de-mas.myshopify.com/api/ucp/mcp",
+    "site": "https://bonitademas.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה, פיג'מות ובגדי ספורט",
+    "categories": [
+      "underwear_swim",
+      "women",
+      "sportswear"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה אקטיב מבד מוברש- סגול חציל",
+      "חולצה ארוכה אקטיב מבד מוברש - אפור",
+      "חולצה קצרה אקטיב - שחור"
+    ],
+    "notes": "רשת ארצית."
+  },
+  {
+    "platform": "ucp",
+    "key": "yaelorgad",
+    "name": "יעל אורגד",
+    "endpoint": "https://yael-orgad.myshopify.com/api/ucp/mcp",
+    "site": "https://yaelorgad.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "חולצת בל פס 50",
+      "חולצת סירה 50",
+      "חולצת אגוז כיס 50"
+    ],
+    "notes": "מותג פרטי."
+  },
+  {
+    "platform": "ucp",
+    "key": "pepejeans",
+    "name": "פפה ג'ינס",
+    "endpoint": "https://nyou-il.myshopify.com/api/ucp/mcp",
+    "site": "https://www.nine72.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים ואופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה לגברים בצבע שחור עם לוגו",
+      "חולצת לונג שרוולים בגוון חום בהיר",
+      "חולצה מכופתרת ארוכה מבד פשתן"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "cstyle",
+    "name": "C Style",
+    "endpoint": "https://cstyle-il.myshopify.com/api/ucp/mcp",
+    "site": "https://cstyle.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת קשירה",
+      "שמלת ערב אבזם",
+      "שמלת ערב"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "mazalhazut",
+    "name": "מזל חזות",
+    "endpoint": "https://mazal-hazut-il.myshopify.com/api/ucp/mcp",
+    "site": "https://mazalhazut.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת מישל שחור",
+      "שמלת ביילי שחור",
+      "שמלת ליר חציל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "icecube",
+    "name": "אייס קיוב",
+    "endpoint": "https://icecube-isr.myshopify.com/api/ucp/mcp",
+    "site": "https://www.ice-cube.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מקומטת שרוולי רשת",
+      "שמלה עם פרח במותן",
+      "שמלה קלאסית עם פנינים"
+    ],
+    "notes": "רשת."
+  },
+  {
+    "platform": "ucp",
+    "key": "addictonline",
+    "name": "Addict",
+    "endpoint": "https://addictonlineil.myshopify.com/api/ucp/mcp",
+    "site": "https://addictonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת רוז שחורה",
+      "שמלת אניה שחורה",
+      "שמלת אניה חום כהה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "blueberrytlv",
+    "name": "Blueberry TLV",
+    "endpoint": "https://blueberrytlv.myshopify.com/api/ucp/mcp",
+    "site": "https://blueberrytlv.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה/טופ סלסט תחרה",
+      "שמלת בלייר",
+      "שמלת סופי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "worker",
+    "name": "Worker",
+    "endpoint": "https://worker-israel-store.myshopify.com/api/ucp/mcp",
+    "site": "https://www.worker.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד עבודה ומעילים",
+    "categories": [
+      "men",
+      "other"
+    ],
+    "sample_titles": [
+      "מעיל דובון - כחול כהה",
+      "מעיל אלפיני - כחול כהה",
+      "טישירט ®FORCE עם כיס ולוגו - שמנת"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "replayjeans",
+    "name": "ריפליי",
+    "endpoint": "https://672785-4.myshopify.com/api/ucp/mcp",
+    "site": "https://replayjeans.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ג'ינסים ואופנת גברים ונשים",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "אוברול CutOut נשים",
+      "שמלה עם כתפיות דקות וכיווצים נשים",
+      "שמלה לוגו גדול בחזה נשים"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "365mashbir",
+    "name": "המשביר 365",
+    "endpoint": "https://mashbir.myshopify.com/api/ucp/mcp",
+    "site": "https://365mashbir.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בית כלבו: אופנה, נעליים, תיקים, מותגים רבים",
+    "categories": [
+      "women",
+      "men",
+      "kids",
+      "shoes",
+      "bags_accessories",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "שמלה מחויטת עם חגורה | קנת קול",
+      "שמלה מחויטת מתרחבת במראה אלגנטי | קנת קול",
+      "שמלה עם כיווצים לנשים | קנת קול"
+    ],
+    "notes": "רשת ארצית רב-מותגית; שם המותג בסוף הכותרת."
+  },
+  {
+    "platform": "ucp",
+    "key": "kidichic",
+    "name": "קידי שיק",
+    "endpoint": "https://kidi-chic.myshopify.com/api/ucp/mcp",
+    "site": "https://kidichic.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים וילדות",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "שמלה משבצות עם סריג - שמנת",
+      "שמלה צווארון רקום - בז׳",
+      "שמלה משבצות עם סריג - אבן"
+    ],
+    "notes": "רשת."
+  },
+  {
+    "platform": "ucp",
+    "key": "keds",
+    "name": "קדס",
+    "endpoint": "https://kedsisrael.myshopify.com/api/ucp/mcp",
+    "site": "https://keds.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים ותינוקות",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "שמלת בד טטרה",
+      "שמלת בייסיק שרוול פתוח דפוס",
+      "שמלת בייסיק שרוול פתוח חלקה"
+    ],
+    "notes": "רשת."
+  },
+  {
+    "platform": "ucp",
+    "key": "hipsterstyle",
+    "name": "Hipster Style",
+    "endpoint": "https://hipsterbabystyle.myshopify.com/api/ucp/mcp",
+    "site": "https://hipsterstyle.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדות ונערות",
+    "categories": [
+      "kids",
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת סנדרה",
+      "שמלת ווש אפורה",
+      "שמלת לני"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "flipperkids",
+    "name": "פליפר קידס",
+    "endpoint": "https://flipper-kids-com.myshopify.com/api/ucp/mcp",
+    "site": "https://flipper-kids.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדות חגיגיים",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלה ''נסטיה'' פפיון בגב",
+      "שמלה סירה פתח בגב+פפיון אליסון",
+      "שמלה בלון קטיפה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "blackandwhiteisrael",
+    "name": "Black & White",
+    "endpoint": "https://blackandwhiteil.myshopify.com/api/ucp/mcp",
+    "site": "https://blackandwhiteisrael.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת קים | שחור",
+      "שמלת ננסי | בורדו",
+      "שמלת וואן שולדר סקוטי | חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "zamsh",
+    "name": "זמש",
+    "endpoint": "https://zamsh-shoes.myshopify.com/api/ucp/mcp",
+    "site": "https://www.zamsh.shoes",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "דיאנה - נעלי בובה זמש",
+      "שלומית - מגפון מבריק עקב מצופה",
+      "נעמי - נעל בובה אלכסון עם אבזם"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bunique",
+    "name": "B-Unique",
+    "endpoint": "https://b-unique-ste.myshopify.com/api/ucp/mcp",
+    "site": "https://b-unique.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי ותיקי נשים",
+    "categories": [
+      "shoes",
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "נעלי סניקרס- טניה",
+      "נעלי סירה - אדל",
+      "כפכפים שטוחים- לילו"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bgoodonline",
+    "name": "B-Good",
+    "endpoint": "https://bgoodonline.myshopify.com/api/ucp/mcp",
+    "site": "https://www.bgoodonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדים ותינוקות",
+    "categories": [
+      "kids",
+      "baby"
+    ],
+    "sample_titles": [
+      "שמלת ריב מלמלה לתינוקות",
+      "שמלת ריב מלמלה לילדות",
+      "שמלת ריב לילדות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "interfashion",
+    "name": "Inter Fashion",
+    "endpoint": "https://inter-fashion-il.myshopify.com/api/ucp/mcp",
+    "site": "https://interfashion.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מחטבים והלבשה תחתונה",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מחטבת ללא תפר",
+      "שמלה אסימטרית מבד סטן בגימור תחרה",
+      "שמלת תחרה עם שרוולים ארוכים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "femina",
+    "name": "פמינה",
+    "endpoint": "https://femina-online-store.myshopify.com/api/ucp/mcp",
+    "site": "https://femina.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "הלבשה תחתונה והלבשת לילה",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת ברך תחרה עם בטנת מיקרופייבר - BLACK",
+      "בייבי דול סאטן בשילוב תחרה",
+      "ברלט דו שכבתי ללא ריפוד וללא ברזל מבד רשת - BLACK"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "chozen",
+    "name": "Chozen",
+    "endpoint": "https://chozen-alpa-cosmetics.myshopify.com/api/ucp/mcp",
+    "site": "https://chozen.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מותגי אופנה (דזיגואל, טומי הילפיגר, בימבה אי לולה)",
+    "categories": [
+      "women",
+      "men",
+      "kids",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "דזיגואל שמלה מידי 2 ב-1 לנשים",
+      "טומי הילפיגר סט שמלה לתינוקות",
+      "בימבה אי לולה שמלה לנשים"
+    ],
+    "notes": "רב-מותגי; שם המותג בתחילת הכותרת."
+  },
+  {
+    "platform": "ucp",
+    "key": "binaandbino",
+    "name": "Bina & Bino",
+    "endpoint": "https://bina-and-bino.myshopify.com/api/ucp/mcp",
+    "site": "https://www.binaandbino.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת ילדים",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלה עם כתפייה אחת // FLORAL MOSAIC",
+      "שמלה עם כתפייה אחת // WHITE",
+      "שמלת תחרה // WHITE"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "lorens",
+    "name": "Lorens",
+    "endpoint": "https://762b09-5.myshopify.com/api/ucp/mcp",
+    "site": "https://lorens.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "טקסטיל ובגדי תינוקות",
+    "categories": [
+      "baby"
+    ],
+    "sample_titles": [
+      "שמיכה מבד טריקו bears | קרם",
+      "שמיכה מבד טריקו עם מילוי Bambi | אופוויט 80X80",
+      "שמיכה מבד טריקו עם מילוי Boats | אופוויט 80X80"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "aimeetlv",
+    "name": "Aimee TLV",
+    "endpoint": "https://aimee-tlv.myshopify.com/api/ucp/mcp",
+    "site": "https://aimeetlv.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת סברינה חומה",
+      "שמלת מרלין טורקיז כהה",
+      "שמלת נאיה חומה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "elibitton",
+    "name": "אלי ביטון",
+    "endpoint": "https://eli-bitton-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://elibitton.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת ערב קטיפה שתי וערב שרשראות",
+      "שמלת ערב קטיפה חצאית פאנלים",
+      "שמלת ערב ברוקרד מחוך קריסטלים נירית"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "hannyklein",
+    "name": "חני קליין",
+    "endpoint": "https://angidresses.myshopify.com/api/ucp/mcp",
+    "site": "https://www.hannyklein.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מכופתרת שחורה",
+      "שמלת מידי שחורה",
+      "שמלה מכופתרת בצבע חמרה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "zoyaonline",
+    "name": "זויה",
+    "endpoint": "https://4af7e3-36.myshopify.com/api/ucp/mcp",
+    "site": "https://zoyaonline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה צווארון משובץ",
+      "שמלת סריג זיגזג מתרחבת",
+      "שמלה משבצות אושרת"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "candid",
+    "name": "Candid",
+    "endpoint": "https://yn1cjj-1d.myshopify.com/api/ucp/mcp",
+    "site": "https://www.candid.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "חולצה ארוכה - Azores (שחור)",
+      "חולצה קצרה – Kellan (אבן כהה)",
+      "חולצה ארוכה מפשתן - Marlow (שחור)"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "nine72",
+    "name": "Nine72",
+    "endpoint": "https://nyou-il.myshopify.com/api/ucp/mcp",
+    "site": "https://www.nine72.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מכופתרת Laurel בצבע לבן פסים",
+      "שמלה צמודה Jersey בצבע ירוק",
+      "שמלת מיני Deborah Logomania נשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "twentysix26",
+    "name": "Twenty Six",
+    "endpoint": "https://twentysix-26-fashion.myshopify.com/api/ucp/mcp",
+    "site": "https://twentysix26.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת דרלין",
+      "שמלת אלכסיס",
+      "שמלת פביאן | חומה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bringwear",
+    "name": "Bring",
+    "endpoint": "https://bring-wear-s.myshopify.com/api/ucp/mcp",
+    "site": "https://bringwear.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת SIRA | חום",
+      "שמלת SIRA | כחול כהה",
+      "שמלת MAXI | אבן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "zoharatights",
+    "name": "זוהרה",
+    "endpoint": "https://zoharabrand.myshopify.com/api/ucp/mcp",
+    "site": "https://zoharatights.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גרביונים, מחטבים ואופנת נשים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מחטבת - פודרה",
+      "שמלה מחטבת Power Mesh - פודרה",
+      "שמלה מחטבת - שחור"
+    ],
+    "notes": "מותג ישראלי."
+  },
+  {
+    "platform": "ucp",
+    "key": "celiadee",
+    "name": "Celia Dee",
+    "endpoint": "https://celia-dee.myshopify.com/api/ucp/mcp",
+    "site": "https://www.celia-dee.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "חזיות במידות גדולות",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "חזיית תמר - מידות גדולות עם ברזלים ללא ריפוד",
+      "גופיית סימלס תחרה - ללא ריפוד",
+      "חזיית שירה - מידות גדולות ללא ברזלים וללא ריפוד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "groovim",
+    "name": "גרובים",
+    "endpoint": "https://groovim.myshopify.com/api/ucp/mcp",
+    "site": "https://groovim.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גרביים מעוצבים",
+    "categories": [
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "חלה של שבת",
+      "לאה גולדברג",
+      "שד׳ רוטשילד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "republicstore",
+    "name": "Republic",
+    "endpoint": "https://new-republic-store.myshopify.com/api/ucp/mcp",
+    "site": "https://republic-store.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "כפכפי מיולז - Lucille - בז' זמש",
+      "נעלי עקב שפיץ - Barbara - שחור זמש",
+      "נעלי עקב שפיץ - Emily - שחור זמש"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "tikhatikim",
+    "name": "תיק התיקים",
+    "endpoint": "https://tikhatikim-co.myshopify.com/api/ucp/mcp",
+    "site": "https://tikhatikim.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזוודות ותיקים (Delsey, Roncato)",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "Roncato ארגונית נסיעה לכיסוי שמלה או חליפה",
+      "Delsey Belmont Plus 55cm מזוודה קשיחה קטנה טרולי עלייה למטוס 20\"",
+      "Samsonite מזוודת טרולי קטנה קשיחה Intuo Easy Access 20\" עלייה למטוס עם פתח קדמי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "chilla",
+    "name": "Chilla",
+    "endpoint": "https://t1dma9-nd.myshopify.com/api/ucp/mcp",
+    "site": "https://chilla.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "תיק גב Unicorn שמנת דמוי עור",
+      "פאוץ' הלגה שמנת דמוי עור",
+      "תיק גב/צד Jaffa חום כהה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "gentleman",
+    "name": "ג'נטלמן",
+    "endpoint": "https://gentleman-mans-world.myshopify.com/api/ucp/mcp",
+    "site": "https://gentleman.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שעונים, תיקים ואקססוריז",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "שעון יד GOSSIP לאישה מתכת כסוף עם אבנים",
+      "תיק צד שחור עם נעילה",
+      "ארנק עור כאמל כהה עם קלאפה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "avishagarbel",
+    "name": "אבישג ארבל",
+    "endpoint": "https://avishag-arbel-shop.myshopify.com/api/ucp/mcp",
+    "site": "https://avishagarbel.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ואופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת מינדי שחורה",
+      "שמלת עדי שחורה",
+      "שמלת סקוטלנד משבצות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "seestarz",
+    "name": "See Starz",
+    "endpoint": "https://seestarz.myshopify.com/api/ucp/mcp",
+    "site": "https://seestarz.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "Le Soir Blue Floral Dress",
+      "Velours Blue Dress",
+      "Velours Black Dress"
+    ],
+    "notes": "כותרות באנגלית."
+  },
+  {
+    "platform": "ucp",
+    "key": "monsoleiloutfit",
+    "name": "Mon Soleil",
+    "endpoint": "https://b44fde-2.myshopify.com/api/ucp/mcp",
+    "site": "https://monsoleiloutfit.com",
+    "products": null,
+    "priced_share": 0.98,
+    "what_it_sells": "בגדי הריון והנקה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת הנקה והריון ״לאנה״ | בז׳",
+      "אוברול להריון והנקה ״לינה״| שחור",
+      "חולצה ג׳קט קורדרוי ״ג׳ולי״ | חום כהה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "adeline",
+    "name": "אדלין",
+    "endpoint": "https://pphny7-m0.myshopify.com/api/ucp/mcp",
+    "site": "https://adeline.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת שני - מקסי קריסטלים",
+      "שמלת ליאנה - מקסי דראפ סטרפלס עם שסע",
+      "שמלת אגם מקסי - חום כהה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "gitydan",
+    "name": "גיטי דן",
+    "endpoint": "https://gitty-dan.myshopify.com/api/ucp/mcp",
+    "site": "https://gitydan.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מחוייטת כפתורים מידי",
+      "שמלת מעטפת פשתן",
+      "שמלת ג'רסי קלאסית קצרה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "tamaraisrael",
+    "name": "תמרה",
+    "endpoint": "https://08300c-04.myshopify.com/api/ucp/mcp",
+    "site": "https://tamaraisrael.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת עטלף כיווצים אבזם ונציה | חום",
+      "שמלת עטלף כיווצים אבזם ונציה | בז",
+      "שמלת מידי אוברסייז עטלף שאנל | שחור/בז"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "datiya",
+    "name": "דתיה",
+    "endpoint": "https://datiya.myshopify.com/api/ucp/mcp",
+    "site": "https://datiya.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים צנועה",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת מיטל",
+      "שמלת מקסי מלודי",
+      "שמלת טטרה מכופתרת"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "levitex",
+    "name": "לויטקס",
+    "endpoint": "https://levitex-swimwear.myshopify.com/api/ucp/mcp",
+    "site": "https://levitex.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "בגד ים שמלה מחטב פסים מצטלבים שחור/ירוק",
+      "בגד ים שמלה מחטב שחור עם מכנסון",
+      "בגד ים שמלה מחטב מנומר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "miainspiration",
+    "name": "Mia Inspiration",
+    "endpoint": "https://miainspiration.myshopify.com/api/ucp/mcp",
+    "site": "https://miainspiration.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה 2 צבעים גל שחור",
+      "שמלה שרוול ארוך תפרים חיצוניים סטון",
+      "שמלה 2 צבעים גל חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "fashionclub",
+    "name": "Fashion Club",
+    "endpoint": "https://il-fashionclub.myshopify.com/api/ucp/mcp",
+    "site": "https://fashionclub.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת אמליה",
+      "שמלת ג'וזפינה",
+      "חולצת מיקלה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "likaswimwear",
+    "name": "Lika Swimwear",
+    "endpoint": "https://7dd907.myshopify.com/api/ucp/mcp",
+    "site": "https://likaswimwear.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "One Piece SPIRIT - Polu rib",
+      "One Piece SPIRIT -Oliva rib",
+      "One Piece SPIRIT -orange"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "noyka",
+    "name": "נויקה",
+    "endpoint": "https://noykaswimwear.myshopify.com/api/ucp/mcp",
+    "site": "https://noyka.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "בגד ים שלם Summer Vibes - הדפס שקיעה",
+      "בגד ים שלם Surf Suit - הדפס זנזיבר",
+      "בגד ים שלם One Love - הדפס קשקשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "almaola",
+    "name": "Alma Ola",
+    "endpoint": "https://alma-ola-ltd.myshopify.com/api/ucp/mcp",
+    "site": "https://almaola.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "Onda onepiece - Java",
+      "Seychelles top - Nala",
+      "Inda onepiece - Raven"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "morenad",
+    "name": "מורנה",
+    "endpoint": "https://arbelg.myshopify.com/api/ucp/mcp",
+    "site": "https://morenad.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ים מחטבים",
+    "categories": [
+      "underwear_swim",
+      "women"
+    ],
+    "sample_titles": [
+      "בגד ים שלם שמלה מחטב דובאי שחור",
+      "בגד ים שלם פלאס שמלה מחטב אדל שחור",
+      "בגד ים שלם שמלה פלאס מחטב כפתורים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bagly",
+    "name": "Bagly",
+    "endpoint": "https://bagly-2.myshopify.com/api/ucp/mcp",
+    "site": "https://bagly.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "תיק גב Adva",
+      "Naama - תיק כתף עם תא למחשב",
+      "תיק טיסות BaglyTravel"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bagstore",
+    "name": "Bag Store",
+    "endpoint": "https://bag-store-il.myshopify.com/api/ucp/mcp",
+    "site": "https://bagstore.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים, ילקוטים ומזוודות",
+    "categories": [
+      "bags_accessories",
+      "kids"
+    ],
+    "sample_titles": [
+      "תיק מרופד + קלמר דגם ארנבת שמלה ורודה מסדרת Hype City מבית Marshmelo",
+      "תיק דאפל טרולי עליה למטוס 20\" על גלגלים מבית המותג האנגלי Slazenger",
+      "תיק צד לנסיעות מתלבש על מזוודה מבית המותג השוויצרי SwissBrand דגם BOXSTER Side 19L"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "biagini",
+    "name": "BIAGINI",
+    "endpoint": "https://fzwjqk-af.myshopify.com/api/ucp/mcp",
+    "site": "https://biagini.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקי נשים",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "תיק גב לנשים אמילי כהה BIAGINI ג׳ינס גימורי עור אמיתי ( 2 יחדות אחרונים )",
+      "תיק נשים LORENZO מילאנו מיני שחוק לק",
+      "תיק נשים LORENZO גדול ומרווח – תיק אופנה מלודי לכתף"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "queensizefashion",
+    "name": "Queen Size",
+    "endpoint": "https://queen-size-matat.myshopify.com/api/ucp/mcp",
+    "site": "https://queensizefashion.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים במידות גדולות",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת אלכוג׳ל - שחור",
+      "שמלת מעטפת הללי - שחור",
+      "שמלת השתניתי - מנומר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "mikai",
+    "name": "Mikai",
+    "endpoint": "https://mikai-mikai-trendy-boutique.myshopify.com/api/ucp/mcp",
+    "site": "https://mikai.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה שחורה לאירוע מבד סאטן מובחר, עיצוב איטלקי.",
+      "שמלה שחורה לאירוע מבד סאטן מובחר, עם שסע עיצוב איטלקי.",
+      "שמלה מוזהבת לאירוע מבד סאטן מובחר, עם שסע בעיצוב איטלקי."
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "monalizafashion",
+    "name": "מונה ליזה",
+    "endpoint": "https://awj809-kz.myshopify.com/api/ucp/mcp",
+    "site": "https://monalizafashion.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה אמלי",
+      "שמלה אקוודור",
+      "שמלה ליאב"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "momafashion",
+    "name": "Moma",
+    "endpoint": "https://momafashion.myshopify.com/api/ucp/mcp",
+    "site": "https://momafashion.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת אלכסיה שמנת",
+      "שמלת סנדי אבן",
+      "שמלת אלכסיה אייס בלו"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "galitafashion",
+    "name": "גליתה",
+    "endpoint": "https://galita-fashion.myshopify.com/api/ucp/mcp",
+    "site": "https://galita-fashion.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת מידי סטרפלס",
+      "שמלה פפיון בגב",
+      "שמלה סאטן שרוול מתרחב"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "storesisters",
+    "name": "Sisters",
+    "endpoint": "https://szhc6e-uf.myshopify.com/api/ucp/mcp",
+    "site": "https://store-sisters.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת לומייר",
+      "שמלת מקסי איטלקית לנשים – דפוס וקשירה",
+      "שמלת ג׳ינס קלארה לנשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "vamosfashion",
+    "name": "Vamos",
+    "endpoint": "https://vamosonline.myshopify.com/api/ucp/mcp",
+    "site": "https://vamosfashion.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת גברים",
+    "categories": [
+      "men"
+    ],
+    "sample_titles": [
+      "ברמודה פראדה קאמל",
+      "נעל רודוס קאמל",
+      "מכנס אלגנט MALOMA חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "avidoronline",
+    "name": "אבידור",
+    "endpoint": "https://topshoes-avidor.myshopify.com/api/ucp/mcp",
+    "site": "https://avidor-online.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי מותגים (Ecco, Rockport)",
+    "categories": [
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "UGG Lowmel Sand נעלי סניקרס לנשים לואמל סנד",
+      "נעלי גברים אלגנטיות Rockport Aderner Black אדרנר שחור",
+      "UGG Lowmel Chestnut נעלי סניקרס לנשים לואמל חום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "bingoshoes",
+    "name": "בינגו",
+    "endpoint": "https://bingo-shoes.myshopify.com/api/ucp/mcp",
+    "site": "https://bingo-shoes.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "נעלי נשים",
+    "categories": [
+      "shoes",
+      "women"
+    ],
+    "sample_titles": [
+      "DUVAL בלרינה בובה מנומר קאמל",
+      "TALIRA טאופ נעלי עקב מזמש",
+      "DSVIOLA שחור נעל סליפ־און לק וזמש"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "mrshoes",
+    "name": "Mr Shoes",
+    "endpoint": "https://7jvney-sp.myshopify.com/api/ucp/mcp",
+    "site": "https://mrshoes.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "סניקרס מעצבים",
+    "categories": [
+      "sneakers",
+      "men"
+    ],
+    "sample_titles": [
+      "נעלי אדידס קמפוס | Adidas Campus White Core Black",
+      "נעלי ניו באלאנס | New Balance 530 Pink Sugar",
+      "נעלי פומה | Puma LaMelo Ball LaFrance Alpine Snow"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "gertrudshop",
+    "name": "גרטרוד",
+    "endpoint": "https://gertrud-fashion.myshopify.com/api/ucp/mcp",
+    "site": "https://gertrudshop.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת גבריאלה PT",
+      "שמלת לייזה",
+      "שמלת שיראל PT"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "diklakedem",
+    "name": "דקלה קדם",
+    "endpoint": "https://dikla-kedem.myshopify.com/api/ucp/mcp",
+    "site": "https://diklakedem.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת הגר 2.0",
+      "שמלת רקפת",
+      "שמלת יוניק"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "mimosa",
+    "name": "מימוזה",
+    "endpoint": "https://mimosa-mc.myshopify.com/api/ucp/mcp",
+    "site": "https://mimosa.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה עם פרטי מלמלה",
+      "שמלה קצרה בצבע כחול כהה מנומר",
+      "שמלה צמודה בהדפס חתולים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "belleandsue",
+    "name": "Belle & Sue",
+    "endpoint": "https://bellandsu.myshopify.com/api/ucp/mcp",
+    "site": "https://belleandsue.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, טי-שירטים ומטפחות",
+    "categories": [
+      "women",
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "שמלת-טי מקסי",
+      "שמלת-טי מקסי פסים",
+      "חולצה ארוכה טנסל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "artwear",
+    "name": "Artwear",
+    "endpoint": "https://artwearline.myshopify.com/api/ucp/mcp",
+    "site": "https://artwear.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת פליסה ערב שחור",
+      "שמלת פליסה ערב חום שוקלד",
+      "שמלת מקסי כחול ים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "dalitpeer",
+    "name": "דלית פאר",
+    "endpoint": "https://dalitpeer.myshopify.com/api/ucp/mcp",
+    "site": "https://dalitpeer.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה מוזה 8217 | חאקי",
+      "שמלת עמית 1973 | חום",
+      "שמלה מצוירת 80208 | פלמינגו"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "gallerdesign",
+    "name": "גלר",
+    "endpoint": "https://noa-galler.myshopify.com/api/ucp/mcp",
+    "site": "https://gallerdesign.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת נינה פסים",
+      "שמלת לוסיל חומה",
+      "שמלת רגלן נייבי אדום"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "alefalef",
+    "name": "אלף אלף",
+    "endpoint": "https://alef-alef-fashion-1q0e0pk3.myshopify.com/api/ucp/mcp",
+    "site": "https://alefalef.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "SHOSHANA שמלת דנים שחור פחם",
+      "NO.59 שמלת מידי שחורה",
+      "NO.59 שמלת מידי אפור מלאנז"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "marilen",
+    "name": "מרילן",
+    "endpoint": "https://marilen-co-il.myshopify.com/api/ucp/mcp",
+    "site": "https://marilen.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה MADRID ירוק",
+      "שמלה LEAVES שמנת",
+      "שמלה MELISSA 3/4 כחול"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "glorykids",
+    "name": "Glory Kids",
+    "endpoint": "https://new-glory-kids.myshopify.com/api/ucp/mcp",
+    "site": "https://glorykids.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדות חגיגיים",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "שמלה Glory (736)",
+      "שמלה קלרה (850)",
+      "שמלה גינס (945)"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "milushop",
+    "name": "Milu",
+    "endpoint": "https://274a28-2.myshopify.com/api/ucp/mcp",
+    "site": "https://milu-shop.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שמלות ערב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת ערב סטרפלס ארוכה עם שסע – Ariana",
+      "Veloura Night – שמלת סאטן לנשים",
+      "Sorella Nuit – שמלת מקסי לנשים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "cicilya",
+    "name": "סיציליה",
+    "endpoint": "https://cicilya.myshopify.com/api/ucp/mcp",
+    "site": "https://cicilya.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלת מקסי טיידי רקמה",
+      "שמלת אבזם וי",
+      "שמלת וי סינגל שליצים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "laisla",
+    "name": "La Isla",
+    "endpoint": "https://hanomis.myshopify.com/api/ucp/mcp",
+    "site": "https://laisla.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "שמלה משובצת בגיזרה לוס משגעת עם כפתורים ללוק נשי של נערה אצילית מהממת",
+      "שמלה לבנה מושלמת לשבועות בגיזרת תחרה פרחונית ללוק של אישה שמבינה באופנה",
+      "שמלה בסגנון 'גוצי' להופעה נשית מושכת וללוק של אישה עם נוכחות מדהימה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "motsesim",
+    "name": "מוצצים",
+    "endpoint": "https://motsesim.myshopify.com/api/ucp/mcp",
+    "site": "https://motsesim.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד ומוצרי תינוקות",
+    "categories": [
+      "baby"
+    ],
+    "sample_titles": [
+      "תיק החתלה לונה בז׳ כהה קורדרוי",
+      "אוברול עם רוכסן שמנת מודפס",
+      "משטח החתלה Mellow בז׳ בהיר"
+    ],
+    "notes": "חלק מהקטלוג ציוד (תיקי החתלה)."
+  },
+  {
+    "platform": "ucp",
+    "key": "reefisrael",
+    "name": "Reef",
+    "endpoint": "https://reef-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://reefisrael.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "כפכפים וסנדלים",
+    "categories": [
+      "shoes",
+      "men",
+      "women"
+    ],
+    "sample_titles": [
+      "Water Vista Higher Cloud סנדלי נשים",
+      "נעלי בית גברים Reef Glider Tan",
+      "Rambler Mule Black Brown כפכפי ריף לגברים"
+    ],
+    "notes": "אתר מותג."
+  },
+  {
+    "platform": "ucp",
+    "key": "ortokal",
+    "name": "אורטוקל",
+    "endpoint": "https://orto-kal.myshopify.com/api/ucp/mcp",
+    "site": "https://ortokal.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "כפכפים ונעלי נוחות אורטופדיות",
+    "categories": [
+      "shoes",
+      "women",
+      "men"
+    ],
+    "sample_titles": [
+      "אורטוקל איר סנדלס - כפכפי נוחות להקלת כאבי רגליים",
+      "אורטוקל קוזי הום סטרפ - נעלי בית אורטופדיות לחורף ששומרות על חום הגוף",
+      "אורטוקל קוזי הום פלאש - נעלי בית אורטופדיות לחורף ששומרות על חום הגוף"
+    ],
+    "notes": ""
+  }
+]

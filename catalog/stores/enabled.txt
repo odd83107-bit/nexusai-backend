@@ -11,3 +11,18 @@ officedist
 katom
 itechstore
 pcone
+# fashion / sports sample: crawled in Tel Aviv so the search rules can be built on real data; not searchable on the site yet
+footlocker
+megasport
+weshoes
+skechers
+underarmour
+mallshoes
+footarmy
+sneakersonline
+fox
+renuar
+factory54
+crocs
+stevemadden
+365mashbir

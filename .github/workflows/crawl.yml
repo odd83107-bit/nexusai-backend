@@ -30,7 +30,7 @@ jobs:
       - name: Start from the published catalogue
         run: |
           if git fetch origin catalogue-data --depth=1; then
-            git show FETCH_HEAD:catalog/catalog.db > catalog/catalog.db
+            git show FETCH_HEAD:catalog/catalog.db.gz | gunzip > catalog/catalog.db || git show FETCH_HEAD:catalog/catalog.db > catalog/catalog.db
           else
             echo "No data branch yet, starting from the bundled catalogue"
           fi
@@ -41,11 +41,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/data/catalog
-          cp catalog/catalog.db /tmp/data/catalog/catalog.db
+          gzip -9 -c catalog/catalog.db > /tmp/data/catalog/catalog.db.gz
           cd /tmp/data
           git init -q
           git config user.name "catalogue-bot"
           git config user.email "catalogue-bot@users.noreply.github.com"
-          git add catalog/catalog.db
+          git add catalog/catalog.db.gz
           git commit -q -m "Catalogue $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:catalogue-data

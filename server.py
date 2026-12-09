@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v22-newindex"
+BUILD_TAG = "2026-12-09-v23-verticals"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -554,12 +554,14 @@ async def open_amazon() -> dict[str, str]:
 
 CATALOG_RESULT_LIMIT = 12
 CATALOG_MIN_HITS = 1
+# Verticals shoppers can search. A vertical is crawled first and switched on here only after its search rules are tested.
+LIVE_VERTICALS = ["electronics"]
 
 
 def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
-        hits = catalog_index.search(query, CATALOG_RESULT_LIMIT, group_models=True)
+        hits = [h for v in LIVE_VERTICALS for h in catalog_index.search(query, CATALOG_RESULT_LIMIT, vertical=v, group_models=True)]
     except Exception as exc:
         print(f"[Catalog] search failed: {exc}", flush=True)
         return []

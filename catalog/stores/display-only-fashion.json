@@ -1,0 +1,269 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "surfin",
+    "name": "סרף אין Surfin",
+    "base_url": "https://surfin.co.il",
+    "site": "https://surfin.co.il",
+    "products": 2303,
+    "priced_share": 1.0,
+    "what_it_sells": "גלשנים וציוד גלישה",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "סרף סקייט של סרף אין",
+      "גלשן DHD – NEXUS SWALLOW TAIL EPS",
+      "גלשן DHD – NEXUS SWALLOW TAIL"
+    ],
+    "notes": "",
+    "why": "רק כ-30% מהמוצרים ניתנים לרכישה באתר; השאר קטלוג בלי קנייה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "youniqo",
+    "name": "Youniqo",
+    "base_url": "https://youniqo.com",
+    "site": "https://youniqo.com",
+    "products": 686,
+    "priced_share": 0.37,
+    "what_it_sells": "סינרים וביגוד עבודה מעוצב",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [
+      "Yam X Denim Bib Apron",
+      "סינר ג’ינס כחול שלם – דגם ים איקס",
+      "Carter Man’s Shirt"
+    ],
+    "notes": "",
+    "why": "רק כ-37% מהמוצרים עם מחיר"
+  },
+  {
+    "platform": "ucp",
+    "key": "sabinamusayev",
+    "name": "סבינה מוסייב",
+    "endpoint": "https://sabina-musayev-usa.myshopify.com/api/ucp/mcp",
+    "site": "https://sabinamusayev.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מעצבת",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "RANI TOP",
+      "RANI TOP",
+      "MAY TOP"
+    ],
+    "notes": "",
+    "why": "החנות שעונה היא הבינלאומית, המחירים אינם בשקלים"
+  },
+  {
+    "platform": "ucp",
+    "key": "daniellalehavicom",
+    "name": "דניאלה להבי (אתר בינלאומי)",
+    "endpoint": "https://daniella-lehavi-usa.myshopify.com/api/ucp/mcp",
+    "site": "https://daniellalehavi.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים ונעליים",
+    "categories": [
+      "bags_accessories",
+      "shoes"
+    ],
+    "sample_titles": [
+      "Madison Loop Crossbody Bag",
+      "Madison Loop Crossbody Bag",
+      "Folded Zip Card Holder"
+    ],
+    "notes": "",
+    "why": "אתר בינלאומי בלי מחירים בשקלים; האתר הישראלי daniellalehavi.co.il נמצא ברשימה הראשית"
+  },
+  {
+    "platform": "ucp",
+    "key": "kedemsasson",
+    "name": "קדם ששון",
+    "endpoint": "https://kedem-sasson.myshopify.com/api/ucp/mcp",
+    "site": "https://kedem-sasson.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "אופנת נשים, מעצב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [
+      "Tsuki Shirt",
+      "Sol Shirt",
+      "Nebula Shirt"
+    ],
+    "notes": "",
+    "why": "המחירים אינם בשקלים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sourceoutdoor",
+    "name": "שורש Source",
+    "base_url": "https://sourceoutdoor.com",
+    "site": "https://sourceoutdoor.com",
+    "products": 58,
+    "priced_share": 1.0,
+    "what_it_sells": "סנדלים וציוד שטח",
+    "categories": [
+      "outdoor",
+      "shoes"
+    ],
+    "sample_titles": [
+      "Solo X PRO | Barefoot Sandals",
+      "Solo Fly | Barefoot Sandals",
+      "Gobi Pro | Men’s Sandals"
+    ],
+    "notes": "",
+    "why": "האתר הבינלאומי, המחירים אינם בשקלים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "babystep",
+    "name": "Babystep",
+    "base_url": "https://babystep.co.il",
+    "site": "https://babystep.co.il",
+    "products": 372,
+    "priced_share": 1.0,
+    "what_it_sells": "מגפי גשם ונעלי ילדים",
+    "categories": [
+      "kids",
+      "shoes"
+    ],
+    "sample_titles": [
+      "מגפי גומי לילדות World Colors דגם Tom- דינוזאור כחול",
+      "מגפי גשם לילדות Candy דגם Rainbow – ורוד",
+      "מגפי גומי לילדות World Colors דגם Mia Clear – ורוד"
+    ],
+    "notes": "",
+    "why": "דף המוצר שנבדק מסומן כמוצר חיצוני (הפניה לאתר אחר) - לא ברור שיש קנייה באתר"
+  },
+  {
+    "platform": "none",
+    "key": "pumail",
+    "name": "פומה",
+    "site": "https://il.puma.com",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "ביגוד ונעלי ספורט",
+    "categories": [
+      "sportswear",
+      "sneakers"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "הדף באנגלית ובלי מחירים בשקלים; לא נראתה קופה ישראלית"
+  },
+  {
+    "platform": "none",
+    "key": "yanga",
+    "name": "יניב גבאי",
+    "site": "https://yanga.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "אופנה, מעצב",
+    "categories": [
+      "women"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "אתר תדמית בלי חנות"
+  },
+  {
+    "platform": "none",
+    "key": "levisil",
+    "name": "levis.co.il",
+    "site": "https://levis.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "-",
+    "categories": [
+      "other"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "הדומיין מוצע למכירה, אין חנות"
+  },
+  {
+    "platform": "none",
+    "key": "asos",
+    "name": "ASOS",
+    "site": "https://www.asos.com",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "אופנה רב-מותגית",
+    "categories": [
+      "women",
+      "men"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "אתר זר (בריטי) שמציג מחירים בשקלים ושולח לישראל; לא אתר ישראלי, וחוסם בקשות אוטומטיות"
+  },
+  {
+    "platform": "none",
+    "key": "lametayel",
+    "name": "למטייל",
+    "site": "https://www.lametayel.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "ציוד טיולים",
+    "categories": [
+      "outdoor"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "האתר הראשי הוא אתר תוכן; כתובת החנות (shop.lametayel.co.il) החזירה דף ריק"
+  },
+  {
+    "platform": "none",
+    "key": "reebok",
+    "name": "ריבוק",
+    "site": "https://reebok.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "ביגוד ונעלי ספורט",
+    "categories": [
+      "sportswear",
+      "sneakers"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "האתר נעול בסיסמה (חנות Shopify סגורה לציבור) ביום הבדיקה"
+  },
+  {
+    "platform": "none",
+    "key": "converse",
+    "name": "קונברס",
+    "site": "https://www.converse.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "נעלי קונברס",
+    "categories": [
+      "sneakers"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "האתר נעול בסיסמה (חנות Shopify סגורה לציבור) ביום הבדיקה"
+  },
+  {
+    "platform": "none",
+    "key": "oneproject",
+    "name": "One Project",
+    "site": "https://www.oneprojectshop.com",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "אופנת רחוב",
+    "categories": [
+      "men",
+      "women"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "why": "האתר נעול בסיסמה (חנות Shopify סגורה לציבור) ביום הבדיקה"
+  }
+]
