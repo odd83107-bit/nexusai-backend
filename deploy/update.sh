@@ -60,6 +60,11 @@ $1 {
 		header Access-Control-Allow-Origin *
 		header Cache-Control no-store
 		respond "$4 $5"
+	}
+	# Files this server publishes itself: the merged catalogue, the shopper's report, a status page.
+	handle_path /data/* {
+		header Access-Control-Allow-Origin *
+		reverse_proxy 127.0.0.1:8200
 	}$status_block
 	handle {
 		# A request that arrives while the backend restarts waits for it instead of failing.
@@ -71,6 +76,12 @@ $1 {
 }
 EOF
   if ! cmp -s "$CADDY_DIR/Caddyfile.new" "$CADDY_DIR/Caddyfile"; then
+    # A configuration Caddy rejects is never installed: the site keeps running on the previous one.
+    if [ "$(docker inspect -f '{{.State.Running}}' nexus-caddy 2>/dev/null)" = true ]        && ! docker exec nexus-caddy caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile >/dev/null 2>&1; then
+      log "new Caddyfile REJECTED by caddy validate, keeping the current one"
+      mv "$CADDY_DIR/Caddyfile.new" "$CADDY_DIR/Caddyfile.rejected"
+      return 1
+    fi
     mv "$CADDY_DIR/Caddyfile.new" "$CADDY_DIR/Caddyfile"
     return 0
   fi
@@ -89,6 +100,24 @@ ensure_caddy() { # $1 = "reload" when the Caddyfile changed
     docker exec nexus-caddy caddy reload --config /etc/caddy/Caddyfile >/dev/null 2>&1 \
       && log "caddy reloaded" || { docker restart nexus-caddy >/dev/null; log "caddy restarted (reload failed)"; }
   fi
+}
+
+ensure_files() { # the small local file server behind /data/ (see jobs.sh)
+  mkdir -p "$STATE/pub"
+  [ "$(docker inspect -f '{{.State.Running}}' nexus-files 2>/dev/null)" = true ] && return 0
+  docker rm -f nexus-files >/dev/null 2>&1
+  docker run -d --name nexus-files --restart unless-stopped --network host --memory 64m     --log-opt max-size=2m --log-opt max-file=1 -v "$STATE/pub":/srv:ro caddy:2-alpine     caddy file-server --root /srv --listen 127.0.0.1:8200 >/dev/null     && log "file server started" || log "file server FAILED to start"
+}
+
+ensure_jobs() { # <sha>: the merge and monitor timers always run the jobs.sh of the deployed commit
+  [ "$(cat "$STATE/jobs.sha" 2>/dev/null)" = "$1" ] && return 0
+  if docker run --rm "nexus-backend:$1" cat /app/deploy/jobs.sh > /opt/nexus/jobs.sh.new 2>/dev/null      && [ -s /opt/nexus/jobs.sh.new ] && bash -n /opt/nexus/jobs.sh.new; then
+    chmod 755 /opt/nexus/jobs.sh.new && mv /opt/nexus/jobs.sh.new /opt/nexus/jobs.sh
+    /opt/nexus/jobs.sh install && log "jobs.sh installed from $1"
+  else
+    rm -f /opt/nexus/jobs.sh.new
+  fi
+  echo "$1" > "$STATE/jobs.sha"
 }
 
 run_backend() { # <colour> <sha>
@@ -113,25 +142,36 @@ fi
 if [ -n "$LIVE_COLOUR" ]; then
   write_caddy "$HOST" "$(port_of "$LIVE_COLOUR")" "" "$LIVE_SHA" "$LIVE_AT" && { log "hostname is $HOST"; ensure_caddy reload; }
   ensure_caddy
+  ensure_files
+  ensure_jobs "$LIVE_SHA"
 fi
+
+# A change in the backend's environment file restarts the backend through the same two-slot switch.
+ENV_SUM=$(md5sum < "$ENV_FILE" | cut -d' ' -f1)
+[ -f "$STATE/env.sum" ] || echo "$ENV_SUM" > "$STATE/env.sum"
+ENV_CHANGED=""; [ "$ENV_SUM" != "$(cat "$STATE/env.sum")" ] && ENV_CHANGED=1
 
 LATEST=$(curl -fsS -m 20 -H 'Accept: application/vnd.github.sha' "https://api.github.com/repos/$REPO/commits/main") || exit 0
 [[ "$LATEST" =~ ^[0-9a-f]{40}$ ]] || exit 0
-[ "$LATEST" = "$LIVE_SHA" ] && exit 0
+[ "$LATEST" = "$LIVE_SHA" ] && [ -z "$ENV_CHANGED" ] && exit 0
 [ -f "$STATE/failed" ] && [ "$(cat "$STATE/failed")" = "$LATEST" ] && exit 0
 
-log "new commit $LATEST (running: ${LIVE_SHA:-nothing})"
+if [ "$LATEST" = "$LIVE_SHA" ]; then log "environment file changed, restarting $LATEST"; else log "new commit $LATEST (running: ${LIVE_SHA:-nothing})"; fi
 if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then
   docker builder prune -af >/dev/null 2>&1
   if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "only $(free_mb) MB free on disk, not building"; exit 1; fi
 fi
 
 rm -rf "$SRC" && mkdir -p "$SRC"
-if ! curl -fsSL -m 120 "https://codeload.github.com/$REPO/tar.gz/$LATEST" | tar xz -C "$SRC" --strip-components=1; then
+if docker image inspect "nexus-backend:$LATEST" >/dev/null 2>&1; then
+  :   # same commit, already built
+elif ! curl -fsSL -m 120 "https://codeload.github.com/$REPO/tar.gz/$LATEST" | tar xz -C "$SRC" --strip-components=1; then
   log "download of $LATEST failed"; exit 1
 fi
 STARTED=$(date +%s)
-if ! docker build -q -t "nexus-backend:$LATEST" "$SRC" >> "$LOG" 2>&1; then
+if docker image inspect "nexus-backend:$LATEST" >/dev/null 2>&1; then
+  :
+elif ! docker build -q -t "nexus-backend:$LATEST" "$SRC" >> "$LOG" 2>&1; then
   log "BUILD FAILED for $LATEST, still running ${LIVE_SHA:-nothing}"
   echo "$LATEST" > "$STATE/failed"; exit 1
 fi
@@ -159,6 +199,7 @@ write_caddy "$HOST" "$NEW_PORT" "$OLD_PORT" "$LATEST" "$NOW"
 ensure_caddy reload
 ensure_caddy
 echo "$NEW_COLOUR $LATEST $NOW" > "$STATE/live"
+echo "$ENV_SUM" > "$STATE/env.sum"
 log "LIVE: $LATEST on $NEW_COLOUR (port $NEW_PORT)"
 
 if [ -n "$LIVE_COLOUR" ]; then
@@ -168,7 +209,9 @@ if [ -n "$LIVE_COLOUR" ]; then
   log "old version on $LIVE_COLOUR stopped"
 fi
 docker image prune -af >/dev/null 2>&1
-docker builder prune -f >/dev/null 2>&1
+docker builder prune -af >/dev/null 2>&1   # the build cache is what filled the disk; the images keep their layers
+ensure_files
+ensure_jobs "$LATEST"
 
 # The updater updates itself too, but only with a script that at least parses.
 if [ -f "$SRC/deploy/update.sh" ] && bash -n "$SRC/deploy/update.sh" && ! cmp -s "$SRC/deploy/update.sh" /opt/nexus/update.sh; then
