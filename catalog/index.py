@@ -21,18 +21,7 @@ from array import array
 from bisect import bisect_left
 
 from . import affiliates, apparel, shipping, taxo
-from .models import APPAREL_VERTICALS, Product
-from .models import clean_text as _clean_text
-
-_MARKUP = re.compile(r"<!--.*?-->|<[^<>]{1,200}>", re.DOTALL)
-
-
-def clean_text(text: str | None) -> str:
-    """A store's title as plain text: some stores send it wrapped in HTML comments and <span> tags."""
-    if text and "<" in text:
-        text = _MARKUP.sub(" ", text)
-    return _clean_text(text)
-
+from .models import APPAREL_VERTICALS, Product, clean_text
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
 
@@ -104,7 +93,6 @@ _ACCESSORY_WORDS = frozenset((
 _NOT_AN_ACCESSORY_AFTER = frozenset("ללא כולל עם בלי with without including incl".split())    # "כולל מטען" is not a charger
 _FOR = frozenset(("for", "ל", "עבור", "תואם", "compatible"))                               # "for iPhone", "ל-iPhone"
 _UNSURE_PRICE_SHARE = 0.35
-_ORDINARY_FROM = {"מקרר": ("ליטר", 130.0)}             # a fridge under 130 litres is a minibar or an office fridge
 _SPEC_WORDS = frozenset("wi fi wifi bluetooth בלוטוס lte אלחוטי אלחוטית חכם חכמה".split())   # a title may omit them
 # A broad word also matches its special-purpose kinds. Unless asked for, they come after the ordinary ones.
 _SPECIAL_KINDS = {"מקרר": ("משרדי", "מיני", "לרכב", "יין", "יינות", "צידנית", "קמפינג", "נייד", "ויטרינה", "מסחרי", "תעשייתי", "דלפקי"),
@@ -266,37 +254,15 @@ _MODEL_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-/.~]{3,}")
 
 
 def model_key(title: str) -> str | None:
-    """Manufacturer model code in a title (e.g. RT42CG6004S9, SJ-5878-SL), normalised; None when there is none.
-    A capacity, a measure, a standard, a chipset or a processor name looks like a code and is not one."""
+    """Manufacturer model code in a title (e.g. RT42CG6004S9, SJ-5878-SL), normalised; None when there is none."""
     best = ""
     for token in _MODEL_TOKEN.findall(title):
         code = token.translate(_NOT_CODE)                # only letters and digits are left
         if len(code) >= 5 and len(code) > len(best):
             letters = len(code.translate(_DIGITS))
-            if letters >= 2 and len(code) - letters >= 2 and not _NOT_A_MODEL.match(code.upper())                     and code.rstrip("0123456789").lower() not in _NAME_WITH_NUMBER:
+            if letters >= 2 and len(code) - letters >= 2:
                 best = code
     return best.upper() or None
-
-
-# "iPhone16", "Series9", "Gen3": a name with its number glued on, not a code
-_NAME_WITH_NUMBER = frozenset("iphone ipad galaxy pixel redmi poco note tab watch series gen generation mark model type version ver vol "
-                              "pro max plus ultra mini air lite hero switch xbox playstation windows android core ryzen".split())
-# Shapes that many different products share. Matched against the upper-cased token without punctuation.
-_NOT_A_MODEL = re.compile(
-    r"^(?:"
-    r"(?:\d+(?:GB|TB|MB|KB|G|T))+(?:RAM|SSD|HDD|ROM|NVME|EMMC|DDR\d?)?"          # 256GB, 8GB256GB, 16GBRAM
-    r"|\d+(?:MAH|WH|HZ|KHZ|MHZ|GHZ|MM|CM|KW|BTU|RPM|FPS|DPI|MBPS|GBPS|LM|NITS?|ML|KG|GR|INCH|PCS|PACK|MP|MS|DB|PSI|BAR|VA|AH|MA|LTR)"
-    r"|\d+X\d+(?:X\d+)?(?:MM|CM|M)?"                                            # 60X60, 1920X1080
-    r"|\d{3,4}[PI]|[248]K\d*(?:HDR|UHD)?|(?:UHD|FHD|QHD|WQHD|HD)\d*"            # 1080P, 4K, QHD
-    r"|(?:AX|AC|BE|AXE)\d{3,5}|WIFI\d[A-Z]?|WI\d|BT\d+|BLUETOOTH\d+"           # Wi-Fi classes
-    r"|DDR\d[A-Z]?(?:\d+)?|PC\d\d+|SODIMM\d*|M2\d*|NVME\d*|SATA\d*|USB\d+[A-Z]*|USBC\d*|TYPEC\d*|HDMI\d+|DP\d+|RJ\d+|CAT\d[A-Z]?"
-    r"|IP[X\d]\d?[K]?|IK\d+|MIL\d+[A-Z]?"                                      # IP68, IPX4
-    r"|[ABHQXZ]\d{3}[A-Z]{0,3}\d?|[A-Z]\d{3}M|LGA\d+|AM\d[A-Z]?|TRX\d+"       # B760M, X870E, Z790, LGA1700, AM5
-    r"|I[3579]\d{4,5}[A-Z]{0,3}|R[3579]\d{4}[A-Z0-9]{0,3}|RYZEN\d.*|CORE[IU]?\d.*|ULTRA[579]\d*[A-Z]*|N\d{3,4}|M[1-5](?:PRO|MAX|ULTRA)?"
-    r"|(?:RTX|GTX|RX|GT|ARC|MX)\d{3,4}[A-Z]{0,3}\d*(?:GB)?"                       # RTX4060TI
-    r"|(?:WINDOWS|WIN|ANDROID|IOS|OFFICE)\d+[A-Z]*|\d+(?:IN|PCS|PC|PK)\d*"
-    r"|[A-Z]{2,}(?:19|20)\d\d|(?:19|20)\d\d[A-Z]{2,}"                           # MODEL2026, 2026EDITION
-    r")$")
 
 
 _NOT_CODE = str.maketrans("", "", "-/.~")
@@ -369,64 +335,6 @@ def _read_sizes(words: list[str], specs: str) -> tuple[set, dict]:
         for unit, values in found.items():
             units.setdefault(unit, values)
     return numbers, units
-
-
-_MAX_PRICE_RATIO = 2.0      # one model does not cost twice as much in another store: such a "group" is two products
-_BRAND_OF: dict[str, str] = {}
-for _id, _names in taxo.BRAND_NAMES.items():
-    for _name in _names:
-        if " " not in _name and len(_name) >= 3:
-            _BRAND_OF.setdefault(_name, _id)
-for _group in _ALIAS_GROUPS[:29]:                         # the appliance brands listed above, Hebrew and Latin
-    for _name in _group:
-        _BRAND_OF.setdefault(_name, _group[0])
-_COLOUR_OF = {word: base for base, forms in apparel.COLOURS.items() for form in forms for word in [form] if " " not in form}
-_CONSUMABLES = frozenset("טונר דיו מחסנית מחסניות סוללה סוללת מסנן פילטר שקיות ראש להב toner ink cartridge battery filter".split())
-
-
-def _traits(words: list[str], brand: str) -> tuple[str, str, str, str]:
-    """(storage, brand, product type, colour) as the title states them; "" where it does not. Two titles with the
-    same code are one product only if storage is equal and the other three do not contradict each other."""
-    storage = sorted({words[i - 1] + w for i, w in enumerate(words) if i and w in ("gb", "tb") and words[i - 1][:1].isdigit()})
-    maker = next((_BRAND_OF[w] for w in words if w in _BRAND_OF), "")
-    if not maker and brand:
-        maker = _BRAND_OF.get(brand.lower().strip(), brand.lower().strip())
-    kind = ""
-    for size in (3, 2, 1):
-        kind = taxo.NAME_TO_TYPE.get(" ".join(words[:size]), "")
-        if kind:
-            break
-    colour = next((_COLOUR_OF[w] for w in words if w in _COLOUR_OF), "")
-    return "+".join(storage), maker, kind, colour
-
-
-# Not a new product: a different offer from the same model sold new. One word, or two words in a row.
-_CONDITION_WORDS = {"מחודש": "refurbished", "מחודשת": "refurbished", "מחודשים": "refurbished", "מוחדש": "refurbished",
-                    "מוחדשת": "refurbished", "refurbished": "refurbished", "renewed": "refurbished", "מציאון": "refurbished",
-                    "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus"}
-_CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used", ("יד", "2"): "used", ("כמו", "חדש"): "used",
-                    ("אריזה", "פתוחה"): "open_box", ("ללא", "אריזה"): "open_box", ("open", "box"): "open_box",
-                    ("second", "hand"): "used", ("pre", "owned"): "used"}
-# "תצוגה" is a display unit — except where it is what the product is: "מקרר תצוגה", "מסך תצוגה"
-_DISPLAY_IS_PRODUCT_AFTER = frozenset("מקרר מקררי מקפיא ארון ארונית ויטרינת מסך מסכי לוח יחידת מדף מעמד כרטיס חלון מצב שולחן דוכן".split())
-
-
-_CONDITION_STARTS = frozenset(_CONDITION_WORDS) | {first for first, _ in _CONDITION_PAIRS} | {"תצוגה", "תואם", "תואמת", "compatible", "חלופי", "חלופית"}
-
-
-def _condition(words: list[str]) -> str | None:
-    """"refurbished" / "display" / "used" / "open_box" / "surplus" when the title says the item is not new; None for new."""
-    for i, w in enumerate(words):
-        found = _CONDITION_WORDS.get(w)
-        if found:
-            return found
-        if w == "תצוגה" and not (i and words[i - 1] in _DISPLAY_IS_PRODUCT_AFTER):
-            return "display"
-        if i + 1 < len(words) and (w, words[i + 1]) in _CONDITION_PAIRS:
-            return _CONDITION_PAIRS[(w, words[i + 1])]
-        if w in ("תואם", "תואמת", "compatible", "חלופי", "חלופית") and not _CONSUMABLES.isdisjoint(words):
-            return "compatible"                          # a compatible toner is not the manufacturer's toner
-    return None
 
 
 def _group_key(title: str) -> str:
@@ -566,8 +474,6 @@ class _Builder:
         self.by_store: dict[str, int] = {}
         self.newest = 0
         self.intern_first: dict[str, str] = {}
-        self.coded: dict[tuple, dict[tuple, str]] = {}          # (code, condition, storage) -> traits seen -> group key
-        self.own = array("i")                                   # per row: the group it has by its title alone
 
     def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs) -> None:
         n = self.n
@@ -612,19 +518,7 @@ class _Builder:
                 if value == value:
                     _add(per_unit, value, n)
         fee = shipping.delivery(store, row_price, title, (units.get("אינץ") or [None])[0])[0]
-        state = None if seen.isdisjoint(_CONDITION_STARTS) else _condition(words)
-        if state:                                        # never one store's offer of the new model
-            _add(words_p, _FACET + "k:", n)
-        own = "title:" + _NOT_KEY.sub("", title.lower()) + "|" + (state or "")
-        code = model_key(title)
-        if code:                                         # same code, and nothing in the two titles that contradicts
-            storage, maker, kind, colour = _traits(words, brand or "")
-            key = "|".join((code, state or "", storage, maker, kind, colour))
-            self.coded.setdefault((code, state, storage), {})[(maker, kind, colour)] = key
-        else:
-            key = own
-        self._row(rid, store, store_name, sku, row_price, vertical, updated, key, fee, words)
-        self.own.append(self.group_ids.setdefault(own, len(self.group_ids)) if code else self.group[n])
+        self._row(rid, store, store_name, sku, row_price, vertical, updated, _group_key(title), fee, words)
 
     def _row(self, rid, store, store_name, sku, row_price, vertical, updated, key, fee, words) -> None:
         gid = self.group_ids.get(key)
@@ -649,57 +543,7 @@ class _Builder:
             self.newest = updated
         self.n += 1
 
-    def _settle_groups(self) -> None:
-        """Rows that share a code are one model where brand, type and colour do not contradict (a title that names
-        none of them joins the one the others name). A group whose prices across stores differ by more than
-        `_MAX_PRICE_RATIO` is not one product: its rows go back to standing by their own titles."""
-        group, ids = self.group, self.group_ids
-        if not self.coded:
-            return
-        merge: dict[int, int] = {}
-        for traits in self.coded.values():
-            if len(traits) < 2:
-                continue
-            stated = [{t[i] for t in traits if t[i]} for i in range(3)]
-            only = [next(iter(x)) if len(x) == 1 else "" for x in stated]
-            first: dict[tuple, int] = {}
-            for t, key in traits.items():
-                target = first.setdefault(tuple(t[i] or only[i] for i in range(3)), ids[key])
-                if target != ids[key]:
-                    merge[ids[key]] = target
-        if merge:
-            for n, g in enumerate(group):
-                if g in merge:
-                    group[n] = merge[g]
-        coded = {merge.get(ids[key], ids[key]) for traits in self.coded.values() for key in traits}
-        low: dict[int, float] = {}
-        high: dict[int, float] = {}
-        stores: dict[int, int] = {}
-        price, store_of = self.price, self.store_of
-        for n, g in enumerate(group):
-            if g in coded:
-                p = price[n]
-                if g not in low:
-                    low[g] = high[g] = p
-                    stores[g] = store_of[n]
-                else:
-                    if p < low[g]:
-                        low[g] = p
-                    elif p > high[g]:
-                        high[g] = p
-                    if stores[g] != store_of[n]:
-                        stores[g] = -1                   # more than one store
-        apart = {g for g in coded if stores[g] == -1 and high[g] > low[g] * _MAX_PRICE_RATIO}
-        if apart:
-            own = self.own
-            for n, g in enumerate(group):
-                if g in apart:
-                    group[n] = own[n]
-        self.coded = self.own = None
-
     def finish(self) -> _Index:
-        if not self.apparel:
-            self._settle_groups()
         ix = _Index()
         ix.apparel = self.apparel
         ix.n = self.n
@@ -1027,8 +871,6 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
 
     price = ix.price.__getitem__
     head = words[0] if words else None
-    if head and len(head) >= 4 and head[0] == "ה" and head[1:] in ix.heads and head not in ix.heads:
-        head = head[1:]                                  # "המקרר הכי זול": the fridge is a fridge
     # "כיסוי לאייפון", "מדף למקרר": the shopper asks for the accessory itself
     named = _lines_in(words, strict=True)
     line = named[0][1] if named else None
@@ -1070,22 +912,9 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     for part in (main, rest, last):
         part.sort(key=price)
         hits.extend(part)
-    # What comes after the ordinary products of the kind asked for, unless asked for by name:
-    kind = head if head in _SPECIAL_KINDS or not head or head[0] != "ה" else head[1:]      # "המקרר הכי זול"
-    kinds = [k for k in _SPECIAL_KINDS.get(kind, ()) if k not in words]
-    special: set[int] = set()
-    if kinds and len(kinds) == len(_SPECIAL_KINDS[kind]):                  # special-purpose kinds: office, wine, pizza
-        special |= _rows_of([span for span in (ix.words.span(k) for k in kinds) if span])
-        unit, least = _ORDINARY_FROM.get(kind, ("", 0))                    # and miniatures: a 40-litre minibar
-        table = ix.units.get(unit)
-        if table and not measures:
-            special |= _rows_of([(table.rows, table.starts[i], table.starts[i + 1])
-                                 for i, v in enumerate(table.values) if v < least])
-    if _condition(words) is None and not any(w in ("תצוגה", "יד") for w in words):   # refurbished, display, used
-        span = ix.words.span(_FACET + "k:")
-        if span:
-            special |= _rows_of([span])
-    hits.special = special & set(main) if special else frozenset()
+    kinds = [k for k in _SPECIAL_KINDS.get(head, ()) if k not in words]
+    if kinds and len(kinds) == len(_SPECIAL_KINDS[head]):
+        hits.special = set(main) & _rows_of([span for span in (ix.words.span(k) for k in kinds) if span])
     hits.main, hits.last, hits.line = set(main), set(last), bool(line and not wants_accessory)
     return hits
 
@@ -1605,8 +1434,6 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         d["stores_count"] = len(offers)
         d["other_offers"] = [{k: v for k, v in o.items() if k != "row"} for o in offers[1:]]
         d["saving"] = round(max(o["total"] for o in offers) - best["total"], 2) if len(offers) > 1 else 0
-        if d["saving"] and max(o["price"] for o in offers) > min(o["price"] for o in offers) * _MAX_PRICE_RATIO:
-            d["saving"] = 0                              # offers this far apart are not one product: claim nothing
         d["shipping_all_known"] = all(o["shipping_fee"] is not None for o in offers)
         with_plan = [o for o in offers if o["instalments"]]
         top = max(with_plan, key=lambda o: o["instalments"]) if with_plan else None
@@ -1697,7 +1524,6 @@ def _to_dict(row: dict) -> dict:
     d["url"] = affiliates.tag(row["store"], d["url"])
     d["price_text"] = _price_text(row["price"])
     d["updated_at"] = row["updated_at"]
-    d["condition"] = _condition(_words(row["title"]))    # None = new; "refurbished", "display", "used", "open_box", "surplus"
     return d
 
 
