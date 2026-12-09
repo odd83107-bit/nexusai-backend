@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v18-monitor"
+BUILD_TAG = "2026-12-09-v19-qa"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -548,7 +548,7 @@ async def open_amazon() -> dict[str, str]:
 
 
 CATALOG_RESULT_LIMIT = 12
-CATALOG_MIN_HITS = 3
+CATALOG_MIN_HITS = 1
 
 
 def _catalog_search(query: str) -> list[ProductResponse]:
@@ -573,7 +573,8 @@ def _catalog_search(query: str) -> list[ProductResponse]:
         others = h.get("other_offers") or []
         text = None
         if others:
-            parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות כולל משלוח"]
+            scope = "כולל משלוח" if h.get("shipping_all_known") else "לפי מחיר המוצר"
+            parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות {scope}"]
             parts += [f"ב{o['store_name']} {o['total_text']}" for o in others[:3]]
             if h.get("saving"):
                 parts.append(f"חיסכון עד ₪{h['saving']:,.0f}")

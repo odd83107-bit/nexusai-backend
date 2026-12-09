@@ -7,8 +7,14 @@ from dataclasses import dataclass
 _BIDI = re.compile(r"[‎‏‪-‮]")
 
 
+# Shop-window shouting that stores put inside product names.
+_PROMO = re.compile(r"\*[^*]{2,40}\*|במלאי\s*!*|חדש\s*!+|משלוח חינם!*|הובלה חינם!*|!{2,}")
+
+
 def clean_text(text: str | None) -> str:
-    return re.sub(r"\s+", " ", _BIDI.sub("", html.unescape(html.unescape(text or "")))).strip()
+    text = html.unescape(html.unescape(text or ""))
+    text = _PROMO.sub(" ", _BIDI.sub("", text)).replace("אינטש", "אינץ'")
+    return re.sub(r"\s+", " ", text).strip(" -–|/")
 
 
 @dataclass

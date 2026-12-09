@@ -1,6 +1,7 @@
 """SQLite storage + in-memory search over the crawled catalogue."""
 from __future__ import annotations
 
+import difflib
 import os
 import re
 import sqlite3
@@ -8,7 +9,7 @@ import time
 from dataclasses import asdict
 
 from . import affiliates, shipping
-from .models import Product
+from .models import Product, clean_text
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
 
@@ -32,9 +33,24 @@ _UNIT_ALIASES = {
 _TOLERANCE = {"ליטר": 0.05, "אינץ": 0.0, "קג": 0.0, "כס": 0.0, "gb": 0.0, "tb": 0.0, "w": 0.05}
 # How people type it -> how stores write it.
 _QUERY_REWRITES = [
-    (r"כו?ח[ות]? סוס", "כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
+    (r"אל[ -]?ג.?י(?![א-ת])", "lg"), (r"דה[ -]לונגי", "דלונגי"), (r"אייר ?פרייר|air ?fryer", "סיר טיגון"),
+    (r"washing machine", "מכונת כביסה"), (r"refrigerator|fridge", "מקרר"), (r"dishwasher", "מדיח כלים"),
+    (r"vacuum( cleaner)?", "שואב אבק"), (r"air ?conditioner", "מזגן"), (r"microwave", "מיקרוגל"),
+    (r"(?<![a-z])(oven)(?![a-z])", "תנור"), (r"freezer", "מקפיא"), (r"(?<![a-z])dryer(?![a-z])", "מייבש כביסה"),
+    (r"כו?ח[ות]? סוס", "כס"), (r"(?<=\d) ?כו?ח(?![א-ת])", " כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
     (r"אינצ'?", "אינץ"), (r"(?<![a-z])inch(es)?(?![a-z])", "אינץ"),
 ]
+# Words that mean the same thing: a brand in Hebrew and Latin letters, or two names for one product.
+_ALIAS_GROUPS = [
+    ("lg", "אלגי"), ("samsung", "סמסונג"), ("bosch", "בוש"), ("siemens", "סימנס"), ("dyson", "דייסון", "דיסון"),
+    ("delonghi", "דלונגי", "דהלונגי"), ("electrolux", "אלקטרולוקס"), ("sharp", "שארפ"), ("haier", "האייר"),
+    ("hisense", "הייסנס"), ("midea", "מידאה"), ("beko", "בקו"), ("miele", "מילה"), ("philips", "פיליפס"),
+    ("sony", "סוני"), ("xiaomi", "שיאומי"), ("tadiran", "תדיראן"), ("electra", "אלקטרה"), ("tornado", "טורנדו"),
+    ("whirlpool", "וירלפול"), ("kenwood", "קנווד"), ("tefal", "טפאל"), ("braun", "בראון"), ("ninja", "נינגה"),
+    ("aeg", "אאג"), ("tcl", "טיסיאל"), ("candy", "קנדי"), ("blomberg", "בלומברג"), ("smeg", "סמג"),
+    ("מקפיא", "פריזר"), ("קדמי", "קידמי", "חזית"), ("טלוויזיה", "טלויזיה"), ("מיקרוגל", "מיקרו"),
+]
+_ALIASES: dict[str, tuple[str, ...]] = {w: group for group in _ALIAS_GROUPS for w in group}
 _HEB_PREFIXES = "הלבומכש"
 
 
@@ -92,6 +108,7 @@ class _Row:
     def __init__(self, p: Product, updated_at: int) -> None:
         self.p = p
         self.updated_at = updated_at
+        p.title = clean_text(p.title)
         self.model = model_key(p.title)
         self.words = _words(p.title)
         self.word_set = set(self.words) | {_stem(w) for w in self.words}
@@ -115,11 +132,13 @@ class _Row:
 
 
 _rows: list[_Row] = []
+_vocab: set[str] = set()
+_vocab_by_letter: dict[str, list[str]] = {}
 _loaded_mtime = 0.0
 
 
 def load() -> int:
-    global _rows, _loaded_mtime
+    global _rows, _loaded_mtime, _vocab, _vocab_by_letter
     if not os.path.exists(DB_PATH):
         _rows = []
         return 0
@@ -134,15 +153,31 @@ def load() -> int:
         rows.append(_Row(Product(**d), updated))
     con.close()
     _rows = rows
+    counts: dict[str, int] = {}
+    for row in rows:
+        for w in row.word_set:
+            if len(w) >= 3 and not any(c.isdigit() for c in w):
+                counts[w] = counts.get(w, 0) + 1
+    _vocab = {w for w, n in counts.items() if n >= 3}
+    by_letter: dict[str, list[str]] = {}
+    for w in _vocab:
+        by_letter.setdefault(w[0], []).append(w)
+    _vocab_by_letter = by_letter
     _loaded_mtime = os.path.getmtime(DB_PATH)
     return len(rows)
 
 
 def _word_matches(q: str, row: _Row) -> bool:
-    if q in row.word_set or _stem(q) in row.word_set:
-        return True
-    # Hebrew one-letter prefixes on the title side: "למקרר", "המקרר"
-    return any(len(w) > len(q) and w[0] in _HEB_PREFIXES and w[1:] == q for w in row.words)
+    forms = _ALIASES.get(q, (q,))
+    if len(q) >= 4 and q[0] in _HEB_PREFIXES and q not in _vocab:      # query-side prefix: "בדלת" -> "דלת"
+        forms = (*forms, q[1:])
+    for form in forms:
+        if form in row.word_set or _stem(form) in row.word_set:
+            return True
+        # Hebrew one-letter prefixes on the title side: "למקרר", "המקרר"
+        if any(len(w) > len(form) and w[0] in _HEB_PREFIXES and w[1:] == form for w in row.words):
+            return True
+    return False
 
 
 TYPICAL_PRICE_SHARE = 0.2
@@ -161,11 +196,7 @@ def model_key(title: str) -> str | None:
     return best or None
 
 
-def search(query: str, limit: int = 20, vertical: str | None = None, group_models: bool = False) -> list[dict]:
-    if os.path.exists(DB_PATH) and os.path.getmtime(DB_PATH) != _loaded_mtime:
-        load()
-    for phrase, short in _QUERY_REWRITES:
-        query = re.sub(phrase, short, query, flags=re.IGNORECASE)
+def _parse(query: str) -> tuple[list[str], list[float], list[tuple[str, float]]]:
     tokens = _words(query)
     words: list[str] = []
     plain_numbers: list[float] = []
@@ -187,10 +218,13 @@ def search(query: str, limit: int = 20, vertical: str | None = None, group_model
         else:
             plain_numbers.append(value)
             i += 1
-    if not (words or plain_numbers or measures):
-        return []
+    return words, plain_numbers, measures
 
+
+def _match(words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
+           vertical: str | None, wide: bool) -> list[tuple[int, float, "_Row"]]:
     head = words[0] if words else None
+    head_forms = _ALIASES.get(head, {head}) if head else set()
     hits: list[tuple[int, float, _Row]] = []
     for row in _rows:
         if vertical and row.p.vertical != vertical:
@@ -202,18 +236,51 @@ def search(query: str, limit: int = 20, vertical: str | None = None, group_model
         ok = True
         for unit, value in measures:
             tol = value * _TOLERANCE.get(unit, 0.0)
+            if wide:
+                tol = max(tol * 2, value * 0.1)
             have = row.units.get(unit)
-            if have is None:
-                ok = False
-            else:
-                ok = any(abs(v - value) <= tol for v in have)
+            ok = have is not None and any(abs(v - value) <= tol for v in have)
             if not ok:
                 break
         if not ok:
             continue
         # The product itself ("מקרר ...") ranks above accessories ("מדף למקרר").
-        is_main = 0 if head and row.words and (row.words[0] == head or _stem(row.words[0]) == _stem(head)) else 1
+        first = row.words[0] if row.words else ""
+        is_main = 0 if head and (first in head_forms or _stem(first) in head_forms or _stem(first) == _stem(head)) else 1
         hits.append((is_main, row.p.price, row))
+    return hits
+
+
+def _spelling_candidates(word: str) -> list[str]:
+    """Catalogue words close to one it has never seen ("כביסא" -> "כביסה"); empty when the word is known."""
+    if word in _vocab or word in _ALIASES or len(word) < 4 or any(c.isdigit() for c in word):
+        return []
+    return difflib.get_close_matches(word, _vocab_by_letter.get(word[0], []), n=4, cutoff=0.74)
+
+
+def search(query: str, limit: int = 20, vertical: str | None = None, group_models: bool = False) -> list[dict]:
+    if os.path.exists(DB_PATH) and os.path.getmtime(DB_PATH) != _loaded_mtime:
+        load()
+    for phrase, short in _QUERY_REWRITES:
+        query = re.sub(phrase, short, query, flags=re.IGNORECASE)
+    words, plain_numbers, measures = _parse(query)
+    if not (words or plain_numbers or measures):
+        return []
+
+    # Exact first; then spelling repair; then a wider size range. Each step runs only if the previous found nothing.
+    hits = _match(words, plain_numbers, measures, vertical, wide=False)
+    if not hits and words:
+        for i, word in enumerate(words):                 # repair one word at a time, keep the first repair that finds products
+            for candidate in _spelling_candidates(word):
+                trial = words[:i] + [candidate] + words[i + 1:]
+                found = _match(trial, plain_numbers, measures, vertical, wide=False)
+                if found:
+                    words, hits = trial, found
+                    break
+            if hits:
+                break
+    if not hits and measures:
+        hits = _match(words, plain_numbers, measures, vertical, wide=True)
     hits.sort(key=lambda h: (h[0], h[1]))
 
     if group_models:
@@ -243,7 +310,7 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
     """
     groups: dict[str, dict] = {}
     for is_main, _, row in hits:                 # hits are already sorted: main products first, then by price
-        key = row.model or f"{row.p.store}:{row.p.sku}"
+        key = row.model or "title:" + re.sub(r"[^a-z0-9א-ת]", "", row.p.title.lower())
         g = groups.setdefault(key, {"main": is_main == 0, "per_store": {}})
         best = g["per_store"].get(row.p.store)
         if best is None or row.p.price < best.p.price:
@@ -255,6 +322,9 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
         summaries.append({"main": g["main"], "offers": offers, "price": offers[0]["total"]})
     # A broad search ("מקרר") also matches miniature variants (a 7-litre car fridge). They stay in the list,
     # but after the typical products: anything priced under 35% of the median counts as a miniature.
+    if not any(x["main"] for x in summaries):        # a brand-only search ("בוש"): no title starts with it
+        for x in summaries:
+            x["main"] = True
     main_prices = sorted(x["price"] for x in summaries if x["main"])
     floor = main_prices[len(main_prices) // 2] * TYPICAL_PRICE_SHARE if len(main_prices) >= 8 else 0
     for x in summaries:
@@ -269,7 +339,13 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
         popular = max(main, key=lambda x: (len(x["offers"]), -abs(x["price"] - median)))
         if len(popular["offers"]) >= 2:
             picks.append(("popular", f"הפופולרי · נמכר ב-{len(popular['offers'])} חנויות", popular))
-        picks.append(("premium", "רמה גבוהה", main[min(len(main) - 1, int(len(main) * 0.8))]))
+        premium = main[min(len(main) - 1, int(len(main) * 0.8))]
+        floor_price = max(x["price"] for _, _, x in picks)
+        if premium["price"] <= floor_price:              # never show a "higher-end" pick cheaper than the others
+            dearer = [x for x in main if x["price"] > floor_price]
+            premium = dearer[len(dearer) // 2] if dearer else None
+        if premium:
+            picks.append(("premium", "רמה גבוהה", premium))
     ordered: list[tuple[dict, str | None, str | None]] = []
     used: set[int] = set()
     for code, label, x in picks:
@@ -289,6 +365,7 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
         d["stores_count"] = len(offers)
         d["other_offers"] = [{k: v for k, v in o.items() if k != "row"} for o in offers[1:]]
         d["saving"] = round(max(o["total"] for o in offers) - best["total"], 2) if len(offers) > 1 else 0
+        d["shipping_all_known"] = all(o["shipping_fee"] is not None for o in offers)
         with_plan = [o for o in offers if o["instalments"]]
         top = max(with_plan, key=lambda o: o["instalments"]) if with_plan else None
         d["best_instalments"] = (
