@@ -1,0 +1,1793 @@
+[
+  {
+    "key": "bug",
+    "name": "באג",
+    "url": "https://www.bug.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.bug.co.il/brand/b/o/bang/olufsen/beosound/stage/gold/tone מציג מחיר וכפתור קנייה (לרכישה); דף עגלה/קופה קיים: https://www.bug.co.il/cart; סימני תשלום באתר: ביט, visa, mastercard, תשלומים, apple pay, google pay, kupa."
+  },
+  {
+    "key": "lastprice",
+    "name": "לאסט פרייס",
+    "url": "https://www.lastprice.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.lastprice.co.il/p/100059568/%D7%9E%D7%A7%D7%A8%D7%A8%2D%D7%9E%D7%A7%D7%A4%D7%99%D7%90%2D%D7%AA%D7%97%D7%AA%D מציג מחיר וכפתור קנייה (קנה עכשיו, BuyNow); דף עגלה/קופה קיים: https://www.lastprice.co.il/shopping-cart.asp; סימני תשלום באתר: ביט, ויזה, visa, תשלומים, כרטיס אשראי."
+  },
+  {
+    "key": "citydeal",
+    "name": "סיטי דיל",
+    "url": "https://www.citydeal.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.citydeal.co.il/product/%d7%98%d7%9c%d7%95%d7%95%d7%99%d7%96%d7%99%d7%94-%d7%97%d7%9b%d7%9e%d7%94-98-%d7%90%d מציג מחיר וכפתור קנייה (הוספה לעגלה, קנה עכשיו); דף עגלה/קופה קיים: (עגלה צפה בדף המוצר); סימני תשלום באתר: isracard, bit , ביט, visa, mastercard, תשלומים, כרטיס אשראי, apple pay, google p."
+  },
+  {
+    "key": "brimag",
+    "name": "ברימאג",
+    "url": "https://www.brimag.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.brimag.co.il/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA-%D7%9B%D7%91%D7%99%D7%A1%D7%94-10-%D7%A7%D7%B4%D7%92-%D7%9E%D7%9 מציג מחיר וכפתור קנייה (לרכישה, addtocart); דף עגלה/קופה קיים: https://www.brimag.co.il/checkout/cart/; סימני תשלום באתר: ביט, תשלומים, כרטיס אשראי.",
+    "price_note": "בדף כתוב 'החל מ' ליד המחיר, אך זה המחיר לקנייה."
+  },
+  {
+    "key": "dynamica",
+    "name": "דינמיקה",
+    "url": "https://www.dynamica.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.dynamica.co.il/items/8913512-S26-Ultra מציג מחיר וכפתור קנייה (buy_now, buyNow); דף עגלה/קופה קיים: https://secure.konimbo.co.il/orders/dynamica/new; סימני תשלום באתר: paypal, creditguard, ביט, תשלומים, google pay.",
+    "price_note": "מוצג גם 'מחיר שריון אילת' (3,999 רגיל מול 3,388); הסורק קורא את המחיר הרגיל."
+  },
+  {
+    "key": "electricshop",
+    "name": "אלקטריק שופ",
+    "url": "https://www.electricshop.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.electricshop.co.il/product/%D7%98%D7%9C%D7%95%D7%95%D7%99%D7%96%D7%99%D7%94-%D7%97%D7%9B%D7%9E%D7%94-77-sony מציג מחיר וכפתור קנייה (AddToCart, add-to-cart, addtocart); דף עגלה/קופה קיים: https://www.electricshop.co.il/cart.asp; סימני תשלום באתר: tranzila, payplus, meshulam, pelecard, rivhit, paypal, creditguard, bit , ביט."
+  },
+  {
+    "key": "ivory",
+    "name": "אייבורי",
+    "url": "https://www.ivory.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.ivory.co.il/catalog.php?id=176710 מציג מחיר וכפתור קנייה (addToCart, addtoCart); דף עגלה/קופה קיים: https://www.ivory.co.il/catalog_checkout.php; סימני תשלום באתר: stripe, ביט, תשלומים, כרטיס אשראי.",
+    "price_note": "מחירי אילת מופיעים בנפרד והסורק מתעלם מהם."
+  },
+  {
+    "key": "camera",
+    "name": "קמרה",
+    "url": "https://camera.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://camera.co.il/?go=products&action=view&source=search_top&product_id=37407& מציג מחיר וכפתור קנייה (add_to_cart, AddToCart); דף עגלה/קופה קיים: https://camera.co.il/heb/?go=cart; סימני תשלום באתר: pelecard, תשלומים.",
+    "price_note": "מוצג גם מחיר אילת נמוך יותר (6,499 רגיל מול 5,508 אילת); הסורק קורא את המחיר הרגיל."
+  },
+  {
+    "key": "officedepot",
+    "name": "אופיס דיפו",
+    "url": "https://www.officedepot.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.officedepot.co.il/computer-accessories/external-hard-drives/hard-drive-adata-sc680-480gb-external-ssd מציג מחיר וכפתור קנייה (addtocart, buynow, קנה עכשיו, buy-now, BuyNow); דף עגלה/קופה קיים: https://www.officedepot.co.il/checkout/cart/; סימני תשלום באתר: paypal, stripe, ביט.",
+    "price_note": "יש אתר אילת נפרד; הסורק קורא את finalPrice הרגיל."
+  },
+  {
+    "key": "onepc",
+    "name": "א&א מחשבים",
+    "url": "https://1pc.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://1pc.co.il/web/item/223719 מציג מחיר וכפתור קנייה (הוסף לסל, הוספה לסל); דף עגלה/קופה קיים: https://1pc.co.il/cart; סימני תשלום באתר: paypal, ביט, visa, mastercard, תשלומים, apple pay, google pay."
+  },
+  {
+    "key": "xiaomi_il",
+    "name": "שיאומי ישראל",
+    "url": "https://www.mi-il.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "דף מוצר https://www.mi-il.co.il/product/xiaomi18pro5g12gb512gbblack מציג מחיר וכפתור קנייה (הוסף לסל, addToCart, add-to-cart); דף עגלה/קופה קיים: https://www.mi-il.co.il/cart; סימני תשלום באתר: pelecard, bit , ביט, תשלומים, google pay.",
+    "price_note": "מוצג גם 'מחיר אילת' (5,499 רגיל מול 4,660); הסורק קורא את המחיר הרגיל."
+  },
+  {
+    "key": "bestelectric",
+    "name": "בסט אלקטריק",
+    "url": "https://www.best-electric.co.il",
+    "source": "woocommerce.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.best-electric.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.best-electric.co.il/cart/); דף מוצר https://www.best-electric.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-120-%d7%a1%d7%9e-%d7%9e%d7%a7%d7%a4%d7%99%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "firstprice",
+    "name": "פירסט פרייס",
+    "url": "https://www.firstprice.co.il",
+    "source": "woocommerce.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.firstprice.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://firstprice.co.il/cart/); דף מוצר https://firstprice.co.il/product/%d7%9e%d7%93%d7%99%d7%97-%d7%9b%d7%9c%d7%99%d7%9d-midea-mdwmt030sw-w-il-2/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "fujicom",
+    "name": "פוג'יקום",
+    "url": "https://www.fujicom.co.il",
+    "source": "woocommerce.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "mostly_out_of_stock_in_catalog_db_163_of_519"
+    ],
+    "evidence": "Store API (https://www.fujicom.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 16 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://fujicom.co.il/cart/); דף מוצר https://fujicom.co.il/מוצר/%d7%9e%d7%a7%d7%a4%d7%99%d7%90-%d7%9e%d7%a7%d7%a8%d7%a8-%d7%a9%d7%95%d7%9b%d7%91-%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "shukhashmal",
+    "name": "שוק החשמל",
+    "url": "https://www.shukhashmal.co.il",
+    "source": "woocommerce.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.shukhashmal.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://shukhashmal.co.il/cart); דף מוצר https://shukhashmal.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%90%d7%99%d7%a0%d7%93%d7%95%d7%a7%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "miele",
+    "name": "Miele",
+    "url": "https://www.miele.co.il",
+    "source": "woocommerce.py",
+    "verdict": "partly",
+    "action": "keep_priced_only",
+    "flags": [],
+    "evidence": "Store API (https://www.miele.co.il/wp-json/wc/store/products): 1/20 עם מחיר, 1 is_purchasable, 1 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://miele.co.il/cart/); דף מוצר https://miele.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%a2%d7%9d-%d7%a7%d7%95%d7%9c%d7%98-%d7%9e%: מחיר ה-API מופיע בדף.",
+    "buyable_departments": "רק המוצרים שיש להם מחיר (כ-5% מהדגימה); השאר קטלוג תצוגה בלי מחיר."
+  },
+  {
+    "key": "topdeal",
+    "name": "טופדיל",
+    "url": "https://www.topdeal.co.il",
+    "source": "woocommerce.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.topdeal.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.topdeal.co.il/cart/); דף מוצר https://www.topdeal.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%90%d7%99%d7%a0%d7%93%d7%95%d7%a7%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tadiran",
+    "name": "תדיראן",
+    "url": "https://www.tadiran-group.co.il",
+    "source": "woocommerce.py",
+    "verdict": "partly",
+    "action": "keep",
+    "flags": [
+      "mostly_out_of_stock_2_of_12"
+    ],
+    "evidence": "Store API (https://www.tadiran-group.co.il/wp-json/wc/store/products): 12/20 עם מחיר, 12 is_purchasable, 2 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.tadiran-group.co.il/cart/); דף מוצר https://www.tadiran-group.co.il/product/air-one-inv-180-bl/: מחיר ה-API לא נמצא בדף.",
+    "buyable_departments": "מזגנים שבמלאי; בדגימה 12 מ-20 עם מחיר ורק 2 מהם במלאי, השאר 'מידע נוסף' בלבד."
+  },
+  {
+    "key": "kerenby",
+    "name": "חשמל הקרן",
+    "url": "https://www.kerenby.co.il",
+    "source": "ucp.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed",
+      "price_is_lowest_variant"
+    ],
+    "evidence": "ב-19 מ-20 מוצרים יש מחירים שונים בין וריאנטים והסורק לוקח את הזול ביותר - לבדוק מה הווריאנטים. | Shopify UCP (https://www.kerenby.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "shazar",
+    "name": "שזר",
+    "url": "https://www.shazartech.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "mostly_out_of_stock_6_of_20",
+      "site_pages_403_api_only"
+    ],
+    "evidence": "דף הבית מחזיר 403 (Cloudflare) ולכן דפי האתר לא נצפו; הפסיקה על ה-API בלבד. | Store API (https://www.shazartech.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 6 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → None ()."
+  },
+  {
+    "key": "liorelectric",
+    "name": "ליאור מוצרי חשמל",
+    "url": "https://www.lior-electric.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.lior-electric.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.lior-electric.co.il/חנות/); דף מוצר https://www.lior-electric.co.il/product/%d7%9e%d7%99%d7%99%d7%91%d7%a9-%d7%9b%d7%91%d7%99%d7%a1%d7%94-8-%d7%a7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "homecenter",
+    "name": "הום סנטר",
+    "url": "https://www.homecenter.co.il",
+    "source": "ucp.py",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.homecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "officedist",
+    "name": "פריוריטי מחשבים",
+    "url": "https://officedist.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://officedist.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://officedist.co.il/cart/); דף מוצר https://officedist.co.il/product/lenovo-ideacentre-aio-27irh9-f0hm0099iv/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "katom",
+    "name": "כתום",
+    "url": "https://katom.shop",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://katom.shop/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://katom.shop/cart/); דף מוצר https://katom.shop/product/%d7%9e%d7%a7%d7%9c%d7%93%d7%aa-%d7%9e%d7%9b%d7%a0%d7%99%d7%aa-%d7%90%d7%9c%d7%97%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "pcone",
+    "name": "PCone",
+    "url": "https://pcone.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://pcone.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 12 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://pcone.co.il/cart/); דף מוצר https://pcone.co.il/shop/pcone-lab-services/laser-engraving/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "mallshoes",
+    "name": "MallShoes קניון המותגים",
+    "url": "https://mallshoes.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://mallshoes.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: Select options; /wc/store/cart עונה 200; /checkout/ → 200 (https://mallshoes.co.il/); דף מוצר https://mallshoes.co.il/shop/%d7%a0%d7%a2%d7%9c%d7%99-%d7%a0%d7%99%d7%99%d7%a7-nike-air-max-liquid-cream-white: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "shipi",
+    "name": "שיפי",
+    "url": "https://shipi.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://shipi.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://shipi.co.il/cart); דף מוצר https://shipi.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%95%d7%a0%d7%99%d7%91%d7%a8%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "printerdeal",
+    "name": "פרינטר דיל",
+    "url": "https://www.printerdeal.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.printerdeal.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.printerdeal.co.il/cart/); דף מוצר https://www.printerdeal.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-usb-mairdi-mrd-891duc/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "yaridbeitar",
+    "name": "יריד ביתר",
+    "url": "https://yarid-b.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://yarid-b.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://yarid-b.co.il/cart/); דף מוצר https://yarid-b.co.il/product/%d7%aa%d7%a0%d7%95%d7%a8-%d7%9e%d7%a9%d7%95%d7%9c%d7%91-%d7%9b%d7%99%d7%a8%d7%99: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "sneakersonline",
+    "name": "Sneakers Online",
+    "url": "https://sneakersonline.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://sneakersonline.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://sneakersonline.co.il/cart/); דף מוצר https://sneakersonline.co.il/product/%d7%a0%d7%a2%d7%9c%d7%99-%d7%90%d7%93%d7%99%d7%93%d7%a1-adidas-samba-og-m: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "footarmy",
+    "name": "FootArmy",
+    "url": "https://footarmy.net",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://footarmy.net/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://footarmy.net/cart/); דף מוצר https://footarmy.net/p/%d7%97%d7%95%d7%9c%d7%a6%d7%aa-%d7%9b%d7%93%d7%95%d7%a8%d7%92%d7%9c-%d7%9e%d7%a0%d7%a6%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "sitonai",
+    "name": "הסיטונאי",
+    "url": "https://sitonai.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://sitonai.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוסף לעגלה; /wc/store/cart עונה 200; /checkout/ → 200 (https://sitonai.co.il/cart-2/); דף מוצר https://sitonai.co.il/prod/439245/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "hashmal100",
+    "name": "100-100 מבית 100% חשמל",
+    "url": "https://100-100.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://100-100.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://100-100.co.il/cart/); דף מוצר https://100-100.co.il/product/%d7%9e%d7%a7%d7%a8%d7%9f-%d7%a7%d7%95%d7%9c-%d7%a2%d7%9d-%d7%a1%d7%90%d7%91%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "ezone",
+    "name": "Ezone מוצרי חשמל",
+    "url": "https://www.e-zone.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.e-zone.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.e-zone.co.il/cart/); דף מוצר https://www.e-zone.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%92%d7%96-5-%d7%9c%d7%94%d7%91%d7%95%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "itechstore",
+    "name": "הייטקסטור iTechStore",
+    "url": "https://www.itech-store.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.itech-store.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוסף לעגלת קניות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.itech-store.co.il/cart/); דף מוצר https://www.itech-store.co.il/product/apple-iphone-12-mini-256gb-%d7%9e%d7%aa%d7%a6%d7%95%d7%92%d7%94/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "campus1",
+    "name": "קמפוס ציוד משרדי",
+    "url": "https://campus1.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://campus1.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://campus1.co.il/cart/); דף מוצר https://campus1.co.il/product/%d7%9e%d7%93%d7%a4%d7%a1%d7%aa-%d7%9e%d7%a9%d7%95%d7%9c%d7%91%d7%aa-%d7%9e%d7%95: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "com4tech",
+    "name": "Com4Tech",
+    "url": "https://www.com4tech.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.com4tech.co.il/wp-json/wc/store/products): 14/20 עם מחיר, 14 is_purchasable, 14 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.com4tech.co.il/cart/); דף מוצר https://www.com4tech.co.il/product/%d7%9e%d7%a1%d7%9a-%d7%90%d7%99%d7%a0%d7%98%d7%a8%d7%a7%d7%95%d7%9d-ip-10-1: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "osher4u",
+    "name": "אושר מחשבים וסלולר",
+    "url": "https://osher4u.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://osher4u.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://osher4u.co.il/cart/); דף מוצר https://osher4u.co.il/product/%d7%94%d7%a6%d7%a2%d7%aa-%d7%9e%d7%97%d7%99%d7%a8-%d7%90%d7%99%d7%a9%d7%99%d7%aa: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "soferavi",
+    "name": "אבי סופר",
+    "url": "https://www.soferavi.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.soferavi.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.soferavi.co.il/cart/); דף מוצר https://www.soferavi.co.il/מוצרים/%d7%a9%d7%95%d7%90%d7%91-%d7%a1%d7%a4%d7%95%d7%aa-%d7%91%d7%99%d7%a1%d7%9c-%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "erlich",
+    "name": "ארליך מרכז הצילום",
+    "url": "https://www.erlich.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.erlich.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 18 במלאי, כפתור: הוספה לסל / אזל מהמלאי; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.erlich.co.il/cart/); דף מוצר https://www.erlich.co.il/product/%d7%a7%d7%99%d7%98-%d7%92%d7%99%d7%9e%d7%91%d7%9c-%d7%9e%d7%99%d7%99%d7%a6%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "gadgetteam",
+    "name": "גאדג'ט טים",
+    "url": "https://gadget-team.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://gadget-team.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://gadget-team.co.il/cart/); דף מוצר https://gadget-team.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%97%d7%95%d7%98-%d7%98%d7%99%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "touchstore",
+    "name": "טאצ' סטור Touch Store",
+    "url": "https://www.touchstore.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.touchstore.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.touchstore.co.il/cart/); דף מוצר https://www.touchstore.co.il/product/switch-2-accessory-kit-case-screen-protectors/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tronic",
+    "name": "טרוניק Tronic",
+    "url": "https://tronic.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://tronic.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוסף לעגלה; /wc/store/cart עונה 200; /checkout/ → 200 (https://tronic.co.il/cart/); דף מוצר https://tronic.co.il/%d7%a0%d7%a7%d7%95%d7%93%d7%aa-%d7%92%d7%99%d7%a9%d7%94-ubiquiti-unifi-u7-pro-xg/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "shopelectrons",
+    "name": "ShopElectrons",
+    "url": "https://www.shopelectrons.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.shopelectrons.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.shopelectrons.co.il/cart/); דף מוצר https://www.shopelectrons.co.il/product/iplatinum-music-q7-32gb/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "simphone",
+    "name": "סימפון סלולר",
+    "url": "https://simphone.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://simphone.co.il/wp-json/wc/store/products): 10/20 עם מחיר, 10 is_purchasable, 8 במלאי, כפתור: בחר אפשרויות / הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://simphone.co.il/checkout/); דף מוצר https://simphone.co.il/product/%d7%94%d7%97%d7%9c%d7%a4%d7%aa-%d7%a1%d7%95%d7%9c%d7%9c%d7%94-oneplus-nord-n10/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "bestec",
+    "name": "בסטק Bestec",
+    "url": "https://bestec.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://bestec.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://bestec.co.il/cart/); דף מוצר https://bestec.co.il/חנות/%d7%9e%d7%92%d7%91%d7%95%d7%a0%d7%99%d7%9d-%d7%9c%d7%97%d7%99%d7%9d-%d7%9c%d7%a0%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "electroclick",
+    "name": "אלקטרו קליק",
+    "url": "https://electroclick.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://electroclick.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://electroclick.co.il/cart/); דף מוצר https://electroclick.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%a1%d7%99%d7%92%d7%a8%d7%99%d7%9d-%d7%aa%d7%a2%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "guycomputers",
+    "name": "ג.א.י מחשבים",
+    "url": "https://guycomputers.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://guycomputers.co.il/wp-json/wc/store/products): 13/20 עם מחיר, 13 is_purchasable, 13 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 404 (https://guycomputers.co.il/checkout/); דף מוצר https://guycomputers.co.il/product/%d7%9b%d7%a8%d7%98%d7%99%d7%a1-%d7%9e%d7%a1%d7%9a-inno3d-rtx-5060-ti-twin-x: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "cfix",
+    "name": "Cfix",
+    "url": "https://shop.cfix.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://shop.cfix.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 19 is_purchasable, 19 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://shop.cfix.co.il/cart/); דף מוצר https://shop.cfix.co.il/product/%d7%96%d7%99%d7%9b%d7%a8%d7%95%d7%9f-corsair-vengeance-ddr5-32gb-5600-cl40-%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "smartit",
+    "name": "IT-SMART",
+    "url": "https://www.smart-it.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.smart-it.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.smart-it.co.il/cart/); דף מוצר https://www.smart-it.co.il/product/amd-ryzen-7-9850x3d-tray/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "twoclick",
+    "name": "2click",
+    "url": "https://www.2click.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.2click.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.2click.co.il/cart/); דף מוצר https://www.2click.co.il/product/camera-battery-memory-card-holder-case/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "asec",
+    "name": "א.ש מערכות אבטחה",
+    "url": "https://asec.co.il",
+    "source": "discovered.json",
+    "verdict": "display_only",
+    "action": "remove",
+    "flags": [
+      "no_online_payment",
+      "order_request_only"
+    ],
+    "evidence": "הכפתור הוא 'הוספה להזמנה' ובדף כתוב 'זמינות המוצר תאושר לאחר קבלת ההזמנה. הזמנה באתר אינה חיוב'; אין דף checkout (404) ואין סימני סליקה. | Store API (https://asec.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה להזמנה; /wc/store/cart עונה 200; /checkout/ → 404 (https://asec.co.il/checkout/); דף מוצר https://asec.co.il/store/%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa-%d7%9b%d7%a8%d7%99%d7%96%d7%94/%d7%90%d7%91%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "techzone",
+    "name": "TechZone",
+    "url": "https://techzone.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://techzone.co.il/wp-json/wc/store/products): 15/20 עם מחיר, 15 is_purchasable, 13 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://techzone.co.il/cart/); דף מוצר https://techzone.co.il/product/eco-pd-70/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tiamor",
+    "name": "טי.אם.מור מחשבים",
+    "url": "https://tiamor.co.il",
+    "source": "discovered.json",
+    "verdict": "display_only",
+    "action": "remove",
+    "flags": [
+      "no_online_payment"
+    ],
+    "evidence": "אפשר להוסיף לסל ולהזמין, אבל בדף המוצר כתוב 'פרטי האשראי אינם מוזנים באתר — ניצור קשר לתשלום': אין תשלום אונליין. | Store API (https://tiamor.co.il/wp-json/wc/store/products): 19/20 עם מחיר, 19 is_purchasable, 19 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://tiamor.co.il/cart/); דף מוצר https://tiamor.co.il/product/xbox-one-s-white-refurbished-with-controller-hagiborim/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "hashmalprice",
+    "name": "חשמל במחירים",
+    "url": "https://hashmal-price.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://hashmal-price.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: קנה עכשיו; /wc/store/cart עונה 200; /checkout/ → 200 (https://hashmal-price.co.il/cart/); דף מוצר https://hashmal-price.co.il/product/%d7%a1%d7%a4%d7%94-120-%d7%a1%d7%9e-%d7%a0%d7%a4%d7%aa%d7%97%d7%aa-%d7%9c%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tnage",
+    "name": "העידן החדש",
+    "url": "https://tnage.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://tnage.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://tnage.co.il/cart/); דף מוצר https://tnage.co.il/product/minisforum-ms-s1/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "zol4u",
+    "name": "זול 4 יו ZOL4U",
+    "url": "https://www.zol4u.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.zol4u.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.zol4u.co.il/cart/); דף מוצר https://www.zol4u.co.il/product/%d7%9b%d7%99%d7%a1%d7%95%d7%99-%d7%a1%d7%95%d7%a4%d7%a8-%d7%a7%d7%a9%d7%99%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "nextech",
+    "name": "NexTech",
+    "url": "https://nextech.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://nextech.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://nextech.co.il/checkouts/checkout-page/); דף מוצר https://nextech.co.il/מוצר/%d7%98%d7%9c%d7%a4%d7%95%d7%9f-%d7%a1%d7%9c%d7%95%d7%9c%d7%a8%d7%99-apple-iphone-17: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "eoo",
+    "name": "חשמל עודפים אאוטלט",
+    "url": "https://eoo.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://eoo.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 9 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://eoo.co.il/cart/); דף מוצר https://eoo.co.il/product/%d7%9b%d7%99%d7%a8%d7%99%d7%99%d7%9d-%d7%92%d7%96-%d7%96%d7%9b%d7%95%d7%9b%d7%99%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "superhashmal",
+    "name": "סופר חשמל",
+    "url": "https://superhashmal.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://superhashmal.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://superhashmal.co.il/cart/); דף מוצר https://superhashmal.co.il/product/%D7%9E%D7%A7%D7%A8%D7%A8-120-%D7%A1%D7%9E-%D7%9E%D7%A7%D7%A4%D7%99%D7%90-%D: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "copysahar",
+    "name": "CS אלקטרוניקה",
+    "url": "https://copysahar.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://copysahar.co.il/wp-json/wc/store/products): 13/20 עם מחיר, 13 is_purchasable, 12 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://copysahar.co.il/cart/); דף מוצר https://copysahar.co.il/product/%d7%9e%d7%aa%d7%a7%d7%9f-%d7%aa%d7%a7%d7%a8%d7%94-%d7%9c%d7%98%d7%9c%d7%95%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "piitel",
+    "name": "פייטל",
+    "url": "https://piitel.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://piitel.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 15 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://piitel.co.il/cart/); דף מוצר https://piitel.co.il/shop/seeed-studio-epaper-driver-board-for-xiao-24-pin-fpc-battery-charging/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "bendastore",
+    "name": "Benda Store",
+    "url": "https://www.bendastore.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.bendastore.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / הוסף לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.bendastore.co.il/cart/); דף מוצר https://www.bendastore.co.il/product/35600-001-04/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "yoyodigital",
+    "name": "YoYo Digital",
+    "url": "https://yoyodigital.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://yoyodigital.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://yoyodigital.co.il/cart/); דף מוצר https://yoyodigital.co.il/product/%d7%a1%d7%9e%d7%a8%d7%98%d7%a4%d7%95%d7%9f-iphone-17-256gb-black-%d7%90%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "ycp",
+    "name": "YCP",
+    "url": "https://ycp.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://ycp.co.il/wp-json/wc/store/products): 18/20 עם מחיר, 18 is_purchasable, 18 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://ycp.co.il/cart/); דף מוצר https://ycp.co.il/product/tcl-65a400u/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "pastel",
+    "name": "פסטל ציוד משרדי",
+    "url": "https://www.pastel.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_is_lowest_variant",
+      "by_order_only_items"
+    ],
+    "evidence": "בדף המוצר: 'בהזמנה בלבד – מסופק ישירות מהיבואן' ומחיר 'החל מ־'. | Store API (https://www.pastel.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://pastel.co.il/cart/); דף מוצר https://pastel.co.il/product/%d7%a8%d7%92%d7%9c-%d7%a4%d7%99%d7%a6%d7%94/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "nintendoil",
+    "name": "נינטנדו ישראל",
+    "url": "https://www.nintendo.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.nintendo.co.il/wp-json/wc/store/products): 17/20 עם מחיר, 17 is_purchasable, 16 במלאי, כפתור: לפרטים נוספים / הוספה לסל / בחירת אפשרות / הזמינו מראש; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.nintendo.co.il/cart/); דף מוצר https://www.nintendo.co.il/product/45496481223-presell-item/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "ipro",
+    "name": "אייפרו מודיעין",
+    "url": "https://ipro.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://ipro.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://ipro.co.il/cart/); דף מוצר https://ipro.co.il/product/%d7%9b%d7%99%d7%a1%d7%95%d7%99-%d7%9e%d7%92%d7%a0%d7%98%d7%99-duomag-%d7%9c-iphone-: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tpc",
+    "name": "Turbo PC",
+    "url": "https://tpc.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://tpc.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://tpc.co.il/cart/); דף מוצר https://tpc.co.il/product/%d7%96%d7%99%d7%9b%d7%a8%d7%95%d7%9f-%d7%9c%d7%a0%d7%99%d7%99%d7%97-corsair-vengeanc: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "fuse",
+    "name": "Fuse Stereo",
+    "url": "https://fuse.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://fuse.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://fuse.co.il/cart/); דף מוצר https://fuse.co.il/product/musiccast-wx-021-yamaha/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "gsmtech",
+    "name": "GSM טכנולוגיות",
+    "url": "https://gsm-tech.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://gsm-tech.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://gsm-tech.co.il/cart/); דף מוצר https://gsm-tech.co.il/product/%d7%9e%d7%93%d7%a4%d7%a1%d7%aa-%d7%9b%d7%a8%d7%98%d7%99%d7%a1%d7%99%d7%9d-zebra: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "hayevoanim",
+    "name": "היבואנים",
+    "url": "https://hayevoanim.com",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://hayevoanim.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://hayevoanim.com/cart/); דף מוצר https://hayevoanim.com/product/%d7%9e%d7%99%d7%99%d7%91%d7%a9-%d7%9b%d7%91%d7%99%d7%a1%d7%94-8-%d7%a7%d7%92-%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "shishar",
+    "name": "שישר טכנולוגיות",
+    "url": "https://shishar.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://shishar.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://shishar.co.il/cart/); דף מוצר https://shishar.co.il/product/%d7%9e%d7%aa%d7%a7%d7%9f-%d7%aa%d7%9c%d7%99%d7%99%d7%94-%d7%a6%d7%9e%d7%95%d7%93: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "colorsil",
+    "name": "קולורס",
+    "url": "https://www.colors-il.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.colors-il.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.colors-il.com/cart/); דף מוצר https://www.colors-il.com/product/%d7%9e%d7%aa%d7%90%d7%9d-%d7%9e%d7%aa%d7%97-uprite-zl-a024w1801500-eu-%d7%9e: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "kevaonline",
+    "name": "קבע אונליין",
+    "url": "https://kevaonline.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://kevaonline.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://kevaonline.co.il/cart/); דף מוצר https://kevaonline.co.il/shop/%d7%9e%d7%9b%d7%a9%d7%99%d7%a8%d7%99%d7%9d/%d7%9e%d7%9b%d7%a9%d7%99%d7%a8%d7%99-: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "trp",
+    "name": "T.R.P",
+    "url": "https://trp-elc.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://trp-elc.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://trp-elc.co.il/checkout/); דף מוצר https://trp-elc.co.il/product/%d7%9e%d7%a1%d7%9a-%d7%97%d7%9b%d7%9d-%d7%a0%d7%99%d7%99%d7%93-24-%d7%90%d7%99%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "adaclub",
+    "name": "ADA Club",
+    "url": "https://ada-club.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://ada-club.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://ada-club.co.il/cart/); דף מוצר https://ada-club.co.il/product/cooler-master-mpe-a0f1-afp-c3b0cnp/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "mobicell",
+    "name": "Mobi Cell",
+    "url": "https://mobicell.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://mobicell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://mobicell.co.il/cart/); דף מוצר https://mobicell.co.il/product/%d7%90%d7%99%d7%99%d7%a8%d7%a4%d7%95%d7%93%d7%a1-5-airpods-with-wireless-chargi: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "orsale",
+    "name": "אורסייל",
+    "url": "https://orsale.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://orsale.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://orsale.co.il/cart/); דף מוצר https://orsale.co.il/product/%d7%9e%d7%a6%d7%a0%d7%9d-2-%d7%a4%d7%a8%d7%95%d7%a1%d7%95%d7%aa-%d7%93%d7%99%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "giladiphone",
+    "name": "גלעדי פון דיגיטל",
+    "url": "https://giladiphone.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://giladiphone.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://giladiphone.co.il/עגלה/); דף מוצר https://giladiphone.co.il/product/wireless-voice-amplifier-beetech-m200/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "securegroup",
+    "name": "סקיור גרופ",
+    "url": "https://www.securegroup.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.securegroup.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.securegroup.co.il/cart/); דף מוצר https://www.securegroup.co.il/product/sandisk-ultra-microsdxc-256gb/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "sirius",
+    "name": "סיריוס אלקטרוניקה",
+    "url": "https://sel.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://sel.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 17 is_purchasable, 20 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://sel.co.il/cart/); דף מוצר https://sel.co.il/product/luna-15-max/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "crazyedi",
+    "name": "Crazyedi",
+    "url": "https://crazyedi.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://crazyedi.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://crazyedi.co.il/cart/); דף מוצר https://crazyedi.co.il/product/%d7%96%d7%95%d7%92-%d7%a8%d7%9e%d7%a7%d7%95%d7%9c%d7%99%d7%9d-%d7%90%d7%9c%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "merkazod",
+    "name": "מרכז העודפים",
+    "url": "https://www.merkazod.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.merkazod.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.merkazod.co.il/cart/); דף מוצר https://www.merkazod.co.il/product/%d7%9e%d7%99%d7%a7%d7%a1%d7%a8-%d7%91%d7%95%d7%a9-2/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "markshop",
+    "name": "MarkShop",
+    "url": "https://markshop.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://markshop.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://markshop.co.il/contact/); דף מוצר https://markshop.co.il/product/%d7%9e%d7%99%d7%a7%d7%a1%d7%a8-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99-5-%d7%9c%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "mobilemarket",
+    "name": "מובייל מרקט MobileMarket",
+    "url": "https://mobilemarket.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://mobilemarket.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://mobilemarket.co.il/cart/); דף מוצר https://mobilemarket.co.il/product/%d7%98%d7%9c%d7%a4%d7%95%d7%9f-%d7%a1%d7%9c%d7%95%d7%9c%d7%a8%d7%99-samsung: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "mandarin",
+    "name": "מנדרין חשמל",
+    "url": "https://mandarin-e.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://mandarin-e.co.il/wp-json/wc/store/products): 17/20 עם מחיר, 17 is_purchasable, 17 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://mandarin-e.co.il/cart/); דף מוצר https://mandarin-e.co.il/product/%d7%a1%d7%99%d7%a8-%d7%98%d7%99%d7%92%d7%95%d7%9f-%d7%9b%d7%a4%d7%95%d7%9c-7-: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "chiccodicaffe",
+    "name": "קיקו קפה",
+    "url": "https://chiccodicaffe.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://chiccodicaffe.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://chiccodicaffe.co.il/cart); דף מוצר https://chiccodicaffe.co.il/product/mixmatcha-shizuoka-30gr: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "digitalphone",
+    "name": "דיגיטל פון",
+    "url": "https://digitalphone.co.il",
+    "source": "discovered-2.json",
+    "verdict": "display_only",
+    "action": "remove",
+    "flags": [
+      "login_to_see_prices",
+      "wholesale"
+    ],
+    "evidence": "אתר סיטונאי: בדף המוצר כתוב 'התחבר כדי לצפות במחירים' ואין מחיר ואין כפתור קנייה לגולש רגיל, למרות שה-API מחזיר מחיר. | Store API (https://digitalphone.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://digitalphone.co.il/cart-2/); דף מוצר https://digitalphone.co.il/product/apple-airpods-5-wireless-charging-case-%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95: מחיר ה-API לא נמצא בדף."
+  },
+  {
+    "key": "danielight",
+    "name": "דניאל לייט דיזיין",
+    "url": "https://danielightdesign.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://danielightdesign.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://danielightdesign.co.il/cart/); דף מוצר https://danielightdesign.co.il/product/mwsr-17/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "maromserv",
+    "name": "שירות מרום",
+    "url": "https://marom-serv.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://marom-serv.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://marom-serv.co.il/cart/); דף מוצר https://marom-serv.co.il/product/zz-cache-test/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "artos",
+    "name": "ארטוס Camp&Go",
+    "url": "https://artos.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://artos.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 17 במלאי, כפתור: SHOP NOW; /wc/store/cart עונה 200; /checkout/ → 200 (https://artos.co.il/cart/); דף מוצר https://artos.co.il/product/%d7%91%d7%93%d7%99%d7%a7%d7%94/: מחיר ה-API לא נמצא בדף."
+  },
+  {
+    "key": "mcell",
+    "name": "מחסני הסלולר אילת",
+    "url": "https://www.m-cell.co.il",
+    "source": "discovered-2.json",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "eilat_vat_free_probable"
+    ],
+    "evidence": "מחסני הסלולר אילת: חנות באילת; אותו מוצר (Petbot Premium) ב-1,650 כאן מול 1,700 באוריפון שמצהירה 'ללא מע\"מ' - כנראה מחירי אילת. בדף המוצר עצמו לא כתוב במפורש. | Store API (https://www.m-cell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.m-cell.co.il/cart/); דף מוצר https://www.m-cell.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "כנראה מחיר ה-API × 1.18; לאמת מול החנות."
+  },
+  {
+    "key": "ylevcomputers",
+    "name": "יעד לב מחשבים",
+    "url": "https://y-levcomputers.online",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_is_lowest_variant"
+    ],
+    "evidence": "Store API (https://y-levcomputers.online/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 15 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://y-levcomputers.online/cart-2/); דף מוצר https://y-levcomputers.online/shop/8a5q1eaabt/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "goldline",
+    "name": "גולדליין",
+    "url": "https://www.goldline.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.goldline.co.il/wp-json/wc/store/products): 18/20 עם מחיר, 18 is_purchasable, 14 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.goldline.co.il/checkout/); דף מוצר https://www.goldline.co.il/product/%d7%9e%d7%a1%d7%97%d7%98%d7%aa-%d7%94%d7%93%d7%a8%d7%99%d7%9d-%d7%95%d7%a8%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "hashmalor",
+    "name": "חשמלור",
+    "url": "https://hashmalor.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://hashmalor.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://hashmalor.co.il/cart/); דף מוצר https://hashmalor.co.il/product/%d7%a9%d7%a7%d7%a2-%d7%9b%d7%97-%d7%9e%d7%95%d7%92%d7%9f-%d7%9e%d7%99%d7%9d-su: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tecmobile",
+    "name": "טקמובייל TecMobile",
+    "url": "https://www.tecmobile.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.tecmobile.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.tecmobile.co.il/cart/); דף מוצר https://www.tecmobile.co.il/product/anvil-a017-wireless-headphones-black/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "yshalom",
+    "name": "י. שלום",
+    "url": "https://yshalom.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://yshalom.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://yshalom.co.il/cart/); דף מוצר https://yshalom.co.il/product/hitachi-hr4n7522dsx/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "surroundsound",
+    "name": "סראונד סאונד",
+    "url": "https://surround-sound.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://surround-sound.co.il/wp-json/wc/store/products): 16/20 עם מחיר, 16 is_purchasable, 16 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://surround-sound.co.il/cart/); דף מוצר https://surround-sound.co.il/product/%d7%a8%d7%9e%d7%a7%d7%95%d7%9c%d7%99%d7%9d-%d7%9e%d7%93%d7%a4%d7%99%d7%99: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "electrichome",
+    "name": "אלקטריק הום",
+    "url": "https://electric-home.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://electric-home.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://electric-home.co.il/cart/); דף מוצר https://electric-home.co.il/product/midea-65dme30004b-built-in-oven-black/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "homelectric",
+    "name": "הום אלקטריק",
+    "url": "https://www.homelectric.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.homelectric.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.homelectric.co.il/cart/); דף מוצר https://www.homelectric.co.il/product/%d7%9e%d7%9b%d7%95%d7%a0%d7%aa-%d7%9b%d7%91%d7%99%d7%a1%d7%94-siemens-%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "espressimo",
+    "name": "אספרסימו",
+    "url": "https://espressimo.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://espressimo.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: Add to cart / Read more; /wc/store/cart עונה 200; /checkout/ → 200 (https://espressimo.co.il/cart/); דף מוצר https://espressimo.co.il/product/jetinno-jl-06b/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "camera2pic",
+    "name": "קאמרה טו פיק CAMERA2PIC",
+    "url": "https://2pic.co.il",
+    "source": "discovered.json",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "eilat_vat_free"
+    ],
+    "evidence": "חנות באילת; כותרת דף המוצר: 'רשמי במחיר אילת' וכפתור 'שריון פריט באילת'. המחיר הוא מחיר אילת. | Store API (https://2pic.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 404 (https://2pic.co.il/checkout/); דף מוצר https://2pic.co.il/product/%d7%92%d7%95%d7%a3-%d7%9e%d7%a6%d7%9c%d7%9e%d7%94-canon-eos-r8-mark-ii-%d7%a8%d7%a9: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "מחיר ה-API × 1.18 למי שאינו באילת."
+  },
+  {
+    "key": "iplace",
+    "name": "iPlace",
+    "url": "https://iplace.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://iplace.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: לקנייה / לרכישה; /wc/store/cart עונה 200; /checkout/ → 200 (https://iplace.co.il/cart/); דף מוצר https://iplace.co.il/product/smart-folio-for-ipad-mini-a20-pro/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "tsgshop",
+    "name": "TS Shop",
+    "url": "https://shop.tsg.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://shop.tsg.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://shop.tsg.co.il/cart/); דף מוצר https://shop.tsg.co.il/product/yealink-ehs61/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "simtik",
+    "name": "סים תקשורת",
+    "url": "https://www.simtik.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.simtik.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.simtik.co.il/cart/); דף מוצר https://www.simtik.co.il/product/xbox-series-s-1tb-ssd-%d7%9c%d7%91%d7%9f-%d7%a9%d7%a0%d7%94-%d7%90%d7%97%d7%a: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "miniline",
+    "name": "מיניליין",
+    "url": "https://miniline.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://miniline.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://miniline.co.il/cart/); דף מוצר https://miniline.co.il/product/%d7%9e%d7%9b%d7%95%d7%a0%d7%aa-%d7%9b%d7%91%d7%99%d7%a1%d7%94-%d7%a4%d7%aa%d7%9: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "homecell",
+    "name": "Home Cell",
+    "url": "https://home-cell.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://home-cell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://home-cell.co.il/cart/); דף מוצר https://home-cell.co.il/shop/%d7%a8%d7%9e%d7%a7%d7%95%d7%9c-%d7%a0%d7%99%d7%99%d7%93-xtreme-4-%d7%a9%d7%97%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "allincell",
+    "name": "ALL In Cell",
+    "url": "https://allincell.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://allincell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://allincell.co.il/cart/); דף מוצר https://allincell.co.il/product/%d7%9b%d7%99%d7%a1%d7%95%d7%99-%d7%a9%d7%97%d7%95%d7%a8-%d7%9c-bigme-b6-colors: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "play4fun",
+    "name": "Play4Fun",
+    "url": "https://www.play4fun.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.play4fun.co.il/wp-json/wc/store/products): 18/20 עם מחיר, 18 is_purchasable, 18 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.play4fun.co.il/); דף מוצר https://www.play4fun.co.il/product/%d7%9e%d7%97%d7%a9%d7%91-%d7%9e%d7%a9%d7%a8%d7%93-%d7%95%d7%9c%d7%99%d7%9e%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "golanwestline",
+    "name": "גולן",
+    "url": "https://www.golan-westline.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.golan-westline.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.golan-westline.co.il/cart/); דף מוצר https://www.golan-westline.co.il/product/%d7%9e%d7%9b%d7%95%d7%a0%d7%aa-%d7%90%d7%a1%d7%a4%d7%a8%d7%a1%d7%95-%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "modan",
+    "name": "מודן אלקטרוניקה Modan",
+    "url": "https://modan-electronics.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://modan-electronics.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://modan-electronics.co.il/cart/); דף מוצר https://modan-electronics.co.il/product/%d7%a8%d7%9e%d7%a7%d7%95%d7%9c-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%99-ch: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "bestphone",
+    "name": "בסטפון BestPhone",
+    "url": "https://bestphone477.com",
+    "source": "discovered-2.json",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "eilat_vat_free"
+    ],
+    "evidence": "חנות באילת; בדף המוצר: 'באילת ללא מע\"מ'. המחיר המוצג (ב-API ובדף) הוא מחיר אילת ללא מע\"מ. | Store API (https://bestphone477.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 9 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://bestphone477.com/cart/); דף מוצר https://bestphone477.com/product/apple-watch-ultra-4-49mm-eilat/: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "אין באתר מחיר כולל מע\"מ; מי שאינו קונה באילת משלם מחיר ה-API × 1.18 (לאמת מול החנות אם בכלל שולחים מחוץ לאילת)."
+  },
+  {
+    "key": "headphonesil",
+    "name": "headphones.co.il",
+    "url": "https://headphones.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://headphones.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://headphones.co.il/cart/); דף מוצר https://headphones.co.il/shop/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-yealink-bh76-teams-%d7%90%d7%9c%d7%97: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "maxsale",
+    "name": "מקסייל MAXSALE",
+    "url": "https://maxsale.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "mostly_out_of_stock_3_of_20"
+    ],
+    "evidence": "Store API (https://maxsale.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 3 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://maxsale.co.il/cart/); דף מוצר https://maxsale.co.il/product/%d7%98%d7%95%d7%a1%d7%98%d7%a8-%d7%9c%d7%97%d7%99%d7%a6%d7%94-bosch-tcg3302-%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "pcphonix",
+    "name": "פיסיפוניקס",
+    "url": "https://pcphonix.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://pcphonix.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 16 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://pcphonix.com/checkout/); דף מוצר https://pcphonix.com/shop/%d7%9b%d7%a8%d7%98%d7%99%d7%a1-%d7%9e%d7%a1%d7%9a-gigabyte-rtx-5060-ti-gaming-oc-8gb: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "venta",
+    "name": "VENTA",
+    "url": "https://venta.co.il",
+    "source": "discovered.json",
+    "verdict": "partly",
+    "action": "keep_priced_only",
+    "flags": [],
+    "evidence": "Store API (https://venta.co.il/wp-json/wc/store/products): 5/20 עם מחיר, 5 is_purchasable, 4 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://venta.co.il/סל-קניות/); דף מוצר https://venta.co.il/shop/%d7%9e%d7%90%d7%95%d7%95%d7%a8%d7%a8%d7%99-%d7%aa%d7%a7%d7%a8%d7%94/%d7%9e%d7%90%d7%9: מחיר ה-API מופיע בדף.",
+    "buyable_departments": "רק המוצרים שיש להם מחיר (כ-25% מהדגימה); השאר קטלוג תצוגה בלי מחיר."
+  },
+  {
+    "key": "audiovideo",
+    "name": "Audio Video",
+    "url": "https://audiovideo.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://audiovideo.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://audiovideo.co.il/cart/); דף מוצר https://audiovideo.co.il/product/%d7%a1%d7%90%d7%91-%d7%95%d7%95%d7%a4%d7%a8-%d7%a4%d7%a1%d7%99%d7%91%d7%99-%d: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "comr",
+    "name": "ר.ר תקשורת",
+    "url": "https://comr.co.il",
+    "source": "discovered.json",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "price_before_vat"
+    ],
+    "evidence": "בדף המוצר ליד המחיר: '* המחיר לא כולל מע\"מ' (AirPods 3 ב-570 ₪). ה-API מחזיר את המחיר לפני מע\"מ. | Store API (https://comr.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://comr.co.il/cart/); דף מוצר https://comr.co.il/product/air-pods-3/: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "מחיר ה-API × 1.18 (המחיר באתר מוצג לפני מע\"מ)."
+  },
+  {
+    "key": "levelectric",
+    "name": "לב החשמל",
+    "url": "https://lev-electric.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://lev-electric.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://lev-electric.com/cart/); דף מוצר https://lev-electric.com/product/%d7%9e%d7%9b%d7%95%d7%a0%d7%aa-%d7%9b%d7%91%d7%99%d7%a1%d7%94-%d7%a4%d7%aa%d7: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "homeetec",
+    "name": "Homeetec בית חכם",
+    "url": "https://www.homeetec.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.homeetec.co.il/wp-json/wc/store/products): 19/20 עם מחיר, 19 is_purchasable, 18 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.homeetec.co.il/cart/); דף מוצר https://www.homeetec.co.il/product/%d7%9e%d7%90%d7%a8%d7%96-%d7%9e%d7%95%d7%93%d7%95%d7%9c-%d7%97%d7%9b%d7%9d-: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "karcher",
+    "name": "קרשר ישראל",
+    "url": "https://www.karcher-shelldan.co.il",
+    "source": "discovered.json",
+    "verdict": "partly",
+    "action": "keep_priced_only",
+    "flags": [],
+    "evidence": "Store API (https://www.karcher-shelldan.co.il/wp-json/wc/store/products): 7/20 עם מחיר, 7 is_purchasable, 6 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.karcher-shelldan.co.il/cart/); דף מוצר https://www.karcher-shelldan.co.il/product/%d7%9e%d7%91%d7%a8%d7%a9%d7%aa-%d7%a8%d7%95%d7%9c%d7%a8-fcv3/: מחיר ה-API מופיע בדף.",
+    "buyable_departments": "רק המוצרים שיש להם מחיר (כ-35% מהדגימה); השאר קטלוג תצוגה בלי מחיר."
+  },
+  {
+    "key": "gmxdirect",
+    "name": "GMX Direct",
+    "url": "https://gmx-direct.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://gmx-direct.com/wp-json/wc/store/products): 16/20 עם מחיר, 16 is_purchasable, 15 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://gmx-direct.com/cart/); דף מוצר https://gmx-direct.com/product/%d7%9e%d7%98%d7%a2%d7%9f-%d7%a7%d7%99%d7%a8-energy-gan-premium-100w-pd/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "superprice",
+    "name": "SuperPrice",
+    "url": "https://superprice.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://superprice.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://superprice.co.il/cart/); דף מוצר https://superprice.co.il/product/dell-precision-3490-core-ultra-7-155h-512gb-ssd-16gb-14-nvidia-rtx-500-ada-wi: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "ecobar",
+    "name": "אקו בר",
+    "url": "https://www.eco-bar.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.eco-bar.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.eco-bar.co.il/cart/); דף מוצר https://www.eco-bar.co.il/product/%d7%91%d7%a8%d7%96-%d7%9e%d7%96%d7%99%d7%92%d7%94-%d7%97%d7%9b%d7%9d-%d7%a2%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "oriphone",
+    "name": "אוריפון אילת",
+    "url": "https://oriphone.co.il",
+    "source": "discovered-2.json",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "eilat_vat_free"
+    ],
+    "evidence": "חנות באילת; כותרת דף המוצר: 'באילת מחיר ללא מע״מ'. המחיר ב-API הוא מחיר ללא מע\"מ. | Store API (https://oriphone.co.il/wp-json/wc/store/products): 19/20 עם מחיר, 19 is_purchasable, 16 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://oriphone.co.il/cart/); דף מוצר https://oriphone.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7%9: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "כנ\"ל: מחיר ה-API × 1.18 למי שאינו באילת."
+  },
+  {
+    "key": "electraair",
+    "name": "אלקטרה מיזוג אוויר",
+    "url": "https://www.electra-air.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.electra-air.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 12 במלאי, כפתור: Details / הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 404 (https://www.electra-air.co.il/checkout/); דף מוצר https://www.electra-air.co.il/product/%d7%9e%d7%96%d7%92%d7%9f-electra-emd-a-sq-inv-47t-r32/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "ggadget",
+    "name": "ג'י גאדג'ט Ggadget",
+    "url": "https://ggadget.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://ggadget.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 200 (https://ggadget.co.il/cart/); דף מוצר https://ggadget.co.il/product/%d7%9e%d7%95%d7%a6%d7%a8/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "landers",
+    "name": "לנדרס",
+    "url": "https://www.landers.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://www.landers.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: בחר אפשרויות / הוסף לעגלה; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.landers.co.il/cart/); דף מוצר https://www.landers.co.il/product/%d7%9e%d7%a7%d7%a8%d7%a8-%d7%aa%d7%a6%d7%95%d7%92%d7%94-205-%d7%9c%d7%99%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "unlockit",
+    "name": "UNLOCKIT",
+    "url": "https://unlockit.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://unlockit.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://unlockit.co.il/cart/); דף מוצר https://unlockit.co.il/product/%d7%a6%d7%99%d7%9c%d7%99%d7%a0%d7%93%d7%a8-mtl700/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "we24",
+    "name": "We24",
+    "url": "https://we24.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://we24.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 19 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://we24.co.il/cart/); דף מוצר https://we24.co.il/product/mi-smart-band-4c/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "idigital",
+    "name": "איידיגיטל iDigital",
+    "url": "https://www.idigital.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.idigital.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "icell",
+    "name": "iCell",
+    "url": "https://www.i-cell.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.i-cell.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "footlocker",
+    "name": "פוט לוקר",
+    "url": "https://footlocker.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://footlocker.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "megasport",
+    "name": "מגה ספורט",
+    "url": "https://www.megasport.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.megasport.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "weshoes",
+    "name": "WeShoes",
+    "url": "https://weshoes.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://weshoes.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "skechers",
+    "name": "סקצ'רס",
+    "url": "https://www.skechers.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.skechers.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 18/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "akolaudio",
+    "name": "הקול",
+    "url": "https://akol-audio.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://akol-audio.co.il/wp-json/wc/store/products): 18/20 עם מחיר, 18 is_purchasable, 13 במלאי, כפתור: הוספה לסל / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://akol-audio.co.il/cart/); דף מוצר https://akol-audio.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%9c%d7%97%d7%95%d7%98%d7%: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "houseofmarley",
+    "name": "House of Marley",
+    "url": "https://houseofmarley.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "Store API (https://houseofmarley.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://houseofmarley.co.il/cart/); דף מוצר https://houseofmarley.co.il/product/positive-vibraiton-riddim/: מחיר ה-API מופיע בדף."
+  },
+  {
+    "key": "fox",
+    "name": "פוקס",
+    "url": "https://fox.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://fox.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "renuar",
+    "name": "רנואר",
+    "url": "https://renuar.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://renuar.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "underarmour",
+    "name": "אנדר ארמור",
+    "url": "https://underarmour.co.il",
+    "source": "discovered-sports.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://underarmour.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 17/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "factory54",
+    "name": "פקטורי 54",
+    "url": "https://factory54.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://factory54.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "stevemadden",
+    "name": "סטיב מאדן",
+    "url": "https://stevemadden.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://stevemadden.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "familyac",
+    "name": "מזגני פמילי Family",
+    "url": "https://familygroup.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://familygroup.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "crocs",
+    "name": "קרוקס",
+    "url": "https://crocs.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://crocs.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "365mashbir",
+    "name": "המשביר 365",
+    "url": "https://365mashbir.co.il",
+    "source": "discovered-fashion.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://365mashbir.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "homecinema",
+    "name": "הום סינמה Home Cinema",
+    "url": "https://homecinema.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://homecinema.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "bambit",
+    "name": "במביט",
+    "url": "https://www.bambit.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.bambit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "dugit",
+    "name": "דוגית",
+    "url": "https://www.dugit.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.dugit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 8/13 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "maiz",
+    "name": "MAIZ",
+    "url": "https://maiz.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://maiz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "gamedrive",
+    "name": "GameDrive",
+    "url": "https://gamedrive.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://gamedrive.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 15/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "benkeepcs",
+    "name": "BenKeePcs",
+    "url": "https://www.benkeepcs.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.benkeepcs.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "mobilecenter",
+    "name": "מובייל סנטר",
+    "url": "https://mobilecenter.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://mobilecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "mobeess",
+    "name": "Mobeess",
+    "url": "https://mobeess.com",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://mobeess.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "echut",
+    "name": "רשת מחסני איכות",
+    "url": "https://echut.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://echut.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "powercon",
+    "name": "Powercon",
+    "url": "https://powercon.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://powercon.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "creama",
+    "name": "Creama+",
+    "url": "https://creama.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://creama.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "misradia",
+    "name": "משרדיה",
+    "url": "https://www.misradia.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.misradia.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "selmor",
+    "name": "סלמור",
+    "url": "https://selmor.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://selmor.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "shaoulian",
+    "name": "שאוליאן",
+    "url": "https://shaoulian.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://shaoulian.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "sodastream",
+    "name": "סודהסטרים ישראל",
+    "url": "https://sodastream.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://sodastream.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "kravitz",
+    "name": "קרביץ",
+    "url": "https://www.kravitz.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.kravitz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "sterns",
+    "name": "שטרנ'ס קפה",
+    "url": "https://www.sterns.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.sterns.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "metav",
+    "name": "מיטב ציוד משרדי",
+    "url": "https://www.metav.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.metav.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "tripley",
+    "name": "Triple Y",
+    "url": "https://www.tripley.co.il",
+    "source": "discovered-2.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "product_page_429_not_viewed"
+    ],
+    "evidence": "Shopify UCP (https://www.tripley.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+  },
+  {
+    "key": "petcom",
+    "name": "פטקום אלקטריק אילת",
+    "url": "https://www.petcom.co.il",
+    "source": "discovered.json (כבר לא ב-enabled.txt)",
+    "verdict": "price_misleading",
+    "action": "fix_price",
+    "flags": [
+      "eilat_vat_free"
+    ],
+    "evidence": "ה-Store API מחזיר את מחיר אילת ללא מע\"מ: JBL Tune 520BT price=106, ובדף המוצר 'מחיר רגיל ₪125' ו'מחיר באילת ₪106'. אפשר לקנות באתר (is_purchasable, 'הוסף לסל').",
+    "price_any_shopper_pays": "'מחיר רגיל' בדף המוצר = מחיר ה-API × 1.18 מעוגל (106 → 125). השדה אינו קיים ב-Store API; בדף הוא מופיע גם ב-ld+json כ-price שני."
+  }
+]

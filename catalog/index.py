@@ -12,6 +12,7 @@ import difflib
 import gc
 import os
 import re
+from itertools import combinations
 import sqlite3
 import threading
 import time
@@ -50,10 +51,11 @@ _QUERY_REWRITES = [
     (r"washing machine", "מכונת כביסה"), (r"refrigerator|fridge", "מקרר"), (r"dishwasher", "מדיח כלים"),
     (r"vacuum( cleaner)?", "שואב אבק"), (r"air ?conditioner", "מזגן"), (r"microwave", "מיקרוגל"),
     (r"(?<![a-z])(oven)(?![a-z])", "תנור"), (r"freezer", "מקפיא"), (r"(?<![a-z])dryer(?![a-z])", "מייבש כביסה"),
-    (r"כו?ח[ות]? סוס", "כס"), (r"(?<=\d) ?כו?ח(?![א-ת])", " כס"), (r"(?<![a-z0-9])tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
+    (r"כו?ח[ות]? סוס", "כס"), (r"(?<=\d) ?כו?ח(?![א-ת])", " כס"), (r"(?<![a-z0-9])(?<!apple )(?<!אפל )tv(?![a-z0-9])", "טלוויזיה"), (r"טלויזיה", "טלוויזיה"), (r"קילו(גרם)?(?![א-ת])", "קג"),
     (r"אינצ'?", "אינץ"), (r"(?<![a-z])inch(es)?(?![a-z])", "אינץ"),
     # names shoppers use that no store writes
     (r"(?:playstation|פלייסטיישן) ?([45])(?![0-9])", r"ps\1"), (r"מכונ[תה] לחם", "אופה לחם"), (r"מקפיא ארון", "מקפיא שוכב"), (r"מדיח קלים", "מדיח כלים"),
+    (r"לפטופ(ים)?|(?<![a-z])laptops?(?![a-z])", "מחשב נייד"), (r"(?<![a-z])wi-?fi(?![a-z])", "wi fi"), (r"מחשב ניד(?![א-ת])", "מחשב נייד"),
     (r"^\s*פן( לשיער| שיער)?\s*$", "מייבש שיער"), (r"פלט[הת] (חשמלית )?ל?שבת", "פלטת שבת"),
 ]
 # Words that mean the same thing: a brand in Hebrew and Latin letters, or two names for one product.
@@ -70,6 +72,7 @@ _ALIAS_GROUPS = [
     ("playstation", "פלייסטיישן"), ("xbox", "אקסבוקס"), ("nintendo", "נינטנדו"), ("apple", "אפל"), ("watch", "ווטש"),
     ("pro", "פרו"), ("max", "מקס"), ("plus", "פלוס"), ("ultra", "אולטרה", "אולטרא"),
     ("מייבש", "מיבש"), ("קונווקטור", "קונבקטור", "קונוקטור"), ("פלטת", "פלטה"),
+    ("נתב", "ראוטר", "router"), ("זיכרון", "זכרון"), ("סמארטפון", "smartphone"), ("גיימינג", "gaming"),
     # accessory names, so "כיסוי לאייפון" also finds "Case for iPhone"
     ("כיסוי", "case", "קייס"), ("מטען", "charger"), ("כבל", "cable"), ("רצועה", "strap", "band"),
 ]
@@ -85,11 +88,12 @@ _LINE_OF = {form: line for line, forms in _LINES.items() for form in forms}
 # ("Apple Watch ... Titanium Case") only together with a price far below the products themselves.
 _ACCESSORY_WORDS = frozenset((
     "מגן כיסוי כיסויים כבל כבלים מטען מעמד רצועה רצועת נרתיק סוללה סוללת מדבקה מדבקות מתאם קייס עט מתקן ערכה ערכת זכוכית "
-    "מחזיק בקר משחק מקלדת מארז עמדת עמדה טעינה case cases cover glass protector cable charger adapter strap band stand holder shell "
+    "מחזיק בקר משחק מקלדת מארז עמדת עמדה טעינה כיסויי מגני כבלי מטעני רצועות החלפת החלפה תיקון חלופי חלופית חילוף case cases cover glass protector cable charger adapter strap band stand holder shell "
     "backcover sleeve folio lens skin kit pencil keyboard magsafe wallet mount dock hub film bumper controller").split())
 _NOT_AN_ACCESSORY_AFTER = frozenset("ללא כולל עם בלי with without including incl".split())    # "כולל מטען" is not a charger
 _FOR = frozenset(("for", "ל", "עבור", "תואם", "compatible"))                               # "for iPhone", "ל-iPhone"
 _UNSURE_PRICE_SHARE = 0.35
+_SPEC_WORDS = frozenset("wi fi wifi bluetooth בלוטוס lte אלחוטי אלחוטית חכם חכמה".split())   # a title may omit them
 # A broad word also matches its special-purpose kinds. Unless asked for, they come after the ordinary ones.
 _SPECIAL_KINDS = {"מקרר": ("משרדי", "מיני", "לרכב", "יין", "צידנית", "קמפינג", "נייד", "ויטרינה", "מסחרי", "תעשייתי", "דלפקי"),
                   "תנור": ("פיצה", "פיצות", "חימום", "טוסטר")}
@@ -98,6 +102,40 @@ _FILLERS = frozenset((
     "זול זולה זולים זולות בזול הכי במבצע מבצע מבצעים מומלץ מומלצת מומלצים מומלצות טוב טובה טובים טובות איכותי איכותית "
     "איכותיים חדש חדשה חדשים משתלם משתלמת הנחה בהנחה מחיר מחירים במחיר לקנות לקניה קניה איפה עולה כמה השוואה השוואת "
     "cheap cheapest best sale new recommended price buy good").split())
+# "עד 1000 שקל", "מתחת ל-500 ₪": a ceiling on the price, not words of a title
+_PRICE_CAP = re.compile(r"(?:עד|מתחת ל-?|פחות מ-?)\s*(\d[\d,]*)\s*(?:שקלים|שקל|ש\"ח|ש״ח|שח|₪|nis)", re.IGNORECASE)
+
+
+def _latin_key(word: str) -> str:
+    """How a Latin word sounds, consonants only: "logitech" -> "lgtk", "galaxy" -> "glks", "watch" -> "bts"."""
+    w = re.sub(r"(.)\1", r"\1", word.lower())                    # dell -> del
+    for a, b in (("tch", "ts"), ("sch", "s"), ("ch", "k"), ("sh", "s"), ("ph", "p"), ("th", "t"), ("ck", "k"), ("qu", "k"),
+                 ("x", "ks"), ("ce", "se"), ("ci", "si"), ("cy", "sy"), ("c", "k"), ("q", "k"), ("w", "b"), ("v", "b"), ("f", "p"),
+                 ("z", "s"), ("j", "g")):
+        w = w.replace(a, b)
+    return re.sub(r"[^bdgklmnprst]", "", w)
+
+
+_HEBREW_SOUND = {"ב": "b", "ג": "g", "ד": "d", "ז": "s", "ט": "t", "כ": "k", "ך": "k", "ל": "l", "מ": "m", "ם": "m", "נ": "n",
+                 "ן": "n", "ס": "s", "פ": "p", "ף": "p", "צ": "ts", "ץ": "ts", "ק": "k", "ר": "r", "ש": "s", "ת": "t", "ח": "k"}
+
+
+def _hebrew_key(word: str) -> str:
+    """The same key for a Hebrew spelling: "לוגיטק" -> "lgtk", "גלאקסי" -> "glks", "ווטש" -> "bts". א ה י ע and a
+    single ו inside the word are vowels; ו at the start, or doubled, is the consonant."""
+    w = word.replace("וו", "ב")
+    if w[:1] == "ו":
+        w = "ב" + w[1:]
+    return "".join(_HEBREW_SOUND.get(c, "") for c in w)
+
+
+def _same_ending(hebrew: str, latin: str) -> bool:
+    """A Hebrew spelling nearly always writes a final vowel: "נייקי" cannot be "nak", "דל" cannot be "delay"."""
+    open_he = hebrew[-1] in "אהויע"
+    open_la = latin[-1] in "aeiouy"
+    return open_he == open_la or (latin[-1] == "e" and not open_he)        # a silent e: "bose", "apple", "google"
+
+
 # Letters that sound alike: a slip in the first letter ("קביסה") hides the word from the same-letter search.
 _SOUND_ALIKE = {"ק": "כ", "כ": "קח", "ח": "כ", "ט": "ת", "ת": "ט", "ס": "שצ", "ש": "ס", "צ": "ס", "א": "עה", "ע": "אה",
                 "ה": "אע", "ו": "ב", "ב": "ו"}
@@ -178,6 +216,7 @@ _DIGITS = str.maketrans("", "", "0123456789")
 
 def _parse(query: str) -> tuple[list[str], list[float], list[tuple[str, float]]]:
     tokens = _words(query)
+    glued = _norm(query)
     words: list[str] = []
     plain_numbers: list[float] = []
     measures: list[tuple[str, float]] = []
@@ -189,6 +228,8 @@ def _parse(query: str) -> tuple[list[str], list[float], list[tuple[str, float]]]
         except ValueError:
             if t not in _UNIT_ALIASES and len(t) > 1:
                 words.append(t)
+            elif len(t) == 1 and "a" <= t <= "z" and i and tokens[i - 1].isdigit() and (i < 2 or not tokens[i - 2][-1:].isdigit())                     and re.search(r"(?<![a-z0-9])" + tokens[i - 1] + t + r"(?![a-z0-9])", glued):
+                words.append(t)                      # "14T": the letter belongs to the model's name
             i += 1
             continue
         unit = _UNIT_ALIASES.get(tokens[i + 1]) if i + 1 < len(tokens) else None
@@ -346,7 +387,7 @@ class _Index:
     dozen rows that end up in the answer.
     """
     __slots__ = ("n", "rowid", "guard", "price", "total", "group", "store", "stores", "first", "vertical", "verticals",
-                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel")
+                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads")
 
     def __len__(self) -> int:
         return self.n
@@ -407,6 +448,10 @@ class _Builder:
                 line = _LINE_OF.get(w) or (_LINE_OF.get(w[1:]) if w[:1] == "ל" else None)
                 if line:
                     facts.add(_FACET + ("a:" if accessory_at < i else "u:") + line)
+        if category and any(c.isdigit() for c in category):
+            for part in category.split(" > "):                           # a part number kept only there: "MFHP4ZM/A"
+                if 6 <= len(part) <= 24 and " " not in part and part.isascii() and any(c.isdigit() for c in part)                         and any(c.isalpha() for c in part):
+                    facts.update(w for w in _words(part) if w not in seen)
         for w in facts:
             _add(words_p, w, n)
         numbers, units = _read_sizes(words, specs or "")
@@ -463,6 +508,11 @@ class _Builder:
         find = ix.words.find
         first_ids = {w: find(w) for w in set(self.first_word) if w is not None}
         ix.first = array("i", [first_ids[w] if w is not None else -1 for w in self.first_word])
+        starts: dict[str, int] = {}
+        for w in self.first_word:
+            if w is not None:
+                starts[w] = starts.get(w, 0) + 1
+        ix.heads = {w for w, c in starts.items() if c >= 10}             # words that name a kind of product
 
         # The spelling vocabulary: words (or their stems) of 3+ letters without digits that at least 3 products carry.
         counts: dict[str, int] = {}
@@ -471,6 +521,15 @@ class _Builder:
                 if len(w) >= 3 and w[0] != _FACET and not any(c.isdigit() for c in w):
                     counts[w] = counts.get(w, 0) + rows
         ix.vocab = {w for w, c in counts.items() if c >= 3}
+        # Latin words by how they sound, most common first: lets "לוגיטק" find "logitech" without a list of brands
+        by_sound: dict[str, list[tuple[int, str]]] = {}
+        for w, c in counts.items():
+            if c >= 3 and w.isascii() and w.isalpha():
+                key = _latin_key(w)
+                if len(key) >= 2:
+                    by_sound.setdefault(key, []).append((c, w))
+        ix.sound = {key: tuple(w for _, w in sorted(found, reverse=True)[:3]) for key, found in by_sound.items()
+                    if len(key) >= 3 or max(found)[0] >= 8}
         by_letter: dict[str, dict[int, list[str]]] = {}
         for w in ix.vocab:
             by_letter.setdefault(w[0], {}).setdefault(len(w), []).append(w)
@@ -692,6 +751,8 @@ def _word_spans(ix: _Index, q: str, aliases: dict = _ALIASES, prefixes: str = _H
     forms = aliases.get(q, (q,))
     if len(q) >= 4 and q[0] in prefixes and q not in ix.vocab:           # query-side prefix: "בדלת" -> "דלת"
         forms = (*forms, q[1:])
+    if len(q) >= 4 and q[0] == "ה" and q[1:] in ix.heads and q[1:] not in forms:   # "המקרר הכי זול": the fridge, any fridge
+        forms = (*forms, q[1:])
     if q[:1] == "ל" and q[1:] in _LINE_OF and aliases is _ALIASES:        # "לאייפון" also means "for iPhone"
         forms = (*forms, *aliases.get(q[1:], (q[1:],)))
     spans = []
@@ -728,11 +789,14 @@ def _main_words(ix: _Index, head: str | None, aliases: dict = _ALIASES) -> set[i
 
 
 def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-           vertical: str | None, wide: bool) -> list[int]:
+           vertical: str | None, wide: bool, cap: float | None = None, also: dict | None = None) -> list[int]:
     """Rows that satisfy the whole query, ordered as results: the product itself before accessories, then by price."""
     needs: list[list[tuple[array, int, int]]] = []       # each entry: row lists of which a product must be in one
     for w in words:
-        needs.append(_word_spans(ix, w))
+        spans = _word_spans(ix, w)
+        for other in (also or {}).get(w, ()):             # the same word written another way
+            spans = spans + _word_spans(ix, other)
+        needs.append(spans)
     for n in plain_numbers:
         span = ix.numbers.span(n)
         needs.append([span] if span else [])
@@ -743,6 +807,9 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
         table = ix.units.get(unit)
         needs.append(table.spans_near(value, tol) if table else [])
     found = _rows_in_all(ix, needs, vertical)
+    if cap is not None:
+        total = ix.total
+        found = [r for r in found if total[r] <= cap]
     hits = _Hits()
     if not found:
         return hits
@@ -885,11 +952,24 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
       type means fashion and sports; with neither sign, the catalogue with more products *named* by the first word;
     - if neither has: the same signs pick whose spelling repair is tried first, and the other is tried after it.
     """
+    cap = None
+    ceiling = _PRICE_CAP.search(query)
+    if ceiling:
+        cap = float(ceiling.group(1).replace(",", ""))
+        query = (query[:ceiling.start()] + " " + query[ceiling.end():]).strip()
     rewritten = query
     for phrase, short in _QUERY_REWRITES:
         rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
     parsed = _parse(rewritten)
     words, plain_numbers, measures = parsed
+    tail: set[float] = set()                             # bare numbers that close the query: "… פרו מקס 256", "… 15.6 i5"
+    for token in reversed(_words(rewritten)):
+        if not any(c.isdigit() for c in token):
+            break
+        try:
+            tail.add(float(token))
+        except ValueError:
+            pass
     wanted = [w for w in words if w not in _FILLERS]     # "זולה", "מומלץ", "במבצע" steer nothing and are never required
     if wanted or plain_numbers or measures:
         words = wanted
@@ -898,7 +978,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
         if not asks:
             return []
-        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical)
+        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail)
         return _present(cat.electronics, hits, hits.main, limit, group_models)
 
     asked = _understand(clothes, query)
@@ -933,7 +1013,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             choice = "electronics"
     for which in ((choice, "apparel") if choice == "electronics" else (choice, "electronics")):
         if which == "electronics" and asks and not vertical:
-            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None)
+            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail)
             if hits:
                 return _present(cat.electronics, hits, hits.main, limit, group_models)
         elif which == "apparel":
@@ -950,22 +1030,70 @@ def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
 
 
 def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-          vertical: str | None) -> tuple[list[int], list[str]]:
-    """Electronics. Exact first; then spelling repair; then a wider size range. Each step runs only if the previous
-    found nothing. Returns the rows and the query words as finally used."""
-    hits = _match(ix, words, plain_numbers, measures, vertical, wide=False)
+          vertical: str | None, cap: float | None = None, tail: set | None = None) -> tuple[list[int], list[str]]:
+    """Electronics, each step only if the one before found nothing: the query as typed; Hebrew words read as the
+    Latin words they sound like; one misspelled word repaired; a wider size range; and last, the query with the
+    words a title may simply not state left out. Returns the rows and the query words as finally used."""
+    hits, words = _find_strict(ix, words, plain_numbers, measures, vertical, cap)
+    if hits or not words:
+        return hits, words
+    # "מחשב נייד לגיימינג": the title says "גיימינג". A ל / ב in front of a known word is also read without it.
+    # Not when the word names a product ("מדף למקרר" is a shelf, not a fridge).
+    also = {w: (w[1:],) for w in words[1:] if len(w) >= 4 and w[0] in "לב" and (w[1:] in ix.vocab or w[1:] in _ALIASES)
+            and w[1:] not in ix.heads and not any(form in ix.heads for form in _ALIASES.get(w[1:], ()))}
+    if also:
+        hits = _match(ix, words, plain_numbers, measures, vertical, False, cap, also)
+        if hits:
+            return hits, words
+    # What a title may leave out, most dispensable first: who it is for ("לסטודנטים", "לבית"), a bare number ("256"),
+    # a spec written with a digit ("i5", "ddr5", "4k"). Never a plain word: "לוח אם" without "אם" is another product,
+    # and a brand we do not stock must not be answered with other brands. Never a measure, nor part of "14T".
+    order: list[tuple[str, int]] = [("w", i) for i in range(1, len(words)) if words[i][0] == "ל" and len(words[i]) >= 4
+                                    and words[i][1:] not in ix.heads]
+    if not any(len(w) == 1 for w in words):              # a number at the end of the query ("… 256"), not "9 מגירות"
+        order += [("n", i) for i, n in enumerate(plain_numbers) if n in (tail or ())]
+    order += [("w", i) for i in range(len(words) - 1, 0, -1) if ("w", i) not in order and words[i] not in _LINE_OF
+              and (any(c.isdigit() for c in words[i]) or words[i] in _SPEC_WORDS)]
+    if len(order) > 6:
+        return hits, words
+    for size in (1, 2):
+        for drop in combinations(order, size):
+            kept = [w for i, w in enumerate(words) if ("w", i) not in drop]
+            numbers = [n for i, n in enumerate(plain_numbers) if ("n", i) not in drop]
+            found, used = _find_strict(ix, kept, numbers, measures, vertical, cap)
+            if found:
+                return found, used
+    return hits, words
+
+
+def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
+                 vertical: str | None, cap: float | None = None) -> tuple[list[int], list[str]]:
+    hits = _match(ix, words, plain_numbers, measures, vertical, False, cap)
+    if not hits and words:                               # "לוגיטק", "גלאקסי", "גופרו": written in Hebrew, sold in Latin
+        also = {}
+        for w in words:
+            if "א" <= w[0] <= "ת" and len(w) >= 2:
+                same = [x for x in ix.sound.get(_hebrew_key(w), ()) if _same_ending(w, x)]
+                if same:
+                    also[w] = tuple(same)
+        if also:
+            # a word whose Latin form has aliases of its own ("גלאקסי" -> galaxy, a product line) becomes that word
+            trial = [also[w][0] if w in also and also[w][0] in _ALIASES else w for w in words]
+            found = _match(ix, trial, plain_numbers, measures, vertical, False, cap, also)
+            if found:
+                words, hits = trial, found
     if not hits and words:
         for i, word in enumerate(words):                 # repair one word at a time, keep the first repair that finds products
             for candidate in _spelling_candidates(ix, word):
                 trial = words[:i] + [candidate] + words[i + 1:]
-                found = _match(ix, trial, plain_numbers, measures, vertical, wide=False)
+                found = _match(ix, trial, plain_numbers, measures, vertical, False, cap)
                 if found:
                     words, hits = trial, found
                     break
             if hits:
                 break
     if not hits and measures:
-        hits = _match(ix, words, plain_numbers, measures, vertical, wide=True)
+        hits = _match(ix, words, plain_numbers, measures, vertical, True, cap)
     return hits, words
 
 

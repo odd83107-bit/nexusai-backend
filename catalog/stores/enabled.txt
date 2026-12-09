@@ -44,9 +44,9 @@ bestec
 simphone
 guycomputers
 cfix
-asec
+# asec  -- off 2026-12-09 (purchase audit): display only
 hashmalprice
-tiamor
+# tiamor  -- off 2026-12-09 (purchase audit): display only
 techzone
 tnage
 piitel
@@ -81,7 +81,7 @@ goldline
 espressimo
 electrichome
 homelectric
-camera2pic
+# camera2pic  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 tsgshop
 miniline
 homecell
@@ -93,7 +93,7 @@ maxsale
 pcphonix
 venta
 karcher
-comr
+# comr  -- off 2026-12-09 (purchase audit): price without VAT
 audiovideo
 homeetec
 gmxdirect
@@ -136,16 +136,16 @@ nintendoil
 ipro
 hayevoanim
 gsmtech
-digitalphone
+# digitalphone  -- off 2026-12-09 (purchase audit): display only
 mobilemarket
 maromserv
-mcell
+# mcell  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 yshalom
 tecmobile
 simtik
 modan
-bestphone
-oriphone
+# bestphone  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
+# oriphone  -- off 2026-12-09 (purchase audit): VAT-free Eilat price only
 we24
 tripley
 sterns

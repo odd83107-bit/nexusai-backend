@@ -65,6 +65,11 @@ def main(argv: list[str]) -> int:
         con.commit()
         con.close()
         time.sleep(0.05)
+        if hasattr(merge, "STORES_BY_VERTICAL"):          # merge keeps only active stores: make the test's two stores active
+            class _Store:
+                def __init__(self, key): self.KEY = key
+            merge.STORES_BY_VERTICAL = dict(merge.STORES_BY_VERTICAL, _test=[_Store("teststore"), _Store("mergestore")]
+                                            + [_Store(k) for (k,) in sqlite3.connect(db).execute("SELECT DISTINCT store FROM products")])
         check("merge.py merges a partial database", merge.merge(part) == 1 and len(index.search("מיזוגייחודי", 5, group_models=True)) == 1)
 
         # refresh.py: download (faked), index the new file, swap it in.
