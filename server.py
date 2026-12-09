@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v32-honest-comparison"
+BUILD_TAG = "2026-12-10-v33-comparison-wording"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -619,7 +619,7 @@ def _catalog_search(query: str) -> list[ProductResponse]:
         if others:
             scope = "כולל משלוח" if h.get("shipping_all_known") else "לפי מחיר המוצר"
             parts = [f"הזול ביותר מתוך {h['stores_count']} חנויות {scope}"]
-            parts += [f"ב{o['store_name']} {o['total_text']}" for o in others[:3]]
+            parts += [f"ב{o['store_name']} {o['total_text'] if h.get('shipping_all_known') else o['price_text']}" for o in others[:3]]
             if h.get("saving"):
                 parts.append(f"חיסכון עד ₪{h['saving']:,.0f}")
             text = " · ".join(parts)
