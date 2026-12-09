@@ -14,6 +14,7 @@ import time
 import httpx
 
 from . import index
+from .stores import STORES_BY_VERTICAL
 
 MAX_AGE_HOURS = 36
 MIN_SHARE_OF_PREVIOUS = 0.6
@@ -31,7 +32,17 @@ def merge(source: str) -> int:
     src = sqlite3.connect(path)
     src.row_factory = sqlite3.Row
     merged = 0
+    active = {s.KEY for stores in STORES_BY_VERTICAL.values() for s in stores}
+    dst = sqlite3.connect(index.DB_PATH)       # a store taken off the list leaves the catalogue with the next merge
+    with dst:
+        for (store,) in dst.execute("SELECT DISTINCT store FROM products").fetchall():
+            if store not in active:
+                dst.execute("DELETE FROM products WHERE store = ?", (store,))
+                print(f"[merge] {store}: REMOVED (no longer an active store)", flush=True)
+    dst.close()
     for (store,) in src.execute("SELECT DISTINCT store FROM products").fetchall():
+        if store not in active:
+            continue
         rows = [dict(r) for r in src.execute("SELECT * FROM products WHERE store = ?", (store,))]
         age_hours = (time.time() - max(r["updated_at"] for r in rows)) / 3600
         previous = index.count(store)

@@ -1,6 +1,6 @@
 # Keys from discovered*.json that are crawled. One per line. The rest wait until the index works from disk.
 liorelectric
-petcom
+# petcom  -- off 2026-12-09: lists the Eilat price without VAT, which most shoppers cannot get
 yaridbeitar
 iplace
 levelectric
