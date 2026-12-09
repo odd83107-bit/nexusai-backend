@@ -6,3 +6,8 @@ iplace
 levelectric
 icell
 idigital
+# batch 2: computers, phones, gaming (keeps the published file under GitHub's 100 MB limit)
+officedist
+katom
+itechstore
+pcone

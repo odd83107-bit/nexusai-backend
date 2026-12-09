@@ -265,5 +265,45 @@
     ],
     "notes": "רוב המוצרים ללא מחיר.",
     "why": "קטלוג יבואן: לטלוויזיות אין מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sharpisrael",
+    "name": "שארפ | ראלקו ישראל",
+    "base_url": "https://www.sharp-israel.co.il",
+    "site": "https://www.sharp-israel.co.il",
+    "products": 53,
+    "priced_share": 0.0,
+    "what_it_sells": "מקררים, מיקרוגלים ומכונות כביסה של Sharp",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "SJ-2236",
+      "SJ-8942",
+      "KD-HP82LW"
+    ],
+    "notes": "",
+    "why": "אתר תצוגה של היבואן ראלקו, בלי מחירים ובלי הזמנה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "alphastore",
+    "name": "אלפא סטור",
+    "base_url": "https://alphastore.co.il",
+    "site": "https://alphastore.co.il",
+    "products": 12,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבי Apple Mac Mini",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "Apple Mac Mini 2024 M4 Chip 10-Core CPU, 10-Core GPU, 256GB SSD Storage, 24GB Unified Memory",
+      "מחשב Apple Mac Mini 2024 M4 Pro Chip 14-Core CPU, 20-Core GPU, 1TB SSD Storage, 24GB Unified Memory – דגם Z1JV000W3",
+      "מחשב Apple Mac Mini 2024 M4 Chip 10-Core CPU, 10-Core GPU, 1TB SSD Storage, 32GB Unified Memory – דגם Z1JX0009T"
+    ],
+    "notes": "",
+    "why": "12 מוצרים בלבד שמפנים לקנייה באתר אחר"
   }
 ]

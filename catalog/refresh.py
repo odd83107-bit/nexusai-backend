@@ -34,26 +34,28 @@ def _count(path: str) -> int:
 async def refresh_once() -> str:
     STATE["last_check"] = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
     headers = {"If-None-Match": STATE["etag"]} if STATE["etag"] else {}
-    async with httpx.AsyncClient(follow_redirects=True, timeout=60) as client:
-        r = await client.get(DATA_URL, headers=headers)
-    if r.status_code == 304:
-        return "unchanged"
-    if r.status_code != 200:
-        return f"download failed: HTTP {r.status_code}"
     tmp = index.DB_PATH + ".new"
-    with open(tmp, "wb") as fh:
-        fh.write(r.content)
+    # Stream straight to disk: the catalogue file grows to hundreds of MB and must never sit in memory.
+    async with httpx.AsyncClient(follow_redirects=True, timeout=httpx.Timeout(30, read=600)) as client:
+        async with client.stream("GET", DATA_URL, headers=headers) as r:
+            if r.status_code == 304:
+                return "unchanged"
+            if r.status_code != 200:
+                return f"download failed: HTTP {r.status_code}"
+            with open(tmp, "wb") as fh:
+                async for chunk in r.aiter_bytes(1 << 20):
+                    fh.write(chunk)
     try:
         new_count = _count(tmp)
     except sqlite3.Error as exc:
         os.remove(tmp)
         return f"downloaded file is not a valid catalogue: {exc}"
-    current = len(index._rows)
+    current = index.size()
     if new_count < current * MIN_SHARE_OF_CURRENT:
         os.remove(tmp)
         return f"rejected: {new_count} products vs {current} loaded"
-    os.replace(tmp, index.DB_PATH)
-    loaded = await asyncio.to_thread(index.load)
+    # Index the new file first and only then swap it in, so no search waits for the load.
+    loaded = await asyncio.to_thread(index.install, tmp)
     STATE["etag"] = r.headers.get("etag")
     STATE["last_update"] = STATE["last_check"]
     return f"updated: {loaded} products"

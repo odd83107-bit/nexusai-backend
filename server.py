@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v21-registry"
+BUILD_TAG = "2026-12-09-v22-newindex"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -388,8 +388,13 @@ agent_lock = asyncio.Lock()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print(f"[Catalog] Loaded {catalog_index.load()} products", flush=True)
-    refresher = asyncio.create_task(catalog_refresh.run_forever())
+    async def _load_then_refresh() -> None:
+        # In the background: a large catalogue takes many seconds to index and must not delay start-up.
+        loaded = await asyncio.to_thread(catalog_index.load)
+        print(f"[Catalog] Loaded {loaded} products", flush=True)
+        await catalog_refresh.run_forever()
+
+    refresher = asyncio.create_task(_load_then_refresh())
     await agent.start()
     yield
     refresher.cancel()

@@ -1,0 +1,540 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "pcone",
+    "name": "PCone",
+    "base_url": "https://pcone.co.il",
+    "site": "https://pcone.co.il",
+    "products": 10433,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, רכיבים, גיימינג ואודיו",
+    "categories": [
+      "computers",
+      "gaming",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "Roksan Caspian 4G CAS4GINTAMPB — מגבר סטריאו משולב 2×105W, גימור שחור",
+      "עמוד לטלוויזיה בגובה 1.5 מ' כולל סיבוב למסכים עד 77 אינץ' B-TECH BTC940XLS",
+      "מחשב נייד HP 200 G2Ri 16 Core5-320 · 16GB · 512GB · W11P · 3YRW (כסף)"
+    ],
+    "notes": "חנות בנתניה; הקטלוג כולל גם שירותים (חריטה)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shipi",
+    "name": "שיפי",
+    "base_url": "https://shipi.co.il",
+    "site": "https://shipi.co.il",
+    "products": 9135,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסויים, מגני מסך, מטענים ואביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "אוזניות אוניברסליות עם מיקרופון Power Tech לבן",
+      "אוזניות מקוריות לגלקסי 9 AKG סאונד איכותי עם חיבור 3.5 מ\"מ בצבע שחור",
+      "מגן מסך זכוכית איכותי אייפון XS"
+    ],
+    "notes": "רשת חנויות סלולר; מחיר חציוני נמוך."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tronic",
+    "name": "טרוניק Tronic",
+    "base_url": "https://tronic.co.il",
+    "site": "https://tronic.co.il",
+    "products": 3627,
+    "priced_share": 1.0,
+    "what_it_sells": "סלולר, מחשבים, גיימינג ואחסון",
+    "categories": [
+      "phones",
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "אוזניות soundcore by Anker Liberty 4 Pro TWS – כחול",
+      "התקן זיכרון דגם Phone Drive USB-C בנפח 512GB מבית SANDISK",
+      "OUKITEL OT6 Kids – טאבלט ילדים שחור סוללה ‎8000mAh"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shopelectrons",
+    "name": "ShopElectrons",
+    "base_url": "https://www.shopelectrons.co.il",
+    "site": "https://www.shopelectrons.co.il",
+    "products": 3117,
+    "priced_share": 0.99,
+    "what_it_sells": "מוצרי חשמל קטנים, מכונות גילוח ותספורת, אוזניות",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "נגן מוזיקה כשר iPlatinum Music Q7 בנפח 32GB עם מסך 4 אינץ' ו-Bluetooth 5.3 ללא WiFi וללא וידאו",
+      "מגהץ אדים טפל Tefal FV1054",
+      "אוזניות אלחוטיות JBL WAVE FLEX לבן"
+    ],
+    "notes": "יבואן ומשווק; כולל חלפים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "smartit",
+    "name": "IT-SMART",
+    "base_url": "https://www.smart-it.co.il",
+    "site": "https://www.smart-it.co.il",
+    "products": 2324,
+    "priced_share": 1.0,
+    "what_it_sells": "רכיבי מחשב, מחשבים ניידים ומחשבי גיימינג",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "מעבד AMD Ryzen 7 9850X3D 8-Cores 16-Threads 4.7GHz Turbo 5.6GHz TRAY",
+      "מעבד Intel Ultra 5 225 10-Cores 10-Threads 3.3GHz Turbo 4.9GHz TRAY",
+      "לוח אם MSI PRO B760M-A WIFI DDR4 Micro ATX"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "twoclick",
+    "name": "2click",
+    "base_url": "https://www.2click.co.il",
+    "site": "https://www.2click.co.il",
+    "products": 2078,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד צילום, כרטיסי זיכרון וחצובות",
+    "categories": [
+      "cameras"
+    ],
+    "sample_titles": [
+      "מארז אחסון קשיח של K&F Concept לכרטיסי זיכרון וסוללות למצלמה",
+      "מכסה עדשה K&F CONCEPT בקוטר 72 מ\"מ",
+      "מכסה עדשה K&F CONCEPT בקוטר 55 מ\"מ"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zol4u",
+    "name": "זול 4 יו ZOL4U",
+    "base_url": "https://www.zol4u.co.il",
+    "site": "https://www.zol4u.co.il",
+    "products": 1554,
+    "priced_share": 1.0,
+    "what_it_sells": "טלפונים, טאבלטים, מחשבים ניידים ואביזרים",
+    "categories": [
+      "phones",
+      "computers"
+    ],
+    "sample_titles": [
+      "כיסוי סופר קשיח עם רצועה לטאבלט Samsung Galaxy Tab S10 Ultra / S9 Ultra",
+      "כיסוי מגן GRIP CASE לטלפון Samsung Galaxy A14",
+      "כיסוי מקורי Samsung Smart Book Cover EF-BX710 לטאבלט Galaxy Tab S10 Lite X400 אריזה לבנה"
+    ],
+    "notes": "יבוא מקביל בחלק מהמכשירים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nextech",
+    "name": "NexTech",
+    "base_url": "https://nextech.co.il",
+    "site": "https://nextech.co.il",
+    "products": 1525,
+    "priced_share": 1.0,
+    "what_it_sells": "סמארטפונים, אוזניות, שואבי אבק ומחשבים",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "appliances",
+      "computers"
+    ],
+    "sample_titles": [
+      "טלפון סלולרי Apple iPhone 17 512GB תומך SIM + E-SIM",
+      "אוזניות ‏אלחוטיות JBL Endurance Zone wireless – יבואן רשמי",
+      "מצלמת אבטחת חוץ 2.5K Full HD Xiaomi Outdoor Camera CW300"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "eoo",
+    "name": "חשמל עודפים אאוטלט",
+    "base_url": "https://eoo.co.il",
+    "site": "https://eoo.co.il",
+    "products": 1484,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל מעודפים ומתצוגה",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מכונת קפה Breville לבן מלח ים יבואן רשמי – דגם BES878BSST עודפים",
+      "מדיח כלים אינטגרלי AEG – דגם FSB53617 עודפים",
+      "מייבש כביסה משאבת חום 8 ק\"ג BLOMBERG יבואן רשמי – דגם BT682W-N"
+    ],
+    "notes": "מוצרי תצוגה ועודפים; כמחצית מהדגימה אזלה מהמלאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yoyodigital",
+    "name": "YoYo Digital",
+    "base_url": "https://yoyodigital.co.il",
+    "site": "https://yoyodigital.co.il",
+    "products": 1259,
+    "priced_share": 1.0,
+    "what_it_sells": "סמארטפונים, אביזרי סלולר, אודיו וציוד רשת",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "computers"
+    ],
+    "sample_titles": [
+      "סמרטפון iPhone 17 256GB Black – אחריות רשמית , תמיכה ב-SIM & eSIM",
+      "מגן מסך פרטיות זכוכית לאייפון מתקפל iPhone Duo – Ninthpro",
+      "מגן עדשות מצלמה לאייפון מתקפל iPhone Duo כסוף – Ninthpro"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nintendoil",
+    "name": "נינטנדו ישראל",
+    "base_url": "https://www.nintendo.co.il",
+    "site": "https://www.nintendo.co.il",
+    "products": 1213,
+    "priced_share": 0.93,
+    "what_it_sells": "קונסולות Nintendo Switch, משחקים ואביזרים",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "מארז קלפי פוקימון | Pokémon TCG: Mega Evolution – Enhanced 2-Pack Blister",
+      "חבילת שדרוג | Xenoblade Chronicles 3 – Nintendo Switch 2 Edition Upgrade Pack",
+      "חולצת טי בעיצוב הפוסטר האייקוני – The Legend of Zelda: Majora’s Mask"
+    ],
+    "notes": "אתר היבואן הרשמי; כולל גם צעצועים וקלפים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ipro",
+    "name": "אייפרו מודיעין",
+    "base_url": "https://ipro.co.il",
+    "site": "https://ipro.co.il",
+    "products": 1150,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסויים, מגני מסך ואביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "כיסוי מגנטי DuoMag ל-iPhone Duo",
+      "כיסוי CyberShield LensPro ל-Galaxy S26+",
+      "כיסוי CyberShield LensPro ל-iPhone 17"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hayevoanim",
+    "name": "היבואנים",
+    "base_url": "https://hayevoanim.com",
+    "site": "https://hayevoanim.com",
+    "products": 1038,
+    "priced_share": 1.0,
+    "what_it_sells": "מקררים, מכונות כביסה ומוצרי חשמל לבית",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מייבש כביסה 8 ק”ג משאבת חום AEG TE7G80CC SERIES 7000",
+      "מקרר ויטרינה 90 ליטר LC-92 BLK מסגרת שחורה Peerless",
+      "כיריים אינדוקציה 60 ס”מ LIB60320CL אלקטרולוקס שחור מט Electrolux"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gsmtech",
+    "name": "GSM טכנולוגיות",
+    "base_url": "https://gsm-tech.co.il",
+    "site": "https://gsm-tech.co.il",
+    "products": 1022,
+    "priced_share": 1.0,
+    "what_it_sells": "גיימינג, אוזניות, מדפסות ומחשבים",
+    "categories": [
+      "gaming",
+      "tv_audio",
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "מדפסת כרטיסים Zebra ZC350",
+      "אוזניות אלחוטיות Marshall Major IV",
+      "אוזניות אלחוטיות Marshall Monitor II ANC"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "digitalphone",
+    "name": "דיגיטל פון",
+    "base_url": "https://digitalphone.co.il",
+    "site": "https://digitalphone.co.il",
+    "products": 833,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרי סלולר, אוזניות, מצלמות אבטחה וגאדג'טים",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "smart_home"
+    ],
+    "sample_titles": [
+      "Apple AirPods 5 Wireless Charging Case אוזניות אלחוטיות יבואן מקביל DCS",
+      "Uniarch S3E Pro Uho-S3E-M3TD Pan & Tilt Wi-Fi 3MP מצלמת אבטחה ביתית אלחוטית",
+      "Uniarch Uho-B2D-M5F3D Dual Light Bullet Wi-Fi 5MP 2.8 ממ מצלמת אבטחה חיצונית אלחוטית"
+    ],
+    "notes": "מציג את עצמו כאתר סיטונאי; הזמנה באתר אפשרית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mobilemarket",
+    "name": "מובייל מרקט MobileMarket",
+    "base_url": "https://mobilemarket.co.il",
+    "site": "https://mobilemarket.co.il",
+    "products": 796,
+    "priced_share": 1.0,
+    "what_it_sells": "סמארטפונים, שעונים וגיימינג",
+    "categories": [
+      "phones",
+      "gaming"
+    ],
+    "sample_titles": [
+      "שעון יד לגברים Emporio Armani AR1945 אוטומטי",
+      "שעון יד לאישה Emporio Armani Gianni T-Bar AR60023",
+      "שעון יד גברים Emporio Armani AR2473"
+    ],
+    "notes": "חלק גדול מהקטלוג שעוני יד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "maromserv",
+    "name": "שירות מרום",
+    "base_url": "https://marom-serv.co.il",
+    "site": "https://marom-serv.co.il",
+    "products": 639,
+    "priced_share": 1.0,
+    "what_it_sells": "חלקי חילוף, שלטים ואביזרים למוצרי חשמל",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "שלט רחוק נטען מקורי Philips USB-C לטלוויזיית OLED | 996592402304",
+      "שלט רחוק מקורי סולארי לטלוויזיה Hisense סדרת U82 | ERF6G66H",
+      "דיסקית פריסה וגירוד דו-צדדית 4 מ”מ מקורית למעבד מזון מג’ימיקס | 17364"
+    ],
+    "notes": "מרכז השירות הרשמי של שארפ, האייר ועוד; מוכר חלפים ולא מכשירים. לסנן מוצר בדיקה בקטלוג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mcell",
+    "name": "מחסני הסלולר אילת",
+    "base_url": "https://www.m-cell.co.il",
+    "site": "https://www.m-cell.co.il",
+    "products": 558,
+    "priced_share": 0.92,
+    "what_it_sells": "סמארטפונים, מוצרי אפל ושעונים חכמים",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "רובוט חיית מחמד חכם ואינטראקטיבי עם בינה מלאכותית AI, זיהוי פנים ותחנת טעינה אוטומטית דגם Petbot Premium מבית Loona",
+      "40 Apple Watch SE3 Sport Band GPS S/M יבואן רשמי",
+      "iPhone 18 Pro Max 512GB רשמי כסוף"
+    ],
+    "notes": "חנות באילת - לוודא אם המחירים כוללים מע\"מ לפני השוואה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yshalom",
+    "name": "י. שלום",
+    "base_url": "https://yshalom.co.il",
+    "site": "https://yshalom.co.il",
+    "products": 521,
+    "priced_share": 0.95,
+    "what_it_sells": "מקררים, תנורים ומכונות כביסה (יבוא מותגי יוקרה)",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר 4 דלתות HITACHI HR4N7522DS– נירוסטה",
+      "מדיח כלים 60 ס\"מ AEG FFB64627ZM ‏13 מערכות",
+      "מכונת כביסה פתח חזית 10.5 ק\"ג 1400 סל\"ד Gorenje מנוע אינוורטר דגם WNHAI1X4APS"
+    ],
+    "notes": "יבואן מקביל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tecmobile",
+    "name": "טקמובייל TecMobile",
+    "base_url": "https://www.tecmobile.co.il",
+    "site": "https://www.tecmobile.co.il",
+    "products": 509,
+    "priced_share": 1.0,
+    "what_it_sells": "טלפונים, מגני מסך ואביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "אוזניות קשת אלחוטיות איכותיות ANVIL – צבע שחור",
+      "סמארטפון שיאומי Xiaomi Redmi 17 5G 4GB+256GB יבואן רשמי",
+      "מגן זכוכית מחוסמת בכיסוי מלא בהנחה"
+    ],
+    "notes": "ל-42% מהדגימה אין תמונה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "simtik",
+    "name": "סים תקשורת",
+    "base_url": "https://www.simtik.co.il",
+    "site": "https://www.simtik.co.il",
+    "products": 441,
+    "priced_share": 1.0,
+    "what_it_sells": "טלפונים, גיימינג, מוצרי חשמל ואודיו",
+    "categories": [
+      "phones",
+      "gaming",
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "Xbox Series S 1TB SSD לבן – שנה אחריות",
+      "אוזניות אלחוטיות TWS עם ביטול רעשים JBL LIVE FLEX 4 – יבואן רשמי",
+      "מצלמה דיגיטלית Canon IXY 650 m – צבע כסוף"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "modan",
+    "name": "מודן אלקטרוניקה Modan",
+    "base_url": "https://modan-electronics.co.il",
+    "site": "https://modan-electronics.co.il",
+    "products": 327,
+    "priced_share": 1.0,
+    "what_it_sells": "אוזניות, רמקולים ושואבי אבק רובוטיים",
+    "categories": [
+      "tv_audio",
+      "appliances"
+    ],
+    "sample_titles": [
+      "רמקול אלחוטי Charge Essential 3 SE",
+      "רמקול אלחוטי PULSE 6",
+      "מקרן קול SONOS BEAM ULTRA"
+    ],
+    "notes": "היבואן של Roborock לפי מקור אחד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bestphone",
+    "name": "בסטפון BestPhone",
+    "base_url": "https://bestphone477.com",
+    "site": "https://bestphone477.com",
+    "products": 310,
+    "priced_share": 0.99,
+    "what_it_sells": "סמארטפונים, מוצרי אפל, מחשבים ושעונים חכמים",
+    "categories": [
+      "phones",
+      "computers"
+    ],
+    "sample_titles": [
+      "שעון חכם – Apple Watch Ultra 4 49mm GPS+Cellular Black Titanium Milanese Loop Black Titanium / M / Band – MJAV4KS/A יבואן רשמי (מוצר זה אפשרות התשלום באשראי בלבד! עד 6 תשלומים ללא ריבית )",
+      "שעון חכם – Apple Watch Ultra 4 49mm GPS+Cellular Natural Titanium Alpine Loop Desert / M – MJAF4KS/A יבואן רשמי (מוצר זה אפשרות התשלום באשראי בלבד! עד 6 תשלומים ללא ריבית )",
+      "אייפון 18 פרו מקס APPLE iphone 18 pro max 2T יבואן רשמי"
+    ],
+    "notes": "חנות באילת - לוודא אם המחירים כוללים מע\"מ לפני השוואה. רק כשליש מהדגימה במלאי."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "oriphone",
+    "name": "אוריפון אילת",
+    "base_url": "https://oriphone.co.il",
+    "site": "https://oriphone.co.il",
+    "products": 108,
+    "priced_share": 0.98,
+    "what_it_sells": "טלפונים סלולריים, טאבלטים ואביזרים",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "רובוט חיית מחמד חכם ואינטראקטיבי עם בינה מלאכותית AI, זיהוי פנים ותחנת טעינה אוטומטית דגם Petbot Premium מבית Loona",
+      "Redmi Note 17 Pro Max 5G 8GB+512GB",
+      "Redmi Note 17 5G 6GB+256GB"
+    ],
+    "notes": "חנות באילת - לוודא אם המחירים כוללים מע\"מ לפני השוואה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "we24",
+    "name": "We24",
+    "base_url": "https://we24.co.il",
+    "site": "https://we24.co.il",
+    "products": 92,
+    "priced_share": 1.0,
+    "what_it_sells": "מגני Otterbox ומגני מסך לטלפונים",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "צמיד כושר חכם דגם Xiaomi Mi Smart Band 4C",
+      "מגן Otterbox React Galaxy A34 5G שחור",
+      "מגן ספר אוטרבוקס Otterbox דגם Strada Galaxy S23 Plus"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "ucp",
+    "key": "tripley",
+    "name": "Triple Y",
+    "endpoint": "https://p9siid-qc.myshopify.com/api/ucp/mcp",
+    "site": "https://www.tripley.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "טלפונים סלולריים, מוצרי אפל ואוזניות",
+    "categories": [
+      "phones",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "אוזניות EarPods USB-C",
+      "AirPods Pro 3",
+      "AirPods 4"
+    ],
+    "notes": "רשת חנויות סלולר."
+  },
+  {
+    "platform": "ucp",
+    "key": "sterns",
+    "name": "שטרנ'ס קפה",
+    "endpoint": "https://amigo-pt.myshopify.com/api/ucp/mcp",
+    "site": "https://www.sterns.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות אספרסו, מטחנות ואביזרי קפה",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "מכונת האספרסו Jura J8 Twin שחורה ל-2 סוגי קפה",
+      "מכונת קפה לבית ולמשרדים Dr.Coffee C12",
+      "מכונת קפה מקצועית ECM PURISTIKA בצבע שחור"
+    ],
+    "notes": "כולל גם קפה ואביזרים לא חשמליים."
+  }
+]
