@@ -19,13 +19,14 @@ import urllib3
 from cachetools import TTLCache
 from deep_translator import GoogleTranslator
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v10-stores"
+BUILD_TAG = "2026-12-09-v11-ucp"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -560,6 +561,36 @@ async def catalog_search(q: str, limit: int = 20) -> dict:
     started = time.perf_counter()
     hits = catalog_index.search(q, min(limit, 100))
     return {"query": q, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
+
+
+UCP_VERSION = "2026-08-25"
+UCP_AGENT_PROFILE = {
+    "ucp": {
+        "version": UCP_VERSION,
+        "services": {
+            "dev.ucp.shopping": [{
+                "version": UCP_VERSION,
+                "spec": f"https://ucp.dev/{UCP_VERSION}/specification/overview/",
+                "transport": "mcp",
+                "schema": f"https://ucp.dev/{UCP_VERSION}/services/shopping/mcp.openrpc.json",
+            }],
+        },
+        "capabilities": {
+            "dev.ucp.shopping.catalog.search": [{
+                "version": UCP_VERSION,
+                "spec": f"https://ucp.dev/{UCP_VERSION}/specification/catalog/search",
+                "schema": f"https://ucp.dev/{UCP_VERSION}/schemas/shopping/catalog_search.json",
+            }],
+        },
+        "payment_handlers": {},
+    },
+}
+
+
+@app.get("/ucp/agent-profile.json")
+async def ucp_agent_profile() -> JSONResponse:
+    """Our identity card for stores that expose the Universal Commerce Protocol (all Shopify stores)."""
+    return JSONResponse(UCP_AGENT_PROFILE, headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/catalog/stats")
