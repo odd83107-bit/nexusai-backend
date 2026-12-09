@@ -28,7 +28,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v25-product-lines"
+BUILD_TAG = "2026-12-09-v26-catalogue-only"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -554,6 +554,7 @@ async def open_amazon() -> dict[str, str]:
 
 CATALOG_RESULT_LIMIT = 12
 CATALOG_MIN_HITS = 1
+LEGACY_SEARCH = os.getenv("LEGACY_SEARCH", "0") == "1"
 # Verticals shoppers can search. A vertical is crawled first and switched on here only after its search rules are tested.
 LIVE_VERTICALS = ["electronics"]
 
@@ -690,6 +691,11 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
         _log_search(request.query, "catalog", started, len(catalog_results))
         print(f"[Search] method=Catalog query='{request.query}' results={len(catalog_results)}", flush=True)
         search_tasks[task_id] = {"status": "completed", "results": catalog_results, "error": None}
+        return SearchTaskResponse(task_id=task_id, status="completed")
+    if not LEGACY_SEARCH:      # the old web-search path is switched off, not removed: LEGACY_SEARCH=1 brings it back
+        _log_search(request.query, "none", started, 0)
+        print(f"[Search] method=None query='{request.query}' results=0 (not in catalogue)", flush=True)
+        search_tasks[task_id] = {"status": "completed", "results": [], "error": None}
         return SearchTaskResponse(task_id=task_id, status="completed")
     cache_key = _search_cache_key(request.query, min(request.limit, FAST_SEARCH_LIMIT_PER_SITE))
     cached_results = _read_cached_search(cache_key)
