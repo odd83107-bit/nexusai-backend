@@ -40,6 +40,10 @@ def merge(source: str) -> int:
             continue
         dst = sqlite3.connect(index.DB_PATH)
         cols = [c[1] for c in dst.execute("PRAGMA table_info(products)")]
+        for extra in rows[0].keys() if rows else ():       # a column the crawler added must not be dropped here
+            if extra not in cols:
+                dst.execute(f"ALTER TABLE products ADD COLUMN {extra} TEXT DEFAULT ''")
+                cols.append(extra)
         with dst:
             dst.execute("DELETE FROM products WHERE store = ?", (store,))
             dst.executemany(

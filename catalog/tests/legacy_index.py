@@ -397,6 +397,7 @@ def _offer(row: "_Row") -> dict:
 def _to_dict(row: _Row) -> dict:
     d = asdict(row.p)
     d.pop("specs", None)
+    d.pop("attrs", None)      # the only line added after the freeze: `Product` gained this field for fashion / sports
     d["url"] = affiliates.tag(row.p.store, d["url"])
     d["price_text"] = f"₪{row.p.price:,.0f}" if row.p.price == int(row.p.price) else f"₪{row.p.price:,.2f}"
     d["updated_at"] = row.updated_at

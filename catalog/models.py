@@ -31,3 +31,24 @@ class Product:
     vertical: str       # our vertical, e.g. "electronics"
     in_stock: bool = True
     specs: str = ""   # extra text (tags, description) used only to read sizes such as litres
+    attrs: str = ""   # fashion / sports only: JSON with what the store says beyond the title (see apparel_attrs)
+
+
+APPAREL_VERTICALS = ("fashion", "sports")
+
+
+def apparel_attrs(**facts) -> str:
+    """The `attrs` text of a fashion / sports product. Crawlers pass the store's raw facts, the index interprets them:
+
+    sku      the product's own SKU (often the manufacturer's style code)
+    skus     distinct variant SKUs
+    handle   the product's URL name
+    brand    brand name as the store gives it
+    tags     the store's tags (short ones)
+    list     list price in ILS when it is higher than the price
+    on       option names, e.g. ["Size", "צבע"]
+    v        variants: [[option labels in the order of `on`], 1 in stock / 0 not, price in ILS]
+    attr     attributes without per-variant stock: {"מידה": ["42", "43"], "צבע": ["שחור"]}
+    """
+    import json
+    return json.dumps({k: v for k, v in facts.items() if v not in (None, "", [], {})}, ensure_ascii=False, separators=(",", ":"))

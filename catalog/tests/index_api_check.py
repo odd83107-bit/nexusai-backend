@@ -60,7 +60,7 @@ def main(argv: list[str]) -> int:
         con = sqlite3.connect(part)
         con.execute(index._SCHEMA)
         con.execute("INSERT INTO products VALUES ('mergestore','חנות מיזוג','m1','מקרר מיזוגייחודי 300 ליטר',900,"
-                    "'https://example.test/m1',NULL,'','','electronics',1,?,'')", (int(time.time()),))
+                    "'https://example.test/m1',NULL,'','','electronics',1,?,'','')", (int(time.time()),))
         con.commit()
         con.close()
         time.sleep(0.05)
@@ -75,15 +75,24 @@ def main(argv: list[str]) -> int:
         con.close()
         with open(fresh, "rb") as fh:
             payload = fh.read()
+        if str(getattr(refresh, "DATA_URL", "")).endswith(".gz"):          # the published file is gzip-compressed
+            import gzip
+            payload = gzip.compress(payload, 1)
 
         class Reply:
             status_code, content, headers = 200, payload, {"etag": "x"}
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): return False
+            async def aiter_bytes(self, size=1 << 20):
+                for at in range(0, len(payload), size):
+                    yield payload[at:at + size]
 
         class Client:
             def __init__(self, *a, **k): pass
             async def __aenter__(self): return self
             async def __aexit__(self, *a): return False
             async def get(self, *a, **k): return Reply()
+            def stream(self, *a, **k): return Reply()
 
         real_client, refresh.httpx.AsyncClient = refresh.httpx.AsyncClient, Client
         try:

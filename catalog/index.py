@@ -19,8 +19,8 @@ import zlib
 from array import array
 from bisect import bisect_left
 
-from . import affiliates, shipping
-from .models import Product, clean_text
+from . import affiliates, apparel, shipping
+from .models import APPAREL_VERTICALS, Product, clean_text
 
 DB_PATH = os.environ.get("CATALOG_DB", os.path.join(os.path.dirname(__file__), "catalog.db"))
 
@@ -28,6 +28,7 @@ _SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
     store TEXT, store_name TEXT, sku TEXT, title TEXT, price REAL, url TEXT, image TEXT,
     brand TEXT, category TEXT, vertical TEXT, in_stock INTEGER, updated_at INTEGER, specs TEXT DEFAULT '',
+    attrs TEXT DEFAULT '',
     PRIMARY KEY (store, sku)
 )"""
 
@@ -89,16 +90,17 @@ def save(products: list[Product], store: str) -> int:
     """Replace one store's rows atomically, so a failed crawl never empties the index."""
     con = sqlite3.connect(DB_PATH)
     con.execute(_SCHEMA)
-    if "specs" not in [c[1] for c in con.execute("PRAGMA table_info(products)")]:
-        con.execute("ALTER TABLE products ADD COLUMN specs TEXT DEFAULT ''")
+    for column in ("specs", "attrs"):
+        if column not in [c[1] for c in con.execute("PRAGMA table_info(products)")]:
+            con.execute(f"ALTER TABLE products ADD COLUMN {column} TEXT DEFAULT ''")
     now = int(time.time())
     with con:
         con.execute("DELETE FROM products WHERE store = ?", (store,))
         con.executemany(
             "INSERT OR REPLACE INTO products (store, store_name, sku, title, price, url, image, brand, category,"
-            " vertical, in_stock, updated_at, specs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            " vertical, in_stock, updated_at, specs, attrs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             [(p.store, p.store_name, p.sku, p.title, p.price, p.url, p.image, p.brand, p.category,
-              p.vertical, int(p.in_stock), now, p.specs) for p in products],
+              p.vertical, int(p.in_stock), now, p.specs, p.attrs) for p in products],
         )
     con.close()
     return len(products)
@@ -303,122 +305,263 @@ class _Index:
     dozen rows that end up in the answer.
     """
     __slots__ = ("n", "rowid", "guard", "price", "total", "group", "store", "stores", "first", "vertical", "verticals",
-                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "mtime")
+                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel")
 
     def __len__(self) -> int:
         return self.n
 
 
-def _build(path: str) -> _Index:
-    ix = _Index()
-    ix.mtime = os.path.getmtime(path)
-    rowid, guard = array("q"), array("I")
-    price, total = array("d"), array("d")
-    group, store_of, vertical_of = array("i"), array("H"), array("H")
-    first_word: list[str | None] = []
-    store_ids: dict[str, int] = {}
-    vertical_ids: dict = {}
-    group_ids: dict[str, int] = {}
-    words_p: dict[str, object] = {}
-    stems_p: dict[str, object] = {}
-    numbers_p: dict[float, object] = {}
-    units_p: dict[str, dict[float, object]] = {}
-    by_store: dict[str, int] = {}
-    newest = 0
-    intern_first: dict[str, str] = {}
-    delivery = shipping.delivery
+class _Catalogue:
+    """The loaded database: electronics and everything like it in one index, fashion and sports in another.
+    The two never share a word list, a vocabulary or a rule, so adding clothes cannot change an appliance search."""
+    __slots__ = ("electronics", "apparel", "n", "mtime")
 
+
+class _Builder:
+    """Collects the rows of one index. This class holds the electronics rules; `_ApparelBuilder` the fashion ones."""
+    apparel = False
+
+    def __init__(self) -> None:
+        self.n = 0
+        self.rowid, self.guard = array("q"), array("I")
+        self.price, self.total = array("d"), array("d")
+        self.group, self.store_of, self.vertical_of = array("i"), array("H"), array("H")
+        self.first_word: list[str | None] = []
+        self.store_ids: dict[str, int] = {}
+        self.vertical_ids: dict = {}
+        self.group_ids: dict[str, int] = {}
+        self.words_p: dict[str, object] = {}
+        self.stems_p: dict[str, object] = {}
+        self.numbers_p: dict[float, object] = {}
+        self.units_p: dict[str, dict[float, object]] = {}
+        self.by_store: dict[str, int] = {}
+        self.newest = 0
+        self.intern_first: dict[str, str] = {}
+
+    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs) -> None:
+        n = self.n
+        words_p = self.words_p
+        title = clean_text(title)
+        words = _words(title)
+        seen = set(words)
+        for w in seen:
+            have = words_p.get(w)
+            if have is None:
+                words_p[w] = n
+            elif have.__class__ is int:
+                words_p[w] = array("i", (have, n))
+            else:
+                have.append(n)
+        for w in {w[:-2] for w in seen if len(w) > 4 and w.endswith(_PLURALS)} - seen:
+            _add(self.stems_p, w, n)                 # a plural's stem, where the title lacks the singular itself
+        numbers, units = _read_sizes(words, specs or "")
+        for value in numbers:
+            if value == value:                       # a title word "nan" never equals a number that is asked for
+                _add(self.numbers_p, value, n)
+        for unit, values in units.items():
+            per_unit = self.units_p.setdefault(unit, {})
+            for value in set(values):
+                if value == value:
+                    _add(per_unit, value, n)
+        fee = shipping.delivery(store, row_price, title, (units.get("אינץ") or [None])[0])[0]
+        self._row(rid, store, store_name, sku, row_price, vertical, updated, _group_key(title), fee, words)
+
+    def _row(self, rid, store, store_name, sku, row_price, vertical, updated, key, fee, words) -> None:
+        gid = self.group_ids.get(key)
+        if gid is None:
+            gid = self.group_ids[key] = len(self.group_ids)
+        sid = self.store_ids.get(store)
+        if sid is None:
+            sid = self.store_ids[store] = len(self.store_ids)
+        vid = self.vertical_ids.get(vertical)
+        if vid is None:
+            vid = self.vertical_ids[vertical] = len(self.vertical_ids)
+        self.rowid.append(rid)
+        self.guard.append(_stale_guard(sku))
+        self.price.append(row_price)
+        self.total.append(row_price + (fee or 0))
+        self.group.append(gid)
+        self.store_of.append(sid)
+        self.vertical_of.append(vid)
+        self.first_word.append(self.intern_first.setdefault(words[0], words[0]) if words else None)
+        self.by_store[store_name] = self.by_store.get(store_name, 0) + 1
+        if updated is not None and updated > self.newest:
+            self.newest = updated
+        self.n += 1
+
+    def finish(self) -> _Index:
+        ix = _Index()
+        ix.apparel = self.apparel
+        ix.n = self.n
+        ix.rowid, ix.guard, ix.price, ix.total, ix.group = self.rowid, self.guard, self.price, self.total, self.group
+        ix.store, ix.vertical = self.store_of, self.vertical_of
+        ix.stores = list(self.store_ids)
+        ix.verticals = self.vertical_ids
+        ix.by_store, ix.last_crawl = self.by_store, self.newest
+        self.group_ids = self.intern_first = None
+        ix.words = _WordTable(self.words_p)
+        self.words_p = None
+        ix.stems = _WordTable(self.stems_p)
+        self.stems_p = None
+        ix.numbers = _NumberTable(self.numbers_p)
+        ix.units = {unit: _NumberTable(p) for unit, p in self.units_p.items()}
+        find = ix.words.find
+        first_ids = {w: find(w) for w in set(self.first_word) if w is not None}
+        ix.first = array("i", [first_ids[w] if w is not None else -1 for w in self.first_word])
+
+        # The spelling vocabulary: words (or their stems) of 3+ letters without digits that at least 3 products carry.
+        counts: dict[str, int] = {}
+        for table in (ix.words, ix.stems):
+            for w, rows in table.items():
+                if len(w) >= 3 and w[0] != _FACET and not any(c.isdigit() for c in w):
+                    counts[w] = counts.get(w, 0) + rows
+        ix.vocab = {w for w, c in counts.items() if c >= 3}
+        by_letter: dict[str, dict[int, list[str]]] = {}
+        for w in ix.vocab:
+            by_letter.setdefault(w[0], {}).setdefault(len(w), []).append(w)
+        ix.vocab_by_letter = by_letter
+        return ix
+
+
+_FACET = "\x01"       # starts every key that is a fact about the product rather than a word of its title
+
+
+class _ApparelBuilder(_Builder):
+    """Fashion, shoes and sports. Beside the title's words, every row is listed under what it is:
+    brand, colours (and main colour), gender, type, sizes in stock, sizes merely listed, model numbers."""
+    apparel = True
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.store_brand: dict[str, str | None] = {}
+        self.store_words: dict[str, list[str]] = {}
+        self.unbranded: list[tuple[int, list[str]]] = []         # rows without a brand, with the identities their SKUs suggest
+        self.group_facts: dict[int, tuple] = {}                  # group -> (brand, colours, main colours) of a row that knows them
+        self.lacking: list[int] = []                             # rows with an identity but no brand or no colour
+        self.late: dict[str, list[int]] = {}
+
+    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs) -> None:
+        n = self.n
+        words_p = self.words_p
+        title = clean_text(title)
+        if store not in self.store_brand:
+            self.store_brand[store] = apparel.store_brand(store_name or "")
+        f = apparel.describe(title, brand or "", category or "", attrs or "", self.store_brand[store])
+        words = apparel.tokens(title)
+        seen = set(words)
+        if f.rule in ("code", "sku"):                    # a search for the style code finds the product
+            seen.update(apparel.tokens(f.identity.split(":", 2)[1]))
+        numbered: set[str] = set()
+        keys = set(seen)
+        keys.update(self.store_words.setdefault(store, apparel.tokens(store_name or "")))   # "רנואר", "fox": the shop's name finds its products
+        if f.brand:
+            keys.add(_FACET + "b:" + f.brand)
+        keys.update(_FACET + "c:" + c for c in f.colours)
+        keys.update(_FACET + "p:" + c for c in f.main_colours)
+        keys.update(_FACET + "g:" + g for g in (f.genders or ("?",)))
+        keys.update(_FACET + "t:" + t for t in f.types)
+        keys.update(_FACET + "n:" + t for t in f.title_types)      # the title itself names the type
+        keys.update(_FACET + "s:" + x for x in f.in_stock)
+        keys.update(_FACET + "u:" + x for x in f.listed)
+        if not f.sized:
+            keys.add(_FACET + "u:*")
+        keys.update(_FACET + "m:" + before + " " + number for before, number in f.models)
+        for w in keys:
+            have = words_p.get(w)
+            if have is None:
+                words_p[w] = n
+            elif have.__class__ is int:
+                words_p[w] = array("i", (have, n))
+            else:
+                have.append(n)
+        for w in {w[:-2] for w in seen if len(w) > 4 and w.endswith(_PLURALS)} - seen:
+            _add(self.stems_p, w, n)
+        for w in seen:
+            if w[0].isdigit() and not (w[0] == "0" and len(w) > 1):      # "001" is a word, not the number 1
+                try:
+                    value = float(w)
+                except ValueError:
+                    continue
+                if w not in numbered:
+                    numbered.add(w)
+                    _add(self.numbers_p, value, n)
+        # Same item in another store = same identity. Without one (a store's own label) the row stands alone.
+        key = f.identity or "#%d" % n
+        fee = shipping.delivery(store, row_price, title, None)[0]
+        self._row(rid, store, store_name, sku, row_price, vertical, updated, key, fee, words)
+        if f.identity:
+            gid = self.group[n]
+            if f.brand and f.colours and gid not in self.group_facts:
+                self.group_facts[gid] = (f.brand, tuple(f.colours), tuple(f.main_colours))
+            if not f.colours:
+                self.lacking.append(n)
+        elif not f.brand:
+            candidates = apparel.code_candidates(attrs or "")
+            if candidates:
+                self.unbranded.append((n, candidates))
+
+    def finish(self) -> _Index:
+        """Before packing: a product whose store names no brand joins the identity that its SKU shares with a branded
+        product of another store, and a product that lacks brand or colour takes them from its identity's partners."""
+        late = self.late
+        late_numbers: dict[float, list[int]] = {}
+        for n, candidates in self.unbranded:
+            known = [self.group_ids[c] for c in candidates if c in self.group_ids]
+            if len(known) == 1:
+                self.group[n] = known[0]
+                self.lacking.append(n)
+                identity = next(c for c in candidates if c in self.group_ids)
+                brand = self.group_facts.get(known[0], (None,))[0] or identity.split(":")[0]
+                late.setdefault(_FACET + "b:" + brand, []).append(n)
+                for w in apparel.tokens(identity.split(":", 2)[1]):       # and is found by that style code
+                    late.setdefault(w, []).append(n)
+                    if w.isdigit() and w[0] != "0":
+                        late_numbers.setdefault(float(w), []).append(n)
+        for n in self.lacking:
+            facts = self.group_facts.get(self.group[n])
+            if facts:
+                for c in facts[1]:
+                    late.setdefault(_FACET + "c:" + c, []).append(n)
+                for c in facts[2]:
+                    late.setdefault(_FACET + "p:" + c, []).append(n)
+        for postings, additions in ((self.words_p, late), (self.numbers_p, late_numbers)):
+            for key, rows in additions.items():              # row lists must stay in ascending order
+                have = postings.get(key)
+                merged = set(rows)
+                if have is not None:
+                    merged.update((have,) if have.__class__ is int else have)
+                postings[key] = array("i", sorted(merged))
+        self.unbranded = self.lacking = self.group_facts = self.late = None
+        return super().finish()
+
+
+def _build(path: str) -> _Catalogue:
+    electronics, clothes = _Builder(), _ApparelBuilder()
     collecting = gc.isenabled()
     gc.disable()                 # nothing here forms a cycle, and the collector otherwise doubles the load time
     con = sqlite3.connect(path)
     try:
-        has_specs = "specs" in [c[1] for c in con.execute("PRAGMA table_info(products)")]
+        columns = [c[1] for c in con.execute("PRAGMA table_info(products)")]
         cur = con.execute(
             "SELECT rowid, store, store_name, sku, title, price, vertical, updated_at, "
-            + ("specs" if has_specs else "''") + " FROM products WHERE in_stock = 1 AND price > 0 ORDER BY rowid")
-        n = 0
-        for rid, store, store_name, sku, title, row_price, vertical, updated, specs in cur:
-            title = clean_text(title)
-            words = _words(title)
-            seen = set(words)
-            for w in seen:
-                have = words_p.get(w)
-                if have is None:
-                    words_p[w] = n
-                elif have.__class__ is int:
-                    words_p[w] = array("i", (have, n))
-                else:
-                    have.append(n)
-            for w in {w[:-2] for w in seen if len(w) > 4 and w.endswith(_PLURALS)} - seen:
-                _add(stems_p, w, n)                  # a plural's stem, where the title lacks the singular itself
-            numbers, units = _read_sizes(words, specs or "")
-            for value in numbers:
-                if value == value:                       # a title word "nan" never equals a number that is asked for
-                    _add(numbers_p, value, n)
-            for unit, values in units.items():
-                per_unit = units_p.setdefault(unit, {})
-                for value in set(values):
-                    if value == value:
-                        _add(per_unit, value, n)
-
-            key = _group_key(title)
-            gid = group_ids.get(key)
-            if gid is None:
-                gid = group_ids[key] = len(group_ids)
-            sid = store_ids.get(store)
-            if sid is None:
-                sid = store_ids[store] = len(store_ids)
-            vid = vertical_ids.get(vertical)
-            if vid is None:
-                vid = vertical_ids[vertical] = len(vertical_ids)
-            fee = delivery(store, row_price, title, (units.get("אינץ") or [None])[0])[0]
-
-            rowid.append(rid)
-            guard.append(_stale_guard(sku))
-            price.append(row_price)
-            total.append(row_price + (fee or 0))
-            group.append(gid)
-            store_of.append(sid)
-            vertical_of.append(vid)
-            first_word.append(intern_first.setdefault(words[0], words[0]) if words else None)
-            by_store[store_name] = by_store.get(store_name, 0) + 1
-            if updated is not None and updated > newest:
-                newest = updated
-            n += 1
+            + ("specs" if "specs" in columns else "''") + ", brand, category, " + ("attrs" if "attrs" in columns else "''")
+            + " FROM products WHERE in_stock = 1 AND price > 0 ORDER BY rowid")
+        add, add_clothes = electronics.add, clothes.add
+        for row in cur:
+            if row[6] in APPAREL_VERTICALS:
+                add_clothes(*row)
+            else:
+                add(*row)
     finally:
         con.close()
         if collecting:
             gc.enable()
-    del group_ids, intern_first
-
-    ix.n = n
-    ix.rowid, ix.guard, ix.price, ix.total, ix.group = rowid, guard, price, total, group
-    ix.store, ix.vertical = store_of, vertical_of
-    ix.stores = list(store_ids)
-    ix.verticals = vertical_ids
-    ix.by_store, ix.last_crawl = by_store, newest
-    ix.words = _WordTable(words_p)
-    del words_p
-    ix.stems = _WordTable(stems_p)
-    del stems_p
-    ix.numbers = _NumberTable(numbers_p)
-    ix.units = {unit: _NumberTable(p) for unit, p in units_p.items()}
-    find = ix.words.find
-    first_ids = {w: find(w) for w in set(first_word) if w is not None}
-    ix.first = array("i", [first_ids[w] if w is not None else -1 for w in first_word])
-
-    # The spelling vocabulary: words (or their stems) of 3+ letters without digits that at least 3 products carry.
-    counts: dict[str, int] = {}
-    for table in (ix.words, ix.stems):
-        for w, rows in table.items():
-            if len(w) >= 3 and not any(c.isdigit() for c in w):
-                counts[w] = counts.get(w, 0) + rows
-    ix.vocab = {w for w, c in counts.items() if c >= 3}
-    by_letter: dict[str, dict[int, list[str]]] = {}
-    for w in ix.vocab:
-        by_letter.setdefault(w[0], {}).setdefault(len(w), []).append(w)
-    ix.vocab_by_letter = by_letter
-    return ix
+    cat = _Catalogue()
+    cat.mtime = os.path.getmtime(path)
+    cat.electronics = electronics.finish()
+    cat.apparel = clothes.finish() if clothes.n else None
+    cat.n = cat.electronics.n + clothes.n
+    return cat
 
 
 class _RowsView:
@@ -428,7 +571,7 @@ class _RowsView:
         return _index.n if _index is not None else 0
 
 
-_index: _Index | None = None
+_index: _Catalogue | None = None
 _rows = _RowsView()
 _vocab: set[str] = set()
 _loaded_mtime = 0.0
@@ -461,7 +604,7 @@ def install(new_db_path: str) -> int:
         ix = _build(new_db_path)
         os.replace(new_db_path, DB_PATH)
         ix.mtime = os.path.getmtime(DB_PATH)
-        _index, _vocab, _loaded_mtime = ix, ix.vocab, ix.mtime
+        _index, _vocab, _loaded_mtime = ix, ix.electronics.vocab, ix.mtime
         return ix.n
 
 
@@ -471,11 +614,11 @@ def _load() -> int:
         _index = None
         return 0
     ix = _build(DB_PATH)
-    _index, _vocab, _loaded_mtime = ix, ix.vocab, ix.mtime
+    _index, _vocab, _loaded_mtime = ix, ix.electronics.vocab, ix.mtime
     return ix.n
 
 
-def _current() -> _Index | None:
+def _current() -> _Catalogue | None:
     """The loaded index, rebuilt first when the database file has changed."""
     if os.path.exists(DB_PATH) and os.path.getmtime(DB_PATH) != _loaded_mtime:
         if _index is None:
@@ -489,10 +632,10 @@ def _current() -> _Index | None:
     return _index
 
 
-def _word_spans(ix: _Index, q: str) -> list[tuple[array, int, int]]:
+def _word_spans(ix: _Index, q: str, aliases: dict = _ALIASES, prefixes: str = _HEB_PREFIXES) -> list[tuple[array, int, int]]:
     """Every list of rows that satisfies one query word: the word, its aliases, its stem, Hebrew one-letter prefixes."""
-    forms = _ALIASES.get(q, (q,))
-    if len(q) >= 4 and q[0] in _HEB_PREFIXES and q not in ix.vocab:      # query-side prefix: "בדלת" -> "דלת"
+    forms = aliases.get(q, (q,))
+    if len(q) >= 4 and q[0] in prefixes and q not in ix.vocab:           # query-side prefix: "בדלת" -> "דלת"
         forms = (*forms, q[1:])
     spans = []
     wanted: set[str] = set()
@@ -512,11 +655,11 @@ def _word_spans(ix: _Index, q: str) -> list[tuple[array, int, int]]:
     return spans
 
 
-def _main_words(ix: _Index, head: str | None) -> set[int]:
+def _main_words(ix: _Index, head: str | None, aliases: dict = _ALIASES) -> set[int]:
     """Ids of the first-words that make a title "the product itself" for this query ("מקרר ...", "מקררים ...")."""
     if not head:
         return set()
-    head_forms = _ALIASES.get(head, {head})
+    head_forms = aliases.get(head, {head})
     bases = set(head_forms) | {_stem(head)}
     out = set()
     for first in bases | {b + s for b in bases for s in ("ים", "ות")}:
@@ -542,6 +685,24 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
             tol = max(tol * 2, value * 0.1)
         table = ix.units.get(unit)
         needs.append(table.spans_near(value, tol) if table else [])
+    found = _rows_in_all(ix, needs, vertical)
+
+    price = ix.price.__getitem__
+    mains = _main_words(ix, words[0] if words else None)
+    if not mains:
+        found.sort(key=price)
+        return found
+    first = ix.first
+    main, rest = [], []
+    for r in found:
+        (main if first[r] in mains else rest).append(r)
+    main.sort(key=price)
+    rest.sort(key=price)
+    return main + rest
+
+
+def _rows_in_all(ix: _Index, needs: list[list[tuple[array, int, int]]], vertical: str | None) -> list[int]:
+    """Rows that appear in at least one row list of every need, in row order."""
     if not all(needs):
         return []
     needs.sort(key=lambda spans: sum(hi - lo for _, lo, hi in spans))
@@ -574,24 +735,12 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
             return []
         of = ix.vertical
         found = [r for r in found if of[r] == vid]
-
-    price = ix.price.__getitem__
-    mains = _main_words(ix, words[0] if words else None)
-    if not mains:
-        found.sort(key=price)
-        return found
-    first = ix.first
-    main, rest = [], []
-    for r in found:
-        (main if first[r] in mains else rest).append(r)
-    main.sort(key=price)
-    rest.sort(key=price)
-    return main + rest
+    return found
 
 
-def _spelling_candidates(ix: _Index, word: str) -> list[str]:
+def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> list[str]:
     """Catalogue words close to one it has never seen ("כביסא" -> "כביסה"); empty when the word is known."""
-    if word in ix.vocab or word in _ALIASES or len(word) < 4 or any(c.isdigit() for c in word):
+    if word in ix.vocab or word in aliases or len(word) < 4 or any(c.isdigit() for c in word):
         return []
     # Only words of a similar length can pass the 0.74 cutoff; difflib itself applies the same test first.
     pool = [w for size, bucket in ix.vocab_by_letter.get(word[0], {}).items()
@@ -607,24 +756,93 @@ class _Stale(Exception):
 
 
 def search(query: str, limit: int = 20, vertical: str | None = None, group_models: bool = False) -> list[dict]:
-    ix = _current()
-    for phrase, short in _QUERY_REWRITES:
-        query = re.sub(phrase, short, query, flags=re.IGNORECASE)
-    words, plain_numbers, measures = _parse(query)
-    if not (words or plain_numbers or measures) or ix is None:
+    cat = _current()
+    if cat is None:
         return []
     try:
-        return _search(ix, words, plain_numbers, measures, limit, vertical, group_models)
+        return _search(cat, query, limit, vertical, group_models)
     except _Stale:
         load()
         if _index is None:
             return []
-        return _search(_index, words, plain_numbers, measures, limit, vertical, group_models)
+        return _search(_index, query, limit, vertical, group_models)
 
 
-def _search(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-            limit: int, vertical: str | None, group_models: bool) -> list[dict]:
-    # Exact first; then spelling repair; then a wider size range. Each step runs only if the previous found nothing.
+def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group_models: bool) -> list[dict]:
+    """One search box over both catalogues. Which one answers:
+
+    - a `vertical` argument decides outright;
+    - otherwise each catalogue is asked for exact matches. If only one has any, it answers;
+    - if both have: a measure ("500 ליטר", "65 אינץ") means electronics; a fashion brand, a gender or a garment / shoe
+      type means fashion and sports; with neither sign, the catalogue with more products *named* by the first word;
+    - if neither has: the same signs pick whose spelling repair is tried first, and the other is tried after it.
+    """
+    rewritten = query
+    for phrase, short in _QUERY_REWRITES:
+        rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
+    parsed = _parse(rewritten)
+    words, plain_numbers, measures = parsed
+    asks = bool(words or plain_numbers or measures)
+    clothes = cat.apparel
+    if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
+        if not asks:
+            return []
+        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical)
+        return _present(cat.electronics, hits, _main_words(cat.electronics, words[0] if words else None), limit, group_models)
+
+    asked = _understand(clothes, query)
+    wears = asked.anything()
+
+    def reread():
+        """The query read again, this time forgiving one slip in a brand / colour / type word no catalogue knows."""
+        electronics = cat.electronics
+        return _understand(clothes, query, lambda w: w in clothes.vocab or clothes.words.find(w) >= 0
+                           or w in electronics.vocab or w in _ALIASES or electronics.words.find(w) >= 0)
+    if vertical or not cat.electronics.n:
+        choice = "apparel"
+    else:
+        e_hits = _match(cat.electronics, words, plain_numbers, measures, None, wide=False) if asks else []
+        a_hits = _match_apparel(clothes, asked, None)[0] if wears else []
+        if bool(e_hits) != bool(a_hits):
+            choice = "electronics" if e_hits else "apparel"
+        elif measures:
+            choice = "electronics"
+        elif asked.cue:
+            choice = "apparel"
+        elif e_hits:
+            named_e = _named_by(cat.electronics, e_hits, _main_words(cat.electronics, words[0] if words else None))
+            head = (asked.words or [None])[0]
+            if asked.types and (head is None or (apparel.tokens(query) or [""])[0] != head):   # the query opens with a type: "תיק גב"
+                span = clothes.words.span(_FACET + "n:" + asked.types[0])
+                named_a = len(set(a_hits) & _rows_of([span])) if span else 0
+            else:
+                named_a = _named_by(clothes, a_hits, _main_words(clothes, head, apparel._ALIAS_OF))
+            choice = "apparel" if named_a > named_e else "electronics"
+        else:
+            choice = "electronics"
+    for which in ((choice, "apparel") if choice == "electronics" else (choice, "electronics")):
+        if which == "electronics" and asks and not vertical:
+            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None)
+            if hits:
+                return _present(cat.electronics, hits, _main_words(cat.electronics, found_words[0] if found_words else None),
+                                limit, group_models)
+        elif which == "apparel":
+            hits, main, asked_now = _find_apparel(clothes, asked, vertical, reread)
+            if hits:
+                return _present(clothes, hits, main, limit, group_models, asked_now)
+    return []
+
+
+def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
+    """How many of the hits have a title that starts with the query's first word."""
+    first = ix.first
+    return sum(1 for r in hits if first[r] in mains) if mains else 0
+
+
+def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
+          vertical: str | None) -> tuple[list[int], list[str]]:
+    """Electronics. Exact first; then spelling repair; then a wider size range. Each step runs only if the previous
+    found nothing. Returns the rows and the query words as finally used."""
     hits = _match(ix, words, plain_numbers, measures, vertical, wide=False)
     if not hits and words:
         for i, word in enumerate(words):                 # repair one word at a time, keep the first repair that finds products
@@ -638,25 +856,144 @@ def _search(ix: _Index, words: list[str], plain_numbers: list[float], measures: 
                 break
     if not hits and measures:
         hits = _match(ix, words, plain_numbers, measures, vertical, wide=True)
+    return hits, words
 
+
+def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
     if group_models:
-        return _group_by_model(ix, hits, _main_words(ix, words[0] if words else None), limit)
+        return _group_by_model(ix, hits, mains, limit, asked)
     chosen = hits[:max(limit, 1)]                        # (store, sku) is the primary key: no row comes twice
     shown = _fetch(ix, chosen)
-    return [_to_dict(shown[r]) for r in chosen]
+    out = [_to_dict(shown[r]) for r in chosen]
+    if ix.apparel:
+        for d, r in zip(out, chosen):
+            _wearable(d, shown[r], asked)
+    return out
+
+
+# ── fashion, shoes and sports ────────────────────────────────────────────────────────────────────────────────────
+
+def _understand(ix: _Index, query: str, known=None):
+    def is_model_number(before: str, number: str) -> bool:
+        return ix.words.find(_FACET + "m:" + before + " " + number) >= 0
+    return apparel.understand(query, is_model_number, known)
+
+
+def _match_apparel(ix: _Index, asked, vertical: str | None) -> tuple[list[int], set[int]]:
+    """Rows that satisfy every filter of the query, best first, and which of them are certain.
+
+    Certain = the asked colour is the product's main colour, the asked size is in stock, the gender is stated and
+    the title itself names the asked type. The rest stay in the answer but after them: a second colour, a size the
+    store only lists, an unstated gender, a type known only from the store's category."""
+    def facet(kind: str, *values: str) -> list[tuple[array, int, int]]:
+        return [span for span in (ix.words.span(_FACET + kind + ":" + v) for v in values) if span]
+
+    needs: list[list[tuple[array, int, int]]] = []
+    for brand in asked.brands:
+        needs.append(facet("b", brand))
+    for colour in asked.colours:
+        needs.append(facet("c", colour))
+    for gender in asked.genders:
+        needs.append(facet("g", gender, "?", *(("unisex",) if gender in ("men", "women") else ())))
+    for kind in asked.types:
+        needs.append(facet("t", kind))
+    for size in asked.sizes:
+        needs.append(facet("s", size) + facet("u", size, "*"))
+    for w in asked.words:
+        needs.append(_word_spans(ix, w, apparel._ALIAS_OF, "לבהו"))
+    for number in asked.numbers:
+        span = ix.numbers.span(float(number))
+        needs.append([span] if span else [])
+    found = _rows_in_all(ix, needs, vertical)
+    if not found:
+        return [], set()
+
+    doubtful: set[int] = set()
+    have = set(found)
+    for colour in asked.colours:
+        doubtful |= have - _rows_of(facet("p", colour))
+    for size in asked.sizes:
+        doubtful |= have - _rows_of(facet("s", size))
+    if asked.genders:
+        doubtful |= have & _rows_of(facet("g", "?"))
+    for kind in asked.types:
+        doubtful |= have - _rows_of(facet("n", kind))
+    price = ix.price.__getitem__
+    main = [r for r in found if r not in doubtful]
+    rest = [r for r in found if r in doubtful]
+    main.sort(key=price)
+    rest.sort(key=price)
+    return main + rest, set(main)
+
+
+def _rows_of(spans: list[tuple[array, int, int]]) -> set[int]:
+    out: set[int] = set()
+    for rows, lo, hi in spans:
+        out.update(rows[lo:hi])
+    return out
+
+
+def _find_apparel(ix: _Index, asked, vertical: str | None, reread=None):
+    """Exact first; then a slip in a brand / colour / type word; then one misspelled word repaired against the
+    catalogue's words; then a number read as part of the name instead of as a size."""
+    hits, main = _match_apparel(ix, asked, vertical) if asked.anything() else ([], set())
+    if not hits and reread is not None:
+        again = reread()
+        if again.repaired and again.anything():
+            asked = again
+            hits, main = _match_apparel(ix, asked, vertical)
+    if not asked.anything():
+        return [], set(), asked
+    if not hits and asked.words:
+        original = asked.words
+        for i, word in enumerate(original):
+            for candidate in _spelling_candidates(ix, word, apparel._ALIAS_OF):
+                asked.words = original[:i] + [candidate] + original[i + 1:]
+                hits, main = _match_apparel(ix, asked, vertical)
+                if hits:
+                    break
+            if hits:
+                break
+        if not hits:
+            asked.words = original
+    if not hits and asked.sizes and all(x.replace(".", "", 1).isdigit() for x in asked.sizes):
+        asked.numbers, asked.sizes = asked.numbers + asked.sizes, []
+        hits, main = _match_apparel(ix, asked, vertical)
+    return hits, main, asked
+
+
+_SIZE_ORDER = {"xxs": 0, "xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "3xl": 7, "4xl": 8, "5xl": 9, "6xl": 10}
+
+
+def _wearable(d: dict, row: dict, asked) -> None:
+    """Adds to a result (or to one store's offer) what a clothes shopper needs to see."""
+    f = apparel.describe(row["title"], row["brand"] or "", row["category"] or "", row.get("attrs") or "")
+    def ordered(sizes):
+        return sorted(sizes, key=lambda x: (0, float(x)) if x.replace(".", "", 1).isdigit() else (1, _SIZE_ORDER.get(x, 99)))
+    d["sizes_in_stock"] = ordered(f.in_stock)
+    d["sizes_listed"] = ordered(f.listed)
+    if asked is not None and asked.sizes:
+        d["size_status"] = "in_stock" if all(x in f.in_stock for x in asked.sizes) else "not_confirmed"
+    else:
+        d["size_status"] = None
+    d["list_price"] = f.list_price if f.list_price and f.list_price > row["price"] else None
+    d["colours"] = f.colours
+    d["gender"] = sorted(f.genders)
 
 
 def _price_text(price: float) -> str:
     return f"₪{price:,.0f}" if price == int(price) else f"₪{price:,.2f}"
 
 
-def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int) -> list[dict]:
+def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, asked=None) -> list[dict]:
     """One result per model: the cheapest offer, plus what the same model costs in the other stores.
 
     Three picks lead the list: the cheapest, the most widely sold, and a higher-end model.
     They rest on price and on how many stores carry the model — we hold no quality ratings.
     """
-    group, store, price, total, first_word = ix.group, ix.store, ix.price, ix.total, ix.first
+    group, store, price, total = ix.group, ix.store, ix.price, ix.total
+    # electronics: `mains` are ids of first words; clothes: `mains` are the certain rows themselves
+    first_word = range(ix.n) if ix.apparel else ix.first
     # hits are already sorted: main products first, then by price. `lead` keeps each model's first row;
     # `shared` holds, for models with more than one row, the cheapest row of every store.
     lead: dict[int, int] = {}
@@ -743,6 +1080,14 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int) ->
         for key in ("shipping_fee", "shipping_text", "total", "total_text", "instalments", "pickup", "delivery_days"):
             d[key] = best[key]
         d["model"] = model_key(best["row"]["title"])
+        if ix.apparel:
+            known = [apparel.describe(o["row"]["title"], o["row"]["brand"] or "", o["row"]["category"] or "",
+                                      o["row"].get("attrs") or "", apparel.store_brand(o["row"]["store_name"] or "")) for o in offers]
+            coded = next((f for f in known if f.rule in ("code", "sku")), None)
+            d["model"] = coded.identity.split(":", 2)[1].upper() if coded else None
+            d["identity"] = next((f.identity for f in known if f.identity), None)
+            d["brand_key"] = next((f.brand for f in known if f.brand), None)   # a store that names no brand: its partner's
+            group_colours = next((f.colours for f in known if f.colours), [])
         d["stores_count"] = len(offers)
         d["other_offers"] = [{k: v for k, v in o.items() if k != "row"} for o in offers[1:]]
         d["saving"] = round(max(o["total"] for o in offers) - best["total"], 2) if len(offers) > 1 else 0
@@ -755,6 +1100,14 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int) ->
         )
         d["pick"] = code
         d["pick_label"] = label
+        if ix.apparel:
+            _wearable(d, best["row"], asked)
+            d["colours"] = d["colours"] or group_colours
+            for other, offer in zip(d["other_offers"], offers[1:]):
+                extra: dict = {}
+                _wearable(extra, offer["row"], asked)
+                other["size_status"], other["sizes_in_stock"], other["list_price"] = (
+                    extra["size_status"], extra["sizes_in_stock"], extra["list_price"])
         out.append(d)
     return out
 
@@ -762,13 +1115,15 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int) ->
 _SHOWN = "store, store_name, sku, title, price, url, image, brand, category, vertical, in_stock, updated_at"
 
 
-def _shown_row(values: tuple, specs: str | None) -> dict:
+def _shown_row(values: tuple, specs: str | None, attrs: str | None = None) -> dict:
     """A database row as the search shows it: the fields of `Product`, the title cleaned, plus `updated_at`."""
     row = dict(zip(("store", "store_name", "sku", "title", "price", "url", "image", "brand", "category", "vertical",
                     "in_stock", "updated_at"), values))
     row["title"] = clean_text(row["title"])
     row["in_stock"] = bool(row["in_stock"])
     row["specs"] = specs or ""
+    if attrs is not None:
+        row["attrs"] = attrs
     return row
 
 
@@ -781,14 +1136,16 @@ def _fetch(ix: _Index, rows: list[int]) -> dict[int, dict]:
     ids = list(by_rowid)
     con = sqlite3.connect(DB_PATH)
     try:
-        has_specs = "specs" in [c[1] for c in con.execute("PRAGMA table_info(products)")]
+        columns = [c[1] for c in con.execute("PRAGMA table_info(products)")]
+        has_specs = "specs" in columns
+        wears = ix.apparel and "attrs" in columns
         for at in range(0, len(ids), 500):
             part = ids[at:at + 500]
             for rec in con.execute(
-                    f"SELECT rowid, {_SHOWN}, {'specs' if has_specs else chr(39) * 2} FROM products"
+                    f"SELECT rowid, {_SHOWN}, {'specs' if has_specs else chr(39) * 2}{', attrs' if wears else ''} FROM products"
                     f" WHERE rowid IN ({','.join('?' * len(part))})", part):
                 r = by_rowid[rec[0]]
-                row = _shown_row(rec[1:-1], rec[-1])
+                row = _shown_row(rec[1:-2], rec[-2], rec[-1] or "") if wears else _shown_row(rec[1:-1], rec[-1])
                 if (row["store"] != ix.stores[ix.store[r]] or row["price"] != ix.price[r]
                         or _stale_guard(row["sku"]) != ix.guard[r]):
                     raise _Stale()
@@ -848,4 +1205,9 @@ def stats() -> dict:
     ix = _index
     if ix is None:
         return {"products": 0, "by_store": {}, "last_crawl": 0}
-    return {"products": ix.n, "by_store": dict(ix.by_store), "last_crawl": ix.last_crawl}
+    by_store, newest = dict(ix.electronics.by_store), ix.electronics.last_crawl
+    if ix.apparel is not None:
+        for name, count in ix.apparel.by_store.items():
+            by_store[name] = by_store.get(name, 0) + count
+        newest = max(newest, ix.apparel.last_crawl)
+    return {"products": ix.n, "by_store": by_store, "last_crawl": newest}
