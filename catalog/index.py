@@ -228,22 +228,44 @@ def _price_text(price: float) -> str:
 
 
 def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[dict]:
-    """One result per model: the cheapest offer, plus what the same model costs in the other stores."""
-    groups: dict[str, list[_Row]] = {}
-    order: list[str] = []
-    for _, _, row in hits:                       # hits are already sorted: main products first, then by price
+    """One result per model: the cheapest offer, plus what the same model costs in the other stores.
+
+    Three picks lead the list: the cheapest, the most widely sold, and a higher-end model.
+    They rest on price and on how many stores carry the model — we hold no quality ratings.
+    """
+    groups: dict[str, dict] = {}
+    for is_main, _, row in hits:                 # hits are already sorted: main products first, then by price
         key = row.model or f"{row.p.store}:{row.p.sku}"
-        if key not in groups:
-            groups[key] = []
-            order.append(key)
-        groups[key].append(row)
+        g = groups.setdefault(key, {"main": is_main == 0, "per_store": {}})
+        best = g["per_store"].get(row.p.store)
+        if best is None or row.p.price < best.p.price:
+            g["per_store"][row.p.store] = row
+    summaries = []
+    for g in groups.values():
+        offers = sorted(g["per_store"].values(), key=lambda r: (r.p.price, not affiliates.is_active(r.p.store)))
+        summaries.append({"main": g["main"], "offers": offers, "price": offers[0].p.price})
+    summaries.sort(key=lambda x: (not x["main"], x["price"]))
+
+    picks: list[tuple[str, str, dict]] = []
+    main = [x for x in summaries if x["main"]]
+    if len(main) >= 4:
+        picks.append(("cheapest", "הזול ביותר", main[0]))
+        median = main[len(main) // 2]["price"]
+        popular = max(main, key=lambda x: (len(x["offers"]), -abs(x["price"] - median)))
+        if len(popular["offers"]) >= 2:
+            picks.append(("popular", f"הפופולרי · נמכר ב-{len(popular['offers'])} חנויות", popular))
+        picks.append(("premium", "רמה גבוהה", main[min(len(main) - 1, int(len(main) * 0.8))]))
+    ordered: list[tuple[dict, str | None, str | None]] = []
+    used: set[int] = set()
+    for code, label, x in picks:
+        if id(x) not in used:
+            used.add(id(x))
+            ordered.append((x, code, label))
+    ordered += [(x, None, None) for x in summaries if id(x) not in used]
+
     out: list[dict] = []
-    for key in order[:limit]:
-        per_store: dict[str, _Row] = {}
-        for row in groups[key]:                  # cheapest row of each store
-            if row.p.store not in per_store or row.p.price < per_store[row.p.store].p.price:
-                per_store[row.p.store] = row
-        offers = sorted(per_store.values(), key=lambda r: (r.p.price, not affiliates.is_active(r.p.store)))
+    for x, code, label in ordered[:limit]:
+        offers = x["offers"]
         best = offers[0]
         d = _to_dict(best)
         d["model"] = best.model
@@ -254,6 +276,8 @@ def _group_by_model(hits: list[tuple[int, float, "_Row"]], limit: int) -> list[d
             for o in offers[1:]
         ]
         d["saving"] = round(offers[-1].p.price - best.p.price, 2) if len(offers) > 1 else 0
+        d["pick"] = code
+        d["pick_label"] = label
         out.append(d)
     return out
 

@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v14-auto"
+BUILD_TAG = "2026-12-09-v15-picks"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -348,6 +348,8 @@ class ProductResponse(BaseModel):
     saving: float | None = None
     comparison_text: str | None = None
     other_offers: list[dict] | None = None
+    pick: str | None = None          # cheapest | popular | premium
+    pick_label: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -570,6 +572,7 @@ def _catalog_search(query: str) -> list[ProductResponse]:
             nexus_id=r.nexus_id, site=r.site, provider_name=r.provider_name or r.site, title=r.title, price=r.price,
             image=r.image, url=r.url, model=h.get("model"), stores_count=h.get("stores_count"),
             saving=h.get("saving") or None, comparison_text=text, other_offers=others or None,
+            pick=h.get("pick"), pick_label=h.get("pick_label"),
         ))
     return responses
 
