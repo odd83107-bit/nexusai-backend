@@ -44,6 +44,8 @@ write_caddy() {
     status_block="
 	handle /amazon/status/* {
 		reverse_proxy 127.0.0.1:$2 {
+			lb_try_duration 25s
+			lb_try_interval 500ms
 			@unknown status 404
 			handle_response @unknown {
 				reverse_proxy 127.0.0.1:$3
@@ -60,7 +62,11 @@ $1 {
 		respond "$4 $5"
 	}$status_block
 	handle {
-		reverse_proxy 127.0.0.1:$2
+		# A request that arrives while the backend restarts waits for it instead of failing.
+		reverse_proxy 127.0.0.1:$2 {
+			lb_try_duration 25s
+			lb_try_interval 500ms
+		}
 	}
 }
 EOF
