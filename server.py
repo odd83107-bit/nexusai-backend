@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-09-v13-models"
+BUILD_TAG = "2026-12-09-v14-auto"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -378,6 +378,7 @@ agent_lock = asyncio.Lock()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    print(f"[Catalog] Loaded {catalog_index.load()} products", flush=True)
     await agent.start()
     yield
     await agent.stop()

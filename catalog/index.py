@@ -69,6 +69,18 @@ def save(products: list[Product], store: str) -> int:
     return len(products)
 
 
+def count(store: str) -> int:
+    if not os.path.exists(DB_PATH):
+        return 0
+    con = sqlite3.connect(DB_PATH)
+    try:
+        return con.execute("SELECT COUNT(*) FROM products WHERE store = ?", (store,)).fetchone()[0]
+    except sqlite3.OperationalError:
+        return 0
+    finally:
+        con.close()
+
+
 class _Row:
     __slots__ = ("p", "words", "word_set", "numbers", "units", "updated_at", "model")
 

@@ -1,4 +1,8 @@
-"""Background crawl: python -m catalog.crawl [vertical] [store_key ...]"""
+"""Background crawl: python -m catalog.crawl [vertical] [store_key ...]
+
+Safe to run unattended: a store whose crawl fails or comes back much smaller than last time
+keeps its previous data, so one bad run never empties the catalogue.
+"""
 from __future__ import annotations
 
 import asyncio
@@ -15,29 +19,47 @@ HEADERS = {
     "Accept": "text/html,application/json,*/*",
     "Accept-Language": "he-IL,he;q=0.9,en;q=0.8",
 }
+STORE_TIME_LIMIT_SECONDS = 40 * 60
+MIN_SHARE_OF_PREVIOUS = 0.6      # a crawl that finds under 60% of last time's products is treated as broken
 
 
-async def crawl_store(module) -> int:
+async def crawl_store(module) -> tuple[str, int, str]:
     started = time.time()
     products = []
-    async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True, timeout=30) as client:
-        async for product in module.crawl(client):
-            products.append(product)
-    if not products:
-        print(f"[crawl] {module.KEY}: nothing collected, keeping previous data", flush=True)
-        return 0
+    problem = ""
+
+    async def collect() -> None:
+        transport = httpx.AsyncHTTPTransport(retries=3)
+        async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True, timeout=30, transport=transport) as client:
+            async for product in module.crawl(client):
+                products.append(product)
+
+    try:
+        await asyncio.wait_for(collect(), STORE_TIME_LIMIT_SECONDS)
+    except asyncio.TimeoutError:
+        problem = "time limit reached"
+    except Exception as exc:
+        problem = f"{type(exc).__name__}: {exc}"
+
+    previous = index.count(module.KEY)
+    took = f"{time.time() - started:.0f}s"
+    if not products or len(products) < previous * MIN_SHARE_OF_PREVIOUS:
+        status = f"KEPT OLD ({len(products)} found vs {previous} stored{', ' + problem if problem else ''})"
+        print(f"[crawl] {module.KEY}: {status} in {took}", flush=True)
+        return module.KEY, 0, status
     index.save(products, module.KEY)
-    print(f"[crawl] {module.KEY}: {len(products)} products in {time.time() - started:.0f}s", flush=True)
-    return len(products)
+    status = f"saved {len(products)}" + (f" (partial: {problem})" if problem else "")
+    print(f"[crawl] {module.KEY}: {status} in {took}", flush=True)
+    return module.KEY, len(products), status
 
 
-async def main(vertical: str, only: list[str]) -> None:
+async def main(vertical: str, only: list[str]) -> int:
     modules = [m for m in STORES_BY_VERTICAL[vertical] if not only or m.KEY in only]
-    results = await asyncio.gather(*[crawl_store(m) for m in modules], return_exceptions=True)
-    for module, result in zip(modules, results):
-        if isinstance(result, Exception):
-            print(f"[crawl] {module.KEY}: FAILED {type(result).__name__}: {result}", flush=True)
+    results = await asyncio.gather(*[crawl_store(m) for m in modules])
+    updated = sum(1 for _, n, _ in results if n)
+    print(f"[crawl] done: {updated}/{len(results)} stores updated, {sum(n for _, n, _ in results)} products", flush=True)
+    return 0 if updated else 1
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "electronics", sys.argv[2:]))
+    sys.exit(asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "electronics", sys.argv[2:])))

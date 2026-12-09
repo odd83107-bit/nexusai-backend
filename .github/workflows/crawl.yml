@@ -1,0 +1,45 @@
+name: Refresh catalogue
+
+on:
+  schedule:
+    - cron: "15 3,9,15,21 * * *"   # four times a day (UTC)
+  workflow_dispatch:
+    inputs:
+      stores:
+        description: "Store keys separated by spaces (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "httpx>=0.28.1"
+      - name: Crawl stores
+        env:
+          STORES: ${{ github.event.inputs.stores }}
+        run: python -m catalog.crawl electronics $STORES
+      - name: Commit refreshed catalogue
+        run: |
+          if git diff --quiet -- catalog/catalog.db; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "catalogue-bot"
+          git config user.email "catalogue-bot@users.noreply.github.com"
+          git add catalog/catalog.db
+          git commit -m "Refresh catalogue prices"
+          git pull --rebase --autostash
+          git push
