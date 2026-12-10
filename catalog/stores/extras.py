@@ -84,7 +84,7 @@ def _load_map() -> dict:
 
     A store that sells several kinds of things is split by its own categories: the first rule whose text is found in
     the product's category path decides the product's vertical ("-" leaves the product out) and, when given, its
-    type; a product no rule matches keeps the store's vertical. "_public_ok" lists the stores whose products may be
+    type; a product no rule matches keeps the store's vertical; the text "*" matches every product (a last rule). "_public_ok" lists the stores whose products may be
     mapped into a vertical the public searches although the store itself is registered elsewhere.
     """
     try:
@@ -103,7 +103,7 @@ def placed(key: str, home: str, category: str):
     """(vertical, type) of a product of store `key` by its category path; vertical None = leave the product out."""
     path = (category or "").lower()
     for rule in CATEGORY_MAP.get(key) or []:
-        if len(rule) >= 2 and rule[0] and rule[0].lower() in path:
+        if len(rule) >= 2 and rule[0] and (rule[0] == "*" or rule[0].lower() in path):
             target = rule[1]
             if target == "-":
                 return None, ""

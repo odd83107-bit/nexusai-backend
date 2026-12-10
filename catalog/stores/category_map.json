@@ -1,3 +1,104 @@
 {
-  "_public_ok": []
+ "_public_ok": [],
+ "_about": "store key -> ordered rules [text found in the store's category path, our vertical or '-' (leave out), type (optional)]; first match wins; no match keeps the store's vertical. See extras.placed(). The text '*' matches every product. Type only where the store's categories are a real path; a store that tags one product with many unrelated categories (babyplanet) gets verticals only.",
+ "babyplanet": [
+  [
+   "נעלים לתינוקות",
+   "baby",
+   "baby_shoes"
+  ],
+  [
+   "*",
+   "games"
+  ]
+ ],
+ "officeshop": [
+  [
+   "חלקי חילוף לכסאות",
+   "office",
+   "chair_part"
+  ],
+  [
+   "רגלי מתכת לשולחנות",
+   "office",
+   "table_legs"
+  ],
+  [
+   "אביזרים עבור ריהוט",
+   "office",
+   "furniture_accessory"
+  ],
+  [
+   "כסאות",
+   "office",
+   "office_chair"
+  ],
+  [
+   "שרפרפים",
+   "office",
+   "stool"
+  ],
+  [
+   "ספות וכורסאות",
+   "office",
+   "waiting_sofa"
+  ],
+  [
+   "שולחנ",
+   "office",
+   "desk"
+  ],
+  [
+   "שולחן",
+   "office",
+   "desk"
+  ],
+  [
+   "עמדות",
+   "office",
+   "workstation"
+  ],
+  [
+   "דלפקי קבלה",
+   "office",
+   "reception_desk"
+  ],
+  [
+   "ארונות",
+   "office",
+   "cabinet"
+  ],
+  [
+   "ארון",
+   "office",
+   "cabinet"
+  ],
+  [
+   "כונניות",
+   "office",
+   "bookcase"
+  ],
+  [
+   "מדפי",
+   "office",
+   "shelving"
+  ],
+  [
+   "תיקיות",
+   "office",
+   "filing_cabinet"
+  ]
+ ],
+ "michlol": [
+  [
+   "חוברות למידה",
+   "books",
+   "workbook"
+  ],
+  [
+   "בן ציון קון",
+   "books",
+   "workbook"
+  ]
+ ]
 }
