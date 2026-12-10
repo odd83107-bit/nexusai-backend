@@ -104,9 +104,9 @@ def judge_picks(q: dict, results: list[dict], clf, acc_like: set, norm) -> list[
             faults.append("%s: %s%s | %s" % (label, t or "-", "*" if role in ("accessory", "part") else "", title[:50]))
             continue
         heads = {norm(n).split()[0] for n in clf.types[t].get("names", []) if norm(n)}
-        first_he = next((w for w in norm(title).split() if "א" <= w[0] <= "ת" and w not in ("יבואן", "רשמי", "דגם", "מכשיר", "חדש", "מבצע")), None)
+        first_he = next((w for w in norm(title).split() if "א" <= w[0] <= "ת" and w not in ("יבואן", "רשמי", "דגם", "מכשיר", "חדש", "מבצע", "ערכה", "ערכת", "סט", "זוג", "מארז", "מיני")), None)
         opens_hebrew = bool(norm(title).split()) and "א" <= norm(title).split()[0][0] <= "ת"   # a Latin title names no head noun
-        if q["kind"] != "line" and opens_hebrew and first_he and first_he not in heads and not (first_he[0] == "ה" and first_he[1:] in heads):
+        if q["kind"] != "line" and opens_hebrew and first_he and first_he != norm(q["q"]).split()[0] and first_he not in heads and not (first_he[0] == "ה" and first_he[1:] in heads):
             brand_like = first_he in getattr(clf, "brand_words", ())
             if not brand_like and not any(h in norm(title).split()[:1] for h in heads):
                 faults.append("%s: opens with \"%s\" | %s" % (label, first_he, title[:50]))

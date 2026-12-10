@@ -1,0 +1,1091 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "music",
+ "name_he": "כלי נגינה",
+ "about": "משמעות ברירת מחדל של מילה כללית בתוך הקטגוריה. אותו מבנה כמו default_meanings.json (entries); הסוגים מוגדרים כאן כי ל-types.json אין עדיין סוגים לקטגוריה הזו.",
+ "basis": "shopping knowledge only: no discovery file and no crawled catalogue for this vertical yet",
+ "types": [
+  {
+   "id": "acoustic_guitar",
+   "name_he": "גיטרה אקוסטית",
+   "names": [
+    "גיטרה אקוסטית",
+    "גיטרה מיתרי פלדה"
+   ]
+  },
+  {
+   "id": "classical_guitar",
+   "name_he": "גיטרה קלאסית",
+   "names": [
+    "גיטרה קלאסית",
+    "גיטרה מיתרי ניילון"
+   ]
+  },
+  {
+   "id": "electric_guitar",
+   "name_he": "גיטרה חשמלית",
+   "names": [
+    "גיטרה חשמלית"
+   ]
+  },
+  {
+   "id": "bass_guitar",
+   "name_he": "גיטרה בס",
+   "names": [
+    "גיטרה בס",
+    "בס"
+   ]
+  },
+  {
+   "id": "ukulele",
+   "name_he": "יוקללה",
+   "names": [
+    "יוקללה",
+    "יוקולילי"
+   ]
+  },
+  {
+   "id": "digital_piano",
+   "name_he": "פסנתר חשמלי",
+   "names": [
+    "פסנתר חשמלי",
+    "פסנתר דיגיטלי",
+    "פסנתר"
+   ]
+  },
+  {
+   "id": "keyboard_instrument",
+   "name_he": "אורגן",
+   "names": [
+    "אורגן",
+    "אורגנית",
+    "קלידים",
+    "מקלדת מוזיקלית"
+   ]
+  },
+  {
+   "id": "acoustic_piano",
+   "name_he": "פסנתר אקוסטי",
+   "names": [
+    "פסנתר אקוסטי",
+    "פסנתר כנף",
+    "פסנתר עומד"
+   ]
+  },
+  {
+   "id": "synth",
+   "name_he": "סינתיסייזר",
+   "names": [
+    "סינתיסייזר",
+    "סינטי"
+   ]
+  },
+  {
+   "id": "midi_controller",
+   "name_he": "קונטרולר מידי",
+   "names": [
+    "קונטרולר מידי",
+    "מקלדת מידי",
+    "midi"
+   ]
+  },
+  {
+   "id": "drum_kit",
+   "name_he": "מערכת תופים",
+   "names": [
+    "מערכת תופים",
+    "תופים",
+    "סט תופים"
+   ]
+  },
+  {
+   "id": "electronic_drums",
+   "name_he": "תופים אלקטרוניים",
+   "names": [
+    "תופים אלקטרוניים",
+    "מערכת תופים אלקטרונית"
+   ]
+  },
+  {
+   "id": "percussion",
+   "name_he": "כלי הקשה",
+   "names": [
+    "כלי הקשה",
+    "דרבוקה",
+    "קחון",
+    "טמבורין",
+    "בונגוס",
+    "תוף"
+   ]
+  },
+  {
+   "id": "cymbals_sticks",
+   "name_he": "מצילות ומקלות",
+   "names": [
+    "מצילות ומקלות",
+    "מצילה",
+    "מקלות תופים"
+   ]
+  },
+  {
+   "id": "violin",
+   "name_he": "כינור",
+   "names": [
+    "כינור",
+    "ויולה"
+   ]
+  },
+  {
+   "id": "cello",
+   "name_he": "צ'לו",
+   "names": [
+    "צ'לו",
+    "קונטרבס"
+   ]
+  },
+  {
+   "id": "recorder",
+   "name_he": "חלילית",
+   "names": [
+    "חלילית"
+   ]
+  },
+  {
+   "id": "flute",
+   "name_he": "חליל צד",
+   "names": [
+    "חליל צד",
+    "חליל"
+   ]
+  },
+  {
+   "id": "clarinet_sax",
+   "name_he": "קלרינט וסקסופון",
+   "names": [
+    "קלרינט וסקסופון",
+    "סקסופון",
+    "קלרינט"
+   ]
+  },
+  {
+   "id": "brass",
+   "name_he": "כלי נשיפה ממתכת",
+   "names": [
+    "כלי נשיפה ממתכת",
+    "חצוצרה",
+    "טרומבון"
+   ]
+  },
+  {
+   "id": "harmonica",
+   "name_he": "מפוחית",
+   "names": [
+    "מפוחית"
+   ]
+  },
+  {
+   "id": "accordion",
+   "name_he": "אקורדיון",
+   "names": [
+    "אקורדיון"
+   ]
+  },
+  {
+   "id": "oriental",
+   "name_he": "עוד, בוזוקי וסאז",
+   "names": [
+    "עוד, בוזוקי וסאז",
+    "עוד",
+    "בוזוקי",
+    "סאז",
+    "מנדולינה"
+   ]
+  },
+  {
+   "id": "guitar_amp",
+   "name_he": "מגבר לגיטרה",
+   "names": [
+    "מגבר לגיטרה",
+    "מגבר גיטרה",
+    "מגבר בס"
+   ]
+  },
+  {
+   "id": "guitar_pedal",
+   "name_he": "פדל אפקט",
+   "names": [
+    "פדל אפקט",
+    "פדל",
+    "אפקט לגיטרה"
+   ]
+  },
+  {
+   "id": "strings",
+   "name_he": "מיתרים",
+   "names": [
+    "מיתרים",
+    "מיתרים לגיטרה",
+    "סט מיתרים"
+   ]
+  },
+  {
+   "id": "guitar_accessory",
+   "name_he": "אביזרי גיטרה",
+   "names": [
+    "אביזרי גיטרה",
+    "קאפו",
+    "מפרט",
+    "רצועה לגיטרה",
+    "טיונר",
+    "מכוון"
+   ]
+  },
+  {
+   "id": "instrument_case",
+   "name_he": "נרתיק לכלי נגינה",
+   "names": [
+    "נרתיק לכלי נגינה",
+    "נרתיק לגיטרה",
+    "קייס לגיטרה"
+   ]
+  },
+  {
+   "id": "stand",
+   "name_he": "מעמד",
+   "names": [
+    "מעמד",
+    "מעמד לגיטרה",
+    "מעמד תווים",
+    "מעמד למקלדת",
+    "סטנד"
+   ]
+  },
+  {
+   "id": "piano_bench",
+   "name_he": "כיסא לפסנתר",
+   "names": [
+    "כיסא לפסנתר",
+    "ספסל לפסנתר"
+   ]
+  },
+  {
+   "id": "metronome",
+   "name_he": "מטרונום",
+   "names": [
+    "מטרונום"
+   ]
+  },
+  {
+   "id": "studio_mic",
+   "name_he": "מיקרופון אולפני",
+   "names": [
+    "מיקרופון אולפני",
+    "מיקרופון קונדנסר",
+    "מיקרופון דינמי"
+   ]
+  },
+  {
+   "id": "audio_interface",
+   "name_he": "כרטיס קול",
+   "names": [
+    "כרטיס קול",
+    "ממשק אודיו"
+   ]
+  },
+  {
+   "id": "studio_monitor",
+   "name_he": "מוניטור אולפני",
+   "names": [
+    "מוניטור אולפני",
+    "מוניטורים",
+    "רמקול אולפני"
+   ]
+  },
+  {
+   "id": "audio_mixer",
+   "name_he": "מיקסר סאונד",
+   "names": [
+    "מיקסר סאונד",
+    "מיקסר אודיו",
+    "מיקסר דיגיטלי"
+   ]
+  },
+  {
+   "id": "dj",
+   "name_he": "ציוד די ג'יי",
+   "names": [
+    "ציוד די ג'יי",
+    "קונטרולר dj",
+    "קונסולת די ג'יי"
+   ]
+  },
+  {
+   "id": "pa_speaker",
+   "name_he": "רמקול מוגבר",
+   "names": [
+    "רמקול מוגבר",
+    "מערכת הגברה",
+    "בידורית"
+   ]
+  },
+  {
+   "id": "studio_headphones",
+   "name_he": "אוזניות אולפניות",
+   "names": [
+    "אוזניות אולפניות",
+    "אוזניות מוניטור",
+    "אוזניות סטודיו"
+   ]
+  },
+  {
+   "id": "instrument_cable",
+   "name_he": "כבל לכלי נגינה",
+   "names": [
+    "כבל לכלי נגינה",
+    "כבל גיטרה",
+    "כבל xlr",
+    "כבל pl"
+   ]
+  },
+  {
+   "id": "sheet_music",
+   "name_he": "ספרי תווים",
+   "names": [
+    "ספרי תווים",
+    "תווים",
+    "חוברת תווים"
+   ]
+  },
+  {
+   "id": "vinyl",
+   "name_he": "תקליט",
+   "names": [
+    "תקליט",
+    "תקליטים",
+    "ויניל"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "w_גיטרה",
+   "q": "גיטרה",
+   "aliases": [
+    "גיטרות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "acoustic_guitar",
+    "classical_guitar"
+   ],
+   "also_ok": [
+    "electric_guitar"
+   ],
+   "forbid_lead": [
+    "bass_guitar",
+    "ukulele",
+    "guitar_accessory",
+    "strings"
+   ],
+   "clarify": [
+    {
+     "phrase": "גיטרה חשמלית",
+     "words": [
+      "חשמלית"
+     ],
+     "expect": [
+      "electric_guitar"
+     ]
+    },
+    {
+     "phrase": "גיטרה בס",
+     "words": [
+      "בס"
+     ],
+     "expect": [
+      "bass_guitar"
+     ]
+    },
+    {
+     "phrase": "גיטרה קלאסית",
+     "words": [
+      "קלאסית",
+      "ניילון",
+      "למתחילים"
+     ],
+     "expect": [
+      "classical_guitar"
+     ]
+    },
+    {
+     "phrase": "גיטרה אקוסטית",
+     "words": [
+      "אקוסטית"
+     ],
+     "expect": [
+      "acoustic_guitar"
+     ]
+    }
+   ],
+   "reason": "גיטרה לבד = אקוסטית או קלאסית (הנמכרות ביותר למתחילים); חשמלית ובס רק עם המילה."
+  },
+  {
+   "id": "w_בס",
+   "q": "בס",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "bass_guitar"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_יוקללה",
+   "q": "יוקללה",
+   "aliases": [
+    "יוקולילי"
+   ],
+   "kind": "general",
+   "expect": [
+    "ukulele"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_פסנתר",
+   "q": "פסנתר",
+   "aliases": [
+    "פסנתרים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "digital_piano"
+   ],
+   "also_ok": [
+    "keyboard_instrument"
+   ],
+   "forbid_lead": [
+    "acoustic_piano",
+    "piano_bench"
+   ],
+   "clarify": [
+    {
+     "phrase": "פסנתר כנף",
+     "words": [
+      "כנף",
+      "אקוסטי",
+      "עומד"
+     ],
+     "expect": [
+      "acoustic_piano"
+     ]
+    }
+   ],
+   "reason": "רוב הקונים מחפשים פסנתר חשמלי."
+  },
+  {
+   "id": "w_אורגן",
+   "q": "אורגן",
+   "aliases": [
+    "אורגנית",
+    "קלידים",
+    "קלידן"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "keyboard_instrument"
+   ],
+   "also_ok": [
+    "digital_piano",
+    "synth"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מקלדת",
+   "q": "מקלדת",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "keyboard_instrument"
+   ],
+   "also_ok": [
+    "midi_controller"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בחנות מוזיקה מקלדת = קלידים."
+  },
+  {
+   "id": "w_סינתיסייזר",
+   "q": "סינתיסייזר",
+   "aliases": [
+    "סינטי"
+   ],
+   "kind": "general",
+   "expect": [
+    "synth"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_תופים",
+   "q": "תופים",
+   "aliases": [
+    "מערכת תופים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "drum_kit",
+    "electronic_drums"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "cymbals_sticks",
+    "percussion"
+   ],
+   "clarify": [
+    {
+     "phrase": "תופים אלקטרוניים",
+     "words": [
+      "אלקטרוניים",
+      "אלקטרונית"
+     ],
+     "expect": [
+      "electronic_drums"
+     ]
+    }
+   ],
+   "reason": "מערכת תופים."
+  },
+  {
+   "id": "w_תוף",
+   "q": "תוף",
+   "aliases": [
+    "דרבוקה",
+    "קחון"
+   ],
+   "kind": "general",
+   "expect": [
+    "percussion"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מצילה",
+   "q": "מצילה",
+   "aliases": [
+    "מקלות"
+   ],
+   "kind": "general",
+   "expect": [
+    "cymbals_sticks"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_כינור",
+   "q": "כינור",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "violin"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_צלו",
+   "q": "צ'לו",
+   "aliases": [
+    "צלו"
+   ],
+   "kind": "general",
+   "expect": [
+    "cello"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_חליל",
+   "q": "חליל",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "recorder",
+    "flute"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "חליל צד",
+     "words": [
+      "צד"
+     ],
+     "expect": [
+      "flute"
+     ]
+    }
+   ],
+   "reason": "חליל = חלילית (בתי ספר) או חליל צד."
+  },
+  {
+   "id": "w_חלילית",
+   "q": "חלילית",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "recorder"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_סקסופון",
+   "q": "סקסופון",
+   "aliases": [
+    "קלרינט"
+   ],
+   "kind": "general",
+   "expect": [
+    "clarinet_sax"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_חצוצרה",
+   "q": "חצוצרה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "brass"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מפוחית",
+   "q": "מפוחית",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "harmonica"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_אקורדיון",
+   "q": "אקורדיון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "accordion"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_עוד",
+   "q": "עוד",
+   "aliases": [
+    "בוזוקי"
+   ],
+   "kind": "general",
+   "expect": [
+    "oriental"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מגבר",
+   "q": "מגבר",
+   "aliases": [
+    "מגברים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "guitar_amp"
+   ],
+   "also_ok": [
+    "pa_speaker"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_פדל",
+   "q": "פדל",
+   "aliases": [
+    "פדלים",
+    "אפקט"
+   ],
+   "kind": "general",
+   "expect": [
+    "guitar_pedal"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מיתרים",
+   "q": "מיתרים",
+   "aliases": [
+    "מיתר"
+   ],
+   "kind": "general",
+   "expect": [
+    "strings"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_קאפו",
+   "q": "קאפו",
+   "aliases": [
+    "מפרט",
+    "טיונר",
+    "מכוון"
+   ],
+   "kind": "general",
+   "expect": [
+    "guitar_accessory"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_נרתיק",
+   "q": "נרתיק",
+   "aliases": [
+    "קייס",
+    "תיק"
+   ],
+   "kind": "general",
+   "expect": [
+    "instrument_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_אוזניות",
+   "q": "אוזניות",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "studio_headphones"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_קריוקי",
+   "q": "קריוקי",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "pa_speaker"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מעמד",
+   "q": "מעמד",
+   "aliases": [
+    "סטנד"
+   ],
+   "kind": "general",
+   "expect": [
+    "stand"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מטרונום",
+   "q": "מטרונום",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "metronome"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מיקרופון",
+   "q": "מיקרופון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "studio_mic"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_כרטיס_קול",
+   "q": "כרטיס קול",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "audio_interface"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מוניטור",
+   "q": "מוניטור",
+   "aliases": [
+    "מוניטורים"
+   ],
+   "kind": "general",
+   "expect": [
+    "studio_monitor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מיקסר",
+   "q": "מיקסר",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "audio_mixer"
+   ],
+   "also_ok": [
+    "dj"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_קונטרולר",
+   "q": "קונטרולר",
+   "aliases": [
+    "בקר"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "midi_controller",
+    "dj"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_רמקול",
+   "q": "רמקול",
+   "aliases": [
+    "הגברה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "pa_speaker"
+   ],
+   "also_ok": [
+    "studio_monitor"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_כבל",
+   "q": "כבל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "instrument_cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_תווים",
+   "q": "תווים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "sheet_music"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_תקליט",
+   "q": "תקליט",
+   "aliases": [
+    "תקליטים",
+    "ויניל"
+   ],
+   "kind": "general",
+   "expect": [
+    "vinyl"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_כלי_נגינה",
+   "q": "כלי נגינה",
+   "aliases": [],
+   "kind": "no_default",
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "אין משמעות אחת — להציג לפי סוג."
+  }
+ ],
+ "simple_names": {
+  "גיטרה אקוסטית": "acoustic_guitar",
+  "גיטרה מיתרי פלדה": "acoustic_guitar",
+  "גיטרה קלאסית": "classical_guitar",
+  "גיטרה מיתרי ניילון": "classical_guitar",
+  "גיטרה חשמלית": "electric_guitar",
+  "גיטרה בס": "bass_guitar",
+  "פסנתר חשמלי": "digital_piano",
+  "פסנתר דיגיטלי": "digital_piano",
+  "מקלדת מוזיקלית": "keyboard_instrument",
+  "פסנתר אקוסטי": "acoustic_piano",
+  "פסנתר כנף": "acoustic_piano",
+  "פסנתר עומד": "acoustic_piano",
+  "קונטרולר מידי": "midi_controller",
+  "מקלדת מידי": "midi_controller",
+  "midi": "midi_controller",
+  "סט תופים": "drum_kit",
+  "תופים אלקטרוניים": "electronic_drums",
+  "מערכת תופים אלקטרונית": "electronic_drums",
+  "כלי הקשה": "percussion",
+  "טמבורין": "percussion",
+  "בונגוס": "percussion",
+  "מצילות ומקלות": "cymbals_sticks",
+  "מקלות תופים": "cymbals_sticks",
+  "ויולה": "violin",
+  "קונטרבס": "cello",
+  "חליל צד": "flute",
+  "קלרינט וסקסופון": "clarinet_sax",
+  "כלי נשיפה ממתכת": "brass",
+  "טרומבון": "brass",
+  "עוד בוזוקי וסאז": "oriental",
+  "סאז": "oriental",
+  "מנדולינה": "oriental",
+  "מגבר לגיטרה": "guitar_amp",
+  "מגבר גיטרה": "guitar_amp",
+  "מגבר בס": "guitar_amp",
+  "פדל אפקט": "guitar_pedal",
+  "אפקט לגיטרה": "guitar_pedal",
+  "מיתרים לגיטרה": "strings",
+  "סט מיתרים": "strings",
+  "אביזרי גיטרה": "guitar_accessory",
+  "רצועה לגיטרה": "guitar_accessory",
+  "נרתיק לכלי נגינה": "instrument_case",
+  "נרתיק לגיטרה": "instrument_case",
+  "קייס לגיטרה": "instrument_case",
+  "מעמד לגיטרה": "stand",
+  "מעמד תווים": "stand",
+  "מעמד למקלדת": "stand",
+  "כיסא לפסנתר": "piano_bench",
+  "ספסל לפסנתר": "piano_bench",
+  "מיקרופון אולפני": "studio_mic",
+  "מיקרופון קונדנסר": "studio_mic",
+  "מיקרופון דינמי": "studio_mic",
+  "ממשק אודיו": "audio_interface",
+  "מוניטור אולפני": "studio_monitor",
+  "רמקול אולפני": "studio_monitor",
+  "מיקסר סאונד": "audio_mixer",
+  "מיקסר אודיו": "audio_mixer",
+  "מיקסר דיגיטלי": "audio_mixer",
+  "ציוד די גיי": "dj",
+  "קונטרולר dj": "dj",
+  "קונסולת די גיי": "dj",
+  "רמקול מוגבר": "pa_speaker",
+  "מערכת הגברה": "pa_speaker",
+  "בידורית": "pa_speaker",
+  "אוזניות אולפניות": "studio_headphones",
+  "אוזניות מוניטור": "studio_headphones",
+  "אוזניות סטודיו": "studio_headphones",
+  "כבל לכלי נגינה": "instrument_cable",
+  "כבל גיטרה": "instrument_cable",
+  "כבל xlr": "instrument_cable",
+  "כבל pl": "instrument_cable",
+  "ספרי תווים": "sheet_music",
+  "חוברת תווים": "sheet_music"
+ }
+}

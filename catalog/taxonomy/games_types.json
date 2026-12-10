@@ -1,0 +1,1138 @@
+{
+ "version": "2026-12-10",
+ "vertical": "games",
+ "note": "Families -> types for toys, games and collectibles. keywords are matched on title + store category (Hebrew and English, lowercase). First matching type wins inside a family; 'not' excludes. Built from the titles of 52 stores in catalog/stores/discovered-games.json.",
+ "families": [
+  {
+   "id": "video_games",
+   "he": "משחקי וידאו",
+   "identity": [
+    "title_normalised",
+    "platform",
+    "edition"
+   ],
+   "types": [
+    {
+     "id": "game_physical",
+     "he": "משחק בקופסה",
+     "keywords": [
+      "ps5",
+      "ps4",
+      "ps3",
+      "xbox",
+      "switch",
+      "nintendo",
+      "פלייסטיישן",
+      "אקסבוקס",
+      "סוויץ",
+      "משחק ל"
+     ],
+     "not": [
+      "בקר",
+      "שלט",
+      "אוזניות",
+      "כיסא",
+      "כבל",
+      "מטען",
+      "מגן",
+      "נרתיק"
+     ]
+    },
+    {
+     "id": "game_digital_code",
+     "he": "קוד דיגיטלי",
+     "keywords": [
+      "קוד דיגיטלי",
+      "digital code",
+      "להורדה",
+      "eshop",
+      "psn"
+     ]
+    },
+    {
+     "id": "dlc",
+     "he": "הרחבה / DLC",
+     "keywords": [
+      "dlc",
+      "season pass",
+      "expansion pass",
+      "חבילת הרחבה"
+     ]
+    },
+    {
+     "id": "gift_card",
+     "he": "כרטיס מתנה / מנוי",
+     "keywords": [
+      "gift card",
+      "כרטיס מתנה",
+      "ps plus",
+      "game pass",
+      "nintendo online",
+      "מנוי"
+     ]
+    },
+    {
+     "id": "console",
+     "he": "קונסולה",
+     "keywords": [
+      "קונסולה",
+      "console"
+     ],
+     "note": "belongs to electronics/gaming; listed so bundles are recognised"
+    }
+   ]
+  },
+  {
+   "id": "board_games",
+   "he": "משחקי קופסא ולוח",
+   "identity": [
+    "barcode",
+    "brand+item_number",
+    "title_normalised+edition+language"
+   ],
+   "types": [
+    {
+     "id": "strategy",
+     "he": "אסטרטגיה",
+     "keywords": [
+      "אסטרטגיה",
+      "קטאן",
+      "catan",
+      "קרקסון",
+      "carcassonne",
+      "ticket to ride",
+      "טליסמן",
+      "azul",
+      "אזול",
+      "ספלנדור"
+     ]
+    },
+    {
+     "id": "party",
+     "he": "חברה ומסיבה",
+     "keywords": [
+      "משחק חברה",
+      "מסיבות",
+      "party",
+      "אנומיה",
+      "טאבו",
+      "דיקסיט",
+      "codenames",
+      "שם קוד",
+      "חתולים מתפוצצים"
+     ]
+    },
+    {
+     "id": "family_classic",
+     "he": "קלאסי משפחתי",
+     "keywords": [
+      "מונופול",
+      "monopoly",
+      "רמיקוב",
+      "rummikub",
+      "סולמות וחבלים",
+      "ארבע בשורה",
+      "4 בשורה",
+      "דומינו",
+      "שש בש",
+      "שחמט",
+      "דמקה",
+      "טריוויה",
+      "בינגו",
+      "לוטו"
+     ]
+    },
+    {
+     "id": "thinking_logic",
+     "he": "חשיבה והיגיון",
+     "keywords": [
+      "משחק חשיבה",
+      "היגיון",
+      "iq",
+      "שעת שיא",
+      "rush hour",
+      "smartgames",
+      "מבוך",
+      "חידה"
+     ]
+    },
+    {
+     "id": "kids",
+     "he": "משחקי קופסא לילדים",
+     "keywords": [
+      "משחק זיכרון",
+      "זיכרון",
+      "ג'וניור",
+      "junior",
+      "לגיל הרך"
+     ]
+    },
+    {
+     "id": "card_game",
+     "he": "משחק קלפים",
+     "keywords": [
+      "משחק קלפים",
+      "רביעיות",
+      "uno",
+      "אונו",
+      "טאקי",
+      "חפיסת קלפים"
+     ]
+    },
+    {
+     "id": "expansion",
+     "he": "הרחבה",
+     "keywords": [
+      "הרחבה",
+      "הרחבת",
+      "expansion"
+     ],
+     "note": "never equal to the base game"
+    },
+    {
+     "id": "rpg",
+     "he": "משחקי תפקידים",
+     "keywords": [
+      "מבוכים ודרקונים",
+      "dungeons",
+      "d&d",
+      "rpg",
+      "pathfinder"
+     ]
+    },
+    {
+     "id": "therapy_educational",
+     "he": "טיפולי / לימודי",
+     "keywords": [
+      "cbt",
+      "טיפולי",
+      "לימוד",
+      "חשבון",
+      "אותיות"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "puzzles",
+   "he": "פאזלים",
+   "identity": [
+    "barcode",
+    "brand+item_number",
+    "brand+pieces+title"
+   ],
+   "types": [
+    {
+     "id": "jigsaw",
+     "he": "פאזל",
+     "keywords": [
+      "פאזל",
+      "puzzle",
+      "jigsaw"
+     ],
+     "required_attrs": [
+      "pieces"
+     ]
+    },
+    {
+     "id": "puzzle_3d",
+     "he": "פאזל תלת-ממד",
+     "keywords": [
+      "תלת מימד",
+      "תלת-ממד",
+      "תלת־ממד",
+      "3d",
+      "cartonic",
+      "cubicfun",
+      "wrebbit"
+     ]
+    },
+    {
+     "id": "floor_kids",
+     "he": "פאזל רצפה / ילדים",
+     "keywords": [
+      "פאזל רצפה",
+      "פאזל עץ",
+      "מקסי",
+      "maxi",
+      "2x12",
+      "2x24",
+      "הפאזל הראשון"
+     ]
+    },
+    {
+     "id": "twisty",
+     "he": "קוביה הונגרית וחידות",
+     "keywords": [
+      "קוביה הונגרית",
+      "rubik",
+      "gan",
+      "moyu",
+      "speed cube"
+     ]
+    },
+    {
+     "id": "accessory",
+     "he": "אביזרי פאזל",
+     "keywords": [
+      "דבק לפאזל",
+      "מסגרת לפאזל",
+      "משטח לפאזל",
+      "גלילה"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "he": "הרכבה ובנייה",
+   "identity": [
+    "brand+set_number",
+    "barcode"
+   ],
+   "types": [
+    {
+     "id": "lego",
+     "he": "לגו",
+     "keywords": [
+      "לגו",
+      "lego",
+      "duplo",
+      "דופלו"
+     ],
+     "required_attrs": [
+      "set_number"
+     ]
+    },
+    {
+     "id": "playmobil",
+     "he": "פליימוביל",
+     "keywords": [
+      "פליימוביל",
+      "playmobil"
+     ],
+     "required_attrs": [
+      "set_number"
+     ]
+    },
+    {
+     "id": "magnetic",
+     "he": "מגנטים",
+     "keywords": [
+      "מגנטים",
+      "magformers",
+      "magna",
+      "smartmax",
+      "סמארטמקס",
+      "geomag"
+     ]
+    },
+    {
+     "id": "compatible_bricks",
+     "he": "קוביות תואמות",
+     "keywords": [
+      "קוביות בנייה",
+      "engino",
+      "k'nex",
+      "knex",
+      "cobi",
+      "mega bloks",
+      "sluban",
+      "קליקס",
+      "clics"
+     ]
+    },
+    {
+     "id": "marble_run",
+     "he": "מסלולי גולות",
+     "keywords": [
+      "gravitrax",
+      "מסלול גולות",
+      "quercetti",
+      "skyrail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toys",
+   "he": "צעצועים",
+   "identity": [
+    "barcode",
+    "brand+item_number",
+    "brand+title"
+   ],
+   "types": [
+    {
+     "id": "dolls",
+     "he": "בובות",
+     "keywords": [
+      "בובה",
+      "בובת",
+      "בובות",
+      "barbie",
+      "ברבי",
+      "lol",
+      "baby born",
+      "rainbow high",
+      "בית בובות"
+     ],
+     "not": [
+      "פופ",
+      "funko"
+     ]
+    },
+    {
+     "id": "action_figures",
+     "he": "דמויות",
+     "keywords": [
+      "דמות",
+      "דמויות",
+      "figure",
+      "גיבורי על",
+      "מארוול",
+      "dragon ball",
+      "minix"
+     ]
+    },
+    {
+     "id": "vehicles",
+     "he": "כלי רכב",
+     "keywords": [
+      "מכונית",
+      "משאית",
+      "טרקטור",
+      "hot wheels",
+      "הוט ווילס",
+      "bruder",
+      "ברודר",
+      "מסלול מרוץ",
+      "רכבת"
+     ],
+     "not": [
+      "שלט"
+     ]
+    },
+    {
+     "id": "rc",
+     "he": "שלט רחוק",
+     "keywords": [
+      "על שלט",
+      "שלט רחוק",
+      "rc",
+      "רחפן",
+      "מסוק על שלט"
+     ]
+    },
+    {
+     "id": "plush",
+     "he": "בובות פרווה",
+     "keywords": [
+      "פרווה",
+      "בובה רכה",
+      "רכה",
+      "plush",
+      "squishmallow",
+      "ty "
+     ]
+    },
+    {
+     "id": "baby_toddler",
+     "he": "תינוקות ופעוטות",
+     "keywords": [
+      "תינוק",
+      "פעוט",
+      "הליכון",
+      "רעשן",
+      "משטח פעילות",
+      "מובייל",
+      "נשכן"
+     ]
+    },
+    {
+     "id": "pretend_play",
+     "he": "משחקי דמיון",
+     "keywords": [
+      "מטבח",
+      "ערכת רופא",
+      "כלי עבודה",
+      "קופה רושמת",
+      "תחפושת",
+      "איפור"
+     ]
+    },
+    {
+     "id": "arts_crafts",
+     "he": "יצירה",
+     "keywords": [
+      "יצירה",
+      "פלסטלינה",
+      "בצק",
+      "play-doh",
+      "חרוזים",
+      "צביעה",
+      "רקמה",
+      "סליים",
+      "slime"
+     ]
+    },
+    {
+     "id": "science_stem",
+     "he": "מדע ורובוטיקה",
+     "keywords": [
+      "מדע",
+      "ערכת מדע",
+      "רובוט",
+      "4m",
+      "מיקרוסקופ",
+      "טלסקופ",
+      "סולארי"
+     ]
+    },
+    {
+     "id": "wooden_montessori",
+     "he": "עץ ומונטסורי",
+     "keywords": [
+      "מונטסורי",
+      "צעצוע עץ",
+      "מעץ"
+     ]
+    },
+    {
+     "id": "fidget_squishy",
+     "he": "סקווישי ופידג'ט",
+     "keywords": [
+      "סקווישי",
+      "squishy",
+      "פידג'ט",
+      "פופ איט",
+      "ספינר",
+      "דאמפלינג"
+     ]
+    },
+    {
+     "id": "musical",
+     "he": "כלי נגינה לילדים",
+     "keywords": [
+      "אורגן",
+      "קסילופון",
+      "תוף",
+      "גיטרה לילדים"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outdoor",
+   "he": "משחקי חוץ ורכיבה",
+   "identity": [
+    "barcode",
+    "brand+model"
+   ],
+   "types": [
+    {
+     "id": "ride_on",
+     "he": "בימבות ורכבים",
+     "keywords": [
+      "בימבה",
+      "ממונע",
+      "טרקטורון",
+      "אופני איזון",
+      "תלת אופן",
+      "ג'יפ"
+     ]
+    },
+    {
+     "id": "scooter",
+     "he": "קורקינטים",
+     "keywords": [
+      "קורקינט",
+      "scooter"
+     ]
+    },
+    {
+     "id": "playground",
+     "he": "מתקני חצר",
+     "keywords": [
+      "מגלשה",
+      "נדנדה",
+      "טרמפולינה",
+      "מתקן",
+      "בית ילדים",
+      "ארגז חול"
+     ]
+    },
+    {
+     "id": "water_pool",
+     "he": "מים ובריכה",
+     "keywords": [
+      "בריכה",
+      "מתנפח",
+      "רובה מים",
+      "intex",
+      "bestway"
+     ]
+    },
+    {
+     "id": "sports_toys",
+     "he": "ספורט",
+     "keywords": [
+      "כדור",
+      "סל",
+      "שער",
+      "מחבט",
+      "קליעה למטרה",
+      "nerf",
+      "נרף",
+      "עפיפון"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collectibles",
+   "he": "אספנות",
+   "identity": [
+    "brand+item_number",
+    "title"
+   ],
+   "types": [
+    {
+     "id": "funko_pop",
+     "he": "בובות פופ",
+     "keywords": [
+      "funko",
+      "pop!",
+      "בובת פופ",
+      "פופ"
+     ],
+     "required_attrs": [
+      "funko_number"
+     ],
+     "note": "store SKU FUN+item no. (PopStop) is the item number; #NNN in the title is the box number - both useful, not equal"
+    },
+    {
+     "id": "anime_figure",
+     "he": "פיגרים",
+     "keywords": [
+      "פיגר",
+      "figure",
+      "banpresto",
+      "nendoroid",
+      "figuarts"
+     ]
+    },
+    {
+     "id": "blind_box",
+     "he": "קופסאות הפתעה",
+     "keywords": [
+      "מיסטרי",
+      "mystery",
+      "blind box",
+      "הפתעה",
+      "labubu",
+      "pop mart"
+     ]
+    },
+    {
+     "id": "merch",
+     "he": "מרצ'נדייז",
+     "keywords": [
+      "ספל",
+      "פוסטר",
+      "מחזיק מפתחות",
+      "כרית"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trading_cards",
+   "he": "קלפי אספנות",
+   "identity": [
+    "game",
+    "set",
+    "product_form",
+    "language"
+   ],
+   "types": [
+    {
+     "id": "booster_pack",
+     "he": "חבילת בוסטר",
+     "keywords": [
+      "booster pack",
+      "בוסטר",
+      "חבילת קלפים",
+      "sleeved booster"
+     ]
+    },
+    {
+     "id": "booster_box",
+     "he": "בוסטר בוקס / דיספליי",
+     "keywords": [
+      "booster box",
+      "booster display",
+      "בוסטר בוקס",
+      "display"
+     ]
+    },
+    {
+     "id": "booster_bundle",
+     "he": "בוסטר באנדל",
+     "keywords": [
+      "booster bundle",
+      "באנדל"
+     ]
+    },
+    {
+     "id": "etb",
+     "he": "Elite Trainer Box",
+     "keywords": [
+      "elite trainer box",
+      "etb",
+      "אליט טריינר"
+     ]
+    },
+    {
+     "id": "collection_box",
+     "he": "מארזים וטינים",
+     "keywords": [
+      "premium collection",
+      "collection",
+      "tin",
+      "טין",
+      "מארז",
+      "blister",
+      "בליסטר",
+      "collector chest"
+     ]
+    },
+    {
+     "id": "deck",
+     "he": "חפיסות מוכנות",
+     "keywords": [
+      "deck",
+      "חפיסה",
+      "starter",
+      "commander"
+     ]
+    },
+    {
+     "id": "single",
+     "he": "קלף בודד",
+     "keywords": [
+      "/"
+     ],
+     "pattern": "\\b\\d{1,3}/\\d{2,3}\\b",
+     "note": "card number NNN/NNN in the title"
+    },
+    {
+     "id": "graded",
+     "he": "קלף מדורג",
+     "keywords": [
+      "psa",
+      "cgc",
+      "bgs",
+      "מדורג"
+     ]
+    },
+    {
+     "id": "accessory",
+     "he": "אביזרי קלפים",
+     "keywords": [
+      "sleeves",
+      "שרוולים",
+      "אלבום",
+      "binder",
+      "אוגדן",
+      "toploader",
+      "deck box",
+      "gamegenic",
+      "ultra pro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hobby",
+   "he": "הובי ודגמים",
+   "identity": [
+    "brand+item_number",
+    "barcode"
+   ],
+   "types": [
+    {
+     "id": "plastic_kit",
+     "he": "דגמים להרכבה",
+     "keywords": [
+      "tamiya",
+      "revell",
+      "italeri",
+      "airfix",
+      "דגם להרכבה",
+      "להרכבה"
+     ],
+     "required_attrs": [
+      "scale"
+     ]
+    },
+    {
+     "id": "paints_tools",
+     "he": "צבעים וכלים",
+     "keywords": [
+      "vallejo",
+      "צבע",
+      "מכחול",
+      "דבק",
+      "פריימר",
+      "airbrush",
+      "atom"
+     ]
+    },
+    {
+     "id": "rc_hobby",
+     "he": "שלט רחוק מקצועי",
+     "keywords": [
+      "traxxas",
+      "טיסן",
+      "טיסנים",
+      "arrma",
+      "e-flite",
+      "blade",
+      "brushless",
+      "lipo"
+     ]
+    },
+    {
+     "id": "diecast",
+     "he": "דגמי מתכת",
+     "keywords": [
+      "דגם מכונית",
+      "1:18",
+      "1:24",
+      "1:43",
+      "1:64",
+      "diecast",
+      "bburago",
+      "maisto",
+      "welly"
+     ]
+    },
+    {
+     "id": "gunpla_minis",
+     "he": "גנדם ומיניאטורות",
+     "keywords": [
+      "gundam",
+      "gunpla",
+      "warhammer",
+      "citadel",
+      "מיניאטורות"
+     ]
+    },
+    {
+     "id": "spare_parts",
+     "he": "חלקי חילוף",
+     "keywords": [
+      "חלקי חילוף",
+      "חלק חילוף",
+      "spare"
+     ],
+     "note": "exclude from product comparison"
+    }
+   ]
+  }
+ ],
+ "attributes": {
+  "brand": {
+   "he": "מותג",
+   "source": "store vendor/brand field, else first known brand found in title",
+   "known": [
+    "LEGO|לגו",
+    "Playmobil|פליימוביל",
+    "Ravensburger|רייבנסבורגר",
+    "Clementoni|קלמנטוני",
+    "Trefl|טרפל",
+    "Educa",
+    "Hasbro|הסברו",
+    "Mattel|מאטל",
+    "Barbie|ברבי",
+    "Hot Wheels|הוט ווילס",
+    "Bruder|ברודר",
+    "FoxMind|פוקסמיינד",
+    "Kodkod|קודקוד",
+    "הקוביה|Hakubia",
+    "Isratoys|ישראטויס",
+    "Funko",
+    "Pokémon|פוקימון",
+    "Tamiya|טמיה",
+    "Revell",
+    "4M",
+    "Spin Master",
+    "SmartMax|סמארטמקס",
+    "Quercetti",
+    "Silverlit",
+    "Nikko",
+    "Intex",
+    "Vallejo",
+    "Traxxas",
+    "Haba",
+    "Melissa & Doug|מליסה ודאג",
+    "Fisher-Price|פישר פרייס",
+    "Play-Doh|פליי דו",
+    "Nerf|נרף",
+    "Gravitrax"
+   ]
+  },
+  "set_number": {
+   "he": "מספר סט / מק\"ט יצרן",
+   "rules": [
+    {
+     "brand": "LEGO",
+     "pattern": "\\b(\\d{5})\\b",
+     "note": "5 digits (4 for old sets); never a year 2020-2029 or a piece count next to 'חלקים'. Store SKU forms: toysrus '200-NNNNN', amigo '600NNNNN', brickland / legoisrael 'NNNNN', animemarket 'LEGO-NNNNN'"
+    },
+    {
+     "brand": "Playmobil",
+     "pattern": "\\bP?(\\d{4,5})\\b",
+     "note": "SKU 'P71792' at playmobil.co.il and amigo"
+    },
+    {
+     "brand": "Clementoni",
+     "pattern": "\\b(\\d{5})\\b",
+     "note": "EAN 80051252NNNNc -> item NNNNN = EAN digits 8-12; puzzleworld SKU 'CLNNNNN'"
+    },
+    {
+     "brand": "Tamiya",
+     "pattern": "\\b(\\d{5})\\b",
+     "note": "kitos SKU 'TAMIYA 60792'"
+    },
+    {
+     "brand": "Funko",
+     "pattern": "#(\\d{2,4})\\b",
+     "field": "funko_number"
+    },
+    {
+     "brand": "Bruder",
+     "pattern": "\\b0?(\\d{4})\\b",
+     "note": "amigo SKU '530-NNNN'"
+    },
+    {
+     "brand": "FoxMind",
+     "note": "amigo SKU = last 4 digits of the EAN"
+    }
+   ]
+  },
+  "barcode": {
+   "he": "ברקוד",
+   "rules": [
+    "strip leading zeros before comparing (UPC-12 vs EAN-13)",
+    "take any 12-13 digit run with a valid check digit out of a longer SKU ('778988113912BET2', '4006592095895 (13-679)', '37-019 (4062013240152)', 'BB-7290112005465')",
+    "isratoys: SKU 'NNNN-TTTTTTT' -> EAN = ('729010' if T starts with 6 else '729011') + TTTTTTT, keep only if the check digit is valid",
+    "ignore in-store codes: 13 digits starting 16, 17 or 20 at toysrus",
+    "Shopify: barcode only on the product page (\"barcode\" in page JSON, gtin12/gtin13/mpn in JSON-LD)"
+   ]
+  },
+  "age_range": {
+   "he": "גיל",
+   "patterns": [
+    "גיל(?:אי)?\\s*(\\d{1,2})\\s*(?:\\+|ומעלה)",
+    "(\\d{1,2})\\s*\\+",
+    "(\\d{1,2})\\s*-\\s*(\\d{1,2})\\s*(?:שנים|חודשים)",
+    "לבני\\s*(\\d{1,2})\\+?"
+   ],
+   "unit_note": "months when followed by 'חודשים' / 'm'; store categories like '8-12', 'ילדים 4-5', '0-18 חודשים' are also a source",
+   "buckets": [
+    "0-1",
+    "1-3",
+    "3-5",
+    "5-8",
+    "8-12",
+    "12+",
+    "18+"
+   ]
+  },
+  "players": {
+   "he": "מספר שחקנים",
+   "patterns": [
+    "(\\d)\\s*-\\s*(\\d{1,2})\\s*(?:שחקנים|משתתפים|players)",
+    "ל?(\\d)\\s*שחקנים",
+    "ליחיד|לזוג|זוגי"
+   ],
+   "note": "rarely in titles; mostly in descriptions"
+  },
+  "pieces": {
+   "he": "מספר חלקים",
+   "patterns": [
+    "(\\d{2,5})\\s*(?:חלקים|חל'|חלק'|חלק\\b|pcs|pieces)",
+    "(\\d)\\s*[xX×]\\s*(\\d{2,4})"
+   ],
+   "note": "'2X24' = two puzzles of 24; part of puzzle identity; never a set number"
+  },
+  "language": {
+   "he": "שפה",
+   "values": {
+    "he": [
+     "עברית",
+     "בעברית",
+     "מהדורה עברית"
+    ],
+    "en": [
+     "אנגלית",
+     "באנגלית",
+     "english",
+     "חוקים באנגלית"
+    ],
+    "ja": [
+     "יפני",
+     "יפנית",
+     "japanese",
+     "(jp)"
+    ],
+    "zh": [
+     "סיני",
+     "chinese"
+    ],
+    "it": [
+     "איטלקית"
+    ],
+    "ko": [
+     "קוריאני"
+    ]
+   },
+   "default": {
+    "board_games": "he unless stated",
+    "trading_cards": "en unless stated",
+    "video_games": "not tracked"
+   }
+  },
+  "licence": {
+   "he": "רישיון / דמות",
+   "values": [
+    "פוקימון|pokemon",
+    "וואן פיס|one piece",
+    "דרגון בול|dragon ball",
+    "מפרץ ההרפתקאות|paw patrol",
+    "בית הבובות של גבי|gabby",
+    "בלואי|bluey",
+    "פרוזן|frozen",
+    "דיסני|disney",
+    "מארוול|marvel",
+    "ספיידרמן|spider-man",
+    "באטמן|batman",
+    "הארי פוטר|harry potter",
+    "מלחמת הכוכבים|star wars",
+    "מיינקראפט|minecraft",
+    "סופר מריו|super mario",
+    "סוניק|sonic",
+    "סטיץ'|stitch",
+    "ברבי|barbie",
+    "הלו קיטי|hello kitty",
+    "פארק היורה|jurassic",
+    "נינג'גו|ninjago",
+    "פורטנייט|fortnite",
+    "kpop|קייפופ"
+   ],
+   "note": "a licence is never an identity by itself: LEGO Gabby 10788 vs Gabby stickers"
+  },
+  "platform": {
+   "he": "פלטפורמה",
+   "values": {
+    "ps5": [
+     "ps5",
+     "playstation 5",
+     "פלייסטיישן 5"
+    ],
+    "ps4": [
+     "ps4",
+     "playstation 4",
+     "פלייסטיישן 4"
+    ],
+    "ps3": [
+     "ps3",
+     "playstation 3"
+    ],
+    "xbox_series": [
+     "xbox series",
+     "series x",
+     "סרייס איקס",
+     "xsx"
+    ],
+    "xbox_one": [
+     "xbox one"
+    ],
+    "switch2": [
+     "switch 2",
+     "סוויץ 2",
+     "סוויץ' 2"
+    ],
+    "switch": [
+     "switch",
+     "סוויץ"
+    ],
+    "pc": [
+     "pc",
+     "מחשב",
+     "steam"
+    ]
+   },
+   "order": "test switch2 before switch, xbox_series before xbox_one"
+  },
+  "edition": {
+   "he": "מהדורה",
+   "values": [
+    "standard",
+    "deluxe",
+    "ultimate",
+    "gold",
+    "collector",
+    "game of the year|goty",
+    "complete",
+    "definitive",
+    "remastered",
+    "steelbook",
+    "day one",
+    "harmony edition"
+   ],
+   "note": "different edition = different product; 'ג'וניור', 'מיני', 'מסע', 'דלוקס', 'מהדורה חמישית' for board games"
+  },
+  "condition": {
+   "he": "מצב",
+   "values": {
+    "used": [
+     "יד שניה",
+     "יד שנייה",
+     "משומש",
+     "used"
+    ],
+    "damaged_box": [
+     "עודפים",
+     "אריזה פגומה",
+     "outlet"
+    ],
+    "preorder": [
+     "הזמנה מוקדמת",
+     "pre-order",
+     "preorder",
+     "pre "
+    ]
+   }
+  },
+  "scale": {
+   "he": "קנה מידה",
+   "patterns": [
+    "1[:/\\\\](\\d{2,3})"
+   ]
+  },
+  "assortment": {
+   "he": "מגוון / אקראי",
+   "values": [
+    "מגוון דגמים",
+    "מיקס",
+    "אקראי",
+    "מבחר",
+    "assorted"
+   ],
+   "note": "random item - never compare with a specific item"
+  }
+ }
+}

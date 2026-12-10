@@ -42,6 +42,30 @@ def main():
         print("title cases %d" % len(cases))
     except (OSError, ValueError, KeyError) as exc:
         errors.append("title cases could not run: %s" % exc)
+    vdir = os.path.join(HERE, "verticals")                   # dictionaries of the verticals being filled
+    if os.path.isdir(vdir):
+        try:
+            names = sorted(f for f in os.listdir(vdir) if f.startswith("default_meanings_") and f.endswith(".json"))
+            live = {"electronics", "fashion", "sports"}
+            for f in names:
+                doc = json.load(open(os.path.join(vdir, f), encoding="utf-8"))
+                live.add(doc["vertical"])
+                ids = {t["id"] for t in doc["types"]}
+                seen = {}
+                for e in doc["entries"]:
+                    for t in e["expect"] + e["also_ok"] + e["forbid_lead"] + [x for cl in e["clarify"] for x in cl["expect"]]:
+                        if t not in ids:
+                            errors.append("%s: '%s' refers to unknown type %s" % (f, e["q"], t))
+                    for q in [e["q"]] + e["aliases"]:
+                        if seen.setdefault(norm(q), e["q"]) != e["q"]:
+                            errors.append("%s: '%s' is listed twice" % (f, q))
+            words = json.load(open(os.path.join(vdir, "vertical_words.json"), encoding="utf-8"))["words"]
+            for w in words:
+                if w["default"] != w["verticals"][0] or any(v not in live for v in w["verticals"] + [cl["vertical"] for cl in w["clarify"]]):
+                    errors.append("vertical_words: '%s' has a bad default or an unknown vertical" % w["word"])
+            print("vertical dictionaries %d, cross-vertical words %d" % (len(names), len(words)))
+        except (OSError, ValueError, KeyError) as exc:
+            errors.append("vertical dictionaries could not be read: %s" % exc)
     for e in errors:
         print("ERROR", e)
     return 1 if errors else 0

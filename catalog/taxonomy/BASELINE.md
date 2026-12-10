@@ -665,4 +665,26 @@
 - בלומברג (brands): אביזר בשלוש הראשונות — freezer* refrigerator refrigerator refrigerator refrigerator
 - המילטון (brands): אביזר בשלוש הראשונות — sandwich_maker space_heater - space_heater space_heater
 
+
+## ד. סבב שלישי — 2026-12-10, אחרי v41 (כרטיסי הראש מהסוג הצפוי)
+
+מנוע מקומי, קטלוג מלא, `bare_queries.py --picks`: **705 מתוך 711 עוברות (99.2%)**; **כרטיס ראשון ושלושת הנבחרים נקיים ב-698 מתוך 711 שאילתות (98.2%)**, לעומת 679 (95.5%) בתחילת הסבב.
+תוקנו במסווג ובטבלה 19 מתוך 32 התקלות; 13 הנותרות הן של המנוע (הכותרת מסווגת נכון, והמנוע בחר בה):
+
+- מקרר משרדי         popular: refrigerator | מקרר אינטגרלי משרדי 130 ליטר Beko BU1104N בקו לבן
+- עכבר               popular: keyboard | סט מקלדת ועכבר אלחוטי ארגונומי Logitech MK850 Blue
+- כרטיס מתנה         cheapest: memory_card | כרטיס זכרון SANDISK Extreme PRO microSD UHS-I V30  ; popular: gpu | כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC 16G ; premium: gpu | כרטיס מסך Gigabyte RTX 5070 Ti Windforce 3 SFF 16G
+- סוללה              popular: batteries* | סוללה מקורית למחשב נייד 11.55V 96Wh Laptop Battery
+- מיקסר מקצועי       cheapest: hand_mixer | מיקסר ידני חזק מבית BOSCH בוש דגם MFQ36400
+- בלנדר מקצועי       cheapest: hand_blender | מוט בלנדר רב תכליתי כולל אביזרים Gold Line ATL-648 ; premium: hand_blender | בלנדר מוט כולל אביזרים Braun 1200W בראון Series 9
+- עכבר אלחוטי        popular: keyboard | סט מקלדת ועכבר אלחוטי ארגונומי Logitech MK850 Blue
+- מצלמת אינטרנט      cheapest: - | מצלמת גוף HD לתיעוד וידאו וקול ; popular: camera | מצלמת אבטחה חיצונית Xiaomi Outdoor Camera CW300 יב ; premium: - | מצלמת PTZ AHD 2MP זום X20 Provision ZE-20A-2(IR)
+- חצובה              popular: tripod* | מעמד חצובה לטלוויזיה עד 70 EAZO FS600
+- חצובה מקצועית      popular: tripod* | מעמד חצובה לטלוויזיה עד 70 EAZO FS600
+- תחנת כוח           cheapest: - | תחנת טעינה ChargePlay Quad 2 HyperX ; popular: dock_hub | תחנת עגינה CUDY CS700 Dual 4K 10 Gbps USB-C Dock ; premium: - | תחנת עבודה - Lenovo ThinkCenter Neo 50t Gen4 I5-14
+- תחנת כח            cheapest: - | תחנת טעינה ChargePlay Quad 2 HyperX ; popular: dock_hub | תחנת עגינה CUDY CS700 Dual 4K 10 Gbps USB-C Dock ; premium: - | תחנת עבודה - Lenovo ThinkCenter Neo 50t Gen4 I5-14
+- שולחן חשמלי        popular: desk* | בסיס לשולחן חשמלי M10-23DE שחור – 2 מנועים, עד 100
+
+שש השאילתות שנכשלות בבדיקת 8 הראשונות: כרטיס מתנה, תחנת כוח, תחנת כח, מצלמת אינטרנט, בלנדר מקצועי, גופרו.
+
 </div>

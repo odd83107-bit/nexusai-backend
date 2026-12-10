@@ -4970,9 +4970,9 @@ null,
 ],
 [
 "citydeal",
-"48275",
-7180.0,
-7180.0,
+"43516",
+6483.0,
+6483.0,
 "premium",
 1,
 0,
@@ -5071,7 +5071,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "f078a3612f5364c2670d822a0f2cb8743e333fbf",
+"grouped_sha": "a54040873dec09030a53d606dd48f25aeef31111",
 "flat": [
 [
 "kerenby",
@@ -5119,6 +5119,10 @@ null,
 ],
 [
 "firstprice",
+"39386"
+],
+[
+"firstprice",
 "10722"
 ],
 [
@@ -5128,6 +5132,10 @@ null,
 [
 "citydeal",
 "49649"
+],
+[
+"firstprice",
+"12394"
 ],
 [
 "shukhashmal",
@@ -5142,19 +5150,11 @@ null,
 "7088"
 ],
 [
-"electricshop",
-"7376"
-],
-[
-"electricshop",
-"7089"
-],
-[
-"electricshop",
-"7090"
+"firstprice",
+"12392"
 ]
 ],
-"flat_sha": "d1ea20c65e8358c09391fc50e473ba056f819c97"
+"flat_sha": "d9b2eb8bef6722f52b9b2aa65e814c2a4b02a8d4"
 },
 "כיריים אינדוקציה": {
 "grouped": [
@@ -6286,10 +6286,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"89007",
-2500.0,
-2500.0,
+"citydeal",
+"41383",
+2298.0,
+2298.0,
 "premium",
 1,
 0,
@@ -6390,7 +6390,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "c325201892b1bf6c18bf2ec16c7334e2c1ddbfd3",
+"grouped_sha": "51a1b59cb687ec4e61692f41f3bbbf45304520b7",
 "flat": [
 [
 "lastprice",
@@ -15688,10 +15688,10 @@ null,
 ]
 ],
 [
-"citydeal",
-"54664",
-4490.0,
-4490.0,
+"bestelectric",
+"1061",
+4470.0,
+4470.0,
 "premium",
 1,
 0,
@@ -15796,7 +15796,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "636f718622e15c455c00fe7da3349cb3eb91a779",
+"grouped_sha": "054269f1e604b31df26326b3a6dad904e48d7703",
 "flat": [
 [
 "brimag",
@@ -16592,10 +16592,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"89007",
-2500.0,
-2500.0,
+"citydeal",
+"41383",
+2298.0,
+2298.0,
 "premium",
 1,
 0,
@@ -16696,7 +16696,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "c325201892b1bf6c18bf2ec16c7334e2c1ddbfd3",
+"grouped_sha": "51a1b59cb687ec4e61692f41f3bbbf45304520b7",
 "flat": [
 [
 "lastprice",
@@ -18245,6 +18245,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -18265,16 +18275,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -18285,7 +18285,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -18328,12 +18328,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -18360,7 +18360,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "לפטופ לנובו": {
 "grouped": [
@@ -26160,16 +26160,14 @@ null,
 ]
 ],
 [
-"firstprice",
-"32455",
-2690.0,
-2690.0,
+"citydeal",
+"60755",
+2770.0,
+2770.0,
 "premium",
-2,
-459.0,
-[
-"electricshop"
-]
+1,
+0,
+[]
 ],
 [
 "dynamica",
@@ -26207,36 +26205,6 @@ null,
 ]
 ],
 [
-"firstprice",
-"35368",
-748.0,
-748.0,
-null,
-1,
-0,
-[]
-],
-[
-"firstprice",
-"32481",
-800.0,
-800.0,
-null,
-1,
-0,
-[]
-],
-[
-"citydeal",
-"42099",
-828.0,
-828.0,
-null,
-1,
-0,
-[]
-],
-[
 "citydeal",
 "46956",
 929.0,
@@ -26268,9 +26236,43 @@ null,
 1,
 0,
 []
+],
+[
+"dynamica",
+"8795822",
+1129.0,
+1129.0,
+null,
+1,
+0,
+[]
+],
+[
+"firstprice",
+"10792",
+1155.0,
+1155.0,
+null,
+1,
+0,
+[]
+],
+[
+"shukhashmal",
+"88946",
+1174.0,
+1174.0,
+null,
+4,
+216.0,
+[
+"electricshop",
+"citydeal",
+"firstprice"
+]
 ]
 ],
-"grouped_sha": "c70a0f8be6479591efde94d3b1c90639abc4782a",
+"grouped_sha": "5363eba0e05b4af39562f0afa65407f3cf6a02bf",
 "flat": [
 [
 "dynamica",
@@ -26297,20 +26299,8 @@ null,
 "39548"
 ],
 [
-"firstprice",
-"35368"
-],
-[
 "electricshop",
 "8587"
-],
-[
-"firstprice",
-"32481"
-],
-[
-"citydeal",
-"42099"
 ],
 [
 "citydeal",
@@ -26351,9 +26341,21 @@ null,
 [
 "electricshop",
 "7535"
+],
+[
+"citydeal",
+"51943"
+],
+[
+"firstprice",
+"39542"
+],
+[
+"dynamica",
+"9604650"
 ]
 ],
-"flat_sha": "3f378b32403a607cc3170c87db7178064b6934f3"
+"flat_sha": "7d0016a025a29c17e4abd960b44d1dacd4666c17"
 },
 "כיריים": {
 "grouped": [
@@ -29753,24 +29755,25 @@ null,
 []
 ],
 [
-"shukhashmal",
-"92053",
-2770.0,
-2770.0,
+"kerenby",
+"8977194352793",
+2400.0,
+2400.0,
 "popular",
-4,
-220.0,
+5,
+590.0,
 [
+"shukhashmal",
 "citydeal",
 "firstprice",
 "electricshop"
 ]
 ],
 [
-"firstprice",
-"40952",
-14990.0,
-14990.0,
+"citydeal",
+"308686",
+13949.0,
+13949.0,
 "premium",
 1,
 0,
@@ -29781,6 +29784,26 @@ null,
 "8677772951705",
 2000.0,
 2000.0,
+null,
+1,
+0,
+[]
+],
+[
+"firstprice",
+"38421",
+2130.0,
+2130.0,
+null,
+1,
+0,
+[]
+],
+[
+"firstprice",
+"38416",
+2130.0,
+2130.0,
 null,
 1,
 0,
@@ -29811,6 +29834,32 @@ null,
 ]
 ],
 [
+"kerenby",
+"8977194451097",
+2400.0,
+2400.0,
+null,
+3,
+389.0,
+[
+"shukhashmal",
+"citydeal"
+]
+],
+[
+"kerenby",
+"8977194418329",
+2400.0,
+2400.0,
+null,
+3,
+590.0,
+[
+"citydeal",
+"shukhashmal"
+]
+],
+[
 "firstprice",
 "31828",
 2417.0,
@@ -29833,55 +29882,9 @@ null,
 [
 "kerenby"
 ]
-],
-[
-"citydeal",
-"38420",
-2679.0,
-2679.0,
-null,
-2,
-401.0,
-[
-"kerenby"
 ]
 ],
-[
-"shukhashmal",
-"92060",
-2770.0,
-2770.0,
-null,
-2,
-19.0,
-[
-"citydeal"
-]
-],
-[
-"citydeal",
-"60444",
-2789.0,
-2789.0,
-null,
-2,
-201.0,
-[
-"shukhashmal"
-]
-],
-[
-"citydeal",
-"311683",
-2879.0,
-2879.0,
-null,
-1,
-0,
-[]
-]
-],
-"grouped_sha": "8b53b98714a7415c0871c9838653f50c581480ce",
+"grouped_sha": "12e1991c651cb17a09d2a2d739e85dd58aba6bd1",
 "flat": [
 [
 "kerenby",
@@ -29890,6 +29893,14 @@ null,
 [
 "kerenby",
 "8677772951705"
+],
+[
+"firstprice",
+"38421"
+],
+[
+"firstprice",
+"38416"
 ],
 [
 "firstprice",
@@ -29954,17 +29965,9 @@ null,
 [
 "kerenby",
 "8677772361881"
-],
-[
-"citydeal",
-"63730"
-],
-[
-"citydeal",
-"63726"
 ]
 ],
-"flat_sha": "48f24aac573aadcfe70176aaacb2406cbd74edbc"
+"flat_sha": "a6790e8399b49ed2f00141512e7656c796216f61"
 },
 "מדיח כלים 45 סמ": {
 "grouped": [
@@ -30175,15 +30178,15 @@ null,
 []
 ],
 [
-"lastprice",
-"100051244",
-152.0,
-152.0,
+"homecenter",
+"8332866420983",
+119.9,
+159.8,
 "popular",
 2,
-7.9,
+16.1,
 [
-"homecenter"
+"lastprice"
 ]
 ],
 [
@@ -30264,16 +30267,6 @@ null,
 ],
 [
 "homecenter",
-"8112211755255",
-79.9,
-119.80000000000001,
-null,
-1,
-0,
-[]
-],
-[
-"homecenter",
 "9642134044919",
 84.9,
 124.80000000000001,
@@ -30293,17 +30286,23 @@ null,
 [
 "firstprice"
 ]
+],
+[
+"lastprice",
+"100042808",
+129.0,
+129.0,
+null,
+1,
+0,
+[]
 ]
 ],
-"grouped_sha": "e2cae47e3425b8f45df15f5d0fd2da8b834c17e2",
+"grouped_sha": "3c0b09743594050c6a311fbf3a8b1adc8580e47d",
 "flat": [
 [
 "homecenter",
 "9642134012151"
-],
-[
-"homecenter",
-"8112211755255"
 ],
 [
 "lastprice",
@@ -30376,9 +30375,13 @@ null,
 [
 "lastprice",
 "100051244"
+],
+[
+"lastprice",
+"100020123"
 ]
 ],
-"flat_sha": "4eef2571ad181e5e77367905bb31ecadf01d4843"
+"flat_sha": "7a509b620f73b92a951a6a1870b298dcb8957572"
 },
 "מיחם": {
 "grouped": [
@@ -35952,6 +35955,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -35972,16 +35985,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -35992,7 +35995,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -36035,12 +36038,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -36067,7 +36070,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "לנובו 16 ג'יגה": {
 "grouped": [],
@@ -36170,6 +36173,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -36190,16 +36203,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -36210,7 +36213,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -36253,12 +36256,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -36285,7 +36288,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "מחשב נייד 15.6 i5": {
 "grouped": [
@@ -36450,6 +36453,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -36470,16 +36483,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -36490,7 +36493,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -36533,12 +36536,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -36565,7 +36568,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "מחשב נייד HP 14": {
 "grouped": [],
@@ -39314,6 +39317,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -39334,16 +39347,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -39354,7 +39357,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -39397,12 +39400,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -39429,7 +39432,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "מחשב נייד lenovo ideapad": {
 "grouped": [
@@ -48773,130 +48776,10 @@ null,
 "flat_sha": "a784f220027f12907c2393bf4ccc899712e3dae8"
 },
 "שמלה": {
-"grouped": [
-[
-"homecenter",
-"9559274553591",
-279.9,
-319.79999999999995,
-"cheapest",
-1,
-0,
-[]
-],
-[
-"bug",
-"89480",
-4279.0,
-4279.0,
-"popular",
-2,
-411.0,
-[
-"electricshop"
-]
-],
-[
-"bug",
-"101416",
-5490.0,
-5490.0,
-"premium",
-1,
-0,
-[]
-],
-[
-"bug",
-"101420",
-4690.0,
-4690.0,
-null,
-1,
-0,
-[]
-],
-[
-"bug",
-"101422",
-4690.0,
-4690.0,
-null,
-1,
-0,
-[]
-],
-[
-"bug",
-"101418",
-5490.0,
-5490.0,
-null,
-1,
-0,
-[]
-],
-[
-"shukhashmal",
-"82864",
-2880.0,
-2880.0,
-null,
-1,
-0,
-[]
-],
-[
-"bug",
-"84182",
-7769.0,
-7769.0,
-null,
-1,
-0,
-[]
-]
-],
-"grouped_sha": "c1b64016c380b1e92b2f08dad29a580d4f8e6ef6",
-"flat": [
-[
-"homecenter",
-"9559274553591"
-],
-[
-"bug",
-"101420"
-],
-[
-"bug",
-"101422"
-],
-[
-"electricshop",
-"6538"
-],
-[
-"bug",
-"101416"
-],
-[
-"bug",
-"101418"
-],
-[
-"shukhashmal",
-"82864"
-],
-[
-"bug",
-"89480"
-],
-[
-"bug",
-"84182"
-]
-],
-"flat_sha": "deeee216290f463539e23db532c365719b9be3fa"
+"grouped": [],
+"grouped_sha": "97d170e1550eee4afc0af065b78cda302a97674c",
+"flat": [],
+"flat_sha": "97d170e1550eee4afc0af065b78cda302a97674c"
 },
 "נעלי נייק": {
 "grouped": [],
@@ -53457,14 +53340,16 @@ null,
 "מקפיא שוכב": {
 "grouped": [
 [
-"lastprice",
-"100045627",
-1299.0,
-1299.0,
+"bug",
+"95351",
+949.0,
+949.0,
 "cheapest",
-1,
-0,
-[]
+2,
+0.0,
+[
+"lastprice"
+]
 ],
 [
 "bug",
@@ -53483,10 +53368,20 @@ null,
 ],
 [
 "fujicom",
-"111197",
-2090.0,
-2369.0,
+"112111",
+1890.0,
+2169.0,
 "premium",
+1,
+0,
+[]
+],
+[
+"lastprice",
+"100045627",
+1299.0,
+1299.0,
+null,
 1,
 0,
 []
@@ -53515,9 +53410,39 @@ null,
 ],
 [
 "topdeal",
+"24278",
+1399.0,
+1399.0,
+null,
+1,
+0,
+[]
+],
+[
+"topdeal",
 "24276",
 1559.0,
 1559.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"62532",
+1599.0,
+1599.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"43589",
+1645.0,
+1645.0,
 null,
 1,
 0,
@@ -53534,62 +53459,26 @@ null,
 []
 ],
 [
-"shukhashmal",
-"88351",
-1900.0,
-1900.0,
-null,
-2,
-239.0,
-[
-"citydeal"
-]
-],
-[
-"citydeal",
-"41878",
-1959.0,
-1959.0,
-null,
-2,
-31.0,
-[
-"electricshop"
-]
-],
-[
-"homecenter",
-"9608696758519",
-1990.0,
-1990.0,
+"bug",
+"94389",
+1669.0,
+1669.0,
 null,
 1,
 0,
 []
+]
 ],
-[
-"citydeal",
-"62526",
-1999.0,
-1999.0,
-null,
-1,
-0,
-[]
-],
+"grouped_sha": "67379a5a0781664e44afffe34f4e3b187d7d6971",
+"flat": [
 [
 "bug",
-"109768",
-2590.0,
-2590.0,
-null,
-1,
-0,
-[]
-]
+"95351"
 ],
-"grouped_sha": "208c8d7ce65faa56920ed0dc5940c9684f37d1e9",
-"flat": [
+[
+"lastprice",
+"15659788"
+],
 [
 "lastprice",
 "100045627"
@@ -53604,11 +53493,43 @@ null,
 ],
 [
 "topdeal",
+"24278"
+],
+[
+"topdeal",
 "24276"
+],
+[
+"fujicom",
+"112712"
+],
+[
+"citydeal",
+"62532"
+],
+[
+"citydeal",
+"43589"
 ],
 [
 "firstprice",
 "11261"
+],
+[
+"bug",
+"94389"
+],
+[
+"firstprice",
+"39704"
+],
+[
+"citydeal",
+"62524"
+],
+[
+"fujicom",
+"112111"
 ],
 [
 "shukhashmal",
@@ -53619,59 +53540,19 @@ null,
 "41878"
 ],
 [
+"bug",
+"96066"
+],
+[
 "homecenter",
 "9608696758519"
 ],
 [
 "electricshop",
 "4330"
-],
-[
-"citydeal",
-"62526"
-],
-[
-"shukhashmal",
-"85116"
-],
-[
-"fujicom",
-"111197"
-],
-[
-"citydeal",
-"43595"
-],
-[
-"bug",
-"109768"
-],
-[
-"citydeal",
-"42814"
-],
-[
-"bug",
-"95351"
-],
-[
-"lastprice",
-"15659788"
-],
-[
-"topdeal",
-"24278"
-],
-[
-"fujicom",
-"112712"
-],
-[
-"citydeal",
-"62532"
 ]
 ],
-"flat_sha": "9859d55b5bc77a5e5a721e5931405af6f21b6e96"
+"flat_sha": "5c457570ff2910337b5b77ab17afdcafc04c2168"
 },
 "טלוויזיה LG OLED55C4": {
 "grouped": [
@@ -58109,16 +57990,14 @@ null,
 ]
 ],
 [
-"firstprice",
-"32455",
-2690.0,
-2690.0,
+"citydeal",
+"60755",
+2770.0,
+2770.0,
 "premium",
-2,
-459.0,
-[
-"electricshop"
-]
+1,
+0,
+[]
 ],
 [
 "dynamica",
@@ -58156,36 +58035,6 @@ null,
 ]
 ],
 [
-"firstprice",
-"35368",
-748.0,
-748.0,
-null,
-1,
-0,
-[]
-],
-[
-"firstprice",
-"32481",
-800.0,
-800.0,
-null,
-1,
-0,
-[]
-],
-[
-"citydeal",
-"42099",
-828.0,
-828.0,
-null,
-1,
-0,
-[]
-],
-[
 "citydeal",
 "46956",
 929.0,
@@ -58217,9 +58066,43 @@ null,
 1,
 0,
 []
+],
+[
+"dynamica",
+"8795822",
+1129.0,
+1129.0,
+null,
+1,
+0,
+[]
+],
+[
+"firstprice",
+"10792",
+1155.0,
+1155.0,
+null,
+1,
+0,
+[]
+],
+[
+"shukhashmal",
+"88946",
+1174.0,
+1174.0,
+null,
+4,
+216.0,
+[
+"electricshop",
+"citydeal",
+"firstprice"
+]
 ]
 ],
-"grouped_sha": "c70a0f8be6479591efde94d3b1c90639abc4782a",
+"grouped_sha": "5363eba0e05b4af39562f0afa65407f3cf6a02bf",
 "flat": [
 [
 "dynamica",
@@ -58246,20 +58129,8 @@ null,
 "39548"
 ],
 [
-"firstprice",
-"35368"
-],
-[
 "electricshop",
 "8587"
-],
-[
-"firstprice",
-"32481"
-],
-[
-"citydeal",
-"42099"
 ],
 [
 "citydeal",
@@ -58300,9 +58171,21 @@ null,
 [
 "electricshop",
 "7535"
+],
+[
+"citydeal",
+"51943"
+],
+[
+"firstprice",
+"39542"
+],
+[
+"dynamica",
+"9604650"
 ]
 ],
-"flat_sha": "3f378b32403a607cc3170c87db7178064b6934f3"
+"flat_sha": "7d0016a025a29c17e4abd960b44d1dacd4666c17"
 },
 "tadiran": {
 "grouped": [
@@ -60848,26 +60731,6 @@ null,
 []
 ],
 [
-"citydeal",
-"47582",
-1379.0,
-1379.0,
-null,
-1,
-0,
-[]
-],
-[
-"citydeal",
-"47574",
-1379.0,
-1379.0,
-null,
-1,
-0,
-[]
-],
-[
 "firstprice",
 "8594",
 4891.0,
@@ -60882,6 +60745,26 @@ null,
 "7409",
 7179.0,
 7179.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"47582",
+1379.0,
+1379.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"47574",
+1379.0,
+1379.0,
 null,
 1,
 0,
@@ -60948,7 +60831,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "caf70fb6e5e655dec5b6db77c797218621487e8d",
+"grouped_sha": "8d51502354fae8c4643623944f97b479be827fe4",
 "flat": [
 [
 "citydeal",
@@ -70079,10 +69962,10 @@ null,
 ]
 ],
 [
-"citydeal",
-"54664",
-4490.0,
-4490.0,
+"bestelectric",
+"1061",
+4470.0,
+4470.0,
 "premium",
 1,
 0,
@@ -70187,7 +70070,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "9a71094b54e382b34af849e3f1944aed9c75324a",
+"grouped_sha": "6e2d06dd25957a34f04b53fa460514595fd8863c",
 "flat": [
 [
 "brimag",
@@ -74336,10 +74219,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"89007",
-2500.0,
-2500.0,
+"citydeal",
+"41383",
+2298.0,
+2298.0,
 "premium",
 1,
 0,
@@ -74440,7 +74323,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "c325201892b1bf6c18bf2ec16c7334e2c1ddbfd3",
+"grouped_sha": "51a1b59cb687ec4e61692f41f3bbbf45304520b7",
 "flat": [
 [
 "lastprice",
@@ -83414,6 +83297,16 @@ null,
 []
 ],
 [
+"citydeal",
+"321983",
+789.0,
+789.0,
+null,
+1,
+0,
+[]
+],
+[
 "homecenter",
 "9639712620791",
 1990.0,
@@ -83434,16 +83327,6 @@ null,
 []
 ],
 [
-"citydeal",
-"321983",
-789.0,
-789.0,
-null,
-1,
-0,
-[]
-],
-[
 "lastprice",
 "27357680",
 75.0,
@@ -83454,7 +83337,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "fd738a9ec7509aec6a972ec26ad01e2a6a47b139",
+"grouped_sha": "4a1dfb0e65096e8646733a4faed243dfd8222cae",
 "flat": [
 [
 "dynamica",
@@ -83497,12 +83380,12 @@ null,
 "8767204"
 ],
 [
-"homecenter",
-"9639712620791"
-],
-[
 "citydeal",
 "321983"
+],
+[
+"homecenter",
+"9639712620791"
 ],
 [
 "lastprice",
@@ -83529,7 +83412,7 @@ null,
 "45368391"
 ]
 ],
-"flat_sha": "0840014d24adfbf290c789aff67b515e53ccdaf0"
+"flat_sha": "98a79599bba546f4d7e5d309d6f761d9adcca8ec"
 },
 "headphones": {
 "grouped": [
@@ -83768,10 +83651,10 @@ null,
 ]
 ],
 [
-"citydeal",
-"54664",
-4490.0,
-4490.0,
+"bestelectric",
+"1061",
+4470.0,
+4470.0,
 "premium",
 1,
 0,
@@ -83876,7 +83759,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "636f718622e15c455c00fe7da3349cb3eb91a779",
+"grouped_sha": "054269f1e604b31df26326b3a6dad904e48d7703",
 "flat": [
 [
 "brimag",
@@ -89000,10 +88883,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"89007",
-2500.0,
-2500.0,
+"citydeal",
+"41383",
+2298.0,
+2298.0,
 "premium",
 1,
 0,
@@ -89104,7 +88987,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "c325201892b1bf6c18bf2ec16c7334e2c1ddbfd3",
+"grouped_sha": "51a1b59cb687ec4e61692f41f3bbbf45304520b7",
 "flat": [
 [
 "lastprice",
@@ -89413,14 +89296,16 @@ null,
 "מקפיא ארון": {
 "grouped": [
 [
-"lastprice",
-"100045627",
-1299.0,
-1299.0,
+"bug",
+"95351",
+949.0,
+949.0,
 "cheapest",
-1,
-0,
-[]
+2,
+0.0,
+[
+"lastprice"
+]
 ],
 [
 "bug",
@@ -89439,10 +89324,20 @@ null,
 ],
 [
 "fujicom",
-"111197",
-2090.0,
-2369.0,
+"112111",
+1890.0,
+2169.0,
 "premium",
+1,
+0,
+[]
+],
+[
+"lastprice",
+"100045627",
+1299.0,
+1299.0,
+null,
 1,
 0,
 []
@@ -89471,9 +89366,39 @@ null,
 ],
 [
 "topdeal",
+"24278",
+1399.0,
+1399.0,
+null,
+1,
+0,
+[]
+],
+[
+"topdeal",
 "24276",
 1559.0,
 1559.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"62532",
+1599.0,
+1599.0,
+null,
+1,
+0,
+[]
+],
+[
+"citydeal",
+"43589",
+1645.0,
+1645.0,
 null,
 1,
 0,
@@ -89490,62 +89415,26 @@ null,
 []
 ],
 [
-"shukhashmal",
-"88351",
-1900.0,
-1900.0,
-null,
-2,
-239.0,
-[
-"citydeal"
-]
-],
-[
-"citydeal",
-"41878",
-1959.0,
-1959.0,
-null,
-2,
-31.0,
-[
-"electricshop"
-]
-],
-[
-"homecenter",
-"9608696758519",
-1990.0,
-1990.0,
+"bug",
+"94389",
+1669.0,
+1669.0,
 null,
 1,
 0,
 []
+]
 ],
-[
-"citydeal",
-"62526",
-1999.0,
-1999.0,
-null,
-1,
-0,
-[]
-],
+"grouped_sha": "67379a5a0781664e44afffe34f4e3b187d7d6971",
+"flat": [
 [
 "bug",
-"109768",
-2590.0,
-2590.0,
-null,
-1,
-0,
-[]
-]
+"95351"
 ],
-"grouped_sha": "208c8d7ce65faa56920ed0dc5940c9684f37d1e9",
-"flat": [
+[
+"lastprice",
+"15659788"
+],
 [
 "lastprice",
 "100045627"
@@ -89560,11 +89449,43 @@ null,
 ],
 [
 "topdeal",
+"24278"
+],
+[
+"topdeal",
 "24276"
+],
+[
+"fujicom",
+"112712"
+],
+[
+"citydeal",
+"62532"
+],
+[
+"citydeal",
+"43589"
 ],
 [
 "firstprice",
 "11261"
+],
+[
+"bug",
+"94389"
+],
+[
+"firstprice",
+"39704"
+],
+[
+"citydeal",
+"62524"
+],
+[
+"fujicom",
+"112111"
 ],
 [
 "shukhashmal",
@@ -89575,59 +89496,19 @@ null,
 "41878"
 ],
 [
+"bug",
+"96066"
+],
+[
 "homecenter",
 "9608696758519"
 ],
 [
 "electricshop",
 "4330"
-],
-[
-"citydeal",
-"62526"
-],
-[
-"shukhashmal",
-"85116"
-],
-[
-"fujicom",
-"111197"
-],
-[
-"citydeal",
-"43595"
-],
-[
-"bug",
-"109768"
-],
-[
-"citydeal",
-"42814"
-],
-[
-"bug",
-"95351"
-],
-[
-"lastprice",
-"15659788"
-],
-[
-"topdeal",
-"24278"
-],
-[
-"fujicom",
-"112712"
-],
-[
-"citydeal",
-"62532"
 ]
 ],
-"flat_sha": "9859d55b5bc77a5e5a721e5931405af6f21b6e96"
+"flat_sha": "5c457570ff2910337b5b77ab17afdcafc04c2168"
 },
 "פן לשיער": {
 "grouped": [

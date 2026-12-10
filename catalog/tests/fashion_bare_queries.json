@@ -1,0 +1,4581 @@
+{
+ "note": "built by fashion_bare_queries_build.py; see fashion_bare_queries.py for the pass rule",
+ "queries": [
+  {
+   "q": "חולצה",
+   "group": "bare_type",
+   "types": [
+    "shirt"
+   ],
+   "stock": 20422
+  },
+  {
+   "q": "חולצות",
+   "group": "bare_type",
+   "types": [
+    "shirt"
+   ],
+   "stock": 20422
+  },
+  {
+   "q": "חולצת טי",
+   "group": "bare_type",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "טישירט",
+   "group": "bare_type",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "טי שירט",
+   "group": "bare_type",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "חולצת פולו",
+   "group": "bare_type",
+   "types": [
+    "polo"
+   ],
+   "stock": 8761
+  },
+  {
+   "q": "פולו",
+   "group": "bare_type",
+   "types": [
+    "polo"
+   ],
+   "stock": 8761
+  },
+  {
+   "q": "חולצה מכופתרת",
+   "group": "bare_type",
+   "types": [
+    "shirt"
+   ],
+   "stock": 20422
+  },
+  {
+   "q": "גופיה",
+   "group": "bare_type",
+   "types": [
+    "top"
+   ],
+   "stock": 8569
+  },
+  {
+   "q": "טופ",
+   "group": "bare_type",
+   "types": [
+    "top"
+   ],
+   "stock": 8569
+  },
+  {
+   "q": "מכנסיים",
+   "group": "bare_type",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "מכנסיים ארוכים",
+   "group": "bare_type",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "מכנס",
+   "group": "bare_type",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "ג'ינס",
+   "group": "bare_type",
+   "types": [
+    "jeans"
+   ],
+   "stock": 9818
+  },
+  {
+   "q": "מכנסי ג'ינס",
+   "group": "bare_type",
+   "types": [
+    "jeans"
+   ],
+   "stock": 9818
+  },
+  {
+   "q": "שורט",
+   "group": "bare_type",
+   "types": [
+    "shorts"
+   ],
+   "stock": 9047
+  },
+  {
+   "q": "מכנסיים קצרים",
+   "group": "bare_type",
+   "types": [
+    "shorts"
+   ],
+   "stock": 9047
+  },
+  {
+   "q": "טייץ",
+   "group": "bare_type",
+   "types": [
+    "tights"
+   ],
+   "stock": 8146
+  },
+  {
+   "q": "טייצים",
+   "group": "bare_type",
+   "types": [
+    "tights"
+   ],
+   "stock": 8146
+  },
+  {
+   "q": "שמלה",
+   "group": "bare_type",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "שמלות",
+   "group": "bare_type",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "שמלת ערב",
+   "group": "bare_type",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "חצאית",
+   "group": "bare_type",
+   "types": [
+    "skirt"
+   ],
+   "stock": 8033
+  },
+  {
+   "q": "חצאיות",
+   "group": "bare_type",
+   "types": [
+    "skirt"
+   ],
+   "stock": 8033
+  },
+  {
+   "q": "קפוצ'ון",
+   "group": "bare_type",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "סווטשירט",
+   "group": "bare_type",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "סוודר",
+   "group": "bare_type",
+   "types": [
+    "sweater"
+   ],
+   "stock": 9319
+  },
+  {
+   "q": "קרדיגן",
+   "group": "bare_type",
+   "types": [
+    "sweater"
+   ],
+   "stock": 9319
+  },
+  {
+   "q": "ג'קט",
+   "group": "bare_type",
+   "types": [
+    "jacket"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "מעיל",
+   "group": "bare_type",
+   "types": [
+    "coat"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "מעילים",
+   "group": "bare_type",
+   "types": [
+    "coat"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "פארקה",
+   "group": "bare_type",
+   "types": [
+    "coat"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "אימונית",
+   "group": "bare_type",
+   "types": [
+    "tracksuit"
+   ],
+   "stock": 15510
+  },
+  {
+   "q": "טרנינג",
+   "group": "bare_type",
+   "types": [
+    "tracksuit"
+   ],
+   "stock": 15510
+  },
+  {
+   "q": "בגד ים",
+   "group": "bare_type",
+   "types": [
+    "swimwear"
+   ],
+   "stock": 8475
+  },
+  {
+   "q": "ביקיני",
+   "group": "bare_type",
+   "types": [
+    "swimwear"
+   ],
+   "stock": 8475
+  },
+  {
+   "q": "בגדי ים",
+   "group": "bare_type",
+   "types": [
+    "swimwear"
+   ],
+   "stock": 8475
+  },
+  {
+   "q": "תחתונים",
+   "group": "bare_type",
+   "types": [
+    "underwear"
+   ],
+   "stock": 8621
+  },
+  {
+   "q": "בוקסר",
+   "group": "bare_type",
+   "types": [
+    "underwear"
+   ],
+   "stock": 8621
+  },
+  {
+   "q": "חזיה",
+   "group": "bare_type",
+   "types": [
+    "bra"
+   ],
+   "stock": 7954
+  },
+  {
+   "q": "פיג'מה",
+   "group": "bare_type",
+   "types": [
+    "pajamas"
+   ],
+   "stock": 7927
+  },
+  {
+   "q": "גרביים",
+   "group": "bare_type",
+   "types": [
+    "socks"
+   ],
+   "stock": 8798
+  },
+  {
+   "q": "גרבי ספורט",
+   "group": "bare_type",
+   "types": [
+    "socks"
+   ],
+   "stock": 8798
+  },
+  {
+   "q": "נעליים",
+   "group": "bare_type",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "נעלי ספורט",
+   "group": "bare_type",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "סניקרס",
+   "group": "bare_type",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נעלי סניקרס",
+   "group": "bare_type",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "סנדלים",
+   "group": "bare_type",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "סנדל",
+   "group": "bare_type",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "כפכפים",
+   "group": "bare_type",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "כפכף",
+   "group": "bare_type",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "נעלי אצבע",
+   "group": "bare_type",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "נעלי בית",
+   "group": "bare_type",
+   "types": [
+    "slippers"
+   ],
+   "stock": 7748
+  },
+  {
+   "q": "נעלי ריצה",
+   "group": "bare_type",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי כדורגל",
+   "group": "bare_type",
+   "types": [
+    "football_shoes"
+   ],
+   "stock": 7796
+  },
+  {
+   "q": "נעלי כדורסל",
+   "group": "bare_type",
+   "types": [
+    "basketball_shoes"
+   ],
+   "stock": 7556
+  },
+  {
+   "q": "נעלי טניס",
+   "group": "bare_type",
+   "types": [
+    "tennis_shoes"
+   ],
+   "stock": 7634
+  },
+  {
+   "q": "נעלי טיולים",
+   "group": "bare_type",
+   "types": [
+    "hiking_shoes"
+   ],
+   "stock": 7788
+  },
+  {
+   "q": "נעלי הליכה",
+   "group": "bare_type",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נעלי אימון",
+   "group": "bare_type",
+   "types": [
+    "training_shoes"
+   ],
+   "stock": 17420
+  },
+  {
+   "q": "מגפיים",
+   "group": "bare_type",
+   "types": [
+    "boots"
+   ],
+   "stock": 9008
+  },
+  {
+   "q": "מגפונים",
+   "group": "bare_type",
+   "types": [
+    "boots"
+   ],
+   "stock": 9008
+  },
+  {
+   "q": "נעלי עקב",
+   "group": "bare_type",
+   "types": [
+    "heels"
+   ],
+   "stock": 7769
+  },
+  {
+   "q": "בלרינות",
+   "group": "bare_type",
+   "types": [
+    "flats"
+   ],
+   "stock": 7550
+  },
+  {
+   "q": "מוקסינים",
+   "group": "bare_type",
+   "types": [
+    "loafers"
+   ],
+   "stock": 7778
+  },
+  {
+   "q": "קרוקס קלוג",
+   "group": "bare_type",
+   "types": [
+    "clog"
+   ],
+   "stock": 7646
+  },
+  {
+   "q": "תיק",
+   "group": "bare_type",
+   "types": [
+    "bag"
+   ],
+   "stock": 11615
+  },
+  {
+   "q": "תיקים",
+   "group": "bare_type",
+   "types": [
+    "bag"
+   ],
+   "stock": 11615
+  },
+  {
+   "q": "תיק גב",
+   "group": "bare_type",
+   "types": [
+    "backpack"
+   ],
+   "stock": 8538
+  },
+  {
+   "q": "תרמיל",
+   "group": "bare_type",
+   "types": [
+    "backpack"
+   ],
+   "stock": 8538
+  },
+  {
+   "q": "תיק צד",
+   "group": "bare_type",
+   "types": [
+    "bag"
+   ],
+   "stock": 11615
+  },
+  {
+   "q": "ארנק",
+   "group": "bare_type",
+   "types": [
+    "wallet"
+   ],
+   "stock": 7985
+  },
+  {
+   "q": "מזוודה",
+   "group": "bare_type",
+   "types": [
+    "suitcase"
+   ],
+   "stock": 7965
+  },
+  {
+   "q": "חגורה",
+   "group": "bare_type",
+   "types": [
+    "belt"
+   ],
+   "stock": 8134
+  },
+  {
+   "q": "חגורות",
+   "group": "bare_type",
+   "types": [
+    "belt"
+   ],
+   "stock": 8134
+  },
+  {
+   "q": "כובע",
+   "group": "bare_type",
+   "types": [
+    "hat"
+   ],
+   "stock": 8899
+  },
+  {
+   "q": "כובעים",
+   "group": "bare_type",
+   "types": [
+    "hat"
+   ],
+   "stock": 8899
+  },
+  {
+   "q": "צעיף",
+   "group": "bare_type",
+   "types": [
+    "scarf"
+   ],
+   "stock": 7632
+  },
+  {
+   "q": "כפפות",
+   "group": "bare_type",
+   "types": [
+    "gloves"
+   ],
+   "stock": 7749
+  },
+  {
+   "q": "משקפי שמש",
+   "group": "bare_type",
+   "types": [
+    "sunglasses"
+   ],
+   "stock": 8703
+  },
+  {
+   "q": "כדור",
+   "group": "bare_type",
+   "types": [
+    "ball"
+   ],
+   "stock": 7707
+  },
+  {
+   "q": "תיק ספורט",
+   "group": "bare_type",
+   "types": [
+    "bag"
+   ],
+   "stock": 11615
+  },
+  {
+   "q": "וסט",
+   "group": "bare_type",
+   "types": [
+    "vest"
+   ],
+   "stock": 7739
+  },
+  {
+   "q": "shoes",
+   "group": "bare_type",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "sneakers",
+   "group": "bare_type",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "hoodie",
+   "group": "bare_type",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "t shirt",
+   "group": "bare_type",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "jeans",
+   "group": "bare_type",
+   "types": [
+    "jeans"
+   ],
+   "stock": 9818
+  },
+  {
+   "q": "dress",
+   "group": "bare_type",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "jacket",
+   "group": "bare_type",
+   "types": [
+    "jacket"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "running shoes",
+   "group": "bare_type",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "sandals",
+   "group": "bare_type",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "backpack",
+   "group": "bare_type",
+   "types": [
+    "backpack"
+   ],
+   "stock": 8538
+  },
+  {
+   "q": "slides",
+   "group": "bare_type",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "leggings",
+   "group": "bare_type",
+   "types": [
+    "tights"
+   ],
+   "stock": 8146
+  },
+  {
+   "q": "shorts",
+   "group": "bare_type",
+   "types": [
+    "shorts"
+   ],
+   "stock": 9047
+  },
+  {
+   "q": "נייקי",
+   "group": "brand",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "נייק",
+   "group": "brand",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "nike",
+   "group": "brand",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "אדידס",
+   "group": "brand",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "adidas",
+   "group": "brand",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "פומה",
+   "group": "brand",
+   "brand": "puma",
+   "stock": 479
+  },
+  {
+   "q": "puma",
+   "group": "brand",
+   "brand": "puma",
+   "stock": 479
+  },
+  {
+   "q": "סקצ'רס",
+   "group": "brand",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "סקצרס",
+   "group": "brand",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "skechers",
+   "group": "brand",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "קרוקס",
+   "group": "brand",
+   "brand": "crocs",
+   "stock": 484
+  },
+  {
+   "q": "crocs",
+   "group": "brand",
+   "brand": "crocs",
+   "stock": 484
+  },
+  {
+   "q": "ניו באלאנס",
+   "group": "brand",
+   "brand": "new balance",
+   "stock": 1488
+  },
+  {
+   "q": "new balance",
+   "group": "brand",
+   "brand": "new balance",
+   "stock": 1488
+  },
+  {
+   "q": "אסיקס",
+   "group": "brand",
+   "brand": "asics",
+   "stock": 734
+  },
+  {
+   "q": "asics",
+   "group": "brand",
+   "brand": "asics",
+   "stock": 734
+  },
+  {
+   "q": "ריבוק",
+   "group": "brand",
+   "brand": "reebok",
+   "stock": 275
+  },
+  {
+   "q": "reebok",
+   "group": "brand",
+   "brand": "reebok",
+   "stock": 275
+  },
+  {
+   "q": "ונס",
+   "group": "brand",
+   "brand": "vans",
+   "stock": 24
+  },
+  {
+   "q": "vans",
+   "group": "brand",
+   "brand": "vans",
+   "stock": 24
+  },
+  {
+   "q": "קונברס",
+   "group": "brand",
+   "brand": "converse",
+   "stock": 225
+  },
+  {
+   "q": "converse",
+   "group": "brand",
+   "brand": "converse",
+   "stock": 225
+  },
+  {
+   "q": "הוקה",
+   "group": "brand",
+   "brand": "hoka",
+   "stock": 1952
+  },
+  {
+   "q": "hoka",
+   "group": "brand",
+   "brand": "hoka",
+   "stock": 1952
+  },
+  {
+   "q": "סאקוני",
+   "group": "brand",
+   "brand": "saucony",
+   "stock": 133
+  },
+  {
+   "q": "saucony",
+   "group": "brand",
+   "brand": "saucony",
+   "stock": 133
+  },
+  {
+   "q": "אנדר ארמור",
+   "group": "brand",
+   "brand": "under armour",
+   "stock": 191
+  },
+  {
+   "q": "under armour",
+   "group": "brand",
+   "brand": "under armour",
+   "stock": 191
+  },
+  {
+   "q": "סטיב מאדן",
+   "group": "brand",
+   "brand": "steve madden",
+   "stock": 6
+  },
+  {
+   "q": "steve madden",
+   "group": "brand",
+   "brand": "steve madden",
+   "stock": 6
+  },
+  {
+   "q": "ג'ורדן",
+   "group": "brand",
+   "brand": "jordan",
+   "stock": 1844
+  },
+  {
+   "q": "jordan",
+   "group": "brand",
+   "brand": "jordan",
+   "stock": 1844
+  },
+  {
+   "q": "לקוסט",
+   "group": "brand",
+   "brand": "lacoste",
+   "stock": 818
+  },
+  {
+   "q": "lacoste",
+   "group": "brand",
+   "brand": "lacoste",
+   "stock": 818
+  },
+  {
+   "q": "טומי הילפיגר",
+   "group": "brand",
+   "brand": "tommy hilfiger",
+   "stock": 1022
+  },
+  {
+   "q": "קלווין קליין",
+   "group": "brand",
+   "brand": "calvin klein",
+   "stock": 609
+  },
+  {
+   "q": "ליוויס",
+   "group": "brand",
+   "brand": "levis",
+   "stock": 122
+  },
+  {
+   "q": "levis",
+   "group": "brand",
+   "brand": "levis",
+   "stock": 122
+  },
+  {
+   "q": "קולומביה",
+   "group": "brand",
+   "brand": "columbia",
+   "stock": 202
+  },
+  {
+   "q": "הוגו בוס",
+   "group": "brand",
+   "brand": "hugo",
+   "stock": 474
+  },
+  {
+   "q": "ראלף לורן",
+   "group": "brand",
+   "brand": "ralph lauren",
+   "stock": 981
+  },
+  {
+   "q": "בירקנשטוק",
+   "group": "brand",
+   "brand": "birkenstock",
+   "stock": 89
+  },
+  {
+   "q": "דר מרטינס",
+   "group": "brand",
+   "brand": "dr martens",
+   "stock": 71
+  },
+  {
+   "q": "טימברלנד",
+   "group": "brand",
+   "brand": "timberland",
+   "stock": 3
+  },
+  {
+   "q": "פילה",
+   "group": "brand",
+   "brand": "fila",
+   "stock": 104
+  },
+  {
+   "q": "מיזונו",
+   "group": "brand",
+   "brand": "mizuno",
+   "stock": 590
+  },
+  {
+   "q": "ברוקס",
+   "group": "brand",
+   "brand": "brooks",
+   "stock": 292
+  },
+  {
+   "q": "סלומון",
+   "group": "brand",
+   "brand": "salomon",
+   "stock": 752
+  },
+  {
+   "q": "אומברו",
+   "group": "brand",
+   "brand": "umbro",
+   "stock": 8
+  },
+  {
+   "q": "קאפה",
+   "group": "brand",
+   "brand": "kappa",
+   "stock": 0
+  },
+  {
+   "q": "אוקלי",
+   "group": "brand",
+   "brand": "oakley",
+   "stock": 171
+  },
+  {
+   "q": "קנת קול",
+   "group": "brand",
+   "brand": "kenneth cole",
+   "stock": 1084
+  },
+  {
+   "q": "דיזל",
+   "group": "brand",
+   "brand": "diesel",
+   "stock": 1174
+  },
+  {
+   "q": "גאנט",
+   "group": "brand",
+   "brand": "gant",
+   "stock": 584
+  },
+  {
+   "q": "אלסה",
+   "group": "brand",
+   "brand": "ellesse",
+   "stock": 2
+  },
+  {
+   "q": "ספידו",
+   "group": "brand",
+   "brand": "speedo",
+   "stock": 133
+  },
+  {
+   "q": "פוקס",
+   "group": "brand",
+   "store": "פוקס",
+   "stock": 1974
+  },
+  {
+   "q": "רנואר",
+   "group": "brand",
+   "store": "רנואר",
+   "stock": 1010
+  },
+  {
+   "q": "המשביר",
+   "group": "brand",
+   "store": "המשביר",
+   "stock": 3103
+  },
+  {
+   "q": "פקטורי 54",
+   "group": "brand",
+   "store": "פקטורי",
+   "stock": 5505
+  },
+  {
+   "q": "נייקי אייר פורס 1",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "air force 1|אייר פורס 1|af1"
+   ],
+   "stock": 490
+  },
+  {
+   "q": "nike air force 1",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "air force 1|af1|אייר פורס 1"
+   ],
+   "stock": 490
+  },
+  {
+   "q": "נייקי אייר מקס",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "air max|אייר מקס"
+   ],
+   "stock": 1386
+  },
+  {
+   "q": "nike air max 90",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "air max 90|אייר מקס 90"
+   ],
+   "stock": 176
+  },
+  {
+   "q": "נייקי דאנק",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "dunk|דאנק"
+   ],
+   "stock": 366
+  },
+  {
+   "q": "נייקי פגסוס",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "pegasus|פגסוס|פגאסוס"
+   ],
+   "stock": 463
+  },
+  {
+   "q": "nike pegasus 41",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "pegasus.{0,4}41|פגסוס 41"
+   ],
+   "stock": 82
+  },
+  {
+   "q": "נייקי קורטז",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "cortez|קורטז"
+   ],
+   "stock": 73
+  },
+  {
+   "q": "נייקי וומרו",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "vomero|וומרו"
+   ],
+   "stock": 344
+  },
+  {
+   "q": "נייקי מרקוריאל",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "mercurial|מרקוריאל"
+   ],
+   "stock": 167
+  },
+  {
+   "q": "נייקי טק",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "tech|טק"
+   ],
+   "stock": 209
+  },
+  {
+   "q": "אדידס סמבה",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "samba|סמבה"
+   ],
+   "stock": 337
+  },
+  {
+   "q": "adidas samba",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "samba|סמבה"
+   ],
+   "stock": 337
+  },
+  {
+   "q": "אדידס גאזל",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "gazelle|גאזל|גזל"
+   ],
+   "stock": 183
+  },
+  {
+   "q": "אדידס קמפוס",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "campus|קמפוס"
+   ],
+   "stock": 126
+  },
+  {
+   "q": "אדידס סופרסטאר",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "superstar|סופרסטאר"
+   ],
+   "stock": 21
+  },
+  {
+   "q": "אדידס סטן סמית",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "stan smith|סטן סמית"
+   ],
+   "stock": 53
+  },
+  {
+   "q": "אדידס אולטרהבוסט",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "ultraboost|אולטרהבוסט|ultra boost"
+   ],
+   "stock": 55
+  },
+  {
+   "q": "אדידס אדילט",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "adilette|אדילט"
+   ],
+   "stock": 50
+  },
+  {
+   "q": "אדידס ספיישל",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "spezial|ספיציאל|ספיישל"
+   ],
+   "stock": 146
+  },
+  {
+   "q": "אדידס פורום",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "forum|פורום"
+   ],
+   "stock": 48
+  },
+  {
+   "q": "אדידס פרדטור",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "predator|פרדטור"
+   ],
+   "stock": 66
+  },
+  {
+   "q": "adidas ultraboost 5",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "ultraboost 5|ultra ?boost.{0,4}5"
+   ],
+   "stock": 27
+  },
+  {
+   "q": "ניו באלאנס 574",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "574"
+   ],
+   "stock": 81
+  },
+  {
+   "q": "ניו באלאנס 530",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "530"
+   ],
+   "stock": 96
+  },
+  {
+   "q": "new balance 9060",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "9060"
+   ],
+   "stock": 185
+  },
+  {
+   "q": "ניו באלאנס 990",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "990"
+   ],
+   "stock": 58
+  },
+  {
+   "q": "ניו באלאנס 327",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "327"
+   ],
+   "stock": 64
+  },
+  {
+   "q": "new balance 2002r",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "2002"
+   ],
+   "stock": 112
+  },
+  {
+   "q": "ניו באלאנס פרש פום",
+   "group": "brand_model",
+   "brand": "new balance",
+   "model": [
+    "fresh foam|פרש פום"
+   ],
+   "stock": 50
+  },
+  {
+   "q": "אסיקס ג'ל קאיאנו",
+   "group": "brand_model",
+   "brand": "asics",
+   "model": [
+    "kayano|קאיאנו"
+   ],
+   "stock": 162
+  },
+  {
+   "q": "אסיקס נימבוס",
+   "group": "brand_model",
+   "brand": "asics",
+   "model": [
+    "nimbus|נימבוס"
+   ],
+   "stock": 86
+  },
+  {
+   "q": "asics gel 1130",
+   "group": "brand_model",
+   "brand": "asics",
+   "model": [
+    "1130"
+   ],
+   "stock": 51
+  },
+  {
+   "q": "אסיקס נובבלאסט",
+   "group": "brand_model",
+   "brand": "asics",
+   "model": [
+    "novablast|נובהבלאסט|נובבלאסט"
+   ],
+   "stock": 18
+  },
+  {
+   "q": "אסיקס גל",
+   "group": "brand_model",
+   "brand": "asics",
+   "model": [
+    "gel|ג'ל|גל"
+   ],
+   "stock": 496
+  },
+  {
+   "q": "הוקה קליפטון",
+   "group": "brand_model",
+   "brand": "hoka",
+   "model": [
+    "clifton|קליפטון"
+   ],
+   "stock": 440
+  },
+  {
+   "q": "הוקה בונדי",
+   "group": "brand_model",
+   "brand": "hoka",
+   "model": [
+    "bondi|בונדי"
+   ],
+   "stock": 333
+  },
+  {
+   "q": "hoka mach",
+   "group": "brand_model",
+   "brand": "hoka",
+   "model": [
+    "mach|מאך"
+   ],
+   "stock": 148
+  },
+  {
+   "q": "סאקוני טריומף",
+   "group": "brand_model",
+   "brand": "saucony",
+   "model": [
+    "triumph|טריומף"
+   ],
+   "stock": 24
+  },
+  {
+   "q": "סאקוני גייד",
+   "group": "brand_model",
+   "brand": "saucony",
+   "model": [
+    "guide|גייד"
+   ],
+   "stock": 1
+  },
+  {
+   "q": "סאקוני ריד",
+   "group": "brand_model",
+   "brand": "saucony",
+   "model": [
+    "ride|רייד"
+   ],
+   "stock": 6
+  },
+  {
+   "q": "פומה סודה",
+   "group": "brand_model",
+   "brand": "puma",
+   "model": [
+    "suede|סווייד|סודה"
+   ],
+   "stock": 44
+  },
+  {
+   "q": "פומה ספידקט",
+   "group": "brand_model",
+   "brand": "puma",
+   "model": [
+    "speedcat|ספידקט"
+   ],
+   "stock": 28
+  },
+  {
+   "q": "פומה פלרמו",
+   "group": "brand_model",
+   "brand": "puma",
+   "model": [
+    "palermo|פלרמו"
+   ],
+   "stock": 7
+  },
+  {
+   "q": "פומה קאלי",
+   "group": "brand_model",
+   "brand": "puma",
+   "model": [
+    "cali|קאלי"
+   ],
+   "stock": 1
+  },
+  {
+   "q": "סקצרס די לייטס",
+   "group": "brand_model",
+   "brand": "skechers",
+   "model": [
+    "d.?lites|די.?לייטס"
+   ],
+   "stock": 7
+  },
+  {
+   "q": "סקצרס גו ווק",
+   "group": "brand_model",
+   "brand": "skechers",
+   "model": [
+    "go ?walk|גו ווק"
+   ],
+   "stock": 75
+  },
+  {
+   "q": "skechers arch fit",
+   "group": "brand_model",
+   "brand": "skechers",
+   "model": [
+    "arch fit|ארץ' פיט"
+   ],
+   "stock": 68
+  },
+  {
+   "q": "קרוקס קלאסיק",
+   "group": "brand_model",
+   "brand": "crocs",
+   "model": [
+    "classic|קלאסי"
+   ],
+   "stock": 173
+  },
+  {
+   "q": "קרוקס ג'יביטס",
+   "group": "brand_model",
+   "brand": "crocs",
+   "model": [
+    "jibbitz|ג'יביט"
+   ],
+   "stock": 0
+  },
+  {
+   "q": "קרוקס סלייד",
+   "group": "brand_model",
+   "brand": "crocs",
+   "model": [
+    "slide|סלייד"
+   ],
+   "stock": 27
+  },
+  {
+   "q": "ונס אולד סקול",
+   "group": "brand_model",
+   "brand": "vans",
+   "model": [
+    "old skool|אולד סקול"
+   ],
+   "stock": 7
+  },
+  {
+   "q": "vans old skool",
+   "group": "brand_model",
+   "brand": "vans",
+   "model": [
+    "old skool|אולד סקול"
+   ],
+   "stock": 7
+  },
+  {
+   "q": "קונברס צ'אק טיילור",
+   "group": "brand_model",
+   "brand": "converse",
+   "model": [
+    "chuck|צ'אק|אולסטאר|all star"
+   ],
+   "stock": 107
+  },
+  {
+   "q": "קונברס אול סטאר",
+   "group": "brand_model",
+   "brand": "converse",
+   "model": [
+    "all star|אולסטאר|אול סטאר|chuck"
+   ],
+   "stock": 107
+  },
+  {
+   "q": "ריבוק קלאב סי",
+   "group": "brand_model",
+   "brand": "reebok",
+   "model": [
+    "club c|קלאב"
+   ],
+   "stock": 33
+  },
+  {
+   "q": "ג'ורדן 1",
+   "group": "brand_model",
+   "brand": "jordan",
+   "model": [
+    "jordan.{0,6}1\\b|ג'ורדן 1"
+   ],
+   "stock": 419
+  },
+  {
+   "q": "נייקי ג'ורדן",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "jordan|ג'ורדן"
+   ],
+   "stock": 1833
+  },
+  {
+   "q": "אנדר ארמור צ'ארג'ד",
+   "group": "brand_model",
+   "brand": "under armour",
+   "model": [
+    "charged|צ'ארג"
+   ],
+   "stock": 12
+  },
+  {
+   "q": "דר מרטינס 1460",
+   "group": "brand_model",
+   "brand": "dr martens",
+   "model": [
+    "1460"
+   ],
+   "stock": 14
+  },
+  {
+   "q": "בירקנשטוק ארזונה",
+   "group": "brand_model",
+   "brand": "birkenstock",
+   "model": [
+    "arizona|ארזונה"
+   ],
+   "stock": 48
+  },
+  {
+   "q": "אדידס אלפאבונס",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "alphabounce|אלפאבאונס"
+   ],
+   "stock": 0
+  },
+  {
+   "q": "נייקי אייר ג'ורדן 1 לואו",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "jordan.{0,12}low|ג'ורדן.*לואו|1 low"
+   ],
+   "stock": 539
+  },
+  {
+   "q": "נייקי רבולושן",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "revolution|רבולושן"
+   ],
+   "stock": 410
+  },
+  {
+   "q": "אדידס יוניסקס כפכף אדילט",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "adilette|אדילט"
+   ],
+   "stock": 50
+  },
+  {
+   "q": "נייקי פנדה דאנק",
+   "group": "brand_model",
+   "brand": "nike",
+   "model": [
+    "dunk.*panda|panda|דאנק"
+   ],
+   "stock": 67
+  },
+  {
+   "q": "אדידס טרקס",
+   "group": "brand_model",
+   "brand": "adidas",
+   "model": [
+    "terrex|טרקס"
+   ],
+   "stock": 15
+  },
+  {
+   "q": "אדידס שחור 42",
+   "group": "colour_size",
+   "brand": "adidas",
+   "colour": "black",
+   "size": "42",
+   "stock": 2361
+  },
+  {
+   "q": "נייקי לבן 43",
+   "group": "colour_size",
+   "brand": "nike",
+   "colour": "white",
+   "size": "43",
+   "stock": 6460
+  },
+  {
+   "q": "נייקי שחור 44",
+   "group": "colour_size",
+   "brand": "nike",
+   "colour": "black",
+   "size": "44",
+   "stock": 7139
+  },
+  {
+   "q": "פומה שחור 40",
+   "group": "colour_size",
+   "brand": "puma",
+   "colour": "black",
+   "size": "40",
+   "stock": 328
+  },
+  {
+   "q": "אדידס לבן 41",
+   "group": "colour_size",
+   "brand": "adidas",
+   "colour": "white",
+   "size": "41",
+   "stock": 2330
+  },
+  {
+   "q": "ניו באלאנס אפור 42",
+   "group": "colour_size",
+   "brand": "new balance",
+   "colour": "grey",
+   "size": "42",
+   "stock": 1116
+  },
+  {
+   "q": "אסיקס כחול 43",
+   "group": "colour_size",
+   "brand": "asics",
+   "colour": "blue",
+   "size": "43",
+   "stock": 266
+  },
+  {
+   "q": "סקצרס שחור 38",
+   "group": "colour_size",
+   "brand": "skechers",
+   "colour": "black",
+   "size": "38",
+   "stock": 470
+  },
+  {
+   "q": "קרוקס שחור 39",
+   "group": "colour_size",
+   "brand": "crocs",
+   "colour": "black",
+   "size": "39",
+   "stock": 266
+  },
+  {
+   "q": "נייקי אדום 45",
+   "group": "colour_size",
+   "brand": "nike",
+   "colour": "red",
+   "size": "45",
+   "stock": 3381
+  },
+  {
+   "q": "adidas black 42",
+   "group": "colour_size",
+   "brand": "adidas",
+   "colour": "black",
+   "size": "42",
+   "stock": 2361
+  },
+  {
+   "q": "nike white 40",
+   "group": "colour_size",
+   "brand": "nike",
+   "colour": "white",
+   "size": "40",
+   "stock": 6460
+  },
+  {
+   "q": "שמלה שחורה",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "black",
+   "stock": 6397
+  },
+  {
+   "q": "שמלה לבנה",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "white",
+   "stock": 5318
+  },
+  {
+   "q": "שמלה אדומה",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "red",
+   "stock": 4860
+  },
+  {
+   "q": "שמלה כחולה",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "blue",
+   "stock": 5380
+  },
+  {
+   "q": "שמלה ירוקה",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "green",
+   "stock": 4823
+  },
+  {
+   "q": "חולצה שחורה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "black",
+   "stock": 11994
+  },
+  {
+   "q": "חולצה לבנה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "white",
+   "stock": 11128
+  },
+  {
+   "q": "חולצה כחולה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "blue",
+   "stock": 10070
+  },
+  {
+   "q": "חולצה אדומה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "red",
+   "stock": 8347
+  },
+  {
+   "q": "חולצה ורודה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "pink",
+   "stock": 8062
+  },
+  {
+   "q": "חולצה ירוקה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "green",
+   "stock": 8625
+  },
+  {
+   "q": "חולצה צהובה",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "colour": "yellow",
+   "stock": 7782
+  },
+  {
+   "q": "מכנסיים שחורים",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "colour": "black",
+   "stock": 10451
+  },
+  {
+   "q": "מכנסיים כחולים",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "colour": "blue",
+   "stock": 8747
+  },
+  {
+   "q": "מכנסיים בז'",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "colour": "beige",
+   "stock": 7499
+  },
+  {
+   "q": "מכנסיים אפורים",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "colour": "grey",
+   "stock": 7878
+  },
+  {
+   "q": "ג'ינס כחול",
+   "group": "colour_size",
+   "types": [
+    "jeans"
+   ],
+   "colour": "blue",
+   "stock": 6457
+  },
+  {
+   "q": "ג'ינס שחור",
+   "group": "colour_size",
+   "types": [
+    "jeans"
+   ],
+   "colour": "black",
+   "stock": 6773
+  },
+  {
+   "q": "סניקרס לבנים",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "white",
+   "stock": 16189
+  },
+  {
+   "q": "סניקרס שחורים",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "black",
+   "stock": 18329
+  },
+  {
+   "q": "נעלי ספורט לבנות",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "white",
+   "stock": 16189
+  },
+  {
+   "q": "נעלי ספורט שחורות",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "black",
+   "stock": 18329
+  },
+  {
+   "q": "נעלי ריצה כחולות",
+   "group": "colour_size",
+   "types": [
+    "running_shoes"
+   ],
+   "colour": "blue",
+   "stock": 6303
+  },
+  {
+   "q": "נעלי ריצה שחורות",
+   "group": "colour_size",
+   "types": [
+    "running_shoes"
+   ],
+   "colour": "black",
+   "stock": 7573
+  },
+  {
+   "q": "כפכפים שחורים",
+   "group": "colour_size",
+   "types": [
+    "flipflops"
+   ],
+   "colour": "black",
+   "stock": 6657
+  },
+  {
+   "q": "סנדלים חומים",
+   "group": "colour_size",
+   "types": [
+    "sandals"
+   ],
+   "colour": "brown",
+   "stock": 4775
+  },
+  {
+   "q": "מגפיים שחורים",
+   "group": "colour_size",
+   "types": [
+    "boots"
+   ],
+   "colour": "black",
+   "stock": 6617
+  },
+  {
+   "q": "נעלי בית ורודות",
+   "group": "colour_size",
+   "types": [
+    "slippers"
+   ],
+   "colour": "pink",
+   "stock": 4520
+  },
+  {
+   "q": "תיק שחור",
+   "group": "colour_size",
+   "types": [
+    "bag"
+   ],
+   "colour": "black",
+   "stock": 8527
+  },
+  {
+   "q": "תיק גב כחול",
+   "group": "colour_size",
+   "types": [
+    "backpack"
+   ],
+   "colour": "blue",
+   "stock": 5430
+  },
+  {
+   "q": "קפוצ'ון אפור",
+   "group": "colour_size",
+   "types": [
+    "hoodie"
+   ],
+   "colour": "grey",
+   "stock": 6276
+  },
+  {
+   "q": "קפוצ'ון שחור",
+   "group": "colour_size",
+   "types": [
+    "hoodie"
+   ],
+   "colour": "black",
+   "stock": 7683
+  },
+  {
+   "q": "ג'קט שחור",
+   "group": "colour_size",
+   "types": [
+    "jacket"
+   ],
+   "colour": "black",
+   "stock": 7944
+  },
+  {
+   "q": "מעיל שחור",
+   "group": "colour_size",
+   "types": [
+    "coat"
+   ],
+   "colour": "black",
+   "stock": 7944
+  },
+  {
+   "q": "חגורה שחורה",
+   "group": "colour_size",
+   "types": [
+    "belt"
+   ],
+   "colour": "black",
+   "stock": 6125
+  },
+  {
+   "q": "כובע שחור",
+   "group": "colour_size",
+   "types": [
+    "hat"
+   ],
+   "colour": "black",
+   "stock": 6509
+  },
+  {
+   "q": "טייץ שחור",
+   "group": "colour_size",
+   "types": [
+    "tights"
+   ],
+   "colour": "black",
+   "stock": 6224
+  },
+  {
+   "q": "בגד ים שחור",
+   "group": "colour_size",
+   "types": [
+    "swimwear"
+   ],
+   "colour": "black",
+   "stock": 6231
+  },
+  {
+   "q": "חצאית שחורה",
+   "group": "colour_size",
+   "types": [
+    "skirt"
+   ],
+   "colour": "black",
+   "stock": 5970
+  },
+  {
+   "q": "סוודר אפור",
+   "group": "colour_size",
+   "types": [
+    "sweater"
+   ],
+   "colour": "grey",
+   "stock": 5399
+  },
+  {
+   "q": "טישירט לבנה",
+   "group": "colour_size",
+   "types": [
+    "tshirt"
+   ],
+   "colour": "white",
+   "stock": 11652
+  },
+  {
+   "q": "black dress",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "colour": "black",
+   "stock": 6397
+  },
+  {
+   "q": "white sneakers",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "white",
+   "stock": 16189
+  },
+  {
+   "q": "black hoodie",
+   "group": "colour_size",
+   "types": [
+    "hoodie"
+   ],
+   "colour": "black",
+   "stock": 7683
+  },
+  {
+   "q": "שמלה M",
+   "group": "colour_size",
+   "types": [
+    "dress"
+   ],
+   "size": "m",
+   "gender": "women",
+   "stock": 8333
+  },
+  {
+   "q": "חולצה L",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "size": "l",
+   "stock": 20422
+  },
+  {
+   "q": "חולצה XL",
+   "group": "colour_size",
+   "types": [
+    "shirt"
+   ],
+   "size": "xl",
+   "stock": 20422
+  },
+  {
+   "q": "טישירט S",
+   "group": "colour_size",
+   "types": [
+    "tshirt"
+   ],
+   "size": "s",
+   "stock": 21545
+  },
+  {
+   "q": "מכנסיים XL",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "size": "xl",
+   "stock": 16251
+  },
+  {
+   "q": "קפוצ'ון L",
+   "group": "colour_size",
+   "types": [
+    "hoodie"
+   ],
+   "size": "l",
+   "stock": 10552
+  },
+  {
+   "q": "נעלי ריצה 42",
+   "group": "colour_size",
+   "types": [
+    "running_shoes"
+   ],
+   "size": "42",
+   "stock": 10690
+  },
+  {
+   "q": "סניקרס 40",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "size": "40",
+   "stock": 29372
+  },
+  {
+   "q": "נעלי ספורט 44",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "size": "44",
+   "stock": 29372
+  },
+  {
+   "q": "סנדלים 38",
+   "group": "colour_size",
+   "types": [
+    "sandals"
+   ],
+   "size": "38",
+   "stock": 9168
+  },
+  {
+   "q": "כפכפים 41",
+   "group": "colour_size",
+   "types": [
+    "flipflops"
+   ],
+   "size": "41",
+   "stock": 9311
+  },
+  {
+   "q": "מגפיים 39",
+   "group": "colour_size",
+   "types": [
+    "boots"
+   ],
+   "size": "39",
+   "stock": 9008
+  },
+  {
+   "q": "נעלי בית 37",
+   "group": "colour_size",
+   "types": [
+    "slippers"
+   ],
+   "size": "37",
+   "stock": 7748
+  },
+  {
+   "q": "נעליים מידה 43",
+   "group": "colour_size",
+   "types": [
+    "shoes"
+   ],
+   "size": "43",
+   "stock": 32585
+  },
+  {
+   "q": "נעליים מידה 36",
+   "group": "colour_size",
+   "types": [
+    "shoes"
+   ],
+   "size": "36",
+   "stock": 32585
+  },
+  {
+   "q": "ג'ינס 32",
+   "group": "colour_size",
+   "types": [
+    "jeans"
+   ],
+   "size": "32",
+   "stock": 9818
+  },
+  {
+   "q": "מכנסיים 30",
+   "group": "colour_size",
+   "types": [
+    "pants"
+   ],
+   "size": "30",
+   "stock": 16251
+  },
+  {
+   "q": "נעלי כדורגל 42",
+   "group": "colour_size",
+   "types": [
+    "football_shoes"
+   ],
+   "size": "42",
+   "stock": 7796
+  },
+  {
+   "q": "סניקרס לנשים 38",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "size": "38",
+   "gender": "women",
+   "stock": 22710
+  },
+  {
+   "q": "סניקרס לגברים 45",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "size": "45",
+   "gender": "men",
+   "stock": 24264
+  },
+  {
+   "q": "shoes size 42",
+   "group": "colour_size",
+   "types": [
+    "shoes"
+   ],
+   "size": "42",
+   "stock": 32585
+  },
+  {
+   "q": "sneakers 41",
+   "group": "colour_size",
+   "types": [
+    "sneakers"
+   ],
+   "size": "41",
+   "stock": 29372
+  },
+  {
+   "q": "נעלי ריצה לנשים",
+   "group": "gender_age",
+   "types": [
+    "running_shoes"
+   ],
+   "gender": "women",
+   "stock": 8961
+  },
+  {
+   "q": "נעלי ריצה לגברים",
+   "group": "gender_age",
+   "types": [
+    "running_shoes"
+   ],
+   "gender": "men",
+   "stock": 9317
+  },
+  {
+   "q": "סניקרס לנשים",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "women",
+   "stock": 22710
+  },
+  {
+   "q": "סניקרס לגברים",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "men",
+   "stock": 24264
+  },
+  {
+   "q": "נעלי ספורט לנשים",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "women",
+   "stock": 22710
+  },
+  {
+   "q": "נעלי ספורט לגברים",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "men",
+   "stock": 24264
+  },
+  {
+   "q": "חולצה לגברים",
+   "group": "gender_age",
+   "types": [
+    "shirt"
+   ],
+   "gender": "men",
+   "stock": 17498
+  },
+  {
+   "q": "חולצה לנשים",
+   "group": "gender_age",
+   "types": [
+    "shirt"
+   ],
+   "gender": "women",
+   "stock": 12378
+  },
+  {
+   "q": "חולצה כחולה לגברים",
+   "group": "gender_age",
+   "types": [
+    "shirt"
+   ],
+   "gender": "men",
+   "stock": 17498
+  },
+  {
+   "q": "מכנסיים לגברים",
+   "group": "gender_age",
+   "types": [
+    "pants"
+   ],
+   "gender": "men",
+   "stock": 13542
+  },
+  {
+   "q": "מכנסיים לנשים",
+   "group": "gender_age",
+   "types": [
+    "pants"
+   ],
+   "gender": "women",
+   "stock": 11810
+  },
+  {
+   "q": "ג'ינס לנשים",
+   "group": "gender_age",
+   "types": [
+    "jeans"
+   ],
+   "gender": "women",
+   "stock": 8476
+  },
+  {
+   "q": "ג'ינס לגברים",
+   "group": "gender_age",
+   "types": [
+    "jeans"
+   ],
+   "gender": "men",
+   "stock": 8654
+  },
+  {
+   "q": "קפוצ'ון לגברים",
+   "group": "gender_age",
+   "types": [
+    "hoodie"
+   ],
+   "gender": "men",
+   "stock": 9282
+  },
+  {
+   "q": "קפוצ'ון לנשים",
+   "group": "gender_age",
+   "types": [
+    "hoodie"
+   ],
+   "gender": "women",
+   "stock": 8563
+  },
+  {
+   "q": "ג'קט לנשים",
+   "group": "gender_age",
+   "types": [
+    "jacket"
+   ],
+   "gender": "women",
+   "stock": 9030
+  },
+  {
+   "q": "מעיל לגברים",
+   "group": "gender_age",
+   "types": [
+    "coat"
+   ],
+   "gender": "men",
+   "stock": 9486
+  },
+  {
+   "q": "מעיל לנשים",
+   "group": "gender_age",
+   "types": [
+    "coat"
+   ],
+   "gender": "women",
+   "stock": 9030
+  },
+  {
+   "q": "סנדלים לנשים",
+   "group": "gender_age",
+   "types": [
+    "sandals"
+   ],
+   "gender": "women",
+   "stock": 8423
+  },
+  {
+   "q": "סנדלים לגברים",
+   "group": "gender_age",
+   "types": [
+    "sandals"
+   ],
+   "gender": "men",
+   "stock": 7629
+  },
+  {
+   "q": "כפכפים לנשים",
+   "group": "gender_age",
+   "types": [
+    "flipflops"
+   ],
+   "gender": "women",
+   "stock": 8364
+  },
+  {
+   "q": "כפכפים לגברים",
+   "group": "gender_age",
+   "types": [
+    "flipflops"
+   ],
+   "gender": "men",
+   "stock": 7881
+  },
+  {
+   "q": "נעלי בית לנשים",
+   "group": "gender_age",
+   "types": [
+    "slippers"
+   ],
+   "gender": "women",
+   "stock": 7072
+  },
+  {
+   "q": "נעלי בית לגברים",
+   "group": "gender_age",
+   "types": [
+    "slippers"
+   ],
+   "gender": "men",
+   "stock": 7036
+  },
+  {
+   "q": "מגפיים לנשים",
+   "group": "gender_age",
+   "types": [
+    "boots"
+   ],
+   "gender": "women",
+   "stock": 8164
+  },
+  {
+   "q": "טייץ לנשים",
+   "group": "gender_age",
+   "types": [
+    "tights"
+   ],
+   "gender": "women",
+   "stock": 7446
+  },
+  {
+   "q": "בגד ים לנשים",
+   "group": "gender_age",
+   "types": [
+    "swimwear"
+   ],
+   "gender": "women",
+   "stock": 7435
+  },
+  {
+   "q": "בגד ים לגברים",
+   "group": "gender_age",
+   "types": [
+    "swimwear"
+   ],
+   "gender": "men",
+   "stock": 7766
+  },
+  {
+   "q": "תחתונים לנשים",
+   "group": "gender_age",
+   "types": [
+    "underwear"
+   ],
+   "gender": "women",
+   "stock": 7677
+  },
+  {
+   "q": "תחתונים לגברים",
+   "group": "gender_age",
+   "types": [
+    "underwear"
+   ],
+   "gender": "men",
+   "stock": 7540
+  },
+  {
+   "q": "שמלה לנשים",
+   "group": "gender_age",
+   "types": [
+    "dress"
+   ],
+   "gender": "women",
+   "stock": 8333
+  },
+  {
+   "q": "חצאית לנשים",
+   "group": "gender_age",
+   "types": [
+    "skirt"
+   ],
+   "gender": "women",
+   "stock": 7423
+  },
+  {
+   "q": "תיק לנשים",
+   "group": "gender_age",
+   "types": [
+    "bag"
+   ],
+   "gender": "women",
+   "stock": 10721
+  },
+  {
+   "q": "תיק לגברים",
+   "group": "gender_age",
+   "types": [
+    "bag"
+   ],
+   "gender": "men",
+   "stock": 9474
+  },
+  {
+   "q": "אימונית לגברים",
+   "group": "gender_age",
+   "types": [
+    "tracksuit"
+   ],
+   "gender": "men",
+   "stock": 13116
+  },
+  {
+   "q": "גרביים לגברים",
+   "group": "gender_age",
+   "types": [
+    "socks"
+   ],
+   "gender": "men",
+   "stock": 7965
+  },
+  {
+   "q": "כובע לגברים",
+   "group": "gender_age",
+   "types": [
+    "hat"
+   ],
+   "gender": "men",
+   "stock": 8213
+  },
+  {
+   "q": "נעלי כדורגל לגברים",
+   "group": "gender_age",
+   "types": [
+    "football_shoes"
+   ],
+   "gender": "men",
+   "stock": 7215
+  },
+  {
+   "q": "men shoes",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "gender": "men",
+   "stock": 25596
+  },
+  {
+   "q": "women sneakers",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "women",
+   "stock": 22710
+  },
+  {
+   "q": "נעלי ילדים",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "gender": "kids",
+   "stock": 17380
+  },
+  {
+   "q": "סניקרס לילדים",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "kids",
+   "stock": 16100
+  },
+  {
+   "q": "נעלי ילדות",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "gender": "kids",
+   "stock": 17380
+  },
+  {
+   "q": "נעלי בנים",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "gender": "kids",
+   "stock": 17380
+  },
+  {
+   "q": "חולצה לילדים",
+   "group": "gender_age",
+   "types": [
+    "shirt"
+   ],
+   "gender": "kids",
+   "stock": 10873
+  },
+  {
+   "q": "מכנסיים לילדים",
+   "group": "gender_age",
+   "types": [
+    "pants"
+   ],
+   "gender": "kids",
+   "stock": 10819
+  },
+  {
+   "q": "שמלה לילדות",
+   "group": "gender_age",
+   "types": [
+    "dress"
+   ],
+   "gender": "kids",
+   "stock": 7832
+  },
+  {
+   "q": "קפוצ'ון לילדים",
+   "group": "gender_age",
+   "types": [
+    "hoodie"
+   ],
+   "gender": "kids",
+   "stock": 8101
+  },
+  {
+   "q": "בגד ים לילדים",
+   "group": "gender_age",
+   "types": [
+    "swimwear"
+   ],
+   "gender": "kids",
+   "stock": 7223
+  },
+  {
+   "q": "נעלי תינוקות",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "gender": "kids",
+   "stock": 17380
+  },
+  {
+   "q": "סנדלים לילדים",
+   "group": "gender_age",
+   "types": [
+    "sandals"
+   ],
+   "gender": "kids",
+   "stock": 7955
+  },
+  {
+   "q": "כפכפים לילדים",
+   "group": "gender_age",
+   "types": [
+    "flipflops"
+   ],
+   "gender": "kids",
+   "stock": 7378
+  },
+  {
+   "q": "נעלי כדורגל לילדים",
+   "group": "gender_age",
+   "types": [
+    "football_shoes"
+   ],
+   "gender": "kids",
+   "stock": 7126
+  },
+  {
+   "q": "תיק גב לילדים",
+   "group": "gender_age",
+   "types": [
+    "backpack"
+   ],
+   "gender": "kids",
+   "stock": 7373
+  },
+  {
+   "q": "מגפיים לילדים",
+   "group": "gender_age",
+   "types": [
+    "boots"
+   ],
+   "gender": "kids",
+   "stock": 7169
+  },
+  {
+   "q": "נעלי ריצה לילדים",
+   "group": "gender_age",
+   "types": [
+    "running_shoes"
+   ],
+   "gender": "kids",
+   "stock": 8197
+  },
+  {
+   "q": "בגדי תינוקות",
+   "group": "gender_age",
+   "gender": "kids",
+   "stock": 42681
+  },
+  {
+   "q": "בגדי ילדים",
+   "group": "gender_age",
+   "gender": "kids",
+   "stock": 42681
+  },
+  {
+   "q": "נעלי יוניסקס",
+   "group": "gender_age",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "סניקרס יוניסקס",
+   "group": "gender_age",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נייקי לנשים",
+   "group": "gender_age",
+   "brand": "nike",
+   "gender": "women",
+   "stock": 7969
+  },
+  {
+   "q": "נייקי לגברים",
+   "group": "gender_age",
+   "brand": "nike",
+   "gender": "men",
+   "stock": 9582
+  },
+  {
+   "q": "אדידס לנשים",
+   "group": "gender_age",
+   "brand": "adidas",
+   "gender": "women",
+   "stock": 2336
+  },
+  {
+   "q": "אדידס לגברים",
+   "group": "gender_age",
+   "brand": "adidas",
+   "gender": "men",
+   "stock": 2877
+  },
+  {
+   "q": "נייקי ילדים",
+   "group": "gender_age",
+   "brand": "nike",
+   "gender": "kids",
+   "stock": 5143
+  },
+  {
+   "q": "אדידס ילדים",
+   "group": "gender_age",
+   "brand": "adidas",
+   "gender": "kids",
+   "stock": 1716
+  },
+  {
+   "q": "פומה לנשים",
+   "group": "gender_age",
+   "brand": "puma",
+   "gender": "women",
+   "stock": 329
+  },
+  {
+   "q": "פומה לגברים",
+   "group": "gender_age",
+   "brand": "puma",
+   "gender": "men",
+   "stock": 363
+  },
+  {
+   "q": "קרוקס לילדים",
+   "group": "gender_age",
+   "brand": "crocs",
+   "gender": "kids",
+   "stock": 245
+  },
+  {
+   "q": "סקצרס לנשים",
+   "group": "gender_age",
+   "brand": "skechers",
+   "gender": "women",
+   "stock": 400
+  },
+  {
+   "q": "נייקיי",
+   "group": "typo",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "אדידאס",
+   "group": "typo",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "אדדס",
+   "group": "typo",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "adiddas",
+   "group": "typo",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "adidass",
+   "group": "typo",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "nikee",
+   "group": "typo",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "nikey",
+   "group": "typo",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "פומא",
+   "group": "typo",
+   "brand": "puma",
+   "stock": 479
+  },
+  {
+   "q": "pumma",
+   "group": "typo",
+   "brand": "puma",
+   "stock": 479
+  },
+  {
+   "q": "סקצ׳רס",
+   "group": "typo",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "סקטשרס",
+   "group": "typo",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "סקאצרס",
+   "group": "typo",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "קרוקז",
+   "group": "typo",
+   "brand": "crocs",
+   "stock": 484
+  },
+  {
+   "q": "ניו בלאנס",
+   "group": "typo",
+   "brand": "new balance",
+   "stock": 1488
+  },
+  {
+   "q": "ניובאלאנס",
+   "group": "typo",
+   "brand": "new balance",
+   "stock": 1488
+  },
+  {
+   "q": "אסיקז",
+   "group": "typo",
+   "brand": "asics",
+   "stock": 734
+  },
+  {
+   "q": "רבוק",
+   "group": "typo",
+   "brand": "reebok",
+   "stock": 275
+  },
+  {
+   "q": "וואנס",
+   "group": "typo",
+   "brand": "vans",
+   "stock": 24
+  },
+  {
+   "q": "קנברס",
+   "group": "typo",
+   "brand": "converse",
+   "stock": 225
+  },
+  {
+   "q": "הוקא",
+   "group": "typo",
+   "brand": "hoka",
+   "stock": 1952
+  },
+  {
+   "q": "אנדרארמור",
+   "group": "typo",
+   "brand": "under armour",
+   "stock": 191
+  },
+  {
+   "q": "לקוסטה",
+   "group": "typo",
+   "brand": "lacoste",
+   "stock": 818
+  },
+  {
+   "q": "סנקרס",
+   "group": "typo",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "סניקרז",
+   "group": "typo",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "כפכפין",
+   "group": "typo",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "כפכפם",
+   "group": "typo",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "נעלי רצה",
+   "group": "typo",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי ריצא",
+   "group": "typo",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "שמלא",
+   "group": "typo",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "שמלאות",
+   "group": "typo",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "חולצא",
+   "group": "typo",
+   "types": [
+    "shirt"
+   ],
+   "stock": 20422
+  },
+  {
+   "q": "חולצות טי שרט",
+   "group": "typo",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "מכנסים",
+   "group": "typo",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "מכנסיים ג'נס",
+   "group": "typo",
+   "types": [
+    "jeans"
+   ],
+   "stock": 9818
+  },
+  {
+   "q": "גקט",
+   "group": "typo",
+   "types": [
+    "jacket"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "ג׳קט",
+   "group": "typo",
+   "types": [
+    "jacket"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "קפוצון",
+   "group": "typo",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "קפוצ׳ון",
+   "group": "typo",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "סווטשרט",
+   "group": "typo",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "סוטשירט",
+   "group": "typo",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "סנדאלים",
+   "group": "typo",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "סנדלם",
+   "group": "typo",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "מגפים",
+   "group": "typo",
+   "types": [
+    "boots"
+   ],
+   "stock": 9008
+  },
+  {
+   "q": "נעלים",
+   "group": "typo",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "נעליי ספורט",
+   "group": "typo",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נעלי בית נשים",
+   "group": "typo",
+   "types": [
+    "slippers"
+   ],
+   "stock": 7748
+  },
+  {
+   "q": "בגד-ים",
+   "group": "typo",
+   "types": [
+    "swimwear"
+   ],
+   "stock": 8475
+  },
+  {
+   "q": "טייצ",
+   "group": "typo",
+   "types": [
+    "tights"
+   ],
+   "stock": 8146
+  },
+  {
+   "q": "חגורא",
+   "group": "typo",
+   "types": [
+    "belt"
+   ],
+   "stock": 8134
+  },
+  {
+   "q": "תיק גאב",
+   "group": "typo",
+   "types": [
+    "backpack"
+   ],
+   "stock": 8538
+  },
+  {
+   "q": "sneekers",
+   "group": "typo",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "sneakrs",
+   "group": "typo",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "hoddie",
+   "group": "typo",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "jeens",
+   "group": "typo",
+   "types": [
+    "jeans"
+   ],
+   "stock": 9818
+  },
+  {
+   "q": "sandles",
+   "group": "typo",
+   "types": [
+    "sandals"
+   ],
+   "stock": 9168
+  },
+  {
+   "q": "runing shoes",
+   "group": "typo",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "dres",
+   "group": "typo",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "נייקי אייר פורס",
+   "group": "typo",
+   "brand": "nike",
+   "model": [
+    "air force|אייר פורס"
+   ],
+   "stock": 493
+  },
+  {
+   "q": "נייקי אייר פורז 1",
+   "group": "typo",
+   "brand": "nike",
+   "model": [
+    "air force 1|אייר פורס 1"
+   ],
+   "stock": 490
+  },
+  {
+   "q": "נייקי איר מקס",
+   "group": "typo",
+   "brand": "nike",
+   "model": [
+    "air max|אייר מקס"
+   ],
+   "stock": 1386
+  },
+  {
+   "q": "אדידס סמבא",
+   "group": "typo",
+   "brand": "adidas",
+   "model": [
+    "samba|סמבה"
+   ],
+   "stock": 337
+  },
+  {
+   "q": "אדידס גזל",
+   "group": "typo",
+   "brand": "adidas",
+   "model": [
+    "gazelle|גאזל|גזל"
+   ],
+   "stock": 183
+  },
+  {
+   "q": "nike air forse 1",
+   "group": "typo",
+   "brand": "nike",
+   "model": [
+    "air force 1|אייר פורס 1"
+   ],
+   "stock": 490
+  },
+  {
+   "q": "adidas sambba",
+   "group": "typo",
+   "brand": "adidas",
+   "model": [
+    "samba|סמבה"
+   ],
+   "stock": 337
+  },
+  {
+   "q": "ניו באלנס 574",
+   "group": "typo",
+   "brand": "new balance",
+   "model": [
+    "574"
+   ],
+   "stock": 81
+  },
+  {
+   "q": "נייקי פגאסוס",
+   "group": "typo",
+   "brand": "nike",
+   "model": [
+    "pegasus|פגסוס|פגאסוס"
+   ],
+   "stock": 463
+  },
+  {
+   "q": "אסיקס קיאנו",
+   "group": "typo",
+   "brand": "asics",
+   "model": [
+    "kayano|קאיאנו"
+   ],
+   "stock": 162
+  },
+  {
+   "q": "תביא לי בבקשה נעלי ריצה",
+   "group": "filler",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "אני מחפש חולצה שחורה",
+   "group": "filler",
+   "types": [
+    "shirt"
+   ],
+   "colour": "black",
+   "stock": 11994
+  },
+  {
+   "q": "רוצה לקנות סניקרס לבנים",
+   "group": "filler",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "white",
+   "stock": 16189
+  },
+  {
+   "q": "מחפשת שמלה לחתונה",
+   "group": "filler",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "אפשר נעלי בית לנשים",
+   "group": "filler",
+   "types": [
+    "slippers"
+   ],
+   "gender": "women",
+   "stock": 7072
+  },
+  {
+   "q": "מחפש מכנסי ג'ינס לגברים",
+   "group": "filler",
+   "types": [
+    "jeans"
+   ],
+   "gender": "men",
+   "stock": 8654
+  },
+  {
+   "q": "איפה אפשר למצוא כפכפים",
+   "group": "filler",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "תראה לי תיק גב",
+   "group": "filler",
+   "types": [
+    "backpack"
+   ],
+   "stock": 8538
+  },
+  {
+   "q": "בבקשה קפוצ'ון אפור",
+   "group": "filler",
+   "types": [
+    "hoodie"
+   ],
+   "colour": "grey",
+   "stock": 6276
+  },
+  {
+   "q": "מישהו מכיר נעלי כדורגל",
+   "group": "filler",
+   "types": [
+    "football_shoes"
+   ],
+   "stock": 7796
+  },
+  {
+   "q": "חפשו לי סנדלים לנשים",
+   "group": "filler",
+   "types": [
+    "sandals"
+   ],
+   "gender": "women",
+   "stock": 8423
+  },
+  {
+   "q": "אני צריך נעלי ספורט",
+   "group": "filler",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "הכי טוב סניקרס",
+   "group": "filler",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נעלי ריצה טובות",
+   "group": "filler",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "חולצה יפה לגברים",
+   "group": "filler",
+   "types": [
+    "shirt"
+   ],
+   "gender": "men",
+   "stock": 17498
+  },
+  {
+   "q": "מעיל חם לחורף",
+   "group": "filler",
+   "types": [
+    "coat"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "שמלה אלגנטית",
+   "group": "filler",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "נעליים נוחות",
+   "group": "filler",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "בגד ים מומלץ לנשים",
+   "group": "filler",
+   "types": [
+    "swimwear"
+   ],
+   "gender": "women",
+   "stock": 7435
+  },
+  {
+   "q": "i want black hoodie",
+   "group": "filler",
+   "types": [
+    "hoodie"
+   ],
+   "colour": "black",
+   "stock": 7683
+  },
+  {
+   "q": "looking for running shoes",
+   "group": "filler",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "please show me white sneakers",
+   "group": "filler",
+   "types": [
+    "sneakers"
+   ],
+   "colour": "white",
+   "stock": 16189
+  },
+  {
+   "q": "תביא לי בבקשה אדידס שחור",
+   "group": "filler",
+   "brand": "adidas",
+   "colour": "black",
+   "stock": 2361
+  },
+  {
+   "q": "אני רוצה נעלי נייקי",
+   "group": "filler",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "מחפש נעלי פומה",
+   "group": "filler",
+   "brand": "puma",
+   "stock": 479
+  },
+  {
+   "q": "נעלי אדידס בבקשה",
+   "group": "filler",
+   "brand": "adidas",
+   "stock": 3524
+  },
+  {
+   "q": "רוצה סניקרס של נייקי",
+   "group": "filler",
+   "brand": "nike",
+   "stock": 12262
+  },
+  {
+   "q": "תביא נייקי אייר פורס 42",
+   "group": "filler",
+   "brand": "nike",
+   "size": "42",
+   "model": [
+    "air force|אייר פורס"
+   ],
+   "stock": 493
+  },
+  {
+   "q": "סקצרס נוחות להליכה",
+   "group": "filler",
+   "brand": "skechers",
+   "stock": 502
+  },
+  {
+   "q": "אני מחפש קרוקס לילדים",
+   "group": "filler",
+   "brand": "crocs",
+   "gender": "kids",
+   "stock": 245
+  },
+  {
+   "q": "אסיקס לריצה",
+   "group": "filler",
+   "brand": "asics",
+   "stock": 734
+  },
+  {
+   "q": "נעלי ריצה עד 300",
+   "group": "price",
+   "types": [
+    "running_shoes"
+   ],
+   "price_max": 300,
+   "stock": 5316
+  },
+  {
+   "q": "סניקרס עד 400",
+   "group": "price",
+   "types": [
+    "sneakers"
+   ],
+   "price_max": 400,
+   "stock": 15294
+  },
+  {
+   "q": "שמלה עד 200",
+   "group": "price",
+   "types": [
+    "dress"
+   ],
+   "price_max": 200,
+   "stock": 4383
+  },
+  {
+   "q": "חולצה עד 100",
+   "group": "price",
+   "types": [
+    "shirt"
+   ],
+   "price_max": 100,
+   "stock": 4674
+  },
+  {
+   "q": "מכנסיים עד 150",
+   "group": "price",
+   "types": [
+    "pants"
+   ],
+   "price_max": 150,
+   "stock": 4945
+  },
+  {
+   "q": "כפכפים עד 100",
+   "group": "price",
+   "types": [
+    "flipflops"
+   ],
+   "price_max": 100,
+   "stock": 2206
+  },
+  {
+   "q": "קפוצ'ון עד 200",
+   "group": "price",
+   "types": [
+    "hoodie"
+   ],
+   "price_max": 200,
+   "stock": 5139
+  },
+  {
+   "q": "תיק גב עד 250",
+   "group": "price",
+   "types": [
+    "backpack"
+   ],
+   "price_max": 250,
+   "stock": 4883
+  },
+  {
+   "q": "נעלי בית עד 80",
+   "group": "price",
+   "types": [
+    "slippers"
+   ],
+   "price_max": 80,
+   "stock": 1459
+  },
+  {
+   "q": "ג'ינס עד 200",
+   "group": "price",
+   "types": [
+    "jeans"
+   ],
+   "price_max": 200,
+   "stock": 4712
+  },
+  {
+   "q": "נעלי ספורט מתחת ל 300",
+   "group": "price",
+   "types": [
+    "sneakers"
+   ],
+   "price_max": 300,
+   "stock": 10478
+  },
+  {
+   "q": "חולצה מתחת ל-50",
+   "group": "price",
+   "types": [
+    "shirt"
+   ],
+   "price_max": 50,
+   "stock": 1828
+  },
+  {
+   "q": "סנדלים עד 200",
+   "group": "price",
+   "types": [
+    "sandals"
+   ],
+   "price_max": 200,
+   "stock": 4461
+  },
+  {
+   "q": "מעיל עד 500",
+   "group": "price",
+   "types": [
+    "coat"
+   ],
+   "price_max": 500,
+   "stock": 8146
+  },
+  {
+   "q": "טישירט עד 60",
+   "group": "price",
+   "types": [
+    "tshirt"
+   ],
+   "price_max": 60,
+   "stock": 2455
+  },
+  {
+   "q": "נייקי עד 300",
+   "group": "price",
+   "brand": "nike",
+   "price_max": 300,
+   "stock": 5566
+  },
+  {
+   "q": "אדידס עד 250",
+   "group": "price",
+   "brand": "adidas",
+   "price_max": 250,
+   "stock": 1609
+  },
+  {
+   "q": "פומה עד 200",
+   "group": "price",
+   "brand": "puma",
+   "price_max": 200,
+   "stock": 194
+  },
+  {
+   "q": "קרוקס עד 150",
+   "group": "price",
+   "brand": "crocs",
+   "price_max": 150,
+   "stock": 47
+  },
+  {
+   "q": "נעליים זולות",
+   "group": "price",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "סניקרס זול",
+   "group": "price",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "חולצה זולה",
+   "group": "price",
+   "types": [
+    "shirt"
+   ],
+   "stock": 20422
+  },
+  {
+   "q": "שמלה בהנחה",
+   "group": "price",
+   "types": [
+    "dress"
+   ],
+   "stock": 8946
+  },
+  {
+   "q": "נעלי ריצה במבצע",
+   "group": "price",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "קפוצ'ון בזול",
+   "group": "price",
+   "types": [
+    "hoodie"
+   ],
+   "stock": 10552
+  },
+  {
+   "q": "כפכפים זולים",
+   "group": "price",
+   "types": [
+    "flipflops"
+   ],
+   "stock": 9311
+  },
+  {
+   "q": "מכנסיים במבצע",
+   "group": "price",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "חליפת חתן",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "חליפת רכיבה",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "אפודת הצלה",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "מגפי סקי",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "חליפת צלילה",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "כפפות אגרוף",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "מגני שוקיים",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "נעלי גולף",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "מגפי עבודה",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "נעלי באולינג",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "חולצת רכיבה על אופניים",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "תחפושת",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "ברכי כדורעף",
+   "group": "unstocked",
+   "unstocked": true,
+   "stock": 0
+  },
+  {
+   "q": "נעלי ריצה לשטח",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי ריצה לכביש",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי הליכה לנשים",
+   "group": "sport",
+   "types": [
+    "sneakers"
+   ],
+   "gender": "women",
+   "stock": 22710
+  },
+  {
+   "q": "נעלי כושר",
+   "group": "sport",
+   "types": [
+    "training_shoes"
+   ],
+   "stock": 17420
+  },
+  {
+   "q": "נעלי קטרגל",
+   "group": "sport",
+   "types": [
+    "football_shoes"
+   ],
+   "stock": 7796
+  },
+  {
+   "q": "נעלי כדורגל נייקי",
+   "group": "sport",
+   "types": [
+    "football_shoes"
+   ],
+   "brand": "nike",
+   "stock": 1049
+  },
+  {
+   "q": "נעלי כדורגל אדידס",
+   "group": "sport",
+   "types": [
+    "football_shoes"
+   ],
+   "brand": "adidas",
+   "stock": 164
+  },
+  {
+   "q": "נעלי כדורסל נייקי",
+   "group": "sport",
+   "types": [
+    "basketball_shoes"
+   ],
+   "brand": "nike",
+   "stock": 891
+  },
+  {
+   "q": "חולצת ריצה",
+   "group": "sport",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "חולצת אימון",
+   "group": "sport",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "מכנסי ריצה",
+   "group": "sport",
+   "types": [
+    "shorts"
+   ],
+   "stock": 9047
+  },
+  {
+   "q": "מכנסי אימון",
+   "group": "sport",
+   "types": [
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "טייץ ריצה",
+   "group": "sport",
+   "types": [
+    "tights"
+   ],
+   "stock": 8146
+  },
+  {
+   "q": "גופיית ריצה",
+   "group": "sport",
+   "types": [
+    "top"
+   ],
+   "stock": 8569
+  },
+  {
+   "q": "חזיית ספורט",
+   "group": "sport",
+   "types": [
+    "bra"
+   ],
+   "stock": 7954
+  },
+  {
+   "q": "בגד ים לשחייה",
+   "group": "sport",
+   "types": [
+    "swimwear"
+   ],
+   "stock": 8475
+  },
+  {
+   "q": "גרבי ריצה",
+   "group": "sport",
+   "types": [
+    "socks"
+   ],
+   "stock": 8798
+  },
+  {
+   "q": "גרבי כדורגל",
+   "group": "sport",
+   "types": [
+    "socks"
+   ],
+   "stock": 8798
+  },
+  {
+   "q": "נעלי טיול",
+   "group": "sport",
+   "types": [
+    "hiking_shoes"
+   ],
+   "stock": 7788
+  },
+  {
+   "q": "נעלי הרים",
+   "group": "sport",
+   "types": [
+    "hiking_shoes"
+   ],
+   "stock": 7788
+  },
+  {
+   "q": "מעיל גשם",
+   "group": "sport",
+   "types": [
+    "coat"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "מעיל רוח",
+   "group": "sport",
+   "types": [
+    "jacket"
+   ],
+   "stock": 11219
+  },
+  {
+   "q": "תיק אימונים",
+   "group": "sport",
+   "types": [
+    "bag"
+   ],
+   "stock": 11615
+  },
+  {
+   "q": "חולצת כדורגל",
+   "group": "sport",
+   "types": [
+    "tshirt"
+   ],
+   "stock": 21545
+  },
+  {
+   "q": "גופיית כדורסל",
+   "group": "sport",
+   "types": [
+    "top"
+   ],
+   "stock": 8569
+  },
+  {
+   "q": "נעלי יום יום",
+   "group": "sport",
+   "types": [
+    "sneakers"
+   ],
+   "stock": 29372
+  },
+  {
+   "q": "נעלי עבודה",
+   "group": "sport",
+   "types": [
+    "shoes"
+   ],
+   "stock": 32585
+  },
+  {
+   "q": "נעלי ריצה עם ריפוד",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי ריצה רחבות",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "stock": 10690
+  },
+  {
+   "q": "נעלי הוקה לריצה",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "brand": "hoka",
+   "stock": 926
+  },
+  {
+   "q": "נעלי אסיקס לריצה",
+   "group": "sport",
+   "types": [
+    "running_shoes"
+   ],
+   "brand": "asics",
+   "stock": 162
+  },
+  {
+   "q": "כדורגל",
+   "group": "sport",
+   "types": [
+    "ball",
+    "football_shoes"
+   ],
+   "stock": 8057
+  },
+  {
+   "q": "כדורסל",
+   "group": "sport",
+   "types": [
+    "ball",
+    "basketball_shoes"
+   ],
+   "stock": 7817
+  },
+  {
+   "q": "מכנסי כדורגל",
+   "group": "sport",
+   "types": [
+    "shorts",
+    "pants"
+   ],
+   "stock": 16251
+  },
+  {
+   "q": "נעלי ריצה נייקי",
+   "group": "brand_type",
+   "types": [
+    "running_shoes"
+   ],
+   "brand": "nike",
+   "stock": 1404
+  },
+  {
+   "q": "סניקרס נייקי",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "nike",
+   "stock": 6775
+  },
+  {
+   "q": "חולצה נייקי",
+   "group": "brand_type",
+   "types": [
+    "shirt"
+   ],
+   "brand": "nike",
+   "stock": 1922
+  },
+  {
+   "q": "מכנסיים נייקי",
+   "group": "brand_type",
+   "types": [
+    "pants"
+   ],
+   "brand": "nike",
+   "stock": 2248
+  },
+  {
+   "q": "קפוצ'ון נייקי",
+   "group": "brand_type",
+   "types": [
+    "hoodie"
+   ],
+   "brand": "nike",
+   "stock": 1352
+  },
+  {
+   "q": "תיק גב נייקי",
+   "group": "brand_type",
+   "types": [
+    "backpack"
+   ],
+   "brand": "nike",
+   "stock": 980
+  },
+  {
+   "q": "כפכפים נייקי",
+   "group": "brand_type",
+   "types": [
+    "flipflops"
+   ],
+   "brand": "nike",
+   "stock": 907
+  },
+  {
+   "q": "נעלי ריצה אדידס",
+   "group": "brand_type",
+   "types": [
+    "running_shoes"
+   ],
+   "brand": "adidas",
+   "stock": 318
+  },
+  {
+   "q": "סניקרס אדידס",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "adidas",
+   "stock": 1921
+  },
+  {
+   "q": "חולצה אדידס",
+   "group": "brand_type",
+   "types": [
+    "shirt"
+   ],
+   "brand": "adidas",
+   "stock": 362
+  },
+  {
+   "q": "מכנסיים אדידס",
+   "group": "brand_type",
+   "types": [
+    "pants"
+   ],
+   "brand": "adidas",
+   "stock": 430
+  },
+  {
+   "q": "קפוצ'ון אדידס",
+   "group": "brand_type",
+   "types": [
+    "hoodie"
+   ],
+   "brand": "adidas",
+   "stock": 261
+  },
+  {
+   "q": "כפכפים אדידס",
+   "group": "brand_type",
+   "types": [
+    "flipflops"
+   ],
+   "brand": "adidas",
+   "stock": 154
+  },
+  {
+   "q": "תיק אדידס",
+   "group": "brand_type",
+   "types": [
+    "bag"
+   ],
+   "brand": "adidas",
+   "stock": 144
+  },
+  {
+   "q": "סניקרס פומה",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "puma",
+   "stock": 388
+  },
+  {
+   "q": "חולצה פומה",
+   "group": "brand_type",
+   "types": [
+    "shirt"
+   ],
+   "brand": "puma",
+   "stock": 36
+  },
+  {
+   "q": "קפוצ'ון פומה",
+   "group": "brand_type",
+   "types": [
+    "hoodie"
+   ],
+   "brand": "puma",
+   "stock": 15
+  },
+  {
+   "q": "כפכפים קרוקס",
+   "group": "brand_type",
+   "types": [
+    "flipflops"
+   ],
+   "brand": "crocs",
+   "stock": 152
+  },
+  {
+   "q": "סנדלים קרוקס",
+   "group": "brand_type",
+   "types": [
+    "sandals"
+   ],
+   "brand": "crocs",
+   "stock": 108
+  },
+  {
+   "q": "נעלי בית קרוקס",
+   "group": "brand_type",
+   "types": [
+    "slippers"
+   ],
+   "brand": "crocs",
+   "stock": 6
+  },
+  {
+   "q": "נעלי הליכה סקצרס",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "skechers",
+   "stock": 413
+  },
+  {
+   "q": "סניקרס סקצרס",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "skechers",
+   "stock": 413
+  },
+  {
+   "q": "נעלי ריצה אסיקס",
+   "group": "brand_type",
+   "types": [
+    "running_shoes"
+   ],
+   "brand": "asics",
+   "stock": 162
+  },
+  {
+   "q": "סניקרס ניו באלאנס",
+   "group": "brand_type",
+   "types": [
+    "sneakers"
+   ],
+   "brand": "new balance",
+   "stock": 1213
+  }
+ ]
+}

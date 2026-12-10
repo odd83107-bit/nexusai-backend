@@ -118,7 +118,18 @@
 - **קו מוצר אינו שם סוג.** "airpods", "אייפון", "vivobook" נקראים רק כשאין בכותרת אף שם סוג. קו שנמצא על כמה סוגי מוצרים (`line_rules.json`, רשימה ידנית ב-`default_meanings_manual.py`: rog strix, tuf, legion, ryzen, redmi, xbox, ps5 …) לעולם אינו קובע סוג: "Asus ROG STRIX B650-A" בלי שם סוג נשאר בלי סוג.
 - **פלטפורמת משחק:** כותרת שנפתחת ב-PS5 / Xbox / Switch ואינה קונסולה ("PS5 The Crew"), או שנפתחת ב"משחק", היא `video_game`.
 - שמות שחסרים בסוג קיים נמצאים ב-`types_extra.json` (`name_additions`, `refine_by_word`), והמסווג קורא אותם. `types.json` לא שונה.
-- מקרים כתובים: `title_type_cases.json` (26); `check.py` מריץ אותם.
+- מקרים כתובים: `title_type_cases.json`; `check.py` מריץ אותם.
+
+### מילונים לקטגוריות החדשות (`verticals/`)
+
+| קובץ | מה בו |
+|---|---|
+| `verticals/default_meanings_pharma.json`, `_games`, `_furniture`, `_music`, `_books` | מילון לכל קטגוריה באותו מבנה של `entries`; הסוגים (`types`) מוגדרים בקובץ עצמו. |
+| `verticals/vertical_words.json` | 76 מילים ששייכות ליותר מקטגוריה אחת: `verticals` לפי סדר סבירות, `default`, ומילים מבהירות שמעבירות קטגוריה. |
+| `VERTICALS_SPEC.md` | מה המנוע עושה איתם (באנגלית). |
+| `vertical_meanings_manual.py`, `build_vertical_meanings.py` | ההחלטות הידניות והבנייה: `python catalog/taxonomy/build_vertical_meanings.py`. |
+
+**הבסיס חלש מזה של החשמל:** אף אחת מחמש הקטגוריות אינה בקטלוג המפורסם, ולכן אין מדידה על מוצרים. בפארם, צעצועים ורהיטים יש מספר אחד לכל מילה (בכמה חנויות שהתגלו היא שם קטגוריה או כותרת לדוגמה); במוזיקה ובספרים אין גם זה. יש למדוד מחדש כשהקטלוגים יהיו.
 
 ## בנייה מחדש
 

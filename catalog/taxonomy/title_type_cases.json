@@ -1,0 +1,281 @@
+{
+ "about": "כותרת, מחיר, סוג צפוי, תפקיד צפוי (product / accessory / part). check.py מריץ אותם מול title_type.py.",
+ "cases": [
+  [
+   "Asus ROG STRIX B650-A Gaming WiFi לוח אם",
+   900,
+   "motherboard",
+   "product"
+  ],
+  [
+   "Asus ROG STRIX B650-A Gaming WiFi",
+   900,
+   null,
+   "none"
+  ],
+  [
+   "מחשב נייד Asus Vivobook 15 X1504 i5 16GB RAM 512GB SSD",
+   2500,
+   "laptop",
+   "product"
+  ],
+  [
+   "Apple AirPods Pro 3 אוזניות אלחוטיות עם קייס טעינה",
+   950,
+   "headphones",
+   "product"
+  ],
+  [
+   "Apple AirPods Pro 3 עם קייס טעינה",
+   950,
+   "headphones",
+   "product"
+  ],
+  [
+   "PS5 The Crew Motorfest",
+   150,
+   "video_game",
+   "product"
+  ],
+  [
+   "משחק PS5 Astro Bot",
+   220,
+   "video_game",
+   "product"
+  ],
+  [
+   "קונסולה Sony PlayStation 5 Slim Digital 1TB",
+   1900,
+   "console",
+   "product"
+  ],
+  [
+   "PS5 Slim Digital Edition 1TB",
+   1900,
+   "console",
+   "product"
+  ],
+  [
+   "דלת מייבש כביסה מקורית בלומברג | 2978460100",
+   606,
+   "dryer",
+   "part"
+  ],
+  [
+   "גלגל אוקולון 4 פלטה",
+   25,
+   "shabbat_plate",
+   "part"
+  ],
+  [
+   "תנור תליה חוץ דיגטלי מקצועי הלוגן EL-3660",
+   569,
+   "space_heater",
+   "product"
+  ],
+  [
+   "ידית לתנור בוש",
+   120,
+   "oven",
+   "part"
+  ],
+  [
+   "מסנן למדיח כלים בוש",
+   90,
+   "dishwasher",
+   "part"
+  ],
+  [
+   "רצועה למייבש כביסה אלקטרה",
+   60,
+   "dryer",
+   "part"
+  ],
+  [
+   "חלק חילוף למקרר סמסונג מדף זכוכית",
+   150,
+   "refrigerator",
+   "part"
+  ],
+  [
+   "מדף למקרר",
+   30,
+   "refrigerator",
+   "part"
+  ],
+  [
+   "מקרר קובייה ויטרינה DE FROST תעשייתי",
+   1500,
+   "display_fridge",
+   "product"
+  ],
+  [
+   "שואב אבק שוטף ומנקה בקיטור חוטי Shark",
+   1200,
+   "floor_washer",
+   "product"
+  ],
+  [
+   "מקרר מקפיא עליון Normande KL-2605 226 ליטר",
+   889,
+   "refrigerator",
+   "product"
+  ],
+  [
+   "תנור בנוי Samsung NV7B5755SAK",
+   2845,
+   "oven",
+   "product"
+  ],
+  [
+   "מסך מגע קומפלט למחשב נייד HP Mini 1000",
+   100,
+   "monitor",
+   "accessory"
+  ],
+  [
+   "פלטת אינדוקציה פאנל טאצ' בעברית MorphyRichards",
+   279,
+   "portable_cooktop",
+   "product"
+  ],
+  [
+   "מטען מקורי למחשב נייד HP 90W",
+   120,
+   "charger",
+   "product"
+  ],
+  [
+   "שלט למזגן אלקטרה",
+   50,
+   "remote_control",
+   "product"
+  ],
+  [
+   "Xbox Gift Card 50ILS",
+   62,
+   "gift_card",
+   "product"
+  ],
+  [
+   "Xbox Series S 512GB SSD לבן",
+   1300,
+   "console",
+   "product"
+  ],
+  [
+   "חצובה למצלמה ולסמארטפון 170 ס\"מ",
+   150,
+   "tripod",
+   "product"
+  ],
+  [
+   "מחשב נייד Lenovo IdeaPad 16GB 512GB SSD",
+   2900,
+   "laptop",
+   "product"
+  ],
+  [
+   "פלטה+טבעת דגם 212",
+   15,
+   null,
+   "none"
+  ],
+  [
+   "מחשב Apple MacBook Pro 14 Apple M5 Chip 10-Core CPU",
+   9000,
+   "laptop",
+   "product"
+  ],
+  [
+   "ערכת מקלדת ועכבר חוטית Lenovo 310 עברית",
+   90,
+   "keyboard",
+   "product"
+  ],
+  [
+   "זוג מיקרופונים אלחוטי JBL Partybox Wireless Mic",
+   500,
+   "microphone",
+   "product"
+  ],
+  [
+   "מסחטת רימונים והדרים Hamilton Beach 66334-IS 600W",
+   300,
+   "citrus_juicer",
+   "product"
+  ],
+  [
+   "מגן אוטרבוקס OtterBox Symmetry iPhone 14 Pro Max שקוף",
+   150,
+   "phone_case",
+   "product"
+  ],
+  [
+   "מגן עדשת מצלמה זכוכית ל-iPhone 16 / 16 Plus – שחור",
+   50,
+   "screen_protector",
+   "product"
+  ],
+  [
+   "תנור בקו דו־תאי משולב כיריים גז BEKO KFDM6126BX",
+   3500,
+   "range_cooker",
+   "product"
+  ],
+  [
+   "מקרר אינטגרלי משרדי 130 ליטר Beko BU1104N",
+   2000,
+   "refrigerator",
+   "product"
+  ],
+  [
+   "מקפיא/מקרר שוכב - 508 ליטר Midea MDRC698FZE01",
+   2500,
+   "chest_freezer",
+   "product"
+  ],
+  [
+   "מקפיא 30 ליטר לשטח",
+   599,
+   "car_fridge",
+   "product"
+  ],
+  [
+   "מיקרו R1",
+   300,
+   null,
+   "none"
+  ],
+  [
+   "קונסולה ניידת Sony PlayStation Portal",
+   900,
+   "console",
+   "accessory"
+  ],
+  [
+   "מכונה כביסה Blomberg בלומברג 7 ק\"ג",
+   1800,
+   "washing_machine",
+   "product"
+  ],
+  [
+   "סוללה מקורית למחשב נייד 11.55V 96Wh Laptop Battery",
+   250,
+   "batteries",
+   "part"
+  ],
+  [
+   "ערכת ניקוי למסכים וטלוויזיות",
+   30,
+   "monitor",
+   "accessory"
+  ],
+  [
+   "זרוע שולחנית למסך מחשב 10-32 אינץ׳ Neomounts",
+   200,
+   "monitor_arm",
+   "product"
+  ]
+ ]
+}

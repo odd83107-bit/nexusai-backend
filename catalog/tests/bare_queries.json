@@ -2713,6 +2713,43 @@
    ]
   },
   {
+   "q": "סיר טיגון",
+   "entry": "w_סיר_טיגון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_fryer",
+    "deep_fryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר טיגון",
+   "entry": "w_סיר_טיגון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_fryer",
+    "deep_fryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סיר טיגון עמוק",
+   "entry": "w_סיר_טיגון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "deep_fryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "air_fryer"
+   ]
+  },
+  {
    "q": "סיר",
    "entry": "w_סיר",
    "kind": "ambiguous",
@@ -3188,7 +3225,7 @@
    "forbid_lead": []
   },
   {
-   "q": "מיקרו",
+   "q": "מיקרוגל מכני",
    "entry": "type_microwave",
    "kind": "type",
    "category": "large_appliances",
@@ -3492,32 +3529,6 @@
    "forbid_lead": []
   },
   {
-   "q": "סיר טיגון",
-   "entry": "type_deep_fryer",
-   "kind": "type",
-   "category": "small_kitchen",
-   "expect": [
-    "deep_fryer"
-   ],
-   "also_ok": [
-    "air_fryer"
-   ],
-   "forbid_lead": []
-  },
-  {
-   "q": "מכשיר טיגון",
-   "entry": "type_deep_fryer",
-   "kind": "type",
-   "category": "small_kitchen",
-   "expect": [
-    "deep_fryer"
-   ],
-   "also_ok": [
-    "air_fryer"
-   ],
-   "forbid_lead": []
-  },
-  {
    "q": "ציפסר",
    "entry": "type_deep_fryer",
    "kind": "type",
@@ -3583,21 +3594,6 @@
    "also_ok": [
     "mixer",
     "hand_blender"
-   ],
-   "forbid_lead": []
-  },
-  {
-   "q": "מולטי",
-   "entry": "type_food_processor",
-   "kind": "type",
-   "category": "small_kitchen",
-   "expect": [
-    "food_processor"
-   ],
-   "also_ok": [
-    "chopper",
-    "mixer",
-    "blender"
    ],
    "forbid_lead": []
   },
@@ -8491,7 +8487,7 @@
     "freezer",
     "dishwasher",
     "dryer",
-    "washing_machine"
+    "range_cooker"
    ]
   },
   {
@@ -8512,7 +8508,7 @@
     "freezer",
     "dishwasher",
     "dryer",
-    "washing_machine"
+    "range_cooker"
    ]
   },
   {
@@ -8573,8 +8569,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "kettle",
     "range_cooker",
+    "kettle",
     "toaster",
     "oven",
     "refrigerator"
@@ -8594,8 +8590,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "kettle",
     "range_cooker",
+    "kettle",
     "toaster",
     "oven",
     "refrigerator"
@@ -8867,8 +8863,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "oven",
     "cooktop",
+    "oven",
     "microwave",
     "range_cooker",
     "toaster_oven"
@@ -8888,8 +8884,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "oven",
     "cooktop",
+    "oven",
     "microwave",
     "range_cooker",
     "toaster_oven"
@@ -9247,9 +9243,9 @@
    "main_types": [
     "refrigerator",
     "washing_machine",
-    "oven",
     "tv",
-    "dishwasher"
+    "dishwasher",
+    "oven"
    ]
   },
   {
@@ -9268,9 +9264,9 @@
    "main_types": [
     "refrigerator",
     "washing_machine",
-    "oven",
     "tv",
-    "dishwasher"
+    "dishwasher",
+    "oven"
    ]
   },
   {

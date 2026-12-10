@@ -181,6 +181,8 @@ CONDITION_TITLES: list[tuple[str, str | None]] = [
     ("Hugo Boss The Scent EDT Tester 100 ML טסטר", "tester"),
     ("ספק כוח 12 וולט 5 אמפר ללא אחריות", "no_warranty"),
     ("מציאון - אוזניות בלוטוס אלחוטיות סנהייזר", "surplus"),
+    ("מציאות ועודפים-מקרר סמסונג 500 ליטר", "surplus"),                          # Azuri's deals label
+    ("משקפי מציאות מדומה Meta Quest 3", None),                                    # "מציאות" alone is not a condition
     ("כיריים קרמיות דומינו SOL יבואן רשמי – דגם FQ3VT146 עודפים", "surplus"),
     ("מציאון - מקלדת גיימינג חוטית Logitech G213 RGB Prodigy - מוחדש", "refurbished"),
     ("מציאון - מחשב נייד 16 אינץ ASUS Vivobook 16 - מתוקן", "refurbished"),

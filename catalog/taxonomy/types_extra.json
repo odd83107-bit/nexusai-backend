@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "סוגים שחסרים ב-types.json וגילינו בעבודת 'משמעות ברירת מחדל'. אותו מבנה כמו types.json; הקובץ הראשי לא שונה. המנוע רשאי לטעון את שניהם. name_additions: שמות להוסיף לסוג קיים (המסווג קורא אותם; types.json לא שונה). refine_by_word: מילה בכותרת שמדייקת סוג כללי.",
+  "about": "סוגים שחסרים ב-types.json וגילינו בעבודת 'משמעות ברירת מחדל'. אותו מבנה כמו types.json; הקובץ הראשי לא שונה. המנוע רשאי לטעון את שניהם. name_additions: שמות להוסיף לסוג קיים (המסווג קורא אותם; types.json לא שונה). refine_by_word: מילה בכותרת שמדייקת סוג כללי. name_removals: שם שיש להסיר מסוג קיים כי הוא מושך מוצרים אחרים (\"מיקרו\").",
   "verticals": [
     {
       "id": "electronics",
@@ -97,6 +97,28 @@
     "gift_card": [
       "כרטיס מתנה",
       "גיפט קארד"
+    ],
+    "citrus_juicer": [
+      "מסחטת רימונים",
+      "מסחטת רימונים והדרים"
+    ],
+    "ssd": [
+      "דיסק"
+    ],
+    "screen_protector": [
+      "מגן עדשת מצלמה",
+      "מגן עדשה",
+      "מגן מצלמה",
+      "מגן עדשות",
+      "מגן עדשות למצלמה"
+    ],
+    "washing_machine": [
+      "מכונה כביסה"
+    ],
+    "monitor_arm": [
+      "זרוע שולחנית למסך",
+      "זרוע שולחנית",
+      "זרוע למסך מחשב"
     ]
   },
   "refine_by_word": [
@@ -104,6 +126,46 @@
       "if_type": "vacuum",
       "word": "שוטף",
       "then": "floor_washer"
+    },
+    {
+      "if_type": "oven",
+      "word": "כיריים",
+      "then": "range_cooker"
+    },
+    {
+      "if_type": "oven",
+      "word": "דו תאי",
+      "then": "range_cooker"
+    },
+    {
+      "if_type": "freezer",
+      "word": "שוכב",
+      "then": "chest_freezer"
+    },
+    {
+      "if_type": "freezer",
+      "word": "לשטח",
+      "then": "car_fridge"
+    },
+    {
+      "if_type": "freezer",
+      "word": "קמפינג",
+      "then": "car_fridge"
+    },
+    {
+      "if_type": "freezer",
+      "word": "לרכב",
+      "then": "car_fridge"
+    },
+    {
+      "if_type": "refrigerator",
+      "word": "לשטח",
+      "then": "car_fridge"
     }
-  ]
+  ],
+  "name_removals": {
+    "microwave": [
+      "מיקרו"
+    ]
+  }
 }

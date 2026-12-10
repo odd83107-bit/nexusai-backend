@@ -1,0 +1,1811 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "about": "מילים ששייכות ליותר מקטגוריה אחת וברירת המחדל שלהן. verticals לפי סדר סבירות; default הוא הראשון. clarify: מילה נוספת בשאילתה שמעבירה לקטגוריה אחרת.",
+ "rule": "route to `default` if that vertical is live; otherwise to the first live vertical of `verticals`; a clarify word wins over both. Inside the vertical its own dictionary decides the product type.",
+ "words": [
+  {
+   "word": "משחק",
+   "aliases": [
+    "משחקים"
+   ],
+   "verticals": [
+    "games",
+    "electronics"
+   ],
+   "default": "games",
+   "clarify": [
+    {
+     "words": [
+      "ps5",
+      "ps4",
+      "פלייסטיישן",
+      "xbox",
+      "אקסבוקס",
+      "סוויץ",
+      "נינטנדו",
+      "קונסולה",
+      "מחשב",
+      "pc"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "משחק = משחק קופסה / צעצוע; משחק וידאו נכתב עם שם הקונסולה.",
+   "evidence": {
+    "games": 19
+   }
+  },
+  {
+   "word": "קונסולה",
+   "aliases": [
+    "קונסולות"
+   ],
+   "verticals": [
+    "electronics",
+    "furniture"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "כניסה",
+      "עץ",
+      "שולחן",
+      "מראה",
+      "לסלון"
+     ],
+     "vertical": "furniture"
+    }
+   ],
+   "reason": "קונסולת משחקים; קונסולת כניסה היא רהיט.",
+   "evidence": {
+    "furniture": 1
+   }
+  },
+  {
+   "word": "ויטרינה",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "מקרר",
+      "קירור",
+      "תצוגה",
+      "ליטר",
+      "מסחרי"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "ויטרינה לסלון; מקרר ויטרינה עם 'מקרר'.",
+   "evidence": {
+    "furniture": 3
+   }
+  },
+  {
+   "word": "שולחן",
+   "aliases": [
+    "שולחנות"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics",
+    "sports",
+    "games"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "גיימינג",
+      "גיימרים",
+      "מחשב",
+      "חשמלי",
+      "מתכוונן"
+     ],
+     "vertical": "electronics"
+    },
+    {
+     "words": [
+      "פינג פונג",
+      "טניס",
+      "כדורגל",
+      "הוקי"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "שולחן אוכל / סלון.",
+   "evidence": {
+    "furniture": 16,
+    "games": 2
+   }
+  },
+  {
+   "word": "כיסא",
+   "aliases": [
+    "כיסאות",
+    "כסא"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "גיימינג",
+      "גיימרים",
+      "משרדי",
+      "מחשב",
+      "מנהלים"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "כיסא לבית; גיימינג ומשרדי נמצאים היום בחשמל.",
+   "evidence": {
+    "furniture": 17
+   }
+  },
+  {
+   "word": "מזרן",
+   "aliases": [
+    "מזרנים"
+   ],
+   "verticals": [
+    "furniture",
+    "sports"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "יוגה",
+      "התעמלות",
+      "פילאטיס",
+      "שטח",
+      "מתנפח",
+      "קמפינג"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "מזרן שינה.",
+   "evidence": {
+    "furniture": 10
+   }
+  },
+  {
+   "word": "שמיכה",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "חשמלית",
+      "חימום"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "שמיכה רגילה; חשמלית בחשמל.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "כרית",
+   "aliases": [
+    "כריות"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "עיסוי",
+      "חימום",
+      "חשמלית"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "כרית שינה.",
+   "evidence": {
+    "furniture": 2
+   }
+  },
+  {
+   "word": "מנורה",
+   "aliases": [
+    "מנורות",
+    "תאורה"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "חכמה",
+      "חירום",
+      "צילום",
+      "רינג",
+      "לד חכם"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "גוף תאורה לבית.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "מראה",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "pharma"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "איפור",
+      "מגדילה",
+      "כיס"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "מראה לבית.",
+   "evidence": {
+    "furniture": 2,
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מדף",
+   "aliases": [
+    "מדפים"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "למקרר",
+      "לתנור",
+      "מקרר",
+      "תנור"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "מדף לבית; מדף למקרר הוא חלק חילוף.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "שטיח",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "sports"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "יוגה",
+      "התעמלות"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "שטיח לבית.",
+   "evidence": {
+    "furniture": 9
+   }
+  },
+  {
+   "word": "מגבת",
+   "aliases": [
+    "מגבות"
+   ],
+   "verticals": [
+    "furniture",
+    "sports"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "ספורט",
+      "מיקרופייבר",
+      "חוף"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "מגבת רחצה.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "נדנדה",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "games"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "ילדים",
+      "תינוק",
+      "לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "נדנדת גן; לילדים בצעצועים.",
+   "evidence": {
+    "furniture": 0,
+    "games": 1
+   }
+  },
+  {
+   "word": "מטבח",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "games"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "ילדים",
+      "לילדים",
+      "עץ לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "ריהוט מטבח; מטבח צעצוע עם 'לילדים'.",
+   "evidence": {
+    "furniture": 7,
+    "games": 1
+   }
+  },
+  {
+   "word": "סל",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "sports"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "כדורסל",
+      "מתקן"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "סל אחסון / כביסה.",
+   "evidence": {
+    "furniture": 12
+   }
+  },
+  {
+   "word": "סיר",
+   "aliases": [
+    "סירים"
+   ],
+   "verticals": [
+    "furniture",
+    "electronics"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "חשמלי",
+      "לחץ חשמלי",
+      "טיגון",
+      "בישול איטי",
+      "אורז"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "כשקטגוריית הבית תיפתח: סיר = כלי בישול. עד אז נשאר סיר חשמלי.",
+   "evidence": {
+    "furniture": 3
+   }
+  },
+  {
+   "word": "מפה",
+   "aliases": [],
+   "verticals": [
+    "furniture",
+    "books"
+   ],
+   "default": "furniture",
+   "clarify": [
+    {
+     "words": [
+      "עולם",
+      "ישראל",
+      "טיולים",
+      "דרכים"
+     ],
+     "vertical": "books"
+    }
+   ],
+   "reason": "מפת שולחן.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "כיסוי",
+   "aliases": [
+    "כיסויים"
+   ],
+   "verticals": [
+    "electronics",
+    "furniture"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "ספה",
+      "כורסה",
+      "מזרן",
+      "כרית",
+      "שולחן"
+     ],
+     "vertical": "furniture"
+    }
+   ],
+   "reason": "כיסוי לטלפון (12,195 מוצרים בחשמל).",
+   "evidence": {
+    "furniture": 3
+   }
+  },
+  {
+   "word": "מקלדת",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "מוזיקלית",
+      "קלידים",
+      "מידי",
+      "midi",
+      "קלידים 61"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "מקלדת מחשב (3,364 מוצרים).",
+   "evidence": {}
+  },
+  {
+   "word": "מיקסר",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "סאונד",
+      "אודיו",
+      "ערוצים",
+      "dj",
+      "דיגיטלי"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "מיקסר מטבח.",
+   "evidence": {}
+  },
+  {
+   "word": "מוניטור",
+   "aliases": [
+    "מוניטורים"
+   ],
+   "verticals": [
+    "electronics",
+    "music",
+    "pharma"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "אולפני",
+      "סטודיו",
+      "אקטיבי"
+     ],
+     "vertical": "music"
+    },
+    {
+     "words": [
+      "תינוק",
+      "נשימה"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "מסך מחשב; מוניטור אולפני ומוניטור לתינוק עם המילה.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מגבר",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "גיטרה",
+      "בס",
+      "לגיטרה"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "מגבר שמע; מגבר גיטרה במוזיקה.",
+   "evidence": {}
+  },
+  {
+   "word": "מיקרופון",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "אולפני",
+      "קונדנסר",
+      "דינמי",
+      "xlr"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "מיקרופון (1,179 מוצרים בחשמל).",
+   "evidence": {}
+  },
+  {
+   "word": "רמקול",
+   "aliases": [
+    "רמקולים"
+   ],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "מוגבר",
+      "הגברה",
+      "אולפני",
+      "pa"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "רמקול בלוטוס / לבית.",
+   "evidence": {}
+  },
+  {
+   "word": "כרטיס קול",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [],
+   "reason": "אותו מוצר בשתי הקטגוריות; חשמל קודם.",
+   "evidence": {}
+  },
+  {
+   "word": "בקר",
+   "aliases": [
+    "קונטרולר"
+   ],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "מידי",
+      "midi",
+      "dj"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "בקר משחק.",
+   "evidence": {}
+  },
+  {
+   "word": "תקליט",
+   "aliases": [
+    "תקליטים",
+    "ויניל"
+   ],
+   "verticals": [
+    "music",
+    "electronics"
+   ],
+   "default": "music",
+   "clarify": [],
+   "reason": "תקליט הוא מוצר מוזיקה; פטיפון בחשמל.",
+   "evidence": {}
+  },
+  {
+   "word": "אוזניות",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "אולפניות",
+      "סטודיו",
+      "מוניטור"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "אוזניות (6,372 מוצרים בחשמל).",
+   "evidence": {}
+  },
+  {
+   "word": "כבל",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "גיטרה",
+      "xlr",
+      "pl",
+      "כלי נגינה"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "כבל טעינה / נתונים.",
+   "evidence": {}
+  },
+  {
+   "word": "מעמד",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "גיטרה",
+      "תווים",
+      "מיקרופון",
+      "קלידים"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "מעמד לטלפון / למסך.",
+   "evidence": {}
+  },
+  {
+   "word": "נרתיק",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music",
+    "fashion"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "גיטרה",
+      "כינור",
+      "כלי נגינה"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "נרתיק לטלפון / לטאבלט.",
+   "evidence": {}
+  },
+  {
+   "word": "גיטרה",
+   "aliases": [],
+   "verticals": [
+    "music",
+    "games"
+   ],
+   "default": "music",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "לילדים",
+      "ילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "כלי נגינה אמיתי.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "פסנתר",
+   "aliases": [],
+   "verticals": [
+    "music",
+    "games"
+   ],
+   "default": "music",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "לילדים",
+      "לתינוק"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "פסנתר חשמלי.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "תופים",
+   "aliases": [
+    "תוף"
+   ],
+   "verticals": [
+    "music",
+    "games"
+   ],
+   "default": "music",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "מערכת תופים.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "קריוקי",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "music"
+   ],
+   "default": "electronics",
+   "clarify": [],
+   "reason": "בידורית / מערכת קריוקי בחשמל.",
+   "evidence": {}
+  },
+  {
+   "word": "עדשות",
+   "aliases": [
+    "עדשה"
+   ],
+   "verticals": [
+    "pharma",
+    "electronics"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "מצלמה",
+      "למצלמה",
+      "canon",
+      "sony",
+      "nikon",
+      "mm",
+      "זום",
+      "רחבה"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "כשהפארם ייפתח: עדשות = עדשות מגע. היום (חשמל בלבד) עדשה למצלמה.",
+   "evidence": {
+    "pharma": 1
+   }
+  },
+  {
+   "word": "טונר",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "pharma"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "פנים",
+      "לפנים",
+      "עור"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "טונר למדפסת (5,774 מוצרי דיו וטונר); טונר פנים עם המילה.",
+   "evidence": {
+    "pharma": 1
+   }
+  },
+  {
+   "word": "מברשת שיניים",
+   "aliases": [],
+   "verticals": [
+    "pharma",
+    "electronics"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "חשמלית",
+      "סונית",
+      "אורל בי",
+      "oral b"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "מברשת ידנית; חשמלית בחשמל (87 מוצרים).",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מברשת",
+   "aliases": [
+    "מברשות"
+   ],
+   "verticals": [
+    "pharma",
+    "electronics"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "חשמלית",
+      "מסתובבת",
+      "פן"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "מברשת שיער / שיניים.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "גילוח",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "pharma"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "סכין",
+      "סכיני",
+      "קצף",
+      "ג'ל",
+      "תער"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "מכונת גילוח (741 מוצרים).",
+   "evidence": {
+    "pharma": 1
+   }
+  },
+  {
+   "word": "מסיר שיער",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "pharma"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "קרם",
+      "שעווה",
+      "רצועות"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "אפילטור / מכשיר הסרת שיער.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מחליק",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "pharma"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "קרם",
+      "קרטין",
+      "החלקה"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "מחליק שיער חשמלי.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מדחום",
+   "aliases": [
+    "מד חום"
+   ],
+   "verticals": [
+    "pharma",
+    "electronics"
+   ],
+   "default": "pharma",
+   "clarify": [],
+   "reason": "מוצר פארם; היום נמצא מעט בחשמל (מכשירי מדידה: 24).",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מד לחץ דם",
+   "aliases": [],
+   "verticals": [
+    "pharma",
+    "electronics"
+   ],
+   "default": "pharma",
+   "clarify": [],
+   "reason": "מוצר פארם.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "משקל",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "sports"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "משקולות",
+      "משקולת",
+      "ק\"ג להרמה"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "משקל אדם / מטבח.",
+   "evidence": {}
+  },
+  {
+   "word": "ויטמין",
+   "aliases": [
+    "ויטמינים"
+   ],
+   "verticals": [
+    "pharma",
+    "sports"
+   ],
+   "default": "pharma",
+   "clarify": [],
+   "reason": "תוספים נמכרים בפארם.",
+   "evidence": {
+    "pharma": 4
+   }
+  },
+  {
+   "word": "חלבון",
+   "aliases": [
+    "אבקת חלבון"
+   ],
+   "verticals": [
+    "pharma",
+    "sports"
+   ],
+   "default": "pharma",
+   "clarify": [],
+   "reason": "תזונת ספורט נמכרת בחנויות התוספים שבפארם.",
+   "evidence": {
+    "pharma": 4
+   }
+  },
+  {
+   "word": "מדרסים",
+   "aliases": [],
+   "verticals": [
+    "pharma",
+    "sports",
+    "fashion"
+   ],
+   "default": "pharma",
+   "clarify": [],
+   "reason": "מדרסים אורתופדיים.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "הליכון",
+   "aliases": [],
+   "verticals": [
+    "sports",
+    "pharma"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "מבוגרים",
+      "רולטור",
+      "קשישים",
+      "תינוק"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "הליכון כושר.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "מסכה",
+   "aliases": [
+    "מסכות"
+   ],
+   "verticals": [
+    "pharma",
+    "games",
+    "sports"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "תחפושת",
+      "פורים",
+      "ספיידרמן"
+     ],
+     "vertical": "games"
+    },
+    {
+     "words": [
+      "צלילה",
+      "שנורקל"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "מסכת פנים / שיער.",
+   "evidence": {
+    "pharma": 1,
+    "games": 0
+   }
+  },
+  {
+   "word": "תחפושת",
+   "aliases": [
+    "תחפושות"
+   ],
+   "verticals": [
+    "games",
+    "fashion"
+   ],
+   "default": "games",
+   "clarify": [],
+   "reason": "תחפושות נמכרות בחנויות הצעצועים.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "בקבוק",
+   "aliases": [
+    "בקבוקים"
+   ],
+   "verticals": [
+    "sports",
+    "pharma"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "תינוק",
+      "לתינוק",
+      "האכלה"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "בקבוק שתייה. לא חד — עדיף להציג לפי קטגוריה.",
+   "evidence": {
+    "pharma": 2
+   }
+  },
+  {
+   "word": "כדור",
+   "aliases": [
+    "כדורים"
+   ],
+   "verticals": [
+    "sports",
+    "games"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "ים",
+      "קופץ",
+      "בריכה",
+      "לתינוק"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "כדור משחק ספורטיבי.",
+   "evidence": {
+    "games": 1
+   }
+  },
+  {
+   "word": "אופניים",
+   "aliases": [],
+   "verticals": [
+    "sports",
+    "games"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "איזון",
+      "תלת",
+      "לפעוטות"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "אופניים.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "קורקינט",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "games",
+    "sports"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "ילדים",
+      "לילדים",
+      "3 גלגלים"
+     ],
+     "vertical": "games"
+    },
+    {
+     "words": [
+      "פעלולים"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "קורקינט חשמלי (103 מוצרים).",
+   "evidence": {
+    "games": 1
+   }
+  },
+  {
+   "word": "טרמפולינה",
+   "aliases": [],
+   "verticals": [
+    "sports",
+    "games"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "ילדים",
+      "לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "טרמפולינה.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "אוהל",
+   "aliases": [],
+   "verticals": [
+    "sports",
+    "games"
+   ],
+   "default": "sports",
+   "clarify": [
+    {
+     "words": [
+      "ילדים",
+      "משחק",
+      "לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "אוהל קמפינג.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "רובוט",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "games"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "לילדים",
+      "הרכבה"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "שואב רובוטי / רובוט מטבח.",
+   "evidence": {
+    "games": 2
+   }
+  },
+  {
+   "word": "רחפן",
+   "aliases": [
+    "רחפנים"
+   ],
+   "verticals": [
+    "electronics",
+    "games"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "לילדים",
+      "צעצוע",
+      "מיני"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "רחפן צילום (211 מוצרים).",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "חוברת צביעה",
+   "aliases": [],
+   "verticals": [
+    "games",
+    "books"
+   ],
+   "default": "games",
+   "clarify": [],
+   "reason": "נמכרת בשתי הקטגוריות; צעצועים קודם.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "ספר צביעה",
+   "aliases": [],
+   "verticals": [
+    "books",
+    "games"
+   ],
+   "default": "books",
+   "clarify": [],
+   "reason": "ספר.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "מחברת",
+   "aliases": [
+    "מחברות"
+   ],
+   "verticals": [
+    "books",
+    "electronics"
+   ],
+   "default": "books",
+   "clarify": [],
+   "reason": "מחברת כתיבה.",
+   "evidence": {}
+  },
+  {
+   "word": "יומן",
+   "aliases": [],
+   "verticals": [
+    "books",
+    "fashion"
+   ],
+   "default": "books",
+   "clarify": [],
+   "reason": "יומן שנתי.",
+   "evidence": {}
+  },
+  {
+   "word": "קלפים",
+   "aliases": [],
+   "verticals": [
+    "games",
+    "books"
+   ],
+   "default": "games",
+   "clarify": [
+    {
+     "words": [
+      "טארוט",
+      "מסרים",
+      "קלפי השראה"
+     ],
+     "vertical": "books"
+    }
+   ],
+   "reason": "קלפי משחק / אספנות.",
+   "evidence": {
+    "games": 2
+   }
+  },
+  {
+   "word": "תינוק",
+   "aliases": [
+    "תינוקות"
+   ],
+   "verticals": [
+    "pharma",
+    "games"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "צעצוע",
+      "משחק",
+      "בובה",
+      "בובת"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "מוצרי תינוקות (חיתולים, מגבונים); צעצועי תינוקות עם המילה.",
+   "evidence": {
+    "pharma": 9,
+    "games": 3
+   }
+  },
+  {
+   "word": "חוברת",
+   "aliases": [
+    "חוברות"
+   ],
+   "verticals": [
+    "books",
+    "games"
+   ],
+   "default": "books",
+   "clarify": [
+    {
+     "words": [
+      "צביעה",
+      "מדבקות",
+      "יצירה"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "חוברת עבודה / לימוד.",
+   "evidence": {
+    "games": 0
+   }
+  },
+  {
+   "word": "שעון",
+   "aliases": [
+    "שעונים"
+   ],
+   "verticals": [
+    "electronics",
+    "fashion",
+    "furniture"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "יד",
+      "אנלוגי",
+      "זהב",
+      "קסיו",
+      "לגבר",
+      "לאישה"
+     ],
+     "vertical": "fashion"
+    },
+    {
+     "words": [
+      "קיר",
+      "מעורר"
+     ],
+     "vertical": "furniture"
+    }
+   ],
+   "reason": "שעון חכם (931 מוצרים). כשהאופנה תיפתח יש לשקול שעון יד כברירת מחדל.",
+   "evidence": {
+    "furniture": 0
+   }
+  },
+  {
+   "word": "משקפיים",
+   "aliases": [
+    "משקפי שמש"
+   ],
+   "verticals": [
+    "fashion",
+    "pharma",
+    "electronics"
+   ],
+   "default": "fashion",
+   "clarify": [
+    {
+     "words": [
+      "קריאה",
+      "מולטיפוקל"
+     ],
+     "vertical": "pharma"
+    },
+    {
+     "words": [
+      "vr",
+      "מציאות",
+      "חכמים"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "משקפי שמש.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "תיק",
+   "aliases": [
+    "תיקים"
+   ],
+   "verticals": [
+    "fashion",
+    "electronics",
+    "sports",
+    "music"
+   ],
+   "default": "fashion",
+   "clarify": [
+    {
+     "words": [
+      "מחשב",
+      "לפטופ",
+      "מצלמה",
+      "צילום"
+     ],
+     "vertical": "electronics"
+    },
+    {
+     "words": [
+      "גיטרה"
+     ],
+     "vertical": "music"
+    }
+   ],
+   "reason": "תיק אופנה / גב.",
+   "evidence": {}
+  },
+  {
+   "word": "כפפות",
+   "aliases": [],
+   "verticals": [
+    "fashion",
+    "sports",
+    "pharma"
+   ],
+   "default": "fashion",
+   "clarify": [
+    {
+     "words": [
+      "שוער",
+      "אגרוף",
+      "כושר",
+      "אופניים"
+     ],
+     "vertical": "sports"
+    },
+    {
+     "words": [
+      "חד פעמיות",
+      "ניטריל",
+      "לטקס"
+     ],
+     "vertical": "pharma"
+    }
+   ],
+   "reason": "כפפות לבוש.",
+   "evidence": {
+    "pharma": 0
+   }
+  },
+  {
+   "word": "צבע",
+   "aliases": [
+    "צבעים"
+   ],
+   "verticals": [
+    "pharma",
+    "games"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "גואש",
+      "פנדה",
+      "אקריליק",
+      "מים",
+      "טושים",
+      "לילדים"
+     ],
+     "vertical": "games"
+    }
+   ],
+   "reason": "צבע לשיער; צבע קיר אינו באף קטגוריה. לא חד — עדיף להציג לפי קטגוריה.",
+   "evidence": {
+    "pharma": 4,
+    "games": 2
+   }
+  },
+  {
+   "word": "עגלה",
+   "aliases": [
+    "עגלות"
+   ],
+   "verticals": [
+    "pharma",
+    "games",
+    "furniture"
+   ],
+   "default": "pharma",
+   "clarify": [
+    {
+     "words": [
+      "בובה",
+      "בובות"
+     ],
+     "vertical": "games"
+    },
+    {
+     "words": [
+      "מטבח",
+      "שירות",
+      "קניות"
+     ],
+     "vertical": "furniture"
+    }
+   ],
+   "reason": "עגלת תינוק. לא חד: ציוד תינוקות עדיין בלי קטגוריה משלו.",
+   "evidence": {
+    "pharma": 0,
+    "games": 0,
+    "furniture": 0
+   }
+  },
+  {
+   "word": "פנס",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "sports"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "אופניים",
+      "צלילה"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "פנס (535 מוצרים בחשמל).",
+   "evidence": {}
+  },
+  {
+   "word": "צידנית",
+   "aliases": [],
+   "verticals": [
+    "electronics",
+    "sports"
+   ],
+   "default": "electronics",
+   "clarify": [
+    {
+     "words": [
+      "רכה",
+      "תיק",
+      "קרחומים"
+     ],
+     "vertical": "sports"
+    }
+   ],
+   "reason": "צידנית חשמלית / מקרר לרכב.",
+   "evidence": {}
+  },
+  {
+   "word": "שרשרת",
+   "aliases": [],
+   "verticals": [
+    "fashion",
+    "sports",
+    "electronics"
+   ],
+   "default": "fashion",
+   "clarify": [
+    {
+     "words": [
+      "אופניים"
+     ],
+     "vertical": "sports"
+    },
+    {
+     "words": [
+      "אורות",
+      "לד",
+      "נורות"
+     ],
+     "vertical": "electronics"
+    }
+   ],
+   "reason": "תכשיט.",
+   "evidence": {}
+  }
+ ]
+}

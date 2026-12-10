@@ -1,0 +1,969 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "books",
+ "name_he": "ספרים",
+ "about": "משמעות ברירת מחדל של מילה כללית בתוך הקטגוריה. אותו מבנה כמו default_meanings.json (entries); הסוגים מוגדרים כאן כי ל-types.json אין עדיין סוגים לקטגוריה הזו.",
+ "basis": "shopping knowledge only: no discovery file and no crawled catalogue for this vertical yet",
+ "types": [
+  {
+   "id": "fiction",
+   "name_he": "סיפורת",
+   "names": [
+    "סיפורת",
+    "רומן",
+    "פרוזה",
+    "ספר קריאה",
+    "רב מכר"
+   ]
+  },
+  {
+   "id": "thriller",
+   "name_he": "מתח ומותחנים",
+   "names": [
+    "מתח ומותחנים",
+    "מותחן",
+    "ספר מתח",
+    "בלש"
+   ]
+  },
+  {
+   "id": "romance",
+   "name_he": "רומנטיקה",
+   "names": [
+    "רומנטיקה",
+    "רומן רומנטי"
+   ]
+  },
+  {
+   "id": "fantasy_scifi",
+   "name_he": "פנטזיה ומדע בדיוני",
+   "names": [
+    "פנטזיה ומדע בדיוני",
+    "פנטזיה",
+    "מדע בדיוני"
+   ]
+  },
+  {
+   "id": "teen_book",
+   "name_he": "ספרי נוער",
+   "names": [
+    "ספרי נוער",
+    "ספר נוער"
+   ]
+  },
+  {
+   "id": "kids_book",
+   "name_he": "ספרי ילדים",
+   "names": [
+    "ספרי ילדים",
+    "ספר ילדים",
+    "ספר לילדים",
+    "ראשית קריאה"
+   ]
+  },
+  {
+   "id": "picture_book",
+   "name_he": "ספרי פעוטות",
+   "names": [
+    "ספרי פעוטות",
+    "ספר לפעוטות",
+    "ספר קרטון",
+    "ספר בד",
+    "ספר אמבטיה"
+   ]
+  },
+  {
+   "id": "comics",
+   "name_he": "קומיקס ומנגה",
+   "names": [
+    "קומיקס ומנגה",
+    "קומיקס",
+    "מנגה"
+   ]
+  },
+  {
+   "id": "cookbook",
+   "name_he": "ספרי בישול",
+   "names": [
+    "ספרי בישול",
+    "ספר בישול",
+    "ספר אפייה",
+    "ספר מתכונים"
+   ]
+  },
+  {
+   "id": "self_help",
+   "name_he": "עזרה עצמית ופסיכולוגיה",
+   "names": [
+    "עזרה עצמית ופסיכולוגיה",
+    "עזרה עצמית",
+    "התפתחות אישית",
+    "פסיכולוגיה"
+   ]
+  },
+  {
+   "id": "parenting",
+   "name_he": "הורות והריון",
+   "names": [
+    "הורות והריון",
+    "ספר הורות",
+    "ספר הריון"
+   ]
+  },
+  {
+   "id": "health_diet",
+   "name_he": "בריאות ותזונה",
+   "names": [
+    "בריאות ותזונה",
+    "ספר דיאטה",
+    "תזונה"
+   ]
+  },
+  {
+   "id": "biography",
+   "name_he": "ביוגרפיה וזיכרונות",
+   "names": [
+    "ביוגרפיה וזיכרונות",
+    "ביוגרפיה",
+    "אוטוביוגרפיה"
+   ]
+  },
+  {
+   "id": "history",
+   "name_he": "היסטוריה ואקטואליה",
+   "names": [
+    "היסטוריה ואקטואליה",
+    "ספר היסטוריה",
+    "פוליטיקה"
+   ]
+  },
+  {
+   "id": "business",
+   "name_he": "עסקים וכלכלה",
+   "names": [
+    "עסקים וכלכלה",
+    "ספר עסקים",
+    "ניהול",
+    "השקעות"
+   ]
+  },
+  {
+   "id": "science",
+   "name_he": "מדע פופולרי",
+   "names": [
+    "מדע פופולרי",
+    "ספר מדע"
+   ]
+  },
+  {
+   "id": "poetry",
+   "name_he": "שירה",
+   "names": [
+    "שירה",
+    "ספר שירה",
+    "שירים"
+   ]
+  },
+  {
+   "id": "religious",
+   "name_he": "ספרי קודש",
+   "names": [
+    "ספרי קודש",
+    "תנ\"ך",
+    "סידור",
+    "חומש",
+    "תהילים",
+    "גמרא",
+    "הגדה",
+    "זוהר"
+   ]
+  },
+  {
+   "id": "textbook",
+   "name_he": "ספרי לימוד",
+   "names": [
+    "ספרי לימוד",
+    "ספר לימוד",
+    "חוברת עבודה",
+    "בגרות"
+   ]
+  },
+  {
+   "id": "exam_prep",
+   "name_he": "פסיכומטרי והכנה למבחנים",
+   "names": [
+    "פסיכומטרי והכנה למבחנים",
+    "פסיכומטרי",
+    "ספר פסיכומטרי"
+   ]
+  },
+  {
+   "id": "language",
+   "name_he": "לימוד שפות ומילונים",
+   "names": [
+    "לימוד שפות ומילונים",
+    "מילון",
+    "לימוד אנגלית",
+    "ספר באנגלית"
+   ]
+  },
+  {
+   "id": "travel",
+   "name_he": "מדריכי טיולים ומפות",
+   "names": [
+    "מדריכי טיולים ומפות",
+    "מדריך טיולים",
+    "מפת טיולים",
+    "אטלס"
+   ]
+  },
+  {
+   "id": "art_design",
+   "name_he": "אמנות ועיצוב",
+   "names": [
+    "אמנות ועיצוב",
+    "ספר אמנות",
+    "ספר צילום"
+   ]
+  },
+  {
+   "id": "coloring_activity",
+   "name_he": "ספרי צביעה ופעילות",
+   "names": [
+    "ספרי צביעה ופעילות",
+    "ספר צביעה",
+    "ספר מדבקות",
+    "ספר פעילות"
+   ]
+  },
+  {
+   "id": "notebook",
+   "name_he": "מחברות ובלוקים",
+   "names": [
+    "מחברות ובלוקים",
+    "מחברת",
+    "בלוק כתיבה"
+   ]
+  },
+  {
+   "id": "planner",
+   "name_he": "יומנים ולוחות שנה",
+   "names": [
+    "יומנים ולוחות שנה",
+    "יומן",
+    "לוח שנה",
+    "פלאנר"
+   ]
+  },
+  {
+   "id": "audiobook",
+   "name_he": "ספר שמע",
+   "names": [
+    "ספר שמע",
+    "ספר מוקלט"
+   ]
+  },
+  {
+   "id": "magazine",
+   "name_he": "מגזינים",
+   "names": [
+    "מגזינים",
+    "מגזין",
+    "עיתון"
+   ]
+  },
+  {
+   "id": "cards_inspiration",
+   "name_he": "קלפי טארוט ומסרים",
+   "names": [
+    "קלפי טארוט ומסרים",
+    "קלפי טארוט",
+    "קלפי מסרים",
+    "קלפי השראה"
+   ]
+  },
+  {
+   "id": "bookmark",
+   "name_he": "סימניות ומנורות קריאה",
+   "names": [
+    "סימניות ומנורות קריאה",
+    "סימניה",
+    "מנורת קריאה"
+   ]
+  },
+  {
+   "id": "gift_book",
+   "name_he": "ספרי מתנה",
+   "names": [
+    "ספרי מתנה",
+    "ספר מתנה",
+    "מארז ספרים"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "w_ספר",
+   "q": "ספר",
+   "aliases": [
+    "ספרים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "fiction"
+   ],
+   "also_ok": [
+    "thriller",
+    "self_help",
+    "kids_book"
+   ],
+   "forbid_lead": [
+    "notebook",
+    "coloring_activity"
+   ],
+   "clarify": [
+    {
+     "phrase": "ספר ילדים",
+     "words": [
+      "ילדים",
+      "לילדים"
+     ],
+     "expect": [
+      "kids_book"
+     ]
+    },
+    {
+     "phrase": "ספר בישול",
+     "words": [
+      "בישול",
+      "אפייה",
+      "מתכונים"
+     ],
+     "expect": [
+      "cookbook"
+     ]
+    },
+    {
+     "phrase": "ספר לימוד",
+     "words": [
+      "לימוד",
+      "בגרות"
+     ],
+     "expect": [
+      "textbook"
+     ]
+    },
+    {
+     "phrase": "ספר צביעה",
+     "words": [
+      "צביעה",
+      "מדבקות"
+     ],
+     "expect": [
+      "coloring_activity"
+     ]
+    },
+    {
+     "phrase": "ספר שמע",
+     "words": [
+      "שמע",
+      "מוקלט"
+     ],
+     "expect": [
+      "audiobook"
+     ]
+    },
+    {
+     "phrase": "ספר קודש",
+     "words": [
+      "קודש"
+     ],
+     "expect": [
+      "religious"
+     ]
+    }
+   ],
+   "reason": "ספר לבד = ספרי קריאה (רבי מכר בסיפורת); עדיף להציג לפי קטגוריה."
+  },
+  {
+   "id": "w_רומן",
+   "q": "רומן",
+   "aliases": [
+    "סיפורת"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "fiction"
+   ],
+   "also_ok": [
+    "romance"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מותחן",
+   "q": "מותחן",
+   "aliases": [
+    "מתח",
+    "בלש"
+   ],
+   "kind": "general",
+   "expect": [
+    "thriller"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_פנטזיה",
+   "q": "פנטזיה",
+   "aliases": [
+    "מדע בדיוני"
+   ],
+   "kind": "general",
+   "expect": [
+    "fantasy_scifi"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_ילדים",
+   "q": "ספר ילדים",
+   "aliases": [
+    "ספרי ילדים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "kids_book"
+   ],
+   "also_ok": [
+    "picture_book"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_נוער",
+   "q": "ספר נוער",
+   "aliases": [
+    "ספרי נוער"
+   ],
+   "kind": "general",
+   "expect": [
+    "teen_book"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_קומיקס",
+   "q": "קומיקס",
+   "aliases": [
+    "מנגה"
+   ],
+   "kind": "general",
+   "expect": [
+    "comics"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_בישול",
+   "q": "ספר בישול",
+   "aliases": [
+    "ספרי בישול",
+    "מתכונים"
+   ],
+   "kind": "general",
+   "expect": [
+    "cookbook"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_עזרה_עצמית",
+   "q": "עזרה עצמית",
+   "aliases": [
+    "פסיכולוגיה"
+   ],
+   "kind": "general",
+   "expect": [
+    "self_help"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_הורות",
+   "q": "הורות",
+   "aliases": [
+    "הריון"
+   ],
+   "kind": "general",
+   "expect": [
+    "parenting"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_דיאטה",
+   "q": "דיאטה",
+   "aliases": [
+    "תזונה"
+   ],
+   "kind": "general",
+   "expect": [
+    "health_diet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ביוגרפיה",
+   "q": "ביוגרפיה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "biography"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_היסטוריה",
+   "q": "היסטוריה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "history"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_עסקים",
+   "q": "עסקים",
+   "aliases": [
+    "השקעות"
+   ],
+   "kind": "general",
+   "expect": [
+    "business"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_שירה",
+   "q": "שירה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "poetry"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_תנך",
+   "q": "תנ\"ך",
+   "aliases": [
+    "תנך",
+    "חומש",
+    "תהילים"
+   ],
+   "kind": "general",
+   "expect": [
+    "religious"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_סידור",
+   "q": "סידור",
+   "aliases": [
+    "סידורים"
+   ],
+   "kind": "general",
+   "expect": [
+    "religious"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_הגדה",
+   "q": "הגדה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "religious"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספרי_קודש",
+   "q": "ספרי קודש",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "religious"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_לימוד",
+   "q": "ספר לימוד",
+   "aliases": [
+    "ספרי לימוד",
+    "בגרות"
+   ],
+   "kind": "general",
+   "expect": [
+    "textbook"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_חוברת",
+   "q": "חוברת",
+   "aliases": [
+    "חוברות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "textbook"
+   ],
+   "also_ok": [
+    "coloring_activity"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "חוברת צביעה",
+     "words": [
+      "צביעה",
+      "מדבקות",
+      "פעילות"
+     ],
+     "expect": [
+      "coloring_activity"
+     ]
+    }
+   ],
+   "reason": "חוברת = חוברת עבודה."
+  },
+  {
+   "id": "w_פסיכומטרי",
+   "q": "פסיכומטרי",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "exam_prep"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מילון",
+   "q": "מילון",
+   "aliases": [
+    "מילונים"
+   ],
+   "kind": "general",
+   "expect": [
+    "language"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_אנגלית",
+   "q": "אנגלית",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "language"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_אטלס",
+   "q": "אטלס",
+   "aliases": [
+    "מדריך טיולים"
+   ],
+   "kind": "general",
+   "expect": [
+    "travel"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_צביעה",
+   "q": "ספר צביעה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "coloring_activity"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מחברת",
+   "q": "מחברת",
+   "aliases": [
+    "מחברות"
+   ],
+   "kind": "general",
+   "expect": [
+    "notebook"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_יומן",
+   "q": "יומן",
+   "aliases": [
+    "יומנים",
+    "לוח שנה"
+   ],
+   "kind": "general",
+   "expect": [
+    "planner"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_ספר_שמע",
+   "q": "ספר שמע",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "audiobook"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מפה",
+   "q": "מפה",
+   "aliases": [
+    "מפות"
+   ],
+   "kind": "general",
+   "expect": [
+    "travel"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_חוברת_צביעה",
+   "q": "חוברת צביעה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "coloring_activity"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_קלפים",
+   "q": "קלפים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "cards_inspiration"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_מגזין",
+   "q": "מגזין",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "magazine"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_סימניה",
+   "q": "סימניה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "bookmark"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  },
+  {
+   "id": "w_הארי_פוטר",
+   "q": "הארי פוטר",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "fantasy_scifi"
+   ],
+   "also_ok": [
+    "teen_book"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": ""
+  }
+ ],
+ "simple_names": {
+  "פרוזה": "fiction",
+  "ספר קריאה": "fiction",
+  "רב מכר": "fiction",
+  "מתח ומותחנים": "thriller",
+  "ספר מתח": "thriller",
+  "רומנטיקה": "romance",
+  "רומן רומנטי": "romance",
+  "פנטזיה ומדע בדיוני": "fantasy_scifi",
+  "ספר לילדים": "kids_book",
+  "ראשית קריאה": "kids_book",
+  "ספרי פעוטות": "picture_book",
+  "ספר לפעוטות": "picture_book",
+  "ספר קרטון": "picture_book",
+  "ספר בד": "picture_book",
+  "ספר אמבטיה": "picture_book",
+  "קומיקס ומנגה": "comics",
+  "ספר אפייה": "cookbook",
+  "ספר מתכונים": "cookbook",
+  "עזרה עצמית ופסיכולוגיה": "self_help",
+  "התפתחות אישית": "self_help",
+  "הורות והריון": "parenting",
+  "ספר הורות": "parenting",
+  "ספר הריון": "parenting",
+  "בריאות ותזונה": "health_diet",
+  "ספר דיאטה": "health_diet",
+  "ביוגרפיה וזיכרונות": "biography",
+  "אוטוביוגרפיה": "biography",
+  "היסטוריה ואקטואליה": "history",
+  "ספר היסטוריה": "history",
+  "פוליטיקה": "history",
+  "עסקים וכלכלה": "business",
+  "ספר עסקים": "business",
+  "ניהול": "business",
+  "מדע פופולרי": "science",
+  "ספר מדע": "science",
+  "ספר שירה": "poetry",
+  "שירים": "poetry",
+  "גמרא": "religious",
+  "זוהר": "religious",
+  "חוברת עבודה": "textbook",
+  "פסיכומטרי והכנה למבחנים": "exam_prep",
+  "ספר פסיכומטרי": "exam_prep",
+  "לימוד שפות ומילונים": "language",
+  "לימוד אנגלית": "language",
+  "ספר באנגלית": "language",
+  "מדריכי טיולים ומפות": "travel",
+  "מפת טיולים": "travel",
+  "אמנות ועיצוב": "art_design",
+  "ספר אמנות": "art_design",
+  "ספר צילום": "art_design",
+  "ספרי צביעה ופעילות": "coloring_activity",
+  "ספר מדבקות": "coloring_activity",
+  "ספר פעילות": "coloring_activity",
+  "מחברות ובלוקים": "notebook",
+  "בלוק כתיבה": "notebook",
+  "יומנים ולוחות שנה": "planner",
+  "פלאנר": "planner",
+  "ספר מוקלט": "audiobook",
+  "מגזינים": "magazine",
+  "עיתון": "magazine",
+  "קלפי טארוט ומסרים": "cards_inspiration",
+  "קלפי טארוט": "cards_inspiration",
+  "קלפי מסרים": "cards_inspiration",
+  "קלפי השראה": "cards_inspiration",
+  "סימניות ומנורות קריאה": "bookmark",
+  "מנורת קריאה": "bookmark",
+  "ספרי מתנה": "gift_book",
+  "ספר מתנה": "gift_book",
+  "מארז ספרים": "gift_book"
+ }
+}

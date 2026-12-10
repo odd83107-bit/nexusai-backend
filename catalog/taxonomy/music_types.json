@@ -1,0 +1,4015 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "music",
+ "about": "Two-level map (family -> type) of musical instruments and audio gear, with shopper synonyms and the attributes that identify and compare an item. Built from the titles and categories of 49 Israeli music stores (discovered-music.json). 'match' lists are whole-word phrases (Hebrew one-letter prefixes tolerated); the phrase that starts EARLIEST in the title decides, so 'נרתיק לגיטרה חשמלית' is a case and not a guitar. A title with no Hebrew product noun is classified by the store's category path with the same lists. Rules live in catalog/stores/music_rules.py.",
+ "identity_rule": {
+  "same_item": [
+   "barcode equal (GTIN with a valid check digit, leading zeros stripped)",
+   "else brand + MPN equal",
+   "else brand + model equal, and every identity attribute of the type equal when both sides state it (size_fraction, handedness, strings, keys, colour, generation, pair_or_single, pack_count)"
+  ],
+  "never_group": [
+   "a bundle with the single instrument (bundle = true on one side only)",
+   "two bundles whose contents differ",
+   "new with used / display / B-stock / refurbished (condition differs): shown as a separate, labelled offer",
+   "an accessory or spare part with the instrument it is for (role differs)",
+   "a toy with a real instrument",
+   "one-off items: used pianos, hand-made ethnic instruments (compare_mode similar)",
+   "products with no brand (shop's own label) across stores"
+  ],
+  "variant": "colour / finish is a variant: same model, grouped only when the colour is equal or the store does not state it; price may differ by finish",
+  "compare_modes": {
+   "same_model": "cheapest store per model",
+   "mixed": "same_model when brand + model are known, else browse by type and attributes",
+   "similar": "browse only (hand-made, one-off, used)"
+  }
+ },
+ "traps": [
+  {
+   "trap": "Accessory vs instrument",
+   "example": "'מיתרים לגיטרה קלאסית', 'נרתיק לגיטרה חשמלית', 'סטנד לקלידים', 'כיסא לפסנתר'",
+   "rule": "the earliest product noun decides; the instrument after 'ל' goes to for_instrument"
+  },
+  {
+   "trap": "Spare part vs instrument",
+   "example": "'פיקאפ לגיטרה', 'עור לסנר', 'מפתחות כיוון', 'מנורה למגבר'",
+   "rule": "role = part; never in instrument results"
+  },
+  {
+   "trap": "Bundle vs single",
+   "example": "'פסנתר חשמלי P-145 + סטנד + כיסא', 'ערכת גיטרה חשמלית + מגבר', 'Scarlett 2i2 Studio'",
+   "rule": "bundle = true; contents kept; never the cheapest offer of the single item"
+  },
+  {
+   "trap": "Pair vs single",
+   "example": "studio monitors, PA speakers, wireless microphones ('זוג')",
+   "rule": "pair_or_single is identity"
+  },
+  {
+   "trap": "Size",
+   "example": "classical guitar 1/2, 3/4, 4/4; violin 1/8-4/4; cymbal 14\" vs 16\"; keyboard 61 vs 88 keys",
+   "rule": "size is identity; a bare '3/4' in a query is a size filter"
+  },
+  {
+   "trap": "Left-handed",
+   "example": "'גיטרה אקוסטית שמאלית MARTIN 00015M LH'",
+   "rule": "handedness is identity; default right"
+  },
+  {
+   "trap": "Toy instruments",
+   "example": "Hape, B.Toys, 'אורגנית לפעוטות', 'אורות וצלילים', general stores' toy departments",
+   "rule": "role = toy; excluded from instrument queries unless the query says צעצוע / לפעוטות"
+  },
+  {
+   "trap": "Used, display, B-stock",
+   "example": "'יד שנייה', 'יד 2', 'משומש', '(אחרון מתצוגה)', '*תצוגה', 'עודפים', 'Outlet', 'SALE - מציאון'",
+   "rule": "condition set from title or category; offer shown separately and labelled"
+  },
+  {
+   "trap": "Generations and suffixes",
+   "example": "Scarlett 2i2 3rd vs 4th Gen; P-45 vs P-145; FP-30 vs FP-30X; MK2 / II",
+   "rule": "generation is identity; a model is equal only as a whole token"
+  },
+  {
+   "trap": "'עוד' the instrument vs 'עוד' = more",
+   "example": "'נותרו עוד 13'",
+   "rule": "oud only with an origin word, in an oud category, or as 'oud'"
+  },
+  {
+   "trap": "'אורגן' / 'קלידים' / 'פסנתר'",
+   "example": "shoppers say 'אורגן' for a 61-key keyboard and 'פסנתר' for a digital piano",
+   "rule": "bare query lists keyboards and digital pianos; 88 keys + weighted action = digital piano"
+  },
+  {
+   "trap": "Make-an-offer and rental prices",
+   "example": "Musiczol 'מכירה אישית ... הצעות החל מ', 'השכרה החל מ-70 ₪ לחודש'",
+   "rule": "only the buy-now price; rental and offer floors are never a price"
+  },
+  {
+   "trap": "Eilat price next to the regular price",
+   "example": "Halilit: 'מחיר באילת 492 ₪ מחיר: 581 ₪'",
+   "rule": "the regular price is taken; the Eilat price is ignored"
+  },
+  {
+   "trap": "Importer's internal SKU",
+   "example": "Halilit '44-VOLT1', Music Center '041-D10ERETRO', Elvis '123-AC965HSB'",
+   "rule": "strip the importer's numeric prefix ('44-', '041-') to get the maker's code; the raw SKU is not an MPN"
+  }
+ ],
+ "attributes": {
+  "brand": {
+   "he": "מותג",
+   "en": "Brand",
+   "read_from": "store brand field; else first Latin word(s) of the title matched against the brand list",
+   "identity": true
+  },
+  "model": {
+   "he": "דגם",
+   "en": "Model",
+   "read_from": "Latin model token(s) of the title after the brand (FG800, P-145, Player II Stratocaster)",
+   "identity": true
+  },
+  "series": {
+   "he": "סדרה",
+   "en": "Series",
+   "read_from": "title / store attribute (Pacifica, Affinity, Privia, Export)"
+  },
+  "mpn": {
+   "he": "מק\"ט יצרן",
+   "en": "Manufacturer part number",
+   "read_from": "store SKU when it is the maker's code, 'מק\"ט יצרן' on the page, JSON-LD mpn",
+   "identity": true
+  },
+  "barcode": {
+   "he": "ברקוד",
+   "en": "Barcode (EAN/UPC)",
+   "read_from": "store SKU when it is a valid GTIN (12-14 digits); JSON-LD gtin; never an 8-digit internal number",
+   "identity": true
+  },
+  "colour": {
+   "he": "צבע / גימור",
+   "en": "Colour / finish",
+   "read_from": "title suffix (BK, SB, NT, WH, Sunburst, שחור), store attribute",
+   "identity": "variant"
+  },
+  "condition": {
+   "he": "מצב",
+   "en": "Condition",
+   "values": [
+    "new",
+    "used",
+    "display",
+    "b_stock",
+    "refurbished",
+    "surplus"
+   ],
+   "read_from": "title / category words: יד שניה, יד 2, משומש, תצוגה, מתצוגה, עודפים, מוקצן, מחודש, B-Stock, Outlet, אריזה פתוחה",
+   "identity": true
+  },
+  "bundle": {
+   "he": "ערכה / חבילה",
+   "en": "Bundle",
+   "values": [
+    true,
+    false
+   ],
+   "read_from": "title starts with ערכת / חבילת / באנדל / מארז, or has '+' / 'כולל' followed by another product noun",
+   "identity": true
+  },
+  "bundle_contents": {
+   "he": "תכולת הערכה",
+   "en": "Bundle contents",
+   "read_from": "the nouns after '+', 'כולל', 'עם' (נרתיק, מגבר, סטנד, כיסא, אוזניות, שנאי)"
+  },
+  "size_fraction": {
+   "he": "גודל (1/4-4/4)",
+   "en": "Fractional size",
+   "values": [
+    "1/16",
+    "1/10",
+    "1/8",
+    "1/4",
+    "1/2",
+    "3/4",
+    "7/8",
+    "4/4"
+   ],
+   "identity": true
+  },
+  "handedness": {
+   "he": "יד",
+   "en": "Handedness",
+   "values": [
+    "right",
+    "left"
+   ],
+   "read_from": "שמאלית / לשמאליים / LH / Left; default right",
+   "identity": true
+  },
+  "strings": {
+   "he": "מספר מיתרים",
+   "en": "Number of strings",
+   "unit": "count",
+   "identity": true
+  },
+  "keys": {
+   "he": "מספר קלידים",
+   "en": "Number of keys",
+   "values": [
+    25,
+    32,
+    37,
+    49,
+    54,
+    61,
+    73,
+    76,
+    88
+   ],
+   "identity": true
+  },
+  "watts": {
+   "he": "הספק (וואט)",
+   "en": "Power (W)",
+   "unit": "W"
+  },
+  "speaker_inches": {
+   "he": "גודל רמקול (אינץ')",
+   "en": "Speaker size (inch)",
+   "unit": "inch"
+  },
+  "woofer_inches": {
+   "he": "גודל וופר (אינץ')",
+   "en": "Woofer size (inch)",
+   "unit": "inch",
+   "identity": true
+  },
+  "diameter_inches": {
+   "he": "קוטר (אינץ')",
+   "en": "Diameter (inch)",
+   "unit": "inch",
+   "identity": true
+  },
+  "pair_or_single": {
+   "he": "זוג / יחיד",
+   "en": "Pair or single",
+   "values": [
+    "single",
+    "pair"
+   ],
+   "identity": true
+  },
+  "pieces": {
+   "he": "מספר תופים",
+   "en": "Pieces",
+   "unit": "count",
+   "identity": true
+  },
+  "pickup": {
+   "he": "מוגברת",
+   "en": "Has pickup (electro-acoustic)",
+   "values": [
+    true,
+    false
+   ],
+   "identity": true
+  },
+  "piano_format": {
+   "he": "נייד / רהיט / עומד / כנף",
+   "en": "Portable / console / upright / grand",
+   "values": [
+    "portable",
+    "console",
+    "upright",
+    "grand"
+   ]
+  },
+  "ukulele_size": {
+   "he": "גודל יוקלילי",
+   "en": "Ukulele size",
+   "values": [
+    "soprano",
+    "concert",
+    "tenor",
+    "baritone"
+   ],
+   "identity": true
+  },
+  "sax_voice": {
+   "he": "מנעד",
+   "en": "Voice",
+   "values": [
+    "soprano",
+    "alto",
+    "tenor",
+    "baritone"
+   ],
+   "identity": true
+  },
+  "cymbal_type": {
+   "he": "סוג מצילה",
+   "en": "Cymbal type",
+   "values": [
+    "ride",
+    "crash",
+    "hi-hat",
+    "china",
+    "splash",
+    "set"
+   ],
+   "identity": true
+  },
+  "mic_type": {
+   "he": "סוג מיקרופון",
+   "en": "Microphone type",
+   "values": [
+    "condenser",
+    "dynamic",
+    "ribbon",
+    "usb",
+    "lavalier",
+    "shotgun"
+   ]
+  },
+  "channels": {
+   "he": "ערוצים",
+   "en": "Channels",
+   "unit": "count"
+  },
+  "for_instrument": {
+   "he": "מתאים ל",
+   "en": "For instrument",
+   "read_from": "the noun after ל (לגיטרה קלאסית, לכינור, לסקסופון אלט)",
+   "identity": true
+  },
+  "for_model": {
+   "he": "דגם תואם",
+   "en": "Fits model",
+   "read_from": "model named in the accessory's title (DDJ-FLX4, P-145)"
+  },
+  "gauge": {
+   "he": "עובי",
+   "en": "Gauge",
+   "read_from": "09-42, 10-46, 12-53, Light / Medium",
+   "identity": true
+  },
+  "length_m": {
+   "he": "אורך (מטר)",
+   "en": "Length (m)",
+   "unit": "m",
+   "identity": true
+  },
+  "pack_count": {
+   "he": "כמות באריזה",
+   "en": "Pack count",
+   "unit": "count",
+   "identity": true
+  },
+  "generation": {
+   "he": "דור",
+   "en": "Generation",
+   "read_from": "3rd Gen / 4th Gen / G4 / MK2 / MKII / II",
+   "identity": true
+  },
+  "publisher_number": {
+   "he": "מספר מוציא לאור",
+   "en": "Publisher number",
+   "read_from": "HL 00307221, AL-, ISBN",
+   "identity": true
+  }
+ },
+ "families": [
+  {
+   "key": "guitars",
+   "he": "גיטרות ובס",
+   "en": "Guitars & basses",
+   "types": [
+    {
+     "key": "acoustic_guitar",
+     "he": "גיטרה אקוסטית",
+     "en": "Acoustic guitar",
+     "role": "instrument",
+     "synonyms": [
+      "גיטרה אקוסטית",
+      "אקוסטית",
+      "גיטרה אקוסטית מוגברת",
+      "אקוסטית מוגברת",
+      "גיטרת פולק",
+      "דרדנוט",
+      "גיטרה 12 מיתרים",
+      "acoustic guitar",
+      "electro acoustic",
+      "dreadnought"
+     ],
+     "match": [
+      "גיטרה אקוסטית",
+      "גיטרה אקוסטית מוגברת",
+      "אקוסטית מוגברת",
+      "גיטרת פולק",
+      "acoustic guitar",
+      "electro acoustic guitar",
+      "dreadnought"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction",
+      "handedness",
+      "strings",
+      "pickup",
+      "cutaway",
+      "body_shape",
+      "top_wood"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "classical_guitar",
+     "he": "גיטרה קלאסית",
+     "en": "Classical guitar",
+     "role": "instrument",
+     "synonyms": [
+      "גיטרה קלאסית",
+      "קלאסית",
+      "גיטרה ספרדית",
+      "גיטרת ניילון",
+      "גיטרה קלאסית מוגברת",
+      "גיטרה לילדים",
+      "גיטרה 3/4",
+      "גיטרה 1/2",
+      "גיטרת פלמנקו",
+      "classical guitar",
+      "nylon guitar"
+     ],
+     "match": [
+      "גיטרה קלאסית",
+      "גיטרה ספרדית",
+      "גיטרת פלמנקו",
+      "גיטרה פלמנקו",
+      "classical guitar",
+      "flamenco guitar",
+      "גיטרללה",
+      "guitalele"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction",
+      "handedness",
+      "pickup",
+      "cutaway",
+      "top_wood"
+     ],
+     "compare_mode": "same_model",
+     "note": "Sizes 1/4, 1/2, 3/4, 7/8 and 4/4 are different products; a size never groups with another size."
+    },
+    {
+     "key": "electric_guitar",
+     "he": "גיטרה חשמלית",
+     "en": "Electric guitar",
+     "role": "instrument",
+     "synonyms": [
+      "גיטרה חשמלית",
+      "חשמלית",
+      "סטראט",
+      "סטרטוקסטר",
+      "טלקסטר",
+      "לס פול",
+      "גיטרה חשמלית למתחילים",
+      "גיטרה 7 מיתרים",
+      "electric guitar",
+      "stratocaster",
+      "telecaster",
+      "les paul"
+     ],
+     "match": [
+      "גיטרה חשמלית",
+      "חשמלית שמאלית",
+      "electric guitar",
+      "stratocaster",
+      "telecaster",
+      "les paul"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "handedness",
+      "strings",
+      "pickup_config",
+      "body_shape",
+      "tremolo"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "bass_guitar",
+     "he": "גיטרה בס",
+     "en": "Bass guitar",
+     "role": "instrument",
+     "synonyms": [
+      "גיטרה בס",
+      "גיטרת בס",
+      "בס חשמלי",
+      "בס 5 מיתרים",
+      "בס אקוסטי",
+      "בס פרטלס",
+      "bass guitar",
+      "electric bass",
+      "jazz bass",
+      "precision bass"
+     ],
+     "match": [
+      "גיטרה בס",
+      "גיטרת בס",
+      "בס חשמלי",
+      "בס אקוסטי",
+      "bass guitar",
+      "electric bass"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "handedness",
+      "strings",
+      "scale",
+      "fretless",
+      "pickup_config"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "guitar_pack",
+     "he": "ערכת גיטרה",
+     "en": "Guitar pack",
+     "role": "instrument",
+     "synonyms": [
+      "ערכת גיטרה",
+      "חבילת גיטרה",
+      "גיטרה + מגבר",
+      "סט גיטרה חשמלית ומגבר",
+      "ערכה למתחילים",
+      "guitar pack",
+      "starter pack"
+     ],
+     "match": [
+      "ערכת גיטרה",
+      "חבילת גיטרה",
+      "ערכת גיטרה חשמלית",
+      "ערכת גיטרה קלאסית",
+      "ערכת גיטרה אקוסטית",
+      "guitar pack",
+      "starter pack"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction",
+      "handedness",
+      "bundle_contents"
+     ],
+     "compare_mode": "same_model",
+     "note": "Always a bundle: never grouped with the single guitar it contains."
+    },
+    {
+     "key": "ukulele",
+     "he": "יוקלילי",
+     "en": "Ukulele",
+     "role": "instrument",
+     "synonyms": [
+      "יוקלילי",
+      "יוקללה",
+      "יוקולילי",
+      "אוקולילי",
+      "יוקלילי סופרן",
+      "יוקלילי קונצרט",
+      "יוקלילי טנור",
+      "ukulele",
+      "uke"
+     ],
+     "match": [
+      "יוקלילי",
+      "יוקללה",
+      "יוקולילי",
+      "אוקולילי",
+      "אוקוללה",
+      "ukulele"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "ukulele_size",
+      "pickup",
+      "top_wood"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "mandolin_banjo",
+     "he": "מנדולינה, בנג'ו וכלי פריטה",
+     "en": "Mandolin, banjo & folk strings",
+     "role": "instrument",
+     "synonyms": [
+      "מנדולינה",
+      "בנג'ו",
+      "בנג׳ו",
+      "דוברו",
+      "לאפ סטיל",
+      "נבל",
+      "mandolin",
+      "banjo",
+      "resonator",
+      "lap steel",
+      "harp"
+     ],
+     "match": [
+      "מנדולינה",
+      "בנג'ו",
+      "בנג׳ו",
+      "בנגו",
+      "דוברו",
+      "לאפ סטיל",
+      "נבל",
+      "mandolin",
+      "banjo",
+      "lap steel"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "strings",
+      "pickup"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "amps_effects",
+   "he": "מגברים ואפקטים",
+   "en": "Amplifiers & effects",
+   "types": [
+    {
+     "key": "guitar_amp",
+     "he": "מגבר לגיטרה",
+     "en": "Guitar amplifier",
+     "role": "instrument",
+     "synonyms": [
+      "מגבר לגיטרה",
+      "מגבר גיטרה",
+      "מגבר לגיטרה חשמלית",
+      "מגבר מנורות",
+      "קומבו",
+      "ראש מגבר",
+      "קבינט",
+      "guitar amp",
+      "combo",
+      "amp head",
+      "cabinet"
+     ],
+     "match": [
+      "מגבר לגיטרה",
+      "מגבר גיטרה",
+      "מגבר לחשמלית",
+      "מגבר מנורות",
+      "ראש מגבר",
+      "קבינט לגיטרה",
+      "guitar amp",
+      "guitar combo"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "speaker_inches",
+      "amp_format",
+      "amp_technology"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "bass_amp",
+     "he": "מגבר לבס",
+     "en": "Bass amplifier",
+     "role": "instrument",
+     "synonyms": [
+      "מגבר לבס",
+      "מגבר בס",
+      "מגבר לגיטרה בס",
+      "bass amp"
+     ],
+     "match": [
+      "מגבר לבס",
+      "מגבר בס",
+      "מגבר לגיטרה בס",
+      "מגבר לגיטרת בס",
+      "קבינט לבס",
+      "bass amp",
+      "bass combo",
+      "קבינה לבס"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "speaker_inches",
+      "amp_format"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "acoustic_keyboard_amp",
+     "he": "מגבר לאקוסטית / לקלידים",
+     "en": "Acoustic / keyboard amplifier",
+     "role": "instrument",
+     "synonyms": [
+      "מגבר לגיטרה אקוסטית",
+      "מגבר לאקוסטית",
+      "מגבר לקלידים",
+      "מגבר לתופים אלקטרוניים",
+      "acoustic amp",
+      "keyboard amp"
+     ],
+     "match": [
+      "מגבר לגיטרה אקוסטית",
+      "מגבר לאקוסטית",
+      "מגבר לקלידים",
+      "מגבר לתופים",
+      "acoustic amp",
+      "keyboard amp",
+      "מגבר קלידים"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "speaker_inches",
+      "channels"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "effect_pedal",
+     "he": "פדל אפקט",
+     "en": "Effect pedal",
+     "role": "instrument",
+     "synonyms": [
+      "פדל",
+      "פדל אפקט",
+      "אפקט לגיטרה",
+      "דיסטורשן",
+      "אוברדרייב",
+      "דיליי",
+      "ריוורב",
+      "וואה",
+      "לופר",
+      "קומפרסור",
+      "פדל ווליום",
+      "effect pedal",
+      "overdrive",
+      "distortion",
+      "delay",
+      "reverb",
+      "looper",
+      "wah"
+     ],
+     "match": [
+      "פדל אפקט",
+      "אפקט לגיטרה",
+      "פדל דיסטורשן",
+      "פדל אוברדרייב",
+      "פדל דיליי",
+      "פדל ריוורב",
+      "פדל וואה",
+      "פדל לופר",
+      "לופר",
+      "פדל קומפרסור",
+      "פדל כורוס",
+      "פדל ווליום",
+      "פדל טיונר",
+      "effect pedal",
+      "overdrive pedal",
+      "distortion pedal",
+      "delay pedal",
+      "reverb pedal",
+      "looper"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "effect_type"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "multi_effect",
+     "he": "מולטי אפקט ומודלר",
+     "en": "Multi-effect & modeller",
+     "role": "instrument",
+     "synonyms": [
+      "מולטי אפקט",
+      "מולטי-אפקט",
+      "פרוססור לגיטרה",
+      "מודלר",
+      "multi effect",
+      "modeler",
+      "amp modeller"
+     ],
+     "match": [
+      "מולטי אפקט",
+      "מולטי-אפקט",
+      "מולטיאפקט",
+      "פרוססור לגיטרה",
+      "multi effect",
+      "multi-effects"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "effect_type"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "pedalboard_power",
+     "he": "פדלבורד וספקי כוח לפדלים",
+     "en": "Pedalboards & pedal power",
+     "role": "accessory",
+     "synonyms": [
+      "פדלבורד",
+      "פדל בורד",
+      "ספק כוח לפדלים",
+      "pedalboard",
+      "power supply"
+     ],
+     "match": [
+      "פדלבורד",
+      "פדל בורד",
+      "פדאלבורד",
+      "ספק כוח לפדלים",
+      "ספק לפדלים",
+      "pedalboard"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "keys",
+   "he": "קלידים ופסנתרים",
+   "en": "Keyboards & pianos",
+   "types": [
+    {
+     "key": "digital_piano",
+     "he": "פסנתר חשמלי",
+     "en": "Digital piano",
+     "role": "instrument",
+     "synonyms": [
+      "פסנתר חשמלי",
+      "פסנתר דיגיטלי",
+      "פסנתר חשמלי נייד",
+      "פסנתר חשמלי נייח",
+      "פסנתר חשמלי רהיט",
+      "פסנתר במה",
+      "פסנתר 88 קלידים",
+      "קלידים שקולים",
+      "digital piano",
+      "stage piano",
+      "electric piano"
+     ],
+     "match": [
+      "פסנתר חשמלי",
+      "פסנתר דיגיטלי",
+      "פסנתר במה",
+      "פסנתר נייד",
+      "digital piano",
+      "stage piano"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "keys",
+      "piano_format",
+      "key_action",
+      "includes_stand",
+      "includes_pedals",
+      "bluetooth"
+     ],
+     "compare_mode": "same_model",
+     "note": "The same model is sold bare, with a stand, with a 3-pedal unit and as a full set: each is its own product (bundle_contents)."
+    },
+    {
+     "key": "acoustic_piano",
+     "he": "פסנתר אקוסטי",
+     "en": "Acoustic piano",
+     "role": "instrument",
+     "synonyms": [
+      "פסנתר",
+      "פסנתר אקוסטי",
+      "פסנתר עומד",
+      "פסנתר כנף",
+      "פסנתר יד שניה",
+      "piano",
+      "upright piano",
+      "grand piano"
+     ],
+     "match": [
+      "פסנתר אקוסטי",
+      "פסנתר עומד",
+      "פסנתר כנף",
+      "פסנתר זקוף",
+      "upright piano",
+      "grand piano",
+      "פסנתר קיר"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "piano_format",
+      "height_cm",
+      "length_cm",
+      "year",
+      "serial"
+     ],
+     "compare_mode": "mixed",
+     "note": "Used pianos are one-off items (serial, year): never grouped; new models group by brand + model + finish."
+    },
+    {
+     "key": "keyboard_arranger",
+     "he": "אורגנית",
+     "en": "Portable keyboard / arranger",
+     "role": "instrument",
+     "synonyms": [
+      "אורגנית",
+      "אורגן",
+      "קלידים",
+      "קלידים למתחילים",
+      "אורגנית לילדים",
+      "אורגנית 61 קלידים",
+      "מקלדת מוזיקלית",
+      "ארנג'ר",
+      "keyboard",
+      "arranger",
+      "portable keyboard"
+     ],
+     "match": [
+      "אורגנית",
+      "אורגן חשמלי",
+      "אורגן",
+      "ארנג'ר",
+      "ארנג׳ר",
+      "קלידים 61",
+      "portable keyboard",
+      "arranger keyboard"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "keys",
+      "touch_sensitive",
+      "includes_stand",
+      "includes_adapter"
+     ],
+     "compare_mode": "same_model",
+     "note": "'קלידים' and 'אורגן' are what shoppers call any keyboard: a bare query goes to this type and to digital pianos."
+    },
+    {
+     "key": "synthesizer",
+     "he": "סינתיסייזר ווורקסטיישן",
+     "en": "Synthesizer & workstation",
+     "role": "instrument",
+     "synonyms": [
+      "סינתיסייזר",
+      "סינתי",
+      "סינטיסייזר",
+      "וורקסטיישן",
+      "גרובבוקס",
+      "מכונת תופים",
+      "סמפלר",
+      "synth",
+      "synthesizer",
+      "workstation",
+      "groovebox",
+      "drum machine",
+      "sampler"
+     ],
+     "match": [
+      "סינתיסייזר",
+      "סינטיסייזר",
+      "סינתסייזר",
+      "סינתי",
+      "וורקסטיישן",
+      "גרובבוקס",
+      "מכונת תופים",
+      "סמפלר",
+      "synthesizer",
+      "workstation",
+      "groovebox",
+      "drum machine"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "keys",
+      "synth_type",
+      "voices"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "midi_controller",
+     "he": "מקלדת שליטה (MIDI)",
+     "en": "MIDI controller",
+     "role": "instrument",
+     "synonyms": [
+      "מקלדת שליטה",
+      "מקלדת מידי",
+      "קונטרולר מידי",
+      "מקלדת MIDI",
+      "פד קונטרולר",
+      "midi keyboard",
+      "midi controller",
+      "pad controller"
+     ],
+     "match": [
+      "מקלדת שליטה",
+      "מקלדת מידי",
+      "מקלדת midi",
+      "קונטרולר מידי",
+      "קונטרולר midi",
+      "midi keyboard",
+      "midi controller",
+      "pad controller",
+      "keyboard controller"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "keys",
+      "key_size",
+      "pads"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "accordion",
+     "he": "אקורדיון",
+     "en": "Accordion",
+     "role": "instrument",
+     "synonyms": [
+      "אקורדיון",
+      "אקורדיאון",
+      "מפוחון",
+      "accordion"
+     ],
+     "match": [
+      "אקורדיון",
+      "אקורדיאון",
+      "accordion"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "bass_buttons",
+      "keys"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "keyboard_accessories",
+     "he": "אביזרים לקלידים ולפסנתר",
+     "en": "Keyboard & piano accessories",
+     "role": "accessory",
+     "synonyms": [
+      "סטנד לקלידים",
+      "מעמד לאורגנית",
+      "כיסא לפסנתר",
+      "ספסל לפסנתר",
+      "פדל סוסטיין",
+      "דוושה לפסנתר",
+      "תיק לאורגנית",
+      "כיסוי לפסנתר",
+      "keyboard stand",
+      "piano bench",
+      "sustain pedal"
+     ],
+     "match": [
+      "סטנד לקלידים",
+      "סטנד קלידים",
+      "מעמד לקלידים",
+      "מעמד קלידים",
+      "מעמד לאורגנית",
+      "סטנד לאורגנית",
+      "מעמד לפסנתר",
+      "סטנד לפסנתר",
+      "כיסא לפסנתר",
+      "כסא לפסנתר",
+      "ספסל לפסנתר",
+      "ספסל x",
+      "פדל סוסטיין",
+      "דוושת סוסטיין",
+      "דוושה לפסנתר",
+      "יחידת פדלים",
+      "יחידת 3 פדלים",
+      "תיק לאורגנית",
+      "תיק לקלידים",
+      "תיק למקלדות",
+      "נרתיק לקלידים",
+      "כיסוי לפסנתר",
+      "keyboard stand",
+      "piano bench",
+      "sustain pedal"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "fits_keys"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "drums",
+   "he": "תופים וכלי הקשה",
+   "en": "Drums & percussion",
+   "types": [
+    {
+     "key": "acoustic_drum_kit",
+     "he": "מערכת תופים",
+     "en": "Acoustic drum kit",
+     "role": "instrument",
+     "synonyms": [
+      "מערכת תופים",
+      "סט תופים",
+      "תופים",
+      "מערכת תופים אקוסטית",
+      "תופים למתחילים",
+      "מערכת תופים לילדים",
+      "של פאק",
+      "drum kit",
+      "drum set",
+      "shell pack"
+     ],
+     "match": [
+      "מערכת תופים",
+      "סט תופים",
+      "מערכת תופים אקוסטית",
+      "של פאק",
+      "shell pack",
+      "drum kit",
+      "drum set"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "pieces",
+      "bass_drum_inches",
+      "includes_cymbals",
+      "includes_hardware",
+      "shell_wood"
+     ],
+     "compare_mode": "same_model",
+     "not": [
+      "אלקטרוני",
+      "electronic"
+     ],
+     "note": "Shell pack (drums only) vs kit with hardware vs kit with cymbals are different products: read pieces + includes_*."
+    },
+    {
+     "key": "electronic_drum_kit",
+     "he": "תופים אלקטרוניים",
+     "en": "Electronic drum kit",
+     "role": "instrument",
+     "synonyms": [
+      "תופים אלקטרוניים",
+      "מערכת תופים אלקטרונית",
+      "תופים חשמליים",
+      "תופים דיגיטליים",
+      "electronic drums",
+      "e-drums",
+      "v-drums"
+     ],
+     "match": [
+      "תופים אלקטרוניים",
+      "מערכת תופים אלקטרונית",
+      "תופים אלקטרונים",
+      "תופים חשמליים",
+      "electronic drum",
+      "v-drums",
+      "e-drum"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "pieces",
+      "mesh_heads",
+      "module",
+      "includes_throne",
+      "includes_pedal"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "snare_tom",
+     "he": "סנר ותופים בודדים",
+     "en": "Snare & single drums",
+     "role": "instrument",
+     "synonyms": [
+      "סנר",
+      "תוף סנר",
+      "טם",
+      "פלור טם",
+      "תוף בס",
+      "snare",
+      "tom",
+      "bass drum"
+     ],
+     "match": [
+      "סנר",
+      "תוף סנר",
+      "פלור טם",
+      "טם טם",
+      "תוף בס",
+      "תוף מצעד",
+      "snare drum",
+      "floor tom",
+      "תוף פלור",
+      "טם-טם",
+      "תוף טם"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_inches",
+      "depth_inches",
+      "shell_wood"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "cymbal",
+     "he": "מצילות",
+     "en": "Cymbals",
+     "role": "instrument",
+     "synonyms": [
+      "מצילה",
+      "מצילות",
+      "מצילת רייד",
+      "מצילת קראש",
+      "היי האט",
+      "צ'יינה",
+      "ספלאש",
+      "סט מצילות",
+      "cymbal",
+      "ride",
+      "crash",
+      "hi-hat",
+      "china",
+      "splash"
+     ],
+     "match": [
+      "מצילה",
+      "מצילת",
+      "מצילות",
+      "היי האט",
+      "הייהט",
+      "סט מצילות",
+      "cymbal",
+      "hi-hat",
+      "hihat"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "cymbal_type",
+      "diameter_inches",
+      "set_contents"
+     ],
+     "compare_mode": "same_model",
+     "note": "A cymbal set (hi-hat + crash + ride) never groups with a single cymbal; inches are part of the identity."
+    },
+    {
+     "key": "drum_hardware",
+     "he": "חומרה לתופים",
+     "en": "Drum hardware",
+     "role": "accessory",
+     "synonyms": [
+      "סטנד למצילה",
+      "סטנד להיי האט",
+      "פדל לבס",
+      "פדל כפול",
+      "כיסא מתופף",
+      "כסא לתופים",
+      "סטנד לסנר",
+      "ראק לתופים",
+      "drum hardware",
+      "kick pedal",
+      "drum throne"
+     ],
+     "match": [
+      "סטנד למצילה",
+      "סטנד למצילות",
+      "סטנד להיי האט",
+      "סטנד היי האט",
+      "סטנד לסנר",
+      "פדל לבס",
+      "פדל בס",
+      "פדל כפול",
+      "דאבל פדל",
+      "כיסא מתופף",
+      "כסא מתופף",
+      "כיסא לתופים",
+      "כסא לתופים",
+      "כיסא תופים",
+      "ראק לתופים",
+      "kick pedal",
+      "drum throne",
+      "cymbal stand",
+      "hi-hat stand"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "hardware_type"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "drumsticks",
+     "he": "מקלות תיפוף",
+     "en": "Drumsticks & mallets",
+     "role": "accessory",
+     "synonyms": [
+      "מקלות תיפוף",
+      "מקלות תופים",
+      "מקלות",
+      "מברשות",
+      "מקושים",
+      "drumsticks",
+      "sticks",
+      "brushes",
+      "mallets"
+     ],
+     "match": [
+      "מקלות תיפוף",
+      "מקלות תופים",
+      "מקלות לתופים",
+      "זוג מקלות",
+      "מברשות לתופים",
+      "מברשות תיפוף",
+      "מקושים",
+      "drumsticks",
+      "drum sticks"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "stick_size",
+      "tip",
+      "pairs"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "drum_heads",
+     "he": "עורות לתופים",
+     "en": "Drum heads",
+     "role": "part",
+     "synonyms": [
+      "עור לתוף",
+      "עורות",
+      "עור לסנר",
+      "עור לדרבוקה",
+      "drum head"
+     ],
+     "match": [
+      "עור לתוף",
+      "עור לסנר",
+      "עור לטם",
+      "עור לבס",
+      "עורות לתופים",
+      "עור לדרבוקה",
+      "עור פנימי",
+      "עור חיצוני",
+      "drum head",
+      "drumhead"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_inches",
+      "for_instrument"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "practice_pad_drum_acc",
+     "he": "פדים לאימון ואביזרי תופים",
+     "en": "Practice pads & drum accessories",
+     "role": "accessory",
+     "synonyms": [
+      "פד אימון",
+      "פד תרגול",
+      "משתיקים לתופים",
+      "מפתח תופים",
+      "practice pad"
+     ],
+     "match": [
+      "פד אימון",
+      "פד תרגול",
+      "פד לאימון",
+      "משתיק לתופים",
+      "משתיקים לתופים",
+      "מפתח תופים",
+      "מפתח לתופים",
+      "practice pad",
+      "שטיח לתופים",
+      "ג'לים לתופים",
+      "כפפות למתופף"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_inches"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "cajon",
+     "he": "קחון",
+     "en": "Cajon",
+     "role": "instrument",
+     "synonyms": [
+      "קחון",
+      "קאחון",
+      "קג'ון",
+      "cajon"
+     ],
+     "match": [
+      "קחון",
+      "קאחון",
+      "קג'ון",
+      "cajon"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "snare_system",
+      "wood"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "darbuka",
+     "he": "דרבוקה",
+     "en": "Darbuka",
+     "role": "instrument",
+     "synonyms": [
+      "דרבוקה",
+      "דרבוקות",
+      "דומבק",
+      "טרבוקה",
+      "darbuka",
+      "doumbek"
+     ],
+     "match": [
+      "דרבוקה",
+      "דרבוקת",
+      "דרבוקות",
+      "דומבק",
+      "טרבוקה",
+      "darbuka",
+      "doumbek",
+      "darbouka"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_cm",
+      "material",
+      "weight_kg"
+     ],
+     "compare_mode": "mixed"
+    },
+    {
+     "key": "hand_percussion",
+     "he": "כלי הקשה",
+     "en": "Hand percussion",
+     "role": "instrument",
+     "synonyms": [
+      "ג'מבה",
+      "בונגוס",
+      "קונגה",
+      "טמבורין",
+      "שייקר",
+      "מרקס",
+      "קסטנייטות",
+      "פעמוני רוח",
+      "קאובל",
+      "תוף מרים",
+      "djembe",
+      "bongos",
+      "congas",
+      "tambourine",
+      "shaker"
+     ],
+     "match": [
+      "ג'מבה",
+      "ג׳מבה",
+      "בונגוס",
+      "בונגו",
+      "קונגה",
+      "קונגס",
+      "טמבורין",
+      "שייקר",
+      "מרקס",
+      "מראקס",
+      "קסטנייטות",
+      "קאובל",
+      "פעמוני רוח",
+      "תוף מרים",
+      "משולש",
+      "מקל גשם",
+      "djembe",
+      "bongo",
+      "conga",
+      "tambourine",
+      "shaker",
+      "cowbell"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_inches",
+      "material"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "handpan_tongue_kalimba",
+     "he": "הנדפאן, טאנג דראם וקלימבה",
+     "en": "Handpan, tongue drum & kalimba",
+     "role": "instrument",
+     "synonyms": [
+      "הנדפאן",
+      "פאנטם",
+      "האנג",
+      "טאנג דראם",
+      "תוף לשוניות",
+      "קלימבה",
+      "handpan",
+      "tongue drum",
+      "kalimba"
+     ],
+     "match": [
+      "הנדפאן",
+      "האנדפאן",
+      "האנג דראם",
+      "טאנג דראם",
+      "טנק דראם",
+      "תוף לשוניות",
+      "קלימבה",
+      "handpan",
+      "tongue drum",
+      "kalimba"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "notes",
+      "scale_key",
+      "diameter_inches"
+     ],
+     "compare_mode": "mixed"
+    },
+    {
+     "key": "orff_educational",
+     "he": "כלי הקשה חינוכיים",
+     "en": "Educational / Orff percussion",
+     "role": "instrument",
+     "synonyms": [
+      "קסילופון",
+      "מטלופון",
+      "גלוקנשפיל",
+      "פעמונייה",
+      "כלי הקשה לגן",
+      "xylophone",
+      "glockenspiel",
+      "metallophone"
+     ],
+     "match": [
+      "קסילופון",
+      "מטלופון",
+      "גלוקנשפיל",
+      "פעמוניה",
+      "פעמונייה",
+      "בומווקרס",
+      "xylophone",
+      "glockenspiel",
+      "metallophone",
+      "boomwhackers"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "notes"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "wind",
+   "he": "כלי נשיפה",
+   "en": "Wind instruments",
+   "types": [
+    {
+     "key": "flute",
+     "he": "חליל צד",
+     "en": "Flute",
+     "role": "instrument",
+     "synonyms": [
+      "חליל צד",
+      "חליל",
+      "פיקולו",
+      "flute",
+      "piccolo"
+     ],
+     "match": [
+      "חליל צד",
+      "פיקולו",
+      "flute",
+      "piccolo"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "plating",
+      "open_hole",
+      "foot_joint"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "recorder",
+     "he": "חלילית",
+     "en": "Recorder",
+     "role": "instrument",
+     "synonyms": [
+      "חלילית",
+      "חלילית סופרן",
+      "חלילית אלט",
+      "חלילית לבית ספר",
+      "recorder"
+     ],
+     "match": [
+      "חלילית",
+      "חליליות",
+      "recorder"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "recorder_voice",
+      "fingering",
+      "material"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "clarinet",
+     "he": "קלרינט",
+     "en": "Clarinet",
+     "role": "instrument",
+     "synonyms": [
+      "קלרינט",
+      "קלרנית",
+      "clarinet"
+     ],
+     "match": [
+      "קלרינט",
+      "קלרנית",
+      "clarinet"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "key_pitch",
+      "material"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "saxophone",
+     "he": "סקסופון",
+     "en": "Saxophone",
+     "role": "instrument",
+     "synonyms": [
+      "סקסופון",
+      "סקסופון אלט",
+      "סקסופון טנור",
+      "סקסופון סופרן",
+      "סקסופון בריטון",
+      "סקס",
+      "saxophone",
+      "alto sax",
+      "tenor sax"
+     ],
+     "match": [
+      "סקסופון",
+      "saxophone",
+      "alto sax",
+      "tenor sax"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "sax_voice",
+      "finish"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "brass",
+     "he": "כלי נשיפה ממתכת",
+     "en": "Brass",
+     "role": "instrument",
+     "synonyms": [
+      "חצוצרה",
+      "טרומבון",
+      "קרן יער",
+      "טובה",
+      "בריטון",
+      "קורנית",
+      "trumpet",
+      "trombone",
+      "french horn",
+      "tuba",
+      "cornet"
+     ],
+     "match": [
+      "חצוצרה",
+      "חצוצרת",
+      "טרומבון",
+      "קרן יער",
+      "טובה",
+      "קורנית",
+      "אופוניום",
+      "trumpet",
+      "trombone",
+      "french horn",
+      "tuba",
+      "cornet",
+      "euphonium"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "brass_type",
+      "key_pitch",
+      "finish"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "harmonica_melodica",
+     "he": "מפוחית ומלודיקה",
+     "en": "Harmonica & melodica",
+     "role": "instrument",
+     "synonyms": [
+      "מפוחית",
+      "מפוחית פה",
+      "מפוחית בלוז",
+      "מפוחית כרומטית",
+      "מלודיקה",
+      "harmonica",
+      "melodica"
+     ],
+     "match": [
+      "מפוחית",
+      "מלודיקה",
+      "מלודיון",
+      "harmonica",
+      "melodica"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "key_pitch",
+      "harmonica_type",
+      "keys"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "ethnic_wind",
+     "he": "חלילים אתניים",
+     "en": "Ethnic flutes",
+     "role": "instrument",
+     "synonyms": [
+      "נאי",
+      "חליל ערבי",
+      "חליל רועים",
+      "חליל פאן",
+      "אוקרינה",
+      "דודוק",
+      "זורנה",
+      "שופר",
+      "דיג'רידו",
+      "ney",
+      "ocarina",
+      "duduk",
+      "pan flute",
+      "didgeridoo"
+     ],
+     "match": [
+      "נאי",
+      "חליל ערבי",
+      "חליל רועים",
+      "חליל פאן",
+      "חליל במבוק",
+      "אוקרינה",
+      "דודוק",
+      "זורנה",
+      "דיג'רידו",
+      "ney",
+      "ocarina",
+      "duduk",
+      "pan flute",
+      "didgeridoo",
+      "tin whistle"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "key_pitch",
+      "material"
+     ],
+     "compare_mode": "mixed"
+    },
+    {
+     "key": "wind_accessories",
+     "he": "אביזרים לכלי נשיפה",
+     "en": "Wind accessories",
+     "role": "accessory",
+     "synonyms": [
+      "עלים לסקסופון",
+      "עלים לקלרינט",
+      "פיה לסקסופון",
+      "פיית חצוצרה",
+      "ליגטורה",
+      "רצועה לסקסופון",
+      "reeds",
+      "mouthpiece",
+      "ligature"
+     ],
+     "match": [
+      "עלים לסקסופון",
+      "עלים לקלרינט",
+      "עלה לסקסופון",
+      "עלה לקלרינט",
+      "עלים ל",
+      "פיה לסקסופון",
+      "פיה לקלרינט",
+      "פיה לחצוצרה",
+      "פיית",
+      "ליגטורה",
+      "רצועה לסקסופון",
+      "שמן לחצוצרה",
+      "שמן שסתומים",
+      "reeds",
+      "mouthpiece",
+      "ligature",
+      "valve oil"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "reed_strength",
+      "pack_count"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "bowed",
+   "he": "כלי קשת",
+   "en": "Bowed strings",
+   "types": [
+    {
+     "key": "violin",
+     "he": "כינור",
+     "en": "Violin",
+     "role": "instrument",
+     "synonyms": [
+      "כינור",
+      "כינור 4/4",
+      "כינור 3/4",
+      "כינור 1/2",
+      "כינור לילדים",
+      "כינור חשמלי",
+      "סט כינור",
+      "violin",
+      "fiddle"
+     ],
+     "match": [
+      "כינור",
+      "violin"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction",
+      "outfit_contents",
+      "electric"
+     ],
+     "compare_mode": "same_model",
+     "note": "Violin sizes run 1/16 to 4/4. 'Outfit' (violin + bow + case) is the usual way they are sold; an instrument-only listing is a different product."
+    },
+    {
+     "key": "viola",
+     "he": "ויולה",
+     "en": "Viola",
+     "role": "instrument",
+     "synonyms": [
+      "ויולה",
+      "ויולה 16 אינץ'",
+      "viola"
+     ],
+     "match": [
+      "ויולה",
+      "viola"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_inches",
+      "outfit_contents"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "cello",
+     "he": "צ'לו",
+     "en": "Cello",
+     "role": "instrument",
+     "synonyms": [
+      "צ'לו",
+      "צ׳לו",
+      "צלו",
+      "צ'לו 4/4",
+      "צ'לו 3/4",
+      "cello"
+     ],
+     "match": [
+      "צ'לו",
+      "צ׳לו",
+      "cello"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction",
+      "outfit_contents"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "double_bass",
+     "he": "קונטרבס",
+     "en": "Double bass",
+     "role": "instrument",
+     "synonyms": [
+      "קונטרבס",
+      "קונטרה בס",
+      "בס עומד",
+      "double bass",
+      "upright bass"
+     ],
+     "match": [
+      "קונטרבס",
+      "קונטרה בס",
+      "double bass",
+      "upright bass"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "size_fraction"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "bow",
+     "he": "קשתות",
+     "en": "Bows",
+     "role": "accessory",
+     "synonyms": [
+      "קשת לכינור",
+      "קשת לצ'לו",
+      "קשת לויולה",
+      "violin bow"
+     ],
+     "match": [
+      "קשת לכינור",
+      "קשת לצ'לו",
+      "קשת לצ׳לו",
+      "קשת לויולה",
+      "קשת לקונטרבס",
+      "violin bow",
+      "cello bow"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "size_fraction",
+      "material"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "bowed_accessories",
+     "he": "אביזרים לכלי קשת",
+     "en": "Bowed-string accessories",
+     "role": "accessory",
+     "synonyms": [
+      "שרף",
+      "קולופון",
+      "כתפייה לכינור",
+      "כתפית",
+      "סנטר לכינור",
+      "סורדינה",
+      "גשר לכינור",
+      "rosin",
+      "shoulder rest",
+      "chinrest",
+      "mute"
+     ],
+     "match": [
+      "שרף",
+      "קולופון",
+      "רוזין",
+      "כתפייה",
+      "כתפיה",
+      "כתפית",
+      "משענת כתף",
+      "סנטר לכינור",
+      "משענת סנטר",
+      "סורדינה",
+      "גשר לכינור",
+      "גשר לצ'לו",
+      "rosin",
+      "shoulder rest",
+      "chinrest"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "size_fraction"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "ethnic",
+   "he": "כלי נגינה אתניים",
+   "en": "Ethnic & world instruments",
+   "types": [
+    {
+     "key": "oud",
+     "he": "עוד",
+     "en": "Oud",
+     "role": "instrument",
+     "synonyms": [
+      "עוד",
+      "עוד ערבי",
+      "עוד טורקי",
+      "עוד סורי",
+      "עוד עיראקי",
+      "oud"
+     ],
+     "match": [
+      "עוד ערבי",
+      "עוד טורקי",
+      "עוד סורי",
+      "עוד עיראקי",
+      "עוד מצרי",
+      "עוד חשמלי",
+      "עוד מקצועי",
+      "עוד למתחילים",
+      "oud"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "oud_style",
+      "maker",
+      "wood"
+     ],
+     "compare_mode": "mixed",
+     "note": "The Hebrew word 'עוד' also means 'more': it counts as the instrument only as a whole word next to an origin word, in an oud category, or as 'oud'."
+    },
+    {
+     "key": "saz_bouzouki",
+     "he": "סאז, בוזוקי ובגלמה",
+     "en": "Saz, bouzouki & baglama",
+     "role": "instrument",
+     "synonyms": [
+      "סאז",
+      "בגלמה",
+      "בוזוקי",
+      "ג'ומבוש",
+      "לאוטה",
+      "saz",
+      "baglama",
+      "bouzouki"
+     ],
+     "match": [
+      "סאז",
+      "בגלמה",
+      "בוזוקי",
+      "ג'ומבוש",
+      "לאוטה",
+      "saz",
+      "baglama",
+      "bouzouki",
+      "cumbus"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "strings",
+      "scale"
+     ],
+     "compare_mode": "mixed"
+    },
+    {
+     "key": "persian_classical",
+     "he": "קאנון, סנטור, טאר וכלים קלאסיים מהמזרח",
+     "en": "Kanun, santur, tar & eastern classical",
+     "role": "instrument",
+     "synonyms": [
+      "קאנון",
+      "קנון",
+      "סנטור",
+      "טאר",
+      "סטאר",
+      "קמנצ'ה",
+      "סיטאר",
+      "kanun",
+      "qanun",
+      "santur",
+      "tar",
+      "setar",
+      "kamancheh",
+      "sitar"
+     ],
+     "match": [
+      "קאנון",
+      "סנטור",
+      "סטאר פרסי",
+      "טאר פרסי",
+      "קמנצ'ה",
+      "קמנצ׳ה",
+      "סיטאר",
+      "kanun",
+      "qanun",
+      "santur",
+      "kamancheh",
+      "sitar"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "maker",
+      "wood"
+     ],
+     "compare_mode": "similar"
+    },
+    {
+     "key": "frame_drum",
+     "he": "תופי מסגרת",
+     "en": "Frame drums",
+     "role": "instrument",
+     "synonyms": [
+      "תוף מסגרת",
+      "בנדיר",
+      "דף",
+      "ריק",
+      "דהולה",
+      "דאף",
+      "frame drum",
+      "bendir",
+      "daf",
+      "riq",
+      "dohola"
+     ],
+     "match": [
+      "תוף מסגרת",
+      "בנדיר",
+      "ריק ערבי",
+      "ריק מצרי",
+      "דהולה",
+      "דאף",
+      "frame drum",
+      "bendir",
+      "riq",
+      "dohola"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_cm",
+      "material"
+     ],
+     "compare_mode": "mixed"
+    },
+    {
+     "key": "singing_bowl_gong",
+     "he": "קערות טיבטיות וגונגים",
+     "en": "Singing bowls & gongs",
+     "role": "instrument",
+     "synonyms": [
+      "קערה טיבטית",
+      "קערת קריסטל",
+      "גונג",
+      "קולן",
+      "מזלג קול",
+      "פעמוני קושי",
+      "singing bowl",
+      "gong",
+      "tuning fork",
+      "koshi"
+     ],
+     "match": [
+      "קערה טיבטית",
+      "קערת טיבטית",
+      "קערות טיבטיות",
+      "קערת קריסטל",
+      "גונג",
+      "קולן",
+      "קולנים",
+      "פעמוני קושי",
+      "singing bowl",
+      "gong",
+      "tuning fork"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "diameter_cm",
+      "note"
+     ],
+     "compare_mode": "similar"
+    }
+   ]
+  },
+  {
+   "key": "dj",
+   "he": "ציוד DJ",
+   "en": "DJ gear",
+   "types": [
+    {
+     "key": "dj_controller",
+     "he": "קונטרולר DJ",
+     "en": "DJ controller",
+     "role": "instrument",
+     "synonyms": [
+      "קונטרולר",
+      "קונטרולר DJ",
+      "קונטרולר דיג'יי",
+      "קונסולת DJ",
+      "עמדת DJ",
+      "dj controller",
+      "ddj"
+     ],
+     "match": [
+      "קונטרולר dj",
+      "קונטרולר די ג'יי",
+      "קונטרולר דיג'יי",
+      "קונטרולר דיג׳יי",
+      "קונטרולר לדיג'יי",
+      "קונטרולר עצמאי",
+      "קונטרולר",
+      "dj controller"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "software",
+      "standalone"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "dj_player_mixer",
+     "he": "נגני DJ ומיקסרים ל-DJ",
+     "en": "DJ players & DJ mixers",
+     "role": "instrument",
+     "synonyms": [
+      "נגן DJ",
+      "CDJ",
+      "XDJ",
+      "מיקסר DJ",
+      "מיקסר לדיג'יי",
+      "all in one dj",
+      "dj mixer",
+      "media player"
+     ],
+     "match": [
+      "נגן dj",
+      "נגן מדיה dj",
+      "מיקסר dj",
+      "מיקסר לדיג'יי",
+      "מיקסר דיג'יי",
+      "מיקסר די ג'יי",
+      "dj mixer",
+      "dj player",
+      "cdj",
+      "xdj"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "standalone"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "turntable",
+     "he": "פטיפון",
+     "en": "Turntable",
+     "role": "instrument",
+     "synonyms": [
+      "פטיפון",
+      "פטיפון DJ",
+      "פטיפון לתקליטים",
+      "ראש לפטיפון",
+      "מחט לפטיפון",
+      "turntable",
+      "record player",
+      "cartridge",
+      "stylus"
+     ],
+     "match": [
+      "פטיפון",
+      "ראש לפטיפון",
+      "מחט לפטיפון",
+      "turntable",
+      "record player"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "drive",
+      "usb",
+      "bluetooth"
+     ],
+     "compare_mode": "same_model",
+     "note": "Hi-fi turntables are also sold by electronics stores: same identity rule (brand + model)."
+    },
+    {
+     "key": "dj_accessories",
+     "he": "אביזרים ל-DJ",
+     "en": "DJ accessories",
+     "role": "accessory",
+     "synonyms": [
+      "תיק לקונטרולר",
+      "קייס לקונטרולר",
+      "מעמד ללפטופ",
+      "סטנד לקונטרולר",
+      "controller bag",
+      "laptop stand",
+      "flight case"
+     ],
+     "match": [
+      "תיק לקונטרולר",
+      "תיק נשיאה לקונטרולר",
+      "תיק נשיאה עבור קונטרולר",
+      "קייס לקונטרולר",
+      "מעמד ללפטופ",
+      "סטנד ללפטופ",
+      "מעמד למחשב נייד",
+      "סטנד לקונטרולר",
+      "שולחן dj",
+      "עמדת dj"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_model"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "studio",
+   "he": "אולפן והקלטה",
+   "en": "Studio & recording",
+   "types": [
+    {
+     "key": "audio_interface",
+     "he": "כרטיס קול",
+     "en": "Audio interface",
+     "role": "instrument",
+     "synonyms": [
+      "כרטיס קול",
+      "כרטיס קול חיצוני",
+      "ממשק אודיו",
+      "ממיר אודיו",
+      "audio interface",
+      "sound card"
+     ],
+     "match": [
+      "כרטיס קול",
+      "ממשק אודיו",
+      "ממיר אודיו",
+      "audio interface"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "inputs",
+      "outputs",
+      "connection",
+      "generation"
+     ],
+     "compare_mode": "same_model",
+     "note": "Generations of one model (Scarlett 2i2 3rd / 4th Gen) are different products; a 'Studio' pack is a bundle."
+    },
+    {
+     "key": "studio_monitor",
+     "he": "מוניטור אולפני",
+     "en": "Studio monitor",
+     "role": "instrument",
+     "synonyms": [
+      "מוניטור אולפני",
+      "מוניטורים אולפניים",
+      "זוג מוניטורים",
+      "רמקולים אולפניים",
+      "סאב אולפני",
+      "studio monitor",
+      "nearfield"
+     ],
+     "match": [
+      "מוניטור אולפני",
+      "מוניטורים אולפניים",
+      "מוניטור אולפן",
+      "מוניטורים לאולפן",
+      "זוג מוניטורים",
+      "רמקול אולפני",
+      "רמקולים אולפניים",
+      "סאב אולפני",
+      "studio monitor"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "woofer_inches",
+      "watts",
+      "pair_or_single",
+      "active"
+     ],
+     "compare_mode": "same_model",
+     "note": "Sold as a single speaker or as a pair: pair_or_single is part of the identity, otherwise a pair looks twice as expensive."
+    },
+    {
+     "key": "microphone",
+     "he": "מיקרופון",
+     "en": "Microphone",
+     "role": "instrument",
+     "synonyms": [
+      "מיקרופון",
+      "מיקרופון קונדנסר",
+      "מיקרופון דינמי",
+      "מיקרופון USB",
+      "מיקרופון לשירה",
+      "מיקרופון לפודקאסט",
+      "מיקרופון דש",
+      "מיקרופון לכלי",
+      "microphone",
+      "condenser mic",
+      "dynamic mic",
+      "usb mic"
+     ],
+     "match": [
+      "מיקרופון",
+      "מיקרופונים",
+      "microphone"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "mic_type",
+      "connection",
+      "pattern",
+      "use"
+     ],
+     "compare_mode": "same_model",
+     "not": [
+      "אלחוטי",
+      "wireless"
+     ]
+    },
+    {
+     "key": "wireless_microphone",
+     "he": "מיקרופון אלחוטי",
+     "en": "Wireless microphone system",
+     "role": "instrument",
+     "synonyms": [
+      "מיקרופון אלחוטי",
+      "זוג מיקרופונים אלחוטיים",
+      "מערכת אלחוטית",
+      "מדונה אלחוטית",
+      "מיקרופון דש אלחוטי",
+      "wireless microphone",
+      "wireless system"
+     ],
+     "match": [
+      "מיקרופון אלחוטי",
+      "מיקרופונים אלחוטיים",
+      "מיקרופון ידני אלחוטי",
+      "מערכת אלחוטית",
+      "מדונה אלחוטית",
+      "מיקרופון דש אלחוטי",
+      "wireless microphone",
+      "wireless mic"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "mic_form",
+      "frequency_band"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "headphones",
+     "he": "אוזניות אולפן ו-DJ",
+     "en": "Studio & DJ headphones",
+     "role": "instrument",
+     "synonyms": [
+      "אוזניות אולפן",
+      "אוזניות אולפניות",
+      "אוזניות DJ",
+      "אוזניות מוניטור",
+      "אוזניות סגורות",
+      "אוזניות פתוחות",
+      "אין איר",
+      "studio headphones",
+      "dj headphones",
+      "in-ear monitors"
+     ],
+     "match": [
+      "אוזניות אולפן",
+      "אוזניות אולפניות",
+      "אוזניות dj",
+      "אוזניות דיג'יי",
+      "אוזניות מוניטור",
+      "אוזניות סטודיו",
+      "אוזניות",
+      "אין איר",
+      "in-ear monitor",
+      "studio headphones"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "back",
+      "impedance_ohm",
+      "use"
+     ],
+     "compare_mode": "same_model",
+     "note": "Shared with the electronics vertical: the same headphones are sold by electronics stores under the same model."
+    },
+    {
+     "key": "outboard_recorder",
+     "he": "פרה-אמפים, רשמקולים וציוד אולפני",
+     "en": "Preamps, recorders & outboard",
+     "role": "instrument",
+     "synonyms": [
+      "פרה אמפ",
+      "קדם מגבר",
+      "מגבר אוזניות",
+      "רשמקול",
+      "מכשיר הקלטה",
+      "קומפרסור",
+      "אקולייזר",
+      "בקר מוניטורים",
+      "preamp",
+      "recorder",
+      "headphone amp",
+      "monitor controller"
+     ],
+     "match": [
+      "פרה אמפ",
+      "פרה-אמפ",
+      "קדם מגבר",
+      "מגבר אוזניות",
+      "רשמקול",
+      "מכשיר הקלטה",
+      "הקלטה נייד",
+      "אקולייזר",
+      "בקר מוניטורים",
+      "preamp",
+      "field recorder",
+      "headphone amplifier",
+      "monitor controller"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "inputs"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "studio_bundle",
+     "he": "חבילות אולפן",
+     "en": "Studio bundles",
+     "role": "instrument",
+     "synonyms": [
+      "חבילת אולפן",
+      "ערכת הקלטה",
+      "ערכת פודקאסט",
+      "ערכת שדרנים",
+      "studio bundle",
+      "recording pack"
+     ],
+     "match": [
+      "חבילת אולפן",
+      "חבילת הקלטה",
+      "ערכת הקלטה",
+      "ערכת אולפן",
+      "ערכת פודקאסט",
+      "ערכת שדרנים",
+      "studio bundle",
+      "recording pack",
+      "studio pack"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "bundle_contents"
+     ],
+     "compare_mode": "same_model",
+     "note": "Always a bundle."
+    },
+    {
+     "key": "acoustic_treatment_software",
+     "he": "אקוסטיקה, תוכנה ואביזרי אולפן",
+     "en": "Acoustic treatment, software & studio accessories",
+     "role": "accessory",
+     "synonyms": [
+      "ספוג אקוסטי",
+      "פאנל אקוסטי",
+      "פופ פילטר",
+      "מסנן פופ",
+      "רפלקשן פילטר",
+      "זרוע למיקרופון",
+      "שוק מאונט",
+      "תוכנת הקלטה",
+      "פלאגין",
+      "acoustic foam",
+      "pop filter",
+      "mic arm",
+      "shock mount",
+      "daw",
+      "plugin"
+     ],
+     "match": [
+      "ספוג אקוסטי",
+      "ספוגים אקוסטיים",
+      "פאנל אקוסטי",
+      "פנל אקוסטי",
+      "פופ פילטר",
+      "מסנן פופ",
+      "רפלקשן פילטר",
+      "זרוע למיקרופון",
+      "זרוע מיקרופון",
+      "שוק מאונט",
+      "תוכנת",
+      "פלאגין",
+      "pop filter",
+      "shock mount",
+      "reflection filter"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_model"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "live_sound",
+   "he": "הגברה וסאונד חי",
+   "en": "PA & live sound",
+   "types": [
+    {
+     "key": "powered_speaker",
+     "he": "רמקול מוגבר",
+     "en": "Powered PA speaker",
+     "role": "instrument",
+     "synonyms": [
+      "רמקול מוגבר",
+      "רמקול אקטיבי",
+      "רמקול מוגבר 12",
+      "רמקול מוגבר 15",
+      "זוג רמקולים מוגברים",
+      "powered speaker",
+      "active speaker"
+     ],
+     "match": [
+      "רמקול מוגבר",
+      "רמקולים מוגברים",
+      "רמקול אקטיבי",
+      "רמקול מוגבר נייד",
+      "powered speaker",
+      "active speaker"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "woofer_inches",
+      "watts",
+      "bluetooth",
+      "battery",
+      "pair_or_single"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "passive_speaker",
+     "he": "רמקול פסיבי",
+     "en": "Passive PA speaker",
+     "role": "instrument",
+     "synonyms": [
+      "רמקול פסיבי",
+      "רמקול לא מוגבר",
+      "רמקול תקרה",
+      "רמקול שקוע",
+      "רמקול קיר",
+      "passive speaker",
+      "ceiling speaker"
+     ],
+     "match": [
+      "רמקול פסיבי",
+      "רמקול פאסיבי",
+      "רמקול שקוע",
+      "רמקול תקרה",
+      "רמקול קיר",
+      "רמקול מוגן מים",
+      "רמקול גינה",
+      "שופר כריזה",
+      "passive speaker",
+      "ceiling speaker"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "woofer_inches",
+      "watts",
+      "impedance_ohm",
+      "pair_or_single"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "subwoofer_pa",
+     "he": "סאבוופר להגברה",
+     "en": "PA subwoofer",
+     "role": "instrument",
+     "synonyms": [
+      "סאב מוגבר",
+      "סאבוופר מוגבר",
+      "סאב 18",
+      "סאבוופר",
+      "subwoofer"
+     ],
+     "match": [
+      "סאב מוגבר",
+      "סאבוופר מוגבר",
+      "סאב וופר",
+      "סאבוופר",
+      "subwoofer"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "woofer_inches",
+      "watts",
+      "active"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "portable_pa",
+     "he": "מערכת הגברה ניידת / בידורית",
+     "en": "Portable PA / party speaker",
+     "role": "instrument",
+     "synonyms": [
+      "בידורית",
+      "מערכת הגברה ניידת",
+      "מערכת הגברה משולבת",
+      "מערכת קולונה",
+      "רמקול עמוד",
+      "מערכת הגברה",
+      "בידורית קריוקי",
+      "portable pa",
+      "column system",
+      "party speaker"
+     ],
+     "match": [
+      "בידורית",
+      "מערכת הגברה ניידת",
+      "מערכת הגברה משולבת",
+      "מערכת הגברה קולונה",
+      "מערכת קולונה",
+      "קולונה",
+      "מערכת הגברה",
+      "portable pa",
+      "column pa"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "woofer_inches",
+      "watts",
+      "battery",
+      "bluetooth",
+      "included_mics"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "mixer",
+     "he": "מיקסר",
+     "en": "Mixer",
+     "role": "instrument",
+     "synonyms": [
+      "מיקסר",
+      "מיקסר אנלוגי",
+      "מיקסר דיגיטלי",
+      "מיקסר מוגבר",
+      "מיקסר 12 ערוצים",
+      "פאוור מיקסר",
+      "mixer",
+      "mixing console",
+      "powered mixer"
+     ],
+     "match": [
+      "מיקסר",
+      "פאוור מיקסר",
+      "mixer",
+      "mixing console"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "mixer_type",
+      "powered",
+      "usb",
+      "effects"
+     ],
+     "compare_mode": "same_model",
+     "not": [
+      "dj",
+      "דיג'יי",
+      "די ג'יי"
+     ]
+    },
+    {
+     "key": "power_amp",
+     "he": "מגבר הספק",
+     "en": "Power amplifier",
+     "role": "instrument",
+     "synonyms": [
+      "מגבר הספק",
+      "פאוור אמפ",
+      "מגבר להגברה",
+      "מגבר כריזה",
+      "power amplifier"
+     ],
+     "match": [
+      "מגבר הספק",
+      "פאוור אמפ",
+      "מגבר כריזה",
+      "מגבר class d",
+      "power amplifier",
+      "power amp"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "channels",
+      "impedance_ohm"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "pa_accessories_di",
+     "he": "DI, פרוססורים ואביזרי הגברה",
+     "en": "DI boxes, processors & PA accessories",
+     "role": "accessory",
+     "synonyms": [
+      "די איי בוקס",
+      "DI",
+      "קרוסאובר",
+      "פרוססור",
+      "מגאפון",
+      "מגבר קול",
+      "חגורת הגברה",
+      "di box",
+      "crossover",
+      "megaphone"
+     ],
+     "match": [
+      "די איי",
+      "di box",
+      "דיירקט בוקס",
+      "קרוסאובר",
+      "מגאפון",
+      "מגפון",
+      "מגבר קול",
+      "חגורת הגברה",
+      "megaphone"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "karaoke",
+     "he": "קריוקי",
+     "en": "Karaoke",
+     "role": "instrument",
+     "synonyms": [
+      "קריוקי",
+      "מערכת קריוקי",
+      "מכונת קריוקי",
+      "karaoke"
+     ],
+     "match": [
+      "קריוקי",
+      "karaoke"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "included_mics",
+      "watts"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "stage_lighting",
+     "he": "תאורת במה ואפקטים",
+     "en": "Stage lighting & effects",
+     "role": "gear",
+     "synonyms": [
+      "פנס במה",
+      "פאר לד",
+      "פנס לד",
+      "ראש נע",
+      "מכונת עשן",
+      "לייזר",
+      "סטרובו",
+      "תאורת דיסקו",
+      "par led",
+      "moving head",
+      "fog machine"
+     ],
+     "match": [
+      "פנס במה",
+      "פאר לד",
+      "פנס לד",
+      "פנס אפקט",
+      "ראש נע",
+      "מכונת עשן",
+      "מכונת ערפל",
+      "מכונת בועות",
+      "לייזר",
+      "סטרובו",
+      "כדור דיסקו",
+      "par led",
+      "moving head",
+      "fog machine",
+      "dmx",
+      "פנס",
+      "פנסי",
+      "תומס לד",
+      "פר לד",
+      "מסך לד",
+      "מסכי לד",
+      "קלמרה",
+      "אפקט תאורה",
+      "נוזל עשן",
+      "ספיידר",
+      "טראס"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "led_count"
+     ],
+     "compare_mode": "same_model",
+     "note": "Sold by every PA shop; outside the owner's list for this vertical. Classified so it can be switched off in one place."
+    }
+   ]
+  },
+  {
+   "key": "accessories",
+   "he": "אביזרים",
+   "en": "Accessories",
+   "types": [
+    {
+     "key": "strings",
+     "he": "מיתרים",
+     "en": "Strings",
+     "role": "accessory",
+     "synonyms": [
+      "מיתרים",
+      "מיתרים לגיטרה",
+      "סט מיתרים",
+      "מיתרים לגיטרה אקוסטית",
+      "מיתרים לגיטרה קלאסית",
+      "מיתרים לגיטרה חשמלית",
+      "מיתרים לבס",
+      "מיתרים לכינור",
+      "מיתר בודד",
+      "strings",
+      "guitar strings"
+     ],
+     "match": [
+      "מיתרים",
+      "סט מיתרים",
+      "מיתר ",
+      "מיתרי ",
+      "strings",
+      "string set"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "gauge",
+      "material",
+      "coating",
+      "pack_count",
+      "size_fraction"
+     ],
+     "compare_mode": "same_model",
+     "note": "Identity = brand + set code (EXL110, 11052, EJ45) + gauge. A single string, a set and a 3-pack are different products."
+    },
+    {
+     "key": "picks_capo_slide",
+     "he": "מפרטים, קאפו וסלייד",
+     "en": "Picks, capos & slides",
+     "role": "accessory",
+     "synonyms": [
+      "מפרט",
+      "מפרטים",
+      "פיק",
+      "קאפו",
+      "סלייד",
+      "pick",
+      "plectrum",
+      "capo",
+      "slide"
+     ],
+     "match": [
+      "מפרט",
+      "מפרטים",
+      "קאפו",
+      "סלייד",
+      "guitar pick",
+      "plectrum",
+      "capo"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "thickness_mm",
+      "pack_count",
+      "for_instrument"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "tuner_metronome",
+     "he": "טיונר ומטרונום",
+     "en": "Tuners & metronomes",
+     "role": "accessory",
+     "synonyms": [
+      "טיונר",
+      "מכוון",
+      "מטרונום",
+      "טיונר קליפס",
+      "tuner",
+      "metronome"
+     ],
+     "match": [
+      "טיונר",
+      "מכוון לגיטרה",
+      "מטרונום",
+      "tuner",
+      "metronome"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "tuner_form"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "cases_bags",
+     "he": "נרתיקים, תיקים וקייסים",
+     "en": "Cases & gig bags",
+     "role": "accessory",
+     "synonyms": [
+      "נרתיק לגיטרה",
+      "תיק לגיטרה",
+      "קייס לגיטרה",
+      "ארגז לגיטרה",
+      "נרתיק לכינור",
+      "תיק למצילות",
+      "נרתיק מרופד",
+      "gig bag",
+      "hard case",
+      "flight case"
+     ],
+     "match": [
+      "נרתיק",
+      "תיק ל",
+      "תיק נשיאה",
+      "תיק מרופד",
+      "קייס",
+      "ארגז ל",
+      "ארגז קשיח",
+      "כיסוי ל",
+      "gig bag",
+      "hard case",
+      "hardcase",
+      "flight case",
+      "soft case"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "padding_mm",
+      "hard_or_soft",
+      "size_fraction"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "stands",
+     "he": "סטנדים ומעמדים",
+     "en": "Stands",
+     "role": "accessory",
+     "synonyms": [
+      "סטנד לגיטרה",
+      "מעמד לגיטרה",
+      "מתלה לגיטרה",
+      "סטנד למיקרופון",
+      "מעמד מיקרופון",
+      "סטנד לרמקול",
+      "חצובה לרמקול",
+      "מעמד תווים",
+      "סטנד לתווים",
+      "guitar stand",
+      "mic stand",
+      "speaker stand",
+      "music stand"
+     ],
+     "match": [
+      "סטנד",
+      "מעמד",
+      "מתלה",
+      "חצובה",
+      "סטנדים",
+      "stand",
+      "wall hanger",
+      "עמוד תווים",
+      "עמוד לתוים",
+      "עמוד לתווים",
+      "עמודי תווים"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "stand_type",
+      "pair_or_single"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "cables",
+     "he": "כבלים ומתאמים",
+     "en": "Cables & adapters",
+     "role": "accessory",
+     "synonyms": [
+      "כבל לגיטרה",
+      "כבל PL",
+      "כבל XLR",
+      "כבל מיקרופון",
+      "כבל רמקול",
+      "כבל מידי",
+      "כבל פאץ'",
+      "מתאם",
+      "instrument cable",
+      "xlr cable",
+      "speaker cable",
+      "patch cable"
+     ],
+     "match": [
+      "כבל",
+      "כבלים",
+      "מתאם ",
+      "cable",
+      "adapter",
+      "מאריך",
+      "מחבר "
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "connector_a",
+      "connector_b",
+      "length_m",
+      "pack_count"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "straps",
+     "he": "רצועות",
+     "en": "Straps",
+     "role": "accessory",
+     "synonyms": [
+      "רצועה לגיטרה",
+      "רצועת גיטרה",
+      "רצועה לבס",
+      "סטראפ לוק",
+      "guitar strap",
+      "strap lock"
+     ],
+     "match": [
+      "רצועה לגיטרה",
+      "רצועת גיטרה",
+      "רצועה לבס",
+      "רצועה ליוקלילי",
+      "רצועה",
+      "סטראפ",
+      "strap"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "material"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "parts_pickups",
+     "he": "פיקאפים וחלקי חילוף",
+     "en": "Pickups & spare parts",
+     "role": "part",
+     "synonyms": [
+      "פיקאפ",
+      "פיקאפ לגיטרה",
+      "מפתחות כיוון",
+      "גשר לגיטרה",
+      "אוכף",
+      "פיקגארד",
+      "פוטנציומטר",
+      "מנורה למגבר",
+      "pickup",
+      "tuning machines",
+      "bridge",
+      "saddle",
+      "nut",
+      "pickguard",
+      "tube"
+     ],
+     "match": [
+      "פיקאפ",
+      "פיקאפים",
+      "מפתחות כיוון",
+      "מפתח כיוון",
+      "גשר לגיטרה",
+      "אוכף",
+      "סדל",
+      "פיקגארד",
+      "פוטנציומטר",
+      "כפתור לגיטרה",
+      "מנורה למגבר",
+      "מנורות למגבר",
+      "חלק חילוף",
+      "חלקי חילוף",
+      "pickup",
+      "tuning machine",
+      "pickguard",
+      "replacement",
+      "פיק אפ",
+      "פיקגארדים",
+      "מפתחות לגיטרה",
+      "מפסק",
+      "עמודון"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "for_model",
+      "position"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "care_cleaning",
+     "he": "ניקוי ותחזוקה",
+     "en": "Care & cleaning",
+     "role": "accessory",
+     "synonyms": [
+      "חומר ניקוי לגיטרה",
+      "שמן ללימון",
+      "פוליש",
+      "מטלית",
+      "מלחלח לגיטרה",
+      "polish",
+      "lemon oil",
+      "humidifier"
+     ],
+     "match": [
+      "חומר ניקוי",
+      "חומרי ניקוי",
+      "פוליש",
+      "שמן לימון",
+      "מטלית",
+      "מלחלח",
+      "ערכת ניקוי",
+      "polish",
+      "lemon oil",
+      "humidifier",
+      "cleaner"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "power_adapters",
+     "he": "שנאים וספקי כוח",
+     "en": "Power adapters",
+     "role": "accessory",
+     "synonyms": [
+      "שנאי לאורגנית",
+      "שנאי לפדל",
+      "ספק כוח",
+      "מטען לאורגנית",
+      "power adapter",
+      "power supply"
+     ],
+     "match": [
+      "שנאי",
+      "ספק כוח",
+      "power adapter",
+      "power supply"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "voltage",
+      "for_model"
+     ],
+     "compare_mode": "same_model"
+    }
+   ]
+  },
+  {
+   "key": "sheet_music",
+   "he": "תווים וספרי מוזיקה",
+   "en": "Sheet music & books",
+   "types": [
+    {
+     "key": "sheet_music_book",
+     "he": "תווים וחוברות נגינה",
+     "en": "Sheet music & method books",
+     "role": "media",
+     "synonyms": [
+      "תווים",
+      "חוברת תווים",
+      "חוברת נגינה",
+      "ספר לימוד גיטרה",
+      "תווים לפסנתר",
+      "שירון",
+      "חוברת אקורדים",
+      "מחברת תווים",
+      "sheet music",
+      "songbook",
+      "method book",
+      "manuscript"
+     ],
+     "match": [
+      "תווים ל",
+      "חוברת תווים",
+      "חוברת נגינה",
+      "חוברת לימוד",
+      "ספר לימוד",
+      "ספר תווים",
+      "שירון",
+      "חוברת אקורדים",
+      "מחברת תווים",
+      "songbook",
+      "sheet music",
+      "method book",
+      "piano book",
+      "for piano",
+      "for guitar",
+      "for violin",
+      "for clarinet",
+      "for saxophone",
+      "for alto sax",
+      "for flute",
+      "studies for"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "for_instrument",
+      "level",
+      "publisher",
+      "publisher_number",
+      "isbn",
+      "language"
+     ],
+     "compare_mode": "same_model",
+     "note": "Identity = ISBN / publisher number (HL 00307221). The barcode of a book is its ISBN-13 (978...)."
+    }
+   ]
+  },
+  {
+   "key": "kids_toys",
+   "he": "כלי נגינה לילדים וצעצוע",
+   "en": "Kids' & toy instruments",
+   "types": [
+    {
+     "key": "toy_instrument",
+     "he": "כלי נגינה צעצוע",
+     "en": "Toy instrument",
+     "role": "toy",
+     "synonyms": [
+      "גיטרה צעצוע",
+      "אורגנית צעצוע",
+      "תופים לפעוטות",
+      "כלי נגינה לתינוקות",
+      "מיקרופון צעצוע",
+      "פסנתר לפעוטות",
+      "toy guitar",
+      "toy piano"
+     ],
+     "match": [
+      "צעצוע",
+      "לפעוטות",
+      "לתינוקות",
+      "לפעוט",
+      "לתינוק",
+      "אורות וצלילים",
+      "toy instrument"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "age",
+      "batteries"
+     ],
+     "compare_mode": "similar",
+     "note": "Toy instruments (Hape, B.Toys, Bontempi toy lines, 'אורות וצלילים') must never answer a query for the real instrument."
+    }
+   ]
+  }
+ ]
+}

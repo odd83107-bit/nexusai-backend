@@ -1,0 +1,1911 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "furniture",
+ "name_he": "רהיטים ולבית",
+ "about": "משמעות ברירת מחדל של מילה כללית בתוך הקטגוריה. אותו מבנה כמו default_meanings.json (entries); הסוגים מוגדרים כאן כי ל-types.json אין עדיין סוגים לקטגוריה הזו.",
+ "basis": "shopping knowledge + categories and sample titles of 134 discovered stores; no crawled catalogue yet",
+ "types": [
+  {
+   "id": "sofa",
+   "name_he": "ספה",
+   "names": [
+    "ספה",
+    "ספות",
+    "ספה תלת מושבית",
+    "ספה דו מושבית",
+    "סלון"
+   ]
+  },
+  {
+   "id": "corner_sofa",
+   "name_he": "ספה פינתית",
+   "names": [
+    "ספה פינתית",
+    "מערכת ישיבה",
+    "סלון פינתי"
+   ]
+  },
+  {
+   "id": "sofa_bed",
+   "name_he": "ספה נפתחת",
+   "names": [
+    "ספה נפתחת",
+    "ספת מיטה",
+    "ספה נפתחת למיטה"
+   ]
+  },
+  {
+   "id": "armchair",
+   "name_he": "כורסה",
+   "names": [
+    "כורסה",
+    "כורסא",
+    "כורסאות"
+   ]
+  },
+  {
+   "id": "recliner",
+   "name_he": "כורסת טלוויזיה",
+   "names": [
+    "כורסת טלוויזיה",
+    "ריקליינר",
+    "כורסה נפתחת",
+    "כורסת עיסוי"
+   ]
+  },
+  {
+   "id": "pouf",
+   "name_he": "פוף והדום",
+   "names": [
+    "פוף והדום",
+    "פוף",
+    "הדום"
+   ]
+  },
+  {
+   "id": "bench",
+   "name_he": "ספסל",
+   "names": [
+    "ספסל",
+    "ספסל אחסון"
+   ]
+  },
+  {
+   "id": "bed",
+   "name_he": "מיטה זוגית",
+   "names": [
+    "מיטה זוגית",
+    "מיטה",
+    "מיטות",
+    "מיטה וחצי",
+    "מיטת יחיד",
+    "מיטה מרופדת",
+    "בסיס מיטה"
+   ]
+  },
+  {
+   "id": "adjustable_bed",
+   "name_he": "מיטה מתכווננת",
+   "names": [
+    "מיטה מתכווננת",
+    "מיטה חשמלית"
+   ]
+  },
+  {
+   "id": "kids_bed",
+   "name_he": "מיטת ילדים ונוער",
+   "names": [
+    "מיטת ילדים ונוער",
+    "מיטת ילדים",
+    "מיטת נוער",
+    "מיטת מעבר",
+    "מיטת היי רייזר"
+   ]
+  },
+  {
+   "id": "bunk_bed",
+   "name_he": "מיטת קומותיים",
+   "names": [
+    "מיטת קומותיים",
+    "מיטת גלריה"
+   ]
+  },
+  {
+   "id": "crib",
+   "name_he": "מיטת תינוק",
+   "names": [
+    "מיטת תינוק",
+    "עריסה",
+    "לול"
+   ]
+  },
+  {
+   "id": "headboard",
+   "name_he": "ראש מיטה",
+   "names": [
+    "ראש מיטה"
+   ]
+  },
+  {
+   "id": "mattress",
+   "name_he": "מזרן",
+   "names": [
+    "מזרן",
+    "מזרנים",
+    "מזרן זוגי",
+    "מזרן קפיצים",
+    "מזרן ויסקו",
+    "מזרן אורתופדי"
+   ]
+  },
+  {
+   "id": "mattress_topper",
+   "name_he": "טופר",
+   "names": [
+    "טופר",
+    "מזרן עליון"
+   ]
+  },
+  {
+   "id": "wardrobe",
+   "name_he": "ארון בגדים",
+   "names": [
+    "ארון בגדים",
+    "ארון",
+    "ארונות",
+    "ארון הזזה",
+    "ארון 4 דלתות"
+   ]
+  },
+  {
+   "id": "dresser",
+   "name_he": "שידה",
+   "names": [
+    "שידה",
+    "שידות",
+    "קומודה",
+    "שידת מגירות"
+   ]
+  },
+  {
+   "id": "nightstand",
+   "name_he": "שידת לילה",
+   "names": [
+    "שידת לילה",
+    "שידה לצד המיטה"
+   ]
+  },
+  {
+   "id": "vanity",
+   "name_he": "שולחן טואלט",
+   "names": [
+    "שולחן טואלט",
+    "טואלט",
+    "שולחן איפור"
+   ]
+  },
+  {
+   "id": "shoe_cabinet",
+   "name_he": "ארון נעליים",
+   "names": [
+    "ארון נעליים",
+    "ארונית נעליים"
+   ]
+  },
+  {
+   "id": "dining_table",
+   "name_he": "שולחן אוכל",
+   "names": [
+    "שולחן אוכל",
+    "פינת אוכל",
+    "שולחן נפתח"
+   ]
+  },
+  {
+   "id": "coffee_table",
+   "name_he": "שולחן סלון",
+   "names": [
+    "שולחן סלון",
+    "שולחן קפה",
+    "שולחן צד"
+   ]
+  },
+  {
+   "id": "console_table",
+   "name_he": "קונסולה לכניסה",
+   "names": [
+    "קונסולה לכניסה",
+    "שולחן קונסולה",
+    "קונסולה"
+   ]
+  },
+  {
+   "id": "desk",
+   "name_he": "שולחן כתיבה",
+   "names": [
+    "שולחן כתיבה",
+    "שולחן עבודה",
+    "שולחן מחשב"
+   ]
+  },
+  {
+   "id": "dining_chair",
+   "name_he": "כיסא אוכל",
+   "names": [
+    "כיסא אוכל",
+    "כיסא",
+    "כיסאות",
+    "כסאות לפינת אוכל"
+   ]
+  },
+  {
+   "id": "bar_stool",
+   "name_he": "כיסא בר",
+   "names": [
+    "כיסא בר",
+    "כסא בר"
+   ]
+  },
+  {
+   "id": "office_chair",
+   "name_he": "כיסא משרדי",
+   "names": [
+    "כיסא משרדי",
+    "כסא מחשב"
+   ]
+  },
+  {
+   "id": "high_chair",
+   "name_he": "כיסא אוכל לתינוק",
+   "names": [
+    "כיסא אוכל לתינוק",
+    "כיסא האכלה"
+   ]
+  },
+  {
+   "id": "bookcase",
+   "name_he": "ספריה וכוורת",
+   "names": [
+    "ספריה וכוורת",
+    "ספריה",
+    "כוורת",
+    "כוננית"
+   ]
+  },
+  {
+   "id": "shelf",
+   "name_he": "מדף",
+   "names": [
+    "מדף",
+    "מדפים",
+    "מדף קיר"
+   ]
+  },
+  {
+   "id": "tv_unit",
+   "name_he": "מזנון",
+   "names": [
+    "מזנון",
+    "מזנון טלוויזיה",
+    "שידת טלוויזיה"
+   ]
+  },
+  {
+   "id": "display_cabinet",
+   "name_he": "ויטרינה",
+   "names": [
+    "ויטרינה",
+    "ארון תצוגה"
+   ]
+  },
+  {
+   "id": "sideboard",
+   "name_he": "בופה",
+   "names": [
+    "בופה",
+    "מזנון לפינת אוכל"
+   ]
+  },
+  {
+   "id": "coat_rack",
+   "name_he": "מתלה",
+   "names": [
+    "מתלה",
+    "קולב עומד",
+    "מתלה מעילים"
+   ]
+  },
+  {
+   "id": "storage",
+   "name_he": "אחסון",
+   "names": [
+    "אחסון",
+    "ארגונית",
+    "קופסת אחסון",
+    "סל אחסון",
+    "סל כביסה"
+   ]
+  },
+  {
+   "id": "mirror",
+   "name_he": "מראה",
+   "names": [
+    "מראה",
+    "מראות",
+    "מראה עומדת",
+    "מראת קיר"
+   ]
+  },
+  {
+   "id": "rug",
+   "name_he": "שטיח",
+   "names": [
+    "שטיח",
+    "שטיחים",
+    "שטיח לסלון",
+    "שטיח שאגי"
+   ]
+  },
+  {
+   "id": "curtain",
+   "name_he": "וילון",
+   "names": [
+    "וילון",
+    "וילונות",
+    "וילון האפלה"
+   ]
+  },
+  {
+   "id": "ceiling_light",
+   "name_he": "מנורת תקרה",
+   "names": [
+    "מנורת תקרה",
+    "נברשת",
+    "גוף תאורה",
+    "מנורת תליה",
+    "צמוד תקרה"
+   ]
+  },
+  {
+   "id": "floor_lamp",
+   "name_he": "מנורת רצפה",
+   "names": [
+    "מנורת רצפה",
+    "מנורה עומדת"
+   ]
+  },
+  {
+   "id": "table_lamp",
+   "name_he": "מנורת שולחן",
+   "names": [
+    "מנורת שולחן",
+    "מנורת לילה",
+    "אהיל"
+   ]
+  },
+  {
+   "id": "bedding",
+   "name_he": "מצעים",
+   "names": [
+    "מצעים",
+    "סט מצעים",
+    "סדין",
+    "ציפה",
+    "ציפית"
+   ]
+  },
+  {
+   "id": "duvet",
+   "name_he": "שמיכה",
+   "names": [
+    "שמיכה",
+    "שמיכת פוך",
+    "שמיכת קיץ",
+    "שמיכת חורף"
+   ]
+  },
+  {
+   "id": "pillow",
+   "name_he": "כרית",
+   "names": [
+    "כרית",
+    "כריות",
+    "כרית שינה",
+    "כרית ויסקו"
+   ]
+  },
+  {
+   "id": "cushion",
+   "name_he": "כרית נוי",
+   "names": [
+    "כרית נוי",
+    "כריות נוי"
+   ]
+  },
+  {
+   "id": "towel",
+   "name_he": "מגבת",
+   "names": [
+    "מגבת",
+    "מגבות",
+    "מגבת רחצה"
+   ]
+  },
+  {
+   "id": "tablecloth",
+   "name_he": "מפת שולחן",
+   "names": [
+    "מפת שולחן",
+    "מפה",
+    "ראנר"
+   ]
+  },
+  {
+   "id": "sofa_cover",
+   "name_he": "כיסוי לספה",
+   "names": [
+    "כיסוי לספה",
+    "כיסוי ספה",
+    "כיסוי לכורסה"
+   ]
+  },
+  {
+   "id": "garden_set",
+   "name_he": "פינת ישיבה לגינה",
+   "names": [
+    "פינת ישיבה לגינה",
+    "ריהוט גן",
+    "סט ישיבה לגינה",
+    "פינת ישיבה למרפסת"
+   ]
+  },
+  {
+   "id": "garden_chair",
+   "name_he": "כיסא גן",
+   "names": [
+    "כיסא גן",
+    "כיסא נוח",
+    "מיטת שיזוף"
+   ]
+  },
+  {
+   "id": "garden_swing",
+   "name_he": "נדנדת גן",
+   "names": [
+    "נדנדת גן",
+    "נדנדה לגינה",
+    "ערסל"
+   ]
+  },
+  {
+   "id": "parasol",
+   "name_he": "שמשיה",
+   "names": [
+    "שמשיה",
+    "שמשיות",
+    "שמשיית צד"
+   ]
+  },
+  {
+   "id": "garden_shed",
+   "name_he": "מחסן גינה",
+   "names": [
+    "מחסן גינה",
+    "ארון שירות",
+    "ארגז כריות"
+   ]
+  },
+  {
+   "id": "planter",
+   "name_he": "עציץ",
+   "names": [
+    "עציץ",
+    "אדנית",
+    "עציצים"
+   ]
+  },
+  {
+   "id": "kitchen_storage",
+   "name_he": "ריהוט מטבח",
+   "names": [
+    "ריהוט מטבח",
+    "אי למטבח",
+    "עגלת מטבח",
+    "ארון מטבח"
+   ]
+  },
+  {
+   "id": "bathroom_cabinet",
+   "name_he": "ארון אמבטיה",
+   "names": [
+    "ארון אמבטיה",
+    "ארונית אמבטיה"
+   ]
+  },
+  {
+   "id": "bar_furniture",
+   "name_he": "בר ודלפק",
+   "names": [
+    "בר ודלפק",
+    "בר",
+    "דלפק"
+   ]
+  },
+  {
+   "id": "wall_clock",
+   "name_he": "שעון קיר",
+   "names": [
+    "שעון קיר",
+    "שעון מעורר",
+    "שעון שולחני"
+   ]
+  },
+  {
+   "id": "cookware",
+   "name_he": "כלי בישול",
+   "names": [
+    "כלי בישול",
+    "סיר",
+    "סירים",
+    "מחבת",
+    "סט סירים"
+   ]
+  },
+  {
+   "id": "tableware",
+   "name_he": "כלי אוכל",
+   "names": [
+    "כלי אוכל",
+    "צלחות",
+    "כוסות",
+    "סכו\"ם",
+    "סט צלחות"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "w_מיטה",
+   "q": "מיטה",
+   "aliases": [
+    "מיטות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "bed"
+   ],
+   "also_ok": [
+    "adjustable_bed"
+   ],
+   "forbid_lead": [
+    "kids_bed",
+    "bunk_bed",
+    "crib",
+    "sofa_bed",
+    "garden_chair"
+   ],
+   "clarify": [
+    {
+     "phrase": "מיטת ילדים",
+     "words": [
+      "ילדים",
+      "נוער",
+      "מעבר"
+     ],
+     "expect": [
+      "kids_bed"
+     ]
+    },
+    {
+     "phrase": "מיטת קומותיים",
+     "words": [
+      "קומותיים",
+      "גלריה"
+     ],
+     "expect": [
+      "bunk_bed"
+     ]
+    },
+    {
+     "phrase": "מיטת תינוק",
+     "words": [
+      "תינוק"
+     ],
+     "expect": [
+      "crib"
+     ]
+    },
+    {
+     "phrase": "מיטת שיזוף",
+     "words": [
+      "שיזוף"
+     ],
+     "expect": [
+      "garden_chair"
+     ]
+    },
+    {
+     "phrase": "מיטה מתכווננת",
+     "words": [
+      "מתכווננת",
+      "חשמלית"
+     ],
+     "expect": [
+      "adjustable_bed"
+     ]
+    }
+   ],
+   "reason": "מיטה = מיטה זוגית / וחצי למבוגרים.",
+   "evidence": {
+    "discovered_stores_with_word": 17,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ספה",
+   "q": "ספה",
+   "aliases": [
+    "ספות",
+    "סלון"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "sofa",
+    "corner_sofa"
+   ],
+   "also_ok": [
+    "sofa_bed"
+   ],
+   "forbid_lead": [
+    "sofa_cover",
+    "garden_set"
+   ],
+   "clarify": [
+    {
+     "phrase": "ספה נפתחת",
+     "words": [
+      "נפתחת",
+      "מיטה"
+     ],
+     "expect": [
+      "sofa_bed"
+     ]
+    },
+    {
+     "phrase": "ספה פינתית",
+     "words": [
+      "פינתית",
+      "פינה"
+     ],
+     "expect": [
+      "corner_sofa"
+     ]
+    },
+    {
+     "phrase": "כיסוי לספה",
+     "words": [
+      "כיסוי"
+     ],
+     "expect": [
+      "sofa_cover"
+     ]
+    }
+   ],
+   "reason": "ספה רגילה או פינתית.",
+   "evidence": {
+    "discovered_stores_with_word": 24,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מערכת_ישיבה",
+   "q": "מערכת ישיבה",
+   "aliases": [
+    "פינת ישיבה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "corner_sofa",
+    "sofa"
+   ],
+   "also_ok": [
+    "garden_set"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "פינת ישיבה לגינה",
+     "words": [
+      "גינה",
+      "מרפסת",
+      "חוץ"
+     ],
+     "expect": [
+      "garden_set"
+     ]
+    }
+   ],
+   "reason": "לסלון; לגינה רק עם המילה.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_כורסה",
+   "q": "כורסה",
+   "aliases": [
+    "כורסא",
+    "כורסאות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "armchair"
+   ],
+   "also_ok": [
+    "recliner"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_פוף",
+   "q": "פוף",
+   "aliases": [
+    "הדום"
+   ],
+   "kind": "general",
+   "expect": [
+    "pouf"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ספסל",
+   "q": "ספסל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "bench"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מזרן",
+   "q": "מזרן",
+   "aliases": [
+    "מזרנים",
+    "מזרון"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "mattress"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mattress_topper"
+   ],
+   "clarify": [
+    {
+     "phrase": "טופר",
+     "words": [
+      "טופר",
+      "עליון"
+     ],
+     "expect": [
+      "mattress_topper"
+     ]
+    }
+   ],
+   "reason": "מזרן שינה.",
+   "evidence": {
+    "discovered_stores_with_word": 10,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ארון",
+   "q": "ארון",
+   "aliases": [
+    "ארונות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "wardrobe"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "shoe_cabinet",
+    "bathroom_cabinet",
+    "garden_shed",
+    "kitchen_storage"
+   ],
+   "clarify": [
+    {
+     "phrase": "ארון נעליים",
+     "words": [
+      "נעליים"
+     ],
+     "expect": [
+      "shoe_cabinet"
+     ]
+    },
+    {
+     "phrase": "ארון אמבטיה",
+     "words": [
+      "אמבטיה"
+     ],
+     "expect": [
+      "bathroom_cabinet"
+     ]
+    },
+    {
+     "phrase": "ארון שירות",
+     "words": [
+      "שירות",
+      "גינה",
+      "כתר"
+     ],
+     "expect": [
+      "garden_shed"
+     ]
+    },
+    {
+     "phrase": "ארון מטבח",
+     "words": [
+      "מטבח"
+     ],
+     "expect": [
+      "kitchen_storage"
+     ]
+    }
+   ],
+   "reason": "ארון = ארון בגדים.",
+   "evidence": {
+    "discovered_stores_with_word": 14,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שידה",
+   "q": "שידה",
+   "aliases": [
+    "שידות",
+    "קומודה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "dresser"
+   ],
+   "also_ok": [
+    "nightstand"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "שידת לילה",
+     "words": [
+      "לילה"
+     ],
+     "expect": [
+      "nightstand"
+     ]
+    },
+    {
+     "phrase": "שידת טלוויזיה",
+     "words": [
+      "טלוויזיה"
+     ],
+     "expect": [
+      "tv_unit"
+     ]
+    }
+   ],
+   "reason": "שידת מגירות.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שולחן",
+   "q": "שולחן",
+   "aliases": [
+    "שולחנות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "dining_table"
+   ],
+   "also_ok": [
+    "coffee_table",
+    "desk"
+   ],
+   "forbid_lead": [
+    "console_table",
+    "vanity",
+    "nightstand"
+   ],
+   "clarify": [
+    {
+     "phrase": "שולחן סלון",
+     "words": [
+      "סלון",
+      "קפה",
+      "צד"
+     ],
+     "expect": [
+      "coffee_table"
+     ]
+    },
+    {
+     "phrase": "שולחן כתיבה",
+     "words": [
+      "כתיבה",
+      "עבודה",
+      "מחשב"
+     ],
+     "expect": [
+      "desk"
+     ]
+    },
+    {
+     "phrase": "שולחן טואלט",
+     "words": [
+      "טואלט",
+      "איפור"
+     ],
+     "expect": [
+      "vanity"
+     ]
+    },
+    {
+     "phrase": "שולחן לגינה",
+     "words": [
+      "גינה",
+      "מרפסת"
+     ],
+     "expect": [
+      "garden_set"
+     ]
+    }
+   ],
+   "reason": "שולחן = שולחן אוכל.",
+   "evidence": {
+    "discovered_stores_with_word": 16,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_פינת_אוכל",
+   "q": "פינת אוכל",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "dining_table"
+   ],
+   "also_ok": [
+    "dining_chair"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 6,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_כיסא",
+   "q": "כיסא",
+   "aliases": [
+    "כיסאות",
+    "כסא",
+    "כסאות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "dining_chair"
+   ],
+   "also_ok": [
+    "bar_stool"
+   ],
+   "forbid_lead": [
+    "office_chair",
+    "high_chair",
+    "garden_chair"
+   ],
+   "clarify": [
+    {
+     "phrase": "כיסא בר",
+     "words": [
+      "בר"
+     ],
+     "expect": [
+      "bar_stool"
+     ]
+    },
+    {
+     "phrase": "כיסא משרדי",
+     "words": [
+      "משרדי",
+      "מחשב",
+      "מנהלים"
+     ],
+     "expect": [
+      "office_chair"
+     ]
+    },
+    {
+     "phrase": "כיסא אוכל לתינוק",
+     "words": [
+      "תינוק",
+      "האכלה"
+     ],
+     "expect": [
+      "high_chair"
+     ]
+    },
+    {
+     "phrase": "כיסא גן",
+     "words": [
+      "גן",
+      "גינה",
+      "נוח",
+      "ים"
+     ],
+     "expect": [
+      "garden_chair"
+     ]
+    }
+   ],
+   "reason": "כיסא = כיסא לפינת אוכל.",
+   "evidence": {
+    "discovered_stores_with_word": 17,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ספריה",
+   "q": "ספריה",
+   "aliases": [
+    "כוורת",
+    "כוננית"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "bookcase"
+   ],
+   "also_ok": [
+    "shelf"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מדף",
+   "q": "מדף",
+   "aliases": [
+    "מדפים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "shelf"
+   ],
+   "also_ok": [
+    "bookcase"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מזנון",
+   "q": "מזנון",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "tv_unit"
+   ],
+   "also_ok": [
+    "sideboard"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 5,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_קונסולה",
+   "q": "קונסולה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "console_table"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "ברהיטים קונסולה = שולחן כניסה.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ויטרינה",
+   "q": "ויטרינה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "display_cabinet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_טואלט",
+   "q": "טואלט",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "vanity"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מתלה",
+   "q": "מתלה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "coat_rack"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מראה",
+   "q": "מראה",
+   "aliases": [
+    "מראות"
+   ],
+   "kind": "general",
+   "expect": [
+    "mirror"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שטיח",
+   "q": "שטיח",
+   "aliases": [
+    "שטיחים"
+   ],
+   "kind": "general",
+   "expect": [
+    "rug"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 9,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_וילון",
+   "q": "וילון",
+   "aliases": [
+    "וילונות"
+   ],
+   "kind": "general",
+   "expect": [
+    "curtain"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מנורה",
+   "q": "מנורה",
+   "aliases": [
+    "מנורות",
+    "תאורה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "ceiling_light"
+   ],
+   "also_ok": [
+    "floor_lamp",
+    "table_lamp"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "מנורת שולחן",
+     "words": [
+      "שולחן",
+      "לילה"
+     ],
+     "expect": [
+      "table_lamp"
+     ]
+    },
+    {
+     "phrase": "מנורה עומדת",
+     "words": [
+      "עומדת",
+      "רצפה"
+     ],
+     "expect": [
+      "floor_lamp"
+     ]
+    }
+   ],
+   "reason": "מנורה = גוף תאורה לתקרה.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_נברשת",
+   "q": "נברשת",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "ceiling_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_אהיל",
+   "q": "אהיל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "table_lamp"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מצעים",
+   "q": "מצעים",
+   "aliases": [
+    "סדין",
+    "סדינים",
+    "ציפה"
+   ],
+   "kind": "general",
+   "expect": [
+    "bedding"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 13,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שמיכה",
+   "q": "שמיכה",
+   "aliases": [
+    "שמיכות",
+    "פוך"
+   ],
+   "kind": "general",
+   "expect": [
+    "duvet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_כרית",
+   "q": "כרית",
+   "aliases": [
+    "כריות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "pillow"
+   ],
+   "also_ok": [
+    "cushion"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "כרית נוי",
+     "words": [
+      "נוי",
+      "ספה"
+     ],
+     "expect": [
+      "cushion"
+     ]
+    }
+   ],
+   "reason": "כרית = כרית שינה.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מגבת",
+   "q": "מגבת",
+   "aliases": [
+    "מגבות"
+   ],
+   "kind": "general",
+   "expect": [
+    "towel"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מפה",
+   "q": "מפה",
+   "aliases": [
+    "מפת שולחן"
+   ],
+   "kind": "general",
+   "expect": [
+    "tablecloth"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_כיסוי",
+   "q": "כיסוי",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "sofa_cover"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ריהוט_גן",
+   "q": "ריהוט גן",
+   "aliases": [
+    "גינה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "garden_set"
+   ],
+   "also_ok": [
+    "garden_chair",
+    "garden_swing",
+    "parasol"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 13,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_נדנדה",
+   "q": "נדנדה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "garden_swing"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ערסל",
+   "q": "ערסל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "garden_swing"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שמשיה",
+   "q": "שמשיה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "parasol"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מחסן",
+   "q": "מחסן",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "garden_shed"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_עציץ",
+   "q": "עציץ",
+   "aliases": [
+    "אדנית"
+   ],
+   "kind": "general",
+   "expect": [
+    "planter"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_בר",
+   "q": "בר",
+   "aliases": [
+    "דלפק"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "bar_furniture"
+   ],
+   "also_ok": [
+    "bar_stool"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 8,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_עריסה",
+   "q": "עריסה",
+   "aliases": [
+    "לול"
+   ],
+   "kind": "general",
+   "expect": [
+    "crib"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_ראש_מיטה",
+   "q": "ראש מיטה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "headboard"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_אחסון",
+   "q": "אחסון",
+   "aliases": [
+    "ארגונית"
+   ],
+   "kind": "general",
+   "expect": [
+    "storage"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 9,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_סל",
+   "q": "סל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "storage"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 12,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_מטבח",
+   "q": "מטבח",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "kitchen_storage"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 7,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_עגלה",
+   "q": "עגלה",
+   "aliases": [
+    "עגלות"
+   ],
+   "kind": "general",
+   "expect": [
+    "kitchen_storage"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_שעון",
+   "q": "שעון",
+   "aliases": [
+    "שעונים"
+   ],
+   "kind": "general",
+   "expect": [
+    "wall_clock"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_סיר",
+   "q": "סיר",
+   "aliases": [
+    "סירים",
+    "מחבת"
+   ],
+   "kind": "general",
+   "expect": [
+    "cookware"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_צלחות",
+   "q": "צלחות",
+   "aliases": [
+    "כוסות"
+   ],
+   "kind": "general",
+   "expect": [
+    "tableware"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  }
+ ],
+ "simple_names": {
+  "ספה תלת מושבית": "sofa",
+  "ספה דו מושבית": "sofa",
+  "ספה פינתית": "corner_sofa",
+  "סלון פינתי": "corner_sofa",
+  "ספה נפתחת": "sofa_bed",
+  "ספת מיטה": "sofa_bed",
+  "ספה נפתחת למיטה": "sofa_bed",
+  "כורסת טלוויזיה": "recliner",
+  "ריקליינר": "recliner",
+  "כורסה נפתחת": "recliner",
+  "כורסת עיסוי": "recliner",
+  "פוף והדום": "pouf",
+  "ספסל אחסון": "bench",
+  "מיטה זוגית": "bed",
+  "מיטה וחצי": "bed",
+  "מיטת יחיד": "bed",
+  "מיטה מרופדת": "bed",
+  "בסיס מיטה": "bed",
+  "מיטה מתכווננת": "adjustable_bed",
+  "מיטה חשמלית": "adjustable_bed",
+  "מיטת ילדים ונוער": "kids_bed",
+  "מיטת ילדים": "kids_bed",
+  "מיטת נוער": "kids_bed",
+  "מיטת מעבר": "kids_bed",
+  "מיטת היי רייזר": "kids_bed",
+  "מיטת קומותיים": "bunk_bed",
+  "מיטת גלריה": "bunk_bed",
+  "מיטת תינוק": "crib",
+  "מזרן זוגי": "mattress",
+  "מזרן קפיצים": "mattress",
+  "מזרן ויסקו": "mattress",
+  "מזרן אורתופדי": "mattress",
+  "טופר": "mattress_topper",
+  "מזרן עליון": "mattress_topper",
+  "ארון בגדים": "wardrobe",
+  "ארון הזזה": "wardrobe",
+  "ארון 4 דלתות": "wardrobe",
+  "שידת מגירות": "dresser",
+  "שידת לילה": "nightstand",
+  "שידה לצד המיטה": "nightstand",
+  "שולחן טואלט": "vanity",
+  "שולחן איפור": "vanity",
+  "ארון נעליים": "shoe_cabinet",
+  "ארונית נעליים": "shoe_cabinet",
+  "שולחן אוכל": "dining_table",
+  "שולחן נפתח": "dining_table",
+  "שולחן סלון": "coffee_table",
+  "שולחן קפה": "coffee_table",
+  "שולחן צד": "coffee_table",
+  "קונסולה לכניסה": "console_table",
+  "שולחן קונסולה": "console_table",
+  "שולחן כתיבה": "desk",
+  "שולחן עבודה": "desk",
+  "שולחן מחשב": "desk",
+  "כיסא אוכל": "dining_chair",
+  "כסאות לפינת אוכל": "dining_chair",
+  "כיסא בר": "bar_stool",
+  "כסא בר": "bar_stool",
+  "כיסא משרדי": "office_chair",
+  "כסא מחשב": "office_chair",
+  "כיסא אוכל לתינוק": "high_chair",
+  "כיסא האכלה": "high_chair",
+  "ספריה וכוורת": "bookcase",
+  "מדף קיר": "shelf",
+  "מזנון טלוויזיה": "tv_unit",
+  "שידת טלוויזיה": "tv_unit",
+  "ארון תצוגה": "display_cabinet",
+  "בופה": "sideboard",
+  "מזנון לפינת אוכל": "sideboard",
+  "קולב עומד": "coat_rack",
+  "מתלה מעילים": "coat_rack",
+  "קופסת אחסון": "storage",
+  "סל אחסון": "storage",
+  "סל כביסה": "storage",
+  "מראה עומדת": "mirror",
+  "מראת קיר": "mirror",
+  "שטיח לסלון": "rug",
+  "שטיח שאגי": "rug",
+  "וילון האפלה": "curtain",
+  "מנורת תקרה": "ceiling_light",
+  "גוף תאורה": "ceiling_light",
+  "מנורת תליה": "ceiling_light",
+  "צמוד תקרה": "ceiling_light",
+  "מנורת רצפה": "floor_lamp",
+  "מנורה עומדת": "floor_lamp",
+  "מנורת שולחן": "table_lamp",
+  "מנורת לילה": "table_lamp",
+  "סט מצעים": "bedding",
+  "ציפית": "bedding",
+  "שמיכת פוך": "duvet",
+  "שמיכת קיץ": "duvet",
+  "שמיכת חורף": "duvet",
+  "כרית שינה": "pillow",
+  "כרית ויסקו": "pillow",
+  "כרית נוי": "cushion",
+  "כריות נוי": "cushion",
+  "מגבת רחצה": "towel",
+  "ראנר": "tablecloth",
+  "כיסוי לספה": "sofa_cover",
+  "כיסוי ספה": "sofa_cover",
+  "כיסוי לכורסה": "sofa_cover",
+  "פינת ישיבה לגינה": "garden_set",
+  "סט ישיבה לגינה": "garden_set",
+  "פינת ישיבה למרפסת": "garden_set",
+  "כיסא גן": "garden_chair",
+  "כיסא נוח": "garden_chair",
+  "מיטת שיזוף": "garden_chair",
+  "נדנדת גן": "garden_swing",
+  "נדנדה לגינה": "garden_swing",
+  "שמשיות": "parasol",
+  "שמשיית צד": "parasol",
+  "מחסן גינה": "garden_shed",
+  "ארון שירות": "garden_shed",
+  "ארגז כריות": "garden_shed",
+  "עציצים": "planter",
+  "ריהוט מטבח": "kitchen_storage",
+  "אי למטבח": "kitchen_storage",
+  "עגלת מטבח": "kitchen_storage",
+  "ארון מטבח": "kitchen_storage",
+  "ארון אמבטיה": "bathroom_cabinet",
+  "ארונית אמבטיה": "bathroom_cabinet",
+  "בר ודלפק": "bar_furniture",
+  "שעון קיר": "wall_clock",
+  "שעון מעורר": "wall_clock",
+  "שעון שולחני": "wall_clock",
+  "כלי בישול": "cookware",
+  "סט סירים": "cookware",
+  "כלי אוכל": "tableware",
+  "סכום": "tableware",
+  "סט צלחות": "tableware"
+ }
+}

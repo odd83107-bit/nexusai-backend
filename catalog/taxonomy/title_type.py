@@ -33,12 +33,15 @@ _FOR = re.compile(r"(עבור|תואם|תואמת|מתאים|מתאימה|compat
 _NOT_ACC_AFTER = re.compile(r"(כולל|עם|ללא|בלי|with|without|including|incl|\+)\s*$")
 # things sold under a product's name that are not that product: electrical wire by the metre, ventilation grilles,
 # toy writing pads, "service" listings (repair, rental, installation)
-_NOT_THE_PRODUCT = re.compile(r"(מחיר למטר|לפי מטר|כבל פנדל|כבל פיקוד|כבל פלדה|גריל אלומיניום|רשת נגד חרקים|טאבלט ציור|לוח ציור|^החלפת |^השכרת |^שירות |^התקנת )")
+_NOT_THE_PRODUCT = re.compile(r"(^פלטה\s*\+|^פלטה ל|^פלטות |^פלטת תיקון|מחיר למטר|לפי מטר|כבל פנדל|כבל פיקוד|כבל פלדה|גריל אלומיניום|רשת נגד חרקים|טאבלט ציור|לוח ציור|^החלפת |^השכרת |^שירות |^התקנת )")
 _PART_WORDS = frozenset("דלת דלתות גלגל גלגלים גלגלת ידית ידיות מנוע משאבה משאבת אטם גומיה גומיית ציר צירים תוף טרמוסטט מסנן מסננים פילטר פילטרים רצועה רצועת "
                         "כרטיס לוח מתג כפתור צינור להב להבים נורה מיכל מכסה מגירה מגירת מדף סוללה סוללת רמקולים".split())
 _PART_ANYWHERE = re.compile(r"(חלק חילוף|חלקי חילוף|חלופי ל|חלופית ל|מקורי ל|מקורית ל|מקורי עבור|מקורית עבור|spare part|replacement)")
 _GAME_HEAD = re.compile(r"^(משחק|game)\b|^(ps5|ps4|ps 5|ps 4|xbox|xbox one|xbox series x|nintendo switch|switch)\s+(?!.*(קונסול|console|slim|digital|disc|\b1tb\b|825gb|oled|lite\b|series [xs]\b|pro\b|portal))")
 _CONSOLE_WORD = re.compile(r"(קונסול|console|slim|digital|disc edition|\b1tb\b|825gb|512gb|oled|lite\b|series [xs]\b|\bpro\b)")
+_BUNDLE_WORDS = frozenset("ערכה ערכת סט זוג מארז קיט חבילת מיני kit set".split())      # "ערכת מקלדת ועכבר", "זוג מיקרופונים": still the product
+_PORTAL = re.compile(r"(playstation portal|ps portal|ps5 portal|פורטל)")
+_CASE_HEAD = re.compile(r"(?<![א-תa-z])(מגן|כיסוי|קייס|נרתיק|case|cover)(?![א-תa-z])")
 _LATIN_TRAIL = re.compile(r"(?<![a-z])(case|cases|cover|protector|glass|strap|band|cable|charger|adapter|sleeve|folio|keyboard|pencil|wallet|stand|holder|mount|skin|film|bumper|dock|hub|shell|backcover)(?![a-z])")
 
 
@@ -84,9 +87,13 @@ class Classifier:
         extra = _read("types_extra.json")
         rules = _read("line_rules.json")
         names: dict[str, list[str]] = {}
+        self.ambiguous_types = {norm(a["word"]): set(a.get("types", [])) for a in base.get("ambiguous_words", [])}
+        removed = {tid: {norm(x) for x in xs} for tid, xs in extra.get("name_removals", {}).items()}
         for tid, t in self.types.items():
             for n in list(t.get("names", [])) + list(t.get("misspellings", [])) + list(extra.get("name_additions", {}).get(tid, [])):
                 k = norm(n)
+                if k in removed.get(tid, ()):
+                    continue
                 if k and tid not in names.setdefault(k, []):
                     names[k].append(tid)
         self.names = names
@@ -141,6 +148,10 @@ class Classifier:
             return None, "none"
         tid = self.lines[m.group(2)][0]
         before = t[:m.start()]
+        if _CASE_HEAD.search(before) and "phone_case" in self.types and tid in self.types["phone_case"].get("accessory_for", []):
+            return "phone_case", "product"
+        if tid == "console" and _PORTAL.search(t):
+            return "console", "accessory"
         if m.group(1) in ("ל", "ול", "לה") or _FOR.search(before) or any(w in self.generic for w in before.split()):
             return tid, "accessory"
         if tid == "console" and "video_game" in self.types and _GAME_HEAD.search(t):
@@ -167,9 +178,16 @@ class Classifier:
         tid = self.resolve(m0.group(2))
         if tid == "console" and "video_game" in self.types and _GAME_HEAD.search(t):
             return "video_game", "product"
+        if tid == "console" and _PORTAL.search(t):                # PlayStation Portal: a remote screen for the console
+            return "console", "accessory"
+        if m0.group(2) in self.ambiguous_types and self._line_rx:  # "מחשב Apple MacBook Pro": the line says which computer
+            lm = self._line_rx.search(t)
+            if lm and self.lines[lm.group(2)][0] in self.ambiguous_types[m0.group(2)]:
+                tid = self.lines[lm.group(2)][0]
         typ = self.types[tid]
         before = t[:m0.start()]
-        btoks = before.split()
+        btoks = [w for w in before.split() if w not in _BUNDLE_WORDS] if not m0.group(1) else before.split()
+        before = " ".join(btoks) + (" " if btoks else "")
         accw = self.acc_words[tid]
         own = bool(typ.get("accessory_for"))                      # an accessory type: a charger "מקורי ל…" is still a charger
         if any(w in _PART_WORDS for w in btoks) or (not own and _PART_ANYWHERE.search(t)):
@@ -193,9 +211,9 @@ class Classifier:
             if other != tid and (other in self._starts.get(head, ()) or other in self._starts.get(head.split()[0], ())) and not self.types[other].get("accessory_for"):
                 tid, typ = other, self.types[other]
                 break
-        words = set(t.split())
+        padded = " " + t + " "
         for if_type, word, then in self.refine:
-            if tid == if_type and word in words:
+            if tid == if_type and (" " + word + " ") in padded:
                 tid, typ = then, self.types[then]
         for m in ms[1:]:                                          # "מסך מגע למחשב נייד": a part, said by the device it is for
             if m.group(1) in ("ל", "ול", "לה") and not included(m):

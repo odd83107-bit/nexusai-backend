@@ -1,0 +1,2571 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "pharma",
+ "name_he": "פארם וטיפוח",
+ "about": "משמעות ברירת מחדל של מילה כללית בתוך הקטגוריה. אותו מבנה כמו default_meanings.json (entries); הסוגים מוגדרים כאן כי ל-types.json אין עדיין סוגים לקטגוריה הזו.",
+ "basis": "shopping knowledge + categories and sample titles of 92 discovered stores; no crawled catalogue yet",
+ "types": [
+  {
+   "id": "shampoo",
+   "name_he": "שמפו",
+   "names": [
+    "שמפו",
+    "שמפו לשיער",
+    "shampoo"
+   ]
+  },
+  {
+   "id": "conditioner",
+   "name_he": "מרכך שיער",
+   "names": [
+    "מרכך שיער",
+    "מרכך",
+    "קונדישינר",
+    "conditioner"
+   ]
+  },
+  {
+   "id": "hair_mask",
+   "name_he": "מסכה לשיער",
+   "names": [
+    "מסכה לשיער",
+    "מסכת שיער"
+   ]
+  },
+  {
+   "id": "hair_dye",
+   "name_he": "צבע לשיער",
+   "names": [
+    "צבע לשיער",
+    "צבע שיער",
+    "צביעת שיער"
+   ]
+  },
+  {
+   "id": "hair_styling",
+   "name_he": "מוצרי עיצוב שיער",
+   "names": [
+    "מוצרי עיצוב שיער",
+    "ג'ל לשיער",
+    "ווקס לשיער",
+    "ספריי לשיער",
+    "מוס לשיער",
+    "קרם תלתלים"
+   ]
+  },
+  {
+   "id": "hair_oil_serum",
+   "name_he": "שמן וסרום לשיער",
+   "names": [
+    "שמן וסרום לשיער",
+    "שמן לשיער",
+    "סרום לשיער",
+    "שמן מרוקאי"
+   ]
+  },
+  {
+   "id": "hair_brush",
+   "name_he": "מברשת שיער",
+   "names": [
+    "מברשת שיער",
+    "מסרק"
+   ]
+  },
+  {
+   "id": "face_cream",
+   "name_he": "קרם פנים",
+   "names": [
+    "קרם פנים",
+    "קרם לחות",
+    "קרם יום",
+    "קרם לילה",
+    "קרם אנטי אייג'ינג"
+   ]
+  },
+  {
+   "id": "face_serum",
+   "name_he": "סרום פנים",
+   "names": [
+    "סרום פנים",
+    "סרום",
+    "סרום ויטמין c",
+    "רטינול"
+   ]
+  },
+  {
+   "id": "face_cleanser",
+   "name_he": "תכשיר ניקוי פנים",
+   "names": [
+    "תכשיר ניקוי פנים",
+    "סבון פנים",
+    "ג'ל ניקוי פנים",
+    "מי פנים",
+    "טונר פנים",
+    "מים מיסלריים"
+   ]
+  },
+  {
+   "id": "eye_cream",
+   "name_he": "קרם עיניים",
+   "names": [
+    "קרם עיניים"
+   ]
+  },
+  {
+   "id": "face_mask",
+   "name_he": "מסכת פנים",
+   "names": [
+    "מסכת פנים",
+    "מסכה לפנים",
+    "מסכת בד",
+    "מסכת חימר"
+   ]
+  },
+  {
+   "id": "sunscreen",
+   "name_he": "קרם הגנה",
+   "names": [
+    "קרם הגנה",
+    "מקדם הגנה",
+    "תכשיר הגנה מהשמש",
+    "spf"
+   ]
+  },
+  {
+   "id": "body_lotion",
+   "name_he": "קרם גוף",
+   "names": [
+    "קרם גוף",
+    "תחליב גוף",
+    "חמאת גוף"
+   ]
+  },
+  {
+   "id": "hand_cream",
+   "name_he": "קרם ידיים",
+   "names": [
+    "קרם ידיים"
+   ]
+  },
+  {
+   "id": "foot_care",
+   "name_he": "טיפוח כף הרגל",
+   "names": [
+    "טיפוח כף הרגל",
+    "קרם רגליים",
+    "קרם לעקבים"
+   ]
+  },
+  {
+   "id": "lip_balm",
+   "name_he": "שפתון לחות",
+   "names": [
+    "שפתון לחות",
+    "ליפ באלם",
+    "שפתון הגנה"
+   ]
+  },
+  {
+   "id": "body_wash",
+   "name_he": "סבון גוף",
+   "names": [
+    "סבון גוף",
+    "אל סבון",
+    "תחליב רחצה",
+    "ג'ל רחצה",
+    "סבון רחצה"
+   ]
+  },
+  {
+   "id": "hand_soap",
+   "name_he": "סבון ידיים",
+   "names": [
+    "סבון ידיים",
+    "סבון נוזלי",
+    "סבון מוצק"
+   ]
+  },
+  {
+   "id": "deodorant",
+   "name_he": "דאודורנט",
+   "names": [
+    "דאודורנט",
+    "דאודורנט רול און",
+    "דאודורנט ספריי",
+    "אנטי פרספירנט"
+   ]
+  },
+  {
+   "id": "perfume",
+   "name_he": "בושם",
+   "names": [
+    "בושם",
+    "בשמים",
+    "או דה פרפיום",
+    "או דה טואלט",
+    "edp",
+    "edt",
+    "אדפ",
+    "אדט"
+   ]
+  },
+  {
+   "id": "body_mist",
+   "name_he": "ספריי גוף",
+   "names": [
+    "ספריי גוף",
+    "בודי מיסט",
+    "מי בושם"
+   ]
+  },
+  {
+   "id": "foundation",
+   "name_he": "מייק אפ",
+   "names": [
+    "מייק אפ",
+    "מייקאפ",
+    "פאונדיישן",
+    "bb cream"
+   ]
+  },
+  {
+   "id": "concealer",
+   "name_he": "קונסילר",
+   "names": [
+    "קונסילר"
+   ]
+  },
+  {
+   "id": "powder_blush",
+   "name_he": "פודרה וסומק",
+   "names": [
+    "פודרה וסומק",
+    "פודרה",
+    "סומק",
+    "ברונזר",
+    "היילייטר"
+   ]
+  },
+  {
+   "id": "mascara",
+   "name_he": "מסקרה",
+   "names": [
+    "מסקרה"
+   ]
+  },
+  {
+   "id": "eyeliner",
+   "name_he": "אייליינר",
+   "names": [
+    "אייליינר",
+    "עיפרון עיניים",
+    "עפרון עיניים"
+   ]
+  },
+  {
+   "id": "eyeshadow",
+   "name_he": "צלליות",
+   "names": [
+    "צלליות",
+    "צללית",
+    "פלטת צלליות"
+   ]
+  },
+  {
+   "id": "eyebrow",
+   "name_he": "מוצרי גבות",
+   "names": [
+    "מוצרי גבות",
+    "עיפרון גבות",
+    "ג'ל גבות"
+   ]
+  },
+  {
+   "id": "lipstick",
+   "name_he": "שפתון",
+   "names": [
+    "שפתון",
+    "אודם",
+    "ליפסטיק",
+    "גלוס",
+    "עיפרון שפתיים"
+   ]
+  },
+  {
+   "id": "makeup_primer",
+   "name_he": "פריימר",
+   "names": [
+    "פריימר",
+    "בסיס לאיפור",
+    "ספריי מקבע"
+   ]
+  },
+  {
+   "id": "makeup_remover",
+   "name_he": "מסיר איפור",
+   "names": [
+    "מסיר איפור",
+    "מגבוני הסרת איפור"
+   ]
+  },
+  {
+   "id": "makeup_brush",
+   "name_he": "מברשות איפור",
+   "names": [
+    "מברשות איפור",
+    "מברשת איפור",
+    "ספוגית איפור",
+    "ביוטי בלנדר"
+   ]
+  },
+  {
+   "id": "false_lashes",
+   "name_he": "ריסים מלאכותיים",
+   "names": [
+    "ריסים מלאכותיים",
+    "ריסים"
+   ]
+  },
+  {
+   "id": "nail_polish",
+   "name_he": "לק",
+   "names": [
+    "לק",
+    "לק ג'ל",
+    "לק לציפורניים"
+   ]
+  },
+  {
+   "id": "nail_remover",
+   "name_he": "מסיר לק",
+   "names": [
+    "מסיר לק",
+    "אצטון"
+   ]
+  },
+  {
+   "id": "nail_tools",
+   "name_he": "כלי ציפורניים",
+   "names": [
+    "כלי ציפורניים",
+    "פצירה",
+    "קוצץ ציפורניים",
+    "פינצטה"
+   ]
+  },
+  {
+   "id": "toothpaste",
+   "name_he": "משחת שיניים",
+   "names": [
+    "משחת שיניים"
+   ]
+  },
+  {
+   "id": "toothbrush",
+   "name_he": "מברשת שיניים ידנית",
+   "names": [
+    "מברשת שיניים ידנית",
+    "מברשת שיניים"
+   ]
+  },
+  {
+   "id": "mouthwash",
+   "name_he": "מי פה",
+   "names": [
+    "מי פה",
+    "שטיפת פה"
+   ]
+  },
+  {
+   "id": "dental_floss",
+   "name_he": "חוט דנטלי",
+   "names": [
+    "חוט דנטלי",
+    "קיסמים דנטליים"
+   ]
+  },
+  {
+   "id": "razor",
+   "name_he": "סכין גילוח",
+   "names": [
+    "סכין גילוח",
+    "סכיני גילוח",
+    "מכשיר גילוח ידני",
+    "תער"
+   ]
+  },
+  {
+   "id": "shaving_foam",
+   "name_he": "קצף גילוח",
+   "names": [
+    "קצף גילוח",
+    "ג'ל גילוח",
+    "אפטר שייב"
+   ]
+  },
+  {
+   "id": "hair_removal",
+   "name_he": "הסרת שיער",
+   "names": [
+    "הסרת שיער",
+    "שעווה",
+    "קרם להסרת שיער",
+    "רצועות שעווה"
+   ]
+  },
+  {
+   "id": "pads",
+   "name_he": "תחבושות היגייניות",
+   "names": [
+    "תחבושות היגייניות",
+    "תחבושות",
+    "מגני תחתון"
+   ]
+  },
+  {
+   "id": "tampons",
+   "name_he": "טמפונים",
+   "names": [
+    "טמפונים",
+    "טמפון",
+    "גביעונית"
+   ]
+  },
+  {
+   "id": "diapers",
+   "name_he": "חיתולים",
+   "names": [
+    "חיתולים",
+    "חיתול",
+    "חיתולי תחתונים"
+   ]
+  },
+  {
+   "id": "baby_wipes",
+   "name_he": "מגבונים",
+   "names": [
+    "מגבונים",
+    "מגבונים לחים",
+    "מגבונים לתינוק"
+   ]
+  },
+  {
+   "id": "baby_formula",
+   "name_he": "תמ\"ל",
+   "names": [
+    "תמ\"ל",
+    "תרכובת מזון לתינוקות",
+    "מטרנה",
+    "סימילאק",
+    "נוטרילון"
+   ]
+  },
+  {
+   "id": "baby_feeding",
+   "name_he": "בקבוקים ומוצצים",
+   "names": [
+    "בקבוקים ומוצצים",
+    "בקבוק לתינוק",
+    "מוצץ",
+    "פטמה לבקבוק"
+   ]
+  },
+  {
+   "id": "baby_care",
+   "name_he": "טיפוח תינוקות",
+   "names": [
+    "טיפוח תינוקות",
+    "קרם החתלה",
+    "שמפו לתינוק",
+    "אל סבון לתינוק",
+    "משחת החתלה"
+   ]
+  },
+  {
+   "id": "vitamins",
+   "name_he": "ויטמינים ומינרלים",
+   "names": [
+    "ויטמינים ומינרלים",
+    "ויטמין",
+    "ויטמינים",
+    "מולטי ויטמין",
+    "ויטמין d",
+    "ויטמין c",
+    "ברזל",
+    "מגנזיום",
+    "אבץ",
+    "b12"
+   ]
+  },
+  {
+   "id": "omega_probiotic",
+   "name_he": "אומגה 3 ופרוביוטיקה",
+   "names": [
+    "אומגה 3 ופרוביוטיקה",
+    "אומגה 3",
+    "פרוביוטיקה",
+    "קולגן",
+    "מלטונין"
+   ]
+  },
+  {
+   "id": "protein_supplement",
+   "name_he": "אבקת חלבון",
+   "names": [
+    "אבקת חלבון",
+    "חלבון",
+    "קריאטין",
+    "גיינר",
+    "חטיף חלבון"
+   ]
+  },
+  {
+   "id": "painkiller",
+   "name_he": "משככי כאבים",
+   "names": [
+    "משככי כאבים",
+    "משכך כאבים",
+    "אקמול",
+    "אדוויל",
+    "נורופן",
+    "אופטלגין"
+   ]
+  },
+  {
+   "id": "cold_allergy",
+   "name_he": "תרופות לשיעול, צינון ואלרגיה",
+   "names": [
+    "תרופות לשיעול, צינון ואלרגיה",
+    "סירופ לשיעול",
+    "טיפות אף",
+    "תרסיס לאף",
+    "אנטי היסטמין"
+   ]
+  },
+  {
+   "id": "eye_drops",
+   "name_he": "טיפות עיניים",
+   "names": [
+    "טיפות עיניים"
+   ]
+  },
+  {
+   "id": "first_aid",
+   "name_he": "עזרה ראשונה",
+   "names": [
+    "עזרה ראשונה",
+    "פלסטר",
+    "פלסטרים",
+    "תחבושת",
+    "גזה",
+    "חומר חיטוי",
+    "פולידין"
+   ]
+  },
+  {
+   "id": "thermometer",
+   "name_he": "מדחום",
+   "names": [
+    "מדחום",
+    "מד חום"
+   ]
+  },
+  {
+   "id": "bp_monitor",
+   "name_he": "מד לחץ דם",
+   "names": [
+    "מד לחץ דם"
+   ]
+  },
+  {
+   "id": "pregnancy_test",
+   "name_he": "בדיקת הריון",
+   "names": [
+    "בדיקת הריון",
+    "בדיקת ביוץ"
+   ]
+  },
+  {
+   "id": "contact_lenses",
+   "name_he": "עדשות מגע",
+   "names": [
+    "עדשות מגע"
+   ]
+  },
+  {
+   "id": "lens_solution",
+   "name_he": "תמיסה לעדשות מגע",
+   "names": [
+    "תמיסה לעדשות מגע",
+    "תמיסה לעדשות"
+   ]
+  },
+  {
+   "id": "condoms",
+   "name_he": "קונדומים",
+   "names": [
+    "קונדומים",
+    "קונדום",
+    "חומר סיכה"
+   ]
+  },
+  {
+   "id": "cotton",
+   "name_he": "צמר גפן ומקלונים",
+   "names": [
+    "צמר גפן ומקלונים",
+    "פדים להסרת איפור",
+    "מקלוני אוזניים",
+    "צמר גפן"
+   ]
+  },
+  {
+   "id": "insect_repellent",
+   "name_he": "דוחה יתושים",
+   "names": [
+    "דוחה יתושים",
+    "תכשיר נגד יתושים"
+   ]
+  },
+  {
+   "id": "beauty_mirror",
+   "name_he": "מראת איפור",
+   "names": [
+    "מראת איפור",
+    "מראה מגדילה",
+    "מראת כיס"
+   ]
+  },
+  {
+   "id": "baby_monitor",
+   "name_he": "מוניטור לתינוק",
+   "names": [
+    "מוניטור לתינוק",
+    "אינטרקום לתינוק",
+    "מוניטור נשימה"
+   ]
+  },
+  {
+   "id": "hair_straightening",
+   "name_he": "החלקת שיער",
+   "names": [
+    "החלקת שיער",
+    "קרם החלקה",
+    "קרטין"
+   ]
+  },
+  {
+   "id": "reading_glasses",
+   "name_he": "משקפי קריאה",
+   "names": [
+    "משקפי קריאה"
+   ]
+  },
+  {
+   "id": "disposable_gloves",
+   "name_he": "כפפות חד פעמיות",
+   "names": [
+    "כפפות חד פעמיות",
+    "כפפות ניטריל",
+    "כפפות לטקס"
+   ]
+  },
+  {
+   "id": "stroller",
+   "name_he": "עגלת תינוק",
+   "names": [
+    "עגלת תינוק",
+    "טיולון",
+    "עגלת טיולון"
+   ]
+  },
+  {
+   "id": "alco_gel",
+   "name_he": "אלכוג'ל",
+   "names": [
+    "אלכוג'ל",
+    "ג'ל חיטוי לידיים"
+   ]
+  },
+  {
+   "id": "mobility_aid",
+   "name_he": "עזרי הליכה",
+   "names": [
+    "עזרי הליכה",
+    "הליכון למבוגרים",
+    "רולטור",
+    "מקל הליכה",
+    "כיסא גלגלים"
+   ]
+  },
+  {
+   "id": "insoles",
+   "name_he": "מדרסים",
+   "names": [
+    "מדרסים",
+    "מדרס"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "w_קרם",
+   "q": "קרם",
+   "aliases": [
+    "קרמים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "face_cream"
+   ],
+   "also_ok": [
+    "body_lotion",
+    "hand_cream",
+    "eye_cream"
+   ],
+   "forbid_lead": [
+    "sunscreen",
+    "baby_care",
+    "hair_removal",
+    "foot_care"
+   ],
+   "clarify": [
+    {
+     "phrase": "קרם גוף",
+     "words": [
+      "גוף"
+     ],
+     "expect": [
+      "body_lotion"
+     ]
+    },
+    {
+     "phrase": "קרם ידיים",
+     "words": [
+      "ידיים"
+     ],
+     "expect": [
+      "hand_cream"
+     ]
+    },
+    {
+     "phrase": "קרם עיניים",
+     "words": [
+      "עיניים"
+     ],
+     "expect": [
+      "eye_cream"
+     ]
+    },
+    {
+     "phrase": "קרם הגנה",
+     "words": [
+      "הגנה",
+      "שיזוף",
+      "spf"
+     ],
+     "expect": [
+      "sunscreen"
+     ]
+    },
+    {
+     "phrase": "קרם החתלה",
+     "words": [
+      "החתלה",
+      "תינוק"
+     ],
+     "expect": [
+      "baby_care"
+     ]
+    },
+    {
+     "phrase": "קרם רגליים",
+     "words": [
+      "רגליים",
+      "עקבים"
+     ],
+     "expect": [
+      "foot_care"
+     ]
+    }
+   ],
+   "reason": "'קרם' לבד = קרם פנים; שאר הקרמים נקראים בשמם.",
+   "evidence": {
+    "discovered_stores_with_word": 8,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מסכה",
+   "q": "מסכה",
+   "aliases": [
+    "מסכות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "face_mask"
+   ],
+   "also_ok": [
+    "hair_mask"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "מסכה לשיער",
+     "words": [
+      "שיער"
+     ],
+     "expect": [
+      "hair_mask"
+     ]
+    },
+    {
+     "phrase": "מסכת פנים",
+     "words": [
+      "פנים",
+      "בד",
+      "חימר"
+     ],
+     "expect": [
+      "face_mask"
+     ]
+    }
+   ],
+   "reason": "מסכת פנים ומסכה לשיער — שתי קריאות; פנים קודם. מסכה כירורגית נדירה היום.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_סבון",
+   "q": "סבון",
+   "aliases": [
+    "סבונים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "hand_soap",
+    "body_wash"
+   ],
+   "also_ok": [
+    "face_cleanser"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "סבון פנים",
+     "words": [
+      "פנים"
+     ],
+     "expect": [
+      "face_cleanser"
+     ]
+    },
+    {
+     "phrase": "אל סבון",
+     "words": [
+      "אל",
+      "רחצה",
+      "גוף"
+     ],
+     "expect": [
+      "body_wash"
+     ]
+    }
+   ],
+   "reason": "סבון ידיים / רחצה.",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_שמפו",
+   "q": "שמפו",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "shampoo"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "baby_care"
+   ],
+   "clarify": [
+    {
+     "phrase": "שמפו לתינוק",
+     "words": [
+      "תינוק",
+      "תינוקות"
+     ],
+     "expect": [
+      "baby_care"
+     ]
+    }
+   ],
+   "reason": "שמפו לשיער; שמפו לתינוק או לכלב רק עם המילה.",
+   "evidence": {
+    "discovered_stores_with_word": 21,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מרכך",
+   "q": "מרכך",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "conditioner"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם מרכך = מרכך שיער (מרכך כביסה שייך לסופר).",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_צבע",
+   "q": "צבע",
+   "aliases": [
+    "צבע לשיער"
+   ],
+   "kind": "general",
+   "expect": [
+    "hair_dye"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם צבע = צבע לשיער.",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_גל",
+   "q": "ג'ל",
+   "aliases": [
+    "גל"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "hair_styling"
+   ],
+   "also_ok": [
+    "body_wash",
+    "alco_gel"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "ג'ל רחצה",
+     "words": [
+      "רחצה"
+     ],
+     "expect": [
+      "body_wash"
+     ]
+    },
+    {
+     "phrase": "ג'ל חיטוי",
+     "words": [
+      "חיטוי",
+      "אלכוהול"
+     ],
+     "expect": [
+      "alco_gel"
+     ]
+    },
+    {
+     "phrase": "ג'ל גילוח",
+     "words": [
+      "גילוח"
+     ],
+     "expect": [
+      "shaving_foam"
+     ]
+    }
+   ],
+   "reason": "ג'ל לבד = ג'ל לשיער.",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_שמן",
+   "q": "שמן",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "hair_oil_serum"
+   ],
+   "also_ok": [
+    "body_lotion"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "שמן גוף",
+     "words": [
+      "גוף",
+      "עיסוי"
+     ],
+     "expect": [
+      "body_lotion"
+     ]
+    }
+   ],
+   "reason": "בפארם שמן = שמן לשיער / לגוף.",
+   "evidence": {
+    "discovered_stores_with_word": 8,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_סרום",
+   "q": "סרום",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "face_serum"
+   ],
+   "also_ok": [
+    "hair_oil_serum"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "סרום לשיער",
+     "words": [
+      "שיער"
+     ],
+     "expect": [
+      "hair_oil_serum"
+     ]
+    }
+   ],
+   "reason": "סרום פנים.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מברשת",
+   "q": "מברשת",
+   "aliases": [
+    "מברשות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "hair_brush"
+   ],
+   "also_ok": [
+    "toothbrush",
+    "makeup_brush"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "מברשת שיניים",
+     "words": [
+      "שיניים"
+     ],
+     "expect": [
+      "toothbrush"
+     ]
+    },
+    {
+     "phrase": "מברשת איפור",
+     "words": [
+      "איפור",
+      "סומק",
+      "פודרה"
+     ],
+     "expect": [
+      "makeup_brush"
+     ]
+    }
+   ],
+   "reason": "מברשת לבד = מברשת שיער.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_משחה",
+   "q": "משחה",
+   "aliases": [
+    "משחת שיניים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "toothpaste"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "משחת החתלה",
+     "words": [
+      "החתלה"
+     ],
+     "expect": [
+      "baby_care"
+     ]
+    }
+   ],
+   "reason": "משחה = משחת שיניים.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_בושם",
+   "q": "בושם",
+   "aliases": [
+    "בשמים",
+    "פרפיום"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "perfume"
+   ],
+   "also_ok": [
+    "body_mist"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בושם לאישה או לגבר — מגדר הוא סינון, לא סוג אחר.",
+   "evidence": {
+    "discovered_stores_with_word": 6,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_דאודורנט",
+   "q": "דאודורנט",
+   "aliases": [
+    "דאודורנטים"
+   ],
+   "kind": "general",
+   "expect": [
+    "deodorant"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מי_פה",
+   "q": "מי פה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "mouthwash"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_חוט_דנטלי",
+   "q": "חוט דנטלי",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "dental_floss"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_איפור",
+   "q": "איפור",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "foundation",
+    "mascara",
+    "lipstick"
+   ],
+   "also_ok": [
+    "eyeshadow",
+    "powder_blush",
+    "concealer",
+    "eyeliner"
+   ],
+   "forbid_lead": [
+    "makeup_remover",
+    "makeup_brush"
+   ],
+   "clarify": [
+    {
+     "phrase": "מסיר איפור",
+     "words": [
+      "מסיר",
+      "הסרת"
+     ],
+     "expect": [
+      "makeup_remover"
+     ]
+    },
+    {
+     "phrase": "מברשות איפור",
+     "words": [
+      "מברשת",
+      "מברשות",
+      "ספוגית"
+     ],
+     "expect": [
+      "makeup_brush"
+     ]
+    }
+   ],
+   "reason": "אין מוצר אחד: להציג לפי סוג, מייק אפ / מסקרה / שפתון קודם.",
+   "evidence": {
+    "discovered_stores_with_word": 12,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מייק_אפ",
+   "q": "מייק אפ",
+   "aliases": [
+    "מייקאפ",
+    "פאונדיישן"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "foundation"
+   ],
+   "also_ok": [
+    "concealer"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מסקרה",
+   "q": "מסקרה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "mascara"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_אודם",
+   "q": "אודם",
+   "aliases": [
+    "שפתון",
+    "ליפסטיק"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "lipstick"
+   ],
+   "also_ok": [
+    "lip_balm"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_אייליינר",
+   "q": "אייליינר",
+   "aliases": [
+    "עיפרון עיניים"
+   ],
+   "kind": "general",
+   "expect": [
+    "eyeliner"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_צלליות",
+   "q": "צלליות",
+   "aliases": [
+    "צללית"
+   ],
+   "kind": "general",
+   "expect": [
+    "eyeshadow"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_סומק",
+   "q": "סומק",
+   "aliases": [
+    "פודרה"
+   ],
+   "kind": "general",
+   "expect": [
+    "powder_blush"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קונסילר",
+   "q": "קונסילר",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "concealer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_פריימר",
+   "q": "פריימר",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "makeup_primer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_עיפרון",
+   "q": "עיפרון",
+   "aliases": [
+    "עפרון"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "eyeliner",
+    "eyebrow",
+    "lipstick"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "עיפרון גבות",
+     "words": [
+      "גבות"
+     ],
+     "expect": [
+      "eyebrow"
+     ]
+    },
+    {
+     "phrase": "עיפרון שפתיים",
+     "words": [
+      "שפתיים"
+     ],
+     "expect": [
+      "lipstick"
+     ]
+    }
+   ],
+   "reason": "בפארם עיפרון = עיפרון איפור.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_לק",
+   "q": "לק",
+   "aliases": [
+    "לקים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "nail_polish"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "nail_remover"
+   ],
+   "clarify": [
+    {
+     "phrase": "מסיר לק",
+     "words": [
+      "מסיר",
+      "אצטון"
+     ],
+     "expect": [
+      "nail_remover"
+     ]
+    }
+   ],
+   "reason": "לק לציפורניים; מסיר לק הוא מוצר אחר.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מסיר",
+   "q": "מסיר",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "makeup_remover",
+    "nail_remover"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "מסיר שיער",
+     "words": [
+      "שיער"
+     ],
+     "expect": [
+      "hair_removal"
+     ]
+    }
+   ],
+   "reason": "מסיר איפור / מסיר לק.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_ריסים",
+   "q": "ריסים",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "false_lashes"
+   ],
+   "also_ok": [
+    "mascara"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_שעווה",
+   "q": "שעווה",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "hair_removal"
+   ],
+   "also_ok": [
+    "hair_styling"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "שעווה לשיער",
+     "words": [
+      "עיצוב",
+      "ווקס"
+     ],
+     "expect": [
+      "hair_styling"
+     ]
+    }
+   ],
+   "reason": "שעווה = הסרת שיער.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_סכין_גילוח",
+   "q": "סכין גילוח",
+   "aliases": [
+    "סכיני גילוח",
+    "תער"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "razor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "shaving_foam"
+   ],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קצף_גילוח",
+   "q": "קצף גילוח",
+   "aliases": [
+    "קצף"
+   ],
+   "kind": "general",
+   "expect": [
+    "shaving_foam"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_גילוח",
+   "q": "גילוח",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "razor",
+    "shaving_foam"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם: סכינים וקצף. מכונת גילוח חשמלית שייכת לחשמל.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_תחבושות",
+   "q": "תחבושות",
+   "aliases": [
+    "תחבושת"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "pads"
+   ],
+   "also_ok": [
+    "first_aid"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "תחבושת אלסטית",
+     "words": [
+      "אלסטית",
+      "גזה",
+      "פצע"
+     ],
+     "expect": [
+      "first_aid"
+     ]
+    }
+   ],
+   "reason": "תחבושות = היגייניות; תחבושת לפצע עם מילה נוספת.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_טמפונים",
+   "q": "טמפונים",
+   "aliases": [
+    "טמפון"
+   ],
+   "kind": "general",
+   "expect": [
+    "tampons"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_חיתולים",
+   "q": "חיתולים",
+   "aliases": [
+    "חיתול",
+    "האגיס",
+    "פמפרס"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "diapers"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "baby_wipes"
+   ],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מגבונים",
+   "q": "מגבונים",
+   "aliases": [
+    "מטליות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "baby_wipes"
+   ],
+   "also_ok": [
+    "makeup_remover"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מטרנה",
+   "q": "מטרנה",
+   "aliases": [
+    "תמל",
+    "תמ\"ל",
+    "סימילאק",
+    "נוטרילון"
+   ],
+   "kind": "general",
+   "expect": [
+    "baby_formula"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_בקבוק",
+   "q": "בקבוק",
+   "aliases": [
+    "בקבוקים"
+   ],
+   "kind": "general",
+   "expect": [
+    "baby_feeding"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם בקבוק = בקבוק לתינוק.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מוצץ",
+   "q": "מוצץ",
+   "aliases": [
+    "מוצצים"
+   ],
+   "kind": "general",
+   "expect": [
+    "baby_feeding"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_תינוק",
+   "q": "תינוק",
+   "aliases": [
+    "תינוקות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "diapers",
+    "baby_wipes",
+    "baby_care"
+   ],
+   "also_ok": [
+    "baby_formula",
+    "baby_feeding"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "אין מוצר אחד: להציג לפי סוג.",
+   "evidence": {
+    "discovered_stores_with_word": 9,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_ויטמין",
+   "q": "ויטמין",
+   "aliases": [
+    "ויטמינים",
+    "תוסף",
+    "תוספי תזונה"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "vitamins"
+   ],
+   "also_ok": [
+    "omega_probiotic"
+   ],
+   "forbid_lead": [
+    "protein_supplement"
+   ],
+   "clarify": [
+    {
+     "phrase": "ויטמין d",
+     "words": [
+      "d",
+      "c",
+      "b12",
+      "ברזל",
+      "מגנזיום"
+     ],
+     "expect": [
+      "vitamins"
+     ]
+    }
+   ],
+   "reason": "ויטמינים ומינרלים; חלבון הוא תזונת ספורט.",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_אומגה_3",
+   "q": "אומגה 3",
+   "aliases": [
+    "אומגה"
+   ],
+   "kind": "general",
+   "expect": [
+    "omega_probiotic"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_פרוביוטיקה",
+   "q": "פרוביוטיקה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "omega_probiotic"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קולגן",
+   "q": "קולגן",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "omega_probiotic"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מגנזיום",
+   "q": "מגנזיום",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "vitamins"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_ברזל",
+   "q": "ברזל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "vitamins"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_חלבון",
+   "q": "חלבון",
+   "aliases": [
+    "אבקת חלבון",
+    "פרוטאין"
+   ],
+   "kind": "general",
+   "expect": [
+    "protein_supplement"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 4,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_אקמול",
+   "q": "אקמול",
+   "aliases": [
+    "משכך כאבים",
+    "נורופן",
+    "אדוויל"
+   ],
+   "kind": "general",
+   "expect": [
+    "painkiller"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_טיפות",
+   "q": "טיפות",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "eye_drops"
+   ],
+   "also_ok": [
+    "cold_allergy"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "טיפות אף",
+     "words": [
+      "אף"
+     ],
+     "expect": [
+      "cold_allergy"
+     ]
+    },
+    {
+     "phrase": "טיפות עיניים",
+     "words": [
+      "עיניים"
+     ],
+     "expect": [
+      "eye_drops"
+     ]
+    }
+   ],
+   "reason": "טיפות עיניים קודם.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_פלסטר",
+   "q": "פלסטר",
+   "aliases": [
+    "פלסטרים"
+   ],
+   "kind": "general",
+   "expect": [
+    "first_aid"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מדחום",
+   "q": "מדחום",
+   "aliases": [
+    "מד חום"
+   ],
+   "kind": "general",
+   "expect": [
+    "thermometer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מד_לחץ_דם",
+   "q": "מד לחץ דם",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "bp_monitor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_עדשות",
+   "q": "עדשות",
+   "aliases": [
+    "עדשות מגע"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "contact_lenses"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "lens_solution"
+   ],
+   "clarify": [
+    {
+     "phrase": "תמיסה לעדשות",
+     "words": [
+      "תמיסה",
+      "נוזל"
+     ],
+     "expect": [
+      "lens_solution"
+     ]
+    }
+   ],
+   "reason": "בפארם עדשות = עדשות מגע.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קונדומים",
+   "q": "קונדומים",
+   "aliases": [
+    "קונדום"
+   ],
+   "kind": "general",
+   "expect": [
+    "condoms"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קרם_הגנה",
+   "q": "קרם הגנה",
+   "aliases": [
+    "מקדם הגנה"
+   ],
+   "kind": "general",
+   "expect": [
+    "sunscreen"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קרם_לחות",
+   "q": "קרם לחות",
+   "aliases": [
+    "קרם פנים"
+   ],
+   "kind": "general",
+   "expect": [
+    "face_cream"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_קרם_ידיים",
+   "q": "קרם ידיים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "hand_cream"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_טונר",
+   "q": "טונר",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "face_cleanser"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם טונר = מי פנים.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מדרסים",
+   "q": "מדרסים",
+   "aliases": [
+    "מדרס"
+   ],
+   "kind": "general",
+   "expect": [
+    "insoles"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_הליכון",
+   "q": "הליכון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "mobility_aid"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בפארם הליכון = עזר הליכה.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מראה",
+   "q": "מראה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "beauty_mirror"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מוניטור",
+   "q": "מוניטור",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "baby_monitor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מסיר_שיער",
+   "q": "מסיר שיער",
+   "aliases": [
+    "הסרת שיער"
+   ],
+   "kind": "general",
+   "expect": [
+    "hair_removal"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מחליק",
+   "q": "מחליק",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "hair_straightening"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_משקפיים",
+   "q": "משקפיים",
+   "aliases": [
+    "משקפי קריאה"
+   ],
+   "kind": "general",
+   "expect": [
+    "reading_glasses"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_כפפות",
+   "q": "כפפות",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "disposable_gloves"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_עגלה",
+   "q": "עגלה",
+   "aliases": [
+    "עגלות",
+    "טיולון"
+   ],
+   "kind": "general",
+   "expect": [
+    "stroller"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_אלכוגל",
+   "q": "אלכוג'ל",
+   "aliases": [
+    "אלכוגל"
+   ],
+   "kind": "general",
+   "expect": [
+    "alco_gel"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_צמר_גפן",
+   "q": "צמר גפן",
+   "aliases": [
+    "מקלוני אוזניים"
+   ],
+   "kind": "general",
+   "expect": [
+    "cotton"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_בדיקת_הריון",
+   "q": "בדיקת הריון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "pregnancy_test"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 92
+   }
+  }
+ ],
+ "simple_names": {
+  "שמפו לשיער": "shampoo",
+  "shampoo": "shampoo",
+  "מרכך שיער": "conditioner",
+  "קונדישינר": "conditioner",
+  "conditioner": "conditioner",
+  "מסכה לשיער": "hair_mask",
+  "מסכת שיער": "hair_mask",
+  "צבע שיער": "hair_dye",
+  "צביעת שיער": "hair_dye",
+  "מוצרי עיצוב שיער": "hair_styling",
+  "גל לשיער": "hair_styling",
+  "ווקס לשיער": "hair_styling",
+  "ספריי לשיער": "hair_styling",
+  "מוס לשיער": "hair_styling",
+  "קרם תלתלים": "hair_styling",
+  "שמן וסרום לשיער": "hair_oil_serum",
+  "שמן לשיער": "hair_oil_serum",
+  "סרום לשיער": "hair_oil_serum",
+  "שמן מרוקאי": "hair_oil_serum",
+  "מברשת שיער": "hair_brush",
+  "מסרק": "hair_brush",
+  "קרם יום": "face_cream",
+  "קרם לילה": "face_cream",
+  "קרם אנטי אייגינג": "face_cream",
+  "סרום פנים": "face_serum",
+  "סרום ויטמין c": "face_serum",
+  "רטינול": "face_serum",
+  "תכשיר ניקוי פנים": "face_cleanser",
+  "סבון פנים": "face_cleanser",
+  "גל ניקוי פנים": "face_cleanser",
+  "מי פנים": "face_cleanser",
+  "טונר פנים": "face_cleanser",
+  "מים מיסלריים": "face_cleanser",
+  "קרם עיניים": "eye_cream",
+  "מסכת פנים": "face_mask",
+  "מסכה לפנים": "face_mask",
+  "מסכת בד": "face_mask",
+  "מסכת חימר": "face_mask",
+  "תכשיר הגנה מהשמש": "sunscreen",
+  "spf": "sunscreen",
+  "קרם גוף": "body_lotion",
+  "תחליב גוף": "body_lotion",
+  "חמאת גוף": "body_lotion",
+  "טיפוח כף הרגל": "foot_care",
+  "קרם רגליים": "foot_care",
+  "קרם לעקבים": "foot_care",
+  "שפתון לחות": "lip_balm",
+  "ליפ באלם": "lip_balm",
+  "שפתון הגנה": "lip_balm",
+  "סבון גוף": "body_wash",
+  "אל סבון": "body_wash",
+  "תחליב רחצה": "body_wash",
+  "גל רחצה": "body_wash",
+  "סבון רחצה": "body_wash",
+  "סבון ידיים": "hand_soap",
+  "סבון נוזלי": "hand_soap",
+  "סבון מוצק": "hand_soap",
+  "דאודורנט רול און": "deodorant",
+  "דאודורנט ספריי": "deodorant",
+  "אנטי פרספירנט": "deodorant",
+  "או דה פרפיום": "perfume",
+  "או דה טואלט": "perfume",
+  "edp": "perfume",
+  "edt": "perfume",
+  "אדפ": "perfume",
+  "אדט": "perfume",
+  "ספריי גוף": "body_mist",
+  "בודי מיסט": "body_mist",
+  "מי בושם": "body_mist",
+  "bb cream": "foundation",
+  "פודרה וסומק": "powder_blush",
+  "ברונזר": "powder_blush",
+  "היילייטר": "powder_blush",
+  "עפרון עיניים": "eyeliner",
+  "פלטת צלליות": "eyeshadow",
+  "מוצרי גבות": "eyebrow",
+  "עיפרון גבות": "eyebrow",
+  "גל גבות": "eyebrow",
+  "גלוס": "lipstick",
+  "עיפרון שפתיים": "lipstick",
+  "בסיס לאיפור": "makeup_primer",
+  "ספריי מקבע": "makeup_primer",
+  "מסיר איפור": "makeup_remover",
+  "מגבוני הסרת איפור": "makeup_remover",
+  "מברשות איפור": "makeup_brush",
+  "מברשת איפור": "makeup_brush",
+  "ספוגית איפור": "makeup_brush",
+  "ביוטי בלנדר": "makeup_brush",
+  "ריסים מלאכותיים": "false_lashes",
+  "לק גל": "nail_polish",
+  "לק לציפורניים": "nail_polish",
+  "מסיר לק": "nail_remover",
+  "אצטון": "nail_remover",
+  "כלי ציפורניים": "nail_tools",
+  "פצירה": "nail_tools",
+  "קוצץ ציפורניים": "nail_tools",
+  "פינצטה": "nail_tools",
+  "מברשת שיניים ידנית": "toothbrush",
+  "מברשת שיניים": "toothbrush",
+  "שטיפת פה": "mouthwash",
+  "קיסמים דנטליים": "dental_floss",
+  "מכשיר גילוח ידני": "razor",
+  "גל גילוח": "shaving_foam",
+  "אפטר שייב": "shaving_foam",
+  "קרם להסרת שיער": "hair_removal",
+  "רצועות שעווה": "hair_removal",
+  "תחבושות היגייניות": "pads",
+  "מגני תחתון": "pads",
+  "גביעונית": "tampons",
+  "חיתולי תחתונים": "diapers",
+  "מגבונים לחים": "baby_wipes",
+  "מגבונים לתינוק": "baby_wipes",
+  "תרכובת מזון לתינוקות": "baby_formula",
+  "בקבוקים ומוצצים": "baby_feeding",
+  "בקבוק לתינוק": "baby_feeding",
+  "פטמה לבקבוק": "baby_feeding",
+  "טיפוח תינוקות": "baby_care",
+  "קרם החתלה": "baby_care",
+  "שמפו לתינוק": "baby_care",
+  "אל סבון לתינוק": "baby_care",
+  "משחת החתלה": "baby_care",
+  "ויטמינים ומינרלים": "vitamins",
+  "מולטי ויטמין": "vitamins",
+  "ויטמין d": "vitamins",
+  "ויטמין c": "vitamins",
+  "אבץ": "vitamins",
+  "b12": "vitamins",
+  "אומגה 3 ופרוביוטיקה": "omega_probiotic",
+  "מלטונין": "omega_probiotic",
+  "קריאטין": "protein_supplement",
+  "גיינר": "protein_supplement",
+  "חטיף חלבון": "protein_supplement",
+  "משככי כאבים": "painkiller",
+  "אופטלגין": "painkiller",
+  "תרופות לשיעול צינון ואלרגיה": "cold_allergy",
+  "סירופ לשיעול": "cold_allergy",
+  "טיפות אף": "cold_allergy",
+  "תרסיס לאף": "cold_allergy",
+  "אנטי היסטמין": "cold_allergy",
+  "טיפות עיניים": "eye_drops",
+  "עזרה ראשונה": "first_aid",
+  "גזה": "first_aid",
+  "חומר חיטוי": "first_aid",
+  "פולידין": "first_aid",
+  "בדיקת ביוץ": "pregnancy_test",
+  "תמיסה לעדשות מגע": "lens_solution",
+  "תמיסה לעדשות": "lens_solution",
+  "חומר סיכה": "condoms",
+  "צמר גפן ומקלונים": "cotton",
+  "פדים להסרת איפור": "cotton",
+  "דוחה יתושים": "insect_repellent",
+  "תכשיר נגד יתושים": "insect_repellent",
+  "מראת איפור": "beauty_mirror",
+  "מראה מגדילה": "beauty_mirror",
+  "מראת כיס": "beauty_mirror",
+  "מוניטור לתינוק": "baby_monitor",
+  "אינטרקום לתינוק": "baby_monitor",
+  "מוניטור נשימה": "baby_monitor",
+  "החלקת שיער": "hair_straightening",
+  "קרם החלקה": "hair_straightening",
+  "קרטין": "hair_straightening",
+  "כפפות חד פעמיות": "disposable_gloves",
+  "כפפות ניטריל": "disposable_gloves",
+  "כפפות לטקס": "disposable_gloves",
+  "עגלת תינוק": "stroller",
+  "עגלת טיולון": "stroller",
+  "גל חיטוי לידיים": "alco_gel",
+  "עזרי הליכה": "mobility_aid",
+  "הליכון למבוגרים": "mobility_aid",
+  "רולטור": "mobility_aid",
+  "מקל הליכה": "mobility_aid",
+  "כיסא גלגלים": "mobility_aid"
+ }
+}

@@ -27,6 +27,7 @@ MIN_BRAND_PRODUCTS = 120
 MIN_LINE_PRODUCTS = 150
 MIN_TITLE_FREQ = 25                         # a name nobody writes in a title is not a query a shopper types
 LATIN_OK = {"laptop", "tv", "fridge", "freezer", "oven", "airfryer", "air fryer", "projector", "drone", "printer", "router", "tablet", "monitor", "keyboard", "mouse", "playstation", "smartwatch", "powerbank", "soundbar", "gopro"}
+SKIP_NAMES = {"מולטי", "מיקרו"}                          # a name that is also an ordinary word of other products
 SKIP_LINES = {"redmi", "the_frame"}                # a line that spans several product types
 THIN = 8                                   # fewer products than this: reported, not scored
 
@@ -157,7 +158,7 @@ def main(db_path):
         names, latin = [], 0
         cands = sorted({norm(n): n for n in [t["name_he"]] + list(t.get("names", []))}.items(), key=lambda kv: -grams[kv[0]])
         for k, n in cands:
-            if not k or k in taken or k in all_brand_names or len(k.split()) > 2 or grams[k] < MIN_TITLE_FREQ:
+            if not k or k in taken or k in SKIP_NAMES or k in all_brand_names or len(k.split()) > 2 or grams[k] < MIN_TITLE_FREQ:
                 continue
             if len(clf.names.get(k, [tid])) > 1 or clf.names.get(k, [tid])[0] != tid:
                 continue                           # the name belongs to another type, or to several

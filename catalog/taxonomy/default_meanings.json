@@ -91,22 +91,22 @@
    "reason": "תנור אפייה: 4,805 מוצרים ב-49 חנויות, חציון ₪2,789; תנור חימום: 585 ב-31, ₪260. מי שכותב 'תנור' בלי מילה נוספת מתכוון לתנור בישול.",
    "evidence": {
     "oven": {
-     "products": 4846,
+     "products": 4704,
      "stores": 50,
-     "median_price": 2776,
-     "accessories": 60
+     "median_price": 2730,
+     "accessories": 57
     },
     "range_cooker": {
-     "products": 1495,
-     "stores": 38,
-     "median_price": 3724,
+     "products": 1639,
+     "stores": 39,
+     "median_price": 3762,
      "accessories": 5
     },
     "space_heater": {
      "products": 619,
      "stores": 30,
      "median_price": 259,
-     "accessories": 15
+     "accessories": 11
     },
     "toaster_oven": {
      "products": 464,
@@ -118,19 +118,19 @@
      "products": 145,
      "stores": 32,
      "median_price": 1490,
-     "accessories": 16
+     "accessories": 10
     },
     "fan_heater": {
-     "products": 450,
+     "products": 451,
      "stores": 44,
      "median_price": 198,
-     "accessories": 3
+     "accessories": 2
     },
     "radiator": {
-     "products": 388,
-     "stores": 33,
-     "median_price": 347,
-     "accessories": 17
+     "products": 395,
+     "stores": 36,
+     "median_price": 349,
+     "accessories": 10
     }
    }
   },
@@ -192,7 +192,7 @@
    "reason": "מייבש כביסה 1,369 מוצרים ב-42 חנויות, ₪2,890; מייבש שיער 468, ₪308. מתלי ייבוש כלים אינם מכשיר חשמלי כלל.",
    "evidence": {
     "dryer": {
-     "products": 1368,
+     "products": 1367,
      "stores": 41,
      "median_price": 2890,
      "accessories": 38
@@ -263,10 +263,10 @@
    "reason": "בישראל 'פלטה' = פלטה חשמלית לשבת (363 מוצרים ב-37 חנויות). פלטות צבע ופלטות איפור אינן מוצר חשמל.",
    "evidence": {
     "shabbat_plate": {
-     "products": 313,
-     "stores": 35,
-     "median_price": 173,
-     "accessories": 61
+     "products": 285,
+     "stores": 34,
+     "median_price": 179,
+     "accessories": 51
     },
     "portable_cooktop": {
      "products": 302,
@@ -275,10 +275,10 @@
      "accessories": 3
     },
     "cooktop": {
-     "products": 4641,
+     "products": 4640,
      "stores": 51,
      "median_price": 1850,
-     "accessories": 16
+     "accessories": 14
     }
    }
   },
@@ -339,22 +339,22 @@
    "reason": "מחשב נייד 4,904 מוצרים ב-41 חנויות, נייח 2,591 ב-48: שניהם 'מחשב'. מחשבון הוא מוצר אחר.",
    "evidence": {
     "laptop": {
-     "products": 8083,
-     "stores": 49,
-     "median_price": 5909,
-     "accessories": 746
+     "products": 8322,
+     "stores": 50,
+     "median_price": 5889,
+     "accessories": 745
     },
     "desktop": {
-     "products": 3388,
-     "stores": 51,
-     "median_price": 6004,
-     "accessories": 595
+     "products": 3380,
+     "stores": 52,
+     "median_price": 5949,
+     "accessories": 348
     },
     "all_in_one": {
-     "products": 529,
+     "products": 586,
      "stores": 30,
-     "median_price": 4649,
-     "accessories": 14
+     "median_price": 4884,
+     "accessories": 11
     },
     "calculator": {
      "products": 106,
@@ -363,13 +363,13 @@
      "accessories": 0
     },
     "tablet": {
-     "products": 2146,
+     "products": 2154,
      "stores": 57,
      "median_price": 1999,
-     "accessories": 346
+     "accessories": 272
     },
     "laptop_bag": {
-     "products": 318,
+     "products": 334,
      "stores": 32,
      "median_price": 145,
      "accessories": 2
@@ -423,22 +423,22 @@
    "reason": "טלפון סלולרי 2,850 מוצרים, ₪1,830; טלפון קווי/אלחוטי לבית 414, ₪329. קונה שכותב 'טלפון' מתכוון לנייד.",
    "evidence": {
     "smartphone": {
-     "products": 4427,
-     "stores": 74,
+     "products": 4638,
+     "stores": 75,
      "median_price": 1999,
-     "accessories": 1535
+     "accessories": 770
     },
     "feature_phone": {
-     "products": 31,
+     "products": 30,
      "stores": 13,
-     "median_price": 330,
-     "accessories": 4
+     "median_price": 329,
+     "accessories": 1
     },
     "landline_phone": {
      "products": 404,
      "stores": 35,
      "median_price": 319,
-     "accessories": 16
+     "accessories": 15
     }
    }
   },
@@ -500,7 +500,7 @@
      "products": 2901,
      "stores": 30,
      "median_price": 2717,
-     "accessories": 140
+     "accessories": 105
     },
     "portable_ac": {
      "products": 185,
@@ -518,19 +518,19 @@
      "products": 267,
      "stores": 29,
      "median_price": 745,
-     "accessories": 10
+     "accessories": 8
     },
     "fan": {
-     "products": 1906,
+     "products": 1965,
      "stores": 72,
      "median_price": 249,
-     "accessories": 338
+     "accessories": 276
     },
     "remote_control": {
-     "products": 731,
-     "stores": 63,
+     "products": 788,
+     "stores": 65,
      "median_price": 180,
-     "accessories": 50
+     "accessories": 42
     }
    }
   },
@@ -592,37 +592,37 @@
      "products": 1650,
      "stores": 76,
      "median_price": 1290,
-     "accessories": 172
+     "accessories": 164
     },
     "robot_vacuum": {
      "products": 975,
      "stores": 50,
      "median_price": 2745,
-     "accessories": 128
+     "accessories": 126
     },
     "floor_washer": {
      "products": 758,
      "stores": 61,
      "median_price": 1799,
-     "accessories": 111
+     "accessories": 107
     },
     "pressure_washer": {
-     "products": 124,
+     "products": 125,
      "stores": 19,
-     "median_price": 819,
-     "accessories": 11
+     "median_price": 840,
+     "accessories": 10
     },
     "vacuum_sealer": {
-     "products": 44,
+     "products": 45,
      "stores": 6,
      "median_price": 599,
-     "accessories": 1
+     "accessories": 0
     },
     "steam_cleaner": {
-     "products": 110,
+     "products": 113,
      "stores": 25,
-     "median_price": 988,
-     "accessories": 7
+     "median_price": 990,
+     "accessories": 4
     }
    }
   },
@@ -693,10 +693,10 @@
    "reason": "מקרר ביתי 9,275 מוצרים ב-53 חנויות, ₪4,890; משרדי ₪770, ויטרינה/יין/רכב נישות.",
    "evidence": {
     "refrigerator": {
-     "products": 9394,
+     "products": 9388,
      "stores": 57,
-     "median_price": 4829,
-     "accessories": 284
+     "median_price": 4830,
+     "accessories": 281
     },
     "mini_fridge": {
      "products": 422,
@@ -717,10 +717,10 @@
      "accessories": 0
     },
     "car_fridge": {
-     "products": 125,
+     "products": 128,
      "stores": 18,
-     "median_price": 282,
-     "accessories": 13
+     "median_price": 289,
+     "accessories": 12
     }
    }
   },
@@ -767,22 +767,22 @@
    "reason": "'מקפיא' = מקפיא עומד נפרד (1,423) או שוכב (159); מקרר עם מקפיא הוא מוצר אחר.",
    "evidence": {
     "freezer": {
-     "products": 1375,
-     "stores": 45,
-     "median_price": 2410,
-     "accessories": 31
+     "products": 1283,
+     "stores": 44,
+     "median_price": 2419,
+     "accessories": 27
     },
     "chest_freezer": {
-     "products": 158,
-     "stores": 27,
-     "median_price": 1890,
+     "products": 248,
+     "stores": 28,
+     "median_price": 1990,
      "accessories": 1
     },
     "refrigerator": {
-     "products": 9394,
+     "products": 9388,
      "stores": 57,
-     "median_price": 4829,
-     "accessories": 284
+     "median_price": 4830,
+     "accessories": 281
     },
     "mini_fridge": {
      "products": 422,
@@ -836,34 +836,34 @@
    "reason": "מאוורר בית (עמוד/שולחני) 2,217 מוצרים, ₪219; מאווררי מחשב הם קירור למחשב.",
    "evidence": {
     "fan": {
-     "products": 1906,
+     "products": 1965,
      "stores": 72,
      "median_price": 249,
-     "accessories": 338
+     "accessories": 276
     },
     "ceiling_fan": {
      "products": 660,
      "stores": 27,
      "median_price": 899,
-     "accessories": 23
+     "accessories": 20
     },
     "pc_cooling": {
-     "products": 1101,
+     "products": 1103,
      "stores": 20,
      "median_price": 278,
-     "accessories": 530
+     "accessories": 527
     },
     "fan_heater": {
-     "products": 450,
+     "products": 451,
      "stores": 44,
      "median_price": 198,
-     "accessories": 3
+     "accessories": 2
     },
     "air_cooler": {
      "products": 267,
      "stores": 29,
      "median_price": 745,
-     "accessories": 10
+     "accessories": 8
     },
     "hair_dryer": {
      "products": 466,
@@ -959,70 +959,70 @@
    "reason": "מצלמה צילום 2,084 מוצרים, ₪2,450, אבטחה 1,252, ₪510 — שתי קריאות שוות; עדשות, חצובות ותיקי צילום אינם 'מצלמה'.",
    "evidence": {
     "camera": {
-     "products": 2338,
+     "products": 2373,
      "stores": 62,
-     "median_price": 2099,
-     "accessories": 1038
+     "median_price": 2000,
+     "accessories": 721
     },
     "security_camera": {
-     "products": 1108,
+     "products": 1125,
      "stores": 54,
-     "median_price": 600,
-     "accessories": 70
+     "median_price": 647,
+     "accessories": 36
     },
     "action_camera": {
-     "products": 447,
+     "products": 461,
      "stores": 37,
-     "median_price": 1219,
-     "accessories": 132
+     "median_price": 1200,
+     "accessories": 106
     },
     "instant_camera": {
-     "products": 127,
+     "products": 130,
      "stores": 13,
-     "median_price": 519,
-     "accessories": 40
+     "median_price": 512,
+     "accessories": 35
     },
     "dashcam": {
-     "products": 189,
+     "products": 191,
      "stores": 38,
      "median_price": 469,
-     "accessories": 9
+     "accessories": 6
     },
     "webcam": {
-     "products": 550,
+     "products": 553,
      "stores": 54,
      "median_price": 379,
-     "accessories": 12
+     "accessories": 9
     },
     "lens": {
-     "products": 1969,
+     "products": 1972,
      "stores": 27,
-     "median_price": 2779,
-     "accessories": 445
+     "median_price": 2778,
+     "accessories": 295
     },
     "tripod": {
-     "products": 459,
-     "stores": 26,
-     "median_price": 352,
-     "accessories": 171
+     "products": 514,
+     "stores": 35,
+     "median_price": 299,
+     "accessories": 170
     },
     "gimbal": {
-     "products": 200,
-     "stores": 22,
-     "median_price": 1584,
-     "accessories": 125
+     "products": 207,
+     "stores": 23,
+     "median_price": 1589,
+     "accessories": 115
     },
     "ring_light": {
-     "products": 307,
+     "products": 311,
      "stores": 22,
-     "median_price": 319,
-     "accessories": 16
+     "median_price": 329,
+     "accessories": 12
     },
     "drone": {
-     "products": 278,
+     "products": 288,
      "stores": 24,
-     "median_price": 3042,
-     "accessories": 42
+     "median_price": 3092,
+     "accessories": 29
     }
    }
   },
@@ -1081,16 +1081,16 @@
    "reason": "'מסך' = מסך מחשב (6,234 מוצרים ב-92 חנויות); מסך טלוויזיה כשכתוב טלוויזיה; מגני מסך ומסכי הקרנה לא.",
    "evidence": {
     "monitor": {
-     "products": 5922,
+     "products": 5894,
      "stores": 92,
-     "median_price": 1102,
-     "accessories": 1347
+     "median_price": 1099,
+     "accessories": 1101
     },
     "tv": {
-     "products": 7185,
+     "products": 7211,
      "stores": 87,
      "median_price": 3300,
-     "accessories": 518
+     "accessories": 468
     },
     "projector_screen": {
      "products": 272,
@@ -1099,21 +1099,21 @@
      "accessories": 0
     },
     "monitor_arm": {
-     "products": 147,
-     "stores": 30,
-     "median_price": 219,
-     "accessories": 3
+     "products": 321,
+     "stores": 41,
+     "median_price": 259,
+     "accessories": 5
     },
     "screen_protector": {
-     "products": 3641,
-     "stores": 42,
+     "products": 3972,
+     "stores": 49,
      "median_price": 79,
-     "accessories": 141
+     "accessories": 104
     },
     "tv_mount": {
-     "products": 119,
+     "products": 126,
      "stores": 19,
-     "median_price": 165,
+     "median_price": 169,
      "accessories": 1
     }
    }
@@ -1147,15 +1147,15 @@
    "reason": "עכבר מחשב 3,002 מוצרים ב-65 חנויות; משטח לעכבר הוא אביזר.",
    "evidence": {
     "mouse": {
-     "products": 2973,
+     "products": 2978,
      "stores": 64,
      "median_price": 179,
-     "accessories": 125
+     "accessories": 117
     },
     "mouse_pad": {
-     "products": 522,
+     "products": 536,
      "stores": 40,
-     "median_price": 100,
+     "median_price": 99,
      "accessories": 1
     }
    }
@@ -1223,34 +1223,34 @@
    "reason": "בלי מילה נוספת אין ברירת מחדל אחת: כרטיס מסך (890) וכרטיס זיכרון (820) שווים. להציג לפי סוג, הגדול קודם.",
    "evidence": {
     "gpu": {
-     "products": 889,
+     "products": 888,
      "stores": 18,
-     "median_price": 3913,
-     "accessories": 60
+     "median_price": 3910,
+     "accessories": 53
     },
     "memory_card": {
-     "products": 800,
+     "products": 794,
      "stores": 47,
-     "median_price": 213,
-     "accessories": 59
+     "median_price": 219,
+     "accessories": 50
     },
     "sim_card": {
-     "products": 87,
-     "stores": 12,
-     "median_price": 4330,
+     "products": 135,
+     "stores": 13,
+     "median_price": 3349,
      "accessories": 2
     },
     "gift_card": {
-     "products": 69,
-     "stores": 12,
-     "median_price": 155,
+     "products": 70,
+     "stores": 13,
+     "median_price": 158,
      "accessories": 4
     },
     "network_switch": {
      "products": 560,
      "stores": 47,
      "median_price": 126,
-     "accessories": 38
+     "accessories": 37
     }
    }
   },
@@ -1308,10 +1308,10 @@
    "reason": "כבל: 6,367 מוצרים ב-93 חנויות, חציון ₪69. כבל מאריך הוא קריאה שנייה רק עם 'מאריך'.",
    "evidence": {
     "cable": {
-     "products": 5755,
-     "stores": 89,
+     "products": 6165,
+     "stores": 91,
      "median_price": 69,
-     "accessories": 261
+     "accessories": 245
     },
     "extension_cord": {
      "products": 335,
@@ -1320,16 +1320,16 @@
      "accessories": 51
     },
     "phone_case": {
-     "products": 11852,
-     "stores": 69,
+     "products": 12972,
+     "stores": 80,
      "median_price": 98,
-     "accessories": 760
+     "accessories": 641
     },
     "charger": {
-     "products": 2905,
-     "stores": 78,
+     "products": 3076,
+     "stores": 80,
      "median_price": 149,
-     "accessories": 33
+     "accessories": 28
     }
    }
   },
@@ -1377,34 +1377,34 @@
    "reason": "מטען קיר/רכב לטלפון: 3,146 מוצרים ב-80 חנויות; מטען נייד הוא סוללת גיבוי.",
    "evidence": {
     "charger": {
-     "products": 2905,
-     "stores": 78,
+     "products": 3076,
+     "stores": 80,
      "median_price": 149,
-     "accessories": 33
+     "accessories": 28
     },
     "power_bank": {
-     "products": 816,
+     "products": 818,
      "stores": 60,
      "median_price": 199,
-     "accessories": 38
+     "accessories": 36
     },
     "cable": {
-     "products": 5755,
-     "stores": 89,
+     "products": 6165,
+     "stores": 91,
      "median_price": 69,
-     "accessories": 261
+     "accessories": 245
     },
     "batteries": {
-     "products": 916,
+     "products": 962,
      "stores": 53,
-     "median_price": 246,
-     "accessories": 1866
+     "median_price": 231,
+     "accessories": 1750
     },
     "power_station": {
-     "products": 282,
+     "products": 285,
      "stores": 24,
-     "median_price": 3543,
-     "accessories": 35
+     "median_price": 3655,
+     "accessories": 29
     }
    }
   },
@@ -1448,16 +1448,16 @@
    "reason": "סוללות AA/AAA/כפתור 881 מוצרים ב-52 חנויות. סוללות לנייד ולמצלמה הן חלקי חילוף (797 בקטלוג) ואינן מובילות.",
    "evidence": {
     "batteries": {
-     "products": 916,
+     "products": 962,
      "stores": 53,
-     "median_price": 246,
-     "accessories": 1866
+     "median_price": 231,
+     "accessories": 1750
     },
     "power_bank": {
-     "products": 816,
+     "products": 818,
      "stores": 60,
      "median_price": 199,
-     "accessories": 38
+     "accessories": 36
     }
    }
   },
@@ -1480,22 +1480,22 @@
    "reason": "מחולל/גנרטור = תחנת כוח ניידת (251 מוצרים, ₪3,490); מגבר חשמל קטן אינו מחולל.",
    "evidence": {
     "power_station": {
-     "products": 282,
+     "products": 285,
      "stores": 24,
-     "median_price": 3543,
-     "accessories": 35
+     "median_price": 3655,
+     "accessories": 29
     },
     "power_bank": {
-     "products": 816,
+     "products": 818,
      "stores": 60,
      "median_price": 199,
-     "accessories": 38
+     "accessories": 36
     },
     "ups": {
      "products": 300,
      "stores": 28,
      "median_price": 762,
-     "accessories": 39
+     "accessories": 26
     }
    }
   },
@@ -1524,16 +1524,16 @@
      "accessories": 37
     },
     "pc_cooling": {
-     "products": 1101,
+     "products": 1103,
      "stores": 20,
      "median_price": 278,
-     "accessories": 530
+     "accessories": 527
     },
     "air_conditioner": {
      "products": 2901,
      "stores": 30,
      "median_price": 2717,
-     "accessories": 140
+     "accessories": 105
     }
    }
   },
@@ -1567,28 +1567,28 @@
    "reason": "ספק כוח למחשב 1,368 מוצרים ב-36 חנויות.",
    "evidence": {
     "psu": {
-     "products": 1302,
+     "products": 1308,
      "stores": 34,
-     "median_price": 559,
-     "accessories": 95
+     "median_price": 558,
+     "accessories": 56
     },
     "ups": {
      "products": 300,
      "stores": 28,
      "median_price": 762,
-     "accessories": 39
+     "accessories": 26
     },
     "charger": {
-     "products": 2905,
-     "stores": 78,
+     "products": 3076,
+     "stores": 80,
      "median_price": 149,
-     "accessories": 33
+     "accessories": 28
     },
     "network_switch": {
      "products": 560,
      "stores": 47,
      "median_price": 126,
-     "accessories": 38
+     "accessories": 37
     }
    }
   },
@@ -1626,16 +1626,16 @@
    "reason": "בחנויות החשמל שעון = שעון חכם (931 מוצרים, ₪1,149); רצועות שעון הן אביזר. שעוני יד רגילים נמצאים באופנה.",
    "evidence": {
     "smartwatch": {
-     "products": 1247,
+     "products": 1241,
      "stores": 52,
-     "median_price": 1139,
-     "accessories": 167
+     "median_price": 1127,
+     "accessories": 152
     },
     "fitness_band": {
      "products": 132,
      "stores": 26,
      "median_price": 345,
-     "accessories": 11
+     "accessories": 4
     },
     "watch_band": {
      "products": 109,
@@ -1644,10 +1644,10 @@
      "accessories": 32
     },
     "radio": {
-     "products": 291,
+     "products": 293,
      "stores": 43,
-     "median_price": 199,
-     "accessories": 25
+     "median_price": 198,
+     "accessories": 5
     }
    }
   },
@@ -1737,16 +1737,16 @@
    "reason": "גריל חשמלי 255 מוצרים, ₪699, וגריל גז 358, ₪2,999 — שתי קריאות; מי שכותב 'גריל' לבד לא בדיוק בטוח.",
    "evidence": {
     "grill_electric": {
-     "products": 259,
-     "stores": 43,
+     "products": 265,
+     "stores": 44,
      "median_price": 699,
-     "accessories": 61
+     "accessories": 47
     },
     "gas_grill": {
-     "products": 370,
+     "products": 372,
      "stores": 18,
-     "median_price": 2920,
-     "accessories": 49
+     "median_price": 2895,
+     "accessories": 33
     },
     "sandwich_maker": {
      "products": 525,
@@ -1780,16 +1780,16 @@
    "reason": "מנגל = גריל גז/פחמים (358 מוצרים).",
    "evidence": {
     "gas_grill": {
-     "products": 370,
+     "products": 372,
      "stores": 18,
-     "median_price": 2920,
-     "accessories": 49
+     "median_price": 2895,
+     "accessories": 33
     },
     "grill_electric": {
-     "products": 259,
-     "stores": 43,
+     "products": 265,
+     "stores": 44,
      "median_price": 699,
-     "accessories": 61
+     "accessories": 47
     }
    }
   },
@@ -1895,10 +1895,10 @@
    "reason": "מיקסר עומד 961 מוצרים (₪1,690), ידני 180 (₪169) — שניהם 'מיקסר'; קערות וכלים אינם.",
    "evidence": {
     "mixer": {
-     "products": 1010,
+     "products": 1011,
      "stores": 58,
      "median_price": 1590,
-     "accessories": 128
+     "accessories": 123
     },
     "hand_mixer": {
      "products": 179,
@@ -1910,7 +1910,7 @@
      "products": 513,
      "stores": 47,
      "median_price": 599,
-     "accessories": 133
+     "accessories": 119
     },
     "chopper": {
      "products": 254,
@@ -1952,10 +1952,10 @@
    "reason": "בלנדר 593 (₪399) ובלנדר מוט 432 (₪299).",
    "evidence": {
     "blender": {
-     "products": 600,
+     "products": 601,
      "stores": 53,
      "median_price": 399,
-     "accessories": 38
+     "accessories": 37
     },
     "hand_blender": {
      "products": 437,
@@ -1973,7 +1973,7 @@
      "products": 513,
      "stores": 47,
      "median_price": 599,
-     "accessories": 133
+     "accessories": 119
     }
    }
   },
@@ -2015,16 +2015,16 @@
      "accessories": 4
     },
     "fan_heater": {
-     "products": 450,
+     "products": 451,
      "stores": 44,
      "median_price": 198,
-     "accessories": 3
+     "accessories": 2
     },
     "radiator": {
-     "products": 388,
-     "stores": 33,
-     "median_price": 347,
-     "accessories": 17
+     "products": 395,
+     "stores": 36,
+     "median_price": 349,
+     "accessories": 10
     }
    }
   },
@@ -2059,10 +2059,10 @@
    "reason": "מגהץ 921 מוצרים ב-45 חנויות; מחליק שיער אינו מגהץ.",
    "evidence": {
     "iron": {
-     "products": 920,
-     "stores": 46,
-     "median_price": 488,
-     "accessories": 40
+     "products": 926,
+     "stores": 47,
+     "median_price": 479,
+     "accessories": 35
     },
     "steam_station": {
      "products": 49,
@@ -2145,25 +2145,25 @@
      "products": 3963,
      "stores": 47,
      "median_price": 2280,
-     "accessories": 73
+     "accessories": 71
     },
     "coffee_machine": {
-     "products": 1396,
+     "products": 1398,
      "stores": 63,
      "median_price": 2498,
-     "accessories": 133
+     "accessories": 131
     },
     "shaver": {
      "products": 731,
      "stores": 41,
      "median_price": 409,
-     "accessories": 153
+     "accessories": 144
     },
     "hair_clipper": {
-     "products": 1077,
+     "products": 1081,
      "stores": 48,
      "median_price": 339,
-     "accessories": 174
+     "accessories": 157
     },
     "sewing_machine": {
      "products": 36,
@@ -2232,31 +2232,31 @@
      "products": 2318,
      "stores": 50,
      "median_price": 5800,
-     "accessories": 105
+     "accessories": 96
     },
     "alarm_sensor": {
-     "products": 419,
+     "products": 421,
      "stores": 29,
-     "median_price": 250,
-     "accessories": 26
+     "median_price": 252,
+     "accessories": 21
     },
     "security_camera": {
-     "products": 1108,
+     "products": 1125,
      "stores": 54,
-     "median_price": 600,
-     "accessories": 70
+     "median_price": 647,
+     "accessories": 36
     },
     "wifi_extender": {
-     "products": 595,
-     "stores": 46,
-     "median_price": 543,
-     "accessories": 35
+     "products": 612,
+     "stores": 47,
+     "median_price": 530,
+     "accessories": 18
     },
     "soundbar": {
-     "products": 581,
+     "products": 582,
      "stores": 63,
-     "median_price": 1535,
-     "accessories": 30
+     "median_price": 1522,
+     "accessories": 26
     }
    }
   },
@@ -2318,7 +2318,7 @@
      "products": 165,
      "stores": 30,
      "median_price": 549,
-     "accessories": 33
+     "accessories": 32
     },
     "coffee_grinder": {
      "products": 279,
@@ -2369,9 +2369,9 @@
      "accessories": 15
     },
     "citrus_juicer": {
-     "products": 119,
+     "products": 122,
      "stores": 25,
-     "median_price": 189,
+     "median_price": 193,
      "accessories": 4
     }
    }
@@ -2420,28 +2420,28 @@
    "reason": "מעבד מחשב 972 מוצרים, מעבד מזון 495 — שתי קריאות שוות.",
    "evidence": {
     "cpu": {
-     "products": 894,
+     "products": 895,
      "stores": 29,
-     "median_price": 1075,
-     "accessories": 120
+     "median_price": 1072,
+     "accessories": 119
     },
     "food_processor": {
      "products": 513,
      "stores": 47,
      "median_price": 599,
-     "accessories": 133
+     "accessories": 119
     },
     "motherboard": {
-     "products": 1666,
+     "products": 1668,
      "stores": 18,
-     "median_price": 789,
-     "accessories": 13
+     "median_price": 788,
+     "accessories": 8
     },
     "gpu": {
-     "products": 889,
+     "products": 888,
      "stores": 18,
-     "median_price": 3913,
-     "accessories": 60
+     "median_price": 3910,
+     "accessories": 53
     }
    }
   },
@@ -2528,13 +2528,13 @@
      "products": 1131,
      "stores": 57,
      "median_price": 4190,
-     "accessories": 125
+     "accessories": 122
     },
     "soundbar": {
-     "products": 581,
+     "products": 582,
      "stores": 63,
-     "median_price": 1535,
-     "accessories": 30
+     "median_price": 1522,
+     "accessories": 26
     },
     "projector_screen": {
      "products": 272,
@@ -2562,10 +2562,10 @@
    "reason": "סטרימר טלוויזיה 171 מוצרים.",
    "evidence": {
     "streamer": {
-     "products": 186,
+     "products": 187,
      "stores": 50,
      "median_price": 330,
-     "accessories": 10
+     "accessories": 8
     },
     "garment_steamer": {
      "products": 105,
@@ -2595,7 +2595,7 @@
      "products": 3660,
      "stores": 43,
      "median_price": 2790,
-     "accessories": 84
+     "accessories": 82
     }
    }
   },
@@ -2618,10 +2618,10 @@
    "reason": "כיריים גז/אינדוקציה 4,580 מוצרים ב-50 חנויות.",
    "evidence": {
     "cooktop": {
-     "products": 4641,
+     "products": 4640,
      "stores": 51,
      "median_price": 1850,
-     "accessories": 16
+     "accessories": 14
     },
     "portable_cooktop": {
      "products": 302,
@@ -2659,10 +2659,10 @@
      "accessories": 3
     },
     "cooktop": {
-     "products": 4641,
+     "products": 4640,
      "stores": 51,
      "median_price": 1850,
-     "accessories": 16
+     "accessories": 14
     }
    }
   },
@@ -2710,28 +2710,28 @@
    "reason": "מדפסת 1,372 מוצרים, ₪1,259; דיו וטונר (5,774, ₪159) הם חומרים.",
    "evidence": {
     "printer": {
-     "products": 1399,
+     "products": 1402,
      "stores": 36,
      "median_price": 1259,
-     "accessories": 324
+     "accessories": 298
     },
     "label_printer": {
-     "products": 148,
+     "products": 151,
      "stores": 17,
-     "median_price": 749,
-     "accessories": 13
+     "median_price": 775,
+     "accessories": 10
     },
     "ink_toner": {
-     "products": 5767,
-     "stores": 31,
+     "products": 5780,
+     "stores": 34,
      "median_price": 159,
-     "accessories": 149
+     "accessories": 138
     },
     "printer_3d": {
      "products": 109,
      "stores": 11,
      "median_price": 2499,
-     "accessories": 114
+     "accessories": 112
     },
     "scanner": {
      "products": 323,
@@ -2770,10 +2770,10 @@
    "reason": "אוזניות 6,372 מוצרים ב-88 חנויות; כריות וכיסויים אינם.",
    "evidence": {
     "headphones": {
-     "products": 6517,
+     "products": 6522,
      "stores": 90,
      "median_price": 285,
-     "accessories": 282
+     "accessories": 243
     },
     "gaming_headset": {
      "products": 1674,
@@ -2815,16 +2815,16 @@
    "reason": "רמקול 4,387 מוצרים ב-94 חנויות.",
    "evidence": {
     "speaker": {
-     "products": 4338,
+     "products": 4344,
      "stores": 92,
-     "median_price": 890,
-     "accessories": 352
+     "median_price": 889,
+     "accessories": 314
     },
     "party_speaker": {
-     "products": 554,
+     "products": 556,
      "stores": 64,
      "median_price": 744,
-     "accessories": 5
+     "accessories": 2
     },
     "smart_speaker": {
      "products": 48,
@@ -2833,10 +2833,10 @@
      "accessories": 0
     },
     "soundbar": {
-     "products": 581,
+     "products": 582,
      "stores": 63,
-     "median_price": 1535,
-     "accessories": 30
+     "median_price": 1522,
+     "accessories": 26
     }
    }
   },
@@ -2863,34 +2863,34 @@
    "reason": "טלוויזיה 7,018 מוצרים; מתקני תלייה (127) ושלטים הם אביזרים.",
    "evidence": {
     "tv": {
-     "products": 7185,
+     "products": 7211,
      "stores": 87,
      "median_price": 3300,
-     "accessories": 518
+     "accessories": 468
     },
     "tv_mount": {
-     "products": 119,
+     "products": 126,
      "stores": 19,
-     "median_price": 165,
+     "median_price": 169,
      "accessories": 1
     },
     "remote_control": {
-     "products": 731,
-     "stores": 63,
+     "products": 788,
+     "stores": 65,
      "median_price": 180,
-     "accessories": 50
+     "accessories": 42
     },
     "streamer": {
-     "products": 186,
+     "products": 187,
      "stores": 50,
      "median_price": 330,
-     "accessories": 10
+     "accessories": 8
     },
     "projector": {
      "products": 1131,
      "stores": 57,
      "median_price": 4190,
-     "accessories": 125
+     "accessories": 122
     }
    }
   },
@@ -2911,10 +2911,10 @@
    "reason": "בקטלוג 'כיסוי' = כיסוי לטלפון (12,195 מוצרים).",
    "evidence": {
     "phone_case": {
-     "products": 11852,
-     "stores": 69,
+     "products": 12972,
+     "stores": 80,
      "median_price": 98,
-     "accessories": 760
+     "accessories": 641
     }
    }
   },
@@ -2936,10 +2936,10 @@
    "reason": "שלט רחוק (958 מוצרים); מצביע מצגות הוא סוג אחר.",
    "evidence": {
     "remote_control": {
-     "products": 731,
-     "stores": 63,
+     "products": 788,
+     "stores": 65,
      "median_price": 180,
-     "accessories": 50
+     "accessories": 42
     },
     "presenter": {
      "products": 76,
@@ -2967,16 +2967,16 @@
    "reason": "בקר משחק 949 מוצרים.",
    "evidence": {
     "controller": {
-     "products": 871,
-     "stores": 56,
-     "median_price": 378,
-     "accessories": 63
+     "products": 955,
+     "stores": 58,
+     "median_price": 379,
+     "accessories": 54
     },
     "racing_wheel": {
-     "products": 303,
+     "products": 310,
      "stores": 28,
      "median_price": 1399,
-     "accessories": 90
+     "accessories": 83
     }
    }
   },
@@ -2994,10 +2994,10 @@
    "reason": "הגה מרוצים לקונסולה/מחשב (322).",
    "evidence": {
     "racing_wheel": {
-     "products": 303,
+     "products": 310,
      "stores": 28,
      "median_price": 1399,
-     "accessories": 90
+     "accessories": 83
     }
    }
   },
@@ -3017,10 +3017,10 @@
    "reason": "פנס חירום/ראש (535 מוצרים ב-45 חנויות).",
    "evidence": {
     "emergency_light": {
-     "products": 527,
-     "stores": 43,
+     "products": 534,
+     "stores": 44,
      "median_price": 179,
-     "accessories": 38
+     "accessories": 27
     }
    }
   },
@@ -3039,16 +3039,16 @@
    "reason": "בקטלוג 'מגן' = מגן מסך או מגן לטלפון.",
    "evidence": {
     "screen_protector": {
-     "products": 3641,
-     "stores": 42,
+     "products": 3972,
+     "stores": 49,
      "median_price": 79,
-     "accessories": 141
+     "accessories": 104
     },
     "phone_case": {
-     "products": 11852,
-     "stores": 69,
+     "products": 12972,
+     "stores": 80,
      "median_price": 98,
-     "accessories": 760
+     "accessories": 641
     }
    }
   },
@@ -3087,10 +3087,10 @@
    "reason": "עדשה למצלמה (1,894 מוצרים).",
    "evidence": {
     "lens": {
-     "products": 1969,
+     "products": 1972,
      "stores": 27,
-     "median_price": 2779,
-     "accessories": 445
+     "median_price": 2778,
+     "accessories": 295
     }
    }
   },
@@ -3113,16 +3113,16 @@
    "reason": "קונסולה (176) לפני בקרים ומשחקים.",
    "evidence": {
     "console": {
-     "products": 242,
-     "stores": 41,
-     "median_price": 2299,
-     "accessories": 57
+     "products": 280,
+     "stores": 42,
+     "median_price": 2249,
+     "accessories": 51
     },
     "controller": {
-     "products": 871,
-     "stores": 56,
-     "median_price": 378,
-     "accessories": 63
+     "products": 955,
+     "stores": 58,
+     "median_price": 379,
+     "accessories": 54
     },
     "video_game": {
      "products": 1216,
@@ -3148,10 +3148,10 @@
    "reason": "מקלדת 3,364 מוצרים.",
    "evidence": {
     "keyboard": {
-     "products": 3402,
+     "products": 3423,
      "stores": 64,
      "median_price": 319,
-     "accessories": 265
+     "accessories": 226
     }
    }
   },
@@ -3198,21 +3198,21 @@
    "reason": "כונן חיצוני 729, SSD 1,850 — שניהם 'כונן'.",
    "evidence": {
     "external_drive": {
-     "products": 665,
+     "products": 664,
      "stores": 37,
-     "median_price": 860,
-     "accessories": 20
+     "median_price": 861,
+     "accessories": 12
     },
     "ssd": {
-     "products": 1956,
-     "stores": 47,
-     "median_price": 1257,
-     "accessories": 217
+     "products": 1809,
+     "stores": 49,
+     "median_price": 987,
+     "accessories": 148
     },
     "usb_flash": {
-     "products": 561,
+     "products": 550,
      "stores": 35,
-     "median_price": 130,
+     "median_price": 129,
      "accessories": 11
     }
    }
@@ -3258,21 +3258,21 @@
    "reason": "זיכרון RAM 1,944, כרטיס זיכרון 820.",
    "evidence": {
     "ram": {
-     "products": 1808,
-     "stores": 31,
-     "median_price": 2244,
-     "accessories": 172
+     "products": 1192,
+     "stores": 19,
+     "median_price": 2347,
+     "accessories": 135
     },
     "memory_card": {
-     "products": 800,
+     "products": 794,
      "stores": 47,
-     "median_price": 213,
-     "accessories": 59
+     "median_price": 219,
+     "accessories": 50
     },
     "usb_flash": {
-     "products": 561,
+     "products": 550,
      "stores": 35,
-     "median_price": 130,
+     "median_price": 129,
      "accessories": 11
     }
    }
@@ -3295,16 +3295,16 @@
    "reason": "נתב/ראוטר 1,088 מוצרים.",
    "evidence": {
     "router": {
-     "products": 983,
+     "products": 984,
      "stores": 44,
      "median_price": 510,
      "accessories": 19
     },
     "wifi_extender": {
-     "products": 595,
-     "stores": 46,
-     "median_price": 543,
-     "accessories": 35
+     "products": 612,
+     "stores": 47,
+     "median_price": 530,
+     "accessories": 18
     }
    }
   },
@@ -3327,22 +3327,22 @@
    "reason": "טאבלט 1,356 מוצרים; כיסויים ועטים אביזרים.",
    "evidence": {
     "tablet": {
-     "products": 2146,
+     "products": 2154,
      "stores": 57,
      "median_price": 1999,
-     "accessories": 346
+     "accessories": 272
     },
     "stylus": {
-     "products": 93,
+     "products": 115,
      "stores": 29,
-     "median_price": 249,
+     "median_price": 169,
      "accessories": 105
     },
     "screen_protector": {
-     "products": 3641,
-     "stores": 42,
+     "products": 3972,
+     "stores": 49,
      "median_price": 79,
-     "accessories": 141
+     "accessories": 104
     }
    }
   },
@@ -3368,10 +3368,10 @@
      "products": 3963,
      "stores": 47,
      "median_price": 2280,
-     "accessories": 73
+     "accessories": 71
     },
     "dryer": {
-     "products": 1368,
+     "products": 1367,
      "stores": 41,
      "median_price": 2890,
      "accessories": 38
@@ -3383,10 +3383,52 @@
      "accessories": 11
     },
     "iron": {
-     "products": 920,
-     "stores": 46,
-     "median_price": 488,
-     "accessories": 40
+     "products": 926,
+     "stores": 47,
+     "median_price": 479,
+     "accessories": 35
+    }
+   }
+  },
+  {
+   "id": "w_סיר_טיגון",
+   "q": "סיר טיגון",
+   "aliases": [
+    "מכשיר טיגון"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "air_fryer",
+    "deep_fryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "סיר טיגון עמוק",
+     "words": [
+      "עמוק",
+      "שמן עמוק",
+      "ציפסר"
+     ],
+     "expect": [
+      "deep_fryer"
+     ]
+    }
+   ],
+   "reason": "סיר טיגון = ללא שמן (187 מוצרים, ₪599) או עמוק (164, ₪349); שניהם נכונים.",
+   "evidence": {
+    "air_fryer": {
+     "products": 204,
+     "stores": 41,
+     "median_price": 611,
+     "accessories": 7
+    },
+    "deep_fryer": {
+     "products": 152,
+     "stores": 28,
+     "median_price": 314,
+     "accessories": 2
     }
    }
   },
@@ -3424,15 +3466,15 @@
      "accessories": 0
     },
     "air_fryer": {
-     "products": 196,
+     "products": 204,
      "stores": 41,
-     "median_price": 599,
+     "median_price": 611,
      "accessories": 7
     },
     "deep_fryer": {
-     "products": 160,
-     "stores": 31,
-     "median_price": 329,
+     "products": 152,
+     "stores": 28,
+     "median_price": 314,
      "accessories": 2
     }
    }
@@ -3452,15 +3494,15 @@
    "reason": "מטגנת = סיר טיגון ללא שמן / עמוק.",
    "evidence": {
     "air_fryer": {
-     "products": 196,
+     "products": 204,
      "stores": 41,
-     "median_price": 599,
+     "median_price": 611,
      "accessories": 7
     },
     "deep_fryer": {
-     "products": 160,
-     "stores": 31,
-     "median_price": 329,
+     "products": 152,
+     "stores": 28,
+     "median_price": 314,
      "accessories": 2
     }
    }
@@ -3487,10 +3529,10 @@
      "accessories": 0
     },
     "refrigerator": {
-     "products": 9394,
+     "products": 9388,
      "stores": 57,
-     "median_price": 4829,
-     "accessories": 284
+     "median_price": 4830,
+     "accessories": 281
     }
    }
   },
@@ -3538,16 +3580,16 @@
    "reason": "רדיו נייד / שעון (305).",
    "evidence": {
     "radio": {
-     "products": 291,
+     "products": 293,
      "stores": 43,
-     "median_price": 199,
-     "accessories": 25
+     "median_price": 198,
+     "accessories": 5
     },
     "hifi": {
      "products": 2318,
      "stores": 50,
      "median_price": 5800,
-     "accessories": 105
+     "accessories": 96
     }
    }
   },
@@ -3576,7 +3618,7 @@
      "products": 619,
      "stores": 30,
      "median_price": 259,
-     "accessories": 15
+     "accessories": 11
     }
    }
   }
@@ -3594,19 +3636,19 @@
    "main_types": [
     {
      "type": "phone_case",
-     "products": 931
+     "products": 967
     },
     {
      "type": "smartphone",
-     "products": 840
+     "products": 846
     },
     {
      "type": "tablet",
      "products": 467
     },
     {
-     "type": "screen_protector",
-     "products": 366
+     "type": "laptop",
+     "products": 399
     }
    ]
   },
@@ -3622,19 +3664,19 @@
    "main_types": [
     {
      "type": "tv",
-     "products": 1826
+     "products": 1839
     },
     {
      "type": "smartphone",
-     "products": 1556
+     "products": 1711
+    },
+    {
+     "type": "phone_case",
+     "products": 1087
     },
     {
      "type": "refrigerator",
      "products": 1058
-    },
-    {
-     "type": "phone_case",
-     "products": 1054
     }
    ]
   },
@@ -3652,7 +3694,7 @@
    "main_types": [
     {
      "type": "smartphone",
-     "products": 663
+     "products": 682
     },
     {
      "type": "tv",
@@ -3660,11 +3702,11 @@
     },
     {
      "type": "screen_protector",
-     "products": 333
+     "products": 334
     },
     {
-     "type": "robot_vacuum",
-     "products": 191
+     "type": "phone_case",
+     "products": 192
     }
    ]
   },
@@ -3745,11 +3787,11 @@
     },
     {
      "type": "remote_control",
-     "products": 91
+     "products": 92
     },
     {
      "type": "console",
-     "products": 67
+     "products": 86
     }
    ]
   },
@@ -3765,11 +3807,11 @@
    "main_types": [
     {
      "type": "laptop",
-     "products": 3309
+     "products": 3367
     },
     {
      "type": "desktop",
-     "products": 706
+     "products": 701
     },
     {
      "type": "monitor",
@@ -3793,7 +3835,7 @@
    "main_types": [
     {
      "type": "laptop",
-     "products": 1630
+     "products": 1662
     },
     {
      "type": "motherboard",
@@ -3805,7 +3847,7 @@
     },
     {
      "type": "desktop",
-     "products": 267
+     "products": 265
     }
    ]
   },
@@ -3821,7 +3863,7 @@
    "main_types": [
     {
      "type": "ink_toner",
-     "products": 914
+     "products": 916
     },
     {
      "type": "lens",
@@ -3833,7 +3875,7 @@
     },
     {
      "type": "printer",
-     "products": 288
+     "products": 289
     }
    ]
   },
@@ -3849,19 +3891,19 @@
    "main_types": [
     {
      "type": "drone",
-     "products": 260
+     "products": 270
     },
     {
      "type": "gimbal",
-     "products": 129
+     "products": 134
     },
     {
      "type": "action_camera",
-     "products": 89
+     "products": 91
     },
     {
      "type": "microphone",
-     "products": 77
+     "products": 78
     }
    ]
   },
@@ -3992,11 +4034,11 @@
    "main_types": [
     {
      "type": "phone_case",
-     "products": 1692
+     "products": 1852
     },
     {
      "type": "smartphone",
-     "products": 96
+     "products": 99
     },
     {
      "type": "screen_protector",
@@ -4023,7 +4065,7 @@
    "main_types": [
     {
      "type": "tv",
-     "products": 1890
+     "products": 1902
     },
     {
      "type": "refrigerator",
@@ -4031,7 +4073,7 @@
     },
     {
      "type": "monitor",
-     "products": 500
+     "products": 488
     },
     {
      "type": "washing_machine",
@@ -4276,12 +4318,12 @@
    "stores": 6,
    "main_types": [
     {
-     "type": "kettle",
-     "products": 93
+     "type": "range_cooker",
+     "products": 102
     },
     {
-     "type": "range_cooker",
-     "products": 88
+     "type": "kettle",
+     "products": 93
     },
     {
      "type": "toaster",
@@ -4289,7 +4331,7 @@
     },
     {
      "type": "oven",
-     "products": 66
+     "products": 52
     }
    ]
   },
@@ -4397,7 +4439,7 @@
     },
     {
      "type": "oven",
-     "products": 230
+     "products": 228
     },
     {
      "type": "washing_machine",
@@ -4457,7 +4499,7 @@
     },
     {
      "type": "range_cooker",
-     "products": 40
+     "products": 43
     }
    ]
   },
@@ -4472,12 +4514,12 @@
    "stores": 9,
    "main_types": [
     {
-     "type": "oven",
-     "products": 434
-    },
-    {
      "type": "cooktop",
      "products": 430
+    },
+    {
+     "type": "oven",
+     "products": 420
     },
     {
      "type": "microwave",
@@ -4485,7 +4527,7 @@
     },
     {
      "type": "range_cooker",
-     "products": 155
+     "products": 169
     }
    ]
   },
@@ -4529,7 +4571,7 @@
    "main_types": [
     {
      "type": "range_cooker",
-     "products": 216
+     "products": 231
     },
     {
      "type": "cooktop",
@@ -4537,7 +4579,7 @@
     },
     {
      "type": "oven",
-     "products": 67
+     "products": 52
     },
     {
      "type": "range_hood",
@@ -4649,7 +4691,7 @@
     },
     {
      "type": "refrigerator",
-     "products": 137
+     "products": 134
     },
     {
      "type": "cooktop",
@@ -4701,7 +4743,7 @@
     },
     {
      "type": "freezer",
-     "products": 97
+     "products": 93
     },
     {
      "type": "dishwasher",
@@ -4709,7 +4751,7 @@
     },
     {
      "type": "chest_freezer",
-     "products": 38
+     "products": 42
     }
    ]
   },
@@ -4732,12 +4774,12 @@
      "products": 96
     },
     {
-     "type": "oven",
+     "type": "tv",
      "products": 78
     },
     {
-     "type": "tv",
-     "products": 78
+     "type": "dishwasher",
+     "products": 74
     }
    ]
   },
@@ -4847,7 +4889,7 @@
     },
     {
      "type": "range_cooker",
-     "products": 162
+     "products": 184
     },
     {
      "type": "cooktop",
@@ -4901,7 +4943,7 @@
    "main_types": [
     {
      "type": "mixer",
-     "products": 198
+     "products": 199
     },
     {
      "type": "food_processor",
@@ -4934,7 +4976,7 @@
     },
     {
      "type": "air_fryer",
-     "products": 85
+     "products": 93
     },
     {
      "type": "grill_electric",
@@ -5016,7 +5058,7 @@
    "main_types": [
     {
      "type": "hair_clipper",
-     "products": 258
+     "products": 259
     },
     {
      "type": "shaver",
@@ -5077,7 +5119,7 @@
     },
     {
      "type": "vacuum_sealer",
-     "products": 36
+     "products": 37
     },
     {
      "type": "refrigerator",
@@ -5601,6 +5643,28 @@
   "gift_card": [
    "כרטיס מתנה",
    "גיפט קארד"
+  ],
+  "citrus_juicer": [
+   "מסחטת רימונים",
+   "מסחטת רימונים והדרים"
+  ],
+  "ssd": [
+   "דיסק"
+  ],
+  "screen_protector": [
+   "מגן עדשת מצלמה",
+   "מגן עדשה",
+   "מגן מצלמה",
+   "מגן עדשות",
+   "מגן עדשות למצלמה"
+  ],
+  "washing_machine": [
+   "מכונה כביסה"
+  ],
+  "monitor_arm": [
+   "זרוע שולחנית למסך",
+   "זרוע שולחנית",
+   "זרוע למסך מחשב"
   ]
  },
  "simple_names": {
@@ -5633,7 +5697,7 @@
   "מיקרוגל": "microwave",
   "מיקרוגל דיגיטלי": "microwave",
   "מיקרוגל בנוי": "microwave",
-  "מיקרו": "microwave",
+  "מיקרוגל מכני": "microwave",
   "מגירת חימום": "warming_drawer",
   "בר מים": "water_bar",
   "מתקן מים": "water_bar",
@@ -5656,14 +5720,11 @@
   "טוסטר קופץ": "toaster",
   "air fryer": "air_fryer",
   "נינגה גריל": "air_fryer",
-  "סיר טיגון": "deep_fryer",
-  "מכשיר טיגון": "deep_fryer",
   "ציפסר": "deep_fryer",
   "מיקסר מקצועי": "mixer",
   "מיקסר משולב": "mixer",
   "מיקסר שף": "mixer",
   "מיקסר יד": "hand_mixer",
-  "מולטי": "food_processor",
   "קוצץ": "chopper",
   "קוצץ מזון": "chopper",
   "קוצץ ירקות": "chopper",

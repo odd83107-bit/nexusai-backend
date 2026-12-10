@@ -44,6 +44,11 @@ def rows() -> list[tuple]:
     add("ph1", "7290000000009", "קרם ידיים 75 מ\"ל", 20.0)                                  # bad check digit
     add("ph2", "7290000000009", "קרם ידיים לחות", 21.0)
     add("ph3", "m1", "מסכת פנים חימר", 30.0, specs="seller:external | ean:4006381333931")     # an outside seller's code
+    # toy stores write the barcode inside a longer sku (games vertical only)
+    add("toy1", "ISR-%s-A" % NUROFEN, "לגו סיטי תחנת משטרה", 199.0, vertical="games")
+    add("toy2", "uz_%s" % NUROFEN, "LEGO City Police Station 60316", 189.0, vertical="games")
+    add("ph8", "ISR-%s-A" % SHAMPOO, "קרם גוף וניל", 25.0)
+    add("ph9", "uz_%s" % SHAMPOO, "קרם גוף וניל 250", 26.0)
     # electronics: the model code decides, a barcode-like sku changes nothing
     add("el1", "4006381333948", "מקרר Samsung RT42CG6004S9 סמסונג", 3000.0, vertical="electronics")
     add("el2", "e2", "מקרר סמסונג RT42CG6004S9 כסוף", 3100.0, vertical="electronics")
@@ -88,6 +93,10 @@ def main(argv: list[str]) -> int:
         check("a UPC and the EAN with a leading zero are one item", g == [["ph1", "ph2"]], str(g))
         g = groups("קרם ידיים")
         check("a code with a wrong check digit groups nothing", sorted(g) == [["ph1"], ["ph2"]], str(g))
+        g = groups("לגו", "games")
+        check("games: a barcode inside a longer sku joins two toy stores", g == [["toy1", "toy2"]], str(g))
+        g = groups("קרם גוף")
+        check("elsewhere a barcode inside a longer sku is not read", sorted(g) == [["ph8"], ["ph9"]], str(g))
         g = groups("מקרר", "electronics")
         check("electronics: the model code still decides", g == [["el1", "el2"]], str(g))
     finally:

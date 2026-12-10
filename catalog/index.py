@@ -22,7 +22,7 @@ from array import array
 from bisect import bisect_left
 from urllib.parse import quote, unquote
 
-from . import affiliates, apparel, meaning, shipping, taxo
+from . import affiliates, apparel, meaning, routing, shipping, taxo
 
 # ---- What this file takes from apparel.py (fashion and sports). The one place that lists it: change both together. ----
 #   apparel.tokens(text) -> list[str]                    the words of a title or a query, as the fashion index stores them
@@ -462,6 +462,8 @@ ITEM_KEYS = {
     "games": ("barcode", "model"),           # toys, board games, books
     "furniture": ("barcode", "model"),
 }
+_BARCODE_INSIDE_SKU = frozenset(("games",))      # verticals whose stores write the barcode inside a longer sku (isratoys, uzitoys)
+_BARCODE_IN_SKU = re.compile("(?<!" + chr(92) + "d)(" + chr(92) + "d{13})(?!" + chr(92) + "d)")
 _DEFAULT_ITEM_KEYS = ("model", "barcode")       # a vertical not listed: as electronics, the careful way
 _BARCODE_FIELD = re.compile(r"""(?:\bean|gtin\d*|barcode|\bupc|ברקוד)["']?\s*[:=]\s*["']?(\d{8,14})(?!\d)""", re.IGNORECASE)
 # The same barcode under a title that says pack, set or refill is a store's own bundle: never one group with the single unit.
@@ -477,7 +479,7 @@ def _valid_barcode(digits: str) -> bool:
     return (10 - total % 10) % 10 == int(digits[-1])
 
 
-def _barcode(sku, specs, attrs, from_sku: bool = True) -> str | None:
+def _barcode(sku, specs, attrs, from_sku: bool = True, inside_sku: bool = False) -> str | None:
     """A product's barcode as 14 digits (a UPC and the EAN that only adds a leading zero are one item), or None.
     Read from a field that says so in `specs` / `attrs` ("ean:7290…", "gtin": "…"), else from a `sku` of 12–14
     digits. The check digit must hold. An outside seller on a marketplace may invent codes: those are not trusted."""
@@ -490,6 +492,10 @@ def _barcode(sku, specs, attrs, from_sku: bool = True) -> str | None:
                 return m.group(1).zfill(14)
     if from_sku and isinstance(sku, str) and 12 <= len(sku) <= 14 and _valid_barcode(sku):
         return sku.zfill(14)
+    if inside_sku and isinstance(sku, str):              # "ISR-7290012345678-A": exactly 13 digits set apart inside the sku
+        found = [m for m in _BARCODE_IN_SKU.findall(sku) if _valid_barcode(m)]
+        if len(found) == 1:
+            return found[0].zfill(14)
     return None
 
 
@@ -554,6 +560,7 @@ _CONDITION_WORDS = {"מחודש": "refurbished", "מחודשת": "refurbished", 
                     "מתוקן": "refurbished",            # Ivory's "מציאון … מתוקן": repaired and sold again
                     "מציאון": "surplus",               # Ivory's deals label (463 of its 479 also say "מוחדש", which wins)
                     "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus",
+                    "ועודפים": "surplus",              # Azuri's "מציאות ועודפים-…"; "מציאות" alone is also "מציאות מדומה"
                     "מהחזרה": "open_box", "מוחזר": "open_box"}
 _CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used", ("יד", "2"): "used", ("כמו", "חדש"): "used",
                     ("אריזה", "פתוחה"): "open_box", ("ללא", "אריזה"): "open_box", ("open", "box"): "open_box",
@@ -587,7 +594,12 @@ _URL_MARKS = tuple({quote(w).lower() for w in (*_CONDITION_WORDS, "תצוגה", 
                    | {"refurb", "renewed", "open-box", "compatible", "damaged"})
 
 
-def _condition_of(words: list[str], url: str | None, specs: str | None) -> str | None:
+def _surplus_category(category) -> bool:
+    """A store's deals shelf ("מציאון-תצוגות ועודפים"): what is filed there is not the ordinary new offer."""
+    return isinstance(category, str) and ("מציאון" in category or "עודפים" in category)
+
+
+def _condition_of(words: list[str], url: str | None, specs: str | None, category: str | None = None) -> str | None:
     """The condition as the title states it, else as the link's last part does ("…-תואם-hp-219a-w2190a/"), else, for a
     compatible consumable only, as the description does ("טונר תואם"). A title that says "מקורי" is the original."""
     state = _condition(words)
@@ -603,6 +615,8 @@ def _condition_of(words: list[str], url: str | None, specs: str | None) -> str |
         if any(w in _COMPATIBLE and i and said[i - 1] in _CONSUMABLES for i, w in enumerate(said)) \
                 and not _ORIGINAL.intersection(said):
             return "compatible"                          # "טונר תואם", never "תואם למדפסות" of an original
+    if _surplus_category(category):
+        return "surplus"
     return None
 
 
@@ -621,7 +635,7 @@ def _import_type(row: dict) -> str | None:
 
 
 def _row_condition(row: dict) -> str | None:
-    return _condition_of(_words(row["title"]), row.get("url"), row.get("specs"))
+    return _condition_of(_words(row["title"]), row.get("url"), row.get("specs"), row.get("category"))
 
 
 def _condition(words: list[str]) -> str | None:
@@ -905,7 +919,7 @@ class _Builder:
                 if value == value:
                     _add(per_unit, value, n)
         fee = shipping.delivery(store, row_price, title, (units.get("אינץ") or [None])[0])[0]
-        state = _condition_of(words, url, specs) if not seen.isdisjoint(_CONDITION_STARTS) or (
+        state = _condition_of(words, url, specs, category) if _surplus_category(category) or not seen.isdisjoint(_CONDITION_STARTS) or (
             url and any(m in url.lower() for m in _URL_MARKS)) or (specs and "תואם" in specs) else None
         if state:                                        # never one store's offer of the new model
             _add(words_p, _FACET + "k:", n)
@@ -916,7 +930,8 @@ class _Builder:
         try:
             # One store number in ten of 13 digits passes the check digit by chance (Shopify ids): a bare `sku` counts
             # as a barcode only where barcodes are the vertical's first key; a field that says "ean" counts everywhere.
-            barcode = _barcode(sku, specs, attrs, ITEM_KEYS.get(vertical, _DEFAULT_ITEM_KEYS)[0] == "barcode")
+            barcode = _barcode(sku, specs, attrs, ITEM_KEYS.get(vertical, _DEFAULT_ITEM_KEYS)[0] == "barcode",
+                               vertical in _BARCODE_INSIDE_SKU)
         except Exception:                                # noqa: BLE001 — an odd field is just no barcode
             barcode = None
         if barcode:
@@ -1645,6 +1660,42 @@ def _rows_in_all(ix: _Index, needs: list[list[tuple[array, int, int]]], vertical
     return found
 
 
+def _slips(a: str, b: str, most: int) -> int:
+    """How many single-letter slips (a letter added, dropped, changed, or two swapped) turn `a` into `b`; `most` + 1
+    when more than `most`."""
+    if abs(len(a) - len(b)) > most:
+        return most + 1
+    before, row = None, list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        now = [i]
+        for j, cb in enumerate(b, 1):
+            cost = min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (ca != cb))
+            if before is not None and i > 1 and j > 1 and ca == b[j - 2] and a[i - 2] == cb:
+                cost = min(cost, before[j - 2] + 1)
+            now.append(cost)
+        before, row = row, now
+    return min(row[-1], most + 1)
+
+
+def _strict_spelling_candidates(ix: _Index, word: str, aliases: dict) -> list[str]:
+    """Fashion (FASHION_ENGINE_SPEC.md §4): a word nobody stocks is not bent into a word somebody stocks. A repair
+    keeps the first letter and is one slip away for a word of up to five letters, two for a longer one; a colour or
+    gender word is accepted only one slip away."""
+    out = []
+    most = 1 if len(word) <= 5 else 2
+    for candidate in _spelling_candidates(ix, word, aliases):
+        if candidate[:1] != word[:1]:
+            continue
+        slips = _slips(word, candidate, most)
+        if slips > most or (slips > 1 and (candidate in _COLOUR_OF or candidate in _GENDER_WORDS)):
+            continue
+        out.append(candidate)
+    return out
+
+
+_GENDER_WORDS = frozenset("גברים נשים ילדים ילדות בנים בנות תינוקות גבר אישה נשי גברי לגברים לנשים לילדים men women kids boys girls".split())
+
+
 def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> list[str]:
     """Catalogue words close to one it has never seen ("כביסא" -> "כביסה"); empty when the word is known."""
     if word in ix.vocab or word in aliases or len(word) < 4 or any(c.isdigit() for c in word):
@@ -1815,6 +1866,66 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     return []
 
 
+def search_live(query: str, limit: int = 20, live=("electronics",), group_models: bool = False) -> dict:
+    """One answer for the site when more than one vertical is open (taxonomy/VERTICALS_SPEC.md, section 1):
+
+        {"vertical": the vertical that answers or None, "results": [...], "also_in": [{"vertical", "name_he"}, ...],
+         "not_stocked": a Hebrew name for "אין לנו כרגע …" or None}
+
+    The query's word decides the vertical ("אקמול" pharma, "לגו" games, "ספה" furniture, "קונסולה לכניסה" furniture);
+    a word of a vertical that is not open is answered by the next open one that knows it, or by nothing. When no
+    word decides, every open vertical is asked and the one with the most matches answers. Results of two verticals
+    are never mixed in one list: the others are named in `also_in` for a "גם ב: רהיטים" row."""
+    live = tuple(v for v in (live or ()) if isinstance(v, str))
+    out = {"vertical": None, "results": [], "also_in": [], "not_stocked": None}
+    if not live:
+        return out
+
+    def elsewhere(text: str):
+        known = set()
+        mean = meaning.resolve(meaning.synonyms(_parse(text)[0]))
+        if mean is not None:                             # a type, a line or a brand of the electronics dictionary
+            known.add("electronics")
+        wear = apparel.understand(text)
+        if wear.types or wear.brands:                    # "שמלה", "נייקי"
+            known.add("fashion")
+        return known
+    text = _price_limits(query)[0]
+    try:
+        way = routing.route(text, live, elsewhere)
+    except Exception:                                    # noqa: BLE001 — routing is advice; without it every vertical is asked
+        way = routing.Route()
+    if way.vertical is None and way.not_live and way.rule in (1, 3):
+        # The word belongs to a vertical that is not open ("שמלה" while only electronics is): nothing is shown, not
+        # the open catalogue's nearest-sounding products nor goods a store filed under the wrong vertical.
+        out["not_stocked"] = text.strip() or None
+        return out
+
+    def named(verticals) -> list[dict]:
+        return [{"vertical": v, "name_he": routing.NAMES_HE.get(v, v)} for v in verticals]
+    if way.vertical:
+        results = search(query, limit, way.vertical, group_models)
+        if results:
+            others = [v for v in way.also if v != way.vertical and search(query, 1, v)]
+            out.update(vertical=way.vertical, results=results, also_in=named(others))
+            return out
+    answers = {v: search(query, limit, v, group_models) for v in live if v != way.vertical}
+    found = [v for v in live if answers.get(v)]
+    if found:
+        best = max(found, key=lambda v: len(answers[v]))     # the first of the open verticals wins a tie
+        out.update(vertical=best, results=answers[best], also_in=named(v for v in found if v != best))
+        return out
+    name = None
+    for v in live:
+        name = known_type_not_stocked(query, v)
+        if name:
+            break
+    if not name and way.not_live:
+        name = routing.NAMES_HE.get(way.not_live[0])
+    out["not_stocked"] = name
+    return out
+
+
 def known_type_not_stocked(query: str, vertical: str | None = None) -> str | None:
     """The Hebrew name of the product type a query asks for, when the catalogue knows the type but has nothing to
     show for this query — so the page can say "אין לנו כרגע לוח אם" instead of an empty list. None otherwise."""
@@ -1824,9 +1935,18 @@ def known_type_not_stocked(query: str, vertical: str | None = None) -> str | Non
     if mean is not None and mean.name_he and not search(query, 1, vertical):
         return mean.name_he
     kind = taxo.type_of(text)
-    if not kind or search(query, 1, vertical):
+    if search(query, 1, vertical):
         return None
-    return taxo.TYPES[kind]["name_he"] or None
+    if kind and taxo.TYPES[kind]["name_he"]:
+        return taxo.TYPES[kind]["name_he"]
+    try:                                                 # a fashion type the product-type map does not list
+        names = getattr(apparel, "TYPE_NAMES_HE", {})
+        for t in apparel.understand(text).types:
+            if names.get(t):
+                return names[t]
+    except Exception:                                    # noqa: BLE001
+        pass
+    return text.strip() or None                          # unknown to every map: the page can still say "לא מצאנו <query>"
 
 
 def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
@@ -2008,6 +2128,10 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
     if not hits and words:
         for i, word in enumerate(words):                 # repair one word at a time, keep the first repair that finds products
             for candidate in _spelling_candidates(ix, word):
+                most = 1 if len(word) <= 5 else 2        # "גלימה" is not "גלריה": a short word is repaired by one slip only
+                same_sound = candidate[:1] + word[1:] if candidate[:1] in _SOUND_ALIKE.get(word[0], "") else word
+                if _slips(same_sound, candidate, most) > most:
+                    continue
                 trial = words[:i] + [candidate] + words[i + 1:]
                 found = _match(ix, trial, plain_numbers, measures, vertical, False, cap)
                 if found:
@@ -2022,6 +2146,10 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
 
 def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
     out = _present_rows(ix, hits, mains, limit, group_models, asked)
+    relaxed = getattr(hits, "relaxed", None)
+    if relaxed:                                          # "לא מצאנו 'קלאב', מציגים ריבוק"
+        for d in out:
+            d["relaxed"] = list(relaxed)
     missing = getattr(hits, "missing", None)
     if missing:                                          # "ps5": games and accessories are shown, but the console is not here
         for d in out:
@@ -2141,7 +2269,7 @@ def _find_apparel(ix: _Index, asked, vertical: str | None, reread=None):
     if not hits and asked.words:
         original = asked.words
         for i, word in enumerate(original):
-            for candidate in _spelling_candidates(ix, word, apparel._ALIAS_OF):
+            for candidate in _strict_spelling_candidates(ix, word, apparel._ALIAS_OF):
                 asked.words = original[:i] + [candidate] + original[i + 1:]
                 hits, main = _match_apparel(ix, asked, vertical)
                 if hits:
@@ -2150,6 +2278,23 @@ def _find_apparel(ix: _Index, asked, vertical: str | None, reread=None):
                 break
         if not hits:
             asked.words = original
+    # §3: still nothing: what the thing is for is left out ("גרבי כדורגל" -> גרביים), and the answer says so. Never
+    # the brand, never the type. Free words are NOT left out: tried on 2026-12-10, "פומה קאלי" then showed any Puma
+    # shoe as if it were the model (five brand + model queries failed for one gained).
+    dropped: list[str] = []
+    if not hits and not asked.words and len(asked.types) > 1:
+        uses = getattr(apparel, "_USE_TYPES", frozenset())
+        kept = [t for t in asked.types if t not in uses]
+        if kept and len(kept) < len(asked.types):
+            was = asked.types
+            asked.types = kept
+            hits, main = _match_apparel(ix, asked, vertical)
+            if hits:
+                dropped = [getattr(apparel, "TYPE_NAMES_HE", {}).get(t, t) for t in was if t in uses]
+            else:
+                asked.types = was
+    if hits and dropped:
+        hits.relaxed = dropped
     if not hits and asked.sizes and all(x.replace(".", "", 1).isdigit() for x in asked.sizes):
         asked.numbers, asked.sizes = asked.numbers + asked.sizes, []
         hits, main = _match_apparel(ix, asked, vertical)

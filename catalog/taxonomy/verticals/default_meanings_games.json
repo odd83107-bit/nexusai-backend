@@ -1,0 +1,1754 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "vertical": "games",
+ "name_he": "משחקים וצעצועים",
+ "about": "משמעות ברירת מחדל של מילה כללית בתוך הקטגוריה. אותו מבנה כמו default_meanings.json (entries); הסוגים מוגדרים כאן כי ל-types.json אין עדיין סוגים לקטגוריה הזו.",
+ "basis": "shopping knowledge + categories and sample titles of 52 discovered stores; no crawled catalogue yet",
+ "types": [
+  {
+   "id": "lego",
+   "name_he": "לגו",
+   "names": [
+    "לגו",
+    "סט לגו",
+    "lego",
+    "לגו טכניק",
+    "לגו דופלו"
+   ]
+  },
+  {
+   "id": "building_blocks",
+   "name_he": "קוביות והרכבה",
+   "names": [
+    "קוביות והרכבה",
+    "קוביות בנייה",
+    "משחק הרכבה",
+    "מגנטים להרכבה",
+    "פליימוביל",
+    "קליקס"
+   ]
+  },
+  {
+   "id": "magnetic_tiles",
+   "name_he": "אריחים מגנטיים",
+   "names": [
+    "אריחים מגנטיים",
+    "מגנה טיילס",
+    "משחק מגנטים"
+   ]
+  },
+  {
+   "id": "doll",
+   "name_he": "בובה",
+   "names": [
+    "בובה",
+    "בובות",
+    "ברבי",
+    "בובת תינוק",
+    "בובת אופנה",
+    "לול"
+   ]
+  },
+  {
+   "id": "doll_accessories",
+   "name_he": "אביזרי בובות",
+   "names": [
+    "אביזרי בובות",
+    "בית בובות",
+    "עגלת בובה",
+    "בגדים לבובה"
+   ]
+  },
+  {
+   "id": "plush",
+   "name_he": "בובת פרווה",
+   "names": [
+    "בובת פרווה",
+    "בובה רכה",
+    "דובי",
+    "בובת פלאש"
+   ]
+  },
+  {
+   "id": "action_figure",
+   "name_he": "דמויות פעולה",
+   "names": [
+    "דמויות פעולה",
+    "דמות",
+    "דמויות",
+    "גיבורי על",
+    "רובוטריקים"
+   ]
+  },
+  {
+   "id": "collectible",
+   "name_he": "פריטי אספנות",
+   "names": [
+    "פריטי אספנות",
+    "פאנקו",
+    "funko",
+    "בובת פופ",
+    "לאבובו"
+   ]
+  },
+  {
+   "id": "board_game",
+   "name_he": "משחק קופסה",
+   "names": [
+    "משחק קופסה",
+    "משחקי קופסה",
+    "משחק חברה",
+    "משחק לוח",
+    "מונופול",
+    "קטאן"
+   ]
+  },
+  {
+   "id": "classic_game",
+   "name_he": "שחמט, שש בש ורמיקוב",
+   "names": [
+    "שחמט, שש בש ורמיקוב",
+    "שחמט",
+    "שש בש",
+    "רמיקוב",
+    "דמקה",
+    "דומינו"
+   ]
+  },
+  {
+   "id": "card_game",
+   "name_he": "משחק קלפים",
+   "names": [
+    "משחק קלפים",
+    "טאקי",
+    "קלפי משחק",
+    "אונו",
+    "פוקר"
+   ]
+  },
+  {
+   "id": "trading_cards",
+   "name_he": "קלפי אספנות",
+   "names": [
+    "קלפי אספנות",
+    "קלפי פוקימון",
+    "פוקימון",
+    "קלפי כדורגל",
+    "מגיק"
+   ]
+  },
+  {
+   "id": "puzzle",
+   "name_he": "פאזל",
+   "names": [
+    "פאזל",
+    "פאזלים",
+    "פאזל 1000 חלקים",
+    "פאזל רצפה"
+   ]
+  },
+  {
+   "id": "brain_teaser",
+   "name_he": "משחקי חשיבה",
+   "names": [
+    "משחקי חשיבה",
+    "קוביה הונגרית",
+    "קוביית רוביק",
+    "משחק חשיבה"
+   ]
+  },
+  {
+   "id": "toy_car",
+   "name_he": "מכוניות צעצוע",
+   "names": [
+    "מכוניות צעצוע",
+    "מכונית צעצוע",
+    "הוט ווילס",
+    "מסלול מכוניות",
+    "משאית צעצוע",
+    "טרקטור צעצוע"
+   ]
+  },
+  {
+   "id": "rc_vehicle",
+   "name_he": "רכב על שלט",
+   "names": [
+    "רכב על שלט",
+    "מכונית על שלט",
+    "רכב שלט רחוק",
+    "מסוק על שלט"
+   ]
+  },
+  {
+   "id": "toy_train",
+   "name_he": "רכבת צעצוע",
+   "names": [
+    "רכבת צעצוע",
+    "מסלול רכבת",
+    "רכבת חשמלית"
+   ]
+  },
+  {
+   "id": "ride_on",
+   "name_he": "בימבה ורכב ממונע לילדים",
+   "names": [
+    "בימבה ורכב ממונע לילדים",
+    "בימבה",
+    "ממונע לילדים",
+    "טרקטור לילדים",
+    "ג'יפ ממונע"
+   ]
+  },
+  {
+   "id": "balance_bike",
+   "name_he": "אופני איזון ותלת אופן",
+   "names": [
+    "אופני איזון ותלת אופן",
+    "אופני איזון",
+    "תלת אופן"
+   ]
+  },
+  {
+   "id": "kick_scooter",
+   "name_he": "קורקינט לילדים",
+   "names": [
+    "קורקינט לילדים",
+    "קורקינט 3 גלגלים",
+    "סקייטבורד",
+    "רולרבליידס"
+   ]
+  },
+  {
+   "id": "outdoor_play",
+   "name_he": "מתקני חצר",
+   "names": [
+    "מתקני חצר",
+    "מגלשה",
+    "נדנדה לילדים",
+    "בית משחק",
+    "ארגז חול",
+    "טרמפולינה לילדים"
+   ]
+  },
+  {
+   "id": "pool_inflatable",
+   "name_he": "בריכות ומתנפחים",
+   "names": [
+    "בריכות ומתנפחים",
+    "בריכה מתנפחת",
+    "בריכה",
+    "מצוף",
+    "גלגל ים"
+   ]
+  },
+  {
+   "id": "water_toy",
+   "name_he": "צעצועי מים",
+   "names": [
+    "צעצועי מים",
+    "אקדח מים",
+    "רובה מים",
+    "בלוני מים"
+   ]
+  },
+  {
+   "id": "blaster",
+   "name_he": "רובי צעצוע",
+   "names": [
+    "רובי צעצוע",
+    "נרף",
+    "רובה נרף",
+    "אקדח צעצוע"
+   ]
+  },
+  {
+   "id": "ball_toy",
+   "name_he": "כדורי משחק",
+   "names": [
+    "כדורי משחק",
+    "כדור ים",
+    "כדורי בריכה",
+    "כדור קופץ"
+   ]
+  },
+  {
+   "id": "pretend_play",
+   "name_he": "משחקי דמיון",
+   "names": [
+    "משחקי דמיון",
+    "מטבח צעצוע",
+    "מטבח לילדים",
+    "ערכת רופא",
+    "כלי עבודה צעצוע",
+    "קופה רושמת"
+   ]
+  },
+  {
+   "id": "costume",
+   "name_he": "תחפושות",
+   "names": [
+    "תחפושות",
+    "תחפושת",
+    "אביזרי תחפושת",
+    "פאה"
+   ]
+  },
+  {
+   "id": "baby_toy",
+   "name_he": "צעצועי תינוקות",
+   "names": [
+    "צעצועי תינוקות",
+    "רעשן",
+    "מובייל",
+    "משטח פעילות",
+    "אוניברסיטה",
+    "נשכן"
+   ]
+  },
+  {
+   "id": "educational",
+   "name_he": "משחקי התפתחות ולמידה",
+   "names": [
+    "משחקי התפתחות ולמידה",
+    "משחק התפתחות",
+    "משחק למידה",
+    "מונטסורי",
+    "משחק חינוכי"
+   ]
+  },
+  {
+   "id": "science_kit",
+   "name_he": "ערכות מדע",
+   "names": [
+    "ערכות מדע",
+    "ערכת מדע",
+    "מיקרוסקופ לילדים",
+    "ערכת ניסויים"
+   ]
+  },
+  {
+   "id": "art_craft",
+   "name_he": "יצירה",
+   "names": [
+    "יצירה",
+    "ערכת יצירה",
+    "חרוזים",
+    "צבעי גואש",
+    "טושים",
+    "צבעי פנדה",
+    "מדבקות"
+   ]
+  },
+  {
+   "id": "dough_slime",
+   "name_he": "פלסטלינה וסליים",
+   "names": [
+    "פלסטלינה וסליים",
+    "פלסטלינה",
+    "פליידו",
+    "סליים",
+    "חול קינטי"
+   ]
+  },
+  {
+   "id": "coloring_book",
+   "name_he": "חוברות צביעה ופעילות",
+   "names": [
+    "חוברות צביעה ופעילות",
+    "חוברת צביעה",
+    "חוברת מדבקות",
+    "חוברת פעילות"
+   ]
+  },
+  {
+   "id": "musical_toy",
+   "name_he": "כלי נגינה לילדים",
+   "names": [
+    "כלי נגינה לילדים",
+    "פסנתר צעצוע",
+    "גיטרה צעצוע",
+    "תוף צעצוע",
+    "קסילופון"
+   ]
+  },
+  {
+   "id": "toy_robot",
+   "name_he": "רובוט צעצוע",
+   "names": [
+    "רובוט צעצוע",
+    "רובוט לילדים"
+   ]
+  },
+  {
+   "id": "toy_animals",
+   "name_he": "חיות ודינוזאורים",
+   "names": [
+    "חיות ודינוזאורים",
+    "דינוזאור",
+    "דינוזאורים",
+    "חיות צעצוע"
+   ]
+  },
+  {
+   "id": "kite_bubbles",
+   "name_he": "עפיפונים ובועות סבון",
+   "names": [
+    "עפיפונים ובועות סבון",
+    "עפיפון",
+    "בועות סבון",
+    "יויו",
+    "ספינר"
+   ]
+  },
+  {
+   "id": "table_game",
+   "name_he": "משחקי שולחן",
+   "names": [
+    "משחקי שולחן",
+    "שולחן כדורגל",
+    "שולחן הוקי אוויר",
+    "שולחן פינג פונג לילדים"
+   ]
+  },
+  {
+   "id": "play_tent",
+   "name_he": "אוהל משחק",
+   "names": [
+    "אוהל משחק",
+    "אוהל לילדים",
+    "מנהרה"
+   ]
+  },
+  {
+   "id": "party",
+   "name_he": "מסיבה ובלונים",
+   "names": [
+    "מסיבה ובלונים",
+    "בלונים",
+    "הפתעות ליום הולדת",
+    "פיניאטה"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "w_משחק",
+   "q": "משחק",
+   "aliases": [
+    "משחקים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "board_game"
+   ],
+   "also_ok": [
+    "card_game",
+    "educational",
+    "brain_teaser"
+   ],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "משחק קלפים",
+     "words": [
+      "קלפים"
+     ],
+     "expect": [
+      "card_game"
+     ]
+    },
+    {
+     "phrase": "משחק חשיבה",
+     "words": [
+      "חשיבה"
+     ],
+     "expect": [
+      "brain_teaser"
+     ]
+    },
+    {
+     "phrase": "משחק התפתחות",
+     "words": [
+      "התפתחות",
+      "למידה",
+      "חינוכי"
+     ],
+     "expect": [
+      "educational"
+     ]
+    }
+   ],
+   "reason": "בחנות צעצועים 'משחק' = משחק קופסה. משחק לקונסולה שייך לחשמל (ראו vertical_words).",
+   "evidence": {
+    "discovered_stores_with_word": 19,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_צעצוע",
+   "q": "צעצוע",
+   "aliases": [
+    "צעצועים"
+   ],
+   "kind": "no_default",
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "אין משמעות אחת — להציג לפי סוג, הגדול קודם.",
+   "evidence": {
+    "discovered_stores_with_word": 19,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בובה",
+   "q": "בובה",
+   "aliases": [
+    "בובות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "doll"
+   ],
+   "also_ok": [
+    "plush"
+   ],
+   "forbid_lead": [
+    "collectible",
+    "doll_accessories"
+   ],
+   "clarify": [
+    {
+     "phrase": "בובת פרווה",
+     "words": [
+      "פרווה",
+      "רכה",
+      "דובי"
+     ],
+     "expect": [
+      "plush"
+     ]
+    },
+    {
+     "phrase": "בובת פופ",
+     "words": [
+      "פופ",
+      "פאנקו",
+      "funko",
+      "לאבובו"
+     ],
+     "expect": [
+      "collectible"
+     ]
+    },
+    {
+     "phrase": "בית בובות",
+     "words": [
+      "בית",
+      "עגלה",
+      "בגדים"
+     ],
+     "expect": [
+      "doll_accessories"
+     ]
+    }
+   ],
+   "reason": "בובה = בובת משחק (ברבי, בובת תינוק); פאנקו ולאבובו הם אספנות.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_ברבי",
+   "q": "ברבי",
+   "aliases": [
+    "barbie"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "doll"
+   ],
+   "also_ok": [
+    "doll_accessories"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_דובי",
+   "q": "דובי",
+   "aliases": [
+    "בובה רכה",
+    "בובת פרווה"
+   ],
+   "kind": "general",
+   "expect": [
+    "plush"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_לגו",
+   "q": "לגו",
+   "aliases": [
+    "lego"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "lego"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "building_blocks"
+   ],
+   "clarify": [],
+   "reason": "לגו = סטים של לגו; קוביות תואמות אינן לגו.",
+   "evidence": {
+    "discovered_stores_with_word": 5,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_קוביות",
+   "q": "קוביות",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "building_blocks"
+   ],
+   "also_ok": [
+    "lego",
+    "magnetic_tiles"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "קוביות בנייה.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_קוביה",
+   "q": "קוביה",
+   "aliases": [
+    "קוביה הונגרית"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "brain_teaser"
+   ],
+   "also_ok": [
+    "building_blocks"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "קוביה = קוביה הונגרית.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מגנטים",
+   "q": "מגנטים",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "magnetic_tiles"
+   ],
+   "also_ok": [
+    "building_blocks"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_פאזל",
+   "q": "פאזל",
+   "aliases": [
+    "פאזלים",
+    "פזל"
+   ],
+   "kind": "general",
+   "expect": [
+    "puzzle"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 8,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_קלפים",
+   "q": "קלפים",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "card_game",
+    "trading_cards"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [
+    {
+     "phrase": "קלפי פוקימון",
+     "words": [
+      "פוקימון",
+      "אספנות",
+      "כדורגל",
+      "מגיק"
+     ],
+     "expect": [
+      "trading_cards"
+     ]
+    }
+   ],
+   "reason": "קלפי משחק וקלפי אספנות — שתי קריאות.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_פוקימון",
+   "q": "פוקימון",
+   "aliases": [
+    "pokemon"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "trading_cards"
+   ],
+   "also_ok": [
+    "plush",
+    "action_figure"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 9,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_טאקי",
+   "q": "טאקי",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "card_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מונופול",
+   "q": "מונופול",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "board_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_שחמט",
+   "q": "שחמט",
+   "aliases": [
+    "שח"
+   ],
+   "kind": "general",
+   "expect": [
+    "classic_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_שש_בש",
+   "q": "שש בש",
+   "aliases": [
+    "ששבש"
+   ],
+   "kind": "general",
+   "expect": [
+    "classic_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רמיקוב",
+   "q": "רמיקוב",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "classic_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מכונית",
+   "q": "מכונית",
+   "aliases": [
+    "מכוניות",
+    "אוטו"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "toy_car"
+   ],
+   "also_ok": [
+    "rc_vehicle"
+   ],
+   "forbid_lead": [
+    "ride_on"
+   ],
+   "clarify": [
+    {
+     "phrase": "מכונית על שלט",
+     "words": [
+      "שלט"
+     ],
+     "expect": [
+      "rc_vehicle"
+     ]
+    },
+    {
+     "phrase": "מכונית ממונעת",
+     "words": [
+      "ממונעת",
+      "ממונע",
+      "חשמלית"
+     ],
+     "expect": [
+      "ride_on"
+     ]
+    }
+   ],
+   "reason": "מכונית צעצוע; על שלט או ממונעת רק עם המילה.",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רכב_על_שלט",
+   "q": "רכב על שלט",
+   "aliases": [
+    "מכונית על שלט"
+   ],
+   "kind": "general",
+   "expect": [
+    "rc_vehicle"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רכבת",
+   "q": "רכבת",
+   "aliases": [
+    "רכבות"
+   ],
+   "kind": "general",
+   "expect": [
+    "toy_train"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בימבה",
+   "q": "בימבה",
+   "aliases": [
+    "בימבות"
+   ],
+   "kind": "general",
+   "expect": [
+    "ride_on"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_טרקטור",
+   "q": "טרקטור",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "ride_on",
+    "toy_car"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_אופניים",
+   "q": "אופניים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "balance_bike"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בחנות צעצועים: אופני איזון / תלת אופן. אופניים רגילים שייכים לספורט.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_קורקינט",
+   "q": "קורקינט",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "kick_scooter"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מגלשה",
+   "q": "מגלשה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "outdoor_play"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_נדנדה",
+   "q": "נדנדה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "outdoor_play"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_טרמפולינה",
+   "q": "טרמפולינה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "outdoor_play"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בריכה",
+   "q": "בריכה",
+   "aliases": [
+    "בריכות"
+   ],
+   "kind": "general",
+   "expect": [
+    "pool_inflatable"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_אקדח_מים",
+   "q": "אקדח מים",
+   "aliases": [
+    "רובה מים"
+   ],
+   "kind": "general",
+   "expect": [
+    "water_toy"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רובה",
+   "q": "רובה",
+   "aliases": [
+    "אקדח",
+    "נרף"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "blaster"
+   ],
+   "also_ok": [
+    "water_toy"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_כדור",
+   "q": "כדור",
+   "aliases": [
+    "כדורים"
+   ],
+   "kind": "general",
+   "expect": [
+    "ball_toy"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מטבח",
+   "q": "מטבח",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "pretend_play"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בית_בובות",
+   "q": "בית בובות",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "doll_accessories"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_עגלה",
+   "q": "עגלה",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "doll_accessories"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בחנות צעצועים עגלה = עגלת בובה.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_תחפושת",
+   "q": "תחפושת",
+   "aliases": [
+    "תחפושות"
+   ],
+   "kind": "general",
+   "expect": [
+    "costume"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_דמות",
+   "q": "דמות",
+   "aliases": [
+    "דמויות"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "action_figure"
+   ],
+   "also_ok": [
+    "collectible"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_פאנקו",
+   "q": "פאנקו",
+   "aliases": [
+    "funko",
+    "פופ"
+   ],
+   "kind": "general",
+   "expect": [
+    "collectible"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רובוט",
+   "q": "רובוט",
+   "aliases": [
+    "רובוטים"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "toy_robot"
+   ],
+   "also_ok": [
+    "action_figure"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_דינוזאור",
+   "q": "דינוזאור",
+   "aliases": [
+    "דינוזאורים",
+    "חיות"
+   ],
+   "kind": "general",
+   "expect": [
+    "toy_animals"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_יצירה",
+   "q": "יצירה",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "art_craft"
+   ],
+   "also_ok": [
+    "dough_slime"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_צבעים",
+   "q": "צבעים",
+   "aliases": [
+    "צבע",
+    "טושים"
+   ],
+   "kind": "general",
+   "expect": [
+    "art_craft"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מדבקות",
+   "q": "מדבקות",
+   "aliases": [],
+   "kind": "ambiguous",
+   "expect": [
+    "art_craft"
+   ],
+   "also_ok": [
+    "coloring_book"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_חרוזים",
+   "q": "חרוזים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "art_craft"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_פלסטלינה",
+   "q": "פלסטלינה",
+   "aliases": [
+    "פליידו"
+   ],
+   "kind": "general",
+   "expect": [
+    "dough_slime"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_סליים",
+   "q": "סליים",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "dough_slime"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_חול",
+   "q": "חול",
+   "aliases": [
+    "חול קינטי"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "dough_slime"
+   ],
+   "also_ok": [
+    "outdoor_play"
+   ],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_חוברת_צביעה",
+   "q": "חוברת צביעה",
+   "aliases": [
+    "חוברת",
+    "ספר צביעה"
+   ],
+   "kind": "general",
+   "expect": [
+    "coloring_book"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_עפיפון",
+   "q": "עפיפון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "kite_bubbles"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בועות_סבון",
+   "q": "בועות סבון",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "kite_bubbles"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_אוהל",
+   "q": "אוהל",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "play_tent"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_בלונים",
+   "q": "בלונים",
+   "aliases": [
+    "בלון"
+   ],
+   "kind": "general",
+   "expect": [
+    "party"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 1,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_תינוק",
+   "q": "תינוק",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "baby_toy"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 3,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_משחק_התפתחות",
+   "q": "משחק התפתחות",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "educational"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_שולחן",
+   "q": "שולחן",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "table_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בצעצועים: שולחן כדורגל / הוקי.",
+   "evidence": {
+    "discovered_stores_with_word": 2,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_מסכה",
+   "q": "מסכה",
+   "aliases": [
+    "מסכות"
+   ],
+   "kind": "general",
+   "expect": [
+    "costume"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_רחפן",
+   "q": "רחפן",
+   "aliases": [],
+   "kind": "general",
+   "expect": [
+    "rc_vehicle"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  },
+  {
+   "id": "w_פסנתר",
+   "q": "פסנתר",
+   "aliases": [
+    "גיטרה",
+    "תוף",
+    "תופים"
+   ],
+   "kind": "general",
+   "expect": [
+    "musical_toy"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "בחנות צעצועים: כלי נגינה לילדים.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 52
+   }
+  }
+ ],
+ "simple_names": {
+  "סט לגו": "lego",
+  "לגו טכניק": "lego",
+  "לגו דופלו": "lego",
+  "קוביות והרכבה": "building_blocks",
+  "קוביות בנייה": "building_blocks",
+  "משחק הרכבה": "building_blocks",
+  "מגנטים להרכבה": "building_blocks",
+  "פליימוביל": "building_blocks",
+  "קליקס": "building_blocks",
+  "אריחים מגנטיים": "magnetic_tiles",
+  "מגנה טיילס": "magnetic_tiles",
+  "משחק מגנטים": "magnetic_tiles",
+  "בובת תינוק": "doll",
+  "בובת אופנה": "doll",
+  "לול": "doll",
+  "אביזרי בובות": "doll_accessories",
+  "עגלת בובה": "doll_accessories",
+  "בגדים לבובה": "doll_accessories",
+  "בובת פלאש": "plush",
+  "דמויות פעולה": "action_figure",
+  "גיבורי על": "action_figure",
+  "רובוטריקים": "action_figure",
+  "פריטי אספנות": "collectible",
+  "בובת פופ": "collectible",
+  "לאבובו": "collectible",
+  "משחק קופסה": "board_game",
+  "משחקי קופסה": "board_game",
+  "משחק חברה": "board_game",
+  "משחק לוח": "board_game",
+  "קטאן": "board_game",
+  "שחמט שש בש ורמיקוב": "classic_game",
+  "דמקה": "classic_game",
+  "דומינו": "classic_game",
+  "משחק קלפים": "card_game",
+  "קלפי משחק": "card_game",
+  "אונו": "card_game",
+  "פוקר": "card_game",
+  "קלפי אספנות": "trading_cards",
+  "קלפי פוקימון": "trading_cards",
+  "קלפי כדורגל": "trading_cards",
+  "מגיק": "trading_cards",
+  "פאזל 1000 חלקים": "puzzle",
+  "פאזל רצפה": "puzzle",
+  "משחקי חשיבה": "brain_teaser",
+  "קוביית רוביק": "brain_teaser",
+  "משחק חשיבה": "brain_teaser",
+  "מכוניות צעצוע": "toy_car",
+  "מכונית צעצוע": "toy_car",
+  "הוט ווילס": "toy_car",
+  "מסלול מכוניות": "toy_car",
+  "משאית צעצוע": "toy_car",
+  "טרקטור צעצוע": "toy_car",
+  "רכב שלט רחוק": "rc_vehicle",
+  "מסוק על שלט": "rc_vehicle",
+  "רכבת צעצוע": "toy_train",
+  "מסלול רכבת": "toy_train",
+  "רכבת חשמלית": "toy_train",
+  "בימבה ורכב ממונע לילדים": "ride_on",
+  "ממונע לילדים": "ride_on",
+  "טרקטור לילדים": "ride_on",
+  "גיפ ממונע": "ride_on",
+  "אופני איזון ותלת אופן": "balance_bike",
+  "אופני איזון": "balance_bike",
+  "תלת אופן": "balance_bike",
+  "קורקינט לילדים": "kick_scooter",
+  "קורקינט 3 גלגלים": "kick_scooter",
+  "סקייטבורד": "kick_scooter",
+  "רולרבליידס": "kick_scooter",
+  "מתקני חצר": "outdoor_play",
+  "נדנדה לילדים": "outdoor_play",
+  "בית משחק": "outdoor_play",
+  "ארגז חול": "outdoor_play",
+  "טרמפולינה לילדים": "outdoor_play",
+  "בריכות ומתנפחים": "pool_inflatable",
+  "בריכה מתנפחת": "pool_inflatable",
+  "מצוף": "pool_inflatable",
+  "גלגל ים": "pool_inflatable",
+  "צעצועי מים": "water_toy",
+  "בלוני מים": "water_toy",
+  "רובי צעצוע": "blaster",
+  "רובה נרף": "blaster",
+  "אקדח צעצוע": "blaster",
+  "כדורי משחק": "ball_toy",
+  "כדור ים": "ball_toy",
+  "כדורי בריכה": "ball_toy",
+  "כדור קופץ": "ball_toy",
+  "משחקי דמיון": "pretend_play",
+  "מטבח צעצוע": "pretend_play",
+  "מטבח לילדים": "pretend_play",
+  "ערכת רופא": "pretend_play",
+  "כלי עבודה צעצוע": "pretend_play",
+  "קופה רושמת": "pretend_play",
+  "אביזרי תחפושת": "costume",
+  "פאה": "costume",
+  "צעצועי תינוקות": "baby_toy",
+  "רעשן": "baby_toy",
+  "מובייל": "baby_toy",
+  "משטח פעילות": "baby_toy",
+  "אוניברסיטה": "baby_toy",
+  "נשכן": "baby_toy",
+  "משחקי התפתחות ולמידה": "educational",
+  "משחק למידה": "educational",
+  "מונטסורי": "educational",
+  "משחק חינוכי": "educational",
+  "ערכות מדע": "science_kit",
+  "ערכת מדע": "science_kit",
+  "מיקרוסקופ לילדים": "science_kit",
+  "ערכת ניסויים": "science_kit",
+  "ערכת יצירה": "art_craft",
+  "צבעי גואש": "art_craft",
+  "צבעי פנדה": "art_craft",
+  "פלסטלינה וסליים": "dough_slime",
+  "חוברות צביעה ופעילות": "coloring_book",
+  "חוברת מדבקות": "coloring_book",
+  "חוברת פעילות": "coloring_book",
+  "כלי נגינה לילדים": "musical_toy",
+  "פסנתר צעצוע": "musical_toy",
+  "גיטרה צעצוע": "musical_toy",
+  "תוף צעצוע": "musical_toy",
+  "קסילופון": "musical_toy",
+  "רובוט צעצוע": "toy_robot",
+  "רובוט לילדים": "toy_robot",
+  "חיות ודינוזאורים": "toy_animals",
+  "חיות צעצוע": "toy_animals",
+  "עפיפונים ובועות סבון": "kite_bubbles",
+  "יויו": "kite_bubbles",
+  "ספינר": "kite_bubbles",
+  "משחקי שולחן": "table_game",
+  "שולחן כדורגל": "table_game",
+  "שולחן הוקי אוויר": "table_game",
+  "שולחן פינג פונג לילדים": "table_game",
+  "אוהל משחק": "play_tent",
+  "אוהל לילדים": "play_tent",
+  "מנהרה": "play_tent",
+  "מסיבה ובלונים": "party",
+  "הפתעות ליום הולדת": "party",
+  "פיניאטה": "party"
+ }
+}
