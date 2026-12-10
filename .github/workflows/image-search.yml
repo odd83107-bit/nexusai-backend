@@ -40,19 +40,35 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { python: "3.9", pins: image_search/requirements-serve-py39.txt }
-          - { python: "3.12", pins: image_search/requirements-serve.txt }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
-      - run: pip install -r ${{ matrix.pins }} fastapi httpx
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt fastapi httpx
       - run: python -m unittest discover -s image_search/tests -t .
+
+  python39:
+    # The runners no longer carry Python 3.9, so it comes as the official container image.
+    needs: model
+    runs-on: ubuntu-latest
+    container: python:3.9-slim
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r image_search/requirements-serve-py39.txt fastapi httpx
+      - run: python -m unittest discover -s image_search/tests -t .
+      - name: The published model files reproduce their own test vectors on Python 3.9
+        run: |
+          python - <<'EOF2'
+          import subprocess, sys, urllib.request
+          from image_search import config
+          for key in sorted({config.model_of(e) for e in list(config.ENGINE_MODEL) + ["any-other-engine"]}):
+              v = config.model_version(key)
+              for name in (f"model-{v}.onnx", f"model-{v}.json"):
+                  urllib.request.urlretrieve(f"{config.RELEASE_URL}/{name}", name)
+              subprocess.check_call([sys.executable, "-m", "image_search.encoder", "--check", f"model-{v}.onnx", f"model-{v}.json"])
+          EOF2
 
   model:
     needs: test
@@ -94,15 +110,6 @@ jobs:
           mkdir -p check
           for v in ${{ steps.need.outputs.versions }}; do
             gh release download "$TAG" -p "model-$v.onnx" -p "model-$v.json" -D check --clobber
-            python -m image_search.encoder --check "check/model-$v.onnx" "check/model-$v.json"
-          done
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
-      - name: The same on Python 3.9 with its own pins
-        run: |
-          pip install -r image_search/requirements-serve-py39.txt
-          for v in ${{ steps.need.outputs.versions }}; do
             python -m image_search.encoder --check "check/model-$v.onnx" "check/model-$v.json"
           done
 
