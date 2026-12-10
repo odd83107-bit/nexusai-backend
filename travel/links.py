@@ -14,6 +14,10 @@ VERIFICATION STATUS (read before trusting a format; honest, checked 2026-12-10):
             The support site returned 403 to our reader, so the path pattern (/search/TLV1501SOF2201<adults>), the extra
             query parameters and `marker` are from the commonly used format, NOT verified. The tp.media redirect format is
             not used. The owner must test one link from the Travelpayouts account before trusting commission tracking.
+            UPDATE 2026-12-10: a link generated in the owner's dashboard for /search/TLV2101ATH25011 redirects to
+            https://www.aviasales.com/search/TLV2101ATH25011?marker=819940.<click id>-819940 - so `marker=<partner id>`
+            is the real tracking parameter (ours is its base form, without the per-click id). The path pattern is still
+            not checked by them (the generator accepts any address).
   agoda     UNVERIFIED  Only the 2017 Lite API sample (partnersearch.aspx with a hotel id) is documented; there is no
             documented city-search link. Builder exists but is OFF unless TRAVEL_ENABLE_UNVERIFIED=1.
   trip.com  LEFT OUT  City search needs Trip.com numeric city ids and no deep-link documentation was found.
