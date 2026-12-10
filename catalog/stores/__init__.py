@@ -12,8 +12,8 @@ import os
 
 from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, drgav,
                dynamica, electricshop, extras, gali, golf, hye, intima, ivory, konimbo, lastprice, lightingil, midea,
-               nespresso, newbalance, nike, officedepot, onepc, p1000, partner, petcom, rikushet, samsung, shw,
-               steimatzky, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
+               nespresso, newbalance, nike, officedepot, onepc, p1000, partner, petcom, rikushet, sacara, samsung,
+               shw, steimatzky, superpharm_care, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -32,6 +32,8 @@ STORES_BY_VERTICAL: dict[str, list] = {
     "furniture": [betili, shw, drgav, lightingil, vardinon],
     # Book chains: crawled, not public. The regular site price is stored, never the club price.
     "books": [tzomet, steimatzky],
+    # Pharmacy chains: crawled, not public. Shelf price is stored; a club price is only a note in specs.
+    "pharma": [superpharm_care, sacara],
 }
 
 

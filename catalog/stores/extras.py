@@ -7,6 +7,8 @@
   stores; the raw SKU stays in `attrs.sku`.
 - a product whose variations cost differently (WooCommerce `price_range`, kept as `attrs.range`) is left out: its listed
   price is a "from" price, not what the shopper pays for the size they want.
+- placeholder prices are left out: a row priced 1 ILS or less, and a "nines" price (99,999, 59,999.9, 9,999) that is more
+  than ten times the usual price of its category in that store.
 - pharma only: `attrs.reg`, the regulation class from `pharma_rules.classify` ("ok", "supplement", "otc", "device",
   "infant_formula", "treatment"). Owner's decision of 2026-12-10: prescription medicines and medical cannabis are
   left out (and adult products, which were never in scope); every other class is kept and marked, so a class can be
@@ -35,12 +37,48 @@ def gtin(code) -> str:
     return digits if (10 - total % 10) % 10 == int(digits[-1]) else ""
 
 
+FLOOR = 1.0             # a row priced at this or less is a placeholder ("test product", "call for price")
+DUMMY_TIMES = 10        # a nines price this many times the usual price of its category is a placeholder, not a price
+
+
+def nines(price: float) -> bool:
+    """99,999 / 59,999.9 / 9,999: the values shops type when they have no price."""
+    whole = int(price)
+    return whole >= 9999 and str(whole).endswith("9999")
+
+
+def _median(values: list) -> float:
+    ordered = sorted(values)
+    return ordered[len(ordered) // 2] if ordered else 0.0
+
+
 class Extra:
     def __init__(self, store) -> None:
         self.inner = store
         self.KEY, self.NAME, self.vertical = store.KEY, store.NAME, store.vertical
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
+        usual: dict[str, list] = {}         # category -> prices seen, to judge a nines price against
+        waiting: list[Product] = []         # nines prices met before their category had enough rows
+        async for product in self._marked(client):
+            if product.price <= FLOOR:
+                continue
+            seen = usual.setdefault(product.category, [])
+            if nines(product.price):
+                if len(seen) < 5:
+                    waiting.append(product)
+                elif product.price <= DUMMY_TIMES * _median(seen):
+                    yield product
+                continue
+            seen.append(product.price)
+            yield product
+        everything = [p for prices in usual.values() for p in prices]
+        for product in waiting:             # judged at the end; a crawl cut short simply leaves them out
+            seen = usual.get(product.category) or []
+            if product.price <= DUMMY_TIMES * _median(seen if len(seen) >= 5 else everything):
+                yield product
+
+    async def _marked(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         async for product in self.inner.crawl(client):
             try:
                 facts = json.loads(product.attrs) if product.attrs else {}

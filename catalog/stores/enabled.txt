@@ -311,3 +311,17 @@ buybeauty
 perfumex
 myperfume
 # held: mamoisrael ('from' prices and pre-orders), baitbari, yourpharm, divamakeup, bbk, shilatbio (0 rows in a 24 s test - to re-test with a longer run); Shopify (UCP) stores of the new verticals: product pages refuse plain requests, prices could not be compared
+# pharma batch 4 (2026-12-10): the pharma session's re-check passed them (5/5 prices read from the price tag); zero and 1-ILS prices and 'from' prices are skipped by the crawler / extras.py
+hlavin
+goodpharm
+mypharm
+perfumeplus
+bealion
+hansmanly
+moraz
+ecosupp
+medela
+naturalformula
+# prohair stays held: mostly professional nail supplies - owner's decision needed
+# ambat4u (furniture): add-to-cart on 5/5 pages and card payment stated in the terms; phone ordering is an extra option (main session's ruling 2026-12-10)
+ambat4u
