@@ -691,11 +691,25 @@ def _catalog_search(query: str) -> list[ProductResponse]:
     return responses
 
 
+_QA_GATE = asyncio.Semaphore(1)
+_qa_waiting = 0
+
+
 @app.get("/qa/search")
 async def qa_search(q: str, vertical: str = "electronics", limit: int = 12) -> dict:
     """For the test sessions: the same grouped search the site runs, on any crawled vertical, open or closed. Read-only."""
-    started = time.perf_counter()
-    hits = catalog_index.search(q, min(limit, 30), vertical=vertical, group_models=True)
+    # Testers never starve shoppers: one test search at a time, off the event loop, and a short queue. When more
+    # than four are already waiting the caller is told to come back (429) instead of piling up.
+    global _qa_waiting
+    if _qa_waiting >= 4:
+        raise HTTPException(status_code=429, detail="Test searches are queued up, try again in a moment.", headers={"Retry-After": "2"})
+    _qa_waiting += 1
+    try:
+        async with _QA_GATE:
+            started = time.perf_counter()
+            hits = await asyncio.to_thread(catalog_index.search, q, min(limit, 30), vertical=vertical, group_models=True)
+    finally:
+        _qa_waiting -= 1
     return {"query": q, "vertical": vertical, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
 
 

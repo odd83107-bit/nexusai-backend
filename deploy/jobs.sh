@@ -213,6 +213,7 @@ ExecStart=
 ExecStart=/opt/nexus/crawl.sh
 MemoryMax=$CRAWL_MEMORY
 MemorySwapMax=0
+CPUWeight=20
 TimeoutStartSec=infinity
 EOF
     [ -s "$STATE/crawl.parallel" ] || echo 6 > "$STATE/crawl.parallel"
@@ -300,7 +301,7 @@ grocery() {
     # started again, up to 8 times: the file list is read afresh and files already loaded are skipped.
     for try in 1 2 3 4 5 6 7 8; do
       docker rm -f nexus-grocery-ingest >/dev/null 2>&1   # a chain that hangs is stopped after 4 hours
-      if timeout 14400 docker run --rm --name nexus-grocery-ingest --network host --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 \
+      if timeout 14400 docker run --rm --name nexus-grocery-ingest --network host --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 --cpu-shares 128 \
            -e PYTHONIOENCODING=utf-8 -e PYTHONUNBUFFERED=1 -v "$GROCERY_DIR":/data "$image" \
            python grocery/ingest.py --chain "$chain" --branches 100000 --db /data/grocery.new.db >> "$GROCERY_DIR/ingest.out" 2>&1; then
         loaded=1; break
@@ -317,7 +318,7 @@ grocery() {
     fi
   done
   if [ "$ok" -eq 0 ]; then log "grocery: no chain loaded, database left as it was"; rm -f "$GROCERY_DIR/grocery.new.db"*; return 1; fi
-  docker run --rm --network none --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 -v "$GROCERY_DIR":/data "$image" \
+  docker run --rm --network none --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 --cpu-shares 128 -v "$GROCERY_DIR":/data "$image" \
     python grocery/products.py --db /data/grocery.new.db > "$GROCERY_DIR/products.out" 2>&1 \
     || { log "grocery: product layer FAILED, database left as it was: $(tail -2 "$GROCERY_DIR/products.out" | tr '\n' ' ' | cut -c1-240)"; rm -f "$GROCERY_DIR/grocery.new.db"*; return 1; }
   numbers() { python3 -c 'import sqlite3,sys
@@ -570,7 +571,7 @@ apply_merge() {
   local before after started=$(date +%s)
   before=$(count "$WORK/catalog.db")
   cp "$WORK/catalog.db" "$WORK/next.db"
-  if ! docker run --rm --network none --memory "$MERGE_MEMORY" --memory-swap "$MERGE_MEMORY" -v "$WORK":/data -e CATALOG_DB=/data/next.db \
+  if ! docker run --rm --network none --cpu-shares 256 --memory "$MERGE_MEMORY" --memory-swap "$MERGE_MEMORY" -v "$WORK":/data -e CATALOG_DB=/data/next.db \
         "$image" python -m catalog.merge /data/$1 > "$WORK/merge.out" 2>&1; then
     log "MERGE FAILED, catalogue left as it was: $(tail -3 "$WORK/merge.out" | tr '\n' ' ' | cut -c1-300)"
     rm -f "$WORK/next.db" "$WORK/$1"; return 1
@@ -769,18 +770,18 @@ PY
   exec 8>/run/nexus-merge.lock
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
-  docker run --rm --network host --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
+  docker run --rm --network host --cpu-shares 128 --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
     -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=180 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &
   # While the crawl runs (general stores FRESH_PARALLEL at a time, Konimbo shops in their own lane), it is checked
   # every minute: as soon as another store has finished, what is finished so far is merged and published. Merges
-  # are at least 3 minutes apart, because each one makes the backend load the whole catalogue again.
+  # are at least 10 minutes apart, because each one makes the backend load the whole catalogue again.
   local crawl_pid=$! merged_stores=0 now_stores last_merge=0
   while kill -0 "$crawl_pid" 2>/dev/null; do
     sleep 60
-    [ $(( $(date +%s) - last_merge )) -ge 180 ] || continue
+    [ $(( $(date +%s) - last_merge )) -ge 600 ] || continue
     now_stores=$(python3 -c 'import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute("SELECT COUNT(DISTINCT store) FROM products").fetchone()[0])' "$WORK/fresh.db" 2>/dev/null || echo 0)
     [ "$now_stores" -gt "$merged_stores" ] || continue
     python3 -c 'import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()' "$WORK/fresh.db" "$WORK/fresh_part.db" 2>/dev/null || continue

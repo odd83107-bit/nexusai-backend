@@ -181,7 +181,7 @@ run_backend() { # <colour> <sha>
   [ -f "$STATE/runtime.env" ] || : > "$STATE/runtime.env"
   docker rm -f "nexus-$1" >/dev/null 2>&1
   docker run -d --name "nexus-$1" --restart unless-stopped --network host --init \
-    --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
+    --cpu-shares 4096 --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
     --cap-drop ALL --security-opt no-new-privileges \
     -v "$STATE/grocery":/grocery:ro -e GROCERY_DB=/grocery/grocery.db \
     --env-file "$STATE/public.env" --env-file "$STATE/runtime.env" --env-file "$ENV_FILE" -e PORT="$port" -e RATE_LIMIT_PER_MIN="$RATE_LIMIT_PER_MIN" "nexus-backend:$2" \
