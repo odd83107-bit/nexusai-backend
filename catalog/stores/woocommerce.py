@@ -23,8 +23,19 @@ class WooStore:
         while True:
             r = await client.get(f"{self.base}/wp-json/wc/store/products", params={"per_page": 100, "page": page})
             if r.status_code != 200:
+                note = f"{self.KEY}: HTTP {r.status_code} on page {page}: {r.text[:200]!r}"
+                print(f"[woocommerce] {note}", flush=True)
+                if page == 1:       # a store that answers nothing must not look like an empty one: the old rows are kept
+                    raise RuntimeError(note)
                 break
-            items = r.json()
+            try:
+                items = r.json()
+            except ValueError:
+                note = f"{self.KEY}: HTTP 200 on page {page} but not JSON: {r.text[:200]!r}"
+                print(f"[woocommerce] {note}", flush=True)
+                if page == 1:
+                    raise RuntimeError(note)
+                break
             if not items:
                 break
             for it in items:
