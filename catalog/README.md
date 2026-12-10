@@ -91,8 +91,8 @@ from memory in a few milliseconds. No paid search API is involved.
 - Platform stores (WooCommerce, UCP/Shopify, Konimbo) come from `stores/discovered*.json` (`*.json` is gitignored: add with
   `git add -f`) and are active only when their key is a line of `stores/enabled.txt`. `display-only*.json` are never loaded.
 - `LIVE_VERTICALS` in `server.py` decides what the public can search (electronics only). Fashion and sports are crawled
-  but closed until the owner says otherwise. The eight fashion/sports crawlers (nike, newbalance, castro, golf, aldo,
-  carters, intima, rikushet) are committed but not registered until they fill `Product.attrs`.
+  but closed until the owner says otherwise. Ten fashion/sports crawlers are registered (fashion: castro, golf, aldo, carters, intima, gali, delta;
+  sports: nike, newbalance, rikushet; `attrs` filled, checked 2026-12-10). Terminal X and Urbanica work but need a longer store limit and are not registered.
 - **Purchase audit** (`stores/purchase-audit.md`, `.json`, `purchase-audit-fashion.*`): only stores where a shopper can order
   and pay on the site, at the price any shopper in Israel pays (VAT included). Stores that fail are commented out in
   `enabled.txt` with the date and reason (e.g. VAT-free Eilat twins, trade prices, display units) and leave on the next merge.
@@ -154,11 +154,21 @@ One crawler for every store built on WooCommerce. To add one, append a `WooStore
 ### Konimbo shops (`stores/konimbo.py`, `discovered-konimbo.json`)
 - One crawler for every shop on the Konimbo platform: home page -> category links `/<id>-<slug>` -> `?page=N`; robots.txt asks
   `Crawl-delay: 10`, which it obeys (about 40 minutes for 2,500 items). Regular VAT-included price only; "Eilat price" and "call for price" skipped.
-- Enabled (2026-12-10): electrobuy, coelectric, carmelpc, dragonelectric, belshop, madpasotplus, futureav, video, allmobile.
-  Held: azuri (display units next to new), shops selling used/display/refurbished units, Eilat-twin and mixed catalogues. Fashion/sports Konimbo shops stay off.
+- Enabled (2026-12-10): electrobuy, coelectric, carmelpc, dragonelectric, belshop, madpasotplus, futureav, video, allmobile, and
+  azuri, kilombo, lyvent, itoutlet (they mark display / refurbished / surplus units in the title, which the index turns into a `condition`).
+  Fashion/sports Konimbo shops stay off.
 
-### Petcom (`stores/petcom.py`) — pending
-- Store API lists the VAT-free Eilat price; the all-Israel price is read from each product page and must agree with the page's analytics price. Not registered until its author confirms the fix.
+### Petcom (`stores/petcom.py`) — electronics, all-Israel price
+- The Store API lists the VAT-free Eilat price (`prices.price`); the price every shopper pays is read from each product page ("מחיר רגיל") and must agree with the page's analytics price, otherwise the product is skipped. The Eilat price is kept as a note in `specs`. JBL Tune 520BT = ₪125. About 3,100 in-stock products, 75-135 minutes. The platform entry `petcom` in `enabled.txt` stays commented so only this crawler is active.
+
+### Nespresso (`stores/nespresso.py`) and P1000 (`stores/p1000.py`)
+- Nespresso: Magento GraphQL, machines and accessories (no capsules). P1000: category pages plus the product page for "make an offer" items; the buy-now price is used, never the offer floor; about 36 minutes.
+
+### Fashion and sports chains (verticals "fashion" / "sports", closed to the public)
+- Nike, New Balance, Ricochet (sports); Castro, Golf, Aldo, Carter's, Intima, Gali, Delta (fashion). Idus-theme category pages, Nike's listing JSON, New Balance grid + product pages. Price = shelf price before coupons and basket offers, never a club price. Facts are in `Product.attrs` (sizes with stock, colour, style code, list price). Gaps: Nike has no sizes, New Balance colour is a code, Carter's and Intima name no brand.
+
+### Held / not registered
+- Bezeq Store (retest pending), Super-Pharm (owner's decision), GoMobile (no crawler), liorelectric and hashmalprice (refused from the Tel Aviv address, commented out in `enabled.txt`), Konimbo shops hdtoner, cameracity, laserline, xistore (condition not reliably detected), eilatdepot (Eilat twins).
 
 ## Checked and not usable with plain requests (2026-12-08)
 
