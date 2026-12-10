@@ -303,3 +303,11 @@ plantit
 babyplanet
 petco
 # general held: kitchenware (club-member text on product pages), shlomitplants (delivers to the Haifa area only), hamachsan (partly business packs; one page failed), hayatos (page price differs from the API)
+# pharma batch 3 (2026-12-10): Konimbo shops, crawled, not public. 5/5 prices vs product pages, buy form
+haircosmetics
+almondo
+perfumeil
+buybeauty
+perfumex
+myperfume
+# held: mamoisrael ('from' prices and pre-orders), baitbari, yourpharm, divamakeup, bbk, shilatbio (0 rows in a 24 s test - to re-test with a longer run); Shopify (UCP) stores of the new verticals: product pages refuse plain requests, prices could not be compared

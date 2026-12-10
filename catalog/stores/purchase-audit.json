@@ -3267,5 +3267,83 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים ל-API, כפתור הוספה לסל בכולם; מחיר מדף רגיל.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "haircosmetics",
+    "name": "הייר קוסמטיקס",
+    "url": "https://www.haircosmetics.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "almondo",
+    "name": "אלמונדו",
+    "url": "https://www.almondo.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "perfumeil",
+    "name": "PerfumeIL",
+    "url": "https://www.perfumeil.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "buybeauty",
+    "name": "BuyBeauty",
+    "url": "https://www.buybeauty.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "perfumex",
+    "name": "Perfumex",
+    "url": "https://www.perfumex.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "myperfume",
+    "name": "MyPerfume",
+    "url": "https://www.myperfume.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]
