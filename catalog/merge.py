@@ -62,6 +62,8 @@ def merge(source: str) -> int:
         previous = index.count(store)
         full = len(rows)
         rows = [r for r in rows if not _MONTHLY.search(r["title"] or "")]
+        # a price of ₪1 or less, or the dummy ₪99,999, is a placeholder a store puts on an unpriced row, never a real price
+        rows = [r for r in rows if r["price"] is None or (1.0 < float(r["price"]) and round(float(r["price"])) != 99999)]
         if len(rows) < full:
             print(f"[merge] {store}: dropped {full - len(rows)} monthly-payment rows", flush=True)
         if age_hours > MAX_AGE_HOURS or full < previous * MIN_SHARE_OF_PREVIOUS:
