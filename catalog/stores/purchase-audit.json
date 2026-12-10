@@ -202,7 +202,7 @@
       "price_is_lowest_variant",
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.kerenby.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | ב-19 מ-20 מוצרים יש מחירים שונים בין וריאנטים והסורק לוקח את הזול ביותר - לבדוק מה הווריאנטים. | Shopify UCP (https://www.kerenby.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.kerenby.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | ב-19 מ-20 מוצרים יש מחירים שונים בין וריאנטים והסורק לוקח את הזול ביותר - לבדוק מה הווריאנטים. | Shopify UCP (https://www.kerenby.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "shazar",
@@ -237,7 +237,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.homecenter.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.homecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.homecenter.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.homecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "officedist",
@@ -1376,7 +1376,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.idigital.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.idigital.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.idigital.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.idigital.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "icell",
@@ -1388,7 +1388,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.i-cell.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.i-cell.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.i-cell.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.i-cell.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "footlocker",
@@ -1400,7 +1400,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://footlocker.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://footlocker.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://footlocker.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://footlocker.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "megasport",
@@ -1412,7 +1412,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.megasport.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.megasport.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.megasport.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.megasport.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "weshoes",
@@ -1424,7 +1424,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://weshoes.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://weshoes.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://weshoes.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://weshoes.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "skechers",
@@ -1436,7 +1436,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.skechers.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.skechers.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 18/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.skechers.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.skechers.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 18/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "akolaudio",
@@ -1468,7 +1468,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://fox.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://fox.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://fox.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://fox.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "renuar",
@@ -1480,7 +1480,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://renuar.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://renuar.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://renuar.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://renuar.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "underarmour",
@@ -1492,7 +1492,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://underarmour.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://underarmour.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 17/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://underarmour.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://underarmour.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 17/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "factory54",
@@ -1504,7 +1504,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://factory54.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://factory54.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://factory54.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://factory54.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "stevemadden",
@@ -1516,7 +1516,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://stevemadden.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://stevemadden.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://stevemadden.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://stevemadden.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "familyac",
@@ -1528,7 +1528,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://familygroup.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://familygroup.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://familygroup.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://familygroup.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "crocs",
@@ -1540,7 +1540,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://crocs.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://crocs.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://crocs.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://crocs.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "365mashbir",
@@ -1552,7 +1552,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://365mashbir.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://365mashbir.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://365mashbir.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://365mashbir.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "homecinema",
@@ -1564,7 +1564,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://homecinema.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://homecinema.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://homecinema.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://homecinema.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "bambit",
@@ -1576,7 +1576,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.bambit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.bambit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.bambit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.bambit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "dugit",
@@ -1588,7 +1588,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.dugit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.dugit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 8/13 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.dugit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.dugit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 8/13 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "maiz",
@@ -1600,7 +1600,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://maiz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://maiz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://maiz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://maiz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "gamedrive",
@@ -1612,7 +1612,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://gamedrive.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://gamedrive.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 15/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://gamedrive.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://gamedrive.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 15/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "benkeepcs",
@@ -1624,7 +1624,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.benkeepcs.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.benkeepcs.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.benkeepcs.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.benkeepcs.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "mobilecenter",
@@ -1646,7 +1646,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://mobeess.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://mobeess.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://mobeess.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://mobeess.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "echut",
@@ -1658,19 +1658,20 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://echut.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://echut.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://echut.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://echut.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "powercon",
     "name": "Powercon",
     "url": "https://powercon.co.il",
     "source": "discovered.json",
-    "verdict": "blocked_could_not_check",
-    "action": "unverified",
+    "verdict": "partly",
+    "action": "keep_priced_only",
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://powercon.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. אתר IT לעסקים (שרתים, תחנות עבודה): בדף הבית כפתור 'בקשת הצעת מחיר' ו'הצעות מחיר מהירות' - סביר שחלק גדול מהמכירה הוא בהצעת מחיר ולא בקנייה ישירה. | Shopify UCP (https://powercon.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "מדגם של 40 מוצרים דרך ה-UCP של החנות: 34 עם מחיר וזמינים, 6 בלי מחיר (שרתים ואחסון QNAP/Gigabyte) - אלה בהצעת מחיר בלבד. כ-85% נמכרים ישירות. המלצה: להשאיר רק את המוצרים עם מחיר. | נקרא דף הבית (https://powercon.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. אתר IT לעסקים (שרתים, תחנות עבודה): בדף הבית כפתור 'בקשת הצעת מחיר' ו'הצעות מחיר מהירות' - סביר שחלק גדול מהמכירה הוא בהצעת מחיר ולא בקנייה ישירה. | Shopify UCP (https://powercon.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה.",
+    "buyable_departments": "המוצרים עם מחיר (ארונות שרתים, רכיבים, אביזרים); שרתים ללא מחיר - הצעת מחיר."
   },
   {
     "key": "creama",
@@ -1682,7 +1683,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://creama.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://creama.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://creama.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://creama.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "misradia",
@@ -1694,7 +1695,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.misradia.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.misradia.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.misradia.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.misradia.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "selmor",
@@ -1706,7 +1707,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://selmor.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://selmor.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://selmor.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://selmor.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "shaoulian",
@@ -1714,11 +1715,11 @@
     "url": "https://shaoulian.co.il",
     "source": "discovered.json",
     "verdict": "blocked_could_not_check",
-    "action": "unverified",
+    "action": "keep_pending",
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://shaoulian.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש 'נקודות מכירה' (רשימת משווקים) אך גם 'עגלת קניות' ו'פרטי המשלוח בקופה'. | Shopify UCP (https://shaoulian.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "מדגם של 35 מוצרים דרך ה-UCP: כולם עם מחיר, 33 זמינים. 'נקודות מכירה' בדף הבית היא רשימת משווקים לצד עגלה וקופה. המלצה: להשאיר (דף מוצר עדיין לא נצפה). | נקרא דף הבית (https://shaoulian.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש 'נקודות מכירה' (רשימת משווקים) אך גם 'עגלת קניות' ו'פרטי המשלוח בקופה'. | Shopify UCP (https://shaoulian.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "sodastream",
@@ -1730,7 +1731,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://sodastream.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://sodastream.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://sodastream.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://sodastream.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "kravitz",
@@ -1738,11 +1739,11 @@
     "url": "https://www.kravitz.co.il",
     "source": "discovered.json",
     "verdict": "blocked_could_not_check",
-    "action": "unverified",
+    "action": "keep_pending",
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.kravitz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש גם קישור 'הצעת מחיר' (לעסקים) לצד חנות רגילה. | Shopify UCP (https://www.kravitz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "מדגם של 40 מוצרים דרך ה-UCP: כולם עם מחיר וזמינים, אף אחד בלי מחיר או עם ניסוח הצעה. 'הצעת מחיר' בדף הבית היא קישור לעסקים לצד החנות. המלצה: להשאיר (דף מוצר עדיין לא נצפה). | נקרא דף הבית (https://www.kravitz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש גם קישור 'הצעת מחיר' (לעסקים) לצד חנות רגילה. | Shopify UCP (https://www.kravitz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "sterns",
@@ -1754,7 +1755,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.sterns.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.sterns.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.sterns.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.sterns.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "metav",
@@ -1766,7 +1767,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.metav.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.metav.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.metav.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.metav.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "tripley",
@@ -1778,7 +1779,7 @@
     "flags": [
       "product_page_not_seen"
     ],
-    "evidence": "נקרא דף הבית (https://www.tripley.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.tripley.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "התשובה 429 היא אתגר של Cloudflare ('Verifying your connection', כותרת cf-mitigated: challenge) ולא רק הגבלת קצב - גם robots.txt ו-sitemap.xml של החנות נחסמים כך מהמחשב הזה. אין עקיפה. | נקרא דף הבית (https://www.tripley.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.tripley.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "petcom",
