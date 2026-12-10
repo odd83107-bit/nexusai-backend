@@ -3501,5 +3501,70 @@
     "evidence": "5/5 מחירים זהים לדף, כפתור הוספה לסל.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "orpc",
+    "name": "או.אר.פי.סי מחשבים",
+    "url": "https://www.orpc.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "yourpharm",
+    "name": "יורפארם",
+    "url": "https://yourpharm.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "divamakeup",
+    "name": "DIVA makeup",
+    "url": "https://www.divamakeup.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "bbk",
+    "name": "BBK גדולים בקטנטנים",
+    "url": "https://www.bbk.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "shilatbio",
+    "name": "שילת קוסמטיקה",
+    "url": "https://www.shilatbio.com",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "pharma",
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]

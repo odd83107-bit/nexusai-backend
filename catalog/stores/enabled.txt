@@ -325,3 +325,10 @@ naturalformula
 # prohair stays held: mostly professional nail supplies - owner's decision needed
 # ambat4u (furniture): add-to-cart on 5/5 pages and card payment stated in the terms; phone ordering is an extra option (main session's ruling 2026-12-10)
 ambat4u
+# re-tested with a longer run (2026-12-10): 5/5 prices vs product pages, buy form
+orpc
+yourpharm
+divamakeup
+bbk
+shilatbio
+# still held: baitbari ('from' wording on every product page, all supplements), nirtech ('not including VAT' text on every page), rikotek (4 rows only)
