@@ -27,15 +27,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "httpx>=0.28.1"
-      - name: Start from the published catalogue
+      # The Tel Aviv server crawls, merges and publishes the catalogue itself; this job only copies that file to
+      # the data branch, the fallback other backends load when the server cannot be reached.
+      - name: Take the catalogue the Tel Aviv server published
         run: |
-          if git fetch origin catalogue-data --depth=1; then
-            git show FETCH_HEAD:catalog/catalog.db.gz | gunzip > catalog/catalog.db || git show FETCH_HEAD:catalog/catalog.db > catalog/catalog.db
-          else
-            echo "No data branch yet, starting from the bundled catalogue"
-          fi
-      - name: Merge the catalogue crawled by the Tel Aviv server
-        run: python -m catalog.merge http://51.17.133.113:8000/catalog/il.db
+          curl -fsSL --retry 3 -o /tmp/catalog.db.gz https://51-17-133-113.sslip.io/data/catalog/catalog.db.gz
+          gunzip -c /tmp/catalog.db.gz > catalog/catalog.db
+          python -c "import sqlite3; n = sqlite3.connect('catalog/catalog.db').execute('SELECT COUNT(*) FROM products').fetchone()[0]; print(n, 'products'); assert n > 50000"
       - name: Publish catalogue to the data branch (no redeploy)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

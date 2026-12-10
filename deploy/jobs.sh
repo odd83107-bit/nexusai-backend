@@ -132,6 +132,29 @@ AccuracySec=5s
 [Install]
 WantedBy=timers.target
 EOF
+  cat > /etc/systemd/system/nexus-secupdate.service <<EOF
+[Unit]
+Description=Install operating-system security updates and a newer Caddy image
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=$self secupdate
+TimeoutStartSec=1800
+Nice=10
+EOF
+  cat > /etc/systemd/system/nexus-secupdate.timer <<'EOF'
+[Unit]
+Description=Security updates every night (03:30 Israel time in winter)
+
+[Timer]
+OnCalendar=*-*-* 01:30:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
   # The crawl round: ilcrawl.service runs crawl.sh from the deployed commit instead of ~/il_crawl.sh, with a
   # memory ceiling so a crawl can never starve the backend (the kernel stops the crawl, not the site).
   local image
@@ -167,8 +190,40 @@ EOF
   # Housekeeping that is always safe: package-manager cache and old systemd journal.
   dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
-  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer >/dev/null 2>&1
+  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer >/dev/null 2>&1
   log "timers installed"
+}
+
+# The old scraper on port 8000 serves the whole crawl database and scrapes stores on request. Only this machine
+# needs it (the merge reads it through 127.0.0.1), so anything arriving from outside is dropped. The rule is put
+# back every minute (a reboot clears it). To open the port again: touch /var/lib/nexus/scraper.open
+close_scraper_port() {
+  command -v iptables >/dev/null 2>&1 || return 0
+  if [ -f "$STATE/scraper.open" ]; then
+    while iptables -D INPUT -p tcp --dport 8000 ! -i lo -j DROP 2>/dev/null; do :; done
+    return 0
+  fi
+  iptables -C INPUT -p tcp --dport 8000 ! -i lo -j DROP 2>/dev/null || iptables -I INPUT -p tcp --dport 8000 ! -i lo -j DROP
+}
+
+# Nightly: the operating system's security updates, and Caddy's image when a newer one exists. Docker's own
+# packages are left out on purpose: updating them restarts every container at once (both backend slots), so they
+# are listed in the status page and installed at a chosen moment. A new kernel takes effect at the next reboot.
+secupdate() {
+  local before after
+  dnf -y -q upgrade --security --releasever=latest --exclude='docker*' --exclude='containerd*' --exclude='runc*' > "$STATE/secupdate.out" 2>&1
+  log "security updates: dnf ended with $?; $(tail -2 "$STATE/secupdate.out" | tr '\n' ' ' | cut -c1-200)"
+  dnf clean all >/dev/null 2>&1
+  before=$(docker inspect -f '{{.Image}}' nexus-caddy 2>/dev/null)
+  docker pull -q caddy:2-alpine >/dev/null 2>&1
+  after=$(docker image inspect -f '{{.Id}}' caddy:2-alpine 2>/dev/null)
+  if [ -n "$before" ] && [ -n "$after" ] && [ "$before" != "$after" ]; then
+    # Not during a deploy: wait for the updater's lock, replace the two Caddy containers, let the updater start them.
+    ( flock -w 900 9 || exit 0; docker rm -f nexus-caddy nexus-files >/dev/null 2>&1 ) 9>/run/nexus-update.lock
+    systemctl start nexus-update.service
+    log "caddy image updated, containers recreated"
+  fi
+  date -u +%FT%TZ > "$STATE/secupdate.done"
 }
 
 # One line a minute: time, memory used / available (MB), load, crawls running, backend search ms, products.
@@ -183,6 +238,7 @@ sample() {
   echo "$(date +%s) $(date -u +%FT%TZ) $(free -m | awk 'NR==2{print $3, $7}') $(cut -d' ' -f1 /proc/loadavg) $(pgrep -fc 'python3 -m catalog.crawl') $ms $n" >> "$PUB/status/metrics.log"
   tail -6000 "$PUB/status/metrics.log" > "$PUB/status/metrics.log.tmp" && mv "$PUB/status/metrics.log.tmp" "$PUB/status/metrics.log"
   tune
+  close_scraper_port
 }
 
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
@@ -259,6 +315,15 @@ status() {
     echo "crawl timer: $(systemctl cat ilcrawl.timer 2>/dev/null | grep -E '^On|^Persistent' | tr '
 ' ' ')"
     echo "new stores being crawled on their own now: $(tr '\n' ' ' < "$STATE/fresh_running" 2>/dev/null)"
+    echo; echo "== security"
+    echo "listening sockets: $(ss -Hltn 2>/dev/null | awk '{print $4}' | sort -u | tr '\n' ' ')"
+    echo "port 8000 closed to the outside (firewall rules): $(iptables -S INPUT 2>/dev/null | grep -c 'dport 8000')"
+    echo "sshd: $(sshd -T 2>/dev/null | grep -E '^(passwordauthentication|permitrootlogin|pubkeyauthentication|kbdinteractiveauthentication) ' | tr '\n' ';')"
+    echo "ssh keys on file: $(for f in /root/.ssh/authorized_keys /home/*/.ssh/authorized_keys; do [ -f "$f" ] && echo "$f=$(grep -c . "$f")"; done | tr '\n' ' ')"
+    echo "env file: $(stat -c '%a %U' "$ENV_FILE" 2>/dev/null); /etc/nexus: $(stat -c '%a %U' /etc/nexus 2>/dev/null); $(wc -l < "$ENV_FILE" 2>/dev/null) variables"
+    echo "security updates waiting: $(dnf -q -C updateinfo list --security 2>/dev/null | grep -c .); last nightly run: $(cat "$STATE/secupdate.done" 2>/dev/null)"
+    echo "kernel running $(uname -r); newest installed: $(rpm -q kernel --last 2>/dev/null | head -1 | cut -d' ' -f1)"
+    echo "backend runs with: $(docker inspect -f 'user={{.Config.User}} capdrop={{.HostConfig.CapDrop}} {{.HostConfig.SecurityOpt}}' "nexus-$(cut -d' ' -f1 "$STATE/live" 2>/dev/null)" 2>/dev/null)"
     echo; echo "== crawl rounds"; tail -8 "$PUB/status/rounds.log" 2>/dev/null
     echo; echo "== disk: biggest folders (MB)"; du -xm --max-depth=3 / 2>/dev/null | sort -rn | sed -n 2,22p
     echo; echo "== docker"; docker system df 2>/dev/null; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' 2>/dev/null | cut -c1-80
@@ -564,5 +629,6 @@ case "$JOB" in
   status)  status ;;
   sample)  sample; [ $(( 10#$(date +%M) % 5 )) -eq 0 ] && status ;;   # the status page is never older than 5 minutes
   fresh)   fresh; status ;;
+  secupdate) secupdate; status ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
