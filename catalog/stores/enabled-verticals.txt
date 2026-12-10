@@ -12,3 +12,17 @@ toystore
 girudim
 pollitos
 # games held: pokebliss (whole site at VAT-free Eilat prices), toyland (rows are baby car seats, not games), arcadia (2 of 48 second-hand games not marked in the title), gltcg, myst, pokezone (held by discovery); the 12 Shopify shops (toysrus, brickland, puzzleworld, animemarket, toishop, legoisrael, modino, popimon, choopy, hapopionerit, japan2il, shoppingzol) have no "endpoint" in discovered-games.json, so the loader skips them
+# books batch 1 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button on each
+nextstory
+resling
+bookland
+sifrut
+onebook
+yadtabenkin
+selasfarim
+shalempress
+alefbooks
+albatross
+mendele
+salonet
+# books held: ybz (tours and events listed as products), tchelet (page price is drawn by script, not confirmed), sifreiorhachaim (robots.txt asks 10 s between requests; its entry has no "delay")
