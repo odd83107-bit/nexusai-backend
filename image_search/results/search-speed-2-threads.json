@@ -1,53 +1,53 @@
 {
- "model": "siglip2-b16",
+ "model": "fashion-siglip",
  "rows": 400000,
  "threads": "2",
  "formats": {
   "float32, held as float32": {
    "dimensions": 768,
    "memory_mb": 1172,
-   "ms_per_search": 35.8
+   "ms_per_search": 26.4
   },
   "float32, held as float16": {
    "dimensions": 768,
    "memory_mb": 586,
-   "ms_per_search": 695.7
+   "ms_per_search": 512.0
   },
   "float32, held as int8": {
    "dimensions": 768,
    "memory_mb": 293,
-   "ms_per_search": 155.1
+   "ms_per_search": 119.4
   },
   "pca256, held as float32": {
    "dimensions": 256,
    "memory_mb": 391,
-   "ms_per_search": 16.4
+   "ms_per_search": 9.9
   },
   "pca256, held as float16": {
    "dimensions": 256,
    "memory_mb": 195,
-   "ms_per_search": 235.3
+   "ms_per_search": 176.5
   },
   "pca256, held as int8": {
    "dimensions": 256,
    "memory_mb": 98,
-   "ms_per_search": 51.8
+   "ms_per_search": 44.8
   },
   "pca128, held as float32": {
    "dimensions": 128,
    "memory_mb": 195,
-   "ms_per_search": 6.6
+   "ms_per_search": 5.3
   },
   "pca128, held as float16": {
    "dimensions": 128,
    "memory_mb": 98,
-   "ms_per_search": 103.1
+   "ms_per_search": 76.4
   },
   "pca128, held as int8": {
    "dimensions": 128,
    "memory_mb": 49,
-   "ms_per_search": 12.0
+   "ms_per_search": 8.4
   }
  },
- "peak_rss_mb": 5047
+ "peak_rss_mb": 5051
 }
