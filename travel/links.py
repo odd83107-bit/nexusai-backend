@@ -204,6 +204,7 @@ def build_cards(s: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
         if intent == "flight":
             prov.append(aviasales(s))
             other.append(google_flights(s))
+            other.append(kiwi(s))
             other.extend(airlines(s))
     if intent == "stay" or s.get("also_stay"):
         prov += [agoda(s), booking(s), expedia(s)]
@@ -211,3 +212,47 @@ def build_cards(s: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
     prov_c = sorted([c for c in prov if c], key=lambda c: c["id"])
     other_c = sorted([c for c in other if c], key=lambda c: c["id"])
     return {"providers": prov_c, "other": other_c}
+
+
+# ---------------------------------------------------------------- partner links pasted by the owner
+# Travelpayouts programs (Kiwi.com, car rental, transfers, eSIM, attractions) are linked ONLY with the partner link
+# that the dashboard's "Generate links" produces. We do not know and do not guess the tp.media link format, so each
+# link comes from the environment, exactly as generated, and a card exists only when its two variables are set:
+#     TRAVEL_LINK_<KEY>_URL   the generated https link        TRAVEL_LINK_<KEY>_NAME   the provider's name as shown
+# These links open the provider's general page; they are NOT prefilled with the route or dates.
+# ORDER: fixed, as listed below - never by commission, and `extras` never changes the order of anything else.
+_EXTRA_SLOTS = [("car", "השכרת רכב", "השכרת רכב ביעד. משווים תנאי ביטוח ודלק לפני שמזמינים."),
+                ("transfer", "הסעה משדה התעופה", "הסעה מוזמנת מראש מהשדה למלון. כדאי להשוות למונית מקומית."),
+                ("esim", "eSIM לחו\"ל", "חבילת גלישה לטלפון בלי להחליף כרטיס. לבדוק שהמכשיר תומך ב-eSIM."),
+                ("attractions", "אטרקציות וכרטיסים", "כרטיסים לאטרקציות ולסיורים ביעד.")]
+
+
+def _pasted(key: str) -> Optional[Dict[str, str]]:
+    url, name = _env("TRAVEL_LINK_%s_URL" % key.upper()), _env("TRAVEL_LINK_%s_NAME" % key.upper())
+    if not url or not name or not url.startswith("https://") or any(c in url for c in ' "<>\n'):
+        return None
+    return {"url": url, "name": name[:40]}
+
+
+def kiwi(s: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Kiwi.com as a second flight seller: the owner's generated partner link (general page, not prefilled)."""
+    p = _pasted("kiwi")
+    if not p or not s.get("destination"):
+        return None
+    return _card("kiwi", p["name"], p["url"], "סוכנות שמחברת טיסות של חברות שונות. החיפוש נעשה באתר שלהם; לבדוק היטב מה כלול ומי אחראי לקונקשן.",
+                 True, "other")
+
+
+def build_extras(s: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """'עוד לנסיעה': optional add-ons for a trip abroad. Separate from the results; fixed order (see above)."""
+    dest = s.get("destination")
+    if not dest or dest.get("domestic"):
+        return []
+    out = []
+    for key, title, line in _EXTRA_SLOTS:
+        p = _pasted(key)
+        if p:
+            c = _card(key, p["name"], p["url"], line, True, "extra")
+            c["title"] = title
+            out.append(c)
+    return out

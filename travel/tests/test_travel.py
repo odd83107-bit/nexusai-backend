@@ -132,7 +132,7 @@ def test_links_wellformed_and_params():
                 assert p[3:7] == sl["depart"][8:10] + sl["depart"][5:7]
         elif c["id"] == "agoda":
             raise AssertionError("agoda must be off by default")
-        elif c["id"] in ("elal", "israir", "arkia", "google_flights", "google_hotels"):
+        elif c["id"] in ("elal", "israir", "arkia", "google_flights", "google_hotels", "kiwi"):
             assert c["kind"] == "other"
 
 
@@ -161,6 +161,33 @@ def test_default_marker_is_the_owners_public_id():
             os.environ["TRAVELPAYOUTS_MARKER"] = old
 
 
+def test_extras_and_kiwi_only_from_pasted_links():
+    keys = ["TRAVEL_LINK_%s_%s" % (k, f) for k in ("KIWI", "CAR", "TRANSFER", "ESIM", "ATTRACTIONS") for f in ("URL", "NAME")]
+    old = {k: os.environ.pop(k, None) for k in keys}
+    try:
+        q = "טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר"
+        base = answer(q, None, TODAY)
+        assert base["extras"] == [] and "kiwi" not in [c["id"] for c in base["other"]]
+        os.environ.update({"TRAVEL_LINK_ESIM_URL": "https://tp.media/r?x=1", "TRAVEL_LINK_ESIM_NAME": "Airalo",
+                           "TRAVEL_LINK_CAR_URL": "https://tp.media/r?x=2", "TRAVEL_LINK_CAR_NAME": "Localrent",
+                           "TRAVEL_LINK_KIWI_URL": "https://tp.media/r?x=3", "TRAVEL_LINK_KIWI_NAME": "Kiwi.com",
+                           "TRAVEL_LINK_TRANSFER_URL": "http://insecure.example/x", "TRAVEL_LINK_TRANSFER_NAME": "X",
+                           "TRAVEL_LINK_ATTRACTIONS_URL": "https://tp.media/r?x=4"})          # no name -> no card
+        a = answer(q, None, TODAY)
+        assert [(c["id"], c["name"], c["title"]) for c in a["extras"]] == [("car", "Localrent", "השכרת רכב"), ("esim", "Airalo", 'eSIM לחו"ל')]
+        assert all(c["kind"] == "extra" and c["url"].startswith("https://tp.media/") for c in a["extras"])
+        assert [c["id"] for c in a["other"]] == sorted(c["id"] for c in a["other"]) and "kiwi" in [c["id"] for c in a["other"]]
+        assert a["providers"] == base["providers"]                                  # extras never touch the results
+        assert answer("מלון באילת 19-21 בינואר", None, TODAY)["extras"] == []        # not for stays in Israel
+        assert answer("טיסה לאתונה ב-21 בינואר", None, TODAY)["extras"] == []        # not while a question is open
+        assert answer("מקרר סמסונג", None, TODAY)["extras"] == []
+    finally:
+        for k in keys:
+            os.environ.pop(k, None)
+            if old[k] is not None:
+                os.environ[k] = old[k]
+
+
 def test_card_order_is_fixed_and_not_commission_based():
     a = answer("מלון בסופיה 3 לילות מ-15 בינואר", None, TODAY)
     assert [c["id"] for c in a["providers"]] == sorted(c["id"] for c in a["providers"])
@@ -172,7 +199,7 @@ def test_card_order_is_fixed_and_not_commission_based():
 def test_response_schema():
     a = answer("טיסה לבולגריה ב-15 בינואר, חזרה אחרי שבוע", None, TODAY)
     for k in ("type", "is_travel", "status", "intent", "understood", "slots", "defaults_used", "question", "context",
-              "providers", "other", "price_note", "disclosure"):
+              "providers", "other", "extras", "price_note", "disclosure"):
         assert k in a, k
     assert a["status"] == "ready" and a["slots"]["destination"]["name_he"] == "בולגריה"
     n = answer("מקרר סמסונג", None, TODAY)

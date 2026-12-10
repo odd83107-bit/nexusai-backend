@@ -137,3 +137,32 @@ Aviasales הוא אגרגטור — הבעלים אישר להשתמש בו.
 
 ## הצד הסטטי — מלונות בישראל (מוכן, בלי רשת)
 `data/il_hotels_osm.tsv` + `hotels_static.py`: 491 מלונות בישראל עם שם (עברית/אנגלית), קואורדינטות, כוכבים ומזהה Wikidata כשקיים ב-OSM. מקור: OpenStreetMap (בקשה אחת ל-Overpass API), רישיון ODbL — **בכל מקום שהרשימה מוצגת חובה לכתוב "© OpenStreetMap contributors"**. Wikidata עצמה לא נמשכה. לרוב המלונות אין עיר ב-OSM, ולכן כל מלון משויך למקום הקרוב (עד 20 ק"מ) מבין תל אביב, אילת, חיפה, ירושלים, טבריה וים המלח (אילת 55, תל אביב 104, ירושלים 113, חיפה 28, טבריה 52, ים המלח 23; 116 בלי שיוך). `in_place("city:ETM")` ו-`find_by_name("מלון פאלמס אילת")` עובדים בלי קריאה חיה. עדיין לא מחובר לתשובה לדף.
+
+---
+
+# Travelpayouts — מה פתוח לנו ומה לא (מצב לוח הבקרה, 2026-12-10)
+
+חשבון 819940 (זה ה-marker); הפרויקט "Actolyx" הוא 614841 (המספר שבקוד ה-Drive — מזהה פרויקט, לא marker). תשלום מינימלי: 400 $.
+
+**פתוח (25 תוכניות, "Generate links"):** Aviasales (40% מההכנסה שלהם, עוגייה ל-30 יום), Kiwi.com (3%), השכרת רכב (Localrent, Economybookings, QEEQ, AutoEurope, GetRentacar), הסעות (Kiwitaxi, Welcome Pickups, GetTransfer, intui.travel), eSIM (Airalo, Yesim, Saily), אטרקציות (Klook, Tiqets, Go City, WeGoTrip, KKday), ועוד (AirHelp, Compensair, Radical Storage).
+**נדחה לפרויקט הזה (20):** Booking.com, Trip.com, Agoda, Expedia, Hotels.com, Vrbo, Hostelworld, Vio.com, Viator, GetYourGuide, DiscoverCars, Omio, 12Go ואחרות — הנימוק שלהם: "Your website doesn't have enough travel-related content… content-driven websites with an active blog". בדיקה חוזרת אפשרית אחרי 11.12.
+
+**המשמעות למלונות:** דרך Travelpayouts אין לנו כרגע תוכנית מלונות. מלונות נשארים: פתאל חי + קישורים ישירים ל-Booking/Expedia (בלי עמלה עד שיש מזהה של התוכנית שלהן עצמן).
+
+## איך משתמשים במה שפתוח
+- **Aviasales:** קישור הכרטיס כבר נושא marker=819940; ה-Data API נדלק עם `TRAVELPAYOUTS_TOKEN`.
+- **Kiwi.com וכרטיסי "עוד לנסיעה"** (רכב, הסעה, eSIM, אטרקציות): אנחנו **לא מנחשים** את פורמט קישורי השותפים של Travelpayouts. כל קישור נוצר בלוח הבקרה ("Generate links", לעמוד הבית של הספק) ומודבק כמשתנה סביבה; כרטיס קיים רק כששני המשתנים שלו מוגדרים:
+
+| כרטיס | משתנים | הצעה לספק (לבחור אחד) |
+|---|---|---|
+| Kiwi.com (ב"בדקו גם" של טיסות) | `TRAVEL_LINK_KIWI_URL`, `TRAVEL_LINK_KIWI_NAME` | Kiwi.com |
+| השכרת רכב | `TRAVEL_LINK_CAR_URL`, `TRAVEL_LINK_CAR_NAME` | Localrent / Economybookings |
+| הסעה משדה התעופה | `TRAVEL_LINK_TRANSFER_URL`, `TRAVEL_LINK_TRANSFER_NAME` | Kiwitaxi / Welcome Pickups |
+| eSIM | `TRAVEL_LINK_ESIM_URL`, `TRAVEL_LINK_ESIM_NAME` | Airalo / Saily |
+| אטרקציות | `TRAVEL_LINK_ATTRACTIONS_URL`, `TRAVEL_LINK_ATTRACTIONS_NAME` | Klook / Tiqets |
+
+  הקישורים האלה מובילים לעמוד הכללי של הספק — **בלי** יעד ותאריכים מוכנים. `extras` מופיע רק בנסיעה לחו"ל ורק כשהבקשה שלמה; הסדר קבוע (רכב, הסעה, eSIM, אטרקציות), הוא שורה נפרדת ("עוד לנסיעה") ואינו משפיע על סדר התוצאות. ספק אחד לכל סוג — אנחנו לא בודקים מחירים שלהם, ולכן לא טוענים שהוא "הזול".
+
+## מה באמת יעבור את הבדיקה החוזרת שלהם, ומה עדיף למלונות
+- הדרישה שלהם היא **תוכן נסיעות אמיתי** ("content-driven", "active blog"). מה שיענה על זה ביושר: דפי יעד אמיתיים ב-actolyx.com שנבנים מהנתונים שלנו ושימושיים לגולש — למשל "טיסות לאתונה מתל אביב": אילו חברות טסות ישיר, מחירים שנבדקו אצלנו עם תאריך הבדיקה, מלונות פתאל ביעד, וטיפים קצרים שנכתבו בידי אדם. דפים דקים שנוצרו אוטומטית רק כדי לעבור בדיקה — לא מומלץ: זה לא מה שהם מבקשים, וגם גוגל מעניש על זה. **אין ערובה** שדפי יעד יספיקו בלי בלוג; ההחלטה שלהם.
+- **Booking.com — עדיף המסלול הישיר.** תוכנית השותפים של Booking עצמה (ולפי הדוח, במדינות מסוימות דרך Awin) אינה תלויה באישור של Travelpayouts, והקוד שלנו כבר מוכן לה (`BOOKING_AID`). כדאי להגיש בקשה ישירה במקביל; לפי דוח המלונות עוד צריך לוודא שישראל ברשימת המדינות שלהם — לא אומת.

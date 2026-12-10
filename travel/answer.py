@@ -12,6 +12,8 @@
   "question": str | null,            # at most ONE short Hebrew question
   "context": {...},                  # send back unchanged as `context` with the next message
   "providers": [card], "other": [card],     # fixed order, see links.py
+  "extras": [card + "title"],        # "עוד לנסיעה" (car, transfer, eSIM, attractions): only trips abroad, only links
+                                     # the owner pasted; separate row, never affects the order of anything
   "price_note": "המחיר נבדק באתר הספק",
   "disclosure": "קישורי שותפים: אנחנו עשויים לקבל עמלה, והסדר הקבוע אינו תלוי בה"
 }
@@ -22,7 +24,7 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Any, Dict, Optional
 
-from .links import PRICE_NOTE, build_cards
+from .links import PRICE_NOTE, build_cards, build_extras
 from .parser import parse
 
 DISCLOSURE = "קישורי שותפים: אנחנו עשויים לקבל עמלה, והסדר הקבוע אינו תלוי בה"
@@ -90,10 +92,12 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if not r["is_travel"]:
         return {"type": "travel", "is_travel": False, "status": "not_travel", "intent": "unknown", "understood": "",
                 "slots": {}, "defaults_used": [], "question": None, "context": {}, "providers": [], "other": [],
+                "extras": [],
                 "price_note": PRICE_NOTE, "disclosure": DISCLOSURE}
     s = r["slots"]
     sl = public_slots(s)
     cards = {"providers": [], "other": []}
+    extras = build_extras(s) if (r["intent"] in ("flight", "stay") and not r["question"]) else []
     if s.get("destination") and r["intent"] in ("flight", "stay") and not (
             r["intent"] == "flight" and s["destination"]["kind"] == "region"):
         cards = build_cards(s)
@@ -101,5 +105,5 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
             "status": "needs_clarification" if r["question"] else "ready",
             "intent": r["intent"], "understood": summary(sl) if r["intent"] != "unknown" else "",
             "slots": sl, "defaults_used": r["defaults_used"], "question": r["question"], "context": r["context"],
-            "providers": cards["providers"], "other": cards["other"], "price_note": PRICE_NOTE,
+            "providers": cards["providers"], "other": cards["other"], "extras": extras, "price_note": PRICE_NOTE,
             "disclosure": DISCLOSURE}
