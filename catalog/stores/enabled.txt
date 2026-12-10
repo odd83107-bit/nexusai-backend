@@ -165,3 +165,19 @@ kilombo
 lyvent
 itoutlet
 # held: hdtoner, cameracity, laserline (no clear condition words in a title sample), xistore ('אריזה פגומה' is not a condition word the index detects)
+# fashion / sports rollout, batch 1 (2026-12-10) -- see fashion-rollout.md
+duomo
+outsiders
+blueheart
+lfyt
+outdoorrevolution
+eurosport
+via0101
+hermosa
+sportonline
+aminbike
+allbikes
+eshetach
+pakalhagor
+prorunner
+zipnet
