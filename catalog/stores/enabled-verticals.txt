@@ -15,16 +15,13 @@ pollitos
 # books batch 1 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button on each
 nextstory
 resling
-bookland
 sifrut
-onebook
-yadtabenkin
 selasfarim
-shalempress
 alefbooks
 albatross
 mendele
 salonet
+# bookland, onebook, yadtabenkin, shalempress: enabled by the first integrator in enabled.txt the same hour, so not repeated here
 # books held: ybz (tours and events listed as products), tchelet (page price is drawn by script, not confirmed), sifreiorhachaim (robots.txt asks 10 s between requests; its entry has no "delay")
 # furniture batch 3 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button, card payment stated on the site
 ktl
@@ -47,3 +44,19 @@ design2easy
 tamirkids
 waxman
 viva
+# furniture batch 4 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button, card payment stated on the site
+galor
+zaga
+vdivani
+kalnoach
+bathroomcoil
+redwood
+aradtextile
+mrahit
+onedin
+sleepspa
+mizranonline
+carpetcoil
+kingmagic
+mandelboim
+# furniture held (WooCommerce): solnik, madafim, lagan, kadohome, splashgarden (no statement of card payment found on the pages read); bradex, rockingchair, dupen (display / surplus items not marked in the title); rcity, home26 (deposit option, home26 also made to order); turkizhouse, halomot, chairsil, saloncoil (page price not confirmed); makalde, ranco, sleepdepot (robots.txt asks 10 s between requests; no "delay" in the entry); wallart (0 rows); zometrahitim (deposit only); salesale (same catalogue as razco), diningchair (same company as barchairs)
