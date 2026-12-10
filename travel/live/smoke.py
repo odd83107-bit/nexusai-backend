@@ -20,7 +20,8 @@ from .service import LiveService
 
 def main(argv):
     want = set(argv) or {"israir", "elal", "fattal"}
-    d = dt.date.today() + dt.timedelta(days=42)
+    from ..hebcal import israel_today
+    d = israel_today() + dt.timedelta(days=42)
     plan = [("israir", IsrairAdapter(), FareQuery("TLV", "ETM", d, d + dt.timedelta(days=3))),
             ("elal", ElAlAdapter(), FareQuery("TLV", "ATH", d, d + dt.timedelta(days=4))),
             ("fattal", FattalAdapter(), StayQuery("Eilat", d, d + dt.timedelta(days=2)))]

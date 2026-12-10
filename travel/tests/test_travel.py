@@ -206,6 +206,37 @@ def test_product_probe_guards_place_names():
         pr.PRODUCT_PROBE = None
 
 
+def test_hebrew_calendar_and_israel_clock():
+    from travel import hebcal as h
+    D = dt.date
+    # known civil dates (Rosh Hashana, Pesach, Sukkot, Purim, Shavuot, Hanukkah, 9 Av)
+    assert [h.rosh_hashana(y) for y in (5784, 5785, 5786, 5787, 5788)] == [
+        D(2023, 9, 16), D(2024, 10, 3), D(2025, 9, 23), D(2026, 9, 12), D(2027, 10, 2)]
+    assert h.holiday_dates("pesach", D(2025, 1, 1)) == (D(2025, 4, 13), D(2025, 4, 19))
+    assert h.holiday_dates("pesach", D(2026, 12, 10)) == (D(2027, 4, 22), D(2027, 4, 28))
+    assert h.holiday_dates("sukkot", D(2026, 12, 10)) == (D(2027, 10, 16), D(2027, 10, 23))
+    assert h.holiday_dates("purim", D(2026, 12, 10)) == (D(2027, 3, 23), D(2027, 3, 23))
+    assert h.holiday_dates("shavuot", D(2026, 12, 10)) == (D(2027, 6, 11), D(2027, 6, 11))
+    assert h.holiday_dates("hanukkah", D(2026, 12, 10)) == (D(2026, 12, 5), D(2026, 12, 12))      # today is inside it
+    assert h.hebrew_to_greg(5785, "av", 9) == D(2025, 8, 3) and h.is_leap(5787) and not h.is_leap(5786)
+    assert h.hebrew_year_of(D(2026, 9, 11)) == 5786 and h.hebrew_year_of(D(2026, 9, 12)) == 5787
+    assert [h.gematria(n) for n in (1, 9, 14, 15, 16, 20, 25, 30)] == ["א׳", "ט׳", "י״ד", "ט״ו", "ט״ז", "כ׳", "כ״ה", "ל׳"]
+    # Israel's clock, never UTC: 22:30 UTC on 10 Dec is already 11 Dec in Israel (winter = UTC+2)
+    U = dt.timezone.utc
+    assert h.israel_today(dt.datetime(2026, 12, 10, 21, 59, tzinfo=U)) == D(2026, 12, 10)
+    assert h.israel_today(dt.datetime(2026, 12, 10, 22, 0, tzinfo=U)) == D(2026, 12, 11)
+    assert h.israel_today(dt.datetime(2026, 7, 1, 20, 59, tzinfo=U)) == D(2026, 7, 1)       # summer = UTC+3
+    assert h.israel_today(dt.datetime(2026, 7, 1, 21, 0, tzinfo=U)) == D(2026, 7, 2)
+    assert h.israel_offset_hours(dt.datetime(2026, 3, 26, 23, 59)) == 2 and h.israel_offset_hours(dt.datetime(2026, 3, 27, 0, 0)) == 3
+    assert h.israel_offset_hours(dt.datetime(2026, 10, 24, 22, 59)) == 3 and h.israel_offset_hours(dt.datetime(2026, 10, 24, 23, 0)) == 2
+    assert parse("טיסה לרומא מחר", None)["slots"]["depart"] == h.israel_today() + dt.timedelta(days=1)   # default "today" = Israel's
+    a = answer("טיסה לרומא בי\"ד בניסן חזרה בכ\"א בניסן", None, TODAY)
+    assert a["slots"]["heb_dates"] == [{"label": "י״ד בניסן", "iso": "2027-04-21"}, {"label": "כ״א בניסן", "iso": "2027-04-28"}]
+    assert "י״ד בניסן = 21.4.2027" in a["understood"] and "כ״א בניסן = 28.4.2027" in a["understood"]
+    b = answer("מלון באילת בחול המועד פסח", None, TODAY)
+    assert "חול המועד פסח: 23.4.2027–27.4.2027 (תאריך משוער)" in b["understood"]
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

@@ -125,8 +125,10 @@ class LiveService:
     def take_status(self, q: Any) -> List[Dict[str, Any]]:
         return [dict(x) for x in self._status_of.pop(id(q), [])]
 
-    def search(self, q: FareQuery) -> List[Dict[str, Any]]:
-        out = merge(self._run(self.adapters, q), self._now(), q.direct_only)
+    def search(self, q: FareQuery, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+        """`only` = source names to ask (two-stage fill: the page asks israir first, then elal; the cache makes a
+        later full search instant)."""
+        out = merge(self._run([a for a in self.adapters if only is None or a.name in only], q), self._now(), q.direct_only)
         trip = "הלוך-חזור" if q.return_date else "כיוון אחד"
         party = guests_text(q.adults, q.children, q.infants)
         for c in out:                              # say exactly what the price covers, so it can be compared
@@ -135,10 +137,10 @@ class LiveService:
                                                 else "סה\"כ ל" + party)
         return out
 
-    def search_stays(self, q: StayQuery, limit: int = 20) -> List[Dict[str, Any]]:
+    def search_stays(self, q: StayQuery, limit: int = 20, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         now = self._now()
         out = []
-        for s in self._run(self.stay_adapters, q):
+        for s in self._run([a for a in self.stay_adapters if only is None or a.name in only], q):
             d = dict(s)
             d["age_minutes"] = max(0, int((now - s["fetched_at"]).total_seconds() // 60))
             d["checked_label"] = age_text(d["age_minutes"])
@@ -274,7 +276,8 @@ def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     return (". ".join(parts) + ". " + tail).strip()
 
 
-def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: bool = True) -> Dict[str, Any]:
+def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: bool = True,
+             only: Optional[List[str]] = None) -> Dict[str, Any]:
     """Add `itineraries`, `stays` and `live_status` to a phase-0 answer. Nothing else in the answer changes.
 
     live_status = {"flights": {"asked": bool, "reason": str|None, "sources": [...], "note": str|None}, "stays": {...}}
@@ -292,8 +295,8 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
     wants = {"flights": bool(ans.get("is_travel")) and ans.get("intent") == "flight",
              "stays": bool(ans.get("is_travel")) and (ans.get("intent") == "stay" or bool(s.get("also_stay")))}
     live: Dict[str, Any] = {}
-    for kind, build, run, field in (("flights", query_from_answer, lambda q: svc.search(q), "itineraries"),
-                                    ("stays", stay_query_from_answer, lambda q: svc.search_stays(q), "stays")):
+    for kind, build, run, field in (("flights", query_from_answer, lambda q: svc.search(q, only), "itineraries"),
+                                    ("stays", stay_query_from_answer, lambda q: svc.search_stays(q, only=only), "stays")):
         block: Dict[str, Any] = {"asked": False, "reason": None if wants[kind] else "not_requested", "sources": [], "note": None}
         try:
             q = build(ans)

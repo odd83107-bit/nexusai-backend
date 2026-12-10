@@ -50,8 +50,10 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "boards": s.get("boards") or [], "amenities": s.get("amenities") or [],
     }
     if s.get("holiday"):
-        from .parser import HOLIDAY_HE
-        out["holiday_he"] = HOLIDAY_HE.get(s["holiday"])
+        from .hebcal import HOLIDAY_HE
+        out["holiday_he"] = s.get("holiday_label") or HOLIDAY_HE.get(s["holiday"])
+        out["holiday_range"] = s.get("holiday_range")
+    out["heb_dates"] = [h for h in (s.get("heb") or []) if h["iso"] in (iso(s.get("depart")), iso(s.get("ret")))]
     if s.get("origin_note"):
         out["origin_note"] = s["origin_note"]
     return out
@@ -59,6 +61,10 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
 
 def _fd(d: Optional[str]) -> str:
     return "%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if d else ""
+
+
+def _fd_short(d: str) -> str:
+    return "%d.%d.%s" % (int(d[8:10]), int(d[5:7]), d[:4])
 
 
 def summary(sl: Dict[str, Any]) -> str:
@@ -74,8 +80,11 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append(("חזרה " if sl["intent"] == "flight" else "יציאה ") + _fd(sl["return"]))
     if sl["intent"] == "stay" and sl["nights"]:
         parts.append("לילה אחד" if sl["nights"] == 1 else "%d לילות" % sl["nights"])
+    for h in sl.get("heb_dates") or []:                 # the person sees how the Hebrew date was converted
+        parts.append("%s = %s" % (h["label"], _fd_short(h["iso"])))
     if sl.get("holiday_he"):
-        parts.append("%s (תאריך משוער)" % sl["holiday_he"])
+        r = sl.get("holiday_range")
+        parts.append("%s: %s (תאריך משוער)" % (sl["holiday_he"], "%s–%s" % (_fd_short(r[0]), _fd_short(r[1])) if r else "ימי החג"))
     if sl["one_way"]:
         parts.append("כיוון אחד")
     pax = "%d מבוגרים" % sl["adults"] if sl["adults"] != 1 else "מבוגר 1"

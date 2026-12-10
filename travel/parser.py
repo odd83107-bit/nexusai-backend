@@ -20,6 +20,8 @@ import difflib
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from .hebcal import (HEBREW_MONTH_HE, HOLIDAY_HE, chol_hamoed, gematria, holiday_dates, israel_today,
+                     next_hebrew_date)
 from .places import CITIES, COUNTRIES, REGIONS, TOWNS
 
 # ---------------------------------------------------------------- normalisation
@@ -41,6 +43,8 @@ def _norm(s: str) -> str:
     s = re.sub(r"(\d)\s*(?:₪|שח|שקלים|שקל|nis|ils)(?![א-תa-z])", r"\1 ils ", s)
     s = re.sub(r"(\d)\s*(?:דולרים|דולר|\$|usd|dollars?)(?![א-תa-z])", r"\1 usd ", s)
     s = re.sub(r"(\d)\s*(?:אירו|יורו|€|eur|euros?)(?![א-תa-z])", r"\1 eur ", s)
+    s = re.sub(r"(?<![א-ת])([בלמוהש]?)באר[ -]שבע(?![א-ת])", r"בארשבע", s)
+    s = re.sub(r"(?<![א-ת])([בלמוהש]?)קריי?ת[ -]שמונה(?![א-ת])", r"קרייתשמונה", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -227,51 +231,40 @@ def _next_weekday(today: _dt.date, wd: int, strictly_after: bool = True) -> _dt.
     return today + _dt.timedelta(days=delta)
 
 
-def _heb_elapsed(y: int) -> int:
-    months = (235 * y - 234) // 19
-    parts = 12084 + 13753 * months
-    day = months * 29 + parts // 25920
-    return day + 1 if (3 * (day + 1)) % 7 < 3 else day
-
-
-def _rosh_hashana(y: int) -> _dt.date:
-    """Gregorian date of 1 Tishrei of Hebrew year y (standard fixed-calendar arithmetic)."""
-    a, b, c = _heb_elapsed(y - 1), _heb_elapsed(y), _heb_elapsed(y + 1)
-    b += 2 if c - b == 356 else (1 if b - a == 382 else 0)
-    return _dt.date.fromordinal(b - 1373427)
-
-
 _HOLIDAYS = {"פסח": "pesach", "passover": "pesach", "pesach": "pesach", "סוכות": "sukkot", "sukkot": "sukkot",
              "ראש השנה": "rosh", "rosh hashana": "rosh", "rosh hashanah": "rosh", "חנוכה": "hanukkah",
              "hanukkah": "hanukkah", "chanukah": "hanukkah", "פורים": "purim", "purim": "purim",
-             "שבועות": "shavuot", "shavuot": "shavuot"}
-HOLIDAY_HE = {"pesach": "פסח", "sukkot": "סוכות", "rosh": "ראש השנה", "hanukkah": "חנוכה", "purim": "פורים",
-              "shavuot": "שבועות"}
+             "שבועות": "shavuot", "shavuot": "shavuot", "יום כיפור": "yomkippur", "יום הכיפורים": "yomkippur",
+             "yom kippur": "yomkippur"}
+
+# Hebrew months as people write them (quotes are removed by _norm). "אב" only with a prefix letter or "מנחם".
+_HMONTHS = {"תשרי": "tishrei", "חשוון": "cheshvan", "חשון": "cheshvan", "מרחשוון": "cheshvan", "מרחשון": "cheshvan",
+            "כסלו": "kislev", "כסליו": "kislev", "טבת": "tevet", "שבט": "shvat", "אדר א": "adar1", "אדר ב": "adar2",
+            "אדר": "adar2", "ניסן": "nisan", "אייר": "iyar", "איר": "iyar", "סיוון": "sivan", "סיון": "sivan",
+            "תמוז": "tammuz", "מנחם אב": "av", "באב": "av", "לאב": "av", "אלול": "elul"}
+_HM = _alt(_HMONTHS)
+_GEM = r"(ל|טו|טז|[יכ]?[א-ט]|\d{1,2})"
 
 
-def holiday_dates(key: str, today: _dt.date):
-    """(first day, last day) of the next occurrence that has not ended. Israeli lengths (7-day Pesach)."""
-    for gy in (today.year - 1, today.year, today.year + 1):
-        hy = gy + 3761                               # the Hebrew year that starts in the autumn of gy
-        rh, rh_next = _rosh_hashana(hy), _rosh_hashana(hy + 1)
-        pesach = rh - _dt.timedelta(days=163)        # 15 Nisan of the previous Hebrew year (spring of gy)
-        if key == "pesach":
-            a, n = pesach, 7
-        elif key == "purim":
-            a, n = pesach - _dt.timedelta(days=30), 1
-        elif key == "shavuot":
-            a, n = pesach + _dt.timedelta(days=50), 1
-        elif key == "rosh":
-            a, n = rh, 2
-        elif key == "sukkot":
-            a, n = rh + _dt.timedelta(days=14), 8
-        else:                                        # hanukkah: 25 Kislev
-            chesh = 30 if (rh_next - rh).days % 10 == 5 else 29
-            a, n = rh + _dt.timedelta(days=30 + chesh + 24), 8
-        b = a + _dt.timedelta(days=n - 1)
-        if b >= today:
-            return a, b
+def _gem_value(t: str) -> Optional[int]:
+    if t.isdigit():
+        return int(t) if 1 <= int(t) <= 30 else None
+    if t == "ל":
+        return 30
+    if t == "טו":
+        return 15
+    if t == "טז":
+        return 16
+    ones = "אבגדהוזחט"
+    if len(t) == 1:
+        return 10 if t == "י" else 20 if t == "כ" else (ones.index(t) + 1 if t in ones else None)
+    if len(t) == 2 and t[0] in "יכ" and t[1] in ones:
+        return (10 if t[0] == "י" else 20) + ones.index(t[1]) + 1
     return None
+
+
+def _hdate(key: str, day: int, today: _dt.date) -> Optional[_dt.date]:
+    return next_hebrew_date(key, day, today)
 
 
 def _range_dm(d1: int, d2: int, mon: int, year, today):
@@ -308,7 +301,7 @@ _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])",
 # query carries a travel word or a date.
 PRODUCT_PROBE = None
 
-_EMPTY = ["boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -334,6 +327,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
 
     found: List[Tuple[int, Any]] = []
     approx = False
+    heb: List[Dict[str, str]] = []
 
     def eat(rx, handler):
         nonlocal w
@@ -344,6 +338,83 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             if r is not None:
                 found.append((mm.start(), r))
                 w = _blank(w, mm.start(), mm.end())
+
+    # ---- Hebrew-calendar dates -> civil dates (by the current Hebrew year; the next occurrence that has not passed)
+    def heb_item(label: str, d: Optional[_dt.date]):
+        if d is None:
+            return None
+        heb.append({"label": label, "iso": d.isoformat()})
+        return ("d", d)
+
+    def hday(g):
+        nonlocal approx
+        val = _gem_value(g.group(1))
+        key = _HMONTHS.get(g.group(2))
+        if not val or not key:
+            return None
+        d = _hdate(key, val, today)
+        if d is None:
+            return None
+        evening = "מוצאי" in g.group(0)
+        if key == "av" and val == 9 and d.weekday() == 5:
+            d += _dt.timedelta(days=1)                    # the fast of 9 Av moves to Sunday
+        approx = approx or evening
+        return heb_item(("מוצאי " if evening else "") + gematria(val) + " " + HEBREW_MONTH_HE[key].replace("אב", "באב", 1)
+                        if key == "av" else ("מוצאי " if evening else "") + gematria(val) + " ב" + HEBREW_MONTH_HE[key], d)
+    def tisha_beav(g):
+        nonlocal approx
+        d = _hdate("av", 9, today)
+        if d and d.weekday() == 5:
+            d += _dt.timedelta(days=1)                      # the fast moves to Sunday
+        evening = "מוצאי" in g.group(0)
+        approx = approx or evening
+        return heb_item(("מוצאי " if evening else "") + "תשעה באב", d)
+    eat(r"(?<![א-ת])(?:מוצאי\s+)?[בל]?(?:תשעה|ט)\s+(באב)(?![א-ת])", tisha_beav)
+    eat(r"(?<![א-ת])(?:מוצאי\s+)?(?:ה\s*|[בל])?" + _GEM + r"\s+[בל]?" + _HM + r"(?![א-ת])", hday)
+    eat(r"(?<![א-ת])(?:ר ?ח|ראש חודש)\s+[בל]?" + _HM + r"(?![א-ת])",
+        lambda g: heb_item("ר״ח " + HEBREW_MONTH_HE[_HMONTHS[g.group(1)]], _hdate(_HMONTHS[g.group(1)], 1, today)))
+    hmm = re.search(r"(?<![א-ת])[בל]?" + _HM + r"(?![א-ת])", w)          # a month alone: "בתשרי"
+    if hmm and not re.search(r"\d", w[max(0, hmm.start() - 3):hmm.start()]):
+        out["hmonth"] = _HMONTHS[hmm.group(1)]
+        w = _blank(w, hmm.start(), hmm.end())
+
+    # holiday phrases: "אחרי סוכות", "בין פסח לשבועות", "בחול המועד"
+    hol_alt = _alt(_HOLIDAYS)
+    mm = re.search(r"(?<![א-ת])בין\s+(?:חג\s+ה?)?" + hol_alt + r"\s+ל?(?:חג\s+ה?)?" + hol_alt + r"(?![א-תa-z])", w)
+    if mm:
+        h1, h2 = _HOLIDAYS[mm.group(1)], _HOLIDAYS[mm.group(2)]
+        d1, d2 = holiday_dates(h1, today), holiday_dates(h2, today)
+        if d1 and d2:
+            a1 = d1[1] + _dt.timedelta(days=1)
+            if d2[0] <= d1[1]:
+                d2 = holiday_dates(h2, d1[1] + _dt.timedelta(days=1)) or d2
+            b1 = d2[0] - _dt.timedelta(days=1)
+            if b1 > a1:
+                found.append((mm.start(), ("r", max(a1, today), b1)))
+                out["holiday"], out["holiday_range"] = h1, [a1.isoformat(), b1.isoformat()]
+                out["holiday_label"] = "בין %s ל%s" % (HOLIDAY_HE[h1], HOLIDAY_HE[h2])
+                approx = True
+                w = _blank(w, mm.start(), mm.end())
+    mm = re.search(r"(?<![א-ת])אחרי\s+(?:חג\s+ה?)?" + hol_alt + r"(?![א-תa-z])", w)
+    if mm:
+        hd = holiday_dates(_HOLIDAYS[mm.group(1)], today)
+        if hd:
+            found.append((mm.start(), ("d", max(hd[1] + _dt.timedelta(days=1), today))))
+            out["holiday"], out["holiday_range"] = _HOLIDAYS[mm.group(1)], [hd[0].isoformat(), hd[1].isoformat()]
+            out["holiday_label"] = "אחרי " + HOLIDAY_HE[_HOLIDAYS[mm.group(1)]]
+            approx = True
+            w = _blank(w, mm.start(), mm.end())
+    mm = re.search(r"(?<![א-ת])[בל]?חול המועד(?:\s+(?:של\s+)?(פסח|סוכות))?(?![א-ת])", w)
+    if mm:
+        cands = [k for k in ("pesach", "sukkot") if not mm.group(1) or HOLIDAY_HE[k] == mm.group(1)]
+        got = sorted((chol_hamoed(k, today), k) for k in cands if chol_hamoed(k, today))
+        if got:
+            (a2, b2), k2 = got[0]
+            found.append((mm.start(), ("r", max(a2, today), b2)))
+            out["holiday"], out["holiday_range"] = k2, [a2.isoformat(), b2.isoformat()]
+            out["holiday_label"] = "חול המועד " + HOLIDAY_HE[k2]
+            approx = True
+            w = _blank(w, mm.start(), mm.end())
 
     eat(r"(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)",
         lambda g: ("d", _resolve(int(g.group(3)), int(g.group(2)), int(g.group(1)), today)))
@@ -382,7 +453,14 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             w = _blank(w, mm2.start(), mm2.end())
 
     rel(r"(?<![א-ת])(?:ב|ל)?מוצ(?:א)?י?ש(?:בת)?(?![א-ת])|(?<![א-ת])מוצאי שבת(?![א-ת])", lambda g: _next_weekday(today, 5), False, "w")
-    rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+הקרוב)?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
+    rel(r"(?<![א-ת])[בל]?השבוע(?![א-ת])", lambda g: today, True)                     # "this week": as soon as possible
+    def end_of_month(g):
+        last = (_dt.date(today.year + (today.month == 12), today.month % 12 + 1, 1) - _dt.timedelta(days=1))
+        return min(max(_dt.date(today.year, today.month, 25), today), last)
+    rel(r"(?<![א-ת])[בל]?סוף החודש(?![א-ת])", end_of_month, True)
+    rel(r"(?<![א-ת])ב(ראשון|שלישי|רביעי|חמישי|שישי)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
+        lambda g: _next_weekday(today, _WD[g.group(1)]), False, "w")
+    rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
         lambda g: _next_weekday(today, _WD[g.group(1) or g.group(2)]), False, "w")
     tonight = re.search(r"(?<![א-ת])הלילה(?![א-ת])|(?<![a-z])tonight(?![a-z])", w)
     if tonight:
@@ -457,6 +535,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             hd = holiday_dates(out["holiday"], today)
             if hd:
                 depart = max(hd[0] - _dt.timedelta(days=1), today)       # the eve of the holiday
+                out["holiday_range"] = [hd[0].isoformat(), hd[1].isoformat()]
                 approx = True
     if ret is None:                                   # "חזרה ב-25", "עד ה-25": a day without a month
         dm = re.search(r"(?:חזרה|חוזרת|חוזרים|חוזר|return(?:ing)?|back|עד)\s*(?:on\s+|the\s+)?[בל]?\s*ה?\s*(\d{1,2})(?:st|nd|rd|th)?"
@@ -467,6 +546,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     out["depart"], out["ret"] = depart, ret
     if depart or ret:
         out["month"] = None
+        out["hmonth"] = None
+    out["heb"] = [h for h in heb if h["iso"] in [d.isoformat() for d in (depart, ret) if d]] or None
     out["approx"] = approx or None
 
     # ---- durations
@@ -530,15 +611,15 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             w = _blank(w, mm4.start(), mm4.end())
         return tot if hit else None
 
-    a1 = count_of(r"(?<![א-ת\d])" + _NUM + r"\s*(?:מבוגרים|מבוגר|adults?|בוגרים)(?![א-תa-z])")
+    a1 = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:מבוגרים|מבוגר|adults?|בוגרים)(?![א-תa-z])")
     a2 = count_of(r"(?<![א-ת])(?:מבוגר|adult)(?![א-תa-z])(?:\s+(?:אחד|one))?")
     out["adults"] = (a1 or 0) + (a2 or 0) or None
-    out["children"] = count_of(r"(?<![א-ת\d])ו?(?:" + _NUM + r"\s*)?(?:ילדים|ילדות|ילד|kids?|children|child)(?![א-תa-z])")
-    out["infants"] = count_of(r"(?<![א-ת\d])ו?(?:" + _NUM + r"\s*)?(?:תינוקות|תינוקת|תינוק|infants?|babies|baby)(?![א-תa-z])")
+    out["children"] = count_of(r"(?<![א-ת\d])ו?(?:ל\s*)?(?:" + _NUM + r"\s*)?(?:ילדים|ילדות|ילדה|ילד|kids?|children|child)(?![א-תa-z])")
+    out["infants"] = count_of(r"(?<![א-ת\d])ו?(?:ל\s*)?(?:" + _NUM + r"\s*)?(?:תינוקות|תינוקת|תינוק|infants?|babies|baby)(?![א-תa-z])")
     if plus_adults is not None:
         out["adults"] = out["adults"] or plus_adults
         out["children"] = (out["children"] or 0) + plus_kids or None
-    out["people"] = count_of(r"(?<![א-ת\d])" + _NUM + r"\s*(?:אנשים|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
+    out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:אנשים|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
     if out["adults"] is None:
         if re.search(r"(?<![א-ת])(?:ל?זוג|couple|ל?שנינו|ל?שניים|אני ו(?:אשתי|בעלי|בת זוגי|בן זוגי|חבר|חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
             out["adults"] = 2
@@ -622,6 +703,16 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             b = any(_is_word(x, _BOTH_W) for x in allw)
     if (f or s or b or tw or out["depart"] or out["nights"]) and not prod:
         places = _find_places(toks, True)
+    # IATA codes typed in capitals ("TLV to PRG")
+    used_i = {p["i"] for p in places}
+    for code in re.findall(r"(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])", text0):
+        if code in CITY_BY_CODE and code.lower() in toks:
+            i = toks.index(code.lower())
+            if i not in used_i and (f or s or b):
+                places.append({"i": i, "n": 1, "fuzzy": False, "entry": CITY_BY_CODE[code], "prefix": "",
+                               "prev": toks[i - 1] if i else ""})
+                used_i.add(i)
+    places.sort(key=lambda h: (h["fuzzy"], h["i"]))
     origin = dest = None
     rest = []
     for p in places:
@@ -726,6 +817,26 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
         elif k == "holiday":
             if v in HOLIDAY_HE:
                 out[k] = v
+        elif k == "holiday_label":
+            if isinstance(v, str):
+                out[k] = v[:30]
+        elif k == "hmonth":
+            if v in HEBREW_MONTH_HE:
+                out[k] = v
+        elif k == "holiday_range" and isinstance(v, list) and len(v) == 2:
+            try:
+                out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
+            except (TypeError, ValueError):
+                pass
+        elif k == "heb" and isinstance(v, list):
+            clean = []
+            for x in v[:4]:
+                try:
+                    if isinstance(x, dict) and isinstance(x.get("label"), str):
+                        clean.append({"label": x["label"][:30], "iso": _dt.date.fromisoformat(x["iso"]).isoformat()})
+                except (TypeError, ValueError, KeyError):
+                    pass
+            out[k] = clean
         elif k in ("nights", "adults", "children", "infants", "rooms", "ret_day") and isinstance(v, int) and 0 <= v <= 60:
             out[k] = v
         elif k == "child_ages" and isinstance(v, list) and all(isinstance(a, int) for a in v):
@@ -771,10 +882,15 @@ def _bare_answer(text: str, awaiting: Optional[str]) -> Optional[Dict[str, Any]]
 
 
 def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[_dt.date] = None) -> Dict[str, Any]:
-    today = today or _dt.date.today()
+    today = today or israel_today()          # Israel's date, never the server's UTC date
     ctx = _ctx_load(context or {})
     awaiting = ctx.pop("_awaiting", None)
     text = (query or "").strip()[:500]
+    if ctx.get("hmonth") and awaiting == "depart":      # "י״ד" / "14" as the answer to "באיזה יום בתשרי?"
+        mday = re.fullmatch(r"(?:ה\s*)?" + _GEM, _norm(text))
+        if mday and _gem_value(mday.group(1)):
+            text = "%s ב%s" % (text, HEBREW_MONTH_HE[ctx["hmonth"]])
+            ctx.pop("hmonth", None)
     x = _extract(text, today, bool(ctx))
     org_e, dst_e = x.pop("_origin"), x.pop("_dest")
     f, s, b, tw, prod = x.pop("_flags")
@@ -818,7 +934,7 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     # "כיוון אחד", a travel word... and nothing unexplained around it. Anything else ("מרשל", "כרטיס קול", "דייסון")
     # is a NEW search: the context is dropped and the message is judged on its own, as a first message.
     if ctx:
-        specific = org_e or dst_e or any(new.get(k) is not None for k in ("depart", "ret", "ret_day", "dep_day", "month", "holiday"))
+        specific = org_e or dst_e or any(new.get(k) is not None for k in ("depart", "ret", "ret_day", "dep_day", "month", "holiday", "hmonth"))
         answers = specific or bare or strong_word or any(new.get(k) is not None for k in (
             "nights", "adults", "children", "infants", "child_ages", "rooms", "one_way", "direct_only", "anywhere",
             "family", "budget", "flexible", "cabin")) or (msg_intent is not None)
@@ -853,6 +969,8 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
             merged.pop("nights", None)
         except ValueError:
             pass
+    if merged.get("depart"):
+        merged.pop("hmonth", None)
     explicit = {k: v for k, v in merged.items() if v is not None}
 
     intent = explicit.get("intent") or "unknown"
@@ -937,6 +1055,9 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
     if s.get("date_conflict"):
         return "תאריך החזרה צריך להיות אחרי היציאה. מתי חוזרים?", "return"
     if not s["depart"]:
+        if e.get("hmonth"):
+            mh = HEBREW_MONTH_HE[e["hmonth"]]
+            return "באיזה יום %s? (למשל %s ב%s, או תאריך רגיל)" % (("בחודש " if e["hmonth"] == "av" else "ב") + mh if e["hmonth"] != "av" else "באב", gematria(14), mh), "depart"
         if e.get("month"):
             return "באיזה יום ב%s %s?" % (_MON_HE_NAMES[int(e["month"][5:7])], "יוצאים" if intent == "flight" else "נכנסים"), "depart"
         return ("באיזה תאריך יוצאים? (למשל 15 בינואר, או בשבוע הבא)" if intent == "flight"

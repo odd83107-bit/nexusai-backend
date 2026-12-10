@@ -12,7 +12,7 @@ TRAVEL_LIVE_FATTAL=0 (see travel/README.md). With everything off no connection i
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -35,11 +35,13 @@ class TravelSearch(BaseModel):
     query: str
     context: Optional[Dict[str, Any]] = None
     live: bool = True          # false: answer at once (understanding + links), no source is asked
+    only: Optional[List[str]] = None   # ask just these sources, e.g. ["israir"], then ["elal"] (two-stage fill)
 
 
 @router.post("/travel/search")
 def travel_search(body: TravelSearch) -> Dict[str, Any]:
-    return add_live(answer(body.query, body.context), live=body.live)
+    only = [x for x in (body.only or []) if x in ("israir", "elal", "fattal", "travelpayouts")] or None
+    return add_live(answer(body.query, body.context), live=body.live, only=only)
 
 
 @router.get("/travel/health")

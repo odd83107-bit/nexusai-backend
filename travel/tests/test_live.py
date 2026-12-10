@@ -542,6 +542,29 @@ def test_board_and_amenity_filters_go_to_fattal_and_are_stated():
         assert s.stats()["stay_sources"]["fattal"]["calls"] == 2
 
 
+def test_only_asks_just_the_named_sources_two_stage():
+    with env():
+        http = FakeHttp(ALL)
+        s = svc(http)
+        q = "טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר"
+        a1 = add_live(answer(q, None, TODAY), s, only=["elal"])
+        assert [c["url"] for c in http.calls] == [ELAL_URL] and {x["source"] for x in a1["itineraries"]} == {"elal"}
+        assert {x["source"] for x in a1["live_status"]["flights"]["sources"] if x["state"] == "answered"} == {"elal"}
+        a2 = add_live(answer(q, None, TODAY), s)                      # the full search: El Al from the cache, Israir asked
+        assert len(http.to("elal")) == 1 and len(http.to("israir")) == 1 and len(a2["itineraries"]) >= 2
+        # the router passes `only` through and ignores unknown names
+        try:
+            from fastapi import FastAPI
+            from fastapi.testclient import TestClient
+        except Exception:
+            return
+        from travel.router import router
+        app = FastAPI()
+        app.include_router(router)
+        r = TestClient(app).post("/travel/search", json={"query": "טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", "only": ["nope"]})
+        assert r.status_code == 200
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

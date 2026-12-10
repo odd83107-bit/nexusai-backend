@@ -12,10 +12,10 @@ from __future__ import annotations
 # (code, english, hebrew, country_code, [hebrew aliases], [english aliases])
 CITIES = [
     # --- Israel (origins first) ---
-    ("TLV", "Tel Aviv", "תל אביב", "IL", ["נתבג", "נתב\"ג", "בן גוריון", "שדה התעופה בן גוריון", "תל-אביב", "תלאביב"], ["tel aviv", "tlv", "ben gurion", "telaviv"]),
+    ("TLV", "Tel Aviv", "תל אביב", "IL", ["תא", "תלאביב", "נתבג", "נתב\"ג", "בן גוריון", "שדה התעופה בן גוריון", "תל-אביב", "תלאביב"], ["tel aviv", "tlv", "ben gurion", "telaviv"]),
     ("ETM", "Eilat", "אילת", "IL", ["רמון", "נמל התעופה רמון", "איילת"], ["eilat", "ramon", "etm"]),
     ("HFA", "Haifa", "חיפה", "IL", ["חיפא"], ["haifa", "hfa"]),
-    ("JRS", "Jerusalem", "ירושלים", "IL", ["ירושליים"], ["jerusalem"]),
+    ("JRS", "Jerusalem", "ירושלים", "IL", ["ירושליים", "ירושלם"], ["jerusalem"]),
     ("TIB", "Tiberias", "טבריה", "IL", [], ["tiberias"]),
     ("DSE", "Dead Sea", "ים המלח", "IL", ["ים-המלח", "עין בוקק"], ["dead sea"]),
     # --- top destinations from Israel ---
@@ -143,7 +143,7 @@ TOWNS = [
     ("bethlehemgalil", "Bethlehem of Galilee", "בית לחם הגלילית", [], []),
     ("yokneam", "Yokneam", "יקנעם", [], ["yokneam"]),
     ("afula", "Afula", "עפולה", [], ["afula"]),
-    ("kiryatshmona", "Kiryat Shmona", "קריית שמונה", ["קרית שמונה"], ["kiryat shmona"]),
+    ("kiryatshmona", "Kiryat Shmona", "קריית שמונה", ["קרית שמונה", "קרייתשמונה"], ["kiryat shmona"]),
     ("modiin", "Modi'in", "מודיעין", [], ["modiin"]),
     ("holon", "Holon", "חולון", [], ["holon"]),
     ("hadera", "Hadera", "חדרה", [], ["hadera"]),
