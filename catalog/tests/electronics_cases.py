@@ -116,6 +116,16 @@ CASES: list[tuple[str, dict]] = [
     ("WH-1000XM5", {"top": 0, "sane_groups": True, "lead_cheapest": True, "grouped_min": 4}),
     ("65QNED80A6A", {"top": 1, "any": ["65qned80a6a"], "new_only": 1, "grouped_min": 5, "sane_groups": True}),   # display after
     ("AirPods Pro 3", {"top": 0, "sane_groups": True, "grouped_min": 4}),
+    # ── QA round 5 and the inspector's 60 groups ──
+    ("מחשב נייד lenovo 256nvme", {"top": 0, "sane_groups": True}),                 # a drive size is not a model
+    ("TN-248BK", {"top": 0, "lead_cheapest": True, "sane_groups": True}), ("RE1500", {"top": 0, "lead_cheapest": True}),
+    ("ATL-729H", {"top": 0, "lead_cheapest": True}), ("Galaxy S24 FE 256GB", {"top": 0, "lead_cheapest": True, "sane_groups": True}),
+    ("JBL Tune 530BT", {"top": 0, "lead_cheapest": True, "uniform_colour": True}),
+    ("65E7KQ", {"top": 0, "uniform_word": "pro", "sane_groups": True}),               # 65E7KQ PRO is another model
+    ("21QC003BIV", {"top": 0, "grouped_min": 4}),                                     # a full part number always joins
+    ("M110w", {"top": 0, "grouped_min": 5}),                                          # model name and part number join
+    ("WH-1000XM6", {"top": 0, "uniform_colour": True, "sane_groups": True}),
+    ("Pixel 9 Pro", {"top": 0, "has_field": "import_type"}),
     ("מזגן עילי 240NG", {"top": 0, "sane_groups": True, "one_family": ["solo", "apollo", "supreme", "alpha", "joy"]}),
     # ── the ordinary kind leads a bare type, with or without a cheapest-word ──
     ("המקרר הכי זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
@@ -125,23 +135,25 @@ CASES: list[tuple[str, dict]] = [
 ]
 
 
-_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB|MAH|HZ|MM|W)|(?:AX|AC|BE)\d+|DDR\d|[A-Z]\d{3}M?|I[3579]\d+[A-Z]*)$")
+_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB|MAH|HZ|MM|W|NVME|SSD|HDD)|(?:AX|AC|BE)\d+|DDR\d|[A-Z]\d{3}M?|I[3579]\d+[A-Z]*)$")
 _STORAGE = re.compile(r"(\d+)\s?(gb|tb)", re.IGNORECASE)
 
 
 def insane(results: list[dict]) -> list[str]:
+    from .. import index
     """What is wrong with the store comparison of each result: a generic "model", offers of another storage size or
     another condition, or prices more than twice apart with a saving still claimed."""
     wrong = []
     for n, h in enumerate(results, 1):
         if h.get("model") and _GENERIC_MODEL.match(h["model"]):
             wrong.append(f"#{n} model \"{h['model']}\" is not a manufacturer's code")
+        part = bool(h.get("model")) and index._is_part_number(h["model"])       # one configuration by definition
         own = sorted(set(m.group(1) + m.group(2).lower() for m in _STORAGE.finditer(h["title"])))
         prices = [h["price"]]
         for o in h["other_offers"]:
             prices.append(o["price"])
             other = sorted(set(m.group(1) + m.group(2).lower() for m in _STORAGE.finditer(o["title"])))
-            if other != own:
+            if other != own and not part:
                 wrong.append(f"#{n} {own} grouped with {other}: {o['title'][:50]}")
             if o.get("condition") != h.get("condition"):
                 wrong.append(f"#{n} {h.get('condition')} grouped with {o.get('condition')}: {o['title'][:50]}")
@@ -191,6 +203,17 @@ def main(argv: list[str]) -> int:
                 families = {next((f for f in want["one_family"] if f in o["title"].lower()), "") for o in offers} - {""}
                 if len(families) > 1:
                     wrong.append(f"#{n} groups different models: {sorted(families)}")
+            if want.get("uniform_word") and len(offers) > 1:
+                has = {want["uniform_word"] in o["title"].lower().split() for o in offers}
+                if len(has) > 1:
+                    wrong.append(f"#{n} groups titles with and without \"{want['uniform_word']}\"")
+            if want.get("uniform_colour") and len(offers) > 1:
+                named = {frozenset(index._COLOUR_OF[w] for w in index._words(o["title"]) if w in index._COLOUR_OF) for o in offers}
+                named.discard(frozenset())
+                if len(named) > 1:
+                    wrong.append(f"#{n} groups different colours: {sorted(sorted(c) for c in named)}")
+            if want.get("has_field") and any(want["has_field"] not in o for o in offers):
+                wrong.append(f"#{n} an offer has no {want['has_field']}")
             for o in offers:
                 if o["store"] in want.get("condition_of", {}) and o.get("condition") != want["condition_of"][o["store"]]:
                     wrong.append(f"#{n} {o['store']} has condition {o.get('condition')}, expected {want['condition_of'][o['store']]}")

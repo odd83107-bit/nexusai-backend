@@ -4,7 +4,7 @@
     python -m catalog.tests.golden_search --check            compare the current index.py with the frozen answers
     python -m catalog.tests.golden_search --diff             run the frozen pre-rewrite index (legacy_index.py) and the
                                                              current index.py side by side on the database as it is now
-    options:  --db <path>     use another database file (default: catalog/catalog.db, or $CATALOG_DB)
+    options:  --db <path>     use this database file instead (see "Which database" below)
               --random <n>    (--diff only) add n queries generated from the catalogue's own titles
               --legacy        (--write only) answer with legacy_index.py instead of index.py
 
@@ -12,8 +12,13 @@ Since 2026-12-09 the golden file holds the answers AFTER three deliberate rule c
 accessories, price / quality words, shoppers' names — see electronics_cases.py), so `--diff` against the frozen
 pre-rewrite code now reports those queries (42 of the original 362 on the database of that day) and nothing else.
 
-`--check` needs the very database the golden file was written from (its SHA-1 is stored in the file);
-after a crawl the database differs, and `--diff` is the test to run. Exit code 0 = no differences.
+Which database. The golden file is tied to ONE fixed database, the one committed in git as `catalog/catalog.db` when
+it was written (20,294 products, 15 stores). Its git blob id is stored in the file as "db_git_blob". Without `--db`,
+`--write` takes the blob of `HEAD:catalog/catalog.db` and `--check` takes the blob named in the golden file, both read
+from git's history into a temporary file: the working copy of catalog/catalog.db (changed by every crawl and merge on
+the machine) is never used, so the guard means the same on every checkout that has this history. With `--db <file>` the
+file's SHA-1 must match the one stored in the golden file. After a crawl, `--diff` (old code against new code on the
+database as it is now) is the test to run. Exit code 0 = no differences.
 """
 from __future__ import annotations
 
@@ -177,6 +182,30 @@ def compare(want: dict, got: dict) -> list[str]:
     return problems
 
 
+def _committed_db(blob: str | None = None) -> tuple[str, str]:
+    """(path of a temporary copy, git blob id) of `catalog/catalog.db`: the one the blob names, else the one at HEAD."""
+    import subprocess
+    import tempfile
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+    def git(*args: str) -> bytes:
+        return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
+    try:
+        blob = blob or git("rev-parse", "HEAD:catalog/catalog.db").decode().strip()
+        folder = os.path.join(tempfile.gettempdir(), "nexusai-golden")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, blob + ".db")
+        size = int(git("cat-file", "-s", blob).decode().strip())
+        if not os.path.exists(path) or os.path.getsize(path) != size:
+            with open(path + ".part", "wb") as fh:
+                fh.write(git("cat-file", "blob", blob))
+            os.replace(path + ".part", path)
+        return path, blob
+    except (subprocess.CalledProcessError, OSError) as exc:
+        raise SystemExit(f"Cannot read the golden database from git ({exc}). Run from a clone with the full history, "
+                         f"or pass --db with the file whose SHA-1 is in golden_search.json.")
+
+
 def _file_sha(path: str) -> str:
     h = hashlib.sha1()
     with open(path, "rb") as fh:
@@ -189,8 +218,16 @@ def main(argv: list[str]) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    blob = None
     if "--db" in argv:
         os.environ["CATALOG_DB"] = os.path.abspath(argv[argv.index("--db") + 1])
+    elif "--diff" not in argv:
+        wanted = None
+        if "--write" not in argv and os.path.exists(GOLDEN):
+            with open(GOLDEN, encoding="utf-8") as fh:
+                wanted = json.load(fh).get("db_git_blob")
+        path, blob = _committed_db(wanted)
+        os.environ["CATALOG_DB"] = path
     from .. import index
     from . import legacy_index
     legacy_index.DB_PATH = index.DB_PATH
@@ -200,7 +237,12 @@ def main(argv: list[str]) -> int:
     if "--write" in argv:
         source = legacy_index if "--legacy" in argv else index
         source.load()
-        data = {"db_sha1": _file_sha(db), "db_products": source.stats()["products"], "queries": snapshot(source, queries)}
+        data = {"db": "catalog/catalog.db as committed in git (blob db_git_blob); fixed for everyone",
+                "db_git_blob": blob, "db_sha1": _file_sha(db), "db_products": source.stats()["products"],
+                "queries": snapshot(source, queries)}
+        if blob is None:
+            data.pop("db_git_blob")
+            data["db"] = "a file given with --db (not from git): check needs --db with the same file"
         with open(GOLDEN, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False, indent=0)
         print(f"wrote {len(queries)} queries ({data['db_products']} products) to {GOLDEN}")

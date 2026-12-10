@@ -283,14 +283,6 @@ def model_key(title: str) -> str | None:
 # "iPhone16", "Series9", "Gen3": a name with its number glued on, not a code
 _NAME_WITH_NUMBER = frozenset("iphone ipad galaxy pixel redmi poco note tab watch series gen generation mark model type version ver vol "
                               "pro max plus ultra mini air lite hero switch xbox playstation windows android core ryzen".split())
-def code_hint(title: str) -> bool:
-    """Cheap test before looking for codes: a letter and a digit side by side somewhere in the title."""
-    return _LETTER_DIGIT.search(title) is not None
-
-
-_LETTER_DIGIT = re.compile(r"[A-Za-z]\d|\d[A-Za-z]")
-
-
 def _is_part_number(code: str) -> bool:
     """A full part number (21QC003BIV, RF60C7012SL): ten characters or more, letters and digits both thrice or more."""
     letters = sum(c.isalpha() for c in code)
@@ -311,6 +303,7 @@ def _codes(title: str) -> list[str]:
 
 
 _TIER_AFTER_CODE = re.compile(r"^[\s\-–]*(pro|plus|max|ultra|lite|fe|mini|פרו|פלוס|מקס|אולטרה|אולטרא|לייט|מיני)(?![a-zא-ת0-9])", re.IGNORECASE)
+_TIER_NOT_A_MODEL = frozenset("sqd mini micro rgb led express ultimate evo series".split())     # "Pro Express", "Pro SQD-Mini"
 _TIER_NAMES = {"פרו": "pro", "פלוס": "plus", "מקס": "max", "אולטרה": "ultra", "אולטרא": "ultra", "לייט": "lite", "מיני": "mini"}
 
 
@@ -320,8 +313,12 @@ def _tier_after(title: str, code: str) -> str:
         if m.group(0).translate(_NOT_CODE).upper() == code:
             tier = _TIER_AFTER_CODE.match(title[m.end():])
             if tier:
-                word = tier.group(1).lower()
-                return _TIER_NAMES.get(word, word)
+                after = re.match(r"[\s\-–]*([^\s\-–,|/()]*)", title[m.end() + tier.end():]).group(1).lower()
+                # "PRO" at the end, before a size, a Hebrew word or a screen type is the model's name; "Mini LED",
+                # "Mini RGB" and "Pro Express" are a technology or a product name and say nothing about the model
+                if after not in _TIER_NOT_A_MODEL:
+                    word = tier.group(1).lower()
+                    return _TIER_NAMES.get(word, word)
     return ""
 
 
@@ -337,6 +334,7 @@ _NOT_A_MODEL = re.compile(
     r"|DDR\d[A-Z]?(?:\d+)?|PC\d\d+|SODIMM\d*|M2\d*|NVME\d*|SATA\d*|USB\d+[A-Z]*|USBC\d*|TYPEC\d*|HDMI\d+|DP\d+|RJ\d+|CAT\d[A-Z]?"
     r"|IP[X\d]\d?[K]?|IK\d+|MIL\d+[A-Z]?"                                      # IP68, IPX4
     r"|[ABHQXZ]\d{3}[A-Z]{0,3}\d?|[A-Z]\d{3}M|LGA\d+|AM\d[A-Z]?|TRX\d+"       # B760M, X870E, Z790, LGA1700, AM5
+    r"|[IR][3579]\d{1,2}(?:TH|ND|RD|ST|GEN)|\d{1,2}(?:TH|ND|RD)GEN|GEN\d+"                     # i5-11th, 12thGen
     r"|I[3579]\d{4,5}[A-Z]{0,3}|R[3579]\d{4}[A-Z0-9]{0,3}|RYZEN\d.*|CORE[IU]?\d.*|ULTRA[579]\d*[A-Z]*|N\d{3,4}|M[1-5](?:PRO|MAX|ULTRA)?"
     r"|(?:RTX|GTX|RX|GT|ARC|MX)\d{3,4}[A-Z]{0,3}\d*(?:GB)?"                       # RTX4060TI
     r"|(?:WINDOWS|WIN|ANDROID|IOS|OFFICE)\d+[A-Z]*|\d+(?:IN|PCS|PC|PK)\d*"
@@ -444,7 +442,14 @@ def _traits(words: list[str], brand: str) -> tuple[str, str, str, str]:
         kind = taxo.NAME_TO_TYPE.get(" ".join(words[:size]), "")
         if kind:
             break
-    colour = "/".join(sorted({_COLOUR_OF[w] for w in words if w in _COLOUR_OF}))     # "אפור זית" is not "כסוף"
+    # The first colour named, with the next word when it is a colour too: "אפור זית" (grey + olive) is not "כסוף"
+    # (grey). Colours named further on usually describe a part ("ידיות שחורות") and are not the product's colour.
+    at = next((i for i, w in enumerate(words) if w in _COLOUR_OF), -1)
+    colour = ""
+    if at >= 0:
+        colour = _COLOUR_OF[words[at]]
+        if at + 1 < len(words) and words[at + 1] in _COLOUR_OF and _COLOUR_OF[words[at + 1]] != colour:
+            colour += "/" + _COLOUR_OF[words[at + 1]]
     return "+".join(storage), maker, kind, colour
 
 
@@ -783,7 +788,7 @@ class _Builder:
         if state:                                        # never one store's offer of the new model
             _add(words_p, _FACET + "k:", n)
         own = "title:" + _NOT_KEY.sub("", title.lower()) + "|" + (state or "")
-        codes = _codes(title) if code_hint(title) else []
+        codes = _codes(title)
         code = codes[0] if codes else None
         if code:                                         # same code, and nothing in the two titles that contradicts
             storage, maker, kind, colour = _traits(words, brand or "")
@@ -838,16 +843,18 @@ class _Builder:
         if not self.coded:
             return
         # "M110W" alone joins "7MD66F" when titles of the same product type carry both, and only one main code
+        by_code: dict[str, list] = {}
+        for entry in self.coded:                         # index once: the join below must not scan every code per name
+            by_code.setdefault(entry[0], []).append(entry)
         for (other, kind), mains in self.second.items():
-            if len(mains) != 1:
+            if len(mains) != 1 or other not in by_code:
                 continue
             main = next(iter(mains))
-            for (code, state, storage), traits in list(self.coded.items()):
-                if code != other:
-                    continue
-                target = self.coded.get((main, state, storage))
+            for entry in by_code[other]:
+                target = self.coded.get((main, entry[1], entry[2]))
                 if target is None:
                     continue
+                traits = self.coded[entry]
                 for t, key in list(traits.items()):
                     if t[1] == kind and t not in target:
                         target[t] = key

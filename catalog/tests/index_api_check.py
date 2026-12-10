@@ -144,7 +144,7 @@ def main(argv: list[str]) -> int:
         """A result without the fields added after the freeze (`condition`), to compare with the frozen old code."""
         if isinstance(result, list):
             return [as_before(r) for r in result]
-        return {k: v for k, v in result.items() if k != "condition"} if isinstance(result, dict) else result
+        return {k: v for k, v in result.items() if k not in ("condition", "import_type")} if isinstance(result, dict) else result
 
     def same_answers() -> bool:
         old.load()
