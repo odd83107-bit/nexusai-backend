@@ -2,6 +2,7 @@ import asyncio
 import il_direct
 from catalog import index as catalog_index
 from catalog import refresh as catalog_refresh
+import guard
 from collections import deque
 import builtins
 import html
@@ -29,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v39-food"
+BUILD_TAG = "2026-12-10-v40-grocery-food-menus"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -427,9 +428,17 @@ try:
     app.include_router(_food_router)
 except Exception as _food_exc:
     print(f"[Food] not mounted: {type(_food_exc).__name__}: {_food_exc}", flush=True)
+
+# Grocery basket: which supermarket branch is cheapest for a shopping list (official price-transparency files).
+try:
+    from grocery.router import router as _grocery_router
+    app.include_router(_grocery_router)
+except Exception as _grocery_exc:
+    print(f"[Grocery] not mounted: {type(_grocery_exc).__name__}: {_grocery_exc}", flush=True)
+# Browsers may call us only from our own site, Lovable's preview hosts and a developer's machine (see guard.py).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origin_regex=guard.ORIGIN_REGEX,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -440,14 +449,22 @@ app.add_middleware(
 async def add_private_network_headers(request, call_next):
     if request.method == "OPTIONS":
         response = Response(status_code=200)
-        response.headers["Access-Control-Allow-Private-Network"] = "true"
-        response.headers["Access-Control-Allow-Origin"] = "*"
-        response.headers["Access-Control-Allow-Methods"] = "*"
-        response.headers["Access-Control-Allow-Headers"] = "*"
+        origin = request.headers.get("origin")
+        if guard.origin_allowed(origin):
+            response.headers["Access-Control-Allow-Private-Network"] = "true"
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Methods"] = "*"
+            response.headers["Access-Control-Allow-Headers"] = "*"
+            response.headers["Access-Control-Max-Age"] = "600"
+        response.headers["Vary"] = "Origin"
         return response
     response = await call_next(request)
     response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
+
+
+# Private pages need the admin key; one address cannot flood the search (see guard.py). Added last = runs first.
+app.middleware("http")(guard.protect)
 
 
 @app.get("/health")
