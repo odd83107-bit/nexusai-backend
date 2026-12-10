@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v38-open-search-live-only"
+BUILD_TAG = "2026-12-10-v39-food"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -420,6 +420,13 @@ try:
     app.include_router(_travel_router)
 except Exception as _travel_exc:
     print(f"[Travel] not mounted: {type(_travel_exc).__name__}: {_travel_exc}", flush=True)
+
+# Food: dishes, prices and delivery terms from restaurants' own ordering systems; same defensive mounting.
+try:
+    from food.router import router as _food_router
+    app.include_router(_food_router)
+except Exception as _food_exc:
+    print(f"[Food] not mounted: {type(_food_exc).__name__}: {_food_exc}", flush=True)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
