@@ -1,7 +1,1311 @@
 {
- "run_no": 3,
- "last_run": "2026-12-10T00:30+02:00",
+ "run_no": 4,
+ "last_run": "2026-12-10T13:20+02:00",
  "faults": {
+  "health|server": {
+   "kind": "health",
+   "subject": "server",
+   "expected": "/health מחזיר ok",
+   "got": "HTTP 502",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|100-100 מבית 100% חשמל": {
+   "kind": "store_drop",
+   "subject": "100-100 מבית 100% חשמל",
+   "expected": "כ-5102 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|2click": {
+   "kind": "store_drop",
+   "subject": "2click",
+   "expected": "כ-1946 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ADA Club": {
+   "kind": "store_drop",
+   "subject": "ADA Club",
+   "expected": "כ-859 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ALL In Cell": {
+   "kind": "store_drop",
+   "subject": "ALL In Cell",
+   "expected": "כ-188 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Audio Video": {
+   "kind": "store_drop",
+   "subject": "Audio Video",
+   "expected": "כ-259 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|BenKeePcs": {
+   "kind": "store_drop",
+   "subject": "BenKeePcs",
+   "expected": "כ-198 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Benda Store": {
+   "kind": "store_drop",
+   "subject": "Benda Store",
+   "expected": "כ-1238 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|CS אלקטרוניקה": {
+   "kind": "store_drop",
+   "subject": "CS אלקטרוניקה",
+   "expected": "כ-186 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Cfix": {
+   "kind": "store_drop",
+   "subject": "Cfix",
+   "expected": "כ-2107 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Com4Tech": {
+   "kind": "store_drop",
+   "subject": "Com4Tech",
+   "expected": "כ-3566 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Crazyedi": {
+   "kind": "store_drop",
+   "subject": "Crazyedi",
+   "expected": "כ-665 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Creama+": {
+   "kind": "store_drop",
+   "subject": "Creama+",
+   "expected": "כ-307 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Ezone מוצרי חשמל": {
+   "kind": "store_drop",
+   "subject": "Ezone מוצרי חשמל",
+   "expected": "כ-5022 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|FootArmy": {
+   "kind": "store_drop",
+   "subject": "FootArmy",
+   "expected": "כ-1997 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Fuse Stereo": {
+   "kind": "store_drop",
+   "subject": "Fuse Stereo",
+   "expected": "כ-1009 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|GMX Direct": {
+   "kind": "store_drop",
+   "subject": "GMX Direct",
+   "expected": "כ-62 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|GSM טכנולוגיות": {
+   "kind": "store_drop",
+   "subject": "GSM טכנולוגיות",
+   "expected": "כ-1022 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|GameDrive": {
+   "kind": "store_drop",
+   "subject": "GameDrive",
+   "expected": "כ-16 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Home Cell": {
+   "kind": "store_drop",
+   "subject": "Home Cell",
+   "expected": "כ-312 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 2
+  },
+  "store_drop|Homeetec בית חכם": {
+   "kind": "store_drop",
+   "subject": "Homeetec בית חכם",
+   "expected": "כ-176 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|House of Marley": {
+   "kind": "store_drop",
+   "subject": "House of Marley",
+   "expected": "כ-42 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|IT-SMART": {
+   "kind": "store_drop",
+   "subject": "IT-SMART",
+   "expected": "כ-1216 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|MAIZ": {
+   "kind": "store_drop",
+   "subject": "MAIZ",
+   "expected": "כ-1840 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|MallShoes קניון המותגים": {
+   "kind": "store_drop",
+   "subject": "MallShoes קניון המותגים",
+   "expected": "כ-8290 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|MarkShop": {
+   "kind": "store_drop",
+   "subject": "MarkShop",
+   "expected": "כ-780 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|Miele": {
+   "kind": "store_stale",
+   "subject": "Miele",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Mobeess": {
+   "kind": "store_drop",
+   "subject": "Mobeess",
+   "expected": "כ-291 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Mobi Cell": {
+   "kind": "store_drop",
+   "subject": "Mobi Cell",
+   "expected": "כ-208 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|NexTech": {
+   "kind": "store_drop",
+   "subject": "NexTech",
+   "expected": "כ-865 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|PCone": {
+   "kind": "store_drop",
+   "subject": "PCone",
+   "expected": "כ-7254 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Play4Fun": {
+   "kind": "store_drop",
+   "subject": "Play4Fun",
+   "expected": "כ-144 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Powercon": {
+   "kind": "store_drop",
+   "subject": "Powercon",
+   "expected": "כ-3700 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ShopElectrons": {
+   "kind": "store_drop",
+   "subject": "ShopElectrons",
+   "expected": "כ-2769 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Sneakers Online": {
+   "kind": "store_drop",
+   "subject": "Sneakers Online",
+   "expected": "כ-4420 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|SuperPrice": {
+   "kind": "store_drop",
+   "subject": "SuperPrice",
+   "expected": "כ-43 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|T.R.P": {
+   "kind": "store_drop",
+   "subject": "T.R.P",
+   "expected": "כ-610 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|TS Shop": {
+   "kind": "store_drop",
+   "subject": "TS Shop",
+   "expected": "כ-342 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|TechZone": {
+   "kind": "store_drop",
+   "subject": "TechZone",
+   "expected": "כ-1428 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|Triple Y": {
+   "kind": "store_drop",
+   "subject": "Triple Y",
+   "expected": "כ-147 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T00:30+02:00",
+   "runs": 2
+  },
+  "store_drop|Turbo PC": {
+   "kind": "store_drop",
+   "subject": "Turbo PC",
+   "expected": "כ-970 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|UNLOCKIT": {
+   "kind": "store_drop",
+   "subject": "UNLOCKIT",
+   "expected": "כ-102 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|VENTA": {
+   "kind": "store_drop",
+   "subject": "VENTA",
+   "expected": "כ-202 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|We24": {
+   "kind": "store_drop",
+   "subject": "We24",
+   "expected": "כ-88 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|WeShoes": {
+   "kind": "store_drop",
+   "subject": "WeShoes",
+   "expected": "כ-1702 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|YCP": {
+   "kind": "store_drop",
+   "subject": "YCP",
+   "expected": "כ-1054 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|YoYo Digital": {
+   "kind": "store_drop",
+   "subject": "YoYo Digital",
+   "expected": "כ-1258 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|headphones.co.il": {
+   "kind": "store_drop",
+   "subject": "headphones.co.il",
+   "expected": "כ-315 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|iCell": {
+   "kind": "store_drop",
+   "subject": "iCell",
+   "expected": "כ-1006 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|iPlace": {
+   "kind": "store_drop",
+   "subject": "iPlace",
+   "expected": "כ-395 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|א&א מחשבים": {
+   "kind": "store_drop",
+   "subject": "א&א מחשבים",
+   "expected": "כ-9132 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אבי סופר": {
+   "kind": "store_drop",
+   "subject": "אבי סופר",
+   "expected": "כ-3701 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אופיס דיפו": {
+   "kind": "store_drop",
+   "subject": "אופיס דיפו",
+   "expected": "כ-1492 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אורסייל": {
+   "kind": "store_drop",
+   "subject": "אורסייל",
+   "expected": "כ-840 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אושר מחשבים וסלולר": {
+   "kind": "store_drop",
+   "subject": "אושר מחשבים וסלולר",
+   "expected": "כ-3936 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אייבורי": {
+   "kind": "store_drop",
+   "subject": "אייבורי",
+   "expected": "כ-6186 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|איידיגיטל iDigital": {
+   "kind": "store_drop",
+   "subject": "איידיגיטל iDigital",
+   "expected": "כ-462 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אייס": {
+   "kind": "store_drop",
+   "subject": "אייס",
+   "expected": "כ-4991 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אייפרו מודיעין": {
+   "kind": "store_drop",
+   "subject": "אייפרו מודיעין",
+   "expected": "כ-1002 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אלקטרה מיזוג אוויר": {
+   "kind": "store_drop",
+   "subject": "אלקטרה מיזוג אוויר",
+   "expected": "כ-80 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אלקטרו קליק": {
+   "kind": "store_drop",
+   "subject": "אלקטרו קליק",
+   "expected": "כ-2980 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אלקטריק הום": {
+   "kind": "store_drop",
+   "subject": "אלקטריק הום",
+   "expected": "כ-446 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|אלקטריק שופ": {
+   "kind": "store_stale",
+   "subject": "אלקטריק שופ",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-09T17:51+02:00",
+   "runs": 3
+  },
+  "store_drop|אנדר ארמור": {
+   "kind": "store_drop",
+   "subject": "אנדר ארמור",
+   "expected": "כ-463 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אספרסימו": {
+   "kind": "store_drop",
+   "subject": "אספרסימו",
+   "expected": "כ-343 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|אקו בר": {
+   "kind": "store_drop",
+   "subject": "אקו בר",
+   "expected": "כ-156 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ארטוס Camp&Go": {
+   "kind": "store_drop",
+   "subject": "ארטוס Camp&Go",
+   "expected": "כ-419 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ארליך מרכז הצילום": {
+   "kind": "store_drop",
+   "subject": "ארליך מרכז הצילום",
+   "expected": "כ-1822 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|באג": {
+   "kind": "store_drop",
+   "subject": "באג",
+   "expected": "כ-8655 מוצרים",
+   "got": "599 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|באג": {
+   "kind": "store_stale",
+   "subject": "באג",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|במביט": {
+   "kind": "store_drop",
+   "subject": "במביט",
+   "expected": "כ-349 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|בסט אלקטריק": {
+   "kind": "store_stale",
+   "subject": "בסט אלקטריק",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|בסטק Bestec": {
+   "kind": "store_drop",
+   "subject": "בסטק Bestec",
+   "expected": "כ-2445 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|ברימאג": {
+   "kind": "store_stale",
+   "subject": "ברימאג",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ג'י גאדג'ט Ggadget": {
+   "kind": "store_drop",
+   "subject": "ג'י גאדג'ט Ggadget",
+   "expected": "כ-96 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|ג.א.י מחשבים": {
+   "kind": "store_drop",
+   "subject": "ג.א.י מחשבים",
+   "expected": "כ-1864 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|גאדג'ט טים": {
+   "kind": "store_drop",
+   "subject": "גאדג'ט טים",
+   "expected": "כ-3442 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|גולדליין": {
+   "kind": "store_drop",
+   "subject": "גולדליין",
+   "expected": "כ-374 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|גולן": {
+   "kind": "store_drop",
+   "subject": "גולן",
+   "expected": "כ-301 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|גלעדי פון דיגיטל": {
+   "kind": "store_drop",
+   "subject": "גלעדי פון דיגיטל",
+   "expected": "כ-539 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|דוגית": {
+   "kind": "store_drop",
+   "subject": "דוגית",
+   "expected": "כ-1517 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|דינמיקה": {
+   "kind": "store_stale",
+   "subject": "דינמיקה",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|דניאל לייט דיזיין": {
+   "kind": "store_drop",
+   "subject": "דניאל לייט דיזיין",
+   "expected": "כ-666 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הום אלקטריק": {
+   "kind": "store_drop",
+   "subject": "הום אלקטריק",
+   "expected": "כ-389 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הום סינמה Home Cinema": {
+   "kind": "store_drop",
+   "subject": "הום סינמה Home Cinema",
+   "expected": "כ-2048 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הום סנטר": {
+   "kind": "store_drop",
+   "subject": "הום סנטר",
+   "expected": "כ-5009 מוצרים",
+   "got": "2825 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|הום סנטר": {
+   "kind": "store_stale",
+   "subject": "הום סנטר",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|היבואנים": {
+   "kind": "store_drop",
+   "subject": "היבואנים",
+   "expected": "כ-1005 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הייטקסטור iTechStore": {
+   "kind": "store_drop",
+   "subject": "הייטקסטור iTechStore",
+   "expected": "כ-7540 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|המשביר 365": {
+   "kind": "store_drop",
+   "subject": "המשביר 365",
+   "expected": "כ-4167 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הסיטונאי": {
+   "kind": "store_drop",
+   "subject": "הסיטונאי",
+   "expected": "כ-2667 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|העידן החדש": {
+   "kind": "store_drop",
+   "subject": "העידן החדש",
+   "expected": "כ-1129 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|הקול": {
+   "kind": "store_drop",
+   "subject": "הקול",
+   "expected": "כ-51 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|זול 4 יו ZOL4U": {
+   "kind": "store_drop",
+   "subject": "זול 4 יו ZOL4U",
+   "expected": "כ-1356 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|חשמל הקרן": {
+   "kind": "store_stale",
+   "subject": "חשמל הקרן",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|חשמל עודפים אאוטלט": {
+   "kind": "store_drop",
+   "subject": "חשמל עודפים אאוטלט",
+   "expected": "כ-301 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|חשמלור": {
+   "kind": "store_drop",
+   "subject": "חשמלור",
+   "expected": "כ-524 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|טאצ' סטור Touch Store": {
+   "kind": "store_drop",
+   "subject": "טאצ' סטור Touch Store",
+   "expected": "כ-3031 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|טופדיל": {
+   "kind": "store_stale",
+   "subject": "טופדיל",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|טקמובייל TecMobile": {
+   "kind": "store_drop",
+   "subject": "טקמובייל TecMobile",
+   "expected": "כ-440 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|טרוניק Tronic": {
+   "kind": "store_drop",
+   "subject": "טרוניק Tronic",
+   "expected": "כ-4027 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|י. שלום": {
+   "kind": "store_drop",
+   "subject": "י. שלום",
+   "expected": "כ-214 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|יעד לב מחשבים": {
+   "kind": "store_drop",
+   "subject": "יעד לב מחשבים",
+   "expected": "כ-527 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|יריד ביתר": {
+   "kind": "store_drop",
+   "subject": "יריד ביתר",
+   "expected": "כ-5265 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|כתום": {
+   "kind": "store_drop",
+   "subject": "כתום",
+   "expected": "כ-7744 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|לאסט פרייס": {
+   "kind": "store_stale",
+   "subject": "לאסט פרייס",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|לב החשמל": {
+   "kind": "store_drop",
+   "subject": "לב החשמל",
+   "expected": "כ-228 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|לנדרס": {
+   "kind": "store_drop",
+   "subject": "לנדרס",
+   "expected": "כ-77 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מגה ספורט": {
+   "kind": "store_drop",
+   "subject": "מגה ספורט",
+   "expected": "כ-1462 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מובייל מרקט MobileMarket": {
+   "kind": "store_drop",
+   "subject": "מובייל מרקט MobileMarket",
+   "expected": "כ-804 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מובייל סנטר": {
+   "kind": "store_drop",
+   "subject": "מובייל סנטר",
+   "expected": "כ-415 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מודן אלקטרוניקה Modan": {
+   "kind": "store_drop",
+   "subject": "מודן אלקטרוניקה Modan",
+   "expected": "כ-326 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מזגני פמילי Family": {
+   "kind": "store_drop",
+   "subject": "מזגני פמילי Family",
+   "expected": "כ-48 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מיטב ציוד משרדי": {
+   "kind": "store_drop",
+   "subject": "מיטב ציוד משרדי",
+   "expected": "כ-1043 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מיניליין": {
+   "kind": "store_drop",
+   "subject": "מיניליין",
+   "expected": "כ-231 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מנדרין חשמל": {
+   "kind": "store_drop",
+   "subject": "מנדרין חשמל",
+   "expected": "כ-691 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מקסייל MAXSALE": {
+   "kind": "store_drop",
+   "subject": "מקסייל MAXSALE",
+   "expected": "כ-49 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|מרכז העודפים": {
+   "kind": "store_drop",
+   "subject": "מרכז העודפים",
+   "expected": "כ-728 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|משרדיה": {
+   "kind": "store_drop",
+   "subject": "משרדיה",
+   "expected": "כ-3447 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|נינטנדו ישראל": {
+   "kind": "store_drop",
+   "subject": "נינטנדו ישראל",
+   "expected": "כ-917 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סודהסטרים ישראל": {
+   "kind": "store_drop",
+   "subject": "סודהסטרים ישראל",
+   "expected": "כ-115 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סופר חשמל": {
+   "kind": "store_drop",
+   "subject": "סופר חשמל",
+   "expected": "כ-1187 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סטיב מאדן": {
+   "kind": "store_drop",
+   "subject": "סטיב מאדן",
+   "expected": "כ-2249 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|סיטי דיל": {
+   "kind": "store_stale",
+   "subject": "סיטי דיל",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סים תקשורת": {
+   "kind": "store_drop",
+   "subject": "סים תקשורת",
+   "expected": "כ-430 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סימפון סלולר": {
+   "kind": "store_drop",
+   "subject": "סימפון סלולר",
+   "expected": "כ-2059 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סלמור": {
+   "kind": "store_drop",
+   "subject": "סלמור",
+   "expected": "כ-299 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סמסונג ישראל": {
+   "kind": "store_drop",
+   "subject": "סמסונג ישראל",
+   "expected": "כ-365 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סקיור גרופ": {
+   "kind": "store_drop",
+   "subject": "סקיור גרופ",
+   "expected": "כ-839 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סקצ'רס": {
+   "kind": "store_drop",
+   "subject": "סקצ'רס",
+   "expected": "כ-1298 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|סראונד סאונד": {
+   "kind": "store_drop",
+   "subject": "סראונד סאונד",
+   "expected": "כ-488 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|פוג'יקום": {
+   "kind": "store_stale",
+   "subject": "פוג'יקום",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פוט לוקר": {
+   "kind": "store_drop",
+   "subject": "פוט לוקר",
+   "expected": "כ-2395 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פוקס": {
+   "kind": "store_drop",
+   "subject": "פוקס",
+   "expected": "כ-2083 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פטקום אלקטריק אילת": {
+   "kind": "store_drop",
+   "subject": "פטקום אלקטריק אילת",
+   "expected": "כ-3146 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-09T17:51+02:00",
+   "runs": 3
+  },
+  "store_drop|פייטל": {
+   "kind": "store_drop",
+   "subject": "פייטל",
+   "expected": "כ-994 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פיסיפוניקס": {
+   "kind": "store_drop",
+   "subject": "פיסיפוניקס",
+   "expected": "כ-251 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|פירסט פרייס": {
+   "kind": "store_stale",
+   "subject": "פירסט פרייס",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פסטל ציוד משרדי": {
+   "kind": "store_drop",
+   "subject": "פסטל ציוד משרדי",
+   "expected": "כ-1354 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פקטורי 54": {
+   "kind": "store_drop",
+   "subject": "פקטורי 54",
+   "expected": "כ-4866 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פריוריטי מחשבים": {
+   "kind": "store_drop",
+   "subject": "פריוריטי מחשבים",
+   "expected": "כ-7405 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|פרינטר דיל": {
+   "kind": "store_drop",
+   "subject": "פרינטר דיל",
+   "expected": "כ-6966 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קבוצת ח.י": {
+   "kind": "store_drop",
+   "subject": "קבוצת ח.י",
+   "expected": "כ-728 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קבע אונליין": {
+   "kind": "store_drop",
+   "subject": "קבע אונליין",
+   "expected": "כ-965 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קולורס": {
+   "kind": "store_drop",
+   "subject": "קולורס",
+   "expected": "כ-1154 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קיקו קפה": {
+   "kind": "store_drop",
+   "subject": "קיקו קפה",
+   "expected": "כ-447 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קמפוס ציוד משרדי": {
+   "kind": "store_drop",
+   "subject": "קמפוס ציוד משרדי",
+   "expected": "כ-1997 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קמרה": {
+   "kind": "store_drop",
+   "subject": "קמרה",
+   "expected": "כ-7996 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קרביץ": {
+   "kind": "store_drop",
+   "subject": "קרביץ",
+   "expected": "כ-1385 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קרוקס": {
+   "kind": "store_drop",
+   "subject": "קרוקס",
+   "expected": "כ-534 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|קרשר ישראל": {
+   "kind": "store_drop",
+   "subject": "קרשר ישראל",
+   "expected": "כ-205 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|רנואר": {
+   "kind": "store_drop",
+   "subject": "רנואר",
+   "expected": "כ-1094 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|רשת מחסני איכות": {
+   "kind": "store_drop",
+   "subject": "רשת מחסני איכות",
+   "expected": "כ-1045 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שאוליאן": {
+   "kind": "store_drop",
+   "subject": "שאוליאן",
+   "expected": "כ-281 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|שוק החשמל": {
+   "kind": "store_stale",
+   "subject": "שוק החשמל",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שזר": {
+   "kind": "store_drop",
+   "subject": "שזר",
+   "expected": "כ-11967 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שטרנ'ס קפה": {
+   "kind": "store_drop",
+   "subject": "שטרנ'ס קפה",
+   "expected": "כ-724 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שיאומי ישראל": {
+   "kind": "store_drop",
+   "subject": "שיאומי ישראל",
+   "expected": "כ-331 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שיפי": {
+   "kind": "store_drop",
+   "subject": "שיפי",
+   "expected": "כ-9114 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שירות מרום": {
+   "kind": "store_drop",
+   "subject": "שירות מרום",
+   "expected": "כ-604 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_drop|שישר טכנולוגיות": {
+   "kind": "store_drop",
+   "subject": "שישר טכנולוגיות",
+   "expected": "כ-1048 מוצרים",
+   "got": "0 מוצרים",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "store_stale|תדיראן": {
+   "kind": "store_stale",
+   "subject": "תדיראן",
+   "expected": "עדכון בתוך 12 שעות",
+   "got": "עודכן לפני 33 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
+  "catalog_stale|catalog": {
+   "kind": "catalog_stale",
+   "subject": "catalog",
+   "expected": "סריקה בתוך 12 שעות",
+   "got": "הסריקה האחרונה לפני 32 שעות",
+   "first_seen": "2026-12-10T13:20+02:00",
+   "runs": 1
+  },
   "legacy|מכונת קביסה": {
    "kind": "legacy",
    "subject": "מכונת קביסה",
@@ -503,38 +1807,6 @@
    "got": "1 כרטיסים ב-1 חיפושים; למשל `אלקטרה`: תמונה – תנור אפייה משולב צר 50 ס”מ Electra EL5000W – צבע …",
    "first_seen": "2026-12-10T00:30+02:00",
    "runs": 1
-  },
-  "store_drop|Home Cell": {
-   "kind": "store_drop",
-   "subject": "Home Cell",
-   "expected": "כ-312 מוצרים",
-   "got": "0 מוצרים",
-   "first_seen": "2026-12-10T00:30+02:00",
-   "runs": 1
-  },
-  "store_drop|Triple Y": {
-   "kind": "store_drop",
-   "subject": "Triple Y",
-   "expected": "כ-147 מוצרים",
-   "got": "0 מוצרים",
-   "first_seen": "2026-12-10T00:30+02:00",
-   "runs": 1
-  },
-  "store_stale|אלקטריק שופ": {
-   "kind": "store_stale",
-   "subject": "אלקטריק שופ",
-   "expected": "עדכון בתוך 12 שעות",
-   "got": "עודכן לפני 19 שעות",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 2
-  },
-  "store_drop|פטקום אלקטריק אילת": {
-   "kind": "store_drop",
-   "subject": "פטקום אלקטריק אילת",
-   "expected": "כ-3146 מוצרים",
-   "got": "0 מוצרים",
-   "first_seen": "2026-12-09T17:51+02:00",
-   "runs": 2
   }
  },
  "store_baseline": {
@@ -542,31 +1814,36 @@
    "n": 53
   },
   "iCell": {
-   "n": 1006
+   "n": 1006,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "iPlace": {
-   "n": 395
+   "n": 395,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "איידיגיטל iDigital": {
-   "n": 462
+   "n": 462,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אלקטריק שופ": {
    "n": 1677
   },
   "באג": {
-   "n": 8655
+   "n": 8655,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "בסט אלקטריק": {
-   "n": 1486
+   "n": 1485
   },
   "ברימאג": {
-   "n": 368
+   "n": 370
   },
   "דינמיקה": {
-   "n": 550
+   "n": 552
   },
   "הום סנטר": {
-   "n": 5009
+   "n": 5009,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "חשמל הקרן": {
    "n": 511
@@ -575,13 +1852,15 @@
    "n": 662
   },
   "יריד ביתר": {
-   "n": 5265
+   "n": 5265,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "לאסט פרייס": {
-   "n": 1488
+   "n": 1311
   },
   "לב החשמל": {
-   "n": 228
+   "n": 228,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סיטי דיל": {
    "n": 4154
@@ -594,429 +1873,565 @@
    "drop_since": "2026-12-09T17:51+02:00"
   },
   "פירסט פרייס": {
-   "n": 4035
+   "n": 4026
   },
   "שוק החשמל": {
-   "n": 1827
+   "n": 1824
   },
   "תדיראן": {
-   "n": 83
+   "n": 82
   },
   "100-100 מבית 100% חשמל": {
-   "n": 5102
+   "n": 5102,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "2click": {
-   "n": 1946
+   "n": 1946,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ADA Club": {
-   "n": 859
+   "n": 859,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ALL In Cell": {
-   "n": 188
+   "n": 188,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Audio Video": {
-   "n": 259
+   "n": 259,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "BenKeePcs": {
-   "n": 198
+   "n": 198,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Benda Store": {
-   "n": 1238
+   "n": 1238,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "CS אלקטרוניקה": {
-   "n": 186
+   "n": 186,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Cfix": {
-   "n": 2107
+   "n": 2107,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Com4Tech": {
-   "n": 3566
+   "n": 3566,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Crazyedi": {
-   "n": 665
+   "n": 665,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Creama+": {
-   "n": 307
+   "n": 307,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Ezone מוצרי חשמל": {
-   "n": 5022
+   "n": 5022,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "FootArmy": {
-   "n": 1997
+   "n": 1997,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Fuse Stereo": {
-   "n": 1009
+   "n": 1009,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "GMX Direct": {
-   "n": 62
+   "n": 62,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "GSM טכנולוגיות": {
-   "n": 1022
+   "n": 1022,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "GameDrive": {
-   "n": 16
+   "n": 16,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Home Cell": {
    "n": 312,
    "drop_since": "2026-12-10T00:30+02:00"
   },
   "Homeetec בית חכם": {
-   "n": 176
+   "n": 176,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "House of Marley": {
-   "n": 42
+   "n": 42,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "IT-SMART": {
-   "n": 1216
+   "n": 1216,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "MAIZ": {
-   "n": 1840
+   "n": 1840,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "MallShoes קניון המותגים": {
-   "n": 8290
+   "n": 8290,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "MarkShop": {
-   "n": 780
+   "n": 780,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Mobeess": {
-   "n": 291
+   "n": 291,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Mobi Cell": {
-   "n": 208
+   "n": 208,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "NexTech": {
-   "n": 865
+   "n": 865,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "PCone": {
-   "n": 7254
+   "n": 7254,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Play4Fun": {
-   "n": 144
+   "n": 144,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Powercon": {
-   "n": 3700
+   "n": 3700,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ShopElectrons": {
-   "n": 2769
+   "n": 2769,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Sneakers Online": {
-   "n": 4420
+   "n": 4420,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "SuperPrice": {
-   "n": 43
+   "n": 43,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "T.R.P": {
-   "n": 610
+   "n": 610,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "TS Shop": {
-   "n": 342
+   "n": 342,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "TechZone": {
-   "n": 1428
+   "n": 1428,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "Triple Y": {
    "n": 147,
    "drop_since": "2026-12-10T00:30+02:00"
   },
   "Turbo PC": {
-   "n": 970
+   "n": 970,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "UNLOCKIT": {
-   "n": 102
+   "n": 102,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "VENTA": {
-   "n": 202
+   "n": 202,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "We24": {
-   "n": 88
+   "n": 88,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "WeShoes": {
-   "n": 1702
+   "n": 1702,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "YCP": {
-   "n": 1054
+   "n": 1054,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "YoYo Digital": {
-   "n": 1258
+   "n": 1258,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "headphones.co.il": {
-   "n": 315
+   "n": 315,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "א&א מחשבים": {
-   "n": 9132
+   "n": 9132,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אבי סופר": {
-   "n": 3701
+   "n": 3701,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אופיס דיפו": {
-   "n": 1492
+   "n": 1492,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אורסייל": {
-   "n": 840
+   "n": 840,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אושר מחשבים וסלולר": {
-   "n": 3936
+   "n": 3936,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אייבורי": {
-   "n": 6186
+   "n": 6186,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אייפרו מודיעין": {
-   "n": 1002
+   "n": 1002,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אלקטרה מיזוג אוויר": {
-   "n": 80
+   "n": 80,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אלקטרו קליק": {
-   "n": 2980
+   "n": 2980,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אלקטריק הום": {
-   "n": 446
+   "n": 446,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אנדר ארמור": {
-   "n": 463
+   "n": 463,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אספרסימו": {
-   "n": 343
+   "n": 343,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אקו בר": {
-   "n": 156
+   "n": 156,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ארטוס Camp&Go": {
-   "n": 419
+   "n": 419,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ארליך מרכז הצילום": {
-   "n": 1822
+   "n": 1822,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "במביט": {
-   "n": 349
+   "n": 349,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "בסטק Bestec": {
-   "n": 2445
+   "n": 2445,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ג'י גאדג'ט Ggadget": {
-   "n": 96
+   "n": 96,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "ג.א.י מחשבים": {
-   "n": 1864
+   "n": 1864,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "גאדג'ט טים": {
-   "n": 3442
+   "n": 3442,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "גולדליין": {
-   "n": 374
+   "n": 374,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "גולן": {
-   "n": 301
+   "n": 301,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "גלעדי פון דיגיטל": {
-   "n": 539
+   "n": 539,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "דוגית": {
-   "n": 1517
+   "n": 1517,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "דניאל לייט דיזיין": {
-   "n": 666
+   "n": 666,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "הום אלקטריק": {
-   "n": 389
+   "n": 389,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "הום סינמה Home Cinema": {
-   "n": 2048
+   "n": 2048,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "היבואנים": {
-   "n": 1005
+   "n": 1005,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "הייטקסטור iTechStore": {
-   "n": 7540
+   "n": 7540,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "המשביר 365": {
-   "n": 4167
+   "n": 4167,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "הסיטונאי": {
-   "n": 2667
+   "n": 2667,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "העידן החדש": {
-   "n": 1129
+   "n": 1129,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "הקול": {
-   "n": 51
+   "n": 51,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "זול 4 יו ZOL4U": {
-   "n": 1356
+   "n": 1356,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "חשמל עודפים אאוטלט": {
-   "n": 301
+   "n": 301,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "חשמלור": {
-   "n": 524
+   "n": 524,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "טאצ' סטור Touch Store": {
-   "n": 3031
+   "n": 3031,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "טקמובייל TecMobile": {
-   "n": 440
+   "n": 440,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "טרוניק Tronic": {
-   "n": 4027
+   "n": 4027,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "י. שלום": {
-   "n": 214
+   "n": 214,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "יעד לב מחשבים": {
-   "n": 527
+   "n": 527,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "כתום": {
-   "n": 7744
+   "n": 7744,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "לנדרס": {
-   "n": 77
+   "n": 77,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מגה ספורט": {
-   "n": 1462
+   "n": 1462,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מובייל מרקט MobileMarket": {
-   "n": 804
+   "n": 804,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מובייל סנטר": {
-   "n": 415
+   "n": 415,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מודן אלקטרוניקה Modan": {
-   "n": 326
+   "n": 326,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מזגני פמילי Family": {
-   "n": 48
+   "n": 48,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מיטב ציוד משרדי": {
-   "n": 1043
+   "n": 1043,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מיניליין": {
-   "n": 231
+   "n": 231,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מנדרין חשמל": {
-   "n": 691
+   "n": 691,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מקסייל MAXSALE": {
-   "n": 49
+   "n": 49,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "מרכז העודפים": {
-   "n": 728
+   "n": 728,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "משרדיה": {
-   "n": 3447
+   "n": 3447,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "נינטנדו ישראל": {
-   "n": 917
+   "n": 917,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סודהסטרים ישראל": {
-   "n": 115
+   "n": 115,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סופר חשמל": {
-   "n": 1187
+   "n": 1187,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סטיב מאדן": {
-   "n": 2249
+   "n": 2249,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סים תקשורת": {
-   "n": 430
+   "n": 430,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סימפון סלולר": {
-   "n": 2059
+   "n": 2059,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סלמור": {
-   "n": 299
+   "n": 299,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סקיור גרופ": {
-   "n": 839
+   "n": 839,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סקצ'רס": {
-   "n": 1298
+   "n": 1298,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סראונד סאונד": {
-   "n": 488
+   "n": 488,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פוט לוקר": {
-   "n": 2395
+   "n": 2395,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פוקס": {
-   "n": 2083
+   "n": 2083,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פייטל": {
-   "n": 994
+   "n": 994,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פיסיפוניקס": {
-   "n": 251
+   "n": 251,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פסטל ציוד משרדי": {
-   "n": 1354
+   "n": 1354,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פקטורי 54": {
-   "n": 4866
+   "n": 4866,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פריוריטי מחשבים": {
-   "n": 7405
+   "n": 7405,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "פרינטר דיל": {
-   "n": 6966
+   "n": 6966,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קבע אונליין": {
-   "n": 965
+   "n": 965,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קולורס": {
-   "n": 1154
+   "n": 1154,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קיקו קפה": {
-   "n": 447
+   "n": 447,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קמפוס ציוד משרדי": {
-   "n": 1997
+   "n": 1997,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קמרה": {
-   "n": 7996
+   "n": 7996,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קרביץ": {
-   "n": 1385
+   "n": 1385,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קרוקס": {
-   "n": 534
+   "n": 534,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קרשר ישראל": {
-   "n": 205
+   "n": 205,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "רנואר": {
-   "n": 1094
+   "n": 1094,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "רשת מחסני איכות": {
-   "n": 1045
+   "n": 1045,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שאוליאן": {
-   "n": 281
+   "n": 281,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שזר": {
-   "n": 11967
+   "n": 11967,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שטרנ'ס קפה": {
-   "n": 724
+   "n": 724,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שיאומי ישראל": {
-   "n": 331
+   "n": 331,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שיפי": {
-   "n": 9114
+   "n": 9114,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שירות מרום": {
-   "n": 604
+   "n": 604,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "שישר טכנולוגיות": {
-   "n": 1048
+   "n": 1048,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "אייס": {
-   "n": 4991
+   "n": 4991,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "סמסונג ישראל": {
-   "n": 365
+   "n": 365,
+   "drop_since": "2026-12-10T13:20+02:00"
   },
   "קבוצת ח.י": {
-   "n": 728
+   "n": 728,
+   "drop_since": "2026-12-10T13:20+02:00"
   }
  },
  "rows_watermark": "2026-12-09 22:33:43",
