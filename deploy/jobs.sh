@@ -157,6 +157,27 @@ Persistent=false
 [Install]
 WantedBy=timers.target
 EOF
+  cat > /etc/systemd/system/nexus-fx.service <<EOF
+[Unit]
+Description=Take the Bank of Israel's representative exchange rates for the travel prices
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=$self fx
+TimeoutStartSec=120
+EOF
+  cat > /etc/systemd/system/nexus-fx.timer <<'EOF'
+[Unit]
+Description=Exchange rates once a day, after the Bank of Israel publishes (about 15:30 Israel time)
+
+[Timer]
+OnCalendar=*-*-* 14:10:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
   cat > /etc/systemd/system/nexus-secupdate.service <<EOF
 [Unit]
 Description=Install operating-system security updates and a newer Caddy image
@@ -215,7 +236,8 @@ EOF
   # Housekeeping that is always safe: package-manager cache and old systemd journal.
   dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
-  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer nexus-grocery.timer >/dev/null 2>&1
+  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer nexus-grocery.timer nexus-fx.timer >/dev/null 2>&1
+  grep -q '^TRAVEL_FX_USD_ILS=' "$STATE/runtime.env" 2>/dev/null || fx
   # The very first load does not wait for the night.
   [ -s "$GROCERY_DIR/grocery.db" ] || systemctl start --no-block nexus-grocery.service
   log "timers installed"
@@ -384,6 +406,23 @@ print(json.dumps(out, ensure_ascii=False, indent=1))
 PY
 }
 
+# The Bank of Israel's representative rates (public API, no key) for showing foreign flight prices in shekels:
+# TRAVEL_FX_USD_ILS and TRAVEL_FX_EUR_ILS in /var/lib/nexus/runtime.env. The updater restarts the backend through
+# the two-slot switch when the file changes. A missing or implausible answer leaves yesterday's rate in place.
+fx() {
+  local cur rate out=""
+  for cur in USD EUR; do
+    rate=$(curl -fsS -m 20 "https://boi.org.il/PublicApi/GetExchangeRate?key=$cur" 2>/dev/null \
+      | python3 -c 'import json,sys; r = float(json.load(sys.stdin)["currentExchangeRate"]); print("%.4f" % r if 2 < r < 8 else "")' 2>/dev/null)
+    [ -n "$rate" ] || { log "exchange rate for $cur not available, keeping the previous value"; return 0; }
+    out="${out}TRAVEL_FX_${cur}_ILS=$rate"$'\n'
+  done
+  if [ "$out" != "$(cat "$STATE/runtime.env" 2>/dev/null)"$'\n' ]; then
+    printf '%s' "$out" > "$STATE/runtime.env.tmp" && mv -f "$STATE/runtime.env.tmp" "$STATE/runtime.env"
+    log "exchange rates (Bank of Israel): $(tr '\n' ' ' < "$STATE/runtime.env")"
+  fi
+}
+
 # One line a minute: time, memory used / available (MB), load, crawls running, backend search ms, products.
 sample() {
   local colour sha at port t0 ms n
@@ -494,6 +533,7 @@ status() {
 ' ' ')"
     echo "new stores waiting: $(cat "$PUB/status/queue.txt" 2>/dev/null)"
     echo "new stores being crawled on their own now: $(tr '\n' ' ' < "$STATE/fresh_running" 2>/dev/null)"
+    echo "exchange rates: $(tr '\n' ' ' < "$STATE/runtime.env" 2>/dev/null)"
     echo; echo "== grocery"
     echo "last load: $(cat "$STATE/grocery.done" 2>/dev/null)"
     echo "running now: $(systemctl is-active nexus-grocery.service 2>/dev/null); files so far: $(grep -ac 'gz=' "$GROCERY_DIR/ingest.out" 2>/dev/null); $(ls -la "$GROCERY_DIR" 2>/dev/null | grep -a 'grocery\.' | awk '{print $9"="int($5/1048576)"MB"}' | tr '\n' ' ')"
@@ -846,5 +886,6 @@ case "$JOB" in
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
   grocery) grocery; status ;;
+  fx) fx ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac

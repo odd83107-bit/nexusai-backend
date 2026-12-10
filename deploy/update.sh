@@ -174,12 +174,17 @@ ensure_jobs() { # <sha>: the merge and monitor timers always run the jobs.sh of 
 run_backend() { # <colour> <sha>
   local port; port=$(port_of "$1")
   mkdir -p "$STATE/grocery"   # the grocery price database, written by jobs.sh grocery
+  # Settings that are not secret travel with the code (deploy/public.env, only NAME=value lines are taken);
+  # runtime.env holds values the server refreshes itself (exchange rates, jobs.sh fx). The root-only file wins.
+  docker run --rm --network none "nexus-backend:$2" cat /app/deploy/public.env 2>/dev/null | tr -d '\r' \
+    | grep -E '^[A-Z][A-Z0-9_]*=' > "$STATE/public.env.new"; mv -f "$STATE/public.env.new" "$STATE/public.env"
+  [ -f "$STATE/runtime.env" ] || : > "$STATE/runtime.env"
   docker rm -f "nexus-$1" >/dev/null 2>&1
   docker run -d --name "nexus-$1" --restart unless-stopped --network host --init \
     --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
     --cap-drop ALL --security-opt no-new-privileges \
     -v "$STATE/grocery":/grocery:ro -e GROCERY_DB=/grocery/grocery.db \
-    --env-file "$ENV_FILE" -e PORT="$port" -e RATE_LIMIT_PER_MIN="$RATE_LIMIT_PER_MIN" "nexus-backend:$2" \
+    --env-file "$STATE/public.env" --env-file "$STATE/runtime.env" --env-file "$ENV_FILE" -e PORT="$port" -e RATE_LIMIT_PER_MIN="$RATE_LIMIT_PER_MIN" "nexus-backend:$2" \
     python -m uvicorn server:app --host 127.0.0.1 --port "$port" >/dev/null
 }
 
@@ -201,7 +206,8 @@ if [ -n "$LIVE_COLOUR" ]; then
 fi
 
 # A change in the backend's environment file restarts the backend through the same two-slot switch.
-ENV_SUM=$(md5sum < "$ENV_FILE" | cut -d' ' -f1)
+[ -f "$STATE/runtime.env" ] || : > "$STATE/runtime.env"
+ENV_SUM=$(cat "$ENV_FILE" "$STATE/runtime.env" | md5sum | cut -d' ' -f1)
 [ -f "$STATE/env.sum" ] || echo "$ENV_SUM" > "$STATE/env.sum"
 ENV_CHANGED=""; [ "$ENV_SUM" != "$(cat "$STATE/env.sum")" ] && ENV_CHANGED=1
 
