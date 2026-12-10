@@ -22,6 +22,12 @@ example the TCL 98C7K — and the Store API does not say which products those ar
 A hidden product's permalink redirects to its category page; such products are dropped. Only products the
 API reports in stock are read (about 3,100 of 10,350), which keeps a full run inside the time limit.
 The Eilat price goes into `specs` as "מחיר לאוספים באילת: ₪X". Delivery fees are set at checkout.
+
+To keep runs short, a product's page is read only when it is new, when its Store API (Eilat) price differs
+from the Eilat price stored last time, or on a rotating 1-in-20 recheck; otherwise last run's page price is
+kept (read from this store's rows in the catalogue). Both prices move together, so an unchanged Eilat price
+means an unchanged all-Israel price. Category listing pages were checked as a cheaper source and dropped:
+the brand "store" categories render their first page without the product list.
 """
 from __future__ import annotations
 
@@ -43,6 +49,8 @@ MAX_PAGES = 150          # 100 products per API page
 
 MIN_KEPT = 0.3           # below this share of readable product pages the page layout has changed: raise
 CHECK_AFTER = 100        # product pages read before the share is first checked
+MARKER = "pcprice"       # written in specs of every row this crawler saves; rows without it are never reused
+RECHECK_EVERY = 20       # every 20th known product has its page read again even when its price has not moved
 
 _SHEKEL = r'(?:₪|&#0*8362;?|&#[xX]0*20[aA]{2};?|&shekel;)'
 _NUM = r'(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)'
@@ -117,7 +125,7 @@ def build(item: dict, body: str) -> Product | None:
         image=images[0].get("src") if images else None,
         brand=clean_text(brands[0].get("name")) if brands else "",
         category=" > ".join(clean_text(c.get("name")) for c in item.get("categories") or []),
-        vertical="electronics", in_stock=bool(item.get("is_in_stock", True)), specs=note,
+        vertical="electronics", in_stock=bool(item.get("is_in_stock", True)), specs=_specs(note),
     )
 
 
@@ -163,9 +171,74 @@ def _check(state: dict, final: bool = False) -> None:
         raise LayoutChanged(f"{KEY}: only {kept} of {read} product pages gave a price both sources agree on")
 
 
+def _specs(note: str) -> str:
+    """The specs text of a row: the Eilat-price note (when there is one) and the marker of this crawler."""
+    return f"{note} · {MARKER}" if note else MARKER
+
+
+def api_price(item: dict) -> float:
+    """The Store API price of an item (the Eilat price), 0 when missing."""
+    prices = item.get("prices") or {}
+    try:
+        return int(prices.get("price") or 0) / (10 ** int(prices.get("currency_minor_unit", 2)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def previous_prices(db_path: str | None = None) -> dict[str, tuple[float, float]]:
+    """sku -> (all-Israel price, Eilat price) from this store's rows in the catalogue, read-only.
+
+    The Eilat price is the one in the specs note, or the price itself when there is no note (an item the
+    Eilat exemption does not cover). Rows without the marker (written by an older version, which kept the Eilat price as the price) are left out,
+    so those products are always re-read; empty when there is no catalogue yet.
+    """
+    import os
+    import sqlite3
+    if db_path is None:
+        from .. import index
+        db_path = index.DB_PATH
+    if not os.path.exists(db_path):
+        return {}
+    out: dict[str, tuple[float, float]] = {}
+    try:
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            rows = con.execute("SELECT sku, price, specs FROM products WHERE store = ?", (KEY,)).fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+    for sku, price, specs in rows:
+        if MARKER not in (specs or "").split():
+            continue          # a row from an older crawler (it stored the Eilat price as the price): always re-read
+        m = re.search(r"מחיר לאוספים באילת: ₪([\d,]+(?:\.\d+)?)", specs or "")
+        out[str(sku)] = (float(price), float(m.group(1).replace(",", "")) if m else float(price))
+    return out
+
+
+def reuse(item: dict, before: tuple[float, float]) -> Product | None:
+    """A Product with last run's page price, when the Store API (Eilat) price has not moved since."""
+    regular, eilat_before = before
+    eilat = api_price(item)
+    if not eilat or abs(eilat - eilat_before) > 0.5 or regular <= 0:
+        return None
+    images = item.get("images") or []
+    brands = item.get("brands") or []
+    note = f"מחיר לאוספים באילת: ₪{eilat:,.0f}" if 0 < eilat < regular else ""
+    return Product(
+        store=KEY, store_name=NAME, sku=str(item["id"]), title=clean_text(item.get("name")), price=regular,
+        url=item["permalink"], image=images[0].get("src") if images else None,
+        brand=clean_text(brands[0].get("name")) if brands else "",
+        category=" > ".join(clean_text(c.get("name")) for c in item.get("categories") or []),
+        vertical="electronics", in_stock=bool(item.get("is_in_stock", True)), specs=_specs(note),
+    )
+
+
 async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
     state = {"errors": 0, "read": 0, "kept": 0}
     seen: set[str] = set()
+    known = previous_prices()
+    checked = 0
     for page in range(1, MAX_PAGES + 1):
         r = await _get(client, API, state, params={"per_page": 100, "page": page, "stock_status": "instock"})
         if r is None:
@@ -178,6 +251,13 @@ async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
             if not sku or sku in seen or not item.get("permalink"):
                 continue
             seen.add(sku)
+            checked += 1
+            again = known.get(sku)
+            if again and checked % RECHECK_EVERY:
+                kept = reuse(item, again)
+                if kept:
+                    yield kept
+                    continue
             found = await product(client, item, state)
             _check(state)
             if found:
