@@ -8,7 +8,8 @@ from memory in a few milliseconds. No paid search API is involved.
 | File | Role |
 |---|---|
 | `stores/<store>.py` | One crawler per store or per platform. Exposes `KEY`, `NAME`, `async crawl(client)` yielding `Product`. |
-| `stores/__init__.py` | `STORES_BY_VERTICAL` — which stores belong to which vertical. |
+| `stores/__init__.py`, `stores/enabled.txt` | Registry: which stores are crawled, per vertical. |
+| `shipping.py` | Delivery terms: hand-checked `shipping.json` first, then confident entries of `shipping_auto.json`. |
 | `models.py` | `Product` record. |
 | `index.py` | SQLite storage, in-memory search, referral tag on outgoing links. |
 | `crawl.py` | Runs the crawl: `python -m catalog.crawl electronics [store_key ...]` |
@@ -48,6 +49,9 @@ from memory in a few milliseconds. No paid search API is involved.
 
 ## Final price: delivery, instalments, pickup (`shipping.py`, `shipping.json`)
 - `shipping.json` holds each store's published terms, collected from its own policy and product pages (with sources).
+- `shipping_auto.json` (written by `shipping_collect.py`, with the evidence sentence kept) is a fallback for stores without a hand-checked
+  entry, only for entries marked confident (43 stores). Never for a large appliance unless the entry states a large-product fee.
+  Left out after checking against the store's page: orsale, sodastream (their fee holds only below an order amount).
 - Offers of the same model are ranked by product price + delivery fee. A store that does not publish its fee is
   compared on product price alone and labelled "דמי משלוח נקבעים בקופה" — never guessed.
 - Price decides the ranking; delivery time, instalments and pickup are shown next to it, not ranked on.
@@ -62,16 +66,39 @@ from memory in a few milliseconds. No paid search API is involved.
   Hashmal HaKeren, Home Center, Bug, Ivory (its Admitad program is listed as closed), Traklin, City Deal.
 - Affiracle (affiracle.com): 53 programs, mostly small shops; none of our stores. Has AliExpress (up to 16%).
 
-## Keeping prices fresh (`crawl.py`, `refresh.py`, `publish.py`, `.github/workflows/crawl.yml`)
-- GitHub Actions crawls four times a day and force-pushes `catalog.db` to the `catalogue-data` branch.
-- The running server downloads that file every 15 minutes and swaps it in — no redeploy, no downtime.
-- A store whose crawl fails or shrinks below 60% of its previous size keeps its old rows.
-- First Price, Fujicom and LastPrice refuse GitHub's (foreign) servers. The Tel Aviv EC2 box crawls them four times
-  a day (`~/il_crawl.sh`, systemd timer `ilcrawl.timer`, 45 minutes before each GitHub run; log `~/il_crawl.log`) and
-  serves the result at `http://51.17.133.113:8000/catalog/il.db`; the GitHub run pulls it in with `catalog.merge`.
-  The box downloads the code fresh from GitHub on every run and holds no credentials.
+## Where it runs and how prices stay fresh (`crawl.py`, `merge.py`, `publish.py`, `.github/workflows/crawl.yml`, `deploy/update.sh`)
+- **Home: the Tel Aviv server** (`https://51-17-133-113.sslip.io`; `/health` shows `build`, `/deploy/version` the commit).
+  A push to `main` is picked up within about three minutes (`deploy/update.sh`, blue/green slots): the new build must
+  answer `/health` before traffic moves; a build that fails stays out, the old one keeps serving, and later deploys wait
+  until it is fixed. The Render server is only a stale fallback.
+- **Crawl -> merge -> publish -> pull.** (1) The Tel Aviv box downloads `main` fresh every four hours (`~/il_crawl.sh`,
+  `python3 -m catalog.crawl all`, Python 3.9, `CRAWL_STORE_MINUTES=180`, eight stores in parallel) and serves the result at
+  `http://51.17.133.113:8000/catalog/il.db`. (2) The GitHub workflow `crawl.yml` (every two hours, or `gh workflow run crawl.yml`)
+  merges that file with `catalog.merge` and (3) publishes `catalog.db.gz` to branch `catalogue-data`. (4) The servers pull it
+  every 15 minutes and swap it in, no redeploy. A new store therefore shows after the next crawl plus a merge: check
+  `/catalog/stats` for its name; "registered" is not "live".
+- A store whose crawl fails or shrinks below 60% of its previous size keeps its old rows (`crawl.py`, `merge.py`); rows whose
+  title states a monthly payment are dropped at merge.
+- **A store removed from the registry is deleted from the catalogue at the next merge** (`merge.py`).
+- After every push watch `/health` and that `/catalog/stats` `products` stays within 10% of before; revert at once if not.
 - Manual fallback from any computer in Israel: crawl, then `python -m catalog.publish`.
-- `GET /monitor/searches` on the backend lists visitors' searches and flags failed, slow and empty ones.
+- `GET /monitor/searches` lists visitors' searches and flags failed, slow and empty ones.
+- The old web-search path (live search of other sites when the catalogue has too few hits) is switched off behind the
+  `LEGACY_SEARCH` setting in `server.py`; the public is answered from the catalogue only.
+
+## Registry: which stores are crawled (`stores/__init__.py`, `stores/enabled.txt`)
+- Hand-written crawlers are imported in `stores/__init__.py` and listed under their vertical in `STORES_BY_VERTICAL`.
+- Platform stores (WooCommerce, UCP/Shopify, Konimbo) come from `stores/discovered*.json` (`*.json` is gitignored: add with
+  `git add -f`) and are active only when their key is a line of `stores/enabled.txt`. `display-only*.json` are never loaded.
+- `LIVE_VERTICALS` in `server.py` decides what the public can search (electronics only). Fashion and sports are crawled
+  but closed until the owner says otherwise. The eight fashion/sports crawlers (nike, newbalance, castro, golf, aldo,
+  carters, intima, rikushet) are committed but not registered until they fill `Product.attrs`.
+- **Purchase audit** (`stores/purchase-audit.md`, `.json`, `purchase-audit-fashion.*`): only stores where a shopper can order
+  and pay on the site, at the price any shopper in Israel pays (VAT included). Stores that fail are commented out in
+  `enabled.txt` with the date and reason (e.g. VAT-free Eilat twins, trade prices, display units) and leave on the next merge.
+- Checks before registering a crawler: Python 3.9 syntax, a two-minute in-memory run, five prices against product pages,
+  a real purchase flow, and no monthly-payment, VAT-free, "from", club, display or refurbished prices next to new ones.
+- Batch routine: register, `python -c "import catalog.stores"`, `python -m catalog.tests.index_api_check`, commit only the batch's files.
 
 ## Stores — how each one works
 
@@ -104,20 +131,40 @@ One crawler for every store built on WooCommerce. To add one, append a `WooStore
 - Each file's docstring describes its method. City Deal reads the JSON embedded in category pages (`?page=N`, ~14 min).
 - Electric Shop shows a bot gate after a while; the crawler stops there and keeps what it collected.
 - Traklin Hashmal was not connected: the site answers automated requests with a captcha.
-- Delivery terms for these four are not in `shipping.json` yet.
+- Delivery terms for these four are hand-checked in `shipping.json`.
 
 ### Bug (`bug`) — electronics / appliances
 - No JSON. Server-rendered search pages: `/search?q=<term>&page=N`, 30 products per page.
 - Each product block starts at `data-prodID="…"`; title in `data-fullName`, image in `data-original`.
 - Collected through seed search terms (`SEED_QUERIES`); add a term to widen coverage.
 
+### ACE (`stores/ace.py`) — electrics, computers and air-conditioning departments only
+- Magento 2; robots.txt bars category paging, so the site's own `POST /graphql` is used (`products(filter:{category_id})`),
+  departments 791, 1922, 1073. ~5,000 products, ~110 requests. Price = final price in ILS, VAT included (5/5 checked).
+
+### H.Y. Group (`stores/hye.py`) — importer of LG and Hisense, sells direct
+- Magento 2 over `POST /graphql`; brand read from the title. ~1,800 listed, ~730 in stock. The store itself lists one monitor at ₪2 (price floor applies).
+
+### Samsung Israel (`stores/samsung.py`) — brand shop
+- Product finder JSON (models, no price) plus the shop's Hybris service (price in ILS and stock per model code). ~1,100 models, 3-4 minutes.
+
+### Midea Israel (`stores/midea.py`) and Partner (`stores/partner.py`) — electronics
+- Midea: importer's own shop, category pages (`/category/<name>`). Partner: the Partner Plus shop (phones, accessories, TVs), ~1,250 products. Both: 5/5 prices match.
+
+### Konimbo shops (`stores/konimbo.py`, `discovered-konimbo.json`)
+- One crawler for every shop on the Konimbo platform: home page -> category links `/<id>-<slug>` -> `?page=N`; robots.txt asks
+  `Crawl-delay: 10`, which it obeys (about 40 minutes for 2,500 items). Regular VAT-included price only; "Eilat price" and "call for price" skipped.
+- Enabled (2026-12-10): electrobuy, coelectric, carmelpc, dragonelectric, belshop, madpasotplus, futureav, video, allmobile.
+  Held: azuri (display units next to new), shops selling used/display/refurbished units, Eilat-twin and mixed catalogues. Fashion/sports Konimbo shops stay off.
+
+### Petcom (`stores/petcom.py`) — pending
+- Store API lists the VAT-free Eilat price; the all-Israel price is read from each product page and must agree with the page's analytics price. Not registered until its author confirms the fix.
+
 ## Checked and not usable with plain requests (2026-12-08)
 
 | Store | Result |
 |---|---|
 | KSP, Machsanei Hashmal (payngo), Shekem Electric, TMS, Neto Neto | Cloudflare 403. Needs a product feed from the store. |
-| Ivory | Answers, but carries almost no large appliances. Candidate for the computers vertical. |
-| City Deal, Ace, Brimag, Dynamica, Azuri | Answer with prices in HTML. Not yet written. |
 | Shufersal live JSON search | Works from an Israeli IP only. |
 
 ## Adding a store
