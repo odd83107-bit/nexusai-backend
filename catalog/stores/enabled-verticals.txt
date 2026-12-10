@@ -83,3 +83,24 @@ pierrecardinkids
 homebath
 # furniture held (Konimbo): ysrihut (its listed category is 'catalogue - for purchase in the shops', odd prices such as 4725.25), sleepnet (4/5 prices), kazamia, nativeran (no payment terms found on the pages read)
 # furniture held (Shopify, all 32): the Shopify reader takes the cheapest variant as the price and marks no price range, so 'from' prices by size are not left out (13-78% of the products at vastu, aminach, polyron, dreema, marmor, naturefurniture, simmons, ambatya, urbanhome, chillshop, terminal, mokahome, modu, pandazzz); waits for a fix in ucp.py
+# music batch 1 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button; second-hand items carry the word in the title
+diez
+askol
+kolhamusica
+ginges
+drumbite
+shalmon
+musicgate
+nextpro
+musicmart
+marom
+soundsystems
+soundcenter
+avigil
+funkydj
+acord
+prodj
+santur
+kleymeitar
+guitart
+pianohouse
