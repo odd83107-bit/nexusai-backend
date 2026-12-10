@@ -1,0 +1,65 @@
+[
+  {
+    "platform": "konimbo",
+    "key": "memadcopy",
+    "name": "ממד קופי",
+    "base_url": "https://www.memadcopy.co.il",
+    "site": "https://www.memadcopy.co.il",
+    "vertical": "electronics",
+    "products": 6285,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות צילום, מדפסות וטונרים, מכירה והשכרה לעסקים",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "מדפסת שחור לבן KYOCERA P2040dn קיוסרה",
+      "מכונת צילום לייזר שחור לבן HP LaserJet Pro MFP M28",
+      "סורק שולחני ADS-1100W ברדר Brother חיבור wi-fi"
+    ],
+    "notes": "",
+    "status": "price_misleading",
+    "why": "ספק לעסקים: השכרת מכונות צילום 'החל מ-20 ₪ לחודש, לפני מע\"מ'. מחירים חודשיים וללא מע\"מ עלולים להופיע כמחיר מוצר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "kubiz",
+    "name": "קוביז",
+    "base_url": "https://www.kubiz.co.il",
+    "site": "https://www.kubiz.co.il",
+    "vertical": "electronics",
+    "products": 2050,
+    "priced_share": 0.0,
+    "what_it_sells": "מוצרי חשמל יוקרתיים למטבח",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [],
+    "notes": "",
+    "status": "display_only",
+    "why": "0 מ-24 אריחים עם מחיר; מוצרי יוקרה ללא מחיר באתר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "espressocenter",
+    "name": "קדמה קפה",
+    "base_url": "https://www.espresso-center.co.il",
+    "site": "https://www.espresso-center.co.il",
+    "vertical": "electronics",
+    "products": 1142,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות קפה ואספרסו, מטחנות ופולי קפה",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "מחודש מכונת קפה 2 ראשים פסקל בליסימה נירוסטה Pascale Belissima 2GR ste",
+      "מחודש מכונת קפה מקצועית פסקל Pascale Siena Pro professional 2gr Black",
+      "מערכת לסינון וטיהור מים Aquaphor Extra-Soft"
+    ],
+    "notes": "",
+    "status": "price_misleading",
+    "why": "מוכרת מטחנות ומכונות מחודשות ועודפים; בקטגוריות 'מוצרים עודפים' ו'מטחנות קפה מחודשות' יש מוצרים שהכותרת שלהם אינה מציינת זאת."
+  }
+]

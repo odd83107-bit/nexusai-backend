@@ -10,7 +10,7 @@ import glob
 import json
 import os
 
-from . import (ace, brimag, bug_full, camera, citydeal, dynamica, electricshop, hye, ivory, lastprice, midea,
+from . import (ace, brimag, bug_full, camera, citydeal, dynamica, electricshop, hye, ivory, konimbo, lastprice, midea,
                officedepot, onepc, partner, samsung, ucp, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
@@ -52,6 +52,8 @@ def _load_discovered() -> None:
                 store = woocommerce.WooStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
             elif e.get("platform") == "ucp" and e.get("endpoint"):
                 store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
+            elif e.get("platform") == "konimbo" and e.get("base_url"):
+                store = konimbo.KonimboStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
             else:
                 continue
             taken.add(key)

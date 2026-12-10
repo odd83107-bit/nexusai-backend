@@ -149,3 +149,14 @@ modan
 we24
 # tripley  -- off 2026-12-09 (inspector): every product has a VAT-free Eilat twin (pickup only) that wins the comparison
 sterns
+# batch 4: Konimbo shops, mid-sized and clean first (10 s between pages, about 40 min each)
+electrobuy
+coelectric
+carmelpc
+dragonelectric
+belshop
+madpasotplus
+# azuri  -- held 2026-12-10: sells display/surplus units ("מציאון - עודפים/תצוגות") beside new ones
+futureav
+video
+allmobile

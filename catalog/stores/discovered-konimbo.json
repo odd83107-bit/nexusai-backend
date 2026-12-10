@@ -1,0 +1,1490 @@
+[
+  {
+    "platform": "konimbo",
+    "key": "musiccenter",
+    "name": "מיוזיק סנטר",
+    "base_url": "https://www.music-center.co.il",
+    "site": "https://www.music-center.co.il",
+    "vertical": "electronics",
+    "products": 7500,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, הגברה ורמקולים",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "בידורית נטענת \"12 + 2 מיקרופונים PRO AUDIO SKL-314B",
+      "רמקול נטען מוגבר NUX NBA-200FR 200W 8\" + NBT-1 BT Module",
+      "פראמפ קדם מגבר FOCUSRITE ISA One"
+    ],
+    "notes": "מספר המוצרים הוא רצפה: נספרו רק 25 דפי מפת אתר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "orpc",
+    "name": "או.אר.פי.סי מחשבים",
+    "base_url": "https://www.orpc.co.il",
+    "site": "https://www.orpc.co.il",
+    "vertical": "electronics",
+    "products": 6369,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים, רכיבים וגיימינג",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "ספק כח Gigabyte AORUS ELITE P850W 80 Plus Platinum Modular PCIe 5.0",
+      "ספק כח Sama ATX-500W FAN 12CM",
+      "תיק גב Lenovo 15.6-inch Laptop Urban Backpack B530 GX40X54261"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "hdtoner",
+    "name": "HD טונר",
+    "base_url": "https://www.hdtoner.co.il",
+    "site": "https://www.hdtoner.co.il",
+    "vertical": "electronics",
+    "products": 6176,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, דיו, טונרים וציוד היקפי",
+    "categories": [
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "מקלדת logitech craft advanced",
+      "סט מקלדת ועכבר Logitech Salent wireless Combo MK295",
+      "מקרן טווח קצר BenQ MW826ST"
+    ],
+    "notes": "יש מדפסות מחודשות, מסומנות בכותרת."
+  },
+  {
+    "platform": "konimbo",
+    "key": "halilit",
+    "name": "חלילית",
+    "base_url": "https://www.halilit.com",
+    "site": "https://www.halilit.com",
+    "vertical": "electronics",
+    "products": 6066,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, ציוד אולפן והגברה",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "עור לתוף Remo Emperor X Coated 14\" Drumhead",
+      "עור לתוף Remo Pinstripe Clear 18\" Bass Drumhead",
+      "Antigua TB1203LQ Trombone"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "jsale",
+    "name": "יוגנד Photo Video",
+    "base_url": "https://www.j-sale.co.il",
+    "site": "https://www.j-sale.co.il",
+    "vertical": "electronics",
+    "products": 5857,
+    "priced_share": 0.75,
+    "what_it_sells": "מצלמות, עדשות וציוד צילום ווידאו",
+    "categories": [
+      "cameras"
+    ],
+    "sample_titles": [
+      "SmallRig F60 Modular Follow Focus פולו פוקוס",
+      "חבק עדשה Fotobest",
+      "מכייל מסך מקצועי Datacolor Spyder Pro"
+    ],
+    "notes": "מציגה גם 'מחיר באילת'; הסורק לוקח את המחיר הרגיל. יש פריטים להשכרה במחיר 0, שמדולגים."
+  },
+  {
+    "platform": "konimbo",
+    "key": "goodtime",
+    "name": "גוד טיים",
+    "base_url": "https://www.goodtime.co.il",
+    "site": "https://www.goodtime.co.il",
+    "vertical": "fashion",
+    "products": 5813,
+    "priced_share": 1.0,
+    "what_it_sells": "שעוני יד של מותגים",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "שעון ארמני EMPORIO ARMANI AR1779 סט צמיד מתנה",
+      "שעון ארמני EMPORIO Armani AR11362 סט צמיד מתנה לגברים",
+      "Q&Q VS13J006Y שעון ילדים"
+    ],
+    "notes": "שעונים: סווג כאופנה (אקססוריז)."
+  },
+  {
+    "platform": "konimbo",
+    "key": "alufsport",
+    "name": "אלוף ספורט",
+    "base_url": "https://www.alufsport.co.il",
+    "site": "https://www.alufsport.co.il",
+    "vertical": "sports",
+    "products": 5511,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ספורט, נעלי ספורט ומכשירי כושר",
+    "categories": [
+      "sportswear",
+      "sneakers",
+      "fitness_gear"
+    ],
+    "sample_titles": [
+      "חולצת ג'ורדן Jordan Jumpman | נשים",
+      "חולצת ג'ורדן Jordan Essentials Dri-Fit | נשים",
+      "בקבוק ספורט נייק Nike Refuel Bottle | אפור 700 מ\"ל"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "cameracity",
+    "name": "קאמרה סיטי",
+    "base_url": "https://www.cameracity.co.il",
+    "site": "https://www.cameracity.co.il",
+    "vertical": "electronics",
+    "products": 5115,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות, עדשות וציוד צילום מקצועי",
+    "categories": [
+      "cameras"
+    ],
+    "sample_titles": [
+      "שלט למצלמה Viltrox MC-C1 למצלמות קנון",
+      "שלט אלחוטי למצלמה Viltrox JY-710-S2 למצלמות סוני",
+      "מייצב למצלמה Zhiyun-Tech CRANE M2 S"
+    ],
+    "notes": "יש פריטי יד שנייה, מסומנים בכותרת ('יד שניה!')."
+  },
+  {
+    "platform": "konimbo",
+    "key": "amk",
+    "name": "אלאנואר מקאלדה",
+    "base_url": "https://www.amk.co.il",
+    "site": "https://www.amk.co.il",
+    "vertical": "electronics",
+    "products": 4900,
+    "priced_share": 0.96,
+    "what_it_sells": "מוצרי חשמל גדולים וקטנים ואלקטרוניקה",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "WTD 163 WCS מכונת כביסה+מייבש מסדרת WT1 MIELE",
+      "מכונת כביסה WW1ST6540LE בקיבולת עד 10 ק\"ג",
+      "מיקסר יד CleverMixx 375 W, דגם MFQ22100 | לבן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "watchcenter",
+    "name": "מרכז השעונים",
+    "base_url": "https://www.watchcenter.co.il",
+    "site": "https://www.watchcenter.co.il",
+    "vertical": "fashion",
+    "products": 4864,
+    "priced_share": 1.0,
+    "what_it_sells": "שעוני יד של מותגים",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "שעון יד אלגנטי לאישה עם תאריכון ESSPFASSSMS",
+      "שעון יד אלגנטי לאישה עם תאריכון ESSPFAYGSMY000",
+      "RADO R27100912"
+    ],
+    "notes": "שעונים: סווג כאופנה (אקססוריז)."
+  },
+  {
+    "platform": "konimbo",
+    "key": "photonegba",
+    "name": "פוטו נגבה",
+    "base_url": "https://www.photonegba.co.il",
+    "site": "https://www.photonegba.co.il",
+    "vertical": "electronics",
+    "products": 4855,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות, ציוד צילום, הדפסות וגאדג'טים",
+    "categories": [
+      "cameras",
+      "other"
+    ],
+    "sample_titles": [
+      "ארנק בטיחות Rfid + Nfc מעור | תא לשטרות",
+      "ארנק עור לאישה",
+      "הדפסת תמונה על בלוק עץ"
+    ],
+    "notes": "קטלוג מעורב: גם מתנות והדפסות."
+  },
+  {
+    "platform": "konimbo",
+    "key": "electrocohen",
+    "name": "אלקטרו כהן",
+    "base_url": "https://www.electrocohen.co.il",
+    "site": "https://www.electrocohen.co.il",
+    "vertical": "electronics",
+    "products": 4843,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל קטנים, שלטים, סוללות, כבלים ותאורה",
+    "categories": [
+      "lighting_tools",
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "כבל אנטנה 2 מטר RG-6",
+      "כבל אנטנה 3 מטר RG-6",
+      "מלחם 20V -גוף בלבד דגם WX744.9"
+    ],
+    "notes": "יש גם מחלקת סיטונאים; המחירים באתר לצרכן."
+  },
+  {
+    "platform": "konimbo",
+    "key": "freedio",
+    "name": "פרידיו",
+    "base_url": "https://www.freedio.co.il",
+    "site": "https://www.freedio.co.il",
+    "vertical": "electronics",
+    "products": 4567,
+    "priced_share": 1.0,
+    "what_it_sells": "דיו, טונרים, מדפסות וציוד לבית ולמשרד",
+    "categories": [
+      "office",
+      "computers"
+    ],
+    "sample_titles": [
+      "שואב אבק אלחוטי נטען נייד דגם Mi Vacuum Cleaner Mini",
+      "שואב אבק אלחוטי נטען G30 Max דגם Xiaomi Vacuum Cleaner G30 Max",
+      "מצלמת רשת VHD J1028 Full HD 1080p"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "laserline",
+    "name": "לייזר ליין",
+    "base_url": "https://www.laserline.co.il",
+    "site": "https://www.laserline.co.il",
+    "vertical": "electronics",
+    "products": 4560,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, מכונות צילום וציוד משרדי",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "מכונת צילום צבע Konica Minolta Bizhub C301i קוניקה מינולטה",
+      "מכונת צילום Ricoh IM C4510",
+      "מגרסת נייר משרדית קטנה Fellowes LX220"
+    ],
+    "notes": "יש פריטים מתצוגה, מסומנים בכותרת."
+  },
+  {
+    "platform": "konimbo",
+    "key": "scenter",
+    "name": "סמקו סנטר",
+    "base_url": "https://www.scenter.co.il",
+    "site": "https://www.scenter.co.il",
+    "vertical": "electronics",
+    "products": 4520,
+    "priced_share": 1.0,
+    "what_it_sells": "מזגנים, חימום, מוצרי חשמל ומוצרים לבית",
+    "categories": [
+      "climate",
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "מראה אובלית עם מסגרת לתליה",
+      "בוסטר התנעה לרכב 20000mAh עם פלאש Nordic",
+      "תחנת כח ניידת 100W EL-7100 אלקטרו חנן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "rikotek",
+    "name": "ריקוטק",
+    "base_url": "https://rikotek.co.il",
+    "site": "https://rikotek.co.il",
+    "vertical": "electronics",
+    "products": 4436,
+    "priced_share": 1.0,
+    "what_it_sells": "מסכים, ציוד מחשוב ומדפסות לעסקים",
+    "categories": [
+      "computers",
+      "office"
+    ],
+    "sample_titles": [
+      "נייר פוטו Canon VP-101 Photo Paper Variety Pack 4x6",
+      "נייר פוטו Canon Photo Paper Variety Pack A4&4x6VP-101",
+      "מערכת ראש לטלפון ומחשב UH37 Mono UC Yealink"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "nirtech",
+    "name": "ניר-טק",
+    "base_url": "https://www.nirtech.co.il",
+    "site": "https://www.nirtech.co.il",
+    "vertical": "electronics",
+    "products": 4101,
+    "priced_share": 0.85,
+    "what_it_sells": "מחשבים, מחשבי גיימינג וציוד היקפי",
+    "categories": [
+      "computers",
+      "gaming"
+    ],
+    "sample_titles": [
+      "סורק IRIScan Book 7 Portable Scanner",
+      "סורק נייד Canon IRIScan Anywhere 6 WIFI Simplex",
+      "טונר חלופי brother TN-1150"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "tmaudio",
+    "name": "טי.אם אודיו",
+    "base_url": "https://www.tmaudio.co.il",
+    "site": "https://www.tmaudio.co.il",
+    "vertical": "electronics",
+    "products": 2934,
+    "priced_share": 1.0,
+    "what_it_sells": "סטריאו וקולנוע ביתי: רסיברים, מגברים ורמקולים",
+    "categories": [
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "קדם מגבר לפטיפון מבית CAMBRIDGE AUDIO דגם ALVA SOLO",
+      "קדם מגבר לפטיפון CP2 Cambridge Audio",
+      "Ortofon 2M Black"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "walkin",
+    "name": "ווקאין",
+    "base_url": "https://www.walkin.co.il",
+    "site": "https://www.walkin.co.il",
+    "vertical": "sports",
+    "products": 2794,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טיולים וקמפינג",
+    "categories": [
+      "outdoor"
+    ],
+    "sample_titles": [
+      "פאוור באנק ובוסטר התנעה למצבר הרכב 500 אמפר",
+      "תיק עזרה ראשונה",
+      "מכנסי סקי ושלג לנשים Columbia - sedona sage Bugaboo III Pants"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "kadoshonline",
+    "name": "קדוש און-ליין",
+    "base_url": "https://www.kadosh-online.co.il",
+    "site": "https://www.kadosh-online.co.il",
+    "vertical": "electronics",
+    "products": 2651,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, ברזים, אמבטיה ומוצרים לבית",
+    "categories": [
+      "appliances",
+      "lighting_tools",
+      "other"
+    ],
+    "sample_titles": [
+      "עינית דיגיטלית חכמה דגם S6",
+      "מנעול חכם אלקטרון MODEL Y+",
+      "דיבל שבלול לגבס פלסטיק 10 יחידות"
+    ],
+    "notes": "חנות מעורבת: חלק גדול מהקטלוג ברזים, אמבטיה וצבעים."
+  },
+  {
+    "platform": "konimbo",
+    "key": "electrobuy",
+    "name": "אלקטרו ביי",
+    "base_url": "https://www.electro-buy.co.il",
+    "site": "https://www.electro-buy.co.il",
+    "vertical": "electronics",
+    "products": 2648,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל: מקררים, מקפיאים, טלוויזיות ומוצרים קטנים",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "פטיפון שולחני כולל בלוטוס Lenco LBT-120BK-ISR | יבואן רשמי לנקו",
+      "כירת גז 3 להבות Selmor SE-947 | יבואן רשמי סלמור",
+      "כירת גז להבה אחת SELMOR SE-998 | יבואן רשמי סלמור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "uniqueshoes",
+    "name": "יוניק שוז",
+    "base_url": "https://www.unique-shoes.co.il",
+    "site": "https://www.unique-shoes.co.il",
+    "vertical": "fashion",
+    "products": 2644,
+    "priced_share": 1.0,
+    "what_it_sells": "נעליים לנשים ולילדים, תיקים ואקססוריז",
+    "categories": [
+      "shoes",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "חגורה אבזם קלאץ' עור בצבע שחור פרנקו בן | 44-56 | FRANCO BANE 012",
+      "חגורה אבזם קלאץ' עור בצבע שחור פרנקו בן | 44-56 | FRANCO BANE 005",
+      "פרנקו ביין כפכפי נשים 628701 בצבע שחור |37-41 | FRANCO BANE BLACK 6287"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "eilatdepot",
+    "name": "אילת דיפו",
+    "base_url": "https://www.eilatdepot.co.il",
+    "site": "https://www.eilatdepot.co.il",
+    "vertical": "electronics",
+    "products": 2631,
+    "priced_share": 0.94,
+    "what_it_sells": "סלולר, מחשבים, שמע, מוצרי חשמל ומוצרים לבית",
+    "categories": [
+      "phones",
+      "computers",
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "PIONNER XDJ-RX3 קונטרולר all-in-one",
+      "Alpha-Theta CDJ-3000X נגן",
+      "ליצן יושב מפוליריזן צבעוני עם רגלי בד מנגן בטרומבון 25 ס\"מ"
+    ],
+    "notes": "חנות מאילת: המחיר הראשי באריח הוא המחיר הרגיל כולל מע\"מ (5,416 ₪), ולצדו 'באילת' (4,590 ₪) ללא מע\"מ. הסורק לוקח את המחיר הרגיל; נבדק על שני דפי מוצר. מוכרת גם נעליים ומוצרים לבית."
+  },
+  {
+    "platform": "konimbo",
+    "key": "coelectric",
+    "name": "סי.או אלקטריק",
+    "base_url": "https://www.coelectric.co.il",
+    "site": "https://www.coelectric.co.il",
+    "vertical": "electronics",
+    "products": 2610,
+    "priced_share": 0.77,
+    "what_it_sells": "מוצרי חשמל: מקררים, מכונות כביסה, תנורים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "משאבת וואקום דיגיטלית חכמה 2 דרגות כולל מד וואקום דגם VRP-6DI VALUE",
+      "אוזניות גיימינג חוטיות דגם ARCTIS NOVA 1 STEELSERIES בצבע לבן",
+      "אוזניות גיימינג חוטיות דגם KAIRA X FOR XBOX RAZER בצבע שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "carmelpc",
+    "name": "כרמל פיסי",
+    "base_url": "https://www.carmelpc.co.il",
+    "site": "https://www.carmelpc.co.il",
+    "vertical": "electronics",
+    "products": 2555,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים, טאבלטים וציוד היקפי",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "טאבלט Lenovo Tab ZAEJ0194IL לנובו",
+      "טאבלט Lenovo Idea Tab TB336ZU 5G ZAFM0830IL לנובו",
+      "מקלדת ועכבר Logitech MK540 Advanced לוגיטק"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "dragonelectric",
+    "name": "דרגון אלקטריק",
+    "base_url": "https://www.dragon-electric.co.il",
+    "site": "https://www.dragon-electric.co.il",
+    "vertical": "electronics",
+    "products": 2544,
+    "priced_share": 1.0,
+    "what_it_sells": "מזגנים, מקררים ומוצרי חשמל לבית",
+    "categories": [
+      "climate",
+      "appliances"
+    ],
+    "sample_titles": [
+      "מקרר דלת לצד דלת AEG 261 ליטר SCE81826TC",
+      "מקרר מקפיא תחתון Siemens KG36NXXDF 321 ליטר סימנס",
+      "מדיח כלים רחב AEG Comfort Lift ProClean FEE93806PM"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "belshop",
+    "name": "בלשופ",
+    "base_url": "https://www.belshop.co.il",
+    "site": "https://www.belshop.co.il",
+    "vertical": "electronics",
+    "products": 2409,
+    "priced_share": 1.0,
+    "what_it_sells": "רכיבי אלקטרוניקה, אבטחה, תקשורת וכבלים",
+    "categories": [
+      "smart_home",
+      "other"
+    ],
+    "sample_titles": [
+      "מקליט אודיו וידאו HD מיציאת HDMI לזכרון חיצוני",
+      "מקליט קול זעיר מחזיק מפתחות 8GB סוללה נטענת",
+      "כבל אופטי AVTEK CABELS TOSH-TOSH 1M"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "madpasotplus",
+    "name": "מדפסות פלוס",
+    "base_url": "https://www.madpasot-plus.co.il",
+    "site": "https://www.madpasot-plus.co.il",
+    "vertical": "electronics",
+    "products": 2268,
+    "priced_share": 1.0,
+    "what_it_sells": "מדפסות, טונרים וראשי דיו",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "מדפסת הזרקת דיו משולבת צבעונית HP Smart Tank 615 AiO",
+      "מדפסת דיו צבע משולבת MFC-J6955DW A3",
+      "מארז נייר שימון למגרסה"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "azuri",
+    "name": "עזורי",
+    "base_url": "https://www.azuri.co.il",
+    "site": "https://www.azuri.co.il",
+    "vertical": "electronics",
+    "products": 2232,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל: טלוויזיות, מקררים, כביסה, מזגנים",
+    "categories": [
+      "appliances",
+      "tv_audio",
+      "climate"
+    ],
+    "sample_titles": [
+      "מייבש כביסה 10 ק\"ג קונדנסור דגם B3T41011DW בקו Beko",
+      "מייבש כביסה 8 ק”ג HEAT PUMP BEKO דגם DRXS827A בקו",
+      "מזגן עילי SFERA INV 28 NG Tadiran 2.5 כ\"ס שנת 2023 תדיראן"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "futureav",
+    "name": "FutureAV",
+    "base_url": "https://www.futureav.co.il",
+    "site": "https://www.futureav.co.il",
+    "vertical": "electronics",
+    "products": 2013,
+    "priced_share": 0.92,
+    "what_it_sells": "אודיו-וידאו, קולנוע ביתי ובית חכם",
+    "categories": [
+      "tv_audio",
+      "smart_home"
+    ],
+    "sample_titles": [
+      "Ultra Center - Black Gloss",
+      "Prime Center - Black Gloss",
+      "Arcam SOLO UNO"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "video",
+    "name": "וידאו סנטר",
+    "base_url": "https://video.org.il",
+    "site": "https://video.org.il",
+    "vertical": "electronics",
+    "products": 1990,
+    "priced_share": 1.0,
+    "what_it_sells": "מצלמות, ציוד צילום ואלקטרוניקה",
+    "categories": [
+      "cameras",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "תיק למצלמות וידאו 06-2 MORA DIG",
+      "תיק יוקרתי מבד קנבס למצלמת וידאו SilverLine XTCB800",
+      "רצועת ספורט אוניברסלית MIRACAS EMP-8128 ARMBAND Miracase"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "musicworld",
+    "name": "מיוזיק וורלד",
+    "base_url": "https://www.musicworld.co.il",
+    "site": "https://www.musicworld.co.il",
+    "vertical": "electronics",
+    "products": 1924,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, ציוד הגברה ואולפן",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "חצובה לסמארטפון - Tripod 3110",
+      "כיסא לפסנתר/אורגן STAGG KEB-A30",
+      "אוזניות Audio Technica ATHS220BT Bluetooth אודיו טכניקה יבואן רישמי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "odelya",
+    "name": "אודליה בוטיק תיקים",
+    "base_url": "https://www.odelya.co.il",
+    "site": "https://www.odelya.co.il",
+    "vertical": "fashion",
+    "products": 1914,
+    "priced_share": 1.0,
+    "what_it_sells": "תיקים, מזוודות וארנקים של מותגים",
+    "categories": [
+      "bags_accessories"
+    ],
+    "sample_titles": [
+      "תרמיל גדול/סיאול - SEOUL/TRUE BLUE GREY",
+      "תרמיל גדול/סיאול לאף - SEOUL LAP/SCUBA BLOCK",
+      "מזוודת טרולי 20\" - MUSE - מולטי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "merkazelectronicasheonim",
+    "name": "מרכז האלקטרוניקה והשעונים",
+    "base_url": "https://www.merkaz-electronica-sheonim.co.il",
+    "site": "https://www.merkaz-electronica-sheonim.co.il",
+    "vertical": "electronics",
+    "products": 1874,
+    "priced_share": 1.0,
+    "what_it_sells": "שעונים, מוצרי אלקטרוניקה ומוצרי חשמל קטנים",
+    "categories": [
+      "other",
+      "appliances"
+    ],
+    "sample_titles": [
+      "שעון יד לנשים OBAKU V129LEGIMC אובקו",
+      "שעון יד לנשים OBAKU V129LEGGMG אובקו",
+      "שעון יד לגבר FERNANDO F2090-3 פרננדו"
+    ],
+    "notes": "חלק גדול מהקטלוג שעוני יד."
+  },
+  {
+    "platform": "konimbo",
+    "key": "xstation",
+    "name": "אקסטיישן",
+    "base_url": "https://www.xstation.co.il",
+    "site": "https://www.xstation.co.il",
+    "vertical": "electronics",
+    "products": 1860,
+    "priced_share": 0.86,
+    "what_it_sells": "קונסולות, משחקים ואביזרי גיימינג",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "החלפת שקע אוזניות לשלט XBOX ONE",
+      "החלפת מאוורר ל Xbox Series",
+      "Nintendo Switch 2 + Mario Kart World"
+    ],
+    "notes": "חלק מהמוצרים הם שירותי תיקון (החלפת שקע וכד')."
+  },
+  {
+    "platform": "konimbo",
+    "key": "voltstreet",
+    "name": "וולט סטריט",
+    "base_url": "https://www.voltstreet.co.il",
+    "site": "https://www.voltstreet.co.il",
+    "vertical": "electronics",
+    "products": 1703,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל: תנורים, כיריים, שואבי אבק",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "שואב אבק עומד Dreame H15 Mix",
+      "שואב אבק עומד Dreame H15 Pro",
+      "מסכת LED טיפולית לעור הפנים Shark FW312EU CryoGlow"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "refaeli",
+    "name": "רפאלי",
+    "base_url": "https://refaeli.co.il",
+    "site": "https://refaeli.co.il",
+    "vertical": "electronics",
+    "products": 1699,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל ואלקטרוניקה: מקררים, תנורים, טלוויזיות, מוצרים קטנים",
+    "categories": [
+      "appliances",
+      "tv_audio",
+      "climate"
+    ],
+    "sample_titles": [
+      "מצלמה דיגיטלית קומפקטית Canon PowerShot V1",
+      "מצלמה דיגיטלית DSLR עם עדשה Canon EOS 2000D 18-55mm",
+      "פלטת שבת מתקפלת מסיליקון Gold Line ATL-440"
+    ],
+    "notes": "נסרקה בריצת ההוכחה: 1699 מוצרים עם מחיר (במפת האתר 1703).",
+    "sitemap_items": 1703
+  },
+  {
+    "platform": "konimbo",
+    "key": "allmobile",
+    "name": "אול מובייל",
+    "base_url": "https://www.all-mobile.co.il",
+    "site": "https://www.all-mobile.co.il",
+    "vertical": "electronics",
+    "products": 1667,
+    "priced_share": 1.0,
+    "what_it_sells": "סמארטפונים, טאבלטים, שעונים חכמים ואביזרי סלולר",
+    "categories": [
+      "phones"
+    ],
+    "sample_titles": [
+      "שעון ספורט חכם שיאומי Redmi Watch 3 שנהב",
+      "שעון ספורט חכם Redmi Watch 4 יבואן רשמי כסף",
+      "נגן משחק Playstation Portal Official"
+    ],
+    "notes": "מציגה גם 'מחיר באילת'; הסורק לוקח את המחיר הרגיל. מנהלת מלאי: 43% במלאי בריצת ההוכחה. נסרקה בריצת ההוכחה: 1667 מוצרים עם מחיר (במפת האתר 1676).",
+    "sitemap_items": 1676
+  },
+  {
+    "platform": "konimbo",
+    "key": "fre",
+    "name": "אלקטרו מרקט FRE",
+    "base_url": "https://www.fre.co.il",
+    "site": "https://www.fre.co.il",
+    "vertical": "electronics",
+    "products": 1657,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, תוכנות וציוד היקפי",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "עכבר אלחוטי Logitech M190 Full-Size Wireless - צבע לבן",
+      "Lenovo 600 Bluetooth Silent Mouse",
+      "מחשב נייד אפל מקבוק פרו מחודש Apple MacBook Pro 16 2021 – Apple M1 Pro"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "naliniisrael",
+    "name": "נליני ישראל",
+    "base_url": "https://www.naliniisrael.co.il",
+    "site": "https://www.naliniisrael.co.il",
+    "vertical": "sports",
+    "products": 1513,
+    "priced_share": 1.0,
+    "what_it_sells": "ביגוד רכיבה לאופניים, שחייה וטריאתלון",
+    "categories": [
+      "sportswear",
+      "underwear_swim"
+    ],
+    "sample_titles": [
+      "חליפת שחיה איכותית HELIX NEW למים פתוחים ברמה הגבוהה ביותר",
+      "חליפת שחיה איכותית REACTION NEW ברמה הגבוהה ביותר בנמצא",
+      "נעלי רכיבה כביש DMT KR SL שחור קרבון מתקדמות קלות ומנדפות"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "gamemobile",
+    "name": "גיים מובייל",
+    "base_url": "https://www.gamemobile.co.il",
+    "site": "https://www.gamemobile.co.il",
+    "vertical": "electronics",
+    "products": 1505,
+    "priced_share": 0.72,
+    "what_it_sells": "קונסולות, משחקי וידאו ואביזרים",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "NINTENDO SWITCH 2 STAR FOX",
+      "NINTENDO SWITCH 2 MARIO TENNIS FEVER",
+      "META QUEST 3S 128GB OCULUS"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "kilombo",
+    "name": "קילומבו",
+    "base_url": "https://www.kilombo.co.il",
+    "site": "https://www.kilombo.co.il",
+    "vertical": "electronics",
+    "products": 1385,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד DJ, ציוד אולפן ואוזניות",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "אוזניות דיג'יי מקצועיות - AIAIAI TMA-2 DJ",
+      "אוזניות דיג'יי מקצועיות - AIAIAI TMA-2 DJ XE",
+      "שלט תאורה מתקדם - SoundSwitch Control One"
+    ],
+    "notes": "יש פריטי תצוגה, מסומנים בכותרת ('*תצוגה')."
+  },
+  {
+    "platform": "konimbo",
+    "key": "mrgan",
+    "name": "מר גן",
+    "base_url": "https://www.mrgan.co.il",
+    "site": "https://www.mrgan.co.il",
+    "vertical": "electronics",
+    "products": 1383,
+    "priced_share": 0.88,
+    "what_it_sells": "מצננים, מאווררים, קולטי לחות וחימום",
+    "categories": [
+      "climate"
+    ],
+    "sample_titles": [
+      "סנן אבק למצנן 8000 מר גן/ 18000 קוביה מר גן MrGan",
+      "ערכת סנני אבק מלאה למצנן 8000 / 18000 קוביה מר גן MrGan",
+      "ברז אוטומטי SLOAN - SF-2100"
+    ],
+    "notes": "בבדיקת המחיר שתי הקטגוריות שנדגמו היו ריקות; בבדיקה הראשונה 30 מ-34 אריחים עם מחיר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "leadercomputers",
+    "name": "לידר מחשבים",
+    "base_url": "https://www.leadercomputers.co.il",
+    "site": "https://www.leadercomputers.co.il",
+    "vertical": "electronics",
+    "products": 1379,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, טאבלטים, סלולר וציוד היקפי",
+    "categories": [
+      "computers",
+      "phones"
+    ],
+    "sample_titles": [
+      "רמקול בלוטות",
+      "רמקול בלוטות",
+      "טונר תואם TBTN3380 / TN750 שחור למדפסת לייזר Brother סדרות MFC-8510 ,D"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "enjoystick",
+    "name": "Enjoystick",
+    "base_url": "https://www.enjoystick.co.il",
+    "site": "https://www.enjoystick.co.il",
+    "vertical": "electronics",
+    "products": 1315,
+    "priced_share": 1.0,
+    "what_it_sells": "משחקי וידאו, קונסולות ואביזרי גיימינג",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "Nintendo Switch קונסולה Red & Blue Version 1.1 Ring Fit Adventure",
+      "בקר ימני מקורי בודד Joy-Con 2 Nintendo Switch 2",
+      "ידית הילוכים סיקוונשיאלית Moza SGP Sequential Shifter"
+    ],
+    "notes": "נסרקה בריצת ההוכחה: 1315 מוצרים עם מחיר (במפת האתר 1353).",
+    "sitemap_items": 1353
+  },
+  {
+    "platform": "konimbo",
+    "key": "drchip",
+    "name": "ד\"ר צ'יפ",
+    "base_url": "https://www.drchip.co.il",
+    "site": "https://www.drchip.co.il",
+    "vertical": "electronics",
+    "products": 1223,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבי גיימינג, קונסולות וציוד היקפי",
+    "categories": [
+      "gaming",
+      "computers"
+    ],
+    "sample_titles": [
+      "Nintendo Switch Console OLED Model זמין",
+      "Nintendo Switch OLED לבן + Nintendo Switch Sports",
+      "החלפת זוג סטיקים לשלט PS4"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "sfo",
+    "name": "SFO",
+    "base_url": "https://www.sfo.co.il",
+    "site": "https://www.sfo.co.il",
+    "vertical": "electronics",
+    "products": 1095,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד צילום, תאורת סטודיו ואלקטרוניקה",
+    "categories": [
+      "cameras",
+      "other"
+    ],
+    "sample_titles": [
+      "תאורת לדים Fancier 350D 45W Led Pad",
+      "תאורת לד Godox Led SL-200",
+      "שולחן צילום מסתובב פנורמי לצילום מקצועי TRIOPO"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "valorobrands",
+    "name": "Valoro Brands",
+    "base_url": "https://www.valorobrands.co.il",
+    "site": "https://www.valorobrands.co.il",
+    "vertical": "fashion",
+    "products": 1095,
+    "priced_share": 0.79,
+    "what_it_sells": "תיקי נשים, תיקי גב ומזוודות",
+    "categories": [
+      "bags_accessories",
+      "women"
+    ],
+    "sample_titles": [
+      "תיק גב מסדרת DEFEND לנשיאת מחשב נייד 15.6\"",
+      "תיק גב מסדרת DEFEND לנשיאת מחשב נייד 17\"",
+      "ארנק אלומיניום לנשים עם מנעול מדגם QUILTED BUTTON"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "jrubin",
+    "name": "י. רובין",
+    "base_url": "https://www.j-rubin.co.il",
+    "site": "https://www.j-rubin.co.il",
+    "vertical": "electronics",
+    "products": 1085,
+    "priced_share": 1.0,
+    "what_it_sells": "מכונות גילוח ותספורת, חלפים ומוצרי טיפוח חשמליים",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "פילטר למכונת קפה דלונגי DeLonghi DLSC401 (לשתי מנות קפה)",
+      "פילטר מים למכונות אספרסו דלונגי C002",
+      "סט 2 פחמים למנוע למיקסר KitchenAid W10380496 -מקורי קיצ'נאייד"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "ercell",
+    "name": "ארסל",
+    "base_url": "https://www.ercell.co.il",
+    "site": "https://www.ercell.co.il",
+    "vertical": "electronics",
+    "products": 993,
+    "priced_share": 1.0,
+    "what_it_sells": "סמארטפונים, טאבלטים וגיימינג",
+    "categories": [
+      "phones",
+      "gaming"
+    ],
+    "sample_titles": [
+      "אייפד Apple iPad Air 10.9",
+      "אייפד Apple Ipad 2025 11\" 128GB WiFi Blue, צבע כחול שנה אחריות",
+      "כורסת גיימינג Dragon Pro Gaming Sofa DLX, צבע אפור, שנה אחריות יבואן ר"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "photofreak",
+    "name": "PhotoFreak",
+    "base_url": "https://www.photofreak.co.il",
+    "site": "https://www.photofreak.co.il",
+    "vertical": "electronics",
+    "products": 964,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד צילום סטילס, וידאו ואודיו",
+    "categories": [
+      "cameras",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "Provision - Creative Light רפלקטור פלאג M18-200",
+      "Provision - Creative Light חצובת תאורה L2800",
+      "SmallRig 3566 Dual Suction Cup Camera Mount SC-2K"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "soldiertraveler",
+    "name": "לחייל ולמטייל",
+    "base_url": "https://www.soldier-traveler.co.il",
+    "site": "https://www.soldier-traveler.co.il",
+    "vertical": "sports",
+    "products": 910,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד טיולים, קמפינג וציוד לחיילים",
+    "categories": [
+      "outdoor"
+    ],
+    "sample_titles": [
+      "צידנית רכה 5 ליטר Go Nature",
+      "מיכל מים 3.8 ליטר איגלו IGLOO LAGUNA",
+      "פליז צבאי לנשים FannyPRO, OUTDOOR"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "hashmalonline",
+    "name": "חשמל אונליין",
+    "base_url": "https://www.hashmalonline.co.il",
+    "site": "https://www.hashmalonline.co.il",
+    "vertical": "electronics",
+    "products": 846,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל: טלוויזיות, כביסה, מקררים, מוצרים קטנים",
+    "categories": [
+      "appliances",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "כיריים גז 4 להבות 60 ס\"מ דגם LH-604IX",
+      "כיריים גז נירוסטה 90 ס\"מ Lofra HLS9AO לופרה",
+      "מייבש כביסה בלומברג BLOMBERG BHP808NX 8 ק\"ג עם משאבת חום – יבואן רשמי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "olinda",
+    "name": "אולינדה",
+    "base_url": "https://www.olinda.co.il",
+    "site": "https://www.olinda.co.il",
+    "vertical": "fashion",
+    "products": 822,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ריקוד לנשים, גברים וילדים",
+    "categories": [
+      "sportswear",
+      "women",
+      "kids"
+    ],
+    "sample_titles": [
+      "בגד גוף קולר מיקרופייבר",
+      "בגד גוף שרוול ארוך עם כיווץ מקדימה וגב עמוק כותון לייקרה",
+      "נעלי סטפס עם טפים | מידות 35-45"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "switchy",
+    "name": "סוויטשי",
+    "base_url": "https://www.switchy.co.il",
+    "site": "https://www.switchy.co.il",
+    "vertical": "electronics",
+    "products": 752,
+    "priced_share": 1.0,
+    "what_it_sells": "טלוויזיות, סלולר, כיסאות גיימינג וגאדג'טים",
+    "categories": [
+      "tv_audio",
+      "phones",
+      "gaming"
+    ],
+    "sample_titles": [
+      "טלויזיית אנדרואיד HYUNDAI ''Q-LED 4K 55",
+      "טלוויזיית אנדרואיד HYUNDAI ''Q-LED 4K 75",
+      "מיני בר שבת דגם נועם 1 מבית אפיקים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "computergiants",
+    "name": "ענקי המחשבים",
+    "base_url": "https://computergiants.co.il",
+    "site": "https://computergiants.co.il",
+    "vertical": "electronics",
+    "products": 686,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "מחשב נייד HP ZBook X G1i B72X7ET",
+      "מחשב נייד HP ZBook 8 G1 A3ZS9ET",
+      "Lenovo 520 Wireless Mouse Pink - GY50T83718"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "sweetgirlshop",
+    "name": "סוויט גירל",
+    "base_url": "https://www.sweetgirlshop.co.il",
+    "site": "https://www.sweetgirlshop.co.il",
+    "vertical": "fashion",
+    "products": 632,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי ילדות ונערות",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "קפוצ",
+      "פוטר אוברסייז פסים טנסי",
+      "סווטשירט רגלן שילוב פילי"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "sontronics",
+    "name": "סנטרוניקס",
+    "base_url": "https://www.sontronics.co.il",
+    "site": "https://www.sontronics.co.il",
+    "vertical": "electronics",
+    "products": 591,
+    "priced_share": 1.0,
+    "what_it_sells": "ציוד סאונד, הקלטה ופודקאסט",
+    "categories": [
+      "tv_audio",
+      "other"
+    ],
+    "sample_titles": [
+      "מתאם להארכה ספיקון NL4MMX",
+      "מתאם ספיקון NL8MMXX - תוצרת NEUTRIK",
+      "AJ0403 מדף 19\" למסד התקנה 1U תוצרת Soundking"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "welovecoffee",
+    "name": "ווי לאב קופי",
+    "base_url": "https://www.welovecoffee.co.il",
+    "site": "https://www.welovecoffee.co.il",
+    "vertical": "electronics",
+    "products": 584,
+    "priced_share": 0.89,
+    "what_it_sells": "מכונות קפה ואספרסו, מטחנות ואביזרים",
+    "categories": [
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "מכונת אספרסו מקצועית לה מרזוקו La Marzocco Linea Micra",
+      "לה מרזוקו La Marzocco Linea Micra + מטחנת קפה שוקלת Fiorenzato All Gro",
+      "מכונת אספרסו מקצועית לבתי עסק Nuova Simonelli Apia Life ראש אחד- שחור"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "pixcellstore",
+    "name": "PixCell",
+    "base_url": "https://www.pixcell-store.co.il",
+    "site": "https://www.pixcell-store.co.il",
+    "vertical": "electronics",
+    "products": 566,
+    "priced_share": 0.75,
+    "what_it_sells": "סלולר, קונסולות, גיימינג, טלוויזיות וגאדג'טים",
+    "categories": [
+      "phones",
+      "gaming",
+      "tv_audio"
+    ],
+    "sample_titles": [
+      "EA Sports FC 27 ל־PlayStation 5 – משחק כדורגל PS5",
+      "שלט אלחוטי Playstation DualSense Wireless For PS5 Remix Green",
+      "מסך מחשב שיאומי ''24 דגם Xiaomi Monitor A24i IPS"
+    ],
+    "notes": "נסרקה בריצת ההוכחה: 566 מוצרים עם מחיר (במפת האתר 985).",
+    "sitemap_items": 985
+  },
+  {
+    "platform": "konimbo",
+    "key": "unidress",
+    "name": "יונידרס",
+    "base_url": "https://www.unidress.co.il",
+    "site": "https://www.unidress.co.il",
+    "vertical": "fashion",
+    "products": 529,
+    "priced_share": 1.0,
+    "what_it_sells": "בגדי עבודה וביגוד בייסיק",
+    "categories": [
+      "men",
+      "women",
+      "other"
+    ],
+    "sample_titles": [
+      "עניבה",
+      "עניבה (בד ארוג)",
+      "טוניקת נשים CK840"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "cobrabordo",
+    "name": "קוברה בורדו",
+    "base_url": "https://www.cobra-bordo.co.il",
+    "site": "https://www.cobra-bordo.co.il",
+    "vertical": "sports",
+    "products": 490,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים (SCOTT) ואביזרי רכיבה",
+    "categories": [
+      "outdoor",
+      "other"
+    ],
+    "sample_titles": [
+      "אופני קיבוץ קוברה- COBRA CITYSTAR",
+      "אופני קיבוץ קוברה 7 הילוכי שימנו - COBRA Holland city bike",
+      "נרתיק כלים לאופניים - SYNCROS GUIDE KIT MULTI-TOOL"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "famicon",
+    "name": "Famicon",
+    "base_url": "https://www.famicon.co.il",
+    "site": "https://www.famicon.co.il",
+    "vertical": "electronics",
+    "products": 483,
+    "priced_share": 1.0,
+    "what_it_sells": "קונסולות, משחקים, מחשבי גיימינג ותיקונים",
+    "categories": [
+      "gaming"
+    ],
+    "sample_titles": [
+      "משחק לנינטנדו סוויץ' 2 - Nintendo Switch 2 Mario Kart World",
+      "משחק לנינטנדו סוויץ' 2 - Nintendo Switch 2 Street Fighter 6",
+      "עכבר גיימינג - Razer DeathAdder Essential"
+    ],
+    "notes": "חלק מהמוצרים הם שירותי תיקון; הקונסולות עצמן 'התקשרו למחיר' ומדולגות. נסרקה בריצת ההוכחה: 483 מוצרים עם מחיר (במפת האתר 494).",
+    "sitemap_items": 494
+  },
+  {
+    "platform": "konimbo",
+    "key": "makorhachashmal",
+    "name": "מקור החשמל",
+    "base_url": "https://www.makorhachashmal.co.il",
+    "site": "https://www.makorhachashmal.co.il",
+    "vertical": "electronics",
+    "products": 472,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל קטנים לבית, חימום",
+    "categories": [
+      "appliances",
+      "climate"
+    ],
+    "sample_titles": [
+      "סיר טיגון נירוסטה 2 ליטר Goldline ATL-9920",
+      "מכשיר לטיגון בריא 1500W נוטריפריי (Nutrifry) מבית ICAKE",
+      "Rinko מקרן דגם Lump-X"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "onobikes",
+    "name": "אונו בייקס",
+    "base_url": "https://www.onobikes.co.il",
+    "site": "https://www.onobikes.co.il",
+    "vertical": "sports",
+    "products": 427,
+    "priced_share": 1.0,
+    "what_it_sells": "אופניים, אופניים חשמליים ואביזרים",
+    "categories": [
+      "outdoor",
+      "other"
+    ],
+    "sample_titles": [
+      "אופני ילדים BMX MERCURY 14\" - ורוד",
+      "אופני ילדים BMX MERCURY 16\" - כחול",
+      "סוללה 72/21"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "lpcomputers",
+    "name": "LP מחשבים",
+    "base_url": "https://lpcomputers.co.il",
+    "site": "https://lpcomputers.co.il",
+    "vertical": "electronics",
+    "products": 423,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים, מסכים, סלולר ואודיו",
+    "categories": [
+      "computers",
+      "phones"
+    ],
+    "sample_titles": [
+      "תחנת עגינה WAVLINK Thunderbolt 3 4K Display Docking Station WL-UTD03 ע",
+      "תחנת עגינה Dell Performance Dock WD19DCS עם חיבור Dual USB-C וספק כוח ",
+      "בידורית ניידת Energy Echo K30BT בעוצמה 300W עם שני מיקרופונים אלחוטיים"
+    ],
+    "notes": ""
+  },
+  {
+    "platform": "konimbo",
+    "key": "cellcomshop",
+    "name": "סלקום (החנות)",
+    "base_url": "https://shop.cellcom.co.il",
+    "site": "https://shop.cellcom.co.il",
+    "vertical": "electronics",
+    "products": 354,
+    "priced_share": 1.0,
+    "what_it_sells": "סלולר, טלוויזיות, מוצרי חשמל, גיימינג ושמע",
+    "categories": [
+      "phones",
+      "tv_audio",
+      "appliances",
+      "gaming"
+    ],
+    "sample_titles": [
+      "סמסונג גלקסי Samsung Galaxy S26",
+      "סמסונג גלקסי אולטרה Samsung Galaxy S26 Ultra",
+      "בקר אלחוטי XBOX Series S | X למחשב ,אנדרואיד ו-iOS"
+    ],
+    "notes": "נסרקה בריצת ההוכחה: 354 מוצרים עם מחיר (במפת האתר 355).",
+    "sitemap_items": 355
+  },
+  {
+    "platform": "konimbo",
+    "key": "electrics",
+    "name": "שרות הוגן מזגנים",
+    "base_url": "https://www.electrics.co.il",
+    "site": "https://www.electrics.co.il",
+    "vertical": "electronics",
+    "products": 238,
+    "priced_share": 0.39,
+    "what_it_sells": "מזגנים, מייבשי לחות ואביזרי מיזוג",
+    "categories": [
+      "climate"
+    ],
+    "sample_titles": [
+      "מייבש לחות משולב מטהר אוויר BIO CLEAR P-20",
+      "מייבש לחות ביתי S&P DHUM-12E",
+      "מפוח In Line לאוויר ביתי ומסחרי בקוטר 150 מ\"מ כולל אפשרות לחיבור שרשור"
+    ],
+    "notes": "יש גם מחלקה סיטונאית; רק 9 מ-23 אריחים שנדגמו עם מחיר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "itoutlet",
+    "name": "IT Outlet",
+    "base_url": "https://www.itoutlet.co.il",
+    "site": "https://www.itoutlet.co.il",
+    "vertical": "electronics",
+    "products": 207,
+    "priced_share": 1.0,
+    "what_it_sells": "מחשבים ניידים ונייחים מחודשים וציוד היקפי",
+    "categories": [
+      "computers"
+    ],
+    "sample_titles": [
+      "מסך מחודש Lenovo ThinkVision T24i-10",
+      "מסך מחשב מחודש \"Dell P2425HE 24",
+      "מצלמת אינטרנט עם מיקרופון מובנה Full HD"
+    ],
+    "notes": "כל הקטלוג מחשבים מחודשים; המילה 'מחודש' מופיעה בכותרות שנדגמו."
+  },
+  {
+    "platform": "konimbo",
+    "key": "lyvent",
+    "name": "ליוונט",
+    "base_url": "https://www.lyvent.co.il",
+    "site": "https://www.lyvent.co.il",
+    "vertical": "electronics",
+    "products": 199,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל למטבח: קולטי אדים, תנורים, כיריים",
+    "categories": [
+      "appliances"
+    ],
+    "sample_titles": [
+      "קולט אדים ארובה LV-F-829 נירוסטה",
+      "קולט אדים אי מנורה LV-I-810י 55 שחור",
+      "קולט LV-O-538 שחור רטרו"
+    ],
+    "notes": "יש פריטי עודפים, מסומנים בכותרת."
+  },
+  {
+    "platform": "konimbo",
+    "key": "xistore",
+    "name": "XiStore",
+    "base_url": "https://www.xistore.co.il",
+    "site": "https://www.xistore.co.il",
+    "vertical": "electronics",
+    "products": 129,
+    "priced_share": 1.0,
+    "what_it_sells": "קורקינטים חשמליים, שואבים ומוצרי Xiaomi / Dreame",
+    "categories": [
+      "smart_home",
+      "appliances",
+      "other"
+    ],
+    "sample_titles": [
+      "אריזה פגומה H60 GT - שואב שוטף אלחוטי DREAME",
+      "H60 GT - שואב שוטף אלחוטי DREAME",
+      "SKG WS500 מכשיר עיסוי ברכיים עם טיפול באור אדום"
+    ],
+    "notes": "יש פריטי 'אריזה פגומה', מסומנים בכותרת."
+  }
+]
