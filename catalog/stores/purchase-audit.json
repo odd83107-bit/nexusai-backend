@@ -2027,5 +2027,17 @@
     "checked_by": "integrator",
     "checked_on": "2026-12-10",
     "vertical": "fashion"
+  },
+  {
+    "key": "bezeqstore",
+    "name": "בזק סטור",
+    "url": "https://bstore.bezeq.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, 'הוספה לסל' / 'לרכישה'; מחיר מלא, לא תשלום חודשי.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]

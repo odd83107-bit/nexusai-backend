@@ -10,7 +10,7 @@ import glob
 import json
 import os
 
-from . import (ace, aldo, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, gali,
+from . import (ace, aldo, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, gali,
                golf, hye, intima, ivory, konimbo, lastprice, midea, nespresso, newbalance, nike, officedepot, onepc,
                p1000, partner, petcom, rikushet, samsung, ucp, woocommerce, xiaomi_il)
 
@@ -20,9 +20,8 @@ _FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "
 
 STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug_full, lastprice, citydeal, brimag, dynamica, electricshop,
-                    ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, nespresso, p1000],
-    # petcom: imported but NOT registered - the server's crawl db still holds the old VAT-free rows under this key and
-    # registering it put them back on the site (2026-12-10). Register only after those rows are gone or over 36 h old.
+                    ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, petcom, bezeqstore, nespresso, p1000],
+    # petcom declares MARKER: the merge serves only rows its new crawler wrote (old VAT-free rows under the key are dropped).
     # Crawled and stored, closed to the public until server.LIVE_VERTICALS says so; attrs filled (checked 2026-12-10).
     "fashion": [castro, golf, aldo, carters, intima, gali, delta],
     "sports": [nike, newbalance, rikushet],
