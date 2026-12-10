@@ -22,7 +22,7 @@ if   [ "$TOTAL_MB" -ge 7000 ]; then DEFAULT_MEMORY=2500m; KEEP_WARM=1
 elif [ "$TOTAL_MB" -ge 3500 ]; then DEFAULT_MEMORY=1200m; KEEP_WARM=""
 else                                DEFAULT_MEMORY=700m;  KEEP_WARM=""; fi
 MEMORY=${NEXUS_MEMORY:-$DEFAULT_MEMORY}
-DRAIN_SECONDS=90
+DRAIN_SECONDS=45
 # Per-address limit for search-like calls (guard.py); other calls get ten times as many.
 RATE_LIMIT_PER_MIN=120
 # bcrypt of the admin key (the key itself is not in the repository). Guards everything under /data/ except the catalogue.

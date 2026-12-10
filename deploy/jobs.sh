@@ -234,6 +234,13 @@ EOF
   else
     rm -f /opt/nexus/crawl.sh.new
   fi
+  # The updater looks for a new commit 75 seconds after its last run ended (was 3 minutes).
+  mkdir -p /etc/systemd/system/nexus-update.timer.d
+  printf "[Timer]
+OnUnitInactiveSec=
+OnBootSec=45
+OnUnitInactiveSec=75
+" > /etc/systemd/system/nexus-update.timer.d/nexus.conf
   # Housekeeping that is always safe: package-manager cache and old systemd journal.
   dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
@@ -463,7 +470,7 @@ sample() {
   fresh_cap
 }
 
-# A run of the new-store lane is stopped after 75 minutes: what finished is merged, and the queue is read again,
+# A run of the new-store lane is stopped after 30 minutes: what finished is merged, and the queue is read again,
 # so stores registered meanwhile (a whole new vertical, say) never wait hours behind a few slow shops. A store
 # that was cut off is crawled by the regular round, which has the long time limit.
 fresh_cap() {
@@ -471,8 +478,13 @@ fresh_cap() {
   pid=$(pgrep -f 'CATALOG_DB=/data/fresh.db' | head -1)
   [ -n "$pid" ] || return 0
   age=$(ps -o etimes= -p "$pid" 2>/dev/null | tr -d ' ')
-  [ "${age:-0}" -gt 4500 ] || return 0
-  kill -TERM "$pid" 2>/dev/null && log "new-store run stopped after $(( age / 60 )) minutes; the queue is read again"
+  [ "${age:-0}" -gt 1800 ] || return 0
+  # The crawl is the only container whose command is "catalog.crawl all ..." (the regular round runs on the host).
+  # It is killed by container id: a signal to the docker client is not enough, Python as process 1 ignores it.
+  local ids
+  ids=$(docker ps --no-trunc --format '{{.ID}} {{.Command}}' 2>/dev/null | grep 'catalog.crawl all' | cut -d' ' -f1)
+  [ -n "$ids" ] || return 0
+  docker kill $ids >/dev/null 2>&1 && log "new-store run stopped after $(( age / 60 )) minutes; the queue is read again"
 }
 
 # A one-time step in the regular round's parallelism, decided by hand after a measured round. When ROUND_STEP
@@ -806,7 +818,7 @@ PY
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
   docker run --rm --network host --cpu-shares 128 --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=60 \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=28 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &
