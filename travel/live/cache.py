@@ -32,21 +32,22 @@ class TTLCache:
 
 
 class RateLimiter:
-    """Hard cap across ALL shoppers: at most `per_minute` calls in any 60 s window and one call at a time.
+    """Hard cap across ALL shoppers: at most `per_minute` calls in any 60 s window and `concurrent` at a time
+    (some answers take 13 s; with one at a time a slow city blocked every search behind it).
     acquire(wait) queues: it waits up to `wait` seconds for a free slot, then gives up (the search falls back)."""
     def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic,
-                 sleep: Callable[[float], None] = time.sleep):
+                 sleep: Callable[[float], None] = time.sleep, concurrent: int = 1):
         self._n, self._clock, self._sleep, self._times, self._lock = per_minute, clock, sleep, [], threading.Lock()
-        self._busy = False
+        self._busy, self._max = 0, concurrent
 
     def _try(self) -> bool:
         with self._lock:
             now = self._clock()
             self._times = [t for t in self._times if now - t < 60.0]
-            if self._busy or len(self._times) >= self._n:
+            if self._busy >= self._max or len(self._times) >= self._n:
                 return False
             self._times.append(now)
-            self._busy = True
+            self._busy += 1
             return True
 
     def acquire(self, wait: float = 0.0) -> bool:
@@ -60,7 +61,7 @@ class RateLimiter:
 
     def release(self) -> None:
         with self._lock:
-            self._busy = False
+            self._busy = max(0, self._busy - 1)
 
 
 class Breaker:

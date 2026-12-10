@@ -17,7 +17,7 @@ CITIES = [
     ("HFA", "Haifa", "חיפה", "IL", ["חיפא"], ["haifa", "hfa"]),
     ("JRS", "Jerusalem", "ירושלים", "IL", ["ירושליים"], ["jerusalem"]),
     ("TIB", "Tiberias", "טבריה", "IL", [], ["tiberias"]),
-    ("DSE", "Dead Sea", "ים המלח", "IL", ["ים-המלח", "עין גדי", "עין בוקק"], ["dead sea"]),
+    ("DSE", "Dead Sea", "ים המלח", "IL", ["ים-המלח", "עין בוקק"], ["dead sea"]),
     # --- top destinations from Israel ---
     ("SOF", "Sofia", "סופיה", "BG", ["סופייה", "סופיא"], ["sofia"]),
     ("BOJ", "Burgas", "בורגס", "BG", [], ["burgas"]),
@@ -110,6 +110,41 @@ COUNTRIES = [
 # Israeli regions: domestic stays only (never a flight).  (key, english search name, hebrew)
 REGIONS = [
     ("north", "Northern District, Israel", "צפון", ["הצפון", "גליל", "הגליל", "גולן", "הגולן", "רמת הגולן", "כנרת", "הכנרת", "עמק יזרעאל"], ["north", "galilee", "golan", "northern israel"]),
-    ("south", "Southern District, Israel", "דרום", ["הדרום", "נגב", "הנגב", "מצפה רמון", "ערבה", "הערבה"], ["south", "negev"]),
+    ("south", "Southern District, Israel", "דרום", ["הדרום", "נגב", "הנגב", "ערבה", "הערבה"], ["south", "negev"]),
     ("center", "Central District, Israel", "מרכז", [], []),
+]
+
+# Israeli towns without an airport of their own: stays only. (key, english name, hebrew, [hebrew aliases], [english])
+# Names written by hand (public facts). A flight request to one of them asks which airport city is meant.
+TOWNS = [
+    ("nazareth", "Nazareth", "נצרת", ["נצרת עילית", "נוף הגליל"], ["nazareth"]),
+    ("netanya", "Netanya", "נתניה", ["נתנייה"], ["netanya"]),
+    ("herzliya", "Herzliya", "הרצליה", ["הרצלייה", "הרצליה פיתוח"], ["herzliya"]),
+    ("ashdod", "Ashdod", "אשדוד", [], ["ashdod"]),
+    ("ashkelon", "Ashkelon", "אשקלון", [], ["ashkelon"]),
+    ("beersheba", "Beersheba", "באר שבע", ["באר-שבע", "בארשבע"], ["beer sheva", "beersheba", "beer sheba"]),
+    ("mitzpe", "Mitzpe Ramon", "מצפה רמון", [], ["mitzpe ramon"]),
+    ("safed", "Safed", "צפת", [], ["safed", "tzfat", "zefat"]),
+    ("acre", "Acre", "עכו", [], ["acre", "akko"]),
+    ("nahariya", "Nahariya", "נהריה", ["נהרייה"], ["nahariya"]),
+    ("roshpina", "Rosh Pinna", "ראש פינה", [], ["rosh pina", "rosh pinna"]),
+    ("caesarea", "Caesarea", "קיסריה", [], ["caesarea"]),
+    ("zichron", "Zikhron Ya'akov", "זכרון יעקב", ["זיכרון יעקב", "זכרון"], ["zichron yaakov", "zikhron yaakov"]),
+    ("ramatgan", "Ramat Gan", "רמת גן", ["רמת-גן"], ["ramat gan"]),
+    ("batyam", "Bat Yam", "בת ים", ["בת-ים"], ["bat yam"]),
+    ("rehovot", "Rehovot", "רחובות", [], ["rehovot"]),
+    ("petahtikva", "Petah Tikva", "פתח תקווה", ["פתח תקוה", "פתח-תקווה"], ["petah tikva", "petach tikva"]),
+    ("rishon", "Rishon LeZion", "ראשון לציון", ["ראשל\"צ", "ראשלצ"], ["rishon lezion"]),
+    ("metula", "Metula", "מטולה", [], ["metula"]),
+    ("katzrin", "Katzrin", "קצרין", [], ["katzrin"]),
+    ("arad", "Arad", "ערד", [], ["arad"]),
+    ("kfarblum", "Kfar Blum", "כפר בלום", [], ["kfar blum"]),
+    ("eingedi", "Ein Gedi", "עין גדי", [], ["ein gedi"]),
+    ("bethlehemgalil", "Bethlehem of Galilee", "בית לחם הגלילית", [], []),
+    ("yokneam", "Yokneam", "יקנעם", [], ["yokneam"]),
+    ("afula", "Afula", "עפולה", [], ["afula"]),
+    ("kiryatshmona", "Kiryat Shmona", "קריית שמונה", ["קרית שמונה"], ["kiryat shmona"]),
+    ("modiin", "Modi'in", "מודיעין", [], ["modiin"]),
+    ("holon", "Holon", "חולון", [], ["holon"]),
+    ("hadera", "Hadera", "חדרה", [], ["hadera"]),
 ]

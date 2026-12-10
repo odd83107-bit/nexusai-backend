@@ -104,7 +104,7 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     cards = {"providers": [], "other": []}
     extras = build_extras(s) if (r["intent"] in ("flight", "stay") and not r["question"]) else []
     if s.get("destination") and r["intent"] in ("flight", "stay") and not (
-            r["intent"] == "flight" and s["destination"]["kind"] == "region"):
+            r["intent"] == "flight" and s["destination"]["kind"] in ("region", "town")):
         cards = build_cards(s)
     return {"type": "travel", "is_travel": True,
             "status": "needs_clarification" if r["question"] else "ready",

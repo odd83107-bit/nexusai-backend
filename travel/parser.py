@@ -20,7 +20,7 @@ import difflib
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from .places import CITIES, COUNTRIES, REGIONS
+from .places import CITIES, COUNTRIES, REGIONS, TOWNS
 
 # ---------------------------------------------------------------- normalisation
 
@@ -83,6 +83,12 @@ for _cc, _en, _he, _gw, _hea, _ena in COUNTRIES:
     _e = {"ref": "country:" + _cc, "kind": "country", "code": _gw, "name_en": _en, "name_he": _he, "country": _cc,
           "country_he": _he, "domestic": False, "gateway": _gw, "gateway_name_he": CITY_BY_CODE[_gw]["name_he"],
           "search_name": _en}
+    BY_REF[_e["ref"]] = _e
+    for _a in [_he, _en] + list(_hea) + list(_ena):
+        _add(_a, _e)
+for _k, _en, _he, _hea, _ena in TOWNS:
+    _e = {"ref": "town:" + _k, "kind": "town", "code": None, "name_en": _en, "name_he": _he, "country": "IL",
+          "country_he": "ישראל", "domestic": True, "gateway": None, "search_name": _en + ", Israel"}
     BY_REF[_e["ref"]] = _e
     for _a in [_he, _en] + list(_hea) + list(_ena):
         _add(_a, _e)
@@ -364,6 +370,10 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
 
     rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+הקרוב)?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
         lambda g: _next_weekday(today, _WD[g.group(1) or g.group(2)]), False, "w")
+    tonight = re.search(r"(?<![א-ת])הלילה(?![א-ת])|(?<![a-z])tonight(?![a-z])", w)
+    if tonight:
+        found.append((tonight.start(), ("d", today)))
+        w = _blank(w, tonight.start(), tonight.end())
     rel(r"(?<![א-ת])מחרתיים(?![א-ת])", lambda g: today + _dt.timedelta(days=2))
     rel(r"(?<![א-ת])[בל]?מחר(?![א-ת])|(?<![a-z])tomorrow(?![a-z])", lambda g: today + _dt.timedelta(days=1))
     rel(r"(?<![א-ת])[בל]?היום(?![א-ת])|(?<![a-z])today(?![a-z])", lambda g: today)
@@ -476,6 +486,9 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["nights"] = 7
     if out["nights"] is None and take(r"(?<![א-ת])[לב]?(?:לילה|יום) אחד|(?<![א-ת])ללילה(?![א-ת])|(?<![a-z])(?:one|a|1) night"):
         out["nights"] = 1
+
+    if tonight and out["nights"] is None and out["ret"] is None:
+        out["nights"] = 1                              # "הלילה" = one night from today, unless said otherwise
 
     # ---- passengers
     plus = re.search(r"(?<![\d+])(זוג|\d)\s*\+\s*(\d)(?![\d+])(?:\s*(?:ילדים|ילד|kids?|children))?", w)
@@ -878,7 +891,7 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
         return "יש אזור או מדינה שמעניינים אתכם? אפשר לכתוב גם כמה יעדים.", "destination"
     if dest is None:
         return ("לאן טסים? (עיר או מדינה)" if intent == "flight" else "באיזו עיר, אזור או מדינה?"), "destination"
-    if intent == "flight" and dest["kind"] == "region":
+    if intent == "flight" and dest["kind"] in ("region", "town"):
         return "לאיזו עיר טסים? (למשל אילת)", "destination"
     if intent == "flight" and s["origin"]["code"] == dest["gateway"] and e.get("origin") is None:
         return "מאיזה שדה תעופה יוצאים?", "origin"

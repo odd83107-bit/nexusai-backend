@@ -71,7 +71,8 @@ class ElAlAdapter(FareAdapter):
     is_live = True
     cache_ttl_sec = 900
     max_per_minute = 6
-    timeout_sec = 8.0
+    timeout_sec = 20.0               # measured: 4.9 s (Athens), 8.8 s (Rome). The page gets what arrived in time;
+                                     # a slower answer still lands in the cache for the retry.
 
     def covers(self, q: FareQuery) -> bool:
         return (q.origin == "TLV") != (q.destination == "TLV") and len(q.origin) == 3 and len(q.destination) == 3 \

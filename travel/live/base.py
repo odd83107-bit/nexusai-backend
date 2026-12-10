@@ -79,6 +79,7 @@ class FareAdapter:
     needs_consent = False            # True: do not switch on before written consent (see README)
     cache_ttl_sec = 900
     max_per_minute = 6
+    max_concurrent = 2               # calls in flight at the same moment, across all shoppers
     timeout_sec = 6.0
     cost_per_call = 0.0              # must be 0; an adapter with any other value is never loaded
 

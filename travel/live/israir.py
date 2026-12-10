@@ -89,7 +89,7 @@ class IsrairAdapter(FareAdapter):
     is_live = True
     cache_ttl_sec = 900
     max_per_minute = 6
-    timeout_sec = 6.0
+    timeout_sec = 15.0
 
     def covers(self, q: FareQuery) -> bool:
         o, d = _code(q.origin), _code(q.destination)

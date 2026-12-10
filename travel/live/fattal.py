@@ -25,7 +25,8 @@ from .base import FareAdapter, StayQuery, ToolError, bazak_link, mcp_call, utcno
 ENDPOINT = "https://fattal.bazak.ai/mcp"
 # our place name (places.py english name) -> Fattal destination names (enum of searchHotels, 2026-12-10)
 PLACES = {"Eilat": ["Eilat"], "Tel Aviv": ["Tel Aviv"], "Jerusalem": ["Jerusalem"], "Haifa": ["Haifa"],
-          "Dead Sea": ["Dead Sea"], "Tiberias": ["Tiberias"], "Northern District, Israel": ["Tiberias", "Zefat", "Haifa"],
+          "Dead Sea": ["Dead Sea"], "Tiberias": ["Tiberias"], "Netanya": ["Netanya"], "Herzliya": ["Herzliya"],
+          "Ashdod": ["Ashdod"], "Rehovot": ["Rehovot"], "Safed": ["Zefat"], "Mitzpe Ramon": ["Negev"], "Northern District, Israel": ["Tiberias", "Zefat", "Haifa"],
           "Southern District, Israel": ["Negev"], "Paris": ["Paris"], "Prague": ["Prague"], "Barcelona": ["Barcelona"],
           "Venice": ["Venice"], "Rome": ["Rome"], "Warsaw": ["Warsaw"], "Krakow": ["Krakow"], "Zurich": ["Zurich"],
           "Amsterdam": ["Amsterdam"], "Berlin": ["Berlin"], "London": ["London"], "Munich": ["Munich"],
@@ -105,7 +106,7 @@ class FattalAdapter(FareAdapter):
     is_live = True
     cache_ttl_sec = 900
     max_per_minute = 6
-    timeout_sec = 8.0                # the 70 KB answer sometimes needs more than 6 s from the server
+    timeout_sec = 25.0               # measured: Eilat 70 KB in 2.3 s, Tel Aviv 417 KB in 12.9 s
 
     def covers(self, q: StayQuery) -> bool:
         nights = (q.check_out - q.check_in).days

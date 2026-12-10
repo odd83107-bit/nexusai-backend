@@ -341,6 +341,10 @@ def test_cache_rate_limit_queue_breaker():
         slept.append(x)
         t[0] += x
     r = RateLimiter(2, clock=lambda: t[0], sleep=sleep)
+    two = RateLimiter(9, clock=lambda: t[0], concurrent=2)
+    assert two.acquire() and two.acquire() and not two.acquire()   # two in flight at most
+    two.release()
+    assert two.acquire()
     assert r.acquire() and not r.acquire()                      # one at a time
     r.release()
     assert r.acquire()
@@ -465,6 +469,50 @@ def test_live_status_says_what_each_source_did():
     with env(TRAVEL_LIVE_ELAL="0"):
         a = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY), svc(FakeHttp(ALL)))
         assert {x["source"]: x["state"] for x in a["live_status"]["flights"]["sources"]}["elal"] == "off"
+
+
+def test_slow_source_is_not_silenced_and_lands_in_cache():
+    import threading
+    import time
+    gate = threading.Event()
+
+    class SlowHttp(FakeHttp):
+        def __call__(self, method, url, headers=None, json_body=None, timeout=0):
+            if "Tel Aviv" in str(json_body):
+                gate.wait(5)                                  # the 417 KB Tel Aviv answer: slower than one search waits
+            return FakeHttp.__call__(self, method, url, headers, json_body, timeout)
+    with env():
+        http = SlowHttp(ALL)
+        s = LiveService(http=http, queue_wait_sec=0, overall_timeout_sec=0.2)
+        tlv = StayQuery("Tel Aviv", dt.date(2027, 1, 19), dt.date(2027, 1, 21))
+        a = add_live(answer("מלון בתל אביב 19-21 בינואר", None, TODAY), s)
+        st = a["live_status"]["stays"]
+        assert a["stays"] == [] and st["sources"][0]["state"] == "timeout" and st["retry_after_sec"] == 6
+        assert st["note"].startswith("הבדיקה אצל פתאל לוקחת יותר זמן מהרגיל") and a["providers"]     # links still shown
+        assert not s.breakers["fattal"].open()                # one slow city does not silence the source
+        # another city right behind it is served while Tel Aviv is still in flight
+        b = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), s)
+        assert len(b["stays"]) == 1 and b["live_status"]["stays"]["sources"][0]["state"] == "answered"
+        gate.set()
+        for _ in range(50):
+            if s.cache.get(("fattal",) + tlv.key()) is not None:
+                break
+            time.sleep(0.05)
+        n = len(http.calls)
+        c = add_live(answer("מלון בתל אביב 19-21 בינואר", None, TODAY), s)      # the retry: from the cache, no new call
+        assert len(http.calls) == n and c["live_status"]["stays"]["sources"][0]["cached"] is True
+        assert not s.breakers["fattal"].open()
+
+
+def test_covers_label_says_what_the_price_is_for():
+    with env(TRAVEL_LIVE_ISRAIR="0"):
+        out = svc(FakeHttp(ALL)).search(Q_ATH)
+        assert out[0]["covers_label"] == "הלוך-חזור, סה\"כ למבוגר אחד" and out[0]["sellers"][0]["covers_label"]
+    with env(TRAVELPAYOUTS_TOKEN="t", **OFF):
+        assert svc(FakeHttp(ALL)).search(Q_TP)[0]["covers_label"] == "הלוך-חזור, מחיר לנוסע אחד"
+    with env(TRAVEL_LIVE_ELAL="0"):
+        q = FareQuery("TLV", "ETM", dt.date(2027, 1, 21), dt.date(2027, 1, 24), 2, 2, 0)
+        assert svc(FakeHttp(ALL)).search(q)[0]["covers_label"] == "הלוך-חזור, סה\"כ ל-2 מבוגרים + 2 ילדים"
 
 
 def test_party_children_and_quick_mode():

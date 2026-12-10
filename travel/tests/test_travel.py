@@ -188,6 +188,16 @@ def test_extras_and_kiwi_only_from_pasted_links():
                 os.environ[k] = old[k]
 
 
+def test_wording_singular_forms():
+    u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
+    assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
+    for bad in ("1 לילות", "1 תינוקות", "1 ילדים"):
+        assert bad not in u
+    a = answer("מלון בנצרת 15.1 לילה אחד", None, TODAY)
+    assert a["status"] == "ready" and a["slots"]["destination"]["name_he"] == "נצרת"
+    assert [c["id"] for c in a["providers"]] == ["booking", "expedia"] and "Nazareth" in a["providers"][0]["url"]
+
+
 def test_card_order_is_fixed_and_not_commission_based():
     a = answer("מלון בסופיה 3 לילות מ-15 בינואר", None, TODAY)
     assert [c["id"] for c in a["providers"]] == sorted(c["id"] for c in a["providers"])

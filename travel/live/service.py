@@ -23,22 +23,24 @@ from .israir import IsrairAdapter
 from .merge import age_text, merge
 from .travelpayouts import TravelpayoutsAdapter
 
-OVERALL_TIMEOUT_SEC = 9.0
+OVERALL_TIMEOUT_SEC = 11.0     # how long one search waits. A source that needs longer keeps running in the background
+                               # and fills the cache, so the retry a few seconds later is answered at once.
+RETRY_AFTER_SEC = 6
 STAY_PRICE_NOTE = "מחיר החל מ-; המחיר הסופי נקבע באתר המלון"
 
 
 class LiveService:
     def __init__(self, adapters: Optional[List[FareAdapter]] = None, stay_adapters: Optional[List[FareAdapter]] = None,
                  http: Optional[Callable[..., Any]] = None, now: Callable[[], _dt.datetime] = utcnow,
-                 queue_wait_sec: float = 3.0):
+                 queue_wait_sec: float = 3.0, overall_timeout_sec: float = OVERALL_TIMEOUT_SEC):
         self.adapters = adapters if adapters is not None else [IsrairAdapter(), ElAlAdapter(), TravelpayoutsAdapter()]
         self.stay_adapters = stay_adapters if stay_adapters is not None else [FattalAdapter()]
         for a in self.adapters + self.stay_adapters:
             if a.cost_per_call != 0:
                 raise ValueError("adapter %s is not free: refused" % a.name)
-        self._http, self._now, self._wait = http, now, queue_wait_sec
+        self._http, self._now, self._wait, self._overall = http, now, queue_wait_sec, overall_timeout_sec
         self.cache = TTLCache()
-        self.limits = {a.name: RateLimiter(a.max_per_minute) for a in self.adapters + self.stay_adapters}
+        self.limits = {a.name: RateLimiter(a.max_per_minute, concurrent=a.max_concurrent) for a in self.adapters + self.stay_adapters}
         self.breakers = {a.name: Breaker() for a in self.adapters + self.stay_adapters}
         self.counters = Counters()
         self._pool: Optional[_cf.ThreadPoolExecutor] = None
@@ -110,7 +112,7 @@ class LiveService:
         futs = [self._pool.submit(self._one, a, q, st) for a, st in active]
         items: List[Any] = []
         try:
-            for f in _cf.as_completed(futs, timeout=OVERALL_TIMEOUT_SEC):
+            for f in _cf.as_completed(futs, timeout=self._overall):
                 try:
                     items += f.result()
                 except Exception:
@@ -123,7 +125,14 @@ class LiveService:
         return [dict(x) for x in self._status_of.pop(id(q), [])]
 
     def search(self, q: FareQuery) -> List[Dict[str, Any]]:
-        return merge(self._run(self.adapters, q), self._now(), q.direct_only)
+        out = merge(self._run(self.adapters, q), self._now(), q.direct_only)
+        trip = "הלוך-חזור" if q.return_date else "כיוון אחד"
+        party = guests_text(q.adults, q.children, q.infants)
+        for c in out:                              # say exactly what the price covers, so it can be compared
+            for x in [c] + c["sellers"]:
+                x["covers_label"] = "%s, %s" % (trip, "מחיר לנוסע אחד" if x["price_basis"] == "per_adult"
+                                                else "סה\"כ ל" + party)
+        return out
 
     def search_stays(self, q: StayQuery, limit: int = 20) -> List[Dict[str, Any]]:
         now = self._now()
@@ -137,6 +146,9 @@ class LiveService:
                 if s["nights"] != 1 else "החל מ-₪%s ללילה" % format(int(round(s["price_total"])), ",")
             d["price_note"] = STAY_PRICE_NOTE
             d["price_per_night"] = int(round(d["price_per_night"]))
+            for k in ("price_total", "club_price", "base_price"):       # whole shekels only, never "1745.4"
+                if isinstance(d.get(k), (int, float)):
+                    d[k] = int(round(d[k]))
             n = d.get("rooms_left")
             d["rooms_left_label"] = None if not n else ("נותר חדר אחד" if n == 1 else "נותרו %d חדרים" % n)
             d["guests_label"] = "המחיר ל" + guests_text(q.adults, q.children, q.infants) + (
@@ -230,7 +242,8 @@ def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     asked = [x for x in status if x["state"] in ("answered", "empty", "failed", "busy", "timeout")]
     if not asked:
         return None
-    bad = [x["name_he"] for x in asked if x["state"] in ("failed", "busy", "timeout")]
+    bad = [x["name_he"] for x in asked if x["state"] == "failed"]
+    slow = [x["name_he"] for x in asked if x["state"] in ("busy", "timeout")]
     empty = [x["name_he"] for x in asked if x["state"] == "empty"]
     what = "טיסות" if kind == "flights" else "חדרים פנויים"
     parts = []
@@ -238,6 +251,8 @@ def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
         parts.append("ב%s לא נמצאו %s בתאריכים האלה" % (" וב".join(empty), what))
     if bad:
         parts.append("לא הצלחנו לבדוק כרגע את %s" % " ואת ".join(bad))
+    if slow:
+        parts.append("הבדיקה אצל %s לוקחת יותר זמן מהרגיל, נסו שוב בעוד כמה שניות" % " ואצל ".join(slow))
     if not parts:
         return None
     tail = "אפשר לבדוק באתרים שבקישורים למטה." if not found else ""
@@ -277,6 +292,8 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                 if not block["asked"]:
                     block["reason"] = "no_live_source_for_this_search"
                 block["note"] = _note(kind, block["sources"], len(ans[field]))
+                if any(x["state"] in ("busy", "timeout") for x in block["sources"]):
+                    block["retry_after_sec"] = RETRY_AFTER_SEC      # the answer is on its way into the cache
         except Exception:
             ans[field] = []
             block["reason"] = "error"
