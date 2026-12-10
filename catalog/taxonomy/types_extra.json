@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "about": "סוגים שחסרים ב-types.json וגילינו בעבודת 'משמעות ברירת מחדל'. אותו מבנה כמו types.json; הקובץ הראשי לא שונה. המנוע רשאי לטעון את שניהם.",
+  "verticals": [
+    {
+      "id": "electronics",
+      "name_he": "חשמל ואלקטרוניקה",
+      "in_scope": true,
+      "groups": [
+        {
+          "id": "tools_extra",
+          "name_he": "כלי עבודה חשמליים",
+          "types": [
+            {
+              "id": "air_compressor",
+              "name_he": "מדחס אוויר",
+              "names": [
+                "מדחס אוויר",
+                "מדחס אויר",
+                "קומפרסור",
+                "קומפרסור אוויר",
+                "מדחס",
+                "air compressor",
+                "compressor"
+              ],
+              "misspellings": [
+                "מדחס אוור",
+                "קומפרסר"
+              ],
+              "accessory_words": [
+                "צינור",
+                "פיה",
+                "אקדח",
+                "מחבר",
+                "מסנן",
+                "מסנן אוויר",
+                "ווסת"
+              ],
+              "attributes": [
+                "volume_l",
+                "power_hp",
+                "brand",
+                "model_code"
+              ],
+              "compare_mode": "same_model",
+              "nearest": [
+                "pressure_washer"
+              ],
+              "catalog": {
+                "products": 119,
+                "stores": 27,
+                "accessories": 17,
+                "accessory_stores": 0
+              },
+              "price_range": {
+                "low": 200,
+                "median": 700,
+                "high": 3500,
+                "based_on": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

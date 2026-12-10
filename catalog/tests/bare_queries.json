@@ -1,0 +1,10432 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "queries": [
+  {
+   "q": "תנור",
+   "entry": "w_תנור",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker"
+   ],
+   "forbid_lead": [
+    "space_heater",
+    "toaster_oven",
+    "pizza_oven",
+    "fan_heater",
+    "radiator"
+   ]
+  },
+  {
+   "q": "תנורים",
+   "entry": "w_תנור",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker"
+   ],
+   "forbid_lead": [
+    "space_heater",
+    "toaster_oven",
+    "pizza_oven",
+    "fan_heater",
+    "radiator"
+   ]
+  },
+  {
+   "q": "תנור חימום",
+   "entry": "w_תנור",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "space_heater",
+    "radiator",
+    "fan_heater"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "oven"
+   ]
+  },
+  {
+   "q": "תנור טוסטר",
+   "entry": "w_תנור",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "toaster_oven"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "oven"
+   ]
+  },
+  {
+   "q": "תנור פיצה",
+   "entry": "w_תנור",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "pizza_oven"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "oven"
+   ]
+  },
+  {
+   "q": "תנור משולב כיריים",
+   "entry": "w_תנור",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "range_cooker"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "oven"
+   ]
+  },
+  {
+   "q": "מייבש",
+   "entry": "w_מייבש",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "dryer"
+   ],
+   "also_ok": [
+    "washer_dryer"
+   ],
+   "forbid_lead": [
+    "hair_dryer",
+    "food_dehydrator",
+    "dehumidifier"
+   ]
+  },
+  {
+   "q": "מיבש",
+   "entry": "w_מייבש",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "dryer"
+   ],
+   "also_ok": [
+    "washer_dryer"
+   ],
+   "forbid_lead": [
+    "hair_dryer",
+    "food_dehydrator",
+    "dehumidifier"
+   ]
+  },
+  {
+   "q": "מייבשים",
+   "entry": "w_מייבש",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "dryer"
+   ],
+   "also_ok": [
+    "washer_dryer"
+   ],
+   "forbid_lead": [
+    "hair_dryer",
+    "food_dehydrator",
+    "dehumidifier"
+   ]
+  },
+  {
+   "q": "מייבש שיער",
+   "entry": "w_מייבש",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "hair_dryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "dryer"
+   ]
+  },
+  {
+   "q": "מייבש מזון",
+   "entry": "w_מייבש",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "food_dehydrator"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "dryer"
+   ]
+  },
+  {
+   "q": "מייבש כביסה",
+   "entry": "w_מייבש",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "dryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פלטה",
+   "entry": "w_פלטה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "shabbat_plate"
+   ],
+   "also_ok": [
+    "portable_cooktop"
+   ],
+   "forbid_lead": [
+    "cooktop"
+   ]
+  },
+  {
+   "q": "פלטה חשמלית",
+   "entry": "w_פלטה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "shabbat_plate"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פלטת אינדוקציה",
+   "entry": "w_פלטה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "shabbat_plate"
+   ]
+  },
+  {
+   "q": "פלטת גריל",
+   "entry": "w_פלטה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "grill_electric"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "shabbat_plate"
+   ]
+  },
+  {
+   "q": "מחשב",
+   "entry": "w_מחשב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "laptop",
+    "desktop"
+   ],
+   "also_ok": [
+    "all_in_one"
+   ],
+   "forbid_lead": [
+    "calculator",
+    "tablet",
+    "laptop_bag"
+   ]
+  },
+  {
+   "q": "מחשבים",
+   "entry": "w_מחשב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "laptop",
+    "desktop"
+   ],
+   "also_ok": [
+    "all_in_one"
+   ],
+   "forbid_lead": [
+    "calculator",
+    "tablet",
+    "laptop_bag"
+   ]
+  },
+  {
+   "q": "מחשב נייד",
+   "entry": "w_מחשב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "laptop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "desktop"
+   ]
+  },
+  {
+   "q": "מחשב נייח",
+   "entry": "w_מחשב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "desktop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "laptop"
+   ]
+  },
+  {
+   "q": "מחשבון",
+   "entry": "w_מחשב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "calculator"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "laptop",
+    "desktop"
+   ]
+  },
+  {
+   "q": "טלפון",
+   "entry": "w_טלפון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone"
+   ],
+   "forbid_lead": [
+    "landline_phone"
+   ]
+  },
+  {
+   "q": "טלפונים",
+   "entry": "w_טלפון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone"
+   ],
+   "forbid_lead": [
+    "landline_phone"
+   ]
+  },
+  {
+   "q": "טלפון אלחוטי",
+   "entry": "w_טלפון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "landline_phone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "smartphone"
+   ]
+  },
+  {
+   "q": "טלפון כשר",
+   "entry": "w_טלפון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "feature_phone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "smartphone"
+   ]
+  },
+  {
+   "q": "מזגן",
+   "entry": "w_מזגן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_conditioner"
+   ],
+   "also_ok": [
+    "portable_ac",
+    "central_ac"
+   ],
+   "forbid_lead": [
+    "air_cooler",
+    "fan",
+    "remote_control"
+   ]
+  },
+  {
+   "q": "מזגנים",
+   "entry": "w_מזגן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_conditioner"
+   ],
+   "also_ok": [
+    "portable_ac",
+    "central_ac"
+   ],
+   "forbid_lead": [
+    "air_cooler",
+    "fan",
+    "remote_control"
+   ]
+  },
+  {
+   "q": "מזגן נייד",
+   "entry": "w_מזגן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "portable_ac"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "air_conditioner"
+   ]
+  },
+  {
+   "q": "מזגן מיני מרכזי",
+   "entry": "w_מזגן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "central_ac"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "air_conditioner"
+   ]
+  },
+  {
+   "q": "מצנן אוויר",
+   "entry": "w_מזגן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "air_cooler"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "air_conditioner"
+   ]
+  },
+  {
+   "q": "שואב",
+   "entry": "w_שואב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "vacuum",
+    "robot_vacuum"
+   ],
+   "also_ok": [
+    "floor_washer"
+   ],
+   "forbid_lead": [
+    "pressure_washer",
+    "vacuum_sealer",
+    "steam_cleaner"
+   ]
+  },
+  {
+   "q": "שואבים",
+   "entry": "w_שואב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "vacuum",
+    "robot_vacuum"
+   ],
+   "also_ok": [
+    "floor_washer"
+   ],
+   "forbid_lead": [
+    "pressure_washer",
+    "vacuum_sealer",
+    "steam_cleaner"
+   ]
+  },
+  {
+   "q": "שואב אבק",
+   "entry": "w_שואב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "vacuum",
+    "robot_vacuum"
+   ],
+   "also_ok": [
+    "floor_washer"
+   ],
+   "forbid_lead": [
+    "pressure_washer",
+    "vacuum_sealer",
+    "steam_cleaner"
+   ]
+  },
+  {
+   "q": "שואב רובוטי",
+   "entry": "w_שואב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "robot_vacuum"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "vacuum"
+   ]
+  },
+  {
+   "q": "שואב שוטף",
+   "entry": "w_שואב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "floor_washer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "vacuum",
+    "robot_vacuum"
+   ]
+  },
+  {
+   "q": "שואב ואקום",
+   "entry": "w_שואב",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "vacuum_sealer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "vacuum",
+    "robot_vacuum"
+   ]
+  },
+  {
+   "q": "מקרר",
+   "entry": "w_מקרר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "refrigerator"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mini_fridge",
+    "wine_fridge",
+    "display_fridge",
+    "car_fridge"
+   ]
+  },
+  {
+   "q": "מקררים",
+   "entry": "w_מקרר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "refrigerator"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mini_fridge",
+    "wine_fridge",
+    "display_fridge",
+    "car_fridge"
+   ]
+  },
+  {
+   "q": "מקרר משרדי",
+   "entry": "w_מקרר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "mini_fridge"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "מקרר יין",
+   "entry": "w_מקרר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "wine_fridge"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "מקרר ויטרינה",
+   "entry": "w_מקרר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "display_fridge"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "מקרר לרכב",
+   "entry": "w_מקרר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "car_fridge"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "מקפיא",
+   "entry": "w_מקפיא",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "freezer",
+    "chest_freezer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator",
+    "mini_fridge"
+   ]
+  },
+  {
+   "q": "מקפיאים",
+   "entry": "w_מקפיא",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "freezer",
+    "chest_freezer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator",
+    "mini_fridge"
+   ]
+  },
+  {
+   "q": "פריזר",
+   "entry": "w_מקפיא",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "freezer",
+    "chest_freezer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator",
+    "mini_fridge"
+   ]
+  },
+  {
+   "q": "מקפיא שוכב",
+   "entry": "w_מקפיא",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "chest_freezer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "freezer"
+   ]
+  },
+  {
+   "q": "מקרר מקפיא",
+   "entry": "w_מקפיא",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "refrigerator"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "freezer",
+    "chest_freezer"
+   ]
+  },
+  {
+   "q": "מאוורר",
+   "entry": "w_מאוורר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan"
+   ],
+   "forbid_lead": [
+    "pc_cooling",
+    "fan_heater",
+    "air_cooler",
+    "hair_dryer"
+   ]
+  },
+  {
+   "q": "מאווררים",
+   "entry": "w_מאוורר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan"
+   ],
+   "forbid_lead": [
+    "pc_cooling",
+    "fan_heater",
+    "air_cooler",
+    "hair_dryer"
+   ]
+  },
+  {
+   "q": "מאוורר תקרה",
+   "entry": "w_מאוורר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "ceiling_fan"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "fan"
+   ]
+  },
+  {
+   "q": "מאוורר למחשב",
+   "entry": "w_מאוורר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "pc_cooling"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "fan"
+   ]
+  },
+  {
+   "q": "מצלמה",
+   "entry": "w_מצלמה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "camera",
+    "security_camera"
+   ],
+   "also_ok": [
+    "action_camera",
+    "instant_camera",
+    "dashcam",
+    "webcam"
+   ],
+   "forbid_lead": [
+    "lens",
+    "tripod",
+    "gimbal",
+    "ring_light",
+    "drone"
+   ]
+  },
+  {
+   "q": "מצלמות",
+   "entry": "w_מצלמה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "camera",
+    "security_camera"
+   ],
+   "also_ok": [
+    "action_camera",
+    "instant_camera",
+    "dashcam",
+    "webcam"
+   ],
+   "forbid_lead": [
+    "lens",
+    "tripod",
+    "gimbal",
+    "ring_light",
+    "drone"
+   ]
+  },
+  {
+   "q": "מצלמת אבטחה",
+   "entry": "w_מצלמה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "camera"
+   ]
+  },
+  {
+   "q": "מצלמה דיגיטלית",
+   "entry": "w_מצלמה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "security_camera"
+   ]
+  },
+  {
+   "q": "מצלמת רשת",
+   "entry": "w_מצלמה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "webcam"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "camera",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "מצלמת רכב",
+   "entry": "w_מצלמה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "dashcam"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "camera",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "מצלמת פיתוח מיידי",
+   "entry": "w_מצלמה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "instant_camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "camera",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "מסך",
+   "entry": "w_מסך",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": [
+    "projector_screen",
+    "monitor_arm",
+    "screen_protector",
+    "tv_mount"
+   ]
+  },
+  {
+   "q": "מסכים",
+   "entry": "w_מסך",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": [
+    "projector_screen",
+    "monitor_arm",
+    "screen_protector",
+    "tv_mount"
+   ]
+  },
+  {
+   "q": "מסך טלוויזיה",
+   "entry": "w_מסך",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "monitor"
+   ]
+  },
+  {
+   "q": "מסך הקרנה",
+   "entry": "w_מסך",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "projector_screen"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "monitor"
+   ]
+  },
+  {
+   "q": "מסך מחשב",
+   "entry": "w_מסך",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "עכבר",
+   "entry": "w_עכבר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mouse_pad"
+   ]
+  },
+  {
+   "q": "עכברים",
+   "entry": "w_עכבר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mouse_pad"
+   ]
+  },
+  {
+   "q": "משטח לעכבר",
+   "entry": "w_עכבר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "mouse_pad"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mouse"
+   ]
+  },
+  {
+   "q": "כרטיס",
+   "entry": "w_כרטיס",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "gpu",
+    "memory_card"
+   ],
+   "also_ok": [
+    "sim_card",
+    "gift_card",
+    "network_switch"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כרטיס מסך",
+   "entry": "w_כרטיס",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "gpu"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "memory_card"
+   ]
+  },
+  {
+   "q": "כרטיס זיכרון",
+   "entry": "w_כרטיס",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "memory_card"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "gpu"
+   ]
+  },
+  {
+   "q": "כרטיס מתנה",
+   "entry": "w_כרטיס",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "gift_card"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "gpu",
+    "memory_card"
+   ]
+  },
+  {
+   "q": "כרטיס סים",
+   "entry": "w_כרטיס",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "sim_card"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "gpu",
+    "memory_card"
+   ]
+  },
+  {
+   "q": "כבל",
+   "entry": "w_כבל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [
+    "extension_cord"
+   ],
+   "forbid_lead": [
+    "phone_case",
+    "charger"
+   ]
+  },
+  {
+   "q": "כבלים",
+   "entry": "w_כבל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [
+    "extension_cord"
+   ],
+   "forbid_lead": [
+    "phone_case",
+    "charger"
+   ]
+  },
+  {
+   "q": "כבל מאריך",
+   "entry": "w_כבל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "extension_cord"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "cable"
+   ]
+  },
+  {
+   "q": "כבל hdmi",
+   "entry": "w_כבל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כבל טעינה",
+   "entry": "w_כבל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטען",
+   "entry": "w_מטען",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [
+    "power_bank"
+   ],
+   "forbid_lead": [
+    "cable",
+    "batteries",
+    "power_station"
+   ]
+  },
+  {
+   "q": "מטענים",
+   "entry": "w_מטען",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [
+    "power_bank"
+   ],
+   "forbid_lead": [
+    "cable",
+    "batteries",
+    "power_station"
+   ]
+  },
+  {
+   "q": "מטען נייד",
+   "entry": "w_מטען",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "power_bank"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "charger"
+   ]
+  },
+  {
+   "q": "מטען לרכב",
+   "entry": "w_מטען",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללה",
+   "entry": "w_סוללה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "batteries"
+   ],
+   "also_ok": [
+    "power_bank"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללות",
+   "entry": "w_סוללה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "batteries"
+   ],
+   "also_ok": [
+    "power_bank"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללה נטענת",
+   "entry": "w_סוללה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "batteries"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללת גיבוי",
+   "entry": "w_סוללה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "power_bank"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "batteries"
+   ]
+  },
+  {
+   "q": "מחולל",
+   "entry": "w_מחולל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "power_station"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "power_bank",
+    "ups"
+   ]
+  },
+  {
+   "q": "גנרטור",
+   "entry": "w_מחולל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "power_station"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "power_bank",
+    "ups"
+   ]
+  },
+  {
+   "q": "מדחס",
+   "entry": "w_מדחס",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_compressor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "pc_cooling",
+    "air_conditioner"
+   ]
+  },
+  {
+   "q": "מדחסים",
+   "entry": "w_מדחס",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_compressor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "pc_cooling",
+    "air_conditioner"
+   ]
+  },
+  {
+   "q": "ספק",
+   "entry": "w_ספק",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "psu"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "ups",
+    "charger",
+    "network_switch"
+   ]
+  },
+  {
+   "q": "ספק כוח למחשב",
+   "entry": "w_ספק",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "psu"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שעון",
+   "entry": "w_שעון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [
+    "fitness_band"
+   ],
+   "forbid_lead": [
+    "watch_band",
+    "radio"
+   ]
+  },
+  {
+   "q": "שעונים",
+   "entry": "w_שעון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [
+    "fitness_band"
+   ],
+   "forbid_lead": [
+    "watch_band",
+    "radio"
+   ]
+  },
+  {
+   "q": "שעון חכם",
+   "entry": "w_שעון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומקום",
+   "entry": "w_קומקום",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "kettle"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומקומים",
+   "entry": "w_קומקום",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "kettle"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיחם",
+   "entry": "w_קומקום",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "urn"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "kettle"
+   ]
+  },
+  {
+   "q": "גריל",
+   "entry": "w_גריל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "grill_electric",
+    "gas_grill"
+   ],
+   "also_ok": [
+    "sandwich_maker"
+   ],
+   "forbid_lead": [
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "גרילים",
+   "entry": "w_גריל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "grill_electric",
+    "gas_grill"
+   ],
+   "also_ok": [
+    "sandwich_maker"
+   ],
+   "forbid_lead": [
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "גריל גז",
+   "entry": "w_גריל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "gas_grill"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "grill_electric"
+   ]
+  },
+  {
+   "q": "גריל חשמלי",
+   "entry": "w_גריל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "grill_electric"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "gas_grill"
+   ]
+  },
+  {
+   "q": "מנגל",
+   "entry": "w_מנגל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "gas_grill"
+   ],
+   "also_ok": [
+    "grill_electric"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מנגלים",
+   "entry": "w_מנגל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "gas_grill"
+   ],
+   "also_ok": [
+    "grill_electric"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טוסטר",
+   "entry": "w_טוסטר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "toaster_oven",
+    "sandwich_maker"
+   ],
+   "also_ok": [
+    "toaster"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טוסטרים",
+   "entry": "w_טוסטר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "toaster_oven",
+    "sandwich_maker"
+   ],
+   "also_ok": [
+    "toaster"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טוסטר אובן",
+   "entry": "w_טוסטר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "toaster_oven"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "sandwich_maker"
+   ]
+  },
+  {
+   "q": "טוסטר לחיצה",
+   "entry": "w_טוסטר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "sandwich_maker"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "מצנם",
+   "entry": "w_טוסטר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "toaster"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "toaster_oven",
+    "sandwich_maker"
+   ]
+  },
+  {
+   "q": "מיקסר",
+   "entry": "w_מיקסר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "mixer",
+    "hand_mixer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "food_processor",
+    "chopper"
+   ]
+  },
+  {
+   "q": "מיקסרים",
+   "entry": "w_מיקסר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "mixer",
+    "hand_mixer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "food_processor",
+    "chopper"
+   ]
+  },
+  {
+   "q": "מיקסר ידני",
+   "entry": "w_מיקסר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "hand_mixer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "mixer"
+   ]
+  },
+  {
+   "q": "בלנדר",
+   "entry": "w_בלנדר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "blender",
+    "hand_blender"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "juicer",
+    "food_processor"
+   ]
+  },
+  {
+   "q": "בלנדרים",
+   "entry": "w_בלנדר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "blender",
+    "hand_blender"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "juicer",
+    "food_processor"
+   ]
+  },
+  {
+   "q": "בלנדר מוט",
+   "entry": "w_בלנדר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "hand_blender"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "blender"
+   ]
+  },
+  {
+   "q": "פן",
+   "entry": "w_פן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "hair_dryer"
+   ],
+   "also_ok": [
+    "hair_styler",
+    "straightener"
+   ],
+   "forbid_lead": [
+    "fan_heater",
+    "radiator"
+   ]
+  },
+  {
+   "q": "מגהץ",
+   "entry": "w_מגהץ",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "iron"
+   ],
+   "also_ok": [
+    "steam_station",
+    "garment_steamer"
+   ],
+   "forbid_lead": [
+    "straightener"
+   ]
+  },
+  {
+   "q": "מגהץ קיטור",
+   "entry": "w_מגהץ",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "iron",
+    "steam_station"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונה",
+   "entry": "w_מכונה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "washing_machine",
+    "coffee_machine"
+   ],
+   "also_ok": [
+    "shaver",
+    "hair_clipper",
+    "sewing_machine",
+    "ice_maker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת כביסה",
+   "entry": "w_מכונה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "washing_machine"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "coffee_machine"
+   ]
+  },
+  {
+   "q": "מכונת קפה",
+   "entry": "w_מכונה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "coffee_machine"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "מכונת גילוח",
+   "entry": "w_מכונה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "shaver"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "washing_machine",
+    "coffee_machine"
+   ]
+  },
+  {
+   "q": "מכונת תפירה",
+   "entry": "w_מכונה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "sewing_machine"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "washing_machine",
+    "coffee_machine"
+   ]
+  },
+  {
+   "q": "מערכת",
+   "entry": "w_מערכת",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "hifi",
+    "alarm_sensor"
+   ],
+   "also_ok": [
+    "security_camera",
+    "wifi_extender",
+    "soundbar"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מערכת שמע",
+   "entry": "w_מערכת",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "hifi"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "alarm_sensor"
+   ]
+  },
+  {
+   "q": "מערכת אזעקה",
+   "entry": "w_מערכת",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "alarm_sensor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "hifi"
+   ]
+  },
+  {
+   "q": "מערכת מצלמות",
+   "entry": "w_מערכת",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "hifi",
+    "alarm_sensor"
+   ]
+  },
+  {
+   "q": "מטחנה",
+   "entry": "w_מטחנה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "meat_grinder",
+    "coffee_grinder"
+   ],
+   "also_ok": [
+    "chopper"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטחנות",
+   "entry": "w_מטחנה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "meat_grinder",
+    "coffee_grinder"
+   ],
+   "also_ok": [
+    "chopper"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטחנת קפה",
+   "entry": "w_מטחנה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "coffee_grinder"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "meat_grinder"
+   ]
+  },
+  {
+   "q": "מטחנת בשר",
+   "entry": "w_מטחנה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "meat_grinder"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "coffee_grinder"
+   ]
+  },
+  {
+   "q": "מסחטה",
+   "entry": "w_מסחטה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "juicer",
+    "citrus_juicer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסחטות",
+   "entry": "w_מסחטה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "juicer",
+    "citrus_juicer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסחטת הדרים",
+   "entry": "w_מסחטה",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "citrus_juicer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "juicer"
+   ]
+  },
+  {
+   "q": "מעבד",
+   "entry": "w_מעבד",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "cpu",
+    "food_processor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "motherboard",
+    "gpu"
+   ]
+  },
+  {
+   "q": "מעבדים",
+   "entry": "w_מעבד",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "cpu",
+    "food_processor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "motherboard",
+    "gpu"
+   ]
+  },
+  {
+   "q": "מעבד מזון",
+   "entry": "w_מעבד",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "food_processor"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "cpu"
+   ]
+  },
+  {
+   "q": "מעבד אינטל",
+   "entry": "w_מעבד",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "cpu"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "food_processor"
+   ]
+  },
+  {
+   "q": "משקל",
+   "entry": "w_משקל",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "bathroom_scale",
+    "kitchen_scale"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "משקל מטבח",
+   "entry": "w_משקל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "kitchen_scale"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "bathroom_scale"
+   ]
+  },
+  {
+   "q": "משקל אדם",
+   "entry": "w_משקל",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "bathroom_scale"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "kitchen_scale"
+   ]
+  },
+  {
+   "q": "מקרן",
+   "entry": "w_מקרן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "soundbar",
+    "projector_screen"
+   ]
+  },
+  {
+   "q": "מקרנים",
+   "entry": "w_מקרן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "soundbar",
+    "projector_screen"
+   ]
+  },
+  {
+   "q": "מקרן קול",
+   "entry": "w_מקרן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "soundbar"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "projector"
+   ]
+  },
+  {
+   "q": "סטרימר",
+   "entry": "w_סטרימר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "streamer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "garment_steamer"
+   ]
+  },
+  {
+   "q": "סטרימרים",
+   "entry": "w_סטרימר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "streamer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "garment_steamer"
+   ]
+  },
+  {
+   "q": "מדיח",
+   "entry": "w_מדיח",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "dishwasher"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדיחים",
+   "entry": "w_מדיח",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "dishwasher"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדיח כלים",
+   "entry": "w_מדיח",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "dishwasher"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיריים",
+   "entry": "w_כיריים",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "cooktop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "portable_cooktop",
+    "range_hood"
+   ]
+  },
+  {
+   "q": "כירה",
+   "entry": "w_כירה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כירים",
+   "entry": "w_כירה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדפסת",
+   "entry": "w_מדפסת",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "printer"
+   ],
+   "also_ok": [
+    "label_printer"
+   ],
+   "forbid_lead": [
+    "ink_toner",
+    "printer_3d",
+    "scanner"
+   ]
+  },
+  {
+   "q": "מדפסות",
+   "entry": "w_מדפסת",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "printer"
+   ],
+   "also_ok": [
+    "label_printer"
+   ],
+   "forbid_lead": [
+    "ink_toner",
+    "printer_3d",
+    "scanner"
+   ]
+  },
+  {
+   "q": "מדפסת תלת מימד",
+   "entry": "w_מדפסת",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "printer_3d"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "printer"
+   ]
+  },
+  {
+   "q": "מדפסת מדבקות",
+   "entry": "w_מדפסת",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "label_printer"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "printer"
+   ]
+  },
+  {
+   "q": "אוזניות",
+   "entry": "w_אוזניות",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניה",
+   "entry": "w_אוזניות",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות גיימינג",
+   "entry": "w_אוזניות",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "gaming_headset"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "headphones"
+   ]
+  },
+  {
+   "q": "רמקול",
+   "entry": "w_רמקול",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "smart_speaker",
+    "soundbar"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקולים",
+   "entry": "w_רמקול",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "smart_speaker",
+    "soundbar"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקול חכם",
+   "entry": "w_רמקול",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "smart_speaker"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "speaker"
+   ]
+  },
+  {
+   "q": "טלוויזיה",
+   "entry": "w_טלוויזיה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "tv_mount",
+    "remote_control",
+    "streamer",
+    "projector"
+   ]
+  },
+  {
+   "q": "טלויזיה",
+   "entry": "w_טלוויזיה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "tv_mount",
+    "remote_control",
+    "streamer",
+    "projector"
+   ]
+  },
+  {
+   "q": "טלוויזיות",
+   "entry": "w_טלוויזיה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "tv_mount",
+    "remote_control",
+    "streamer",
+    "projector"
+   ]
+  },
+  {
+   "q": "טלביזיה",
+   "entry": "w_טלוויזיה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "tv_mount",
+    "remote_control",
+    "streamer",
+    "projector"
+   ]
+  },
+  {
+   "q": "כיסוי",
+   "entry": "w_כיסוי",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסויים",
+   "entry": "w_כיסוי",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קייס",
+   "entry": "w_כיסוי",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלט",
+   "entry": "w_שלט",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "remote_control"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "presenter"
+   ]
+  },
+  {
+   "q": "שלטים",
+   "entry": "w_שלט",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "remote_control"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "presenter"
+   ]
+  },
+  {
+   "q": "בקר",
+   "entry": "w_בקר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "controller"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "racing_wheel"
+   ]
+  },
+  {
+   "q": "בקרים",
+   "entry": "w_בקר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "controller"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "racing_wheel"
+   ]
+  },
+  {
+   "q": "הגה",
+   "entry": "w_הגה",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "racing_wheel"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פנס",
+   "entry": "w_פנס",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "emergency_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פנסים",
+   "entry": "w_פנס",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "emergency_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגן",
+   "entry": "w_מגן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "screen_protector",
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רצועה",
+   "entry": "w_רצועה",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "watch_band"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "עדשה",
+   "entry": "w_עדשה",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "lens"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קונסולה",
+   "entry": "w_קונסולה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "controller",
+    "video_game"
+   ]
+  },
+  {
+   "q": "קונסולות",
+   "entry": "w_קונסולה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "controller",
+    "video_game"
+   ]
+  },
+  {
+   "q": "מקלדת",
+   "entry": "w_מקלדת",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקלדות",
+   "entry": "w_מקלדת",
+   "kind": "general",
+   "category": "general words",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כונן",
+   "entry": "w_כונן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "external_drive",
+    "ssd"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיסק",
+   "entry": "w_כונן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "external_drive",
+    "ssd"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כוננים",
+   "entry": "w_כונן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "external_drive",
+    "ssd"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כונן ssd",
+   "entry": "w_כונן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "ssd"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "external_drive"
+   ]
+  },
+  {
+   "q": "כונן חיצוני",
+   "entry": "w_כונן",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "external_drive"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "ssd"
+   ]
+  },
+  {
+   "q": "זיכרון",
+   "entry": "w_זיכרון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "ram",
+    "memory_card"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זכרון",
+   "entry": "w_זיכרון",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "ram",
+    "memory_card"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זיכרון למחשב",
+   "entry": "w_זיכרון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "ram"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "memory_card"
+   ]
+  },
+  {
+   "q": "כרטיס זיכרון",
+   "entry": "w_זיכרון",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "memory_card"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "ram"
+   ]
+  },
+  {
+   "q": "נתב",
+   "entry": "w_נתב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "נתבים",
+   "entry": "w_נתב",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבלט",
+   "entry": "w_טאבלט",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "stylus",
+    "screen_protector"
+   ]
+  },
+  {
+   "q": "טאבלטים",
+   "entry": "w_טאבלט",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "stylus",
+    "screen_protector"
+   ]
+  },
+  {
+   "q": "כביסה",
+   "entry": "w_כביסה",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "washing_machine",
+    "dryer"
+   ],
+   "also_ok": [
+    "washer_dryer"
+   ],
+   "forbid_lead": [
+    "iron"
+   ]
+  },
+  {
+   "q": "סיר",
+   "entry": "w_סיר",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "multi_cooker"
+   ],
+   "also_ok": [
+    "air_fryer",
+    "deep_fryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סיר לחץ חשמלי",
+   "entry": "w_סיר",
+   "kind": "clarified",
+   "category": "clarified phrases",
+   "expect": [
+    "multi_cooker"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטגנת",
+   "entry": "w_מטגנת",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_fryer",
+    "deep_fryer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרר יין",
+   "entry": "w_מקרר_יין",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "wine_fridge"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "מסנן",
+   "entry": "w_מסנן",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "air_purifier",
+    "water_bar"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיו",
+   "entry": "w_רדיו",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "radio"
+   ],
+   "also_ok": [
+    "hifi"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קמין",
+   "entry": "w_קמין",
+   "kind": "ambiguous",
+   "category": "ambiguous words",
+   "expect": [
+    "fireplace"
+   ],
+   "also_ok": [
+    "space_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרר אינטגרלי",
+   "entry": "type_refrigerator",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "refrigerator"
+   ],
+   "also_ok": [
+    "freezer",
+    "mini_fridge"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיני בר",
+   "entry": "type_mini_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "mini_fridge"
+   ],
+   "also_ok": [
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרר מיני",
+   "entry": "type_mini_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "mini_fridge"
+   ],
+   "also_ok": [
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "ויטרינה",
+   "entry": "type_display_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "display_fridge"
+   ],
+   "also_ok": [
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקפיא תעשייתי",
+   "entry": "type_display_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "display_fridge"
+   ],
+   "also_ok": [
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרר תצוגה",
+   "entry": "type_display_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "display_fridge"
+   ],
+   "also_ok": [
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "צידנית",
+   "entry": "type_car_fridge",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "car_fridge"
+   ],
+   "also_ok": [
+    "mini_fridge"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקפיא אינטגרלי",
+   "entry": "type_freezer",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "freezer"
+   ],
+   "also_ok": [
+    "chest_freezer",
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקפיא עומד",
+   "entry": "type_freezer",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "freezer"
+   ],
+   "also_ok": [
+    "chest_freezer",
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "freezer",
+   "entry": "type_freezer",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "freezer"
+   ],
+   "also_ok": [
+    "chest_freezer",
+    "refrigerator"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור בנוי",
+   "entry": "type_oven",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור אפיה",
+   "entry": "type_oven",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור אפייה",
+   "entry": "type_oven",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור פירוליטי",
+   "entry": "type_oven",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "oven"
+   ],
+   "also_ok": [
+    "range_cooker",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור משולב",
+   "entry": "type_range_cooker",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "range_cooker"
+   ],
+   "also_ok": [
+    "oven",
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור בישול",
+   "entry": "type_range_cooker",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "range_cooker"
+   ],
+   "also_ok": [
+    "oven",
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיריים גז",
+   "entry": "type_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "cooktop"
+   ],
+   "also_ok": [
+    "portable_cooktop",
+    "range_cooker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיריים אינדוקציה",
+   "entry": "type_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "cooktop"
+   ],
+   "also_ok": [
+    "portable_cooktop",
+    "range_cooker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיריים קרמיות",
+   "entry": "type_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "cooktop"
+   ],
+   "also_ok": [
+    "portable_cooktop",
+    "range_cooker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיריים חשמליות",
+   "entry": "type_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "cooktop"
+   ],
+   "also_ok": [
+    "portable_cooktop",
+    "range_cooker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כירה חשמלית",
+   "entry": "type_portable_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כירת בישול",
+   "entry": "type_portable_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כירת גז",
+   "entry": "type_portable_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כירת אינדוקציה",
+   "entry": "type_portable_cooktop",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "portable_cooktop"
+   ],
+   "also_ok": [
+    "cooktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קולט",
+   "entry": "type_range_hood",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "range_hood"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קולט אדים",
+   "entry": "type_range_hood",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "range_hood"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרוגל",
+   "entry": "type_microwave",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "microwave"
+   ],
+   "also_ok": [
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרוגל דיגיטלי",
+   "entry": "type_microwave",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "microwave"
+   ],
+   "also_ok": [
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרוגל בנוי",
+   "entry": "type_microwave",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "microwave"
+   ],
+   "also_ok": [
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרו",
+   "entry": "type_microwave",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "microwave"
+   ],
+   "also_ok": [
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגירת חימום",
+   "entry": "type_warming_drawer",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "warming_drawer"
+   ],
+   "also_ok": [
+    "oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בר מים",
+   "entry": "type_water_bar",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "water_bar"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מתקן מים",
+   "entry": "type_water_bar",
+   "kind": "type",
+   "category": "large_appliances",
+   "expect": [
+    "water_bar"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שואב אלחוטי",
+   "entry": "type_vacuum",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "vacuum"
+   ],
+   "also_ok": [
+    "robot_vacuum",
+    "floor_washer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת שטיפה",
+   "entry": "type_floor_washer",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "floor_washer"
+   ],
+   "also_ok": [
+    "vacuum",
+    "steam_cleaner"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שואב ושוטף",
+   "entry": "type_floor_washer",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "floor_washer"
+   ],
+   "also_ok": [
+    "vacuum",
+    "steam_cleaner"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת ניקוי",
+   "entry": "type_steam_cleaner",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "steam_cleaner"
+   ],
+   "also_ok": [
+    "floor_washer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מנקה חלונות",
+   "entry": "type_window_robot",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "window_robot"
+   ],
+   "also_ok": [
+    "robot_vacuum"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שטיפה בלחץ",
+   "entry": "type_pressure_washer",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "pressure_washer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגהץ אדים",
+   "entry": "type_iron",
+   "kind": "type",
+   "category": "home_care",
+   "expect": [
+    "iron"
+   ],
+   "also_ok": [
+    "steam_station",
+    "garment_steamer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומקום חשמלי",
+   "entry": "type_kettle",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "kettle"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומקום זכוכית",
+   "entry": "type_kettle",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "kettle"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומקום נירוסטה",
+   "entry": "type_kettle",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "kettle"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיחם לשבת",
+   "entry": "type_urn",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "urn"
+   ],
+   "also_ok": [
+    "kettle",
+    "shabbat_plate"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיחם נירוסטה",
+   "entry": "type_urn",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "urn"
+   ],
+   "also_ok": [
+    "kettle",
+    "shabbat_plate"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיחם מים",
+   "entry": "type_urn",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "urn"
+   ],
+   "also_ok": [
+    "kettle",
+    "shabbat_plate"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיחם שבת",
+   "entry": "type_urn",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "urn"
+   ],
+   "also_ok": [
+    "kettle",
+    "shabbat_plate"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פלטת שבת",
+   "entry": "type_shabbat_plate",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "shabbat_plate"
+   ],
+   "also_ok": [
+    "urn"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טוסטר גריל",
+   "entry": "type_sandwich_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "sandwich_maker"
+   ],
+   "also_ok": [
+    "toaster",
+    "grill_electric"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טוסטר קופץ",
+   "entry": "type_toaster",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "toaster"
+   ],
+   "also_ok": [
+    "sandwich_maker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "air fryer",
+   "entry": "type_air_fryer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "air_fryer"
+   ],
+   "also_ok": [
+    "deep_fryer",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "נינגה גריל",
+   "entry": "type_air_fryer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "air_fryer"
+   ],
+   "also_ok": [
+    "deep_fryer",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סיר טיגון",
+   "entry": "type_deep_fryer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "deep_fryer"
+   ],
+   "also_ok": [
+    "air_fryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר טיגון",
+   "entry": "type_deep_fryer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "deep_fryer"
+   ],
+   "also_ok": [
+    "air_fryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "ציפסר",
+   "entry": "type_deep_fryer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "deep_fryer"
+   ],
+   "also_ok": [
+    "air_fryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקסר מקצועי",
+   "entry": "type_mixer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "mixer"
+   ],
+   "also_ok": [
+    "hand_mixer",
+    "food_processor"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקסר משולב",
+   "entry": "type_mixer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "mixer"
+   ],
+   "also_ok": [
+    "hand_mixer",
+    "food_processor"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקסר שף",
+   "entry": "type_mixer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "mixer"
+   ],
+   "also_ok": [
+    "hand_mixer",
+    "food_processor"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקסר יד",
+   "entry": "type_hand_mixer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "hand_mixer"
+   ],
+   "also_ok": [
+    "mixer",
+    "hand_blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מולטי",
+   "entry": "type_food_processor",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "food_processor"
+   ],
+   "also_ok": [
+    "chopper",
+    "mixer",
+    "blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוצץ",
+   "entry": "type_chopper",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "chopper"
+   ],
+   "also_ok": [
+    "food_processor",
+    "hand_blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוצץ מזון",
+   "entry": "type_chopper",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "chopper"
+   ],
+   "also_ok": [
+    "food_processor",
+    "hand_blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוצץ ירקות",
+   "entry": "type_chopper",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "chopper"
+   ],
+   "also_ok": [
+    "food_processor",
+    "hand_blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוצץ חשמלי",
+   "entry": "type_chopper",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "chopper"
+   ],
+   "also_ok": [
+    "food_processor",
+    "hand_blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בלנדר מקצועי",
+   "entry": "type_blender",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "blender"
+   ],
+   "also_ok": [
+    "hand_blender",
+    "food_processor",
+    "juicer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בלנדר זכוכית",
+   "entry": "type_blender",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "blender"
+   ],
+   "also_ok": [
+    "hand_blender",
+    "food_processor",
+    "juicer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מוט בלנדר",
+   "entry": "type_hand_blender",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "hand_blender"
+   ],
+   "also_ok": [
+    "blender",
+    "chopper"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסחטת מיצים",
+   "entry": "type_juicer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "juicer"
+   ],
+   "also_ok": [
+    "citrus_juicer",
+    "blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסחטת פירות",
+   "entry": "type_juicer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "juicer"
+   ],
+   "also_ok": [
+    "citrus_juicer",
+    "blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסחטת מיץ",
+   "entry": "type_juicer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "juicer"
+   ],
+   "also_ok": [
+    "citrus_juicer",
+    "blender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת אספרסו",
+   "entry": "type_coffee_machine",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "coffee_machine"
+   ],
+   "also_ok": [
+    "coffee_grinder",
+    "milk_frother"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פרקולטור",
+   "entry": "type_coffee_machine",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "coffee_machine"
+   ],
+   "also_ok": [
+    "coffee_grinder",
+    "milk_frother"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקציף",
+   "entry": "type_milk_frother",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "milk_frother"
+   ],
+   "also_ok": [
+    "coffee_machine"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקציף חלב",
+   "entry": "type_milk_frother",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "milk_frother"
+   ],
+   "also_ok": [
+    "coffee_machine"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אופה לחם",
+   "entry": "type_bread_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "bread_maker"
+   ],
+   "also_ok": [
+    "mixer",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סיר אורז",
+   "entry": "type_multi_cooker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "multi_cooker"
+   ],
+   "also_ok": [
+    "air_fryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פלנצה",
+   "entry": "type_grill_electric",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "grill_electric"
+   ],
+   "also_ok": [
+    "sandwich_maker",
+    "gas_grill"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעשנת",
+   "entry": "type_gas_grill",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "gas_grill"
+   ],
+   "also_ok": [
+    "grill_electric",
+    "pizza_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבון",
+   "entry": "type_pizza_oven",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "pizza_oven"
+   ],
+   "also_ok": [
+    "gas_grill",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבון גז",
+   "entry": "type_pizza_oven",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "pizza_oven"
+   ],
+   "also_ok": [
+    "gas_grill",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבון חשמלי",
+   "entry": "type_pizza_oven",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "pizza_oven"
+   ],
+   "also_ok": [
+    "gas_grill",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבון פיצה",
+   "entry": "type_pizza_oven",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "pizza_oven"
+   ],
+   "also_ok": [
+    "gas_grill",
+    "toaster_oven"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "וופל בלגי",
+   "entry": "type_waffle_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "waffle_maker"
+   ],
+   "also_ok": [
+    "sandwich_maker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר וופל",
+   "entry": "type_waffle_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "waffle_maker"
+   ],
+   "also_ok": [
+    "sandwich_maker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת גלידה",
+   "entry": "type_ice_cream_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "ice_cream_maker"
+   ],
+   "also_ok": [
+    "slush_machine"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת קרח",
+   "entry": "type_ice_maker",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "ice_maker"
+   ],
+   "also_ok": [
+    "slush_machine"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת ברד",
+   "entry": "type_slush_machine",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "slush_machine"
+   ],
+   "also_ok": [
+    "ice_cream_maker",
+    "ice_maker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת ואקום",
+   "entry": "type_vacuum_sealer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "vacuum_sealer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פורס",
+   "entry": "type_food_slicer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "food_slicer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פורס מזון",
+   "entry": "type_food_slicer",
+   "kind": "type",
+   "category": "small_kitchen",
+   "expect": [
+    "food_slicer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מזגן עילי",
+   "entry": "type_air_conditioner",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "air_conditioner"
+   ],
+   "also_ok": [
+    "central_ac",
+    "portable_ac"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיני מרכזי",
+   "entry": "type_central_ac",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "central_ac"
+   ],
+   "also_ok": [
+    "air_conditioner"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מזגן נסתר",
+   "entry": "type_central_ac",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "central_ac"
+   ],
+   "also_ok": [
+    "air_conditioner"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצנן",
+   "entry": "type_air_cooler",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "air_cooler"
+   ],
+   "also_ok": [
+    "fan",
+    "portable_ac"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מזגנית",
+   "entry": "type_air_cooler",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "air_cooler"
+   ],
+   "also_ok": [
+    "fan",
+    "portable_ac"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפוח",
+   "entry": "type_fan",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan",
+    "air_cooler"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר עמוד",
+   "entry": "type_fan",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan",
+    "air_cooler"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר מגדל",
+   "entry": "type_fan",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan",
+    "air_cooler"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר תעשייתי",
+   "entry": "type_fan",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan"
+   ],
+   "also_ok": [
+    "ceiling_fan",
+    "air_cooler"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר תליה",
+   "entry": "type_ceiling_fan",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "ceiling_fan"
+   ],
+   "also_ok": [
+    "fan"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיאטור",
+   "entry": "type_radiator",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "radiator"
+   ],
+   "also_ok": [
+    "convector",
+    "space_heater",
+    "fan_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיאטור שמן",
+   "entry": "type_radiator",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "radiator"
+   ],
+   "also_ok": [
+    "convector",
+    "space_heater",
+    "fan_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפזר חום",
+   "entry": "type_fan_heater",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan_heater"
+   ],
+   "also_ok": [
+    "radiator",
+    "space_heater",
+    "convector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תנור אמבטיה",
+   "entry": "type_fan_heater",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fan_heater"
+   ],
+   "also_ok": [
+    "radiator",
+    "space_heater",
+    "convector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרן חום",
+   "entry": "type_space_heater",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "space_heater"
+   ],
+   "also_ok": [
+    "radiator",
+    "fan_heater",
+    "convector",
+    "patio_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פטריית חימום",
+   "entry": "type_patio_heater",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "patio_heater"
+   ],
+   "also_ok": [
+    "space_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קמין חשמלי",
+   "entry": "type_fireplace",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "fireplace"
+   ],
+   "also_ok": [
+    "space_heater"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטהר אוויר",
+   "entry": "type_air_purifier",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "air_purifier"
+   ],
+   "also_ok": [
+    "humidifier",
+    "dehumidifier"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסנן אוויר",
+   "entry": "type_air_purifier",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "air_purifier"
+   ],
+   "also_ok": [
+    "humidifier",
+    "dehumidifier"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קולט לחות",
+   "entry": "type_dehumidifier",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "dehumidifier"
+   ],
+   "also_ok": [
+    "air_purifier"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר אדים",
+   "entry": "type_humidifier",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "humidifier"
+   ],
+   "also_ok": [
+    "air_purifier"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיפיוזר",
+   "entry": "type_humidifier",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "humidifier"
+   ],
+   "also_ok": [
+    "air_purifier"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קטלן",
+   "entry": "type_insect_killer",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "insect_killer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קטלן יתושים",
+   "entry": "type_insect_killer",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "insect_killer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוטל יתושים",
+   "entry": "type_insect_killer",
+   "kind": "type",
+   "category": "climate",
+   "expect": [
+    "insect_killer"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלוויזיה חכמה",
+   "entry": "type_tv",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [
+    "monitor",
+    "projector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "tv",
+   "entry": "type_tv",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [
+    "monitor",
+    "projector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלוויזיית",
+   "entry": "type_tv",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [
+    "monitor",
+    "projector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלויזיה חכמה",
+   "entry": "type_tv",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [
+    "monitor",
+    "projector"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זרוע לטלוויזיה",
+   "entry": "type_tv_mount",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "tv_mount"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלט רחוק",
+   "entry": "type_remote_control",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "remote_control"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלט חכם",
+   "entry": "type_remote_control",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "remote_control"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלט אוניברסלי",
+   "entry": "type_remote_control",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "remote_control"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סאונד בר",
+   "entry": "type_soundbar",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "soundbar"
+   ],
+   "also_ok": [
+    "hifi",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "soundbar",
+   "entry": "type_soundbar",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "soundbar"
+   ],
+   "also_ok": [
+    "hifi",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סאונדבר",
+   "entry": "type_soundbar",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "soundbar"
+   ],
+   "also_ok": [
+    "hifi",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקול נייד",
+   "entry": "type_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "soundbar",
+    "smart_speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקול אלחוטי",
+   "entry": "type_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "soundbar",
+    "smart_speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקולים למחשב",
+   "entry": "type_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "soundbar",
+    "smart_speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקול bluetooth",
+   "entry": "type_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "speaker"
+   ],
+   "also_ok": [
+    "party_speaker",
+    "soundbar",
+    "smart_speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בידורית",
+   "entry": "type_party_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "party_speaker"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בידורית קריוקי",
+   "entry": "type_party_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "party_speaker"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בידורית ניידת",
+   "entry": "type_party_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "party_speaker"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקול מסיבות",
+   "entry": "type_party_speaker",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "party_speaker"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגבר",
+   "entry": "type_hifi",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "hifi"
+   ],
+   "also_ok": [
+    "soundbar",
+    "turntable"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זוג רמקולים",
+   "entry": "type_hifi",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "hifi"
+   ],
+   "also_ok": [
+    "soundbar",
+    "turntable"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סאבוופר",
+   "entry": "type_hifi",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "hifi"
+   ],
+   "also_ok": [
+    "soundbar",
+    "turntable"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רמקולים רצפתיים",
+   "entry": "type_hifi",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "hifi"
+   ],
+   "also_ok": [
+    "soundbar",
+    "turntable"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פטיפון",
+   "entry": "type_turntable",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "turntable"
+   ],
+   "also_ok": [
+    "hifi"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טייפ",
+   "entry": "type_radio",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "radio"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיו נייד",
+   "entry": "type_radio",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "radio"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיו טרנזיסטור",
+   "entry": "type_radio",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "radio"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רדיו דיסק",
+   "entry": "type_radio",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "radio"
+   ],
+   "also_ok": [
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרן לייזר",
+   "entry": "type_projector",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרן נייד",
+   "entry": "type_projector",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "projector",
+   "entry": "type_projector",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקרן קולנוע",
+   "entry": "type_projector",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "projector"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות אלחוטיות",
+   "entry": "type_headphones",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות קשת",
+   "entry": "type_headphones",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות חוטיות",
+   "entry": "type_headphones",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות ספורט",
+   "entry": "type_headphones",
+   "kind": "type",
+   "category": "tv_audio",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [
+    "gaming_headset",
+    "speaker"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "laptop",
+   "entry": "type_laptop",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "laptop"
+   ],
+   "also_ok": [
+    "desktop",
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשב גיימינג",
+   "entry": "type_desktop",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "desktop"
+   ],
+   "also_ok": [
+    "laptop",
+    "all_in_one"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשב מיני",
+   "entry": "type_desktop",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "desktop"
+   ],
+   "also_ok": [
+    "laptop",
+    "all_in_one"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשב שולחני",
+   "entry": "type_desktop",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "desktop"
+   ],
+   "also_ok": [
+    "laptop",
+    "all_in_one"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשב מורכב",
+   "entry": "type_desktop",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "desktop"
+   ],
+   "also_ok": [
+    "laptop",
+    "all_in_one"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשב aio",
+   "entry": "type_all_in_one",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "all_in_one"
+   ],
+   "also_ok": [
+    "desktop"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "monitor",
+   "entry": "type_monitor",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסך גיימינג",
+   "entry": "type_monitor",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסך למחשב",
+   "entry": "type_monitor",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "צג",
+   "entry": "type_monitor",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "monitor"
+   ],
+   "also_ok": [
+    "tv"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקלדת גיימינג",
+   "entry": "type_keyboard",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [
+    "mouse"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקלדת למחשב",
+   "entry": "type_keyboard",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [
+    "mouse"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מקלדת ועכבר",
+   "entry": "type_keyboard",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [
+    "mouse"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "keyboard",
+   "entry": "type_keyboard",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "keyboard"
+   ],
+   "also_ok": [
+    "mouse"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עכבר גיימינג",
+   "entry": "type_mouse",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [
+    "keyboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עכבר אלחוטי",
+   "entry": "type_mouse",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [
+    "keyboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "mouse",
+   "entry": "type_mouse",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [
+    "keyboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עכבר ארגונומי",
+   "entry": "type_mouse",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse"
+   ],
+   "also_ok": [
+    "keyboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "משטח עכבר",
+   "entry": "type_mouse_pad",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse_pad"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "משטח גיימינג",
+   "entry": "type_mouse_pad",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse_pad"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פד לעכבר",
+   "entry": "type_mouse_pad",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "mouse_pad"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת אינטרנט",
+   "entry": "type_webcam",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "webcam"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיסק חיצוני",
+   "entry": "type_external_drive",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "external_drive"
+   ],
+   "also_ok": [
+    "ssd",
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כונן קשיח",
+   "entry": "type_ssd",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ssd"
+   ],
+   "also_ok": [
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיסק קשיח",
+   "entry": "type_ssd",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ssd"
+   ],
+   "also_ok": [
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיסק פנימי",
+   "entry": "type_ssd",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ssd"
+   ],
+   "also_ok": [
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כונן פנימי",
+   "entry": "type_ssd",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ssd"
+   ],
+   "also_ok": [
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זיכרון נייד",
+   "entry": "type_usb_flash",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "usb_flash"
+   ],
+   "also_ok": [
+    "memory_card",
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "און קי",
+   "entry": "type_usb_flash",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "usb_flash"
+   ],
+   "also_ok": [
+    "memory_card",
+    "external_drive"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כרטיס זכרון",
+   "entry": "type_memory_card",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "memory_card"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כרטיסי זיכרון",
+   "entry": "type_memory_card",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "memory_card"
+   ],
+   "also_ok": [
+    "usb_flash"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זיכרון ram",
+   "entry": "type_ram",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ram"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "זכרון למחשב",
+   "entry": "type_ram",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ram"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעבד intel",
+   "entry": "type_cpu",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "cpu"
+   ],
+   "also_ok": [
+    "motherboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעבד amd",
+   "entry": "type_cpu",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "cpu"
+   ],
+   "also_ok": [
+    "motherboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעבד ryzen",
+   "entry": "type_cpu",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "cpu"
+   ],
+   "also_ok": [
+    "motherboard"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "לוח אם",
+   "entry": "type_motherboard",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "motherboard"
+   ],
+   "also_ok": [
+    "cpu"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "ספק כוח",
+   "entry": "type_psu",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "psu"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "ספק כח",
+   "entry": "type_psu",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "psu"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מארז מחשב",
+   "entry": "type_pc_case",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מארז גיימינג",
+   "entry": "type_pc_case",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קירור נוזלי",
+   "entry": "type_pc_cooling",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_cooling"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קירור למעבד",
+   "entry": "type_pc_cooling",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_cooling"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר למארז",
+   "entry": "type_pc_cooling",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_cooling"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מאוורר למעבד",
+   "entry": "type_pc_cooling",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "pc_cooling"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "ראוטר",
+   "entry": "type_router",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "router",
+   "entry": "type_router",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מודם",
+   "entry": "type_router",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "נתב סלולרי",
+   "entry": "type_router",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "router"
+   ],
+   "also_ok": [
+    "wifi_extender"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגדיל טווח",
+   "entry": "type_wifi_extender",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "wifi_extender"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "נקודת גישה",
+   "entry": "type_wifi_extender",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "wifi_extender"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מערכת mesh",
+   "entry": "type_wifi_extender",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "wifi_extender"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אקסס פוינט",
+   "entry": "type_wifi_extender",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "wifi_extender"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כרטיס רשת",
+   "entry": "type_network_switch",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "network_switch"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מתאם רשת",
+   "entry": "type_network_switch",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "network_switch"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מתג רשת",
+   "entry": "type_network_switch",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "network_switch"
+   ],
+   "also_ok": [
+    "router"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אל-פסק",
+   "entry": "type_ups",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "ups"
+   ],
+   "also_ok": [
+    "power_station"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפצל",
+   "entry": "type_dock_hub",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "dock_hub"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "תחנת עגינה",
+   "entry": "type_dock_hub",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "dock_hub"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפצל usb",
+   "entry": "type_dock_hub",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "dock_hub"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רכזת usb",
+   "entry": "type_dock_hub",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "dock_hub"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "תיק מחשב",
+   "entry": "type_laptop_bag",
+   "kind": "type",
+   "category": "computers",
+   "expect": [
+    "laptop_bag"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סלולרי",
+   "entry": "type_smartphone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone",
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלפון סלולרי",
+   "entry": "type_smartphone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone",
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סמארטפון",
+   "entry": "type_smartphone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone",
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סלולר",
+   "entry": "type_smartphone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [
+    "feature_phone",
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלפון ip",
+   "entry": "type_landline_phone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "landline_phone"
+   ],
+   "also_ok": [
+    "smartphone"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלוחה",
+   "entry": "type_landline_phone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "landline_phone"
+   ],
+   "also_ok": [
+    "smartphone"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טלפון שולחני",
+   "entry": "type_landline_phone",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "landline_phone"
+   ],
+   "also_ok": [
+    "smartphone"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "tablet",
+   "entry": "type_tablet",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [
+    "laptop",
+    "ereader"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טאבלט לילדים",
+   "entry": "type_tablet",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [
+    "laptop",
+    "ereader"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קורא ספרים",
+   "entry": "type_ereader",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "ereader"
+   ],
+   "also_ok": [
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "ספר אלקטרוני",
+   "entry": "type_ereader",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "ereader"
+   ],
+   "also_ok": [
+    "tablet"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שעון ספורט",
+   "entry": "type_smartwatch",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [
+    "fitness_band"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שעונים חכמים",
+   "entry": "type_smartwatch",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [
+    "fitness_band"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "צמיד כושר",
+   "entry": "type_fitness_band",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "fitness_band"
+   ],
+   "also_ok": [
+    "smartwatch"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טבעת חכמה",
+   "entry": "type_fitness_band",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "fitness_band"
+   ],
+   "also_ok": [
+    "smartwatch"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסוי שקוף",
+   "entry": "type_phone_case",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסוי לאייפון",
+   "entry": "type_phone_case",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסוי לגלקסי",
+   "entry": "type_phone_case",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסוי סיליקון",
+   "entry": "type_phone_case",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_case"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגן מסך",
+   "entry": "type_screen_protector",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "screen_protector"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגן זכוכית",
+   "entry": "type_screen_protector",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "screen_protector"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגן מצלמה",
+   "entry": "type_screen_protector",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "screen_protector"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדבקת מסך",
+   "entry": "type_screen_protector",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "screen_protector"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטען קיר",
+   "entry": "type_charger",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטען מקורי",
+   "entry": "type_charger",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטען אלחוטי",
+   "entry": "type_charger",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מטען מהיר",
+   "entry": "type_charger",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "charger"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מתאם",
+   "entry": "type_cable",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כבל usb",
+   "entry": "type_cable",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כבל רשת",
+   "entry": "type_cable",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כבל aux",
+   "entry": "type_cable",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "cable"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללה ניידת",
+   "entry": "type_power_bank",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "power_bank"
+   ],
+   "also_ok": [
+    "charger",
+    "power_station"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעמד מגנטי",
+   "entry": "type_phone_holder",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_holder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מוט סלפי",
+   "entry": "type_phone_holder",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_holder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעמד לרכב",
+   "entry": "type_phone_holder",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_holder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעמד לטלפון",
+   "entry": "type_phone_holder",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "phone_holder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רצועה לשעון",
+   "entry": "type_watch_band",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "watch_band"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "עט מגע",
+   "entry": "type_stylus",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "stylus"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סטיילוס",
+   "entry": "type_stylus",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "stylus"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "תג איתור",
+   "entry": "type_smart_tag",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "smart_tag"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סים",
+   "entry": "type_sim_card",
+   "kind": "type",
+   "category": "phones_wearables",
+   "expect": [
+    "sim_card"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת וידאו",
+   "entry": "type_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "camera"
+   ],
+   "also_ok": [
+    "lens",
+    "action_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמה קומפקטית",
+   "entry": "type_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "camera"
+   ],
+   "also_ok": [
+    "lens",
+    "action_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קיט מצלמה",
+   "entry": "type_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "camera"
+   ],
+   "also_ok": [
+    "lens",
+    "action_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עדשת",
+   "entry": "type_lens",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "lens"
+   ],
+   "also_ok": [
+    "camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עדשות",
+   "entry": "type_lens",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "lens"
+   ],
+   "also_ok": [
+    "camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "עדשות למצלמה",
+   "entry": "type_lens",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "lens"
+   ],
+   "also_ok": [
+    "camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת אקסטרים",
+   "entry": "type_action_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "action_camera"
+   ],
+   "also_ok": [
+    "camera",
+    "drone"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת אקשן",
+   "entry": "type_action_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "action_camera"
+   ],
+   "also_ok": [
+    "camera",
+    "drone"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "רחפן",
+   "entry": "type_drone",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "drone"
+   ],
+   "also_ok": [
+    "action_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת דרך",
+   "entry": "type_dashcam",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "dashcam"
+   ],
+   "also_ok": [
+    "security_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדפסת תמונות",
+   "entry": "type_instant_camera",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "instant_camera"
+   ],
+   "also_ok": [
+    "camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "גימבל",
+   "entry": "type_gimbal",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "gimbal"
+   ],
+   "also_ok": [
+    "tripod"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מייצב",
+   "entry": "type_gimbal",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "gimbal"
+   ],
+   "also_ok": [
+    "tripod"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "חצובה",
+   "entry": "type_tripod",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "tripod"
+   ],
+   "also_ok": [
+    "gimbal"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "חצובה שולחנית",
+   "entry": "type_tripod",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "tripod"
+   ],
+   "also_ok": [
+    "gimbal"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "חצובה מקצועית",
+   "entry": "type_tripod",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "tripod"
+   ],
+   "also_ok": [
+    "gimbal"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "חצובה למצלמה",
+   "entry": "type_tripod",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "tripod"
+   ],
+   "also_ok": [
+    "gimbal"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרופון",
+   "entry": "type_microphone",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "microphone"
+   ],
+   "also_ok": [
+    "webcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרופונים",
+   "entry": "type_microphone",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "microphone"
+   ],
+   "also_ok": [
+    "webcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרופון אלחוטי",
+   "entry": "type_microphone",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "microphone"
+   ],
+   "also_ok": [
+    "webcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מיקרופון דש",
+   "entry": "type_microphone",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "microphone"
+   ],
+   "also_ok": [
+    "webcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סופטבוקס",
+   "entry": "type_ring_light",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "ring_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רינג לייט",
+   "entry": "type_ring_light",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "ring_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "משקפת",
+   "entry": "type_binoculars",
+   "kind": "type",
+   "category": "cameras",
+   "expect": [
+    "binoculars"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קונסולת",
+   "entry": "type_console",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [
+    "controller",
+    "video_game"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קונסולת משחק",
+   "entry": "type_console",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [
+    "controller",
+    "video_game"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בקר אלחוטי",
+   "entry": "type_controller",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "controller"
+   ],
+   "also_ok": [
+    "console",
+    "racing_wheel"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "גויסטיק",
+   "entry": "type_controller",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "controller"
+   ],
+   "also_ok": [
+    "console",
+    "racing_wheel"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "בקר משחק",
+   "entry": "type_controller",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "controller"
+   ],
+   "also_ok": [
+    "console",
+    "racing_wheel"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "משחק ps5",
+   "entry": "type_video_game",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "video_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "משחק לפלייסטיישן",
+   "entry": "type_video_game",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "video_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "משחק לנינטנדו",
+   "entry": "type_video_game",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "video_game"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "אוזניות גיימרים",
+   "entry": "type_gaming_headset",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "gaming_headset"
+   ],
+   "also_ok": [
+    "headphones"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסא גיימינג",
+   "entry": "type_gaming_chair",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "gaming_chair"
+   ],
+   "also_ok": [
+    "office_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כסא גיימינג",
+   "entry": "type_gaming_chair",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "gaming_chair"
+   ],
+   "also_ok": [
+    "office_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסא גיימרים",
+   "entry": "type_gaming_chair",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "gaming_chair"
+   ],
+   "also_ok": [
+    "office_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שולחן גיימינג",
+   "entry": "type_gaming_desk",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "gaming_desk"
+   ],
+   "also_ok": [
+    "desk"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "הגה מרוצים",
+   "entry": "type_racing_wheel",
+   "kind": "type",
+   "category": "gaming",
+   "expect": [
+    "racing_wheel"
+   ],
+   "also_ok": [
+    "controller"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת ip",
+   "entry": "type_security_camera",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [
+    "video_doorbell",
+    "dashcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמות אבטחה",
+   "entry": "type_security_camera",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [
+    "video_doorbell",
+    "dashcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמה נסתרת",
+   "entry": "type_security_camera",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [
+    "video_doorbell",
+    "dashcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מצלמת wifi",
+   "entry": "type_security_camera",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "security_camera"
+   ],
+   "also_ok": [
+    "video_doorbell",
+    "dashcam"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אינטרקום",
+   "entry": "type_video_doorbell",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "video_doorbell"
+   ],
+   "also_ok": [
+    "security_camera",
+    "smart_lock"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פעמון",
+   "entry": "type_video_doorbell",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "video_doorbell"
+   ],
+   "also_ok": [
+    "security_camera",
+    "smart_lock"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פעמון דלת",
+   "entry": "type_video_doorbell",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "video_doorbell"
+   ],
+   "also_ok": [
+    "security_camera",
+    "smart_lock"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מנעול חכם",
+   "entry": "type_smart_lock",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "smart_lock"
+   ],
+   "also_ok": [
+    "video_doorbell"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תאורה חכמה",
+   "entry": "type_smart_bulb",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "smart_bulb"
+   ],
+   "also_ok": [
+    "smart_plug"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מתג חכם",
+   "entry": "type_smart_plug",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "smart_plug"
+   ],
+   "also_ok": [
+    "smart_bulb"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפסק חכם",
+   "entry": "type_smart_plug",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "smart_plug"
+   ],
+   "also_ok": [
+    "smart_bulb"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "גלאי",
+   "entry": "type_alarm_sensor",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "alarm_sensor"
+   ],
+   "also_ok": [
+    "security_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "חיישן",
+   "entry": "type_alarm_sensor",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "alarm_sensor"
+   ],
+   "also_ok": [
+    "security_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "אזעקה",
+   "entry": "type_alarm_sensor",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "alarm_sensor"
+   ],
+   "also_ok": [
+    "security_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "גלאי עשן",
+   "entry": "type_alarm_sensor",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "alarm_sensor"
+   ],
+   "also_ok": [
+    "security_camera"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תחנת כוח",
+   "entry": "type_power_station",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "power_station"
+   ],
+   "also_ok": [
+    "power_bank",
+    "ups"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "תחנת כח",
+   "entry": "type_power_station",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "power_station"
+   ],
+   "also_ok": [
+    "power_bank",
+    "ups"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פאנל סולארי",
+   "entry": "type_solar_panel",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "solar_panel"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פנס לד",
+   "entry": "type_emergency_light",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "emergency_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "תאורת חירום",
+   "entry": "type_emergency_light",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "emergency_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "פנס ראש",
+   "entry": "type_emergency_light",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "emergency_light"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "רב שקע",
+   "entry": "type_extension_cord",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "extension_cord"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מפצל חשמל",
+   "entry": "type_extension_cord",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "extension_cord"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגן ברקים",
+   "entry": "type_extension_cord",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "extension_cord"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללות נטענות",
+   "entry": "type_batteries",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "batteries"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סוללות aa",
+   "entry": "type_batteries",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "batteries"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קורקינט",
+   "entry": "type_e_scooter",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "e_scooter"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קורקינט חשמלי",
+   "entry": "type_e_scooter",
+   "kind": "type",
+   "category": "smart_home",
+   "expect": [
+    "e_scooter"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדפסת לייזר",
+   "entry": "type_printer",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "printer"
+   ],
+   "also_ok": [
+    "scanner",
+    "label_printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדפסת משולבת",
+   "entry": "type_printer",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "printer"
+   ],
+   "also_ok": [
+    "scanner",
+    "label_printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "printer",
+   "entry": "type_printer",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "printer"
+   ],
+   "also_ok": [
+    "scanner",
+    "label_printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "דיו",
+   "entry": "type_ink_toner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "ink_toner"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "טונר",
+   "entry": "type_ink_toner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "ink_toner"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "ראש דיו",
+   "entry": "type_ink_toner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "ink_toner"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "טונר תואם",
+   "entry": "type_ink_toner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "ink_toner"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "סורק",
+   "entry": "type_scanner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "scanner"
+   ],
+   "also_ok": [
+    "printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "סורק מסמכים",
+   "entry": "type_scanner",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "scanner"
+   ],
+   "also_ok": [
+    "printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגרסת נייר",
+   "entry": "type_shredder",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "shredder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגרסה",
+   "entry": "type_shredder",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "shredder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מגרסה משרדית",
+   "entry": "type_shredder",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "shredder"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "למינציה",
+   "entry": "type_laminator",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "laminator"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר למינציה",
+   "entry": "type_laminator",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "laminator"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מדפסת תוויות",
+   "entry": "type_label_printer",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "label_printer"
+   ],
+   "also_ok": [
+    "printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "פילמנט",
+   "entry": "type_printer_3d",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "printer_3d"
+   ],
+   "also_ok": [
+    "printer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחשבון מדעי",
+   "entry": "type_calculator",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "calculator"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כסא מנהלים",
+   "entry": "type_office_chair",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "office_chair"
+   ],
+   "also_ok": [
+    "gaming_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסא מנהלים",
+   "entry": "type_office_chair",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "office_chair"
+   ],
+   "also_ok": [
+    "gaming_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כסא משרדי",
+   "entry": "type_office_chair",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "office_chair"
+   ],
+   "also_ok": [
+    "gaming_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "כיסא משרדי",
+   "entry": "type_office_chair",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "office_chair"
+   ],
+   "also_ok": [
+    "gaming_chair"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שולחן עבודה",
+   "entry": "type_desk",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "desk"
+   ],
+   "also_ok": [
+    "gaming_desk"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שולחן חשמלי",
+   "entry": "type_desk",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "desk"
+   ],
+   "also_ok": [
+    "gaming_desk"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שולחן כתיבה",
+   "entry": "type_desk",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "desk"
+   ],
+   "also_ok": [
+    "gaming_desk"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "שולחן משרדי",
+   "entry": "type_desk",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "desk"
+   ],
+   "also_ok": [
+    "gaming_desk"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "זרוע למסך",
+   "entry": "type_monitor_arm",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "monitor_arm"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעמד למסך",
+   "entry": "type_monitor_arm",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "monitor_arm"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כספת",
+   "entry": "type_safe",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "safe"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כספת דיגיטלית",
+   "entry": "type_safe",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "safe"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "שלט מצגות",
+   "entry": "type_presenter",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "presenter"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "לוח מחיק",
+   "entry": "type_presenter",
+   "kind": "type",
+   "category": "office",
+   "expect": [
+    "presenter"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחליק",
+   "entry": "type_straightener",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "straightener"
+   ],
+   "also_ok": [
+    "hair_styler",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מחליק שיער",
+   "entry": "type_straightener",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "straightener"
+   ],
+   "also_ok": [
+    "hair_styler",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסלסל",
+   "entry": "type_hair_styler",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_styler"
+   ],
+   "also_ok": [
+    "straightener",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסלסל שיער",
+   "entry": "type_hair_styler",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_styler"
+   ],
+   "also_ok": [
+    "straightener",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מעצב שיער",
+   "entry": "type_hair_styler",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_styler"
+   ],
+   "also_ok": [
+    "straightener",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מברשת פן",
+   "entry": "type_hair_styler",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_styler"
+   ],
+   "also_ok": [
+    "straightener",
+    "hair_dryer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכונת תספורת",
+   "entry": "type_hair_clipper",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_clipper"
+   ],
+   "also_ok": [
+    "shaver"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "טרימר",
+   "entry": "type_hair_clipper",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_clipper"
+   ],
+   "also_ok": [
+    "shaver"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "קוצץ שיער",
+   "entry": "type_hair_clipper",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_clipper"
+   ],
+   "also_ok": [
+    "shaver"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "ערכת טיפוח",
+   "entry": "type_hair_clipper",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "hair_clipper"
+   ],
+   "also_ok": [
+    "shaver"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מסיר שיער",
+   "entry": "type_epilator",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "epilator"
+   ],
+   "also_ok": [
+    "shaver"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מברשת שיניים",
+   "entry": "type_electric_toothbrush",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "electric_toothbrush"
+   ],
+   "also_ok": [
+    "water_flosser"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "משקל דיגיטלי",
+   "entry": "type_bathroom_scale",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "bathroom_scale"
+   ],
+   "also_ok": [
+    "kitchen_scale"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "מכשיר עיסוי",
+   "entry": "type_massager",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "massager"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כורסת עיסוי",
+   "entry": "type_massager",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "massager"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "אקדח עיסוי",
+   "entry": "type_massager",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "massager"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "כרית עיסוי",
+   "entry": "type_massager",
+   "kind": "type",
+   "category": "personal_care",
+   "expect": [
+    "massager"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קומפרסור",
+   "entry": "type_air_compressor",
+   "kind": "type",
+   "category": "tools_extra",
+   "expect": [
+    "air_compressor"
+   ],
+   "also_ok": [
+    "pressure_washer"
+   ],
+   "forbid_lead": []
+  },
+  {
+   "q": "apple",
+   "entry": "brand_apple",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "apple",
+    "אפל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartphone",
+    "tablet",
+    "laptop",
+    "smartwatch",
+    "headphones"
+   ]
+  },
+  {
+   "q": "אפל",
+   "entry": "brand_apple",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "apple",
+    "אפל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartphone",
+    "tablet",
+    "laptop",
+    "smartwatch",
+    "headphones"
+   ]
+  },
+  {
+   "q": "samsung",
+   "entry": "brand_samsung",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "samsung",
+    "סמסונג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "smartphone",
+    "refrigerator",
+    "monitor",
+    "tablet"
+   ]
+  },
+  {
+   "q": "סמסונג",
+   "entry": "brand_samsung",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "samsung",
+    "סמסונג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "smartphone",
+    "refrigerator",
+    "monitor",
+    "tablet"
+   ]
+  },
+  {
+   "q": "xiaomi",
+   "entry": "brand_xiaomi",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "xiaomi",
+    "mi",
+    "שיאומי",
+    "שיומי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartphone",
+    "tv",
+    "headphones",
+    "monitor",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "שיאומי",
+   "entry": "brand_xiaomi",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "xiaomi",
+    "mi",
+    "שיאומי",
+    "שיומי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartphone",
+    "tv",
+    "headphones",
+    "monitor",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "tcl",
+   "entry": "brand_tcl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tcl",
+    "טי סי אל",
+    "טיסיאל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "refrigerator",
+    "monitor",
+    "washing_machine",
+    "soundbar"
+   ]
+  },
+  {
+   "q": "טי סי אל",
+   "entry": "brand_tcl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tcl",
+    "טי סי אל",
+    "טיסיאל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "refrigerator",
+    "monitor",
+    "washing_machine",
+    "soundbar"
+   ]
+  },
+  {
+   "q": "sony",
+   "entry": "brand_sony",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sony",
+    "סוני"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "lens",
+    "tv",
+    "camera",
+    "headphones",
+    "console"
+   ]
+  },
+  {
+   "q": "סוני",
+   "entry": "brand_sony",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sony",
+    "סוני"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "lens",
+    "tv",
+    "camera",
+    "headphones",
+    "console"
+   ]
+  },
+  {
+   "q": "nintendo",
+   "entry": "brand_nintendo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "nintendo",
+    "נינטנדו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "console",
+    "gaming_headset",
+    "memory_card",
+    "racing_wheel",
+    "camera"
+   ]
+  },
+  {
+   "q": "נינטנדו",
+   "entry": "brand_nintendo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "nintendo",
+    "נינטנדו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "console",
+    "gaming_headset",
+    "memory_card",
+    "racing_wheel",
+    "camera"
+   ]
+  },
+  {
+   "q": "lenovo",
+   "entry": "brand_lenovo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lenovo",
+    "לנובו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "laptop",
+    "desktop",
+    "monitor",
+    "all_in_one",
+    "keyboard"
+   ]
+  },
+  {
+   "q": "לנובו",
+   "entry": "brand_lenovo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lenovo",
+    "לנובו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "laptop",
+    "desktop",
+    "monitor",
+    "all_in_one",
+    "keyboard"
+   ]
+  },
+  {
+   "q": "asus",
+   "entry": "brand_asus",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "asus",
+    "אסוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "laptop",
+    "motherboard",
+    "monitor",
+    "desktop",
+    "keyboard"
+   ]
+  },
+  {
+   "q": "אסוס",
+   "entry": "brand_asus",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "asus",
+    "אסוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "laptop",
+    "motherboard",
+    "monitor",
+    "desktop",
+    "keyboard"
+   ]
+  },
+  {
+   "q": "canon",
+   "entry": "brand_canon",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "canon",
+    "קנון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "lens",
+    "camera",
+    "printer",
+    "scanner",
+    "batteries"
+   ]
+  },
+  {
+   "q": "קנון",
+   "entry": "brand_canon",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "canon",
+    "קנון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "lens",
+    "camera",
+    "printer",
+    "scanner",
+    "batteries"
+   ]
+  },
+  {
+   "q": "dji",
+   "entry": "brand_dji",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dji",
+    "די גיי איי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "drone",
+    "gimbal",
+    "action_camera",
+    "microphone",
+    "robot_vacuum"
+   ]
+  },
+  {
+   "q": "די גיי איי",
+   "entry": "brand_dji",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dji",
+    "די גיי איי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "drone",
+    "gimbal",
+    "action_camera",
+    "microphone",
+    "robot_vacuum"
+   ]
+  },
+  {
+   "q": "garmin",
+   "entry": "brand_garmin",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "garmin",
+    "גרמין"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartwatch",
+    "desktop",
+    "fitness_band",
+    "dashcam",
+    "bathroom_scale"
+   ]
+  },
+  {
+   "q": "גרמין",
+   "entry": "brand_garmin",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "garmin",
+    "גרמין"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "smartwatch",
+    "desktop",
+    "fitness_band",
+    "dashcam",
+    "bathroom_scale"
+   ]
+  },
+  {
+   "q": "jbl",
+   "entry": "brand_jbl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "jbl",
+    "גיי בי אל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "headphones",
+    "speaker",
+    "party_speaker",
+    "gaming_headset",
+    "microphone"
+   ]
+  },
+  {
+   "q": "גיי בי אל",
+   "entry": "brand_jbl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "jbl",
+    "גיי בי אל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "headphones",
+    "speaker",
+    "party_speaker",
+    "gaming_headset",
+    "microphone"
+   ]
+  },
+  {
+   "q": "sonos",
+   "entry": "brand_sonos",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sonos",
+    "סונוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hifi",
+    "speaker",
+    "soundbar",
+    "smart_speaker",
+    "headphones"
+   ]
+  },
+  {
+   "q": "סונוס",
+   "entry": "brand_sonos",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sonos",
+    "סונוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hifi",
+    "speaker",
+    "soundbar",
+    "smart_speaker",
+    "headphones"
+   ]
+  },
+  {
+   "q": "anker",
+   "entry": "brand_anker",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "anker",
+    "soundcore",
+    "eufy",
+    "אנקר",
+    "סאונדקור"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "headphones",
+    "speaker",
+    "robot_vacuum",
+    "power_bank",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "אנקר",
+   "entry": "brand_anker",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "anker",
+    "soundcore",
+    "eufy",
+    "אנקר",
+    "סאונדקור"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "headphones",
+    "speaker",
+    "robot_vacuum",
+    "power_bank",
+    "security_camera"
+   ]
+  },
+  {
+   "q": "otterbox",
+   "entry": "brand_otterbox",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "otterbox",
+    "אוטרבוקס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": true,
+   "main_types": [
+    "smartphone",
+    "power_bank",
+    "tablet",
+    "psu",
+    "batteries"
+   ]
+  },
+  {
+   "q": "אוטרבוקס",
+   "entry": "brand_otterbox",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "otterbox",
+    "אוטרבוקס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": true,
+   "main_types": [
+    "smartphone",
+    "power_bank",
+    "tablet",
+    "psu",
+    "batteries"
+   ]
+  },
+  {
+   "q": "lg",
+   "entry": "brand_lg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lg",
+    "אל גי",
+    "אלגי",
+    "אל גי",
+    "אלגי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "refrigerator",
+    "monitor",
+    "washing_machine",
+    "soundbar"
+   ]
+  },
+  {
+   "q": "אל גי",
+   "entry": "brand_lg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lg",
+    "אל גי",
+    "אלגי",
+    "אל גי",
+    "אלגי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "tv",
+    "refrigerator",
+    "monitor",
+    "washing_machine",
+    "soundbar"
+   ]
+  },
+  {
+   "q": "bosch",
+   "entry": "brand_bosch",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "bosch",
+    "בוש"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "dishwasher",
+    "washing_machine",
+    "cooktop",
+    "oven",
+    "dryer"
+   ]
+  },
+  {
+   "q": "בוש",
+   "entry": "brand_bosch",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "bosch",
+    "בוש"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "dishwasher",
+    "washing_machine",
+    "cooktop",
+    "oven",
+    "dryer"
+   ]
+  },
+  {
+   "q": "siemens",
+   "entry": "brand_siemens",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "siemens",
+    "סימנס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "dishwasher",
+    "cooktop",
+    "oven",
+    "washing_machine",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "סימנס",
+   "entry": "brand_siemens",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "siemens",
+    "סימנס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "dishwasher",
+    "cooktop",
+    "oven",
+    "washing_machine",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "miele",
+   "entry": "brand_miele",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "miele",
+    "מילה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "dishwasher",
+    "cooktop",
+    "washing_machine",
+    "dryer"
+   ]
+  },
+  {
+   "q": "מילה",
+   "entry": "brand_miele",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "miele",
+    "מילה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "dishwasher",
+    "cooktop",
+    "washing_machine",
+    "dryer"
+   ]
+  },
+  {
+   "q": "aeg",
+   "entry": "brand_aeg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "aeg",
+    "אאג",
+    "א.א.ג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "washing_machine",
+    "dishwasher",
+    "cooktop",
+    "dryer"
+   ]
+  },
+  {
+   "q": "אאג",
+   "entry": "brand_aeg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "aeg",
+    "אאג",
+    "א.א.ג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "washing_machine",
+    "dishwasher",
+    "cooktop",
+    "dryer"
+   ]
+  },
+  {
+   "q": "electrolux",
+   "entry": "brand_electrolux",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "electrolux",
+    "אלקטרולוקס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "washing_machine",
+    "cooktop",
+    "dishwasher",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "אלקטרולוקס",
+   "entry": "brand_electrolux",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "electrolux",
+    "אלקטרולוקס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "washing_machine",
+    "cooktop",
+    "dishwasher",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "beko",
+   "entry": "brand_beko",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "beko",
+    "בקו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "dishwasher",
+    "washing_machine",
+    "freezer",
+    "oven"
+   ]
+  },
+  {
+   "q": "בקו",
+   "entry": "brand_beko",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "beko",
+    "בקו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "dishwasher",
+    "washing_machine",
+    "freezer",
+    "oven"
+   ]
+  },
+  {
+   "q": "blomberg",
+   "entry": "brand_blomberg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "blomberg",
+    "בלומברג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "dishwasher",
+    "dryer",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "בלומברג",
+   "entry": "brand_blomberg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "blomberg",
+    "בלומברג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "dishwasher",
+    "dryer",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "gorenje",
+   "entry": "brand_gorenje",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "gorenje",
+    "גורניה",
+    "גורנייה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "refrigerator",
+    "range_hood",
+    "microwave"
+   ]
+  },
+  {
+   "q": "גורניה",
+   "entry": "brand_gorenje",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "gorenje",
+    "גורניה",
+    "גורנייה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "refrigerator",
+    "range_hood",
+    "microwave"
+   ]
+  },
+  {
+   "q": "smeg",
+   "entry": "brand_smeg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "smeg",
+    "סמג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "range_cooker",
+    "kettle",
+    "toaster",
+    "oven",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "סמג",
+   "entry": "brand_smeg",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "smeg",
+    "סמג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "range_cooker",
+    "kettle",
+    "toaster",
+    "oven",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "liebherr",
+   "entry": "brand_liebherr",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "liebherr",
+    "ליבהר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "wine_fridge",
+    "mini_fridge",
+    "fan_heater"
+   ]
+  },
+  {
+   "q": "ליבהר",
+   "entry": "brand_liebherr",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "liebherr",
+    "ליבהר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "wine_fridge",
+    "mini_fridge",
+    "fan_heater"
+   ]
+  },
+  {
+   "q": "haier",
+   "entry": "brand_haier",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "haier",
+    "האייר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "air_conditioner",
+    "tv",
+    "washing_machine",
+    "oven"
+   ]
+  },
+  {
+   "q": "האייר",
+   "entry": "brand_haier",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "haier",
+    "האייר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "air_conditioner",
+    "tv",
+    "washing_machine",
+    "oven"
+   ]
+  },
+  {
+   "q": "hisense",
+   "entry": "brand_hisense",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hisense",
+    "הייסנס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "tv",
+    "air_conditioner",
+    "freezer",
+    "central_ac"
+   ]
+  },
+  {
+   "q": "הייסנס",
+   "entry": "brand_hisense",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hisense",
+    "הייסנס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "tv",
+    "air_conditioner",
+    "freezer",
+    "central_ac"
+   ]
+  },
+  {
+   "q": "midea",
+   "entry": "brand_midea",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "midea",
+    "מידאה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "cooktop",
+    "refrigerator",
+    "oven",
+    "washing_machine",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "מידאה",
+   "entry": "brand_midea",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "midea",
+    "מידאה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "cooktop",
+    "refrigerator",
+    "oven",
+    "washing_machine",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "sharp",
+   "entry": "brand_sharp",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sharp",
+    "שארפ"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "microwave",
+    "air_purifier",
+    "projector",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "שארפ",
+   "entry": "brand_sharp",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sharp",
+    "שארפ"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "microwave",
+    "air_purifier",
+    "projector",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "normande",
+   "entry": "brand_normande",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "normande",
+    "נורמנדה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "washing_machine",
+    "cooktop",
+    "freezer",
+    "range_cooker"
+   ]
+  },
+  {
+   "q": "נורמנדה",
+   "entry": "brand_normande",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "normande",
+    "נורמנדה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "washing_machine",
+    "cooktop",
+    "freezer",
+    "range_cooker"
+   ]
+  },
+  {
+   "q": "sauter",
+   "entry": "brand_sauter",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sauter",
+    "סאוטר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "microwave",
+    "range_cooker",
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "סאוטר",
+   "entry": "brand_sauter",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "sauter",
+    "סאוטר"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "microwave",
+    "range_cooker",
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "bertazzoni",
+   "entry": "brand_bertazzoni",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "bertazzoni",
+    "ברטזוני"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "refrigerator",
+    "range_cooker",
+    "warming_drawer"
+   ]
+  },
+  {
+   "q": "ברטזוני",
+   "entry": "brand_bertazzoni",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "bertazzoni",
+    "ברטזוני"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "oven",
+    "cooktop",
+    "refrigerator",
+    "range_cooker",
+    "warming_drawer"
+   ]
+  },
+  {
+   "q": "lofra",
+   "entry": "brand_lofra",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lofra",
+    "לופרה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "range_cooker",
+    "cooktop",
+    "oven",
+    "range_hood",
+    "microwave"
+   ]
+  },
+  {
+   "q": "לופרה",
+   "entry": "brand_lofra",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "lofra",
+    "לופרה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "range_cooker",
+    "cooktop",
+    "oven",
+    "range_hood",
+    "microwave"
+   ]
+  },
+  {
+   "q": "panasonic",
+   "entry": "brand_panasonic",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "panasonic",
+    "פנסוניק"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hair_clipper",
+    "landline_phone",
+    "camera",
+    "lens",
+    "shaver"
+   ]
+  },
+  {
+   "q": "פנסוניק",
+   "entry": "brand_panasonic",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "panasonic",
+    "פנסוניק"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hair_clipper",
+    "landline_phone",
+    "camera",
+    "lens",
+    "shaver"
+   ]
+  },
+  {
+   "q": "philips",
+   "entry": "brand_philips",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "philips",
+    "פיליפס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "shaver",
+    "headphones",
+    "monitor",
+    "projector",
+    "hair_clipper"
+   ]
+  },
+  {
+   "q": "פיליפס",
+   "entry": "brand_philips",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "philips",
+    "פיליפס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "shaver",
+    "headphones",
+    "monitor",
+    "projector",
+    "hair_clipper"
+   ]
+  },
+  {
+   "q": "electra",
+   "entry": "brand_electra",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "electra",
+    "אלקטרה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "refrigerator",
+    "central_ac",
+    "washing_machine",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "אלקטרה",
+   "entry": "brand_electra",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "electra",
+    "אלקטרה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "refrigerator",
+    "central_ac",
+    "washing_machine",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "tadiran",
+   "entry": "brand_tadiran",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tadiran",
+    "תדיראן"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "central_ac",
+    "refrigerator",
+    "cooktop",
+    "freezer"
+   ]
+  },
+  {
+   "q": "תדיראן",
+   "entry": "brand_tadiran",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tadiran",
+    "תדיראן"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "central_ac",
+    "refrigerator",
+    "cooktop",
+    "freezer"
+   ]
+  },
+  {
+   "q": "tornado",
+   "entry": "brand_tornado",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tornado",
+    "טורנדו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "central_ac",
+    "portable_ac",
+    "fan",
+    "food_processor"
+   ]
+  },
+  {
+   "q": "טורנדו",
+   "entry": "brand_tornado",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tornado",
+    "טורנדו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "air_conditioner",
+    "central_ac",
+    "portable_ac",
+    "fan",
+    "food_processor"
+   ]
+  },
+  {
+   "q": "general",
+   "entry": "brand_general",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "general",
+    "גנרל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "dishwasher",
+    "chest_freezer",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "גנרל",
+   "entry": "brand_general",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "general",
+    "גנרל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "freezer",
+    "dishwasher",
+    "chest_freezer",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "fujicom",
+   "entry": "brand_fujicom",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "fujicom",
+    "פוגיקום"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "washing_machine",
+    "oven",
+    "tv",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "פוגיקום",
+   "entry": "brand_fujicom",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "fujicom",
+    "פוגיקום"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "refrigerator",
+    "washing_machine",
+    "oven",
+    "tv",
+    "dishwasher"
+   ]
+  },
+  {
+   "q": "dyson",
+   "entry": "brand_dyson",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dyson",
+    "דייסון",
+    "דיסון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "vacuum",
+    "hair_dryer",
+    "hair_styler",
+    "straightener",
+    "floor_washer"
+   ]
+  },
+  {
+   "q": "דייסון",
+   "entry": "brand_dyson",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dyson",
+    "דייסון",
+    "דיסון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "vacuum",
+    "hair_dryer",
+    "hair_styler",
+    "straightener",
+    "floor_washer"
+   ]
+  },
+  {
+   "q": "roborock",
+   "entry": "brand_roborock",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "roborock",
+    "רובורוק"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "robot_vacuum",
+    "floor_washer",
+    "vacuum"
+   ]
+  },
+  {
+   "q": "רובורוק",
+   "entry": "brand_roborock",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "roborock",
+    "רובורוק"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "robot_vacuum",
+    "floor_washer",
+    "vacuum"
+   ]
+  },
+  {
+   "q": "dreame",
+   "entry": "brand_dreame",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dreame",
+    "דרימי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "vacuum",
+    "robot_vacuum",
+    "floor_washer",
+    "tv",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "דרימי",
+   "entry": "brand_dreame",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "dreame",
+    "דרימי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "vacuum",
+    "robot_vacuum",
+    "floor_washer",
+    "tv",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "delonghi",
+   "entry": "brand_delonghi",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "delonghi",
+    "delonghi",
+    "de longhi",
+    "delongi",
+    "דלונגי",
+    "דה לונגי",
+    "דהלונגי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "coffee_machine",
+    "range_cooker",
+    "cooktop",
+    "dishwasher",
+    "oven"
+   ]
+  },
+  {
+   "q": "דלונגי",
+   "entry": "brand_delonghi",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "delonghi",
+    "delonghi",
+    "de longhi",
+    "delongi",
+    "דלונגי",
+    "דה לונגי",
+    "דהלונגי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "coffee_machine",
+    "range_cooker",
+    "cooktop",
+    "dishwasher",
+    "oven"
+   ]
+  },
+  {
+   "q": "breville",
+   "entry": "brand_breville",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "breville",
+    "sage",
+    "ברוויל",
+    "סייג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "coffee_machine",
+    "juicer",
+    "sandwich_maker",
+    "toaster",
+    "kettle"
+   ]
+  },
+  {
+   "q": "ברוויל",
+   "entry": "brand_breville",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "breville",
+    "sage",
+    "ברוויל",
+    "סייג"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "coffee_machine",
+    "juicer",
+    "sandwich_maker",
+    "toaster",
+    "kettle"
+   ]
+  },
+  {
+   "q": "kenwood",
+   "entry": "brand_kenwood",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "kenwood",
+    "קנווד"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "mixer",
+    "food_processor",
+    "chopper",
+    "blender",
+    "meat_grinder"
+   ]
+  },
+  {
+   "q": "קנווד",
+   "entry": "brand_kenwood",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "kenwood",
+    "קנווד"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "mixer",
+    "food_processor",
+    "chopper",
+    "blender",
+    "meat_grinder"
+   ]
+  },
+  {
+   "q": "ninja",
+   "entry": "brand_ninja",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "ninja",
+    "נינגה",
+    "נינגה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "blender",
+    "air_fryer",
+    "ice_cream_maker",
+    "grill_electric",
+    "coffee_machine"
+   ]
+  },
+  {
+   "q": "נינגה",
+   "entry": "brand_ninja",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "ninja",
+    "נינגה",
+    "נינגה"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "blender",
+    "air_fryer",
+    "ice_cream_maker",
+    "grill_electric",
+    "coffee_machine"
+   ]
+  },
+  {
+   "q": "tefal",
+   "entry": "brand_tefal",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tefal",
+    "טפאל",
+    "טפל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "iron",
+    "garment_steamer",
+    "steam_station",
+    "sandwich_maker",
+    "toaster"
+   ]
+  },
+  {
+   "q": "טפאל",
+   "entry": "brand_tefal",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "tefal",
+    "טפאל",
+    "טפל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "iron",
+    "garment_steamer",
+    "steam_station",
+    "sandwich_maker",
+    "toaster"
+   ]
+  },
+  {
+   "q": "braun",
+   "entry": "brand_braun",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "braun",
+    "בראון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "epilator",
+    "shaver",
+    "hand_blender",
+    "iron",
+    "hair_clipper"
+   ]
+  },
+  {
+   "q": "בראון",
+   "entry": "brand_braun",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "braun",
+    "בראון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "epilator",
+    "shaver",
+    "hand_blender",
+    "iron",
+    "hair_clipper"
+   ]
+  },
+  {
+   "q": "wahl",
+   "entry": "brand_wahl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "wahl",
+    "וואל",
+    "ואל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hair_clipper",
+    "shaver",
+    "hair_dryer",
+    "hair_styler",
+    "straightener"
+   ]
+  },
+  {
+   "q": "וואל",
+   "entry": "brand_wahl",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "wahl",
+    "וואל",
+    "ואל"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "hair_clipper",
+    "shaver",
+    "hair_dryer",
+    "hair_styler",
+    "straightener"
+   ]
+  },
+  {
+   "q": "morphy richards",
+   "entry": "brand_morphy richards",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "morphy richards",
+    "מורפי ריצרדס",
+    "מורפי ריצרדס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "kettle",
+    "radiator",
+    "iron",
+    "toaster_oven",
+    "sandwich_maker"
+   ]
+  },
+  {
+   "q": "מורפי ריצרדס",
+   "entry": "brand_morphy richards",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "morphy richards",
+    "מורפי ריצרדס",
+    "מורפי ריצרדס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "kettle",
+    "radiator",
+    "iron",
+    "toaster_oven",
+    "sandwich_maker"
+   ]
+  },
+  {
+   "q": "caso",
+   "entry": "brand_caso",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "caso",
+    "קאסו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "wine_fridge",
+    "vacuum_sealer",
+    "refrigerator",
+    "coffee_machine",
+    "coffee_grinder"
+   ]
+  },
+  {
+   "q": "קאסו",
+   "entry": "brand_caso",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "caso",
+    "קאסו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "wine_fridge",
+    "vacuum_sealer",
+    "refrigerator",
+    "coffee_machine",
+    "coffee_grinder"
+   ]
+  },
+  {
+   "q": "westinghouse",
+   "entry": "brand_westinghouse",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "westinghouse",
+    "ווסטינגהאוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "ceiling_fan",
+    "kettle",
+    "toaster",
+    "fan",
+    "hand_blender"
+   ]
+  },
+  {
+   "q": "ווסטינגהאוס",
+   "entry": "brand_westinghouse",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "westinghouse",
+    "ווסטינגהאוס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "ceiling_fan",
+    "kettle",
+    "toaster",
+    "fan",
+    "hand_blender"
+   ]
+  },
+  {
+   "q": "selmor",
+   "entry": "brand_selmor",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "selmor",
+    "סלמור"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "kettle",
+    "fan",
+    "portable_cooktop",
+    "space_heater",
+    "grill_electric"
+   ]
+  },
+  {
+   "q": "סלמור",
+   "entry": "brand_selmor",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "selmor",
+    "סלמור"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "kettle",
+    "fan",
+    "portable_cooktop",
+    "space_heater",
+    "grill_electric"
+   ]
+  },
+  {
+   "q": "universe",
+   "entry": "brand_universe",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "universe",
+    "יוניברס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "urn",
+    "shabbat_plate",
+    "fan",
+    "kettle",
+    "fan_heater"
+   ]
+  },
+  {
+   "q": "יוניברס",
+   "entry": "brand_universe",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "universe",
+    "יוניברס"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "urn",
+    "shabbat_plate",
+    "fan",
+    "kettle",
+    "fan_heater"
+   ]
+  },
+  {
+   "q": "davo",
+   "entry": "brand_davo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "davo",
+    "דאבו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "mixer",
+    "blender",
+    "sandwich_maker",
+    "meat_grinder",
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "דאבו",
+   "entry": "brand_davo",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "davo",
+    "דאבו"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "mixer",
+    "blender",
+    "sandwich_maker",
+    "meat_grinder",
+    "toaster_oven"
+   ]
+  },
+  {
+   "q": "graetz",
+   "entry": "brand_graetz",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "graetz",
+    "גרץ"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "cooktop",
+    "fan",
+    "microwave",
+    "refrigerator",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "גרץ",
+   "entry": "brand_graetz",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "graetz",
+    "גרץ"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "cooktop",
+    "fan",
+    "microwave",
+    "refrigerator",
+    "washing_machine"
+   ]
+  },
+  {
+   "q": "hemilton",
+   "entry": "brand_hemilton",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hemilton",
+    "hamilton",
+    "המילטון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "space_heater",
+    "sandwich_maker",
+    "mixer",
+    "smartphone",
+    "kettle"
+   ]
+  },
+  {
+   "q": "המילטון",
+   "entry": "brand_hemilton",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hemilton",
+    "hamilton",
+    "המילטון"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "space_heater",
+    "sandwich_maker",
+    "mixer",
+    "smartphone",
+    "kettle"
+   ]
+  },
+  {
+   "q": "hyundai",
+   "entry": "brand_hyundai",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hyundai",
+    "יונדאי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "radiator",
+    "cooktop",
+    "sandwich_maker",
+    "oven",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "יונדאי",
+   "entry": "brand_hyundai",
+   "kind": "brand",
+   "category": "brands",
+   "brand_names": [
+    "hyundai",
+    "יונדאי"
+   ],
+   "expect": [],
+   "also_ok": [],
+   "forbid_lead": [],
+   "accessory_brand": false,
+   "main_types": [
+    "radiator",
+    "cooktop",
+    "sandwich_maker",
+    "oven",
+    "refrigerator"
+   ]
+  },
+  {
+   "q": "אייפון",
+   "entry": "line_iphone",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "iphone",
+   "entry": "line_iphone",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "אייפד",
+   "entry": "line_ipad",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "ipad",
+   "entry": "line_ipad",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "tablet"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "מקבוק",
+   "entry": "line_macbook",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "laptop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "macbook",
+   "entry": "line_macbook",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "laptop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "apple watch",
+   "entry": "line_apple_watch",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "smartwatch"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "apple",
+    "אפל"
+   ]
+  },
+  {
+   "q": "גלקסי",
+   "entry": "line_galaxy",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "samsung",
+    "סמסונג"
+   ]
+  },
+  {
+   "q": "galaxy",
+   "entry": "line_galaxy",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "smartphone"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "samsung",
+    "סמסונג"
+   ]
+  },
+  {
+   "q": "פלייסטיישן",
+   "entry": "line_playstation",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "sony",
+    "סוני"
+   ]
+  },
+  {
+   "q": "playstation",
+   "entry": "line_playstation",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "sony",
+    "סוני"
+   ]
+  },
+  {
+   "q": "vivobook",
+   "entry": "line_vivobook",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "laptop"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "asus",
+    "אסוס"
+   ]
+  },
+  {
+   "q": "jbl tune",
+   "entry": "line_tune",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "jbl",
+    "גיי בי אל"
+   ]
+  },
+  {
+   "q": "lg oled",
+   "entry": "line_lg_oled",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "tv"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "brand_names": [
+    "lg",
+    "אל גי",
+    "אלגי",
+    "אל גי",
+    "אלגי"
+   ]
+  },
+  {
+   "q": "airpods",
+   "entry": "line_airpods",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "headphones"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "ps5",
+   "entry": "line_ps5",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "קינדל",
+   "entry": "line_קינדל",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "ereader"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "kindle",
+   "entry": "line_kindle",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "ereader"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "gopro",
+   "entry": "line_gopro",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "action_camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "גופרו",
+   "entry": "line_גופרו",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "action_camera"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "xbox",
+   "entry": "line_xbox",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  },
+  {
+   "q": "nintendo switch",
+   "entry": "line_nintendo switch",
+   "kind": "line",
+   "category": "brand lines",
+   "expect": [
+    "console"
+   ],
+   "also_ok": [],
+   "forbid_lead": []
+  }
+ ],
+ "thin_types": [
+  "egg_cooker",
+  "hot_drink_maker",
+  "lint_remover",
+  "nail_care",
+  "water_flosser"
+ ]
+}

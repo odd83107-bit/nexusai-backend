@@ -150,9 +150,18 @@ def main(argv: list[str]) -> int:
         old.load()
         # Which products match, and in what order, is compared with the frozen old code. The store comparison is not:
         # grouping was changed on purpose (2026-12-10) — it only has to come out the same from a second, fresh load.
-        again = [index.search(q, 12, group_models=True) for q in QUERIES]
+        # Queries the dictionary of default meanings reads ("מקרר", "סמסונג") are ordered by it on purpose (2026-12-10)
+        # and may show products of the type whose titles lack the word: they too only have to repeat after a load.
+        from .. import meaning
+        plain = [q for q in QUERIES if any(c.isdigit() for c in q)       # a number or a measure: read as typed, no meaning
+                 or meaning.resolve(meaning.synonyms(index._parse(index._norm(q))[0])) is None]
+        assert len(plain) >= 4, plain
+        again = [index.search(q, 12, group_models=True) for q in QUERIES] + [index.search(q, 20) for q in QUERIES]
         index.load()
-        return all(as_before(index.search(q, 20)) == old.search(q, 20) for q in QUERIES)             and again == [index.search(q, 12, group_models=True) for q in QUERIES]
+        if again[len(QUERIES):] != [index.search(q, 20) for q in QUERIES]:
+            return False
+        again = again[:len(QUERIES)]
+        return all(as_before(index.search(q, 20)) == old.search(q, 20) for q in plain)             and again == [index.search(q, 12, group_models=True) for q in QUERIES]
 
     try:
         check("load() returns the number of products", index.load() == old.load() == index.size() == len(index._rows))

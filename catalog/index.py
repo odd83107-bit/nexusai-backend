@@ -22,7 +22,20 @@ from array import array
 from bisect import bisect_left
 from urllib.parse import quote, unquote
 
-from . import affiliates, apparel, shipping, taxo
+from . import affiliates, apparel, meaning, shipping, taxo
+
+# ---- What this file takes from apparel.py (fashion and sports). The one place that lists it: change both together. ----
+#   apparel.tokens(text) -> list[str]                    the words of a title or a query, as the fashion index stores them
+#   apparel.describe(title, brand, category, attrs, default_brand=None) -> apparel.Facts
+#       read here: brand, colours, main_colours, genders, types, title_types, in_stock, listed, sized, identity
+#       ("kind:code" — the text after the first ":" is the style code), rule ("code" / "sku" / other), list_price, models
+#   apparel.store_brand(store_name) -> str | None        the brand a one-brand shop sells, for titles that do not name it
+#   apparel.code_candidates(attrs) -> list[str]          style codes found in a product's attributes
+#   apparel.understand(query, is_model_number, known) -> apparel.Asked
+#       read here: brands, colours, genders, types, sizes, words, numbers, cue, and anything()
+#   apparel.COLOURS  {base colour: (forms, …)}           apparel._ALIAS_OF  {word: its group of equal words}
+# apparel.py takes nothing from this file. A new field on Facts or Asked is safe; renaming or removing one listed
+# here, or changing the meaning of `identity` / `rule`, breaks the index and needs a change here too.
 from .models import APPAREL_VERTICALS, Product
 from .models import clean_text as _clean_text
 
@@ -439,6 +452,7 @@ def _read_sizes(words: list[str], specs: str) -> tuple[set, dict]:
 # only there do contradicting model names in the titles take the group apart. Long codes are trusted.
 _SIZE_LIKE_CODE = re.compile(r"^\d{2,4}[A-Z]{1,3}$")
 _MAX_PRICE_RATIO = 2.0      # one model does not cost twice as much in another store: such a "group" is two products
+_MAX_PART_PRICE_RATIO = 1.6  # a full part number names one exact configuration: its prices lie closer still
 _BRAND_OF: dict[str, str] = {}
 for _id, _names in taxo.BRAND_NAMES.items():
     for _name in _names:
@@ -702,7 +716,7 @@ class _Index:
     dozen rows that end up in the answer.
     """
     __slots__ = ("n", "rowid", "guard", "price", "total", "group", "store", "stores", "first", "vertical", "verticals",
-                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped", "fee_known")
+                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped", "fee_known", "typ", "role", "brand_rows", "type_rows")
 
     def __len__(self) -> int:
         return self.n
@@ -738,6 +752,11 @@ class _Builder:
         self.own = array("i")                                   # per row: the group it has by its title alone
         self.dead: set[int] = set()                             # rows that failed: kept as unreachable placeholders
         self.fee_known = array("b")                             # per row: the store publishes its delivery fee
+        self.typ = array("H")                                   # per row: its product type's number in meaning.TYPER.ids + 1, 0 = none
+        self.role = array("b")                                  # per row: 0 the product itself, 1 an accessory or part, 2 unknown
+        self.brand_rows: dict[str, array] = {}                  # brand id -> the rows whose title or brand field names it
+        self.type_rows: dict[int, array] = {}                   # type number -> the rows that are products of that type
+        self._t, self._r = 0, 2
         self.names: list = []                                   # per row with a code: its Latin name words, else None
         self.second: dict[tuple, set] = {}                      # (a second code, product type) -> the main codes seen with it
         self.problems = 0
@@ -753,7 +772,7 @@ class _Builder:
         if self.n == before:                             # never registered: placeholder, unreachable
             self.dead.add(n)
             self.n = n + 1
-        fill = ((self.rowid, -1), (self.guard, 0), (self.price, 0.0), (self.total, 0.0), (self.fee_known, 0), (self.group, -(n + 1)),
+        fill = ((self.rowid, -1), (self.guard, 0), (self.price, 0.0), (self.total, 0.0), (self.fee_known, 0), (self.typ, 0), (self.role, 2), (self.group, -(n + 1)),
                 *(((self.names, None),) if not self.apparel else ()),
                 (self.store_of, 0), (self.vertical_of, 0), (self.first_word, None))
         for seq, filler in fill:
@@ -785,6 +804,10 @@ class _Builder:
                         del postings[key]
         for table in (self.words_p, self.stems_p, self.numbers_p, *self.units_p.values()):
             purge(table)
+        for brand, rows in list(self.brand_rows.items()):
+            self.brand_rows[brand] = array("i", (r for r in rows if r not in dead))
+        for kind, rows in list(self.type_rows.items()):
+            self.type_rows[kind] = array("i", (r for r in rows if r not in dead))
 
     def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs,
             url=None) -> None:
@@ -864,6 +887,16 @@ class _Builder:
             key = _line_key(words, brand or "") or own
             if key is not own:
                 key += "|" + (state or "")
+        if meaning.ENABLED:                              # what the title is, and whose it is: used to rank a short query
+            try:
+                tid, role = meaning.TYPER.classify(title, row_price)
+                self._t, self._r = meaning.TYPER.number.get(tid, 0), (0 if role == "product" else 1 if role == "accessory" else 2)
+                for brand_id in meaning.brands_of(title, brand):
+                    self.brand_rows.setdefault(brand_id, array("i")).append(n)
+                if self._t and self._r == 0:
+                    self.type_rows.setdefault(self._t, array("i")).append(n)
+            except Exception:                            # noqa: BLE001 — a title the classifier cannot read is just untyped
+                self._t, self._r = 0, 2
         self._row(rid, store, store_name, sku, row_price, vertical, updated, key, fee, words)
         self.own.append(self.group_ids.setdefault(own, len(self.group_ids)) if code else self.group[n])
 
@@ -882,6 +915,9 @@ class _Builder:
         self.price.append(row_price)
         self.total.append(row_price + (fee or 0))
         self.fee_known.append(fee is not None)
+        self.typ.append(self._t)
+        self.role.append(self._r)
+        self._t, self._r = 0, 2
         self.group.append(gid)
         self.store_of.append(sid)
         self.vertical_of.append(vid)
@@ -939,6 +975,8 @@ class _Builder:
                     group[n] = merge[g]
         coded = {merge.get(ids[key], ids[key]) for traits in self.coded.values() for key in traits.values() if key in ids}
         own = self.own
+        exact = {merge.get(ids[key], ids[key]) for traits in self.coded.values() for key in traits.values()
+                 if key in ids and _is_part_number(key.split("|", 1)[0])}
         for by_code in (True, False):                    # first what a code put together, then whatever still is
             low: dict[int, float] = {}
             high: dict[int, float] = {}
@@ -957,10 +995,25 @@ class _Builder:
                             high[g] = p
                         if stores[g] != store_of[n]:
                             stores[g] = -1               # more than one store
-            apart = {g for g in low if stores[g] == -1 and high[g] > low[g] * _MAX_PRICE_RATIO}
+            apart = {g for g in low if stores[g] == -1
+                     and high[g] > low[g] * (_MAX_PART_PRICE_RATIO if g in exact else _MAX_PRICE_RATIO)}
             if apart:
+                # A part-number group loses only the offers far from its middle price (one ₪8,190 offer among
+                # ₪4,900 ones); the stores that agree stay compared. Any other group far apart is not one product.
+                middle: dict[int, float] = {}
+                trimmed = apart & exact
+                if trimmed:
+                    seen: dict[int, list[float]] = {}
+                    for n, g in enumerate(group):
+                        if g in trimmed:
+                            seen.setdefault(g, []).append(price[n])
+                    for g, ps in seen.items():
+                        ps.sort()
+                        middle[g] = ps[len(ps) // 2]
                 for n, g in enumerate(group):
                     if g in apart:                       # back to its own title; if that too is shared and far apart, alone
+                        if g in middle and middle[g] <= price[n] * _MAX_PART_PRICE_RATIO and price[n] <= middle[g] * _MAX_PART_PRICE_RATIO:
+                            continue
                         group[n] = own[n] if by_code and own[n] != g else -(n + 1)
         self._split_contradicting_names(coded)
 
@@ -1013,6 +1066,7 @@ class _Builder:
         ix = _Index()
         ix.skipped = len(self.dead)
         ix.fee_known = self.fee_known
+        ix.typ, ix.role, ix.brand_rows, ix.type_rows = self.typ, self.role, self.brand_rows, self.type_rows
         ix.apparel = self.apparel
         ix.n = self.n
         ix.rowid, ix.guard, ix.price, ix.total, ix.group = self.rowid, self.guard, self.price, self.total, self.group
@@ -1456,6 +1510,10 @@ class _Hits(list):
     last: set = frozenset()
     special: set = frozenset()
     line = False
+    tiers: dict | None = None                            # row -> tier 0-4 of the query's meaning (see _rank)
+    spread: tuple = ()                                   # product types whose first results alternate
+    spread_per: int = 1
+    spread_top: int = 99
 
 
 def _rows_in_all(ix: _Index, needs: list[list[tuple[array, int, int]]], vertical: str | None) -> list[int]:
@@ -1584,12 +1642,16 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     wanted = [w for i, w in enumerate(words) if w not in _FILLERS or i in named]   # "זולה", "מומלץ": never required
     if wanted or plain_numbers or measures:
         words = wanted
+    words = meaning.synonyms(words)
+    mean = meaning.resolve(words)                        # "תנור" is a cooking oven; "אייפון" a phone; "סמסונג" a brand
+    if mean is not None and (plain_numbers or measures):
+        mean = None                                      # with a number or a measure the query is a filter, read as typed
     asks = bool(words or plain_numbers or measures)
     clothes = cat.apparel
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
         if not asks:
             return []
-        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail)
+        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail, mean)
         return _present(cat.electronics, hits, hits.main, limit, group_models)
 
     asked = _understand(clothes, query)
@@ -1628,7 +1690,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             choice = "electronics"
     for which in ((choice,) if only and not vertical else (choice, "apparel") if choice == "electronics" else (choice, "electronics")):
         if which == "electronics" and asks and not vertical:
-            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail)
+            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail, mean)
             if hits:
                 return _present(cat.electronics, hits, hits.main, limit, group_models)
         elif which == "apparel":
@@ -1641,7 +1703,12 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
 def known_type_not_stocked(query: str, vertical: str | None = None) -> str | None:
     """The Hebrew name of the product type a query asks for, when the catalogue knows the type but has nothing to
     show for this query — so the page can say "אין לנו כרגע לוח אם" instead of an empty list. None otherwise."""
-    kind = taxo.type_of(_price_limits(query)[0])
+    text = _price_limits(query)[0]
+    words = meaning.synonyms(_parse(text)[0])
+    mean = meaning.resolve(words)
+    if mean is not None and mean.name_he and not search(query, 1, vertical):
+        return mean.name_he
+    kind = taxo.type_of(text)
     if not kind or search(query, 1, vertical):
         return None
     return taxo.TYPES[kind]["name_he"] or None
@@ -1654,7 +1721,110 @@ def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
 
 
 def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-          vertical: str | None, cap: tuple | None = None, tail: set | None = None) -> tuple[list[int], list[str]]:
+          vertical: str | None, cap: float | None = None, tail: set | None = None, mean=None) -> tuple[list[int], list[str]]:
+    """Electronics: the text search of `_find_text`, then, when the query has a meaning in the dictionary of
+    default meanings, the rows ordered by what they are (expected types first, accessories last)."""
+    if mean is not None and mean.kind == "brand":
+        return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean), words
+    hits, words = _find_text(ix, words, plain_numbers, measures, vertical, cap, tail)
+    if mean is not None and mean.whole and not plain_numbers and not measures:
+        # The whole query is one meaning ("מדפסות", "מצלמת אינטרנט", "שואב ואקום"): the products of the expected
+        # types answer it whatever words their titles use. They follow the rows that carry the query's words.
+        have = set(hits)
+        more = [r for r in _type_hits(ix, mean, vertical, cap) if r not in have]
+        if more:
+            joined = _Hits(list(hits) + more)
+            joined.special = getattr(hits, "special", frozenset())
+            joined.extra = frozenset(more)
+            hits = joined
+    if mean is not None and hits:
+        hits = _rank(ix, hits, mean)
+    return hits, words
+
+
+def _type_hits(ix: _Index, mean, vertical: str | None, cap) -> list[int]:
+    """The rows that are products of the meaning's expected types, cheapest first. Read from lists made at load."""
+    number, by_type = meaning.TYPER.number, getattr(ix, "type_rows", None) or {}
+    rows: list[int] = []
+    for tid in mean.expect:
+        rows.extend(by_type.get(number.get(tid, 0), ()))
+    if vertical:
+        vid = ix.verticals.get(vertical)
+        rows = [r for r in rows if ix.vertical[r] == vid] if vid is not None else []
+    if cap is not None:
+        rows = [r for r in rows if cap[0] <= ix.total[r] <= cap[1]]
+    rows.sort(key=ix.price.__getitem__)
+    return rows
+
+
+def _brand_hits(ix: _Index, mean, vertical: str | None, cap) -> "_Hits":
+    rows = list(ix.brand_rows.get(mean.brand, ()))
+    if vertical:
+        vid = ix.verticals.get(vertical)
+        rows = [r for r in rows if ix.vertical[r] == vid] if vid is not None else []
+    if cap is not None:
+        rows = [r for r in rows if cap[0] <= ix.total[r] <= cap[1]]
+    rows.sort(key=ix.price.__getitem__)
+    return _Hits(rows)
+
+
+def _rank(ix: _Index, hits: list[int], mean) -> "_Hits":
+    """Order rows by tier (ENGINE_SPEC.md section 2): 0 the expected types, 1 the types that may follow, 2 anything else
+    or untyped, 3 types that must not lead, 4 accessories and parts. Within a tier the order is the one given (cheapest
+    first), except that a product priced under 40% of its type's usual floor goes to the end of its tier."""
+    typer = meaning.TYPER
+    ids, typ, role, price = typer.ids, ix.typ, ix.role, ix.price
+    expect, also, forbid = set(mean.expect), set(mean.also_ok), set(mean.forbid)
+    brand = mean.kind == "brand"
+    main = [t for t in mean.main_types if t not in typer.accessory_like]
+    main_set = set(main)
+    tiers: dict[int, int] = {}
+    cheap: set[int] = set()
+    # A line the text search knows ("ps5", "גופרו") keeps what that search decided: which rows are the product
+    # itself (a console, not a game for it) and which are accessories made for it.
+    lined = mean.kind == "line" and bool(getattr(hits, "line", None)) and bool(getattr(hits, "main", None))
+    line_main = set(hits.main) if lined else set()
+    line_last = set(getattr(hits, "last", ()) or ()) if lined else set()
+    for r in hits:
+        t = typ[r]
+        tid = ids[t - 1] if t else None
+        if tid is None or role[r] == 2:
+            tier = 2
+        elif role[r] == 1 or (brand and tid in typer.accessory_like):
+            # a query for a thing that is itself an accessory ("מעמד לטלפון") is answered by it, not by "none in stock"
+            tier = 0 if (brand and mean.accessory_brand) else 1 if (not brand and tid in expect and tid in typer.accessory_like) else 4
+        elif brand:
+            tier = 0 if tid in main_set else 1
+        else:
+            tier = 0 if tid in expect else 1 if tid in also else 3 if tid in forbid else 2
+        if lined:
+            tier = 4 if r in line_last else 2 if (tier == 0 and r not in line_main) else tier
+        tiers[r] = tier
+        if tier == 0 and meaning.cheap_for_type(tid, price[r]):
+            cheap.add(r)
+    if not brand and not any(t <= 1 for t in tiers.values()):
+        if not mean.whole:                               # other words lead elsewhere ("מעמד טלפון"): the text search stands
+            return hits if isinstance(hits, _Hits) else _Hits(hits)
+        out = _Hits()
+        out.missing = mean.name_he or None               # the type is known and not in stock: "אין לנו כרגע …"
+        return out
+    order = {r: i for i, r in enumerate(hits)}
+    ranked = _Hits(sorted(hits, key=lambda r: (tiers[r], r in cheap, order[r])))
+    ranked.tiers = tiers
+    ranked.extra = getattr(hits, "extra", frozenset())
+    ranked.missing = getattr(hits, "missing", None)
+    ranked.main = {r for r, t in tiers.items() if t == 0}
+    ranked.last = {r for r, t in tiers.items() if t == 4}
+    ranked.special = frozenset(getattr(hits, "special", ())) & ranked.main
+    if brand:
+        ranked.spread, ranked.spread_per, ranked.spread_top = tuple(typer.number[t] for t in main if t in typer.number), 2, 4
+    elif len(mean.expect) > 1:
+        ranked.spread = tuple(typer.number[t] for t in mean.expect if t in typer.number)
+    return ranked
+
+
+def _find_text(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
+               vertical: str | None, cap: tuple | None = None, tail: set | None = None) -> tuple[list[int], list[str]]:
     """Electronics, each step only if the one before found nothing: the query as typed; Hebrew words read as the
     Latin words they sound like; one misspelled word repaired; a wider size range; and last, the query with the
     words a title may simply not state left out. Returns the rows and the query words as finally used."""
@@ -1891,7 +2061,9 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
     g_main: list[bool] = []
     g_last: list[bool] = []
     g_special: list[bool] = []
+    g_lead: list[int] = []
     special = getattr(hits, "special", ())
+    tiers = getattr(hits, "tiers", None)
     for g, f in lead.items():
         per_store = shared.get(g) if shared else None
         if per_store is None or len(per_store) == 1:
@@ -1908,10 +2080,11 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         g_main.append(f in mains)
         g_last.append(f in last)
         g_special.append(f in special)
+        g_lead.append(f)
     count = len(g_rows)
     # A broad search ("מקרר") also matches miniature variants (a 7-litre car fridge). They stay in the list,
     # but after the typical products: anything priced under a share of the median counts as a miniature.
-    if True not in g_main:                               # a brand-only search ("בוש"): no title starts with it
+    if tiers is None and True not in g_main:             # a brand-only search ("בוש"): no title starts with it
         g_main = [not x for x in g_last]
     main_prices = sorted(p for p, m in zip(g_price, g_main) if m)
     floor = main_prices[len(main_prices) // 2] * TYPICAL_PRICE_SHARE if len(main_prices) >= 8 else 0
@@ -1919,12 +2092,21 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         # A product line ("אייפון 16"): a case whose title has no accessory word is still priced like a case.
         # Measured against the dearer products, so that a majority of such cases cannot set the standard.
         floor = max(floor, main_prices[len(main_prices) * 3 // 4] * TYPICAL_PRICE_SHARE)
-    ranked: tuple[list[int], list[int], list[int], list[int]] = ([], [], [], [])
+    ranked: tuple[list[int], ...] = ([], [], [], [], [], [])
     for k in range(count):
-        ranked[3 if g_last[k] else 2 if not g_main[k] else (1 if g_price[k] < floor or g_special[k] else 0)].append(k)
+        if tiers is not None:                            # the query's meaning decides: tier 0, then 1, 2, 3, 4
+            tier = tiers.get(g_lead[k], 2)
+            ranked[(1 if g_price[k] < floor or g_special[k] else 0) if tier == 0 else tier + 1].append(k)
+        else:
+            ranked[3 if g_last[k] else 2 if not g_main[k] else (1 if g_price[k] < floor or g_special[k] else 0)].append(k)
     by_price = g_price.__getitem__
     for bucket in ranked:
         bucket.sort(key=by_price)
+    if tiers is not None:                                # a product far under its type's usual floor ends its bucket
+        cheap_lead = lambda k: meaning.cheap_for_type(ix.typ[g_lead[k]] and meaning.TYPER.ids[ix.typ[g_lead[k]] - 1], price[g_lead[k]])  # noqa: E731
+        extra = getattr(hits, "extra", frozenset())      # rows of the type whose titles lack the query's words: after the others
+        for bucket in ranked:
+            bucket.sort(key=lambda k: (cheap_lead(k), g_lead[k] in extra, g_price[k]))
     main = ranked[0]
 
     def stores_in(k: int) -> int:
@@ -1944,6 +2126,22 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
             premium = dearer[len(dearer) // 2] if dearer else None
         if premium is not None:
             picks.append(("premium", "רמה גבוהה", premium))
+    spread = getattr(hits, "spread", ())
+    if tiers is not None and spread:                     # several expected types: the first screen shows each of them
+        by_type: dict[int, list[int]] = {}
+        for k in main:
+            by_type.setdefault(ix.typ[g_lead[k]], []).append(k)
+        order_of = [t for t in spread if t in by_type] if hits.spread_top < 99 else sorted(by_type, key=lambda t: g_price[by_type[t][0]])
+        queues = [list(by_type[t]) for t in order_of[:hits.spread_top]]
+        slots = hits.spread_per * len(queues) if hits.spread_top < 99 else 6
+        first: list[int] = []
+        while len(first) < slots and any(queues):
+            for q in queues:
+                for _ in range(hits.spread_per):
+                    if q and len(first) < slots:
+                        first.append(q.pop(0))
+        taken = set(first)
+        ranked[0][:] = first + [k for k in main if k not in taken]
     ordered: list[tuple[int, str | None, str | None]] = []
     used: set[int] = set()
     for code, label, k in picks:

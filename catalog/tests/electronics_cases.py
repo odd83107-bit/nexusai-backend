@@ -29,13 +29,13 @@ CASES: list[tuple[str, dict]] = [
     ("אייפד", {"top": 5, "any": ["ipad"], "none": ["case", "עט ", "folio", "מקלדת"], "min": 5}),      # "iPad + כיסוי" is a bundle
     ("מקבוק", {"top": 5, "any": ["macbook"], "none": ACCESSORY, "min": 5}),
     ("apple watch", {"top": 5, "any": ["watch"], "none": ["רצועת", "מגן", "מטען"], "min": 5}),
-    ("סאונדבר", {"top": 5, "any": ["סאונדבר"], "none": ["מתקן", "זרוע"]}),
+    ("סאונדבר", {"top": 5, "any": ["סאונדבר", "סאונד בר", "מקרן קול", "soundbar"], "none": ["מתקן", "זרוע"]}),
     ("מכונת כביסה ומייבש", {"top": 5, "any": ["כביסה"], "none": ["עגלה", "מעמד"]}),
     # ── a shopper who wants the accessory still gets it ──
     ("כיסוי לאייפון 16", {"top": 6, "any": ["כיסוי", "case"], "min": 6}),
     ("מגן מסך לאייפון 16", {"top": 5, "any": ["מגן"], "min": 3}),
     ("מטען לאייפון", {"top": 3, "any": ["מטען", "charger"], "min": 2}),
-    ("מעמד לטלוויזיה", {"top": 3, "any": ["מעמד"], "min": 3}),
+    ("מעמד לטלוויזיה", {"top": 3, "any": ["מעמד", "זרוע", "מתקן תליה"], "min": 3}),
     # ── words about price and quality are never required ──
     ("מכונת כביסה זולה", {"top": 5, "any": ["מכונת כביסה"], "min": 10}),
     ("מכונת כביסה הכי זולה", {"top": 5, "any": ["מכונת כביסה"], "min": 10}),
@@ -67,7 +67,7 @@ CASES: list[tuple[str, dict]] = [
     ("מחשב נייד אסוס", {"top": 5, "any": ["asus"], "min": 5}),
     ("טאבלט לנובו", {"top": 5, "any": ["lenovo"], "min": 5}),
     ("גלאקסי s24", {"top": 1, "any": ["galaxy"], "none": ACCESSORY}),
-    ("גופרו", {"top": 5, "any": ["gopro"], "min": 5}),
+    ("גופרו", {"top": 5, "any": ["gopro", "גופרו"], "min": 5}),
     ("נינטנדו סוויץ 2", {"top": 2, "any": ["switch 2", "סוויץ"], "none": ["כיסוי", "מגן", "נרתיק"], "min": 3}),
     ("אפל ווטש", {"top": 5, "any": ["watch"], "min": 5}),
     ("איירפודס פרו", {"top": 3, "any": ["airpods pro"], "min": 3}),
@@ -103,7 +103,7 @@ CASES: list[tuple[str, dict]] = [
     ("מחשב נייד HP", {"top": 5, "any": ["hp"], "none": ["מחודש", "מוחדש", "תצוגה"], "new_only": 5}),
     ("galaxy s24 ultra", {"top": 3, "any": ["s24"], "none": ["מחודש", "מוחדש", "משומש", "תצוגה"]}),
     ("מחשב נייד מחודש", {"top": 5, "any": ["מחודש"], "min": 10, "condition": "refurbished"}),
-    ("מקרר תצוגה", {"top": 2, "any": ["תצוגה"], "new_only": 2}),                  # a display fridge is a product, not a condition
+    ("מקרר תצוגה", {"top": 2, "any": ["תצוגה", "ויטרינה"], "new_only": 2}),                  # a display fridge is a product, not a condition
     # ── "same model in N stores": only the same product, same storage, same condition, prices within 2x ──
     ("אייפון 16", {"top": 0, "sane_groups": True}), ("iphone 16 256gb", {"top": 0, "sane_groups": True}),
     ("גלקסי S24", {"top": 0, "sane_groups": True}), ("ראוטר wifi 6", {"top": 0, "sane_groups": True}),
