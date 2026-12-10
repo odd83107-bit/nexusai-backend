@@ -30,6 +30,14 @@ on:
         description: "Run id whose images and fingerprints to reuse: only the measuring step runs again"
         required: false
         default: ""
+      vertical:
+        description: "Catalogue vertical to test (empty = fashion and sports); with base_only for a model comparison in another vertical"
+        required: false
+        default: ""
+      base_only:
+        description: "yes = only compare the models on shop photos (no cropping, no extra images, no threshold study)"
+        required: false
+        default: ""
       scale_run:
         description: "Run id whose fingerprints to use for the 500k / 1M / 2M serving benchmark only (nothing else runs)"
         required: false
@@ -66,7 +74,8 @@ jobs:
         run: |
           mkdir -p work
           curl -fsS --retry 3 -o /tmp/catalogue.db "$SOURCE"
-          python -m image_search.prepare /tmp/catalogue.db work --max-per-store "$MAX_PER_STORE"
+          case "$SOURCE" in *.gz) mv /tmp/catalogue.db /tmp/catalogue.db.gz && gunzip /tmp/catalogue.db.gz ;; esac
+          python -m image_search.prepare /tmp/catalogue.db work --max-per-store "$MAX_PER_STORE" ${{ inputs.vertical != '' && format('--vertical {0}', inputs.vertical) || '' }}
           python -c "import json,sys; n=json.load(open('work/prepare.json'))['with_image_used']; sys.exit('The catalogue file has no fashion / sports products with an image.' if n == 0 else 0)"
       - name: Model licences as published on Hugging Face
         run: |
@@ -84,10 +93,12 @@ jobs:
       - name: Main images (one per product, politely)
         run: python -m image_search.download work main
       - name: The stores' other images of the ground-truth products
+        if: ${{ inputs.base_only == '' }}
         run: |
           python -m image_search.extras work
           python -m image_search.download work extra
       - name: Where the product is in each image (small U2-Net)
+        if: ${{ inputs.base_only == '' }}
         run: |
           curl -fsSL --retry 3 -o /tmp/u2netp.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
           python -m image_search.crop work main /tmp/u2netp.onnx
@@ -203,10 +214,26 @@ jobs:
           name: base-results
           path: out
           retention-days: 7
+      - name: Publish the model comparison to the data branch
+        if: ${{ inputs.base_only != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
+          dest="/tmp/data/image_search/results-${{ inputs.vertical || 'fashion' }}"
+          mkdir -p "$dest"
+          cp out/*.json out/*.md work/*.json "$dest/"
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search: model comparison on ${{ inputs.vertical || 'fashion' }}, run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:image-pilot-data
 
   embed-extra:
     needs: pick
-    if: ${{ !cancelled() && needs.pick.result == 'success' }}
+    if: ${{ !cancelled() && needs.pick.result == 'success' && inputs.base_only == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:

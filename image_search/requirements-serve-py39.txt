@@ -1,0 +1,5 @@
+# The same three packages for a Python 3.9 interpreter (the newest releases that still support it).
+# The workflow runs the unit tests and the model self-check with these on Python 3.9.
+onnxruntime==1.19.2
+numpy==2.0.2
+pillow==11.3.0

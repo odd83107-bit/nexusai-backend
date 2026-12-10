@@ -1,0 +1,285 @@
+name: Image search
+
+# Search-by-photo: fingerprints of the catalogue's product images, made here and published as release assets the
+# server pulls (tag `image-search-data`). Every run fingerprints only products that are new or whose image address
+# changed since the files of the previous run. Nothing heavy runs on the web server or on anyone's computer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      engines:
+        description: "Engines separated by commas (empty = the ones listed in image_search/config.py)"
+        required: false
+        default: ""
+      limit:
+        description: "Trial run: at most this many new images per engine (0 = all)"
+        required: false
+        default: "0"
+      fresh:
+        description: "yes = ignore the published vectors files and start over"
+        required: false
+        default: ""
+      e2e:
+        description: "yes = after publishing, run the end-to-end measurement (accuracy, latency on 2 CPUs, memory)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: image-search
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: image-search-data
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.9", pins: image_search/requirements-serve-py39.txt }
+          - { python: "3.12", pins: image_search/requirements-serve.txt }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r ${{ matrix.pins }} fastapi httpx
+      - run: python -m unittest discover -s image_search/tests -t .
+
+  model:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: The release that holds the data files
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Image search data" --latest=false \
+            --notes "Data files of search-by-photo, written by the Image search workflow: the image half of each model as ONNX (see the model's own licence in its card), and one vectors file per catalogue vertical. Not a software release."
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which models are needed and which are missing
+        id: need
+        run: |
+          gh release view "$TAG" --json assets -q '.assets[].name' > have.txt
+          python - <<'EOF2' >> "$GITHUB_OUTPUT"
+          from image_search import config
+          have = set(open("have.txt").read().split())
+          keys = sorted({config.model_of(e) for e in list(config.ENGINE_MODEL) + ["any-other-engine"]})
+          missing = [k for k in keys if f"model-{config.model_version(k)}.onnx" not in have or f"model-{config.model_version(k)}.json" not in have]
+          print("versions=" + " ".join(config.model_version(k) for k in keys))
+          print("missing=" + " ".join(missing))
+          EOF2
+      - name: Export the missing models (torch, this job only)
+        if: ${{ steps.need.outputs.missing != '' }}
+        run: |
+          pip install -r image_search/requirements.txt onnx onnxscript
+          for key in ${{ steps.need.outputs.missing }}; do
+            python -m image_search.export_model "$key" models
+          done
+          pip freeze | grep -i -E "^(torch|onnx|open_clip|timm|numpy)" || true
+          for f in models/*.onnx; do gh release upload "$TAG" "$f" "${f%.onnx}.json" --clobber; done
+      - name: The published files reproduce their own test vectors on Python 3.12
+        run: |
+          pip install -r image_search/requirements-serve.txt
+          mkdir -p check
+          for v in ${{ steps.need.outputs.versions }}; do
+            gh release download "$TAG" -p "model-$v.onnx" -p "model-$v.json" -D check --clobber
+            python -m image_search.encoder --check "check/model-$v.onnx" "check/model-$v.json"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: The same on Python 3.9 with its own pins
+        run: |
+          pip install -r image_search/requirements-serve-py39.txt
+          for v in ${{ steps.need.outputs.versions }}; do
+            python -m image_search.encoder --check "check/model-$v.onnx" "check/model-$v.json"
+          done
+
+  plan:
+    needs: model
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.out.outputs.matrix }}
+      shards: ${{ steps.out.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt httpx
+      - name: The catalogue as the server publishes it, and the vectors files of the previous run
+        run: |
+          mkdir -p plan prev
+          url=$(python -c "from image_search import config; print(config.CATALOGUE_URL)")
+          curl -fsS --retry 3 -o plan/catalogue.db.gz "$url"
+          gunzip -k plan/catalogue.db.gz
+          if [ "${{ inputs.fresh }}" != "yes" ]; then
+            gh release download "$TAG" -p "vectors-*.npz" -p "basis-*.npz" -p "manifest.json" -D prev || true
+          fi
+          ls -la prev
+      - name: What is new or changed
+        id: out
+        run: |
+          engines="${{ inputs.engines }}"
+          [ -n "$engines" ] || engines=$(python -c "from image_search import config; print(','.join(config.INGEST_ENGINES))")
+          python -m image_search.ingest plan plan/catalogue.db prev plan --engines "$engines" --limit "${{ inputs.limit || '0' }}"
+          rm plan/catalogue.db
+          python - <<'EOF2' >> "$GITHUB_OUTPUT"
+          import json
+          n = json.load(open("plan/plan.json"))["shards"]
+          print("shards=%d" % n)
+          print("matrix=" + json.dumps({"shard": list(range(n)) or [0]}))
+          EOF2
+          echo "$engines" > plan/engines.txt
+          cat plan/plan.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan
+          retention-days: 3
+
+  embed:
+    needs: plan
+    if: ${{ needs.plan.outputs.shards != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt httpx
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: plan
+      - run: gh release download "$TAG" -p "model-*" -D models
+      - name: Fetch the images politely and fingerprint them (nothing is kept but the fingerprints)
+        run: python -m image_search.ingest embed plan ${{ matrix.shard }} models raw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ matrix.shard }}
+          path: raw
+          compression-level: 0
+          retention-days: 3
+
+  merge:
+    needs: [plan, embed]
+    if: ${{ !cancelled() && needs.plan.outputs.shards != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt httpx
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: raw
+          merge-multiple: true
+      - name: Merge into the vectors files
+        run: |
+          mkdir -p prev
+          if [ "${{ inputs.fresh }}" != "yes" ]; then
+            gh release download "$TAG" -p "vectors-*.npz" -p "basis-*.npz" -p "manifest.json" -D prev || true
+          else
+            gh release download "$TAG" -p "manifest.json" -D prev || true
+          fi
+          gunzip -k plan/catalogue.db.gz
+          python -m image_search.ingest merge plan/catalogue.db prev raw out --engines "$(cat plan/engines.txt)"
+          python - <<'EOF2' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          print("```"); print(open("out/merge.json", encoding="utf-8").read())
+          for path in sorted(glob.glob("raw/embed-*.json")):
+              for r in json.load(open(path, encoding="utf-8")):
+                  print(path, json.dumps(r, ensure_ascii=False))
+          print("```")
+          EOF2
+      - name: Publish (the manifest last, so the server never reads a manifest whose files are not there yet)
+        run: |
+          ls -la out
+          for f in out/basis-*.npz out/vectors-*.npz; do [ -e "$f" ] && gh release upload "$TAG" "$f" --clobber; done
+          gh release upload "$TAG" out/manifest.json --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ingest-report
+          path: |
+            out/merge.json
+            out/manifest.json
+            raw/embed-*.json
+            plan/plan.json
+          retention-days: 30
+
+  e2e:
+    needs: [plan, merge]
+    if: ${{ !cancelled() && inputs.e2e == 'yes' && (needs.merge.result == 'success' || needs.merge.result == 'skipped') && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt fastapi "uvicorn[standard]" httpx
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: plan
+      - name: The published data, exactly as the server will pull it
+        run: |
+          gh release download "$TAG" -D data
+          gunzip -k plan/catalogue.db.gz
+          ls -la data
+          grep -m1 "model name" /proc/cpuinfo; nproc; free -m
+      - name: Accuracy from the stored fingerprints
+        run: python -m image_search.e2e accuracy data out-accuracy.json
+      - name: Sixty shopper-like photos (the pilot's set), fetched once
+        run: |
+          git fetch -q --depth 1 origin image-pilot-data
+          git show FETCH_HEAD:image_search/results/results.json > pilot-results.json
+          python -m image_search.e2e photos plan/catalogue.db pilot-results.json photos
+      - name: Memory of the model and the vectors alone (2 CPUs)
+        run: taskset -c 0,1 python -m image_search.e2e memory data photos/*.img | tee out-memory.json
+      - name: The service over HTTP on 2 CPUs, with the real catalogue behind the cards
+        env:
+          IMAGE_SEARCH: "1"
+          IMAGE_SEARCH_DATA: data
+          IMAGE_SEARCH_THREADS: "2"
+          CATALOG_DB: plan/catalogue.db
+        run: |
+          taskset -c 0,1 python -m uvicorn --factory image_search.e2e:make_app --host 127.0.0.1 --port 8765 > server.log 2>&1 &
+          taskset -c 2,3 python -m image_search.e2e http http://127.0.0.1:8765 photos data out-http.json || { tail -50 server.log; exit 1; }
+          tail -5 server.log
+      - name: Publish the numbers to the data branch
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
+          mkdir -p /tmp/data/image_search/service
+          cp out-accuracy.json out-memory.json out-http.json data/manifest.json /tmp/data/image_search/service/
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search service: end-to-end numbers, run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:image-pilot-data

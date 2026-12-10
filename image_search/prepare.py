@@ -68,9 +68,65 @@ def kind_of(types: set[str]) -> str:
     return "other"
 
 
+def other_vertical(db: str, work: str, cap: int, vertical: str) -> int:
+    """A vertical without style codes (electronics): the identity is the manufacturer model code the catalogue reads
+    from the title. A code whose prices differ by more than twice between listings is two products and is dropped,
+    as the index does when it groups models."""
+    from catalog import index
+    con = sqlite3.connect(db)
+    rows = con.execute("SELECT store, store_name, sku, title, price, url, image, brand FROM products WHERE vertical = ? "
+                       "AND image IS NOT NULL AND image != '' AND price > 0 ORDER BY store, sku", (vertical,)).fetchall()
+    con.close()
+    products = []
+    for store, store_name, sku, title, price, url, image, brand in rows:
+        code = index.model_key(title or "")
+        products.append({"i": len(products), "store": store, "store_name": store_name, "sku": sku, "title": title, "price": price,
+                         "url": url, "image": image, "vertical": vertical, "brand": (brand or "").strip().lower() or None, "colours": [],
+                         "gender": [], "types": [], "kind": "other", "identity": f"m:{code}" if code else None,
+                         "rule": "code" if code else "", "name_identity": None, "model": None})
+    prices: dict[str, list] = {}
+    for p in products:
+        if p["identity"]:
+            prices.setdefault(p["identity"], []).append(p["price"])
+    wide = {k for k, v in prices.items() if max(v) > 2 * min(v)}
+    stores_of: dict[str, set] = {}
+    for p in products:
+        if p["identity"] in wide:
+            p["identity"], p["rule"] = None, ""
+        if p["identity"]:
+            stores_of.setdefault(p["identity"], set()).add(p["store"])
+    shared = {k for k, v in stores_of.items() if len(v) > 1}
+    total = len(products)
+    products.sort(key=lambda p: (p["store"], p["identity"] not in shared, p["i"]))
+    per_store: dict[str, int] = {}
+    kept = []
+    for p in products:
+        if per_store.get(p["store"], 0) < cap:
+            per_store[p["store"]] = per_store.get(p["store"], 0) + 1
+            kept.append(p)
+    still: dict[str, set] = {}
+    for p in kept:
+        if p["identity"]:
+            still.setdefault(p["identity"], set()).add(p["store"])
+    for n, p in enumerate(kept):
+        p["i"] = n
+    write_jsonl(os.path.join(work, "products.jsonl"), kept)
+    summary = {"vertical": vertical, "with_image": total, "with_image_used": len(kept), "stores": len(per_store),
+               "with_identity": sum(1 for p in kept if p["identity"]), "codes_dropped_for_price_spread": len(wide),
+               "identities_in_2plus_stores": sum(1 for v in still.values() if len(v) > 1),
+               "products_in_shared_identities": sum(1 for p in kept if p["identity"] and len(still[p["identity"]]) > 1)}
+    with open(os.path.join(work, "prepare.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, ensure_ascii=False, indent=1)
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main(argv: list[str]) -> int:
     db, work = argv[0], argv[1]
     cap = int(argv[argv.index("--max-per-store") + 1]) if "--max-per-store" in argv else 10000
+    vertical = argv[argv.index("--vertical") + 1] if "--vertical" in argv else ""
+    if vertical and vertical not in ("fashion", "sports"):
+        return other_vertical(db, work, cap, vertical)
     con = sqlite3.connect(db)
     columns = {r[1] for r in con.execute("PRAGMA table_info(products)")}
     attrs_col = "attrs" if "attrs" in columns else "''"

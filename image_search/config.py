@@ -1,0 +1,47 @@
+"""Settings of search-by-photo: which model serves which catalogue vertical, where the data files live, the labels.
+
+One "engine" is one vectors file. Fashion and sports share an engine (shoes are sold under both); every other
+vertical of the catalogue is its own engine and appears by itself once its products are fingerprinted.
+"""
+from __future__ import annotations
+
+import os
+
+REPO = "odd83107-bit/nexusai-backend"
+RELEASE_TAG = "image-search-data"
+RELEASE_URL = f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}"
+CATALOGUE_URL = "https://51-17-133-113.sslip.io/data/catalog/catalog.db.gz"
+
+DIM = 128                                   # stored dimensions (the model gives 768; see REPORT.md, compression table)
+ENGINE_OF_VERTICAL = {"fashion": "fashion", "sports": "fashion"}
+# engine -> model key of image_search.common.MODELS. An engine that is not listed uses DEFAULT_MODEL.
+ENGINE_MODEL = {"fashion": "fashion-siglip"}
+DEFAULT_MODEL = "fashion-siglip"
+INGEST_ENGINES = ("fashion",)               # what the scheduled job fingerprints; an engine is added once its model is decided
+MODEL_REVISION = "v1"                      # bump to re-fingerprint everything with a new export of a model
+
+LABEL_HIGH = "התאמה גבוהה"
+LABEL_SIMILAR = "דומה"
+# "התאמה גבוהה" is shown only for these kinds of these engines, from this score up. Everything else is "דומה".
+# The scores are of the stored 128-dimension fingerprints and were read off the end-to-end run (see README.md).
+HIGH = {"fashion": {"kinds": ("shoes",), "score": 0.93}}
+MAX_RESULTS = 4
+EXTRA_IMAGES = 3                            # more images per product, where the store's own JSON lists them
+EXTRA_FOR = {"fashion": ("clothing",)}     # engine -> kinds that get them (measured: clothing 66.7% -> 88.2%)
+
+
+def engine_of(vertical: str) -> str:
+    vertical = (vertical or "").strip().lower()
+    return ENGINE_OF_VERTICAL.get(vertical, vertical)
+
+
+def model_of(engine: str) -> str:
+    return ENGINE_MODEL.get(engine, DEFAULT_MODEL)
+
+
+def model_version(key: str) -> str:
+    return f"{key}-{MODEL_REVISION}"
+
+
+def env(name: str, default: str = "") -> str:
+    return os.environ.get(name, default).strip()

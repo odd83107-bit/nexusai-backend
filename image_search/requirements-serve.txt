@@ -1,0 +1,5 @@
+# What the web server needs for search-by-photo, besides what it already has (fastapi, httpx). CPU only, no torch.
+# These are the versions the end-to-end run used on Python 3.12 (the backend's Docker image).
+onnxruntime==1.32.0
+numpy==2.5.5
+pillow==13.0.0

@@ -428,6 +428,15 @@ def run(work: str, out_dir: str, stage: str) -> None:
     with open(os.path.join(out_dir, "best_two.json"), "w") as fh:
         json.dump(order[:2], fh)
 
+    res, _ = kept[order[0]]                                # thirty random ground-truth pairs, for a check by eye
+    picks = list(range(len(queries)))
+    random.Random(7).shuffle(picks)
+    results["pairs_sample"] = [
+        {"rank": int(res["rank"][n]), "score": round(float(res["rel_score"][n]), 3),
+         "a": {k: products[int(queries[n])][k] for k in ("store", "title", "price", "url", "image", "identity")},
+         "b": {k: products[int(res["rel_item"][n])][k] for k in ("store", "title", "price", "url", "image", "identity")}}
+        for n in picks[:30]]
+
     if stage == "full":
         full_stage(work, out_dir, f, products, matrices, have_all, queries, results, kept)
 
