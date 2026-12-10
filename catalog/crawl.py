@@ -105,7 +105,7 @@ async def main(vertical: str, only: list[str]) -> int:
     running: set[str] = set()
 
     async def limited(module) -> tuple[str, int, str]:
-        async with (konimbo_gate if isinstance(module, konimbo.KonimboStore) else gate):
+        async with (konimbo_gate if isinstance(getattr(module, "inner", module), konimbo.KonimboStore) else gate):
             if SKIP_FILE and module.KEY in _read_keys(SKIP_FILE):
                 print(f"[crawl] {module.KEY}: skipped, being crawled separately right now", flush=True)
                 return module.KEY, 0, "skipped"

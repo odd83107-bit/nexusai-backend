@@ -64,6 +64,12 @@ def merge(source: str) -> int:
         rows = [r for r in rows if not _MONTHLY.search(r["title"] or "")]
         # a price of ₪1 or less, or the dummy ₪99,999, is a placeholder a store puts on an unpriced row, never a real price
         rows = [r for r in rows if r["price"] is None or (1.0 < float(r["price"]) and round(float(r["price"])) != 99999)]
+        # a repair or installation service ("החלפת סוללה …") and a row whose title is a shop slogan ("משלוח מהיר") are not products
+        try:
+            from .stores.extras import not_a_product
+            rows = [r for r in rows if not not_a_product(r["title"] or "")]
+        except Exception as exc:                      # the rule is a filter, never a reason to stop a merge
+            print(f"[merge] not_a_product skipped: {exc}", flush=True)
         if len(rows) < full:
             print(f"[merge] {store}: dropped {full - len(rows)} monthly-payment rows", flush=True)
         if age_hours > MAX_AGE_HOURS or full < previous * MIN_SHARE_OF_PREVIOUS:
