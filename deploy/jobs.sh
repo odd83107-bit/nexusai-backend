@@ -23,6 +23,7 @@ IL_DB=/home/ec2-user/il_catalog.db
 IL_URL=http://127.0.0.1:8000/catalog/il.db
 LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
+MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
 
 log() { echo "$(date -u +%FT%TZ) [$JOB] $*" >> "$LOG"; }
 free_mb() { df -m --output=avail / | tail -1 | tr -d ' '; }
@@ -100,6 +101,13 @@ status() {
     echo; echo "== jobs log"; tail -40 "$LOG" 2>/dev/null
     echo; echo "== deploy log"; grep -E '^20[0-9-]+T' /var/log/nexus-deploy.log 2>/dev/null | tail -15
     echo; echo "== crawl log (start and end lines)"; grep -aiE 'start|finish|done|total|elapsed|crawl took' /home/ec2-user/il_crawl.log 2>/dev/null | tail -12
+    echo; echo "== stores not saved in the last crawl rounds"; grep -a 'KEPT OLD\|partial' /home/ec2-user/il_crawl.log 2>/dev/null | tail -25 | cut -c1-200
+    echo; echo "== newest row per store, oldest first (served catalogue)"
+    python3 - "$WORK/catalog.db" <<'PY' 2>&1 | head -12
+import sqlite3, sys, time
+for s, n, m in sqlite3.connect(sys.argv[1]).execute("SELECT store, COUNT(*), MAX(updated_at) FROM products GROUP BY store ORDER BY MAX(updated_at) LIMIT 12"):
+    print("%-22s %7d rows  newest %5.1fh old" % (s, n, (time.time() - m) / 3600))
+PY
     echo; echo "== crawl log (tail)"; tail -8 /home/ec2-user/il_crawl.log 2>/dev/null | cut -c1-200
   } > "$PUB/status/status.txt.tmp" 2>&1
   mv "$PUB/status/status.txt.tmp" "$PUB/status/status.txt"
@@ -142,6 +150,21 @@ merge() {
     log "MERGE FAILED, catalogue left as it was: $(tail -3 "$WORK/merge.out" | tr '\n' ' ' | cut -c1-300)"
     rm -f "$WORK/next.db" "$WORK/il.db"; return 1
   fi
+  # merge.py keeps a store's old rows when its crawl fails or comes back small: right for one round,
+  # wrong for a day. A store that has not been refreshed for MAX_ROW_AGE_HOURS leaves the catalogue
+  # (the shopper then reports it as a store that lost its products).
+  python3 - "$WORK/next.db" "$MAX_ROW_AGE_HOURS" > "$WORK/stale.out" 2>&1 <<'PY'
+import sqlite3, sys, time
+con = sqlite3.connect(sys.argv[1]); limit = time.time() - float(sys.argv[2]) * 3600
+stale = con.execute("SELECT store, COUNT(*), MAX(updated_at) FROM products GROUP BY store HAVING MAX(updated_at) < ?", (limit,)).fetchall()
+with con:
+    for store, n, newest in stale:
+        con.execute("DELETE FROM products WHERE store = ?", (store,))
+        print("%s %d rows, newest %.0fh old" % (store, n, (time.time() - newest) / 3600))
+con.execute("VACUUM") if stale else None
+PY
+  [ -s "$WORK/stale.out" ] && log "DROPPED STALE STORES (no fresh rows for ${MAX_ROW_AGE_HOURS}h): $(tr '
+' ';' < "$WORK/stale.out")"
   after=$(count "$WORK/next.db")
   if [ "$after" -lt $(( before * 6 / 10 )) ]; then
     log "REJECTED: merged catalogue has $after products, the current one $before"
