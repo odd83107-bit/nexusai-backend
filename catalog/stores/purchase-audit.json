@@ -3007,5 +3007,31 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים ל-API, כפתור הוספה לסל; בדפי האתר/התקנון: תשלום בכרטיס אשראי באתר, בלי 'הזמנה טלפונית' או מקדמה.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "tzomet",
+    "name": "צומת ספרים",
+    "url": "https://www.booknet.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "books",
+    "evidence": "5/5 מחירים זהים לדף ('מחיר באתר'), 'הוסף לסל'; ISBN ב-attrs.barcode.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "steimatzky",
+    "name": "סטימצקי",
+    "url": "https://www.steimatzky.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "books",
+    "evidence": "5/5 מחירים זהים לדף ('מחיר מוצר' של הספר המודפס), 'הוספה לסל'; מחיר המועדון הנמוך יותר אינו נלקח.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]

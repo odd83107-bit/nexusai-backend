@@ -1,0 +1,137 @@
+[
+  {
+    "platform": "shopify",
+    "key": "gefen",
+    "name": "הוצאת גפן",
+    "site": "https://www.gefenpublishing.com",
+    "what_it_sells": "ספרי יהדות וישראל, עברית ואנגלית",
+    "vertical": "books",
+    "why": "המחירים בדולר (USD), לא בשקלים"
+  },
+  {
+    "platform": "shopify",
+    "key": "koren",
+    "name": "הוצאת קורן",
+    "site": "https://korenpub.com",
+    "what_it_sells": "תלמוד, סידורים, ספרי יהדות",
+    "vertical": "books",
+    "why": "המחירים בדולר (USD), לא בשקלים"
+  },
+  {
+    "platform": "shopify",
+    "key": "israelbookshop",
+    "name": "Israel Bookshop Publications",
+    "site": "https://israelbookshoppublications.com",
+    "what_it_sells": "ספרי יהדות באנגלית",
+    "vertical": "books",
+    "why": "הוצאה אמריקאית (לייקווד), מחירים בדולר"
+  },
+  {
+    "platform": "shopify",
+    "key": "menucha",
+    "name": "Menucha Publishers",
+    "site": "https://menuchapublishers.com",
+    "what_it_sells": "ספרי יהדות באנגלית",
+    "vertical": "books",
+    "why": "הוצאה אמריקאית, מחירים בדולר"
+  },
+  {
+    "platform": "other",
+    "key": "indiebook",
+    "name": "אינדיבוק",
+    "site": "https://indiebook.co.il",
+    "what_it_sells": "ספרים דיגיטליים להורדה",
+    "vertical": "books",
+    "why": "ספרים אלקטרוניים כקבצים - מחוץ לתחום"
+  },
+  {
+    "platform": "other",
+    "key": "evrit",
+    "name": "עברית",
+    "site": "https://www.e-vrit.co.il",
+    "what_it_sells": "ספרים דיגיטליים",
+    "vertical": "books",
+    "why": "בעיקר ספרים אלקטרוניים - מחוץ לתחום"
+  },
+  {
+    "platform": "other",
+    "key": "penn",
+    "name": "פן הוצאה לאור",
+    "site": "https://penn.co.il",
+    "what_it_sells": "ספרות",
+    "vertical": "books",
+    "why": "דף המוצר מפנה לחנות 'עברית' (ספרים דיגיטליים)"
+  },
+  {
+    "platform": "other",
+    "key": "magnes",
+    "name": "הוצאת מאגנס",
+    "site": "https://www.magnespress.co.il",
+    "what_it_sells": "ספרי מחקר",
+    "vertical": "books",
+    "why": "כפתור קנייה לא נמצא בדף המוצר שנקרא; מחירי 'החל מ'"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mikra",
+    "name": "מקרא הוצאה לאור",
+    "site": "https://mikrabooks.co.il",
+    "what_it_sells": "ספרי קודש בהזמנה",
+    "vertical": "books",
+    "why": "'הצעת מחיר', 2 מוצרים - שירות הוצאה לאור"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nivbook",
+    "name": "ספרי ניב",
+    "site": "https://nivbook.co.il",
+    "what_it_sells": "שירותי הוצאה לאור",
+    "vertical": "books",
+    "why": "שירות הוצאה לאור לכותבים, לא חנות"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "geva",
+    "name": "יואל גבע",
+    "site": "https://geva.co.il",
+    "what_it_sells": "ספרי לימוד דיגיטליים וקורסים",
+    "vertical": "books",
+    "why": "דיגיטלי וקורסים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tenbooks",
+    "name": "10 ספרים",
+    "site": "https://tenbooks.co.il",
+    "what_it_sells": "קורסים לכותבים",
+    "vertical": "books",
+    "why": "לא ספרים"
+  },
+  {
+    "platform": "other",
+    "key": "simania",
+    "name": "סימניה",
+    "site": "https://simania.co.il",
+    "what_it_sells": "קהילת קוראים",
+    "vertical": "books",
+    "why": "אין מכירה"
+  },
+  {
+    "platform": "other",
+    "key": "kotar",
+    "name": "כותר",
+    "site": "https://kotar.co.il",
+    "what_it_sells": "ספרייה דיגיטלית",
+    "vertical": "books",
+    "why": "מנוי דיגיטלי"
+  },
+  {
+    "platform": "other",
+    "key": "poratbooks",
+    "name": "פורת ספרים",
+    "site": "https://www.poratbooks.co.il",
+    "what_it_sells": "ספרים חדשים ויד שנייה",
+    "vertical": "books",
+    "why": "דפי המוצר לא נמצאו (קישור החנות מוביל לפייסבוק)"
+  }
+]

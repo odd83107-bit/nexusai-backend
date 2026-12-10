@@ -1,0 +1,439 @@
+[
+  {
+    "platform": "ucp",
+    "key": "sipurpashut",
+    "name": "סיפור פשוט",
+    "endpoint": "https://sipur-pashut.myshopify.com/api/ucp/mcp",
+    "site": "https://www.sipurpashut.com",
+    "products": 8884,
+    "priced_share": null,
+    "what_it_sells": "חנות ספרים עצמאית: ספרות, עיון, ילדים, אנגלית",
+    "sample_titles": [
+      "זהב",
+      "פילוסופים נגד אלוהים Ⅱ",
+      "שעות הערב"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://www.sipurpashut.com/products/זהב",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ברקוד בווריאנט (Shopify barcode)"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ybz",
+    "name": "יד יצחק בן־צבי",
+    "site": "https://ybz.org.il",
+    "products": 8777,
+    "priced_share": 0.66,
+    "what_it_sells": "ספרי מחקר ותולדות ארץ ישראל (לצד כרטיסים לסיורים ומופעים)",
+    "sample_titles": [
+      "מופע בסדרת מקאם ירושלמי: 'קול פנימי מאיסטנבול'",
+      "הקסם של חג המולד – סיור בעיר העתיקה בירושלים",
+      "סיור – סודות עיר המלך: חידושי מחקר בעיר דוד"
+    ],
+    "notes": "חלק מהפריטים הם סיורים ואירועים - לסנן לפי קטגוריה; 66% עם מחיר",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://ybz.org.il/product/inner-voice-from-istanbul/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nextstory",
+    "name": "הסיפור הבא",
+    "site": "https://nextstory.co.il",
+    "products": 7166,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרי ילדים, נוער ומבוגרים, משחקים",
+    "sample_titles": [
+      "כשנראה אותך שוב – רייצל גולדברג פולין",
+      "עברי, אהובי – מרים דיקשטיין",
+      "גן הלבנדר – לוסינדה ריילי"
+    ],
+    "notes": "חנות ספרים וצעצועים; משלוח חינם מעל 245 ₪ לפי תוצאת חיפוש",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://nextstory.co.il/product/%d7%9b%d7%a9%d7%a0%d7%a8%d7%90%d7%94-%d7%90%d7%95%d7%aa%d7%9a-%d7%a9%d7%95%d7%91-%d7%a8%d7%99%d7%99%d7%a6%d7%9c-%d7%92%d7%95%d7%9c%d7%93%d7%91%d7%a8%d7%92-%d7%a4%d7%95%d7%9c%d7%99%d7%9f/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא בדף שנקרא (SKU בלבד)"
+  },
+  {
+    "platform": "ucp",
+    "key": "ybook",
+    "name": "ידיעות ספרים",
+    "endpoint": "https://ybook-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://ybook.co.il",
+    "products": 4479,
+    "priced_share": null,
+    "what_it_sells": "ספרות, עיון, ילדים ונוער של ההוצאה",
+    "sample_titles": [
+      "אני בוחר",
+      "קיי פופ: אקדמיית ספיריט",
+      "אבא שבלב"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://ybook.co.il/products/3622888",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ISBN בדף המוצר (וברקוד בווריאנט ב-Shopify)"
+  },
+  {
+    "platform": "ucp",
+    "key": "yadvashem",
+    "name": "יד ושם - החנות",
+    "endpoint": "https://gyqdgw-mk.myshopify.com/api/ucp/mcp",
+    "site": "https://store.yadvashem.org",
+    "products": 3740,
+    "priced_share": null,
+    "what_it_sells": "ספרי היסטוריה ושואה, עברית ואנגלית",
+    "sample_titles": [
+      "Do You Not Hear My Weeping? - The Jewish Family in the USSR during the Holocaust",
+      "An Ongoing Account - The Evolution of Holocaust Compensation and Restitution",
+      "Forbidden Love - Courage in the Time of Racial Madness"
+    ],
+    "notes": "מחירים בשקלים",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://store.yadvashem.org/products/do-you-not-hear-my-weeping",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ISBN בדף המוצר ובברקוד"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "resling",
+    "name": "רסלינג",
+    "site": "https://resling.co.il",
+    "products": 1282,
+    "priced_share": 1.0,
+    "what_it_sells": "עיון, פילוסופיה, מדעי החברה, ספרות",
+    "sample_titles": [
+      "בית רוטשילד ומדינת ישראל",
+      "על הסובייקטיביות בשפה",
+      "קיצור תולדות המדינה"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://resling.co.il/product/%d7%91%d7%99%d7%aa-%d7%a8%d7%95%d7%98%d7%a9%d7%99%d7%9c%d7%93-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%aa-%d7%99%d7%a9%d7%a8%d7%90%d7%9c/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bookland",
+    "name": "בוקלנד",
+    "site": "https://bookland.co.il",
+    "products": 1125,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרי ילדים ומשחקים",
+    "sample_titles": [
+      "ערכת הרכבה וקישוט עששית",
+      "ארבע לביבות",
+      "תבנית וחרוזי גיהוץ hama"
+    ],
+    "notes": "חלק מהקטלוג משחקים וערכות יצירה",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://bookland.co.il/shop/%d7%9e%d7%a9%d7%97%d7%a7%d7%99%d7%9d-%d7%95%d7%99%d7%a6%d7%99%d7%a8%d7%95%d7%aa/%d7%99%d7%a6%d7%99%d7%a8%d7%95%d7%aa/%d7%a2%d7%a8%d7%9b%d7%aa-%d7%94%d7%a8%d7%9b%d7%91%d7%94-%d7%95%d7%a7%d7%99%d7%a9%d7%95%d7%98-%d7%a2%d7%a9%d7%a9%d7%99%d7%aa/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tchelet",
+    "name": "תכלת הוצאה לאור",
+    "site": "https://tchelet-books.co.il",
+    "products": 623,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרות, עיון וילדים",
+    "sample_titles": [
+      "היה היו",
+      "סיפור אהבה בניו יורק",
+      "דרדלה לחיבורים 3 מאור מליקסון"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://tchelet-books.co.il/product/%d7%94%d7%99%d7%94-%d7%94%d7%99%d7%95/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ISBN בדף המוצר"
+  },
+  {
+    "platform": "ucp",
+    "key": "babel",
+    "name": "בבל",
+    "endpoint": "https://babel-press.myshopify.com/api/ucp/mcp",
+    "site": "https://www.babel.co.il",
+    "products": 431,
+    "priced_share": null,
+    "what_it_sells": "ספרות, עיון, ילדים",
+    "sample_titles": [
+      "להאמין בחיות הפרא",
+      "זאב זאב",
+      "על מים והרוח: טקסים, קסמים וחניכה בחייו של שמאן אפריקאי"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://www.babel.co.il/products/4620599",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ISBN בדף המוצר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sifrut",
+    "name": "ספרות עכשיו",
+    "site": "https://sifrut.co.il",
+    "products": 267,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרות ועיון",
+    "sample_titles": [
+      "ארץ העברים: סיפורת כנענית, 1953-1948",
+      "איכרים כבני מלכים: הרעיון הלאומי היהודי בראי המעמד",
+      "שורש נשמתו: שפינוזה בעיני הרב קוק"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://sifrut.co.il/product/%d7%90%d7%a8%d7%a5-%d7%94%d7%a2%d7%91%d7%a8%d7%99%d7%9d-%d7%a1%d7%99%d7%a4%d7%95%d7%a8%d7%aa-%d7%9b%d7%a0%d7%a2%d7%a0%d7%99%d7%aa-1953-1948/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "onebook",
+    "name": "אחד הוצאה לאור",
+    "site": "https://1book.co.il",
+    "products": 234,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרי יהדות, ילדים והורות",
+    "sample_titles": [
+      "Fall and Get Up Again – Reflections from a Mother's Journey",
+      "חצי שעה ביום – שתשנה את הבית שלכם – הרב ישעיהו ובר",
+      "עם כלביא יקום ח\"ב"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://1book.co.il/product/fall-and-get-up-again-reflections-from-a-mothers-journey/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yadtabenkin",
+    "name": "יד טבנקין",
+    "site": "https://yadtabenkin.org.il",
+    "products": 127,
+    "priced_share": 0.94,
+    "what_it_sells": "ספרי עיון על הקיבוץ וההתיישבות",
+    "sample_titles": [
+      "קשר עמוק חי בתוכנו – שיחות בקהילת אורים לאחר 7.10",
+      "לילה אחד קהילה אחת – לזכרם של גיא עידן ועידו בן צבי | הסיפור של קיבוץ שמרת",
+      "התנועה – קיבוץ באמנות הישראלית"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://yadtabenkin.org.il/product/%d7%a7%d7%a9%d7%a8-%d7%a2%d7%9e%d7%95%d7%a7-%d7%97%d7%99-%d7%91%d7%aa%d7%95%d7%9b%d7%a0%d7%95-%d7%a9%d7%99%d7%97%d7%95%d7%aa-%d7%91%d7%a7%d7%94%d7%99%d7%9c%d7%aa-%d7%90%d7%95%d7%a8%d7%99%d7%9d/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "selasfarim",
+    "name": "סלע ספרים",
+    "site": "https://sela-sfarim.co.il",
+    "products": 108,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרות מתורגמת, מתח",
+    "sample_titles": [
+      "אדם ישר / מייקל קוריטה",
+      "השוער / כריס פאבונה",
+      "עמוק ככל שתגיע / טובה אלסטרדאל"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://sela-sfarim.co.il/product/%d7%90%d7%93%d7%9d-%d7%99%d7%a9%d7%a8-%d7%9e%d7%99%d7%99%d7%a7%d7%9c-%d7%a7%d7%95%d7%a8%d7%99%d7%98%d7%94/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "ISBN בדף המוצר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shalempress",
+    "name": "הוצאת שלם",
+    "site": "https://shalempress.co.il",
+    "products": 83,
+    "priced_share": 1.0,
+    "what_it_sells": "הגות, פילוסופיה פוליטית",
+    "sample_titles": [
+      "שישה אויבים של חירות",
+      "המסכת השנייה על הממשל",
+      "דיאלוג"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://shalempress.co.il/shop/leviathan/%d7%a9%d7%99%d7%a9%d7%94-%d7%90%d7%95%d7%99%d7%91%d7%99%d7%9d-%d7%a9%d7%9c-%d7%97%d7%99%d7%a8%d7%95%d7%aa/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "alefbooks",
+    "name": "אלף הוצאה לאור",
+    "site": "https://alefbooks.co.il",
+    "products": 55,
+    "priced_share": 0.98,
+    "what_it_sells": "שירה, פרוזה, ביוגרפיה",
+    "sample_titles": [
+      "על פניו כתבתי שיר",
+      "הכיור רחוק",
+      "בחזרה למסלול"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://alefbooks.co.il/product/apparently-i-wrote-a-song/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "albatross",
+    "name": "אלבטרוס",
+    "site": "https://albatross.co.il",
+    "products": 43,
+    "priced_share": 0.42,
+    "what_it_sells": "ספרי צילום וטיולים בארץ",
+    "sample_titles": [
+      "ירושלים של מעלה / Heavenly Jerusalem",
+      "מבט לנגב – קריית ההדרכה בנגב ע\"ש האלוף אריאל שרון",
+      "קבוצת ד.א.ל (30 שנות הנדסה)"
+    ],
+    "notes": "רק 42% עם מחיר",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://albatross.co.il/product/%d7%99%d7%a8%d7%95%d7%a9%d7%9c%d7%99%d7%9d-%d7%a9%d7%9c-%d7%9e%d7%a2%d7%9c%d7%94-heavenly-jerusalem-book/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "EAN/ISBN בדף המוצר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mendele",
+    "name": "מנדלי מוכר ספרים",
+    "site": "https://www.mendele.co.il",
+    "products": 13,
+    "priced_share": 1.0,
+    "what_it_sells": "ספרות ועיון (קטלוג קטן)",
+    "sample_titles": [
+      "להמציא מחדש",
+      "כחצים ביד גיבור",
+      "תרחיש יום הדין של קארל"
+    ],
+    "notes": "",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://www.mendele.co.il/product/lehamazie_mehadash/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salonet",
+    "name": "סלונט",
+    "site": "https://salonetph.co.il",
+    "products": 9,
+    "priced_share": 1.0,
+    "what_it_sells": "שירה",
+    "sample_titles": [
+      "מיץ רימונים",
+      "דָּנִי-אֵל מַלְאָכִי",
+      "המים שאתה"
+    ],
+    "notes": "9 מוצרים",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://salonetph.co.il/product/%d7%9e%d7%99%d7%a5-%d7%a8%d7%99%d7%9e%d7%95%d7%a0%d7%99%d7%9d/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sifreiorhachaim",
+    "name": "ספרי אור החיים",
+    "site": "https://www.sifreiorhachaim.co.il",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "ספרי קודש ויהדות, ספרי ילדים",
+    "sample_titles": [],
+    "notes": "מספר המוצרים לא דווח בממשק",
+    "vertical": "books",
+    "evidence": {
+      "product_page": "https://www.sifreiorhachaim.co.il/product-category/%d7%97%d7%93%d7%a9%d7%99%d7%9d/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "home_phrases": []
+    },
+    "isbn": "לא נמצא"
+  }
+]
