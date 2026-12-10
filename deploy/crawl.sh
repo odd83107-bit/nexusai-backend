@@ -27,5 +27,6 @@ rm -rf nexus.new && mkdir nexus.new \
 
 echo "[round] start $(date -u +%FT%TZ) parallel=$P" >> "$LOG"
 cd "$H/nexus" && CATALOG_DB=$H/il_catalog.db CRAWL_STORE_MINUTES=180 CRAWL_PARALLEL=$P CRAWL_TIMES=$H/il_crawl_times.json \
+  CRAWL_RUNNING_FILE=$H/il_crawl_running CRAWL_SKIP_FILE=/var/lib/nexus/fresh_running \
   PYTHONIOENCODING=utf-8 python3 -m catalog.crawl all >> "$LOG" 2>&1
 echo "[round] end $(date -u +%FT%TZ) parallel=$P code=$?" >> "$LOG"

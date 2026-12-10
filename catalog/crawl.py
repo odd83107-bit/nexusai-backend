@@ -26,6 +26,24 @@ PARALLEL_STORES = int(os.environ.get("CRAWL_PARALLEL", "8"))
 # Seconds each store took last time (JSON {key: seconds}). The longest stores start first, so a round is not
 # left waiting on one long store that happened to start last; a store never seen before counts as long.
 TIMES_FILE = os.environ.get("CRAWL_TIMES", "")
+# Two crawls of the same store never run at once (politeness): a crawl lists the stores it is crawling right now
+# in CRAWL_RUNNING_FILE and skips any store listed in CRAWL_SKIP_FILE (the other crawl's running file).
+RUNNING_FILE = os.environ.get("CRAWL_RUNNING_FILE", "")
+SKIP_FILE = os.environ.get("CRAWL_SKIP_FILE", "")
+
+
+def _read_keys(path: str) -> set[str]:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {line.strip() for line in fh if line.strip()}
+    except OSError:
+        return set()
+
+
+def _write_keys(path: str, keys: set[str]) -> None:
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        fh.write("".join(k + "\n" for k in sorted(keys)))
+    os.replace(path + ".tmp", path)
 MIN_SHARE_OF_PREVIOUS = 0.6      # a crawl that finds under 60% of last time's products is treated as broken
 
 
@@ -72,11 +90,23 @@ async def main(vertical: str, only: list[str]) -> int:
     unknown = max(times.values(), default=0) + 1
     modules.sort(key=lambda m: -times.get(m.KEY, unknown))
     gate = asyncio.Semaphore(PARALLEL_STORES)
+    running: set[str] = set()
 
     async def limited(module) -> tuple[str, int, str]:
         async with gate:
+            if SKIP_FILE and module.KEY in _read_keys(SKIP_FILE):
+                print(f"[crawl] {module.KEY}: skipped, being crawled separately right now", flush=True)
+                return module.KEY, 0, "skipped"
+            running.add(module.KEY)
+            if RUNNING_FILE:
+                _write_keys(RUNNING_FILE, running)
             started = time.time()
-            result = await crawl_store(module)
+            try:
+                result = await crawl_store(module)
+            finally:
+                running.discard(module.KEY)
+                if RUNNING_FILE:
+                    _write_keys(RUNNING_FILE, running)
             times[module.KEY] = round(time.time() - started)
             if TIMES_FILE:
                 with open(TIMES_FILE + ".tmp", "w", encoding="utf-8") as fh:

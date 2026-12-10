@@ -84,6 +84,28 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 EOF
+  cat > /etc/systemd/system/nexus-fresh.service <<EOF
+[Unit]
+Description=Crawl newly registered or changed stores at once
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=$self fresh
+TimeoutStartSec=4h
+Nice=10
+EOF
+  cat > /etc/systemd/system/nexus-fresh.timer <<'EOF'
+[Unit]
+Description=Look for new stores every 10 minutes
+
+[Timer]
+OnBootSec=6min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target
+EOF
   cat > /etc/systemd/system/nexus-sample.service <<EOF
 [Unit]
 Description=Sample memory, load and backend speed; tune the crawl after each round
@@ -125,7 +147,7 @@ EOF
     rm -f /opt/nexus/crawl.sh.new
   fi
   systemctl daemon-reload
-  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer >/dev/null 2>&1
+  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer >/dev/null 2>&1
   log "timers installed"
 }
 
@@ -206,6 +228,7 @@ status() {
     echo "crawl parallel next round: $(cat "$STATE/crawl.parallel" 2>/dev/null); crawl unit: $(systemctl show ilcrawl.service -p ExecStart --value 2>/dev/null | grep -o 'path=[^ ;]*' | head -1)"
     echo "crawl timer: $(systemctl cat ilcrawl.timer 2>/dev/null | grep -E '^On|^Persistent' | tr '
 ' ' ')"
+    echo "new stores being crawled on their own now: $(tr '\n' ' ' < "$STATE/fresh_running" 2>/dev/null)"
     echo; echo "== crawl rounds"; tail -8 "$PUB/status/rounds.log" 2>/dev/null
     echo; echo "== jobs log"; tail -40 "$LOG" 2>/dev/null
     echo; echo "== deploy log"; grep -E '^20[0-9-]+T' /var/log/nexus-deploy.log 2>/dev/null | tail -15
@@ -222,42 +245,17 @@ PY
   mv "$PUB/status/status.txt.tmp" "$PUB/status/status.txt"
 }
 
-merge() {
-  exec 8>/run/nexus-merge.lock
-  flock -n 8 || exit 0
-  mkdir -p "$WORK" "$PUB/catalog"
-  local image key before after il_count started
-  image=$(live_image) || { log "no live backend image yet"; return 1; }
-  # Work only when the crawl wrote something new or the code (the list of active stores) changed.
-  key="$(stat -c %Y "$IL_DB" 2>/dev/null) $image"
-  if [ "$key" = "$(cat "$STATE/merge.key" 2>/dev/null)" ] && [ -s "$PUB/catalog/catalog.db.gz" ]; then
-    return 0
-  fi
-  if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "only $(free_mb) MB free on disk, not merging"; return 1; fi
-  started=$(date +%s)
-
-  # First run: start from the catalogue the backend serves today, so no store loses its rows.
-  if [ ! -s "$WORK/catalog.db" ]; then
-    if curl -fsSL -m 300 "https://raw.githubusercontent.com/$REPO/catalogue-data/catalog/catalog.db.gz" | gunzip > "$WORK/catalog.db.tmp" \
-       && [ "$(count "$WORK/catalog.db.tmp")" -gt 0 ]; then
-      mv "$WORK/catalog.db.tmp" "$WORK/catalog.db"
-      log "started from the published catalogue: $(count "$WORK/catalog.db") products"
-    else
-      rm -f "$WORK/catalog.db.tmp"; log "could not fetch the published catalogue to start from"; return 1
-    fi
-  fi
-
-  # The same copy of the crawl database GitHub used to download, taken through the scraper service.
-  if ! curl -fsS -m 300 -o "$WORK/il.db" "$IL_URL"; then rm -f "$WORK/il.db"; log "could not read the crawl database"; return 1; fi
-  il_count=$(count "$WORK/il.db")
-  if [ "$il_count" -eq 0 ]; then rm -f "$WORK/il.db"; log "crawl database is empty or unreadable, nothing merged"; return 1; fi
-
+# apply_merge <crawl db file in $WORK> <label>: merge it into the catalogue with catalog.merge (run in the live
+# image), drop stores that have had no fresh rows for a day, refuse a result that lost 40%, publish atomically.
+# The caller holds the merge lock and has set $image.
+apply_merge() {
+  local before after started=$(date +%s)
   before=$(count "$WORK/catalog.db")
   cp "$WORK/catalog.db" "$WORK/next.db"
   if ! docker run --rm --network none --memory 500m --memory-swap 500m -v "$WORK":/data -e CATALOG_DB=/data/next.db \
-        "$image" python -m catalog.merge /data/il.db > "$WORK/merge.out" 2>&1; then
+        "$image" python -m catalog.merge /data/$1 > "$WORK/merge.out" 2>&1; then
     log "MERGE FAILED, catalogue left as it was: $(tail -3 "$WORK/merge.out" | tr '\n' ' ' | cut -c1-300)"
-    rm -f "$WORK/next.db" "$WORK/il.db"; return 1
+    rm -f "$WORK/next.db" "$WORK/$1"; return 1
   fi
   # merge.py keeps a store's old rows when its crawl fails or comes back small: right for one round,
   # wrong for a day. A store that has not been refreshed for MAX_ROW_AGE_HOURS leaves the catalogue
@@ -277,21 +275,190 @@ PY
   after=$(count "$WORK/next.db")
   if [ "$after" -lt $(( before * 6 / 10 )) ]; then
     log "REJECTED: merged catalogue has $after products, the current one $before"
-    rm -f "$WORK/next.db" "$WORK/il.db"; return 1
+    rm -f "$WORK/next.db" "$WORK/$1"; return 1
   fi
-  gzip -6 -c "$WORK/next.db" > "$PUB/catalog/catalog.db.gz.tmp" || { log "gzip failed"; rm -f "$PUB/catalog/catalog.db.gz.tmp" "$WORK/next.db" "$WORK/il.db"; return 1; }
+  gzip -6 -c "$WORK/next.db" > "$PUB/catalog/catalog.db.gz.tmp" || { log "gzip failed"; rm -f "$PUB/catalog/catalog.db.gz.tmp" "$WORK/next.db" "$WORK/$1"; return 1; }
   mv "$WORK/next.db" "$WORK/catalog.db"
   mv "$PUB/catalog/catalog.db.gz.tmp" "$PUB/catalog/catalog.db.gz"
-  rm -f "$WORK/il.db"
-  echo "$key" > "$STATE/merge.key"
+  rm -f "$WORK/$1"
   echo "$(date -u +%FT%TZ) $after products" > "$STATE/merge.done"
-  log "merged: $before -> $after products (crawl db $il_count), $(grep -c 'KEPT OLD' "$WORK/merge.out") stores kept old, $(grep -c 'REMOVED' "$WORK/merge.out") removed, $(( $(date +%s) - started ))s, $(free_mb) MB free"
+  log "merged: $before -> $after products ($2), $(grep -c 'KEPT OLD' "$WORK/merge.out") stores kept old, $(grep -c 'REMOVED' "$WORK/merge.out") removed, $(( $(date +%s) - started ))s, $(free_mb) MB free"
+}
+
+merge() {
+  exec 8>/run/nexus-merge.lock
+  flock -n 8 || exit 0
+  mkdir -p "$WORK" "$PUB/catalog"
+  local image key il_count
+  image=$(live_image) || { log "no live backend image yet"; return 1; }
+  # Work only when the crawl wrote something new or the code (the list of active stores) changed.
+  key="$(stat -c %Y "$IL_DB" 2>/dev/null) $image"
+  if [ "$key" = "$(cat "$STATE/merge.key" 2>/dev/null)" ] && [ -s "$PUB/catalog/catalog.db.gz" ]; then
+    return 0
+  fi
+  if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "only $(free_mb) MB free on disk, not merging"; return 1; fi
+
+  # First run: start from the catalogue the backend serves today, so no store loses its rows.
+  if [ ! -s "$WORK/catalog.db" ]; then
+    if curl -fsSL -m 300 "https://raw.githubusercontent.com/$REPO/catalogue-data/catalog/catalog.db.gz" | gunzip > "$WORK/catalog.db.tmp" \
+       && [ "$(count "$WORK/catalog.db.tmp")" -gt 0 ]; then
+      mv "$WORK/catalog.db.tmp" "$WORK/catalog.db"
+      log "started from the published catalogue: $(count "$WORK/catalog.db") products"
+    else
+      rm -f "$WORK/catalog.db.tmp"; log "could not fetch the published catalogue to start from"; return 1
+    fi
+  fi
+
+  # The same copy of the crawl database GitHub used to download, taken through the scraper service.
+  if ! curl -fsS -m 300 -o "$WORK/il.db" "$IL_URL"; then rm -f "$WORK/il.db"; log "could not read the crawl database"; return 1; fi
+  il_count=$(count "$WORK/il.db")
+  if [ "$il_count" -eq 0 ]; then rm -f "$WORK/il.db"; log "crawl database is empty or unreadable, nothing merged"; return 1; fi
+
+  apply_merge il.db "crawl db $il_count" || return 1
+  echo "$key" > "$STATE/merge.key"
 
   # From the first published file on, the backend reads the catalogue from this server (update.sh restarts it).
   if ! grep -q '^CATALOG_DATA_URL=' "$ENV_FILE"; then
     echo "CATALOG_DATA_URL=$LOCAL_CATALOG_URL" >> "$ENV_FILE"
     log "backend now told to read the catalogue from $LOCAL_CATALOG_URL"
   fi
+}
+
+# The fast path for new stores: every 10 minutes, compare the deployed store registry with the catalogue.
+# A registered store with no rows yet, or whose own crawler file changed, is crawled at once on its own
+# (same crawler, same politeness, same time limit) and merged as soon as it finishes. It never crawls a store
+# the regular round is crawling at that moment, and the regular round skips the stores it is crawling.
+# /data/status/pending.json lists the stores waiting for their first crawl, since when, and what happened.
+fresh() {
+  exec 6>/run/nexus-fresh.lock
+  flock -n 6 || exit 0
+  local image keys avail
+  image=$(live_image) || return 0
+  mkdir -p "$WORK" "$PUB/status"
+  docker run --rm --network none "$image" python -c '
+import hashlib, json, sys
+from catalog.stores import STORES_BY_VERTICAL
+seen = set()
+for vertical, stores in STORES_BY_VERTICAL.items():
+    for s in stores:
+        if s.KEY in seen:
+            continue
+        seen.add(s.KEY)
+        path = getattr(s, "__file__", None)
+        h = hashlib.md5(open(path, "rb").read() if path else repr(s).encode()).hexdigest()
+        base = getattr(s, "base", "") or getattr(s, "BASE", "") or ""
+        print(json.dumps({"key": s.KEY, "vertical": vertical, "hash": h, "base": base,
+                          "woo": type(s).__name__ == "WooStore"}))
+' > "$STATE/registry.jsonl" 2>/dev/null || { log "could not read the store registry"; return 1; }
+  keys=$(python3 - "$STATE/registry.jsonl" "$WORK/catalog.db" "$STATE/pending.json" "$STATE/store_hashes.json" \
+           /home/ec2-user/il_crawl_running <<'PY'
+import json, os, sqlite3, sys, time
+reg_path, cat, pend_path, hash_path, running_path = sys.argv[1:6]
+reg = [json.loads(l) for l in open(reg_path) if l.strip()]
+have = {}
+if os.path.exists(cat):
+    have = dict(sqlite3.connect(cat).execute("SELECT store, COUNT(*) FROM products GROUP BY store").fetchall())
+def load(p):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return {}
+pending, hashes = load(pend_path), load(hash_path)
+try:
+    running = {l.strip() for l in open(running_path) if l.strip()}
+except OSError:
+    running = set()
+now = time.time()
+todo = []
+for r in reg:
+    k = r["key"]
+    changed = k in hashes and hashes[k] != r["hash"]
+    if have.get(k):
+        if changed:
+            pending.setdefault(k, {"since": now, "why": "crawler changed"})
+        else:
+            pending.pop(k, None)
+    else:
+        pending.setdefault(k, {"since": now, "why": "no products yet"})
+    hashes[k] = r["hash"]
+    p = pending.get(k)
+    if not p or k in running:
+        continue
+    # a store that came back empty is tried again after 6 hours, not every 10 minutes
+    if p.get("last_try") and now - p["last_try"] < 6 * 3600 and not changed:
+        continue
+    todo.append(k)
+for k in list(pending):
+    if k not in {r["key"] for r in reg}:
+        pending.pop(k)
+json.dump(pending, open(pend_path, "w"))
+json.dump(hashes, open(hash_path, "w"))
+print(" ".join(todo[:6]))
+PY
+)
+  publish_pending
+  [ -n "$keys" ] || return 0
+  avail=$(free -m | awk 'NR==2{print $7}')
+  if [ "$avail" -lt 600 ]; then log "new stores waiting ($keys), only ${avail} MB memory available, later"; return 0; fi
+  if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "new stores waiting, only $(free_mb) MB disk free"; return 0; fi
+  log "crawling now, on their own: $keys"
+  rm -f "$WORK/fresh.db"
+  printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
+  docker run --rm --network host --memory 400m --memory-swap 400m -v "$WORK":/data \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL=3 -e CRAWL_STORE_MINUTES=180 \
+    -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
+    -v /home/ec2-user:/regular:ro \
+    "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1
+  : > "$STATE/fresh_running"
+  python3 - "$STATE/pending.json" "$WORK/fresh.out" "$STATE/registry.jsonl" $keys > "$WORK/fresh.probe" <<'PY'
+import json, re, sys, time
+pend_path, out_path, reg_path, keys = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+pending = json.load(open(pend_path))
+reg = {json.loads(l)["key"]: json.loads(l) for l in open(reg_path) if l.strip()}
+out = open(out_path, encoding="utf-8", errors="replace").read()
+for k in keys:
+    m = re.findall(r"\[crawl\] " + re.escape(k) + r": (.*)", out)
+    p = pending.setdefault(k, {"since": time.time(), "why": "?"})
+    p["last_try"] = time.time()
+    p["result"] = (m[-1] if m else "no result line")[:200]
+    if reg.get(k, {}).get("woo") and "0 found" in p["result"]:
+        print(k, reg[k]["base"])
+json.dump(pending, open(pend_path, "w"))
+PY
+  # A WooCommerce store that gave nothing: record what this server's address actually receives from it.
+  local k base code
+  while read -r k base; do
+    [ -n "$k" ] || continue
+    code=$(curl -s -m 30 -o /dev/null -w '%{http_code} %{size_download}B %{time_total}s' \
+      -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+      "$base/wp-json/wc/store/products?per_page=1" 2>&1)
+    python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); p[sys.argv[2]]["from_this_server"]=sys.argv[3]; json.dump(p,open(sys.argv[1],"w"))' \
+      "$STATE/pending.json" "$k" "Store API answers: $code"
+    log "$k gives nothing to this server; its Store API answers: $code"
+  done < "$WORK/fresh.probe"
+  if [ "$(count "$WORK/fresh.db")" -gt 0 ]; then
+    exec 8>/run/nexus-merge.lock
+    flock -w 1500 8 || { log "merge lock busy, new stores merged with the next round"; return 0; }
+    apply_merge fresh.db "new stores: $keys"
+    flock -u 8
+  else
+    rm -f "$WORK/fresh.db"; log "new stores gave no products: $keys"
+  fi
+  publish_pending
+}
+
+publish_pending() {
+  python3 - "$STATE/pending.json" > "$PUB/status/pending.json.tmp" <<'PY' && mv "$PUB/status/pending.json.tmp" "$PUB/status/pending.json"
+import json, sys, time
+try:
+    p = json.load(open(sys.argv[1]))
+except Exception:
+    p = {}
+fmt = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)) if t else None
+print(json.dumps({k: {"since": fmt(v.get("since")), "why": v.get("why"), "last_try": fmt(v.get("last_try")),
+                      "result": v.get("result"), "from_this_server": v.get("from_this_server")}
+                  for k, v in sorted(p.items())}, ensure_ascii=False, indent=1))
+PY
 }
 
 monitor() {
@@ -323,5 +490,6 @@ case "$JOB" in
   monitor) monitor; status ;;
   status)  status ;;
   sample)  sample ;;
+  fresh)   fresh; status ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
