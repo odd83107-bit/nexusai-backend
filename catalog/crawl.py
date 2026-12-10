@@ -6,6 +6,7 @@ keeps its previous data, so one bad run never empties the catalogue.
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import sys
 import time
@@ -22,6 +23,9 @@ HEADERS = {
 }
 STORE_TIME_LIMIT_SECONDS = int(os.environ.get("CRAWL_STORE_MINUTES", "40")) * 60
 PARALLEL_STORES = int(os.environ.get("CRAWL_PARALLEL", "8"))
+# Seconds each store took last time (JSON {key: seconds}). The longest stores start first, so a round is not
+# left waiting on one long store that happened to start last; a store never seen before counts as long.
+TIMES_FILE = os.environ.get("CRAWL_TIMES", "")
 MIN_SHARE_OF_PREVIOUS = 0.6      # a crawl that finds under 60% of last time's products is treated as broken
 
 
@@ -58,11 +62,27 @@ async def crawl_store(module) -> tuple[str, int, str]:
 async def main(vertical: str, only: list[str]) -> int:
     verticals = list(STORES_BY_VERTICAL) if vertical == "all" else [vertical]
     modules = [m for v in verticals for m in STORES_BY_VERTICAL[v] if not only or m.KEY in only]
+    times: dict[str, float] = {}
+    if TIMES_FILE and os.path.exists(TIMES_FILE):
+        try:
+            with open(TIMES_FILE, encoding="utf-8") as fh:
+                times = {k: float(v) for k, v in json.load(fh).items()}
+        except (OSError, ValueError):
+            times = {}
+    unknown = max(times.values(), default=0) + 1
+    modules.sort(key=lambda m: -times.get(m.KEY, unknown))
     gate = asyncio.Semaphore(PARALLEL_STORES)
 
     async def limited(module) -> tuple[str, int, str]:
         async with gate:
-            return await crawl_store(module)
+            started = time.time()
+            result = await crawl_store(module)
+            times[module.KEY] = round(time.time() - started)
+            if TIMES_FILE:
+                with open(TIMES_FILE + ".tmp", "w", encoding="utf-8") as fh:
+                    json.dump(times, fh)
+                os.replace(TIMES_FILE + ".tmp", TIMES_FILE)
+            return result
 
     results = await asyncio.gather(*[limited(m) for m in modules])
     updated = sum(1 for _, n, _ in results if n)
