@@ -28,7 +28,7 @@ LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
 # Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=12; FRESH_BATCH=120
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=4; FRESH_BATCH=120
 elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3; FRESH_KONIMBO=4; FRESH_BATCH=40
 else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; FRESH_KONIMBO=2; FRESH_BATCH=40; fi
 GROCERY_DIR=$STATE/grocery   # mounted read-only into the backend as /grocery (GROCERY_DB=/grocery/grocery.db)
@@ -440,22 +440,17 @@ sample() {
 }
 
 # A one-time step in the regular round's parallelism, decided by hand after a measured round. When ROUND_STEP
-# changes, the two limits are raised to its values (never lowered) and a round that is running on the old limits
-# is started again at once; stores it already saved stay saved. After that the tuner moves the limits as before.
-ROUND_STEP="2026-12-10b 16 16"
+# changes, the two limits are set to its values for the next round; a round that is running finishes on the limits
+# it started with. After that the tuner moves the general limit as before.
+ROUND_STEP="2026-12-10c 20 8"
 round_step() {
   [ "$TOTAL_MB" -ge 7000 ] || return 0
   [ "$(cat "$STATE/round.step" 2>/dev/null)" = "$ROUND_STEP" ] && return 0
   local id p k cur
   read -r id p k <<< "$ROUND_STEP"
-  cur=$(cat "$STATE/crawl.parallel" 2>/dev/null); [ "${cur:-0}" -lt "$p" ] && echo "$p" > "$STATE/crawl.parallel"
-  cur=$(cat "$STATE/crawl.konimbo" 2>/dev/null);  [ "${cur:-0}" -lt "$k" ] && echo "$k" > "$STATE/crawl.konimbo"
+  echo "$p" > "$STATE/crawl.parallel"; echo "$k" > "$STATE/crawl.konimbo"
   echo "$ROUND_STEP" > "$STATE/round.step"
-  if [ "$(systemctl is-active ilcrawl.service 2>/dev/null)" = activating ]; then
-    echo "[round] stopped $(date -u +%FT%TZ): starting again with parallel=$(cat "$STATE/crawl.parallel") konimbo=$(cat "$STATE/crawl.konimbo")" >> "$IL_LOG"
-    systemctl restart --no-block ilcrawl.service
-  fi
-  log "regular round limits raised to parallel=$(cat "$STATE/crawl.parallel") konimbo=$(cat "$STATE/crawl.konimbo")"
+  log "regular round limits set for the next round: parallel=$(cat "$STATE/crawl.parallel") konimbo=$(cat "$STATE/crawl.konimbo")"
 }
 
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
@@ -485,7 +480,9 @@ fails = sum(1 for r in rows if int(r[6]) < 0)
 low = min((int(r[7]) for r in rows if int(r[7]) >= 0), default=-1)
 ladder = [6, 10, 16, 20, 24, 32]
 i = max([k for k, v in enumerate(ladder) if v <= p] or [0])
-kl = [8, 12, 16, 20, 24]
+# Konimbo shops share one platform: with 16 at once (plus the new-store lane) it answered 403/captcha to five
+# shops in the round of 10 Dec. That is the stores' limit, not ours, so this lane stays at 8 and is not tuned up.
+kl = [8]
 j = max([n for n, v in enumerate(kl) if v <= k] or [0])
 # The machine has two cores: a load that stays near 4 is the ceiling, above 6 the site starts to feel it.
 if avail >= 0 and (avail < 200 or p90 > 1500 or fails > 2 or load > 6):
