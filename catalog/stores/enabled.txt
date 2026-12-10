@@ -229,3 +229,15 @@ sportsokolov
 thenorthface
 kiwikids
 posh
+# games batch 2 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button
+mtoys
+hiphip
+adinut
+dorhm
+dubitoys
+isratoys
+avora
+uzitoys
+shalatrc
+mobiledreams
+# games held: partyconcept (no buy button seen, prices under 1 ILS), shikshuk (4 rows, 'before VAT' text), arcadia (second-hand games, price not confirmed), foxmind (0 rows)
