@@ -30,6 +30,8 @@ def rows() -> list[tuple]:
     add("furniture", "f3", "שולחן אוכל נפתח 160", 1800.0)
     add("games", "g1", "לגו סיטי תחנת משטרה 60316", 199.0)
     add("games", "g2", "משחק קופסה מונופול", 120.0)
+    add("electronics", "e5", "שעון חכם Apple Watch SE 44mm", 1100.0)
+    add("electronics", "e6", "כפפות גיימינג לאצבעות", 40.0)
     add("pharma", "p1", "אקמול 500 מ\"ג 20 קפליות", 15.0)
     add("pharma", "p2", "שמפו קרטין 500 מ\"ל", 40.0)
     return out
@@ -79,6 +81,12 @@ def main(argv: list[str]) -> int:
         check("a vertical that is not open never answers", got[0] is None and got[1] == [] and bool(got[3]), str(got))
         got = ask("ספה", ("electronics", "games"))
         check("a furniture word while furniture is closed: nothing, and the page can say so", got[1] == [] and got[3] == "ספה", str(got))
+        for query, first in (("Apple Watch SE", "e5"), ("כפפות גיימינג", "e6")):
+            got = ask(query, ("electronics",))
+            check(f"\"{query}\": a fashion word inside an electronics product's name still answers from electronics",
+                  got[0] == "electronics" and got[1][:1] == [first], str(got))
+        got = ask("שמלה", ("electronics",))
+        check("\"שמלה\" with fashion closed and no such product: nothing", got[1] == [] and bool(got[3]), str(got))
         got = ask("משחק", ("electronics",))
         check("\"משחק\" with only electronics open: the video game", got[0] == "electronics" and "e3" in got[1] and "g2" not in got[1], str(got))
         same = all(index.search_live(q, 12, ("electronics",), True)["results"] == index.search(q, 12, "electronics", True)

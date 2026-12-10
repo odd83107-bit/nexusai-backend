@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v50-travel-round2"
+BUILD_TAG = "2026-12-10-v51-routing-fixed"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -601,7 +601,7 @@ LEGACY_SEARCH = os.getenv("LEGACY_SEARCH", "0") == "1"
 LIVE_VERTICALS = ["electronics"]
 # routing between verticals (search_live). Off since 10.12: it answered "not stocked" for electronics models whose name
 # holds a fashion word ("Apple Watch SE"). Back on when the engine's fix is committed and verified.
-ROUTED_SEARCH = os.getenv("ROUTED_SEARCH", "0") == "1"
+ROUTED_SEARCH = os.getenv("ROUTED_SEARCH", "1") == "1"
 
 
 # Stop-gap until the index groups models strictly: a comparison is only shown when the group is believable.

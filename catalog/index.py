@@ -1957,6 +1957,15 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         wear = apparel.understand(text)
         if wear.types or wear.brands:                    # "שמלה", "נייקי"
             known.add("fashion")
+        # A catalogue also knows a text when it has products that match it exactly as typed: "Apple Watch SE" has
+        # the fashion word "watch" and no dictionary entry, yet electronics sells it (2026-12-10: such queries were
+        # answered "אין לנו כרגע" while fashion was closed).
+        cat = _current()
+        if cat is not None and "electronics" not in known:
+            words, numbers, measures = _parse(text)
+            for v in live:
+                if v not in APPAREL_VERTICALS and (words or numbers or measures)                         and _match(cat.electronics, words, numbers, measures, v, False):
+                    known.add(v)
         return known
     text = _price_limits(query)[0]
     try:
