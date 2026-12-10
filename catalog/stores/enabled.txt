@@ -208,7 +208,7 @@ toyworld
 kare
 lilachrahitim
 homedecor
-bananashops
+# bananashops  -- held 2026-12-10: add-to-cart exists but no statement of online payment found on its pages (owner: furniture stores must be payable on the site)
 soltam
 barchairs
 boxstyle
