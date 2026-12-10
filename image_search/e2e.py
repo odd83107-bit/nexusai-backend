@@ -159,7 +159,10 @@ def http(argv: List[str]) -> int:
     index = {name: {e.f.key(p): p for p in range(e.f.products)} for name, e in engines.items()}
     client = httpx.Client(timeout=120)
     for _ in range(120):                                    # the service loads the model and the catalogue in the background
-        health = client.get(f"{base}/image/health").json()
+        try:
+            health = client.get(f"{base}/image/health").json()
+        except httpx.HTTPError as exc:                      # the port is not open in the first seconds
+            health = {"status": type(exc).__name__}
         if health.get("status") == "ready":
             break
         time.sleep(5)
