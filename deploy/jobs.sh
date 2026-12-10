@@ -399,13 +399,13 @@ PY
   publish_pending
   [ -n "$keys" ] || return 0
   avail=$(free -m | awk 'NR==2{print $7}')
-  if [ "$avail" -lt 600 ]; then log "new stores waiting ($keys), only ${avail} MB memory available, later"; return 0; fi
+  if [ "$avail" -lt 300 ]; then log "new stores waiting ($keys), only ${avail} MB memory available, later"; return 0; fi
   if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "new stores waiting, only $(free_mb) MB disk free"; return 0; fi
   log "crawling now, on their own: $keys"
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
-  docker run --rm --network host --memory 400m --memory-swap 400m -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL=3 -e CRAWL_STORE_MINUTES=180 \
+  docker run --rm --network host --memory 250m --memory-swap 250m -v "$WORK":/data \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL=2 -e CRAWL_STORE_MINUTES=180 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1
