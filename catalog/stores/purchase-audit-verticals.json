@@ -11,7 +11,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 1481 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב עזרא 11 בני ברק",
+   "phone": [
+    "035798661",
+    "035798662",
+    "035798663"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "טים מוטעים, המזמין יישא בתשלום בגין דמי משלוח וטיפול. אפשרויות משלוח- איסוף עצמי- איסוף עצמי אינו כולל תשלום על משלוח. הזמנתך תהיה מוכנה לאיסוף ממשרדי החברה תוך 24 שעות לא כולל שיש",
+   "source_urls": [
+    "https://www.inbartoy.com/",
+    "https://www.inbartoy.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.inbartoy.com/מדיניות-משלוחים/",
+    "https://www.inbartoy.com/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "TAMIYA",
+   "HASEGAWA",
+   "דמויות",
+   "QUERCETTI",
+   "Silverlit",
+   "LINDATOY",
+   "CARTONIC",
+   "AVENIR"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "magikids",
@@ -25,7 +55,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 407 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0586864488"
+   ],
+   "email": [
+    "magikids2you@gmail.com",
+    "magkids2you@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ראשון – חמישי: 08:30 – 19:30. שישי: 08:30 – 14:00. ניתן לבצע הזמנות באיסוף עצמי מראשון לציון בתאום מראש בלבד, לתאום יש ליצור קשר. אנו מזמינים אתכם להצטרף לקהל לקוחותינו וליהנות מש",
+   "source_urls": [
+    "https://magikids.co.il/",
+    "https://magikids.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://magikids.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%97%d7%91%d7%a8%d7%94/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "צעצועים",
+   "קסמים לילדים",
+   "ג'אגלינג",
+   "הפתעות ליום הולדת",
+   "מתנות לילדים",
+   "בלוני דמויות לילדים",
+   "יצירה",
+   "מתנפחים לבריכה ולים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kitos",
@@ -39,7 +99,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 387 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0533630606"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "מגיל 6, בהשגחת מבוגר 299 ₪ לפרטים ולרכישה משלוח 35 ₪ · עד 5 ימי עבודה איסוף עצמי בתיאום מרמת גן בחרו תחום שמעניין אתכם ערכות אלקטרוניקה רובוטים לילדים מדע וניסויים ערכות יצירה ערכו",
+   "source_urls": [
+    "https://kitos.co.il/",
+    "https://kitos.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/",
+    "https://kitos.co.il/תקנון/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "4M",
+   "10-13",
+   "דגמים להרכבה מטוסים",
+   "משחקי יצירה",
+   "ערכות אלקטרוניקה",
+   "מתנות לילדים",
+   "אלקטרוניקה לתלמיד עם רמקול",
+   "משחקי מדע וטבע לילדים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "jedcards",
@@ -53,7 +140,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 372 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. בקטלוג מוצר בדיקה אחד ('בדיקה', 1 ₪).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "רת קשר בווטסאפ ראשון עד חמישי בין השעות 9:00-18:00 משלוחים לכל הארץ · איסוף עצמי במבשרת ציון המייל שלנו הצוות הידידותי שלנו כאן כדי לעזור. [email protected] Youtube Facebook-f Inst",
+   "source_urls": [
+    "https://www.jedcards.com/",
+    "https://www.jedcards.com/contact-us/",
+    "https://www.jedcards.com/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://www.jedcards.com/policy/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים לקלפים",
+   "טינים ומארזי פרימיום פוקימון – Tins, UPC & More",
+   "בוסטר בוקס וואן פיס – One Piece Booster Box",
+   "מארזים מיוחדים וואן פיס – Special Sets & Collections",
+   "אליט טריינר בוקס פוקימון – Elite Trainer Box",
+   "באנדלים ומארזי מג'יק – Bundles & More",
+   "קלפי ריפטבאונד",
+   "סטארטר דק וואן פיס – One Piece Starter Deck"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "supertoy",
@@ -67,7 +180,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 361 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Apple Pay, Google Pay, Mastercard, VISA, bit, סליקה. ברקוד תקין ב-81% מהמוצרים.",
   "barcode_share": 81,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ציזלינג 26, קריית חיים מזרחית, חיפה",
+   "phone": [
+    "0533737944",
+    "033746413"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "צעצועים שעושים כיף 🎁 סופר טוי חנות צעצועים באינטרנט משלוחים לכל הארץ ואיסוף עצמי בחיפה צעצועים, משחקים, ערכות יצירה, פאזלים, קורקינטים ורכבי ילדים לכל גיל. מזמינים אונליין בקלות, ע",
+   "source_urls": [
+    "https://www.supertoy.co.il/",
+    "https://www.supertoy.co.il/contact/",
+    "https://www.supertoy.co.il/מדיניות-משלוחים/",
+    "https://www.supertoy.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כלי רכב / תחבורה לילדים",
+   "משחקי הרכבה / חברה",
+   "פאזל ילדים",
+   "על גלגלים",
+   "פאזל מבוגרים",
+   "אופני ילדים",
+   "גיבורי על",
+   "משחקי יצירה ואמנות"
+  ],
+  "sells_other_verticals": [
+   "sports"
+  ],
+  "categories_note_he": "צעצועים ורכבי שלט; אופני ילדים שייכים לספורט"
  },
  {
   "key": "playetz",
@@ -81,7 +226,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 353 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: תשלום מאובטח. ברקוד תקין ב-3% מהמוצרים.",
   "barcode_share": 3,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "הכרם 96, עזריאל",
+   "phone": [
+    "0772026664",
+    "0506106649"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "וח עד הבית. למטבחי העץ לבתי הבובות משלוח חינם מעל 499 ₪ תו תקן ישראלי איסוף עצמי מעזריאל הנמכר ביותר החודש מטבח עץ חשמלי אגם לבן ₪250 ₪399 משלוח חינם בקנייה מעל 499 ₪ תו תקן ישראלי",
+   "source_urls": [
+    "https://playetz.co.il/",
+    "https://playetz.co.il/our-contacts/",
+    "https://playetz.co.il/shop/?min_price=500",
+    "https://playetz.co.il/shipping-policy/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מטבח עץ לילדים",
+   "משחקי עץ לילדים",
+   "צעצועים מעץ",
+   "בית בובות מעץ",
+   "שולחנות הוקי אוויר",
+   "שולחנות כדורגל",
+   "שולחנות סנוקר",
+   "דוכן גלידה לילדים"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "צעצועי עץ, מטבחי משחק ושולחנות משחק (הוקי, כדורגל, סנוקר) - כולם משחקים"
  },
  {
   "key": "yanshoofi",
@@ -95,7 +270,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 205 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. שתי שורות אינן מוצרים ('תשלום חוזר', 'משלוח חוזר').",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ה הנה: האצ\"ל 14 ,אשדוד 1.4. תנאי השימוש קובעים את הגיש",
+   "phone": [
+    "0506931502"
+   ],
+   "email": [
+    "info.yanshoofi@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ע הרכישה בכפוף לאזורי המשלוח כפי שאלה יופיעו באתר מעת לעת; או באמצעות איסוף עצמי בתיאום מראש עם המפעילה. המפעילה רשאית לשנות את דרכי האספקה ו/או את אזורי המשלוח מעת לעת על פי שיקול",
+   "source_urls": [
+    "https://yanshoofi.co.il/",
+    "https://yanshoofi.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://yanshoofi.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מונטסורי",
+   "זמן משפחה",
+   "למידה ועבודה",
+   "יצירה",
+   "ביגוד והנעלה",
+   "אנגלית",
+   "חשבון"
+  ],
+  "sells_other_verticals": [
+   "baby"
+  ],
+  "categories_note_he": "צעצועי התפתחות; פריטי תינוקות (למשל מגפיים לתינוק) שייכים לתינוקות"
  },
  {
   "key": "toystore",
@@ -109,7 +315,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 171 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "www.toystore.co.il 1.2. “מפעילת האתר” – טוי סטור 515142404",
+   "phone": [
+    "039086074",
+    "039323767"
+   ],
+   "email": [
+    "service@toystore.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ים משלוח חינם בקנייה של 249 ש\"ח ומעלה ,שליחות מהירה דרך כץ משלוחים או איסוף עצמי מאזור התעשייה אריאל. אריזת מתנה ניתן לקבל כל מוצר שנמכר באתר עטוף באריזת מתנה. פתרון מושלם לקניית מ",
+   "source_urls": [
+    "https://toystore.co.il/%d7%a2%d7%9c%d7%99%d7%a0%d7%95/",
+    "https://toystore.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "הממולצים שלנו לבנים",
+   "מכוניות",
+   "משחקי הרכבה",
+   "מתקני חצר ובתי משחק",
+   "משאיות",
+   "רכבי עבודה",
+   "מסלולי מרוץ",
+   "מתגלגלים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "girudim",
@@ -123,7 +358,24 @@
   "evidence": "סריקת בדיקה בזיכרון: 102 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. הזמנות מוקדמות מסומנות בכותרת ('הזמנה מוקדמת:').",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "קלפים יחידים",
+   "מוצרים סגורים",
+   "קלפים מדורגים",
+   "וואן פיס"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "pollitos",
@@ -137,7 +389,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 43 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "098924349",
+    "098924340"
+   ],
+   "email": [
+    "info@pollitos.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://pollitos.co.il/",
+    "https://pollitos.co.il/contact-us/",
+    "https://pollitos.co.il/משלוחים/",
+    "https://pollitos.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מגלשות ונדנדות",
+   "ריהוט מעוצב",
+   "משחקי חצר",
+   "משטחי פעילות",
+   "משחקי קופסא"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "מתקני חצר לילדים - כולם משחקים"
  },
  {
   "key": "yadtabenkin",
@@ -151,7 +432,40 @@
   "evidence": "סריקת בדיקה בזיכרון: 117 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "035344458",
+    "037361066",
+    "035352103"
+   ],
+   "email": [
+    "yadtabmaz@yadtabenkin.org.il",
+    "eyun@yadtabenkin.org.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://yadtabenkin.org.il/",
+    "https://yadtabenkin.org.il/%d7%90%d7%a8%d7%9b%d7%99%d7%95%d7%9f/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%9e%d7%a2%d7%99%d7%99%d7%a0%d7%99%d7%9d/",
+    "https://yadtabenkin.org.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%99%d7%93-%d7%98%d7%91%d7%a0%d7%a7%d7%99%d7%9f/%d7%99%d7%a6%d7%97%d7%a7-%d7%98%d7%91%d7%a0%d7%a7%d7%99%d7%9f/",
+    "https://yadtabenkin.org.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%99%d7%93-%d7%98%d7%91%d7%a0%d7%a7%d7%99%d7%9f/%d7%9e%d7%95%d7%a1%d7%93%d7%95%d7%aa-%d7%94%d7%a2%d7%9e%d7%95%d7%aa%d7%94/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "הוצאת יד טבנקין",
+   "הקיבוץ – מחקר היסטורי וחברתי",
+   "הגות – קיבוץ, סוציאליזם, אנרכיזם",
+   "ביוגרפיות",
+   "כל הספרים",
+   "הקיבוץ בעידן של תמורות",
+   "התנועה הציונית בעולם",
+   "מוצג בדף הבית"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "onebook",
@@ -165,7 +479,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 234 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-5% מהמוצרים.",
   "barcode_share": 5,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0535473772"
+   ],
+   "email": [
+    "‫editor@1book.co.il‬",
+    "slavindudi@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://1book.co.il/",
+    "https://1book.co.il/contact/",
+    "https://1book.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "במבצע",
+   "חדשים",
+   "אנגלית",
+   "3 ב-120",
+   "2 ב-100",
+   "3 ב-100",
+   "חסידי",
+   "צרפתית"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "sifrut",
@@ -179,7 +523,30 @@
   "evidence": "סריקת בדיקה בזיכרון: 266 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' מגשימים 20 פתח תקווה",
+   "phone": [
+    "039229175",
+    "039229176"
+   ],
+   "email": [
+    "info@sifrut.co.il",
+    "your@email",
+    "enteryour@addresshere.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://sifrut.co.il/",
+    "https://sifrut.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://sifrut.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [],
+  "sells_other_verticals": []
  },
  {
   "key": "albatross",
@@ -193,7 +560,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 18 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-44% מהמוצרים.",
   "barcode_share": 44,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "099540066",
+    "099540088"
+   ],
+   "email": [
+    "skyline@albatross.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://albatross.co.il/",
+    "https://albatross.co.il/contact/",
+    "https://albatross.co.il/%d7%aa%d7%a2%d7%a8%d7%95%d7%9b%d7%95%d7%aa/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארץ ישראל וטיולים",
+   "ספרי אמן - דובי טל",
+   "ירושלים של מעלה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "alefbooks",
@@ -207,7 +599,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 54 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0523951920"
+   ],
+   "email": [
+    "info@alefbooks.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://alefbooks.co.il/",
+    "https://alefbooks.co.il/contact/",
+    "https://alefbooks.co.il/refund_returns/",
+    "https://alefbooks.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "שירה",
+   "עיון",
+   "פרוזה",
+   "ביוגרפיה",
+   "אמנות",
+   "ילדים",
+   "פנאי",
+   "הייקו"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "shalempress",
@@ -221,7 +643,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 83 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' העסקן 3, קרית מוריה",
+   "phone": [
+    "025605586"
+   ],
+   "email": [
+    "shalempress@shalem.ac.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "שרויות המשלוח ברכישת ספרים של הוצאת המרכז האקדמי שלם (להלן \"ההוצאה\"): איסוף עצמי ממשרדי ההוצאה – ללא עלות ובתיאום מראש בלבד. משלוח עד הבית בישראל (בשירות חברת המשלוחים DHL) – 45 ₪",
+   "source_urls": [
+    "https://shalempress.co.il/",
+    "https://shalempress.co.il/contact_us/",
+    "https://shalempress.co.il/shipping/",
+    "https://shalempress.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "לויתן",
+   "הגות דמוקרטית",
+   "הגות יהודית",
+   "הבראיזם פוליטי",
+   "ציונות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "selasfarim",
@@ -235,7 +684,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 108 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב היצירה 9, קריית אריה",
+   "phone": [
+    "0544544780"
+   ],
+   "email": [
+    "selabooks@gmail.com",
+    "publish@sela-sfarim.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ים הנרכשים באתר זה ניתן לקבל בכל אחד מאמצעי האיסוף והשילוח הבאים: (1) איסוף עצמי ללא עלות בתיאום מראש בטלפון 054-4544780 ישירות ממחסני ההוצאה ברחוב היצירה 9, קריית אריה, פתח תקווה.",
+   "source_urls": [
+    "https://sela-sfarim.co.il/",
+    "https://sela-sfarim.co.il/contact-us/",
+    "https://sela-sfarim.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://sela-sfarim.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%9b%d7%aa%d7%91%d7%99-%d7%99%d7%93/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מותחנים",
+   "אנדרס רוסלנד וביורג הלסטרום",
+   "מארזים",
+   "אלכסיס הול",
+   "זיו כהן",
+   "טובה אלסטרדאל",
+   "כריס פאבונה",
+   "דני גרינברג"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "bookland",
@@ -249,7 +729,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 1120 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט, כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים. חלק מהקטלוג משחקים וערכות יצירה.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0585282926"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "ים). משלוח לנקודת איסוף לבחירת הלקוח, עד 8 ימי עסקים בעלות של 15 ש”ח. איסוף עצמי, עד 3 ימי עסקים, ללא עלות. האיסוף מעתלית לאחר תיאום טלפוני. ברכישה מעל 230 ש״ח המשלוח לנקודת איסוף",
+   "source_urls": [
+    "https://bookland.co.il/",
+    "https://bookland.co.il/צרו-קשר",
+    "https://bookland.co.il/takanon"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארבע עד שש",
+   "שש עד עשר",
+   "שלוש עד חמש",
+   "לידה עד שנה",
+   "משחקים ויצירות",
+   "רגשות",
+   "חדש",
+   "אנגלית"
+  ],
+  "sells_other_verticals": [
+   "games"
+  ],
+  "categories_note_he": "ספרים; 'משחקים ויצירות' שייך למשחקים"
  },
  {
   "key": "resling",
@@ -263,7 +773,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 1281 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "098782819",
+    "036915437"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://resling.co.il/",
+    "https://resling.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://resling.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://resling.co.il/אודות/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מקור",
+   "היסטוריה",
+   "אמנות | ארכיטקטורה",
+   "ביקורת התרבות",
+   "ביקורת הספרות | בלשנות",
+   "חברה ישראלית",
+   "דת | תיאולוגיה",
+   "פילוסופיה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "mendele",
@@ -277,7 +816,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 61 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט. ברקוד תקין ב-2% מהמוצרים.",
   "barcode_share": 2,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0508341752"
+   ],
+   "email": [
+    "support@mendele.co.il",
+    "mendele@mendele.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.mendele.co.il/contact-us/",
+    "https://www.mendele.co.il/contact-us",
+    "https://www.mendele.co.il/תקנון-האתר/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "סיפורת מתורגמת",
+   "אהבה ותשוקה",
+   "עיון",
+   "היסטוריה וביוגרפיות",
+   "ילדים ונוער",
+   "פעוטות וילדים",
+   "סיפורת עברית",
+   "מתח ופעולה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "salonet",
@@ -291,7 +860,23 @@
   "evidence": "סריקת בדיקה בזיכרון: 9 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [],
+   "email": [
+    "office@salonetph.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://salonetph.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [],
+  "sells_other_verticals": []
  },
  {
   "key": "nextstory",
@@ -305,7 +890,41 @@
   "evidence": "סריקת בדיקה בזיכרון: 2399 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Apple Pay, Google Pay, MasterCard, Visa, כרטיס אשראי, תשלום מאובטח. ברקוד תקין ב-1% מהמוצרים.",
   "barcode_share": 1,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "העבודה 7, ראש העין service@nextstory.co.il 053-8744479 WhatsApp +972538744479 Visa M",
+   "phone": [
+    "0538744479"
+   ],
+   "email": [
+    "#",
+    "service@nextstory.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "פרי ילדים, נוער ומבוגרים – הסיפור הבא משלוח עד הבית, לנקודת חלוקה או באיסוף עצמי סגור Skip to content חיפוש עבור: Menu חיפוש עבור: התחברות אין מוצרים בסל הקניות. חזור לחנות תשלום +",
+   "source_urls": [
+    "https://nextstory.co.il/",
+    "https://nextstory.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://nextstory.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://nextstory.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ספרי ילדים",
+   "ספרים לנוער צעיר",
+   "ספרי ילדים ונוער",
+   "ניהול, כלכלה ועסקים",
+   "עיון",
+   "ספרי מבוגרים",
+   "ספרים לנוער בוגר",
+   "מתח ופעולה"
+  ],
+  "sells_other_verticals": [
+   "games"
+  ],
+  "categories_note_he": "ספרים; פאזלים, משחקי קלפים וצעצועים שייכים למשחקים"
  },
  {
   "key": "chancehome",
@@ -319,7 +938,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 353 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי אשראי, עד 5 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "\\u05d4\\u05e8\\u05e6\\u05dc 63, \\u05d0\\u05e9\\u05e7\\u05dc\\u05d5\\u05df",
+   "phone": [
+    "0527411224",
+    "086722906"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "וחות שלנו משלוחים מהירים בחרתם מוצר שזמין במלאי? אספקה עד 7 ימי עסקים איסוף עצמי רוצים לחסוך על הובלה? תבואו לאסוף לבד עקבו אחרינו בפייסבוק כדי שתמיד תיהיו מעודכנים בכל המוצרים החד",
+   "source_urls": [
+    "https://chancehome.co.il/",
+    "https://chancehome.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://chancehome.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://chancehome.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "פתרונות אירוח",
+   "ויטרינות",
+   "שידות טלוויזיה",
+   "מזנונים קומפלקט",
+   "כורסאות",
+   "טורקיה - ספות",
+   "מבצעים",
+   "מערכות ישיבה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "homepluss",
@@ -333,7 +981,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 319 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט, כרטיס אשראי, כרטיסי האשראי, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב דבלין 15, א",
+   "phone": [
+    "0542965151",
+    "0747405064",
+    "032231854"
+   ],
+   "email": [
+    "homeplus.israel@gmail.com",
+    "info@homepluss.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ר מלוא סכום הרכישה ללקוח עד 3 ימי עסקים מרגע ביצוע ההזמנה. 5. משלוח / איסוף עצמי 5.1. המחיר אינו כולל דמי משלוח אלא אם צויין אחרת , דמי משלוח יצויינו בנפרד 5.2. אספקת המוצרים תיעשה",
+   "source_urls": [
+    "https://homepluss.co.il/",
+    "https://homepluss.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://homepluss.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://homepluss.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מזנונים",
+   "שולחנות סלון",
+   "קומודות | שידות",
+   "קונסולות כניסה",
+   "שידות לילה",
+   "ספיישלים",
+   "שולחנות עבודה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "simplywood",
@@ -347,7 +1027,42 @@
   "evidence": "סריקת בדיקה בזיכרון: 151 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, עד 2 תשלומים, עד 3 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "+ קומת עודפים דרך הים 1 09-9773000 Kfar-Saba@simply-wood.co.il",
+   "phone": [
+    "0528281885",
+    "099773022",
+    "099773000",
+    "0524097771"
+   ],
+   "email": [
+    "&#115;&#105;&#109;p&#108;&#121;-wo&#111;&#100;&#64;&#115;&#105;m&#112;l&#121;-&#119;&#111;&#111;d&#46;&#99;&#111;.&#105;&#108;",
+    "simply-wood@simply-wood.co.il",
+    "s&#105;m&#112;&#108;&#121;&#45;w&#111;od&#64;&#115;imp&#108;y&#45;&#119;o&#111;d&#46;co&#46;i&#108;"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://simply-wood.co.il/",
+    "https://simply-wood.co.il/contact-us/",
+    "https://simply-wood.co.il/branches/",
+    "https://simply-wood.co.il/%d7%9e%d7%95%d7%a6%d7%a8%d7%99%d7%9d-%d7%91%d7%9e%d7%91%d7%a6%d7%a2/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "שידות",
+   "כסאות",
+   "דיור מוגן",
+   "כורסאות",
+   "מראות",
+   "שולחנות אוכל",
+   "שולחנות צד",
+   "תאורה בעץ"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "sirshome",
@@ -361,7 +1076,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 211 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, עד 10 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב קצנשטיין 7 בקריית חיים",
+   "phone": [
+    "0522181577",
+    "046996378"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "טבע. תנאי משלוח: שלוש אפשרויות לבחירתכם יש שלוש דרכים לקבל את ההזמנה: איסוף עצמי, משלוח בלי הרכבה ומשלוח עם הרכבה. איסוף עצמי מהמחסן בחיפה אפשר לאסוף מוצרים רק אחרי ביצוע הזמנה. את",
+   "source_urls": [
+    "https://www.sirshome.co.il/",
+    "https://www.sirshome.co.il/contacts/",
+    "https://www.sirshome.co.il/delivery/",
+    "https://www.sirshome.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מערכות ישיבה לסלון",
+   "outlet",
+   "מזנונים",
+   "חדרי שינה",
+   "ארונות",
+   "כללי",
+   "מזנונים לסלון",
+   "מטבחים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "arista",
@@ -375,7 +1119,27 @@
   "evidence": "סריקת בדיקה בזיכרון: 215 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, סליקה, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מוצרי טקסטיל",
+   "מזרנים",
+   "מיטת תינוק",
+   "ארון ילדים",
+   "חבילות לידה",
+   "עריסה מתחברת",
+   "שידת החתלה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "aronharel",
@@ -389,7 +1153,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 193 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, סליקה, עד 6 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב אליהו איתן 34, ראשון לציון",
+   "phone": [
+    "0529095100",
+    "0544224228",
+    "1700700936",
+    "039510639"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.aron.co.il/",
+    "https://www.aron.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+    "https://www.aron.co.il/%d7%91%d7%95%d7%90%d7%95-%d7%9c%d7%91%d7%a7%d7%a8-%d7%90%d7%a6%d7%9c%d7%a0%d7%95/",
+    "https://www.aron.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארונות",
+   "אאוטלט ותצוגה",
+   "מוצרים נוספים",
+   "כריות",
+   "מיטות",
+   "מבצעים",
+   "ארונות פתיחה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "razco",
@@ -403,7 +1197,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 178 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, עד 6 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "המסגר 21, אזור התעשייה הישן, נתניה",
+   "phone": [
+    "0507999807"
+   ],
+   "email": [
+    "razcosale@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://razco.co.il/",
+    "https://razco.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8",
+    "https://razco.co.il/%D7%9E%D7%91%D7%A6%D7%A2%D7%99%D7%9D",
+    "https://razco.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כל המוצרים",
+   "MAMI",
+   "אחסון",
+   "באנדלים",
+   "זוג שולחנות סלון",
+   "ארונות מעוצבים",
+   "sale",
+   "כורסא מעוצבת עם הדום"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "design2easy",
@@ -417,7 +1241,41 @@
   "evidence": "סריקת בדיקה בזיכרון: 130 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: pci, כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0733742145",
+    "0733745297",
+    "0544912989",
+    "088681503"
+   ],
+   "email": [
+    "hello@design2easy.co.il",
+    "hello@design2easy.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "כוללים תוספות אפשריות לרבות קומות או הזמנת מנוף. אין אפשרות לאיסוף עצמי של המוצרים אלא אם צוין במעמד הזמנת המוצר ובכפוף לתיאום הג",
+   "source_urls": [
+    "https://design2easy.co.il/",
+    "https://design2easy.co.il/contact-us/",
+    "https://design2easy.co.il/about-us/",
+    "https://design2easy.co.il/regulations/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארונות פתיחה",
+   "חדרי ארונות",
+   "ארון הזזה רוחב 160",
+   "שידות וקומודות",
+   "ספריות",
+   "מזנונים",
+   "ארונות להרכבה עצמית",
+   "ארונות נעליים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "waxman",
@@ -431,7 +1289,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 46 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "036161601",
+    "088510999",
+    "0523188233"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://shop.waxman.co.il/contact/",
+    "https://shop.waxman.co.il/shipping-terms-and-conditions/",
+    "https://shop.waxman.co.il/about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כסאות משרדיים",
+   "גיימינג",
+   "כסאות מנהלים",
+   "שולחנות עבודה",
+   "כללי",
+   "שולחנות מתכווננים",
+   "שולחנות משרדיים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "tamirkids",
@@ -445,7 +1331,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 136 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0509686047",
+    "1700505510"
+   ],
+   "email": [
+    "tamirkids5@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://tamirkids.co.il/",
+    "https://tamirkids.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://tamirkids.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://tamirkids.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מיטות ילדים",
+   "ארונות",
+   "שולחן וכוורת לילדים",
+   "חדרי ילדים",
+   "ארונות הזזה",
+   "כונניות",
+   "כסאות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "viva",
@@ -459,7 +1375,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 18 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0585588345"
+   ],
+   "email": [
+    "magnightinfo@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://viva.co.il/",
+    "https://viva.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://viva.co.il/הרעיון-והפיתוח/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מזרונים אורטופדיים מגנטיים",
+   "כריות",
+   "Flexi – מזרנים למיטות מתכווננות",
+   "משטחי שינה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "ktl",
@@ -473,7 +1414,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 1873 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים. בקטלוג מוצר בדיקה אחד ('מוצר לבדיקה', 1 ₪).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "039222451",
+    "0525323366"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://ktl.co.il/",
+    "https://ktl.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8-%d7%a2%d7%9d-%d7%a7%d7%a0%d7%99%d7%94-%d7%98%d7%95%d7%91%d7%94-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%a7%d7%95%d7%97%d7%95%d7%aa-%d7%95%d7%94/",
+    "https://ktl.co.il/product-category/aronot-hazaza/fast-delivery-sliding-wardrobes/",
+    "https://ktl.co.il/about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מיטות זוגיות",
+   "ארונות הזזה",
+   "ארונות הזזה 2 דלתות",
+   "חדרי שינה במבצע",
+   "ארונות בגדים 4 דלתות",
+   "חדרי ילדים",
+   "מיטות וחצי",
+   "ספריות קודש"
+  ],
+  "sells_other_verticals": [
+   "fashion"
+  ],
+  "categories_note_he": "ריהוט; יש גם תכשיטים (לפי סשן הגילוי) - לא ריהוט"
  },
  {
   "key": "tzemer",
@@ -487,7 +1460,41 @@
   "evidence": "סריקת בדיקה בזיכרון: 1120 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיסי אשראי, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "דרך ימית 10 מעלה אדומים",
+   "phone": [
+    "0737837713",
+    "035136173",
+    "0737784564",
+    "0737821178"
+   ],
+   "email": [
+    "support@tzemer.co.il",
+    "su*****@*******co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "משלוח עד הבית (השירות כרוך בתשלום או בהתאם למבצעים התקופתיים השונים) איסוף עצמי מסנפי הרשת. את שיטת המשלוח המועדפת, ניתן לבחור בעמוד הקופה לפני השלמת הפרטים. זמני אספקה : פריטים ש",
+   "source_urls": [
+    "https://tzemer.co.il/",
+    "https://tzemer.co.il/contact-us/",
+    "https://tzemer.co.il/shipping/",
+    "https://tzemer.co.il/writing-about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "rugs",
+   "מוצרים ב 20% הנחה",
+   "מוצרים ב 15% הנחה",
+   "OUTLET",
+   "הדמיה בבית שלך",
+   "New arrivals",
+   "מוצרים ב 25% הנחה",
+   "מוצרים ב 40% הנחה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "dreamhome",
@@ -501,7 +1508,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 560 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "089733754",
+    "0533038610"
+   ],
+   "email": [
+    "info@dreamhomeil.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ו חיפה זמן האספקה הוא עד 45 ימי עסקים. – אזור הערבה/אילת- אין אספקות. איסוף עצמי בלבד. – הובלה למצפה רמון והסביבה ויישובי ים-המלח: זמן אספקה עד 60 ימי עסקים, וכמו כן קיימת תוספת מח",
+   "source_urls": [
+    "https://dreamhomeil.com/",
+    "https://dreamhomeil.com/contact-us/",
+    "https://dreamhomeil.com/about-us/",
+    "https://dreamhomeil.com/terms-for-checkout/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "עודפים (ללא אחריות)",
+   "כורסאות",
+   "סלונים פינתיים",
+   "ספות תלת מושביות",
+   "שולחנות לסלון",
+   "כיסאות",
+   "סט ספות לסלון",
+   "מזנונים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "chaircoil",
@@ -515,7 +1553,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 706 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב העוצמה 15 אזור התעשייה טירת הכרמל",
+   "phone": [
+    "048575757"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://chair.co.il/",
+    "https://chair.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8-2/",
+    "https://chair.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+    "https://chair.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כסאות חוץ",
+   "כסאות למטבח",
+   "פינות ישיבה לחוץ",
+   "כורסאות",
+   "כסאות בר",
+   "פלטות למסעדות ובתי קפה",
+   "כיסאות מתכת לגינה",
+   "כיסאות בר יוקרתיים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "cohencenter",
@@ -529,7 +1595,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 521 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0546696038"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://cohencenter.co.il/",
+    "https://cohencenter.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "פינות אוכל",
+   "מערכות ישיבה לגינה",
+   "גריל גז",
+   "גרילים",
+   "מחסני פאנל",
+   "מיטות שיזוף",
+   "כסאות",
+   "טאבונים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "shorpitronot",
@@ -543,7 +1635,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 458 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים. שורה אחת אינה מוצר ('מותאם אישית', 1 ₪); ברזנט יד שנייה מסומן בכותרת.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ו ליצרן או יבואן המוצר לצורך בדיקה. 4.8 היה ולאחר ביצוע הזמנה באתר יתברר כי ה",
+   "phone": [
+    "0534519911"
+   ],
+   "email": [
+    "office@shorpitronot.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "נורי חימום צור קשר עמוד הבית / צור קשר צור קשר מדידה והתקנה בכל הארץ. איסוף עצמי בכפר מונש, עמק חפר, בתיאום מראש בלבד. אני מאשר/ת את תנאי השימוש ו מדיניות הפרטיות יצירת קשר פרטי הת",
+   "source_urls": [
+    "https://shorpitronot.co.il/",
+    "https://shorpitronot.co.il/contact-us/",
+    "https://shorpitronot.co.il/shipping-and-returns-policy/",
+    "https://shorpitronot.co.il/terms-and-conditions"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ריהוט בית",
+   "ארונות אחסון",
+   "מזנון לסלון",
+   "אוהלים",
+   "שמשיות לגינה",
+   "מערכות ישיבה לגינה",
+   "מטבחים"
+  ],
+  "sells_other_verticals": [
+   "general"
+  ],
+  "categories_note_he": "מזנונים, ארונות ומדפים - ריהוט; חומרי הצללה, כבלים ומהדקים - חומרי בניין, אין להם ענף אצלנו"
  },
  {
   "key": "visionsee",
@@ -557,7 +1681,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 412 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Bit, Mastercard, PCI, PayPal, Paypal, Visa. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "שסופקה בעת ביצוע ההזמנה. 1.2. ברוב המקרים, תהליך האספקה מורכב משני",
+   "phone": [
+    "0772317211",
+    "0505565373",
+    "0502158032"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "ידה ויש שינוי נציג מטעמנו מתקשר להודיע בעת הקמת ההזמנה האם יש אפשרות לאיסוף עצמי? יש אפשרות בתיאום ובתשלום מראש ללא אפשרות החלפה או ביטול בעת איסוף המוצר מה מדיניות ההחזרות שלכם? י",
+   "source_urls": [
+    "https://visionsee.co.il/",
+    "https://visionsee.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://visionsee.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://visionsee.co.il/about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "SALE",
+   "שולחנות",
+   "כורסאות",
+   "מערכות ישיבה",
+   "כיסאות",
+   "מזנונים וקונסולות",
+   "זוג שולחנות לסלון",
+   "מזנונים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "nammal",
@@ -571,7 +1725,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 406 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: bit, ביט, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "דרך חיפה 30, שער הצפון",
+   "phone": [
+    "0722000033",
+    "0508883119",
+    "033094769",
+    "043014943"
+   ],
+   "email": [
+    "online@nammal.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "———————————————————————————————————– ניתן לחסוך את עלות המשלוח על ידי איסוף עצמי של חלק מהמוצרים בימים א’-ה’ בין השעות 9:30-15:00 כתובת המרלו”ג: רחוב הפלד 38, חולון. יש לתאם את האי",
+   "source_urls": [
+    "https://www.nammalonline.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.nammalonline.co.il/returns/",
+    "https://www.nammalonline.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "New Arrival",
+   "חלל סלון וסביבת אירוח",
+   "כיסאות מעוצבים",
+   "הדומים",
+   "Outdoor",
+   "כסאות אוכל",
+   "פינות אוכל",
+   "שולחנות מעוצבים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "rahitli",
@@ -585,7 +1771,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 79 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "046324080",
+    "0546966140"
+   ],
+   "email": [
+    "appelnir@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.rahit-li.co.il/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארונות",
+   "מיטות ילדים",
+   "כוורות וכונניות",
+   "מיטות קומותיים",
+   "מיטה וחצי",
+   "פינות עבודה לילדים",
+   "ארונות פתיחה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "aradtextile",
@@ -599,7 +1812,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 102 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PAYPAL, bit, כרטיס אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "קניון מבנה דרך החטיבות 1",
+   "phone": [
+    "1800200424",
+    "048438594",
+    "046362709",
+    "0522565634"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.aradtextile.com/",
+    "https://www.aradtextile.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.aradtextile.com/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://www.aradtextile.com/%d7%a1%d7%a0%d7%99%d7%a4%d7%99%d7%9d/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "חדר רחצה",
+   "חדר שינה",
+   "ARAD OUTLET",
+   "Hotel Collection",
+   "מפות שולחן וראנרים",
+   "חדש באתר",
+   "מגבות מטבח",
+   "עולם הבית"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "מצעים, מגבות וטקסטיל לבית - כולם בריהוט"
  },
  {
   "key": "bathroomcoil",
@@ -613,7 +1858,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 186 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ה רחוב תמנע 3, א.ת. חולון",
+   "phone": [
+    "040790487"
+   ],
+   "email": [
+    "info@bathroom.co.il",
+    "info@bathroom.vangus-c2.lin"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://bathroom.co.il/",
+    "https://bathroom.co.il/contact/",
+    "https://bathroom.co.il/terms-of-use/",
+    "https://bathroom.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "סבוניות",
+   "אביזרי אמבטיה",
+   "מתקנים לנייר טואלט",
+   "מתקנים לניגוב ידיים מפלסטיק",
+   "פחים",
+   "אביזרי נגישות לנכים",
+   "פחי אשפה לבית",
+   "ROUND"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "אביזרי אמבטיה - כולם בריהוט (חדרי רחצה)"
  },
  {
   "key": "sleepspa",
@@ -627,7 +1904,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 46 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, סליקה, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "מרקוני 19 צ’ק פוסט ,חיפה ליצירת קשר השאירו את הפר",
+   "phone": [
+    "0549089227"
+   ],
+   "email": [
+    "sleepspamail@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.sleepspa.co.il/",
+    "https://www.sleepspa.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.sleepspa.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://www.sleepspa.co.il/אודות/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "SALE",
+   "הדומים - שידות",
+   "הדומים",
+   "ספה נפתחת למיטה זוגית אורטופדית",
+   "ספות אירוח",
+   "מיטות יחיד",
+   "מיטות מעוצבות",
+   "מזרונים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "redwood",
@@ -641,7 +1948,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 149 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "דרך חיפה 44, קרית אתא",
+   "phone": [
+    "0747452410",
+    "*2978",
+    "0737590329",
+    "2978"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.redwood.co.il/",
+    "https://www.redwood.co.il/contactus/",
+    "https://www.redwood.co.il/locations/",
+    "https://www.redwood.co.il/aboutus/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארונות ברוחב 300 ס\"מ",
+   "ארונות ברוחב 270 ס\"מ",
+   "ארונות ברוחב 240 ס\"מ",
+   "ארונות ברוחב 200 ס\"מ",
+   "ארונות ברוחב 180 ס\"מ",
+   "ארונות ברוחב 160 ס\"מ",
+   "ארונות ברוחב 120 ס\"מ",
+   "חזית מלמין ודלת מראה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kingmagic",
@@ -655,7 +1993,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 31 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Bit, Google Pay, PCI, כרטיס אשראי, כרטיסי אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "העבודה 28, אשקלון",
+   "phone": [
+    "0538212278",
+    "086750366"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "אתכם ולהחליף במידת הצורך אם המוצר פגום או שהייתה טעות בהזמנה מצידנו. איסוף עצמי : קיימת אפשרות לאיסוף עצמי ממחסן החברה הממוקם באשקלון העבודה 28 , בתיאום מראש. אופן התשלום: התשלום",
+   "source_urls": [
+    "https://kingmagic.co.il/",
+    "https://kingmagic.co.il/contact-us/",
+    "https://kingmagic.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97/",
+    "https://kingmagic.co.il/about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "דילים חמים",
+   "כיסאות פינות אוכל",
+   "כל המיטות",
+   "מיטה וחצי",
+   "כיסאות בר",
+   "כיסא קפוצ'ינו",
+   "כיסא פינת אוכל ברלין שילוב עץ ודמוי עור",
+   "כיסא עץ מלא דגם אוליב בשילוב דמוי עור"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "carpetcoil",
@@ -669,7 +2036,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 40 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים. בקטלוג מוצר בדיקה אחד ('test', 1 ₪).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' הצורפים 4 א",
+   "phone": [
+    "0737599978"
+   ],
+   "email": [
+    "office@carpet.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://carpet.co.il/",
+    "https://carpet.co.il/contact/",
+    "https://carpet.co.il/about/",
+    "https://carpet.co.il/about-us/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "שטיח מטבח 100% פוליאמיד",
+   "חבילות",
+   "שטיחים מעוצבים",
+   "שטיחי נוי עגולים",
+   "שטיחי נוי גדולים",
+   "קוויק אנד ברייט",
+   "גבישי קריסטל"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "mrahit",
@@ -683,7 +2079,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 94 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים. שורה אחת אינה מוצר ('תוספת תשלום', 1 ₪).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב האורגים 4 ב\"ש",
+   "phone": [
+    "086230177",
+    "0507381013"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://mrahit.com/",
+    "https://mrahit.com/contact-us/",
+    "https://mrahit.com/about-me/",
+    "https://mrahit.com/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa-%d7%95%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "פינות אוכל",
+   "מערכות ישיבה",
+   "כיסאות",
+   "מיטות נוער עם ראש",
+   "מיטות מרופדות",
+   "כורסאות מעוצבות",
+   "כורסאות COMFORT",
+   "חדרי שינה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "galor",
@@ -697,7 +2122,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 1090 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: תשלום מאובטח. ברקוד תקין ב-69% מהמוצרים. הזמנה בוואטסאפ מוצעת כאפשרות נוספת לצד התשלום באתר.",
   "barcode_share": 69,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "שדרות שוורץ 10, א.ת צפוני, לוד. אם אין באפשרות הלקוח",
+   "phone": [
+    "0503346578",
+    "039044413"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "לוד ראשון-חמישי 9:30-18:00 | שישי וערבי חג: 09:00-14:00 | מוצ”ש: סגור איסוף עצמי בימים א’-ה’: 9:00 עד 17:00 שירות לקוחות אודות שירות לקוחות תנאים כלליים ואחריות הצהרת נגישות תקנון",
+   "source_urls": [
+    "https://www.galor-online.co.il/",
+    "https://www.galor-online.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.galor-online.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://www.galor-online.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כסאות",
+   "בריכות",
+   "פינות אוכל",
+   "פינת ישיבה לחצר ולגינה",
+   "גלאור PREMIUM",
+   "אביזרים לבריכה",
+   "אביזרים לטאבונים/מעשנות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "zaga",
@@ -711,7 +2164,40 @@
   "evidence": "סריקת בדיקה בזיכרון: 383 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, סליקה, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים. בתקנון: באתר התשלום בכרטיסי אשראי או בהזמנה טלפונית.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0737599953",
+    "0737599952",
+    "039034888",
+    "0737024443"
+   ],
+   "email": [
+    "info@zaga.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "נות לקירות על ידי המובילים. *מינימום הובלה והרכבה 160 ₪. ניתן גם לבצע איסוף עצמי ללא עלות מהמרכז הלוגיסטי שלנו בכתובת החרוב 1, פארק תעשיות חבל מודיעין. האיסוף עצמי מתבצע בימים א’,ג",
+   "source_urls": [
+    "https://www.zaga.co.il/",
+    "https://www.zaga.co.il/contact/",
+    "https://www.zaga.co.il/branches/",
+    "https://www.zaga.co.il/delivery/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ZAGAMIX",
+   "מבחר פינות אוכל מעוצבות - קטלוג 2026",
+   "כסאות",
+   "NEW",
+   "OUTLET",
+   "SALE",
+   "שולחנות אוכל מלבניים",
+   "שולחנות אוכל"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kalnoach",
@@ -725,7 +2211,40 @@
   "evidence": "סריקת בדיקה בזיכרון: 311 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, סליקה, עד 3 תשלומים. ברקוד תקין ב-3% מהמוצרים. בקטלוג מוצר בדיקה אחד ('test', 1 ₪); הצעת מחיר בוואטסאפ מוצעת רק לריהוט משרד שלם.",
   "barcode_share": 3,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "פתח תקווה, הסדנה 9 הנמכרים ביותר הנמכר ביותר כסא דגם \"מילנ",
+   "phone": [
+    "0737597180",
+    "0506515194",
+    "0549596092"
+   ],
+   "email": [
+    "kalnoah@vavadoo.co.il",
+    "info@kalnoah.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "יבואן מחירים מיוחדים אחריות לשנה בכפוף לתנאי האחריות משלוח עד הבית או איסוף עצמי אולם תצוגה פתח תקווה, הסדנה 9 הנמכרים ביותר הנמכר ביותר כסא דגם \"מילניום/גל\" 3 צבעים לבחירה ₪550 הו",
+   "source_urls": [
+    "https://www.kalnoach.co.il/",
+    "https://www.kalnoach.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.kalnoach.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://www.kalnoach.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "שולחנות לחדרי ישיבות",
+   "פינות המתנה",
+   "ארונות ופתרונות אחסון",
+   "שולחנות מחשב",
+   "כסאות אורחים",
+   "דלפקי קבלה",
+   "שולחנות מנהלים",
+   "כסאות מחשב / עבודה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "onedin",
@@ -739,7 +2258,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 51 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0524026638"
+   ],
+   "email": [
+    "onedin@onedintex.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "זמן האספקה עשוי להתארך מעט, אבל אנחנו תמיד נעדכן אתכם מראש. האם אפשר לאסוף את ההזמנה מהחנות הפיזית? בוודאי! ניתן לבחור באיסוף עצמי מהחנות שלנו , בשעות הפעילות ותיאום מראש. נשמח גם",
+   "source_urls": [
+    "https://onedintex.com/",
+    "https://onedintex.com/contact-us/",
+    "https://onedintex.com/about/",
+    "https://onedintex.com/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מציאון",
+   "שמיכות",
+   "מגבות וחלוקי רחצה",
+   "מצעי פלנל – מצעים חמים"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "מצעים וטקסטיל לבית - כולם בריהוט"
  },
  {
   "key": "mandelboim",
@@ -753,7 +2299,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 12 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "· שיזף 2, שער הנגב א׳-ה׳ 9:30-17:30 · ו׳ 9:00-12:00 074-7244844 למ",
+   "phone": [
+    "086836965",
+    "0747244816",
+    "039389777",
+    "0747244844"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "זרן מתכוונן (באותה הזמנה) 550 ש\"ח מצעים, כריות ומוצרים משלימים 60 ש\"ח איסוף עצמי מאחד מסניפי הרשת ללא עלות אופן הגבייה: עלות המשלוח נגבית בגבייה טלפונית נפרדת בסמוך למועד האספקה, ב",
+   "source_urls": [
+    "https://www.mandelboim.com/",
+    "https://www.mandelboim.com/%d7%97%d7%a0%d7%95%d7%99%d7%95%d7%aa-%d7%9e%d7%96%d7%a8%d7%95%d7%a0%d7%99%d7%9d/",
+    "https://www.mandelboim.com/branches/",
+    "https://www.mandelboim.com/shipping/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כריות ומצעים",
+   "שידות",
+   "מיטות יהודיות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "mizranonline",
@@ -767,7 +2339,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 41 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Apple Pay, Google Pay, MasterCard, Mastercard, VISA, Visa. ברקוד תקין ב-0% מהמוצרים. דמי ההובלה משולמים למוביל.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0587659965"
+   ],
+   "email": [
+    "mizranonline@gmail.com",
+    "rahit-mifratz@gmail.com",
+    "rahitmifratz@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "\"מזרן אונליין\" לא יהיה אחראי על פגמים או נזקים למוצר שנאסף ע”י הלקוח באיסוף עצמי ו/או הורכב על ידו . לא תינתן אחראיות למוצרים באיסוף עצמי . אחריות ושירות \"מזרן אונליין\" אחראי לריהו",
+   "source_urls": [
+    "https://mizran-online.com/",
+    "https://mizran-online.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://mizran-online.com/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%a0%d7%95/",
+    "https://mizran-online.com/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מיטות מרופדות",
+   "בסיס מיטה מעץ"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "vdivani",
@@ -781,7 +2379,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 428 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי, סליקה, עד 10 תשלומים, עד 12 תשלומים, עד 24 תשלומים. ברקוד תקין ב-0% מהמוצרים. ליד המחיר מופיע גם פירוק ל-12 תשלומים; המחיר שנקלט הוא המחיר המלא.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רוז'נסקי 11, ראשון לציון, 7574516 Waze Google Maps",
+   "phone": [
+    "*6759",
+    "0543314775"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "מכירות: א'-ה' 9:00-21:00 ימי ו' וערבי חג 9:00-15:00 מוצ\"ש 18:20-22:00 איסוף עצמי: כתובת אודם 15 בית שמש שעות פעילות ימים א'-ד' – בין 9:00-13:00 *לא ניתן לבצע איסוף עצמי בימי שישי ו",
+   "source_urls": [
+    "https://vdivani.co.il/",
+    "https://vdivani.co.il/contacts/",
+    "https://vdivani.co.il/product-category/מזרנים/",
+    "https://vdivani.co.il/branches/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מבצעים",
+   "ייצור מקומי",
+   "no250",
+   "Divani 2023 Collection",
+   "30% הנחה קולקצייה חדשה",
+   "New Collection",
+   "כיסאות לפינת אוכל",
+   "70-p"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "sipurpashut",
@@ -795,7 +2422,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 1850 מוצרים. 3 דפי מוצר נפתחו בדפדפן רגיל (האתר עונה 429 לבקשה אוטומטית): 3 מתוך 3 מחירים זהים לסורק, כפתור הוספה לסל ב-3. סימני תשלום באתר: Paypal, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' שבזי 36, נוה צדק",
+   "phone": [
+    "035107040"
+   ],
+   "email": [
+    "info@sipurpashut.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "פן יומיומי, והספרים שלנו נשלחים לכל הארץ וגם אל מעבר לים. יש אפשרות ל'איסוף עצמי' מנקודות חלוקה ברחבי הארץ וגם מהחנות עצמה כל יום בין השעות 09:00 - 18:00 וביום ו' בין השעות 9:00 -",
+   "source_urls": [
+    "https://www.sipurpashut.com/",
+    "https://www.sipurpashut.com/pages/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8",
+    "https://www.sipurpashut.com/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D",
+    "https://www.sipurpashut.com/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "no-discount",
+   "שירה עברית",
+   "אהבה",
+   "ספרות אמריקאית",
+   "סיפורים קצרים",
+   "ספרות אנגלית",
+   "אבל ושכול"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "ybook",
@@ -809,7 +2465,41 @@
   "evidence": "סריקת בדיקה בזיכרון: 1830 מוצרים. 3 דפי מוצר נפתחו בדפדפן רגיל (האתר עונה 429 לבקשה אוטומטית): 3 מתוך 3 מחירים זהים לסורק, כפתור הוספה לסל ב-3. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב נח מוזס 1, אזור התעשייה - בית ידיעות",
+   "phone": [
+    "037683333",
+    "0524388898",
+    "035376101"
+   ],
+   "email": [
+    "gopal.bariya@identixweb.in",
+    "michal-b@yedbooks.co.il",
+    "mzkirut@yedbooks.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "חלוקה בעלות 15 ש\"ח הזמנות מעל 199 ₪ - משלוח עם שליח עד הבית ללא עלות איסוף עצמי ממרלו\"ג ידיעות ספרים, רח' הירקון 35, יבנה. בתיאום מראש, בוואטסאפ - 052-4388898, עד שלושה ימי עסקים.",
+   "source_urls": [
+    "https://ybook.co.il/",
+    "https://ybook.co.il/pages/contact",
+    "https://ybook.co.il/pages/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8",
+    "https://ybook.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "2022-2024",
+   "SHOPPING-IL-2026",
+   "books4for199",
+   "sale_september2025",
+   "2025",
+   "2026",
+   "2018-2021",
+   "2010-2017"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "yadvashem",
@@ -823,7 +2513,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 935 מוצרים. 3 דפי מוצר נפתחו בדפדפן רגיל (האתר עונה 429 לבקשה אוטומטית): 3 מתוך 3 מחירים זהים לסורק, כפתור הוספה לסל ב-3. סימני תשלום באתר: Google Pay, PayPal, כרטיס אשראי, כרטיסי אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [],
+   "email": [
+    "yadvashem.store@yadvashem.org.il",
+    "eszter.stern@yadvashem.org.il",
+    "webmaster@yadvashem.org.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://store.yadvashem.org/en-us/policies/terms-of-service"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "NO-30-OFF",
+   "Yad Vashem Studies",
+   "אושוויץ",
+   "Auschwitz",
+   "קובץ מחקרים",
+   "Children in the Holocaust",
+   "Art"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "babel",
@@ -837,7 +2553,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 431 מוצרים. 3 דפי מוצר נפתחו בדפדפן רגיל (האתר עונה 429 לבקשה אוטומטית): 3 מתוך 3 מחירים זהים לסורק, כפתור הוספה לסל ב-3. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "037683333",
+    "0524388898"
+   ],
+   "email": [
+    "editorial@babel.co.il",
+    "info@babel.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.babel.co.il/",
+    "https://www.babel.co.il/pages/%D7%A6%D7%A8%D7%95-%D7%A7%D7%A9%D7%A8",
+    "https://www.babel.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D",
+    "https://www.babel.co.il/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כל הספרים באתר",
+   "50% הנחה יולי 2026",
+   "Digital",
+   "אדריכלות",
+   "ז'ורז' פרק",
+   "אנימה מונדי",
+   "אמריקה",
+   "houellebecq"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "lazula",
@@ -851,7 +2599,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 113 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0507620333"
+   ],
+   "email": [
+    "lazulaa@gmail.com",
+    "lazulaa@gmail.o"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "המקורים וללא כל פגם וזאת לא יאוחר משני ימי עסקים. חברת לה זולה יכולה לאסוף את המוצר מבית הלקוח וזאת בתוספת תשלום של 350 ש''ח לאזורי חדרה-גדרה ונתון לשיקול דעת החברה ולזמינות ההובל",
+   "source_urls": [
+    "https://www.lazula.co.il/",
+    "https://www.lazula.co.il/contact",
+    "https://www.lazula.co.il/about",
+    "https://www.lazula.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ריהוט גן מעץ",
+   "פופים",
+   "פינת זולה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "arthome",
@@ -865,7 +2639,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 126 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: paypal. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0534862063",
+    "046563623",
+    "046611745"
+   ],
+   "email": [
+    "info@arthome.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.arthome.co.il/",
+    "https://www.arthome.co.il/contact",
+    "https://www.arthome.co.il/about",
+    "https://www.arthome.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ריהוט לסלון",
+   "פינות אוכל",
+   "חדרי שינה",
+   "ריהוט משלים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "sofa4u",
@@ -879,7 +2681,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 105 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: paypal, עד 12 תשלומים, עד 3 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "השר חיים משה שפירא 4, ראשון לציון (מבנה תעשייה מול דוכן הפיס",
+   "phone": [
+    "0723306446",
+    "000000000",
+    "035505678"
+   ],
+   "email": [
+    "info@sofa4u.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "י הטיפול והמשלוח יהיו נקובים במפרט המוצר. 4.10 הרוכש יהיה רשאי לבחור באיסוף עצמי ממחסני המוכר ולקבל לידיו את המוצר באופן עצמאי. במקרה כזה, הרוכש יהיה פטור מדמי טיפול ומשלוח. 10. תש",
+   "source_urls": [
+    "https://www.sofa4u.co.il/",
+    "https://www.sofa4u.co.il/contact",
+    "https://www.sofa4u.co.il/about",
+    "https://www.sofa4u.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מזנון/ שולחן/ קונזולה",
+   "מערכות ישיבה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "bigsleeper",
@@ -893,7 +2721,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 117 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, תשלומים ללא ריבית. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0537018869",
+    "1700701992",
+    "0536206619"
+   ],
+   "email": [
+    "sleepin96@gmail.com",
+    "sleep-in@bezeqint.net"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "קומו של הלקוח, וזאת על פי מחירון הובלות של ביג סליפר בע\"מ. הלקוח יכול לאסוף את המוצר ישירות מהספק, וזאת בתיאום מראש עם הספק באשר למקום ומועד האיסוף. במקרה של איסוף המוצר על ידי הלק",
+   "source_urls": [
+    "https://www.big-sleeper.co.il/",
+    "https://www.big-sleeper.co.il/contact",
+    "https://www.big-sleeper.co.il/about",
+    "https://www.big-sleeper.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מזרני מותגים",
+   "מבצעים חמים!",
+   "מזרונים עד 3000 ש\"ח"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "homebath",
@@ -907,7 +2763,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 69 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: paypal, עד 5 תשלומים. ברקוד תקין ב-0% מהמוצרים. בדף מוזכרת גם מכירה סיטונאית לחנויות בתיאום מראש; המחיר באתר הוא לקונה רגיל.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב נח מוזס 6 ראשון לציון מכירה סיטונאי",
+   "phone": [
+    "0737576923",
+    "0503444496"
+   ],
+   "email": [
+    "homebath5@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "י משלוח בתשלום הראשון. הלקוח רשאי לאסוף מוצר מהספק בתיאום מראש. במקרה איסוף עצמי לא ייגבו דמי משלוח. הובלת מדרכה תשולם על-ידי הלקוח בלבד. שירות לקוחות אין אחריות על טוחני אשפה ומוצ",
+   "source_urls": [
+    "https://www.homebath.co.il/",
+    "https://www.homebath.co.il/contact",
+    "https://www.homebath.co.il/about",
+    "https://www.homebath.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ארונות אמבטיה ומשטחי שיש"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "ארונות אמבטיה, מקלחונים וכלים סניטריים - כולם בריהוט (חדרי רחצה)"
  },
  {
   "key": "gardensale",
@@ -921,7 +2802,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 301 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 18 תשלומים, עד 6 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' פנקס צבי 28 עפולה - בניין צהוב עם גג כחול (ניתן לר",
+   "phone": [
+    "0775449824",
+    "092523981",
+    "097711773",
+    "0587505550"
+   ],
+   "email": [
+    "service@gardensale.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.gardensale.co.il/",
+    "https://www.gardensale.co.il/contact",
+    "https://www.gardensale.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.gardensale.co.il/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ריהוט לחצר ולמרפסת",
+   "עגלות אשפה/פחים",
+   "מבצעי נובמבר"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "effectiveshop",
@@ -935,7 +2844,31 @@
   "evidence": "סריקת בדיקה בזיכרון: 156 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 12 תשלומים, עד 6 תשלומים, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב תמר 4, מושב שדה יצחק",
+   "phone": [
+    "046229907"
+   ],
+   "email": [
+    "effective@bezeqint.net"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.effective-shop.co.il/",
+    "https://www.effective-shop.co.il/contact",
+    "https://www.effective-shop.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.effective-shop.co.il/588825--free-shipping"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מחסני גינה"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "מחסני גינה וארונות שירות - כולם בריהוט (גן)"
  },
  {
   "key": "bbcenter",
@@ -949,7 +2882,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 156 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, PayPal, כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "שדרות רבי יהודה הנשיא 5 בית שמש",
+   "phone": [
+    "025666561"
+   ],
+   "email": [
+    "info@bb-center.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "זמן משלוח הם שונים ממה שצויין מעלה, ומה שקובע היא מה שרשום בסוג משלוח איסוף עצמי: הלקוח מוזמן לבחור באופציית איסוף עצמי ללא תשלום, מהחנות בבית שמש בימי הפעילות עד השעה 13:00 בלבד,",
+   "source_urls": [
+    "https://www.bb-center.co.il/",
+    "https://www.bb-center.co.il/contact",
+    "https://www.bb-center.co.il/745640-%D7%90%D7%91%D7%99%D7%96%D7%A8%D7%99-%D7%9E%D7%A9%D7%9C%D7%95%D7%97-%D7%9E%D7%A0%D7%95%D7%AA",
+    "https://www.bb-center.co.il/pages/41623-%D7%AA%D7%A2%D7%A8%D7%99%D7%A3-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כלי בית"
+  ],
+  "sells_other_verticals": [
+   "home"
+  ],
+  "categories_note_he": "רשומה בריהוט, אבל הקטלוג הוא כלי בית ומטבח - שייך לבית"
  },
  {
   "key": "sfree",
@@ -963,7 +2922,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 152 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Apple Pay, Google Pay, bit, כרטיס אשראי, עד 12 תשלומים, עד 3 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "צומת כוכב יאיר, כביש 444 (פנייה ימינה לפני תחנת דלק פז) לינק ל",
+   "phone": [
+    "097493591",
+    "099661035"
+   ],
+   "email": [
+    "office@s-free.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "יגוד חורף לחיילים ולמטיילים ציוד לחייל ולמתגייס אודות צור קשר התחברות איסוף עצמי בכוכב יאיר ביטול עסקאות משלוחים והחזרות לעסקים ולמוסדות הוסף לעגלה ₪ קטגוריות ראשיות אביזרים ופתרונ",
+   "source_urls": [
+    "https://www.s-free.co.il/",
+    "https://www.s-free.co.il/contact",
+    "https://www.s-free.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.s-free.co.il/pages/6358-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA-%D7%95%D7%91%D7%99%D7%98%D7%95%D7%9C%D7%99%D7%9D"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים ופתרונות לבית ולמטבח"
+  ],
+  "sells_other_verticals": [
+   "home"
+  ],
+  "categories_note_he": "ארונות שירות ואחסון - ריהוט; 'אביזרים ופתרונות לבית' - בית"
  },
  {
   "key": "labebe",
@@ -977,7 +2963,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 155 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 10 תשלומים, עד 5 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב נחום חת 9, חיפה איסוף / החזרת מוצרים באמצעות החבר",
+   "phone": [
+    "048734472",
+    "0739483462"
+   ],
+   "email": [
+    "info@2mybaby.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "וכן למשלוח. אפשרויות משלוח בעת ביצוע ההזמנה ניתן לבחור את סוג המשלוח: איסוף עצמי מהחנות ברחוב נחום חת 9, חיפה לאחר קבלת הודעה כי ההזמנה מוכנה חשוב לדעת: ברכישת ריהוט באיסוף עצמי, כ",
+   "source_urls": [
+    "https://www.2mybaby.co.il/",
+    "https://www.2mybaby.co.il/contact",
+    "https://www.2mybaby.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.2mybaby.co.il/pages/56043-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "נובמבר סייל 2026"
+  ],
+  "sells_other_verticals": [
+   "baby"
+  ],
+  "categories_note_he": "רשומה בריהוט; ריהוט לחדר תינוק - ריהוט, שאר מוצרי התינוקות - תינוקות"
  },
  {
   "key": "insnet",
@@ -991,7 +3004,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 329 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי האשראי, סליקה, עד 10 תשלומים, עד 2 תשלומים. ברקוד תקין ב-0% מהמוצרים. דמי ההובלה משולמים למוביל.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0776630078",
+    "089750303"
+   ],
+   "email": [
+    "insnet2003@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ל עם כסאות נוספים יש להוסיף 50 ש\"ח לכל זוג כסאות. אין אפשרות לאיסוף עצמי אלא אם סוכם אחרת. מניין ימי האספקה יחל מיום אישור העסקה ע",
+   "source_urls": [
+    "https://www.insnet.co.il/",
+    "https://www.insnet.co.il/contact",
+    "https://www.insnet.co.il/about",
+    "https://www.insnet.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מזרנים",
+   "ארונות הזזה ופתיחה",
+   "חדרי שינה",
+   "חדרי ילדים ונוער",
+   "כונניות ספריות",
+   "ספות נוער ואירוח",
+   "מיטות מרופדות",
+   "קומודות שידות וקונסולות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "hamechola",
@@ -1005,7 +3049,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 82 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 10 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "הנחלים 6, מושב בצרה",
+   "phone": [
+    "097604499",
+    "0537490970",
+    "097462186"
+   ],
+   "email": [
+    "c@hamechola.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.hamechola.co.il/",
+    "https://www.hamechola.co.il/contact",
+    "https://www.hamechola.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.hamechola.co.il/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מחסני גינה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "shopgarden",
@@ -1019,7 +3088,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 433 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, עד 10 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "כפי שהוקלדה בדף הקניה / דף ההזמנה בתוך 7 ימי עסקים מיום אישור חברת האשראי, אלא א",
+   "phone": [
+    "0548635566"
+   ],
+   "email": [
+    "shivook3000@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "תשלומים רשאי מפעיל האתר לגבות את דמי המשלוח בתשלום הראשון. הלקוח רשאי לאסוף את המוצר ישירות ממפעיל האתר, בתיאום מראש עם עובדי שופ גארדן . באשר למקום ומועד האיסוף - בד\"כ המקום יהיה",
+   "source_urls": [
+    "https://www.shopgarden.co.il/",
+    "https://www.shopgarden.co.il/contact",
+    "https://www.shopgarden.co.il/about",
+    "https://www.shopgarden.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ריהוט גן",
+   "מנגל גז וטאבונים",
+   "מוצרי הצללה",
+   "נדנדות \\ ערסלים",
+   "ספסלים לגינה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "todo",
@@ -1033,7 +3129,34 @@
   "evidence": "סריקת בדיקה בזיכרון: 156 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, עד 5 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "שדרות ארלוזורוב 28 עפולה מוזמנים לבקר אותנו גם ב חנות אינ",
+   "phone": [
+    "0548080057",
+    "0765101408"
+   ],
+   "email": [
+    "todob@todob.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.todob.co.il/",
+    "https://www.todob.co.il/contact",
+    "https://www.todob.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.todob.co.il/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מצעים וכלי מיטה"
+  ],
+  "sells_other_verticals": [
+   "home"
+  ],
+  "categories_note_he": "רשומה בריהוט; מצעים - ריהוט/טקסטיל, כלי מטבח ועיצוב - בית"
  },
  {
   "key": "pierrecardinkids",
@@ -1047,7 +3170,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 134 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, עד 6 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0537797474"
+   ],
+   "email": [
+    "pierrecardinkidss@gmail.com",
+    "aspakotweb@gmail.com",
+    "new2baby@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "החנות ו/או הספק לגבות את דמי המשלוח בתשלום הראשון. 4. הלקוח יהיה רשאי לאסוף את המוצר ישירות מהחנות וזאת בתיאום מראש עם החנות. 5. מוסכם כי במקרה של איסוף ע\"י הלקוח לא יגבו מהלקוח דמ",
+   "source_urls": [
+    "https://www.pierrecardinkidsroom.co.il/",
+    "https://www.pierrecardinkidsroom.co.il/contact",
+    "https://www.pierrecardinkidsroom.co.il/about",
+    "https://www.pierrecardinkidsroom.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "SALE",
+   "ריהוט ומזרונים"
+  ],
+  "sells_other_verticals": [
+   "baby"
+  ],
+  "categories_note_he": "ריהוט ילדים ונוער - ריהוט; ריהוט ומוצרי תינוקות - תינוקות"
  },
  {
   "key": "diez",
@@ -1061,7 +3213,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 4088 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיסי אשראי, כרטיסי האשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "לזרוב 25, ראשון לציון",
+   "phone": [
+    "039611776"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://diez.co.il/",
+    "https://diez.co.il/contact-us/",
+    "https://diez.co.il/%d7%9b%d7%9c%d7%9c%d7%99/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%93%d7%99%d7%90%d7%96/",
+    "https://diez.co.il/terms/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ציוד נלווה לאולפן והגברה",
+   "גיטרה חשמלית",
+   "גיטרה בס",
+   "תאורה",
+   "ציוד נלווה לגיטרות",
+   "גיטרה אקוסטית",
+   "אקוסטיקה",
+   "רמקולים מוגברים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "askol",
@@ -1075,7 +3255,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 4478 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, סליקה, עד 24 תשלומים, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "אברבאנל 82, תל אביב",
+   "phone": [
+    "0502627377",
+    "035590722",
+    "048862887",
+    "0525522415"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "ח ווסאטפ בלבד 052-5522415 (אסף) מרלוג לב הארץ - ראש העין (הזמנות אתר באיסוף עצמי בלבד) כתובת: התאנה 6, ראש העין איסוף עצמי של סחורה לאחר הזמנה באתר והמתנה לאישור שציוד מוכן לאיסוף",
+   "source_urls": [
+    "https://www.askol.co.il/",
+    "https://www.askol.co.il/contact/",
+    "https://www.askol.co.il/about-us/",
+    "https://www.askol.co.il/privacy-policy/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "Special Price",
+   "מפוחית",
+   "אפקטים לגיטרות",
+   "פיקאפ לגיטרה",
+   "תופי סנר",
+   "רמקול פאסיבי",
+   "אוזניות לאולפן",
+   "גיטרה אקוסטית"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kolhamusica",
@@ -1089,7 +3300,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 5070 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי האשראי, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים. פריטי יד שנייה מסומנים בכותרת (74 בדגימה).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "נו: חורי 2, חיפה מגדל הנביאים בואו אלינו השאירו פר",
+   "phone": [
+    "048624424",
+    "0545841704"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://kolhamusica.com/",
+    "https://kolhamusica.com/contact-us/",
+    "https://kolhamusica.com/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://kolhamusica.com/musical-instruments-store-in-israel/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מיקרופונים אולפניים",
+   "כבלים להגברה",
+   "מפוחיות ומלודיקות",
+   "אביזרים Line Array",
+   "סטנדים לרמקולים",
+   "מיקרופונים אלחוטיים",
+   "רמקולים מוגברים",
+   "ספיגה Absorption"
+  ],
+  "sells_other_verticals": [
+   "electronics"
+  ],
+  "categories_note_he": "כלי נגינה - מוזיקה; מקרנים ולוחות - אלקטרוניקה"
  },
  {
   "key": "ginges",
@@ -1103,7 +3346,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 5403 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, כרטיס אשראי, כרטיסי אשראי, סליקה, עד 12 תשלומים, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים. קטגוריית OUTLET היא מוצרים חדשים של מותגי הבית באחריות יבואן.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "שטנד 34, קרית אתא",
+   "phone": [
+    "0554526468"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "G Stage Skirt. ג'ינג'ס היא היבואן הבלעדי של V-KING בישראל. רוב הבמות באיסוף עצמי מהחנות… הצלצול החכם - לבית הספר ומוסדות במות לאירועים ובמות ניידות התקנת מערכות סאונד התקנת תאורה ו",
+   "source_urls": [
+    "https://www.ginges.co.il/",
+    "https://www.ginges.co.il/contact-us/",
+    "https://www.ginges.co.il/about/",
+    "https://www.ginges.co.il/terms/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים לתופים",
+   "כבלים - Roxtone",
+   "כלי נשיפה",
+   "מיתרים וציוד משלים לגיטרות",
+   "כלי הקשה",
+   "קייסים ומארזים לציוד הגברה ותאורה",
+   "מחברים",
+   "דרבוקות, קחונים, בונגוס וקונגוס"
+  ],
+  "sells_other_verticals": [
+   "electronics"
+  ],
+  "categories_note_he": "הגברה, תאורת במה, כלי נגינה - מוזיקה; מסכי לד, הקרנה, גיימינג ומחשוב - אלקטרוניקה"
  },
  {
   "key": "drumbite",
@@ -1117,7 +3391,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 2259 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיסי האשראי, עד 18 תשלומים, תשלומים ללא ריבית. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "025000632",
+    "0509268249"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "ריקה נראה שעדיין לא בחרת מוצרים... שליח עד הבית 2–7 ימי עסקים · 50 ₪ איסוף עצמי חינם מהחנות, החבצלת 6 ירושלים יש לך קוד הנחה? החל סך הכל: ₪ 0.00 המשך בקניות העגלה שלך ריקה... דראם",
+   "source_urls": [
+    "https://www.drumbite.co.il/",
+    "https://www.drumbite.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://www.drumbite.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "Meinl_brand",
+   "Natal/Marshall Drums_brand",
+   "Istanbul Mehmet_brand",
+   "Remo_brand",
+   "Drumbite_brand",
+   "Canopus_brand",
+   "Hardcase_brand",
+   "Code_brand"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "shalmon",
@@ -1131,7 +3433,40 @@
   "evidence": "סריקת בדיקה בזיכרון: 1531 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. 'כניסת סיטונאים' הוא קישור בתפריט; המחיר הוא לגולש רגיל.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "לפי בחירתך. 5.2 אספקת המוצרים שנרכשו באמצעות האתר באמ",
+   "phone": [
+    "049887516",
+    "049580405",
+    "0522263192",
+    "035586439"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://shalmonmusic.co.il/",
+    "https://shalmonmusic.co.il/contact",
+    "https://shalmonmusic.co.il/terms-and-conditions",
+    "https://shalmonmusic.co.il/privacy-policy-duplicate"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מצילות",
+   "מפוחית",
+   "גיטרות קלאסיות",
+   "גיטרה חשמלית",
+   "כלים אתניים וטיפוליים",
+   "אביזרים לגיטרה",
+   "אוזניות"
+  ],
+  "sells_other_verticals": [
+   "electronics"
+  ],
+  "categories_note_he": "כלי נגינה והגברה - מוזיקה; אוזניות - אלקטרוניקה"
  },
  {
   "key": "musicgate",
@@ -1145,7 +3480,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 2400 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: סליקה, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "כתובת: בר כוכבא 29, פתח תקווה",
+   "phone": [
+    "039130331",
+    "098337015"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://musicgate.co.il/",
+    "https://musicgate.co.il/צור-קשר",
+    "https://musicgate.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8",
+    "https://musicgate.co.il/%d7%9e%d7%99%d7%95%d7%96%d7%99%d7%a7-%d7%92%d7%99%d7%99%d7%98-%d7%a1%d7%a0%d7%99%d7%a4%d7%99%d7%9d"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "גיטרות",
+   "אביזרים וחלקים לגיטרה",
+   "אפקטים",
+   "נרתיקים וארגזים",
+   "מצילות",
+   "מיתרים",
+   "SONOR",
+   "אביזרים לתופים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "nextpro",
@@ -1159,7 +3523,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 3447 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PayPal, כרטיסי אשראי, סליקה, עד 24 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "\\u05d4\\u05e0\\u05d2\\u05e8 4, \\u05db\\u05e4\\u05e8 \\u05e1\\u05d1\\u05d0",
+   "phone": [
+    "036700606",
+    "097718555",
+    "0723373366"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.next-pro.co.il/",
+    "https://www.next-pro.co.il/צור-קשר/",
+    "https://www.next-pro.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.next-pro.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מיקרופון קונדנסר",
+   "כל הפדאלים והאפקטים",
+   "מחברים לכבלים",
+   "מיקרופון דינמי",
+   "כל מגברי הגיטרה",
+   "מוניטורים אולפניים",
+   "סטנדים למיקרופונים",
+   "מתאמים ותוספים לסטנד מיקרופון"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "musicmart",
@@ -1173,7 +3567,33 @@
   "evidence": "סריקת בדיקה בזיכרון: 2739 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט, כרטיס אשראי, כרטיסי האשראי, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0523655062"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "צרים בסל הקניות. חזור לחנות משלוחים מהירים לכל הארץ ! * להוראות הגעה לאיסוף עצמי לחץ כאן * למידע אודות משלוחים ארציים לחץ כאן גיטרות מה צריך לגיטרה? 1,261 מוצרים · מצביעים על חלק ב",
+   "source_urls": [
+    "https://musicmart.co.il/",
+    "https://musicmart.co.il/אודות"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "All Remo",
+   "All D'Addario",
+   "All Evans",
+   "All Planet Waves",
+   "אביזרים לגיטרות",
+   "RICO",
+   "All Elixir",
+   "D'Addario"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "marom",
@@ -1187,7 +3607,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 1637 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיסי האשראי. ברקוד תקין ב-0% מהמוצרים. פריטי יד שנייה מסומנים בכותרת (82 בדגימה).",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "וגודל החבילה. ברכישה עד 150 ש\"ח יחול חיוב דאר בסך 25 ש\"ח, משלוח מ",
+   "phone": [
+    "036124466",
+    "097452986",
+    "086450621",
+    "036124747"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.marom-music.com/",
+    "https://www.marom-music.com/contact/",
+    "https://www.marom-music.com/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8-%d7%9e%d7%a8%d7%95%d7%9d-%d7%9b%d7%9c%d7%99-%d7%a0%d7%92%d7%99%d7%a0%d7%94/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אפקטים",
+   "גיטרות חשמליות",
+   "Ride",
+   "כלי הקשה",
+   "תווים ישראלים",
+   "Crash",
+   "גיטרות בס",
+   "פיקאפים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "soundsystems",
@@ -1201,7 +3651,41 @@
   "evidence": "סריקת בדיקה בזיכרון: 1765 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. כשליש מהקטלוג מקרנים ומסכים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0779300621",
+    "0542873055"
+   ],
+   "email": [
+    "soundtlv@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "לוחים ואחריות שירות לקוחות משלוחים ואחריות כל מה שצריך לדעת על משלוח, איסוף עצמי, אחריות והחזרות – בקצרה ובשקיפות. משלוח חינם מעל ₪500 משלוח עד הבית לכל הארץ, בתיאום מראש. אספקה תו",
+   "source_urls": [
+    "https://www.sound-systems.co.il/",
+    "https://www.sound-systems.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.sound-systems.co.il/shipping/",
+    "https://www.sound-systems.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "חשמלית",
+   "רמקולים שקועים",
+   "תופים(177)",
+   "OPTOMA",
+   "מצילות",
+   "אביזרים(184)",
+   "רמקולים Outdoor",
+   "מקרנים"
+  ],
+  "sells_other_verticals": [
+   "electronics"
+  ],
+  "categories_note_he": "ציוד הגברה - מוזיקה; מקרנים ומסכי הקרנה - אלקטרוניקה"
  },
  {
   "key": "soundcenter",
@@ -1215,7 +3699,39 @@
   "evidence": "סריקת בדיקה בזיכרון: 1736 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, סליקה, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0772080290",
+    "0548845222",
+    "0772080390"
+   ],
+   "email": [
+    "soundcenter42@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://soundcenter.co.il/",
+    "https://soundcenter.co.il/contact/",
+    "https://soundcenter.co.il/shipping/",
+    "https://soundcenter.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ציוד הגברה",
+   "רמקולים מוגברים",
+   "מקרן OPTOMA",
+   "מדונה אלחוטית",
+   "רמקולים שקועים",
+   "מיקרופון אלחוטי",
+   "גיטרה קלאסית",
+   "בידוריות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "avigil",
@@ -1229,7 +3745,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 1585 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: bit, mastercard, paypal, visa. ברקוד תקין ב-0% מהמוצרים. גיטרות יד 2 מסומנות בכותרת.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב הרצל 49 קומה א' נתניה",
+   "phone": [
+    "097714057"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "עסקים. באחריות הלקוח לעקוב ולהיות זמין לתיאום מסירה עם שליח החברה. * איסוף עצמי מחנות הגיטרות של אבי גיל בנתניה – חינם. אנו נעדכן במייל כשההזמנה מוכנה לאיסוף. כפוף לשעות הפעילות ש",
+   "source_urls": [
+    "https://avigil.co.il/",
+    "https://avigil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://avigil.co.il/משלוחים/",
+    "https://avigil.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים לגיטרה",
+   "גיטרות",
+   "מפוחיות",
+   "אפקטים",
+   "מגברים",
+   "רצועות לגיטרה",
+   "אוזניות ומיקרופונים",
+   "סטנדים ומתלים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "funkydj",
@@ -1243,7 +3787,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 1092 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 10 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "מקוה ישראל 6 , תל אביב",
+   "phone": [
+    "035255255"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "בניין בלבד, בהתאם לתנאי חברת השילוח ולמידע שנמסר ללקוח בעת הרכישה. 6. איסוף עצמי במוצרים בהם מוצעת אפשרות לאיסוף עצמי, ניתן לאסוף את ההזמנה לאחר קבלת אישור מהחברה כי ההזמנה מוכנה ל",
+   "source_urls": [
+    "https://www.funkydj.co.il/",
+    "https://www.funkydj.co.il/contact/",
+    "https://www.funkydj.co.il/about/",
+    "https://www.funkydj.co.il/legal/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "כרטיסי קול לאולפן",
+   "מקלדות שליטה לאולפן",
+   "סינתיסייזרים",
+   "תיק קשיח Hardcase",
+   "קונטרולרים ל־DJ",
+   "מכונות תופים",
+   "מיקרופון קונדנסר לאולפן",
+   "מבצעים חמים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "acord",
@@ -1257,7 +3829,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 750 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, כרטיסי אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רבי יהודה הנשיא 8, מודיעין עילית",
+   "phone": [
+    "0526933666",
+    "027942853"
+   ],
+   "email": [
+    "acord33666@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "כנו הבדלים קטנים בגוון או בגימור. התיאור הכתוב הוא הקובע. 6. משלוחים ואיסוף עצמי איסוף עצמי מסניף מודיעין עילית או מסניף בית שמש, בתיאום מראש עם המשרד, ללא תשלום. משלוח עד הבית במו",
+   "source_urls": [
+    "https://acord.co.il/",
+    "https://acord.co.il/support/",
+    "https://acord.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://acord.co.il/terms/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים ועזרים",
+   "גיטרות",
+   "אורגניות ופסנתרים",
+   "הגברה ואולפן",
+   "כלי נשיפה",
+   "חליליות",
+   "גדג'טים",
+   "ביגוד ותכשיטים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "prodj",
@@ -1271,7 +3874,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 724 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: ביט, כרטיס אשראי, עד 12 תשלומים, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ינו אברהם בומה שביט 3, ראשל\"צ (מתחם לב שורק, ביתן 21) טלפונים",
+   "phone": [
+    "037398924",
+    "0523281310"
+   ],
+   "email": [
+    "natan@skynet.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ליח עד הבית בעלות דמי משלוח בהתאם לאמור באתר בעת הרכישה; בתיאום מראש: איסוף עצמי מכתובת האתר, בהתאם לימי ושעות הפעילות, ללא עלות דמי משלוח. \"יום עסקים\" ימי א' עד ה', מלבד ימי שבתון",
+   "source_urls": [
+    "https://prodj.co.il/",
+    "https://prodj.co.il/prodj-%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://prodj.co.il/contact/",
+    "https://prodj.co.il/%d7%9e%d7%93%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "הגברה",
+   "דימרים דקודרים ובקרי שליטה",
+   "תאורה",
+   "אפקט לד",
+   "פנסים חכמים",
+   "פסי לד ונאון פלקס",
+   "נורות",
+   "פיקודי תאורה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "santur",
@@ -1285,7 +3919,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 534 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: MasterCard, Visa, סליקה, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ניזאר קבאני 22, שפרעם, בתיאום מראש, או לשלוח אותו לכת",
+   "phone": [
+    "0585567856"
+   ],
+   "email": [
+    "daniel@santur.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "סקים ומגיעה בדרך כלל תוך 2 עד 4 ימי עסקים מיום המשלוח. אפשר גם לבחור באיסוף עצמי מהחנות שלנו בשפרעם (ניזאר קבאני 22), בתיאום מראש בוואטסאפ. מוזמנים גם לבקר, לראות ולשמוע את הכלים ל",
+   "source_urls": [
+    "https://www.santur.co.il/",
+    "https://www.santur.co.il/contact-us/",
+    "https://www.santur.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+    "https://www.santur.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "עוד סורי",
+   "ריק",
+   "בגלמה סאז",
+   "אביזרים לעוד",
+   "דרבוקות",
+   "אביזרים לקמנצ'ה",
+   "קמנצ'ה",
+   "כלי הקשה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kleymeitar",
@@ -1299,7 +3963,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 511 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PCI, תשלום מאובטח. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0522893228"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.kley-meitar.co.il/",
+    "https://www.kley-meitar.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.kley-meitar.co.il/elementor-14399/",
+    "https://www.kley-meitar.co.il/%d7%97%d7%a0%d7%95%d7%aa-%d7%9b%d7%9c%d7%99-%d7%a0%d7%92%d7%99%d7%a0%d7%94-%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%9e%d7%99-%d7%90%d7%a0%d7%97%d7%a0%d7%95/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים לגיטרות וציוד נלווה",
+   "גיטרות אקוסטיות",
+   "גיטרה קלאסית מומלצת",
+   "יוקלילי",
+   "מיתרים לגיטרה",
+   "גיטרות קלאסיות",
+   "Aiersi PRS Style",
+   "אביזרים לכינור"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "guitart",
@@ -1313,7 +4005,38 @@
   "evidence": "סריקת בדיקה בזיכרון: 407 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "035441483",
+    "0586730023",
+    "023887367"
+   ],
+   "email": [
+    "gil@guitart.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://guitart.co.il/",
+    "https://guitart.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://guitart.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים",
+   "אקוסטיות",
+   "חשמליות",
+   "קלאסיות",
+   "יוקולילי",
+   "מגבר גיטרה",
+   "בס",
+   "הזמנה אישית"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "pianohouse",
@@ -1327,7 +4050,40 @@
   "evidence": "סריקת בדיקה בזיכרון: 250 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "035663023",
+    "0547484644",
+    "0543131328",
+    "0547740880"
+   ],
+   "email": [
+    "bet.hapsanter@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "דואר בישוב או בקיבוץ ואינו מגיע עד בית הלקוח. הלקוח יקבל הודעה להגיע לאסוף את המשלוח. במשרדים ממשלתיים המשלוח יגיע לנציג בכניסה למשרד הממשלתי והנ”ל ימסור את המשלוח ישירות ללקוח בכ",
+   "source_urls": [
+    "https://pianohouse.co.il/",
+    "https://pianohouse.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+    "https://pianohouse.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+    "https://pianohouse.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אביזרים",
+   "אביזרים לקלידים",
+   "גיטרות קלאסיות",
+   "משלוח מעל 25 ק\"ג",
+   "גיטרות חשמליות",
+   "כסאות לפסנתר",
+   "מקלדות במה",
+   "פסנתרי כנף"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "violinshop",
@@ -1341,7 +4097,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 189 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' שמידמן 11 בני ברק",
+   "phone": [
+    "0542213009",
+    "0546548919"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://violinshop.co.il/",
+    "https://violinshop.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://violinshop.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "שירים חסידיים שקטים",
+   "שירי חגים",
+   "קשתות לכינור",
+   "שירי חב\"ד",
+   "כתפיות",
+   "שירי שבת",
+   "שירים חסידיים שמחים",
+   "קרליבך"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "djstore",
@@ -1355,7 +4139,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 192 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Mastercard, Visa, ביט, כרטיס אשראי, עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "כתובת החנות תעודכן כאן, ב",
+   "phone": [
+    "030000000"
+   ],
+   "email": [
+    "info@djstore.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "על סכום מסוים, כפי שמפורסם באתר, המשלוח ניתן ללא עלות. ניתן לבחור גם באיסוף עצמי ללא תשלום מכתובתנו: כתובת החנות תעודכן כאן, בשעות הפעילות א׳–ה׳ 10:00–19:00 · ו׳ 09:00–13:00, לאחר",
+   "source_urls": [
+    "https://dj-store.co.il/",
+    "https://dj-store.co.il/contact/",
+    "https://dj-store.co.il/shipping/",
+    "https://dj-store.co.il/about/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "אפקטי אור לרחבה",
+   "פארים ותאורת שטיפה",
+   "מכונות עשן",
+   "קונטרולרים",
+   "ערכות תאורה מוכנות",
+   "מכונות שלג",
+   "סטרובים ופליקרים",
+   "עמדות DJ"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "pianoworld",
@@ -1369,7 +4183,37 @@
   "evidence": "סריקת בדיקה בזיכרון: 84 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים. פסנתרים יד שנייה מסומנים בכותרת; החדשים מסומנים 'חדש'.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "036963544"
+   ],
+   "email": [
+    "pianoworld48@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.piano-world.co.il/",
+    "https://www.piano-world.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+    "https://www.piano-world.co.il/about/",
+    "https://www.piano-world.co.il/about-piano-world/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "פסנתרים במבצעים",
+   "כסאות לפסנתר",
+   "פסנתרי ימאהה (YAMAHA)",
+   "פסנתר כנף - מדריך לבחירת פסנתר כנף חדש או יד שנייה",
+   "אביזרים לפסנתרים",
+   "Otto Meister",
+   "seiler",
+   "פסנתרי הילון (פסנתרי Hailun)"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "healingsound",
@@ -1383,7 +4227,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 79 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: PayPal, סליקה. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "0507933813"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://healingsoundshop.com/",
+    "https://healingsoundshop.com/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%94%d7%97%d7%96%d7%a8%d7%94-%d7%90%d7%95-%d7%94%d7%97%d7%9c%d7%a4%d7%94/",
+    "https://healingsoundshop.com/about-2/",
+    "https://healingsoundshop.com/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "גונג מנדאלה",
+   "שירה",
+   "קולנים",
+   "כלי הקשה",
+   "פעמונים",
+   "כלי עזר לקולנים",
+   "טיהור מרחב",
+   "סטים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "mormusic",
@@ -1397,7 +4269,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 89 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: סליקה. ברקוד תקין ב-0% מהמוצרים. פריטים משומשים / מתצוגה מסומנים בכותרת.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב אדיר 70, מתחם בית הקשת",
+   "phone": [
+    "0548370360"
+   ],
+   "email": [
+    "mormusic23@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ה: 301266946 כתובת: רחוב אדיר 70, מתחם בית הקשת, ראש העין ( קבלת קהל ואיסוף עצמי: בתיאום מראש בלבד) טלפון: 054-8370360 דוא״ל: mormusic23@gmail.com שלחו הודעה בוואטסאפ אימייל טלפון",
+   "source_urls": [
+    "https://mormusicstore.co.il/",
+    "https://mormusicstore.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+    "https://mormusicstore.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%90%d7%a1%d7%a4%d7%a7%d7%94/",
+    "https://mormusicstore.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "סנרים",
+   "סטנדים ואביזרים",
+   "מערכות תופים",
+   "מצילות",
+   "אביזרים נלווים",
+   "תופים אלקטרוניים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "menagenet",
@@ -1411,7 +4311,36 @@
   "evidence": "סריקת בדיקה בזיכרון: 65 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: כרטיס אשראי. ברקוד תקין ב-28% מהמוצרים.",
   "barcode_share": 28,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח' הבשן 14 תל אביב",
+   "phone": [
+    "0533222182",
+    "023828965"
+   ],
+   "email": [
+    "info@menagenet.store"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "קניות אין מוצרים בסל הקניות. תשלום + המשלוחים שלנו אפשרויות משלוח או איסוף עצמי: דואר שליחים עלות: 45 ש\"ח ההזמנה תשלח לכתובת ביתכם בתיאום טלפוני עם השליח איסוף עצמי עלות: בחינם מי",
+   "source_urls": [
+    "https://menagenet.store/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+    "https://menagenet.store/delivery-options/",
+    "https://menagenet.store/terms-and-conditions/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "חוברות בפיקוח",
+   "כלי נגינה",
+   "חוברות לימוד בערבית",
+   "חוברות לימוד",
+   "עזרי הוראה",
+   "מוצרים נלווים",
+   "חוברות לימוד באנגלית"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "livemusic",
@@ -1425,7 +4354,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 148 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "כניסה ראשית מרכז מסחרי טמרה מול, קומה 1 מעל סופר פארם איש קשר ומנהל סניף : מוחמ",
+   "phone": [
+    "0775280025",
+    "0524206408",
+    "0526154605",
+    "0526556391"
+   ],
+   "email": [
+    "livemusic1912@gmail.com",
+    "livemusic.tamra@gmail.com",
+    "livemusic.tarshiha@gmail.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://livemusic.shop/",
+    "https://livemusic.shop/contact",
+    "https://livemusic.shop/pages/35246-סניפים",
+    "https://livemusic.shop/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "גיטרות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "orior",
@@ -1439,7 +4396,31 @@
   "evidence": "סריקת בדיקה בזיכרון: 156 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: paypal. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רח’ בורוכב 15, אשקלון (בתיאום מראש) אתר: www.orior.c",
+   "phone": [
+    "000000000",
+    "0539283637"
+   ],
+   "email": [
+    "support@orior.co.il"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "ים גדולים וחריגים בגודלם, כגון גיטרות, פסנתרים אקוסטיים ואורגנים וכו. איסוף עצמי עד 6 ימי עסקים חינם בתיאום מראש בלבד הבהרות בנושא משלוחים 3.1 הזמנות יטופלו וייצאו למשלוח רק לאחר א",
+   "source_urls": [
+    "https://www.orior.co.il/",
+    "https://www.orior.co.il/contact",
+    "https://www.orior.co.il/about",
+    "https://www.orior.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "גיטרות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "signalaudio",
@@ -1453,7 +4434,29 @@
   "evidence": "סריקת בדיקה בזיכרון: 238 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ראשית חכמה 9, ת\"א ספק משרד הביטחון מס' 11024349 03-6",
+   "phone": [
+    "036820892"
+   ],
+   "email": [],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.signal-audio.co.il/",
+    "https://www.signal-audio.co.il/contact",
+    "https://www.signal-audio.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.signal-audio.co.il/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "ציוד הגברה +DJ",
+   "כלי נגינה"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "musiczol",
@@ -1467,7 +4470,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 160 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 12 תשלומים. ברקוד תקין ב-0% מהמוצרים. המחיר שנקלט הוא מחיר 'קנה עכשיו'.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "ינו : רח' חצרים12 תל אביב, הגעה בתאום מראש בלבד",
+   "phone": [
+    "0722329009",
+    "0523840115"
+   ],
+   "email": [
+    "musiczol.info@gmail.com"
+   ],
+   "self_pickup": true,
+   "pickup_note_he": "הגרם ללקוח מניצול שיעורי הנגינה. האתר פעיל 24 שעות ביממה 365 יום בשנה איסוף עצמי יתבצע בתיאום מראש בלבד * לתשומת ליבכם : באתר מופעל קוד remarketing של אתר Facebook. * הקוד מייצר בא",
+   "source_urls": [
+    "https://www.musiczol.co.il/",
+    "https://www.musiczol.co.il/contact",
+    "https://www.musiczol.co.il/about",
+    "https://www.musiczol.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "גיטרות",
+   "SALE - מציאון"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "topmusic",
@@ -1481,7 +4509,32 @@
   "evidence": "סריקת בדיקה בזיכרון: 67 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 18 תשלומים, עד 3 תשלומים. ברקוד תקין ב-0% מהמוצרים.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": null,
+   "phone": [
+    "049561597",
+    "0544961689"
+   ],
+   "email": [
+    "topmusic2009@live.com"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.topmusic.co.il/",
+    "https://www.topmusic.co.il/contact",
+    "https://www.topmusic.co.il/about",
+    "https://www.topmusic.co.il/contract"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "פסנתרים ואורגנים",
+   "גיטרות"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "magicalnotes",
@@ -1495,7 +4548,31 @@
   "evidence": "סריקת בדיקה בזיכרון: 168 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: עד 12 תשלומים, עד 18 תשלומים. ברקוד תקין ב-0% מהמוצרים. חנות שהבעלים הוסיף; הנחות שניתנות בקופה אינן במחיר שנקלט.",
   "barcode_share": 0,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "רחוב דובר שלום 26 בית שמש",
+   "phone": [
+    "0775363077",
+    "0556681113"
+   ],
+   "email": [
+    "info@magical-notes.co.il"
+   ],
+   "self_pickup": null,
+   "pickup_note_he": null,
+   "source_urls": [
+    "https://www.magical-notes.co.il/",
+    "https://www.magical-notes.co.il/contact",
+    "https://www.magical-notes.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+    "https://www.magical-notes.co.il/about"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "קלידים"
+  ],
+  "sells_other_verticals": []
  },
  {
   "key": "kitchenware",
@@ -1509,6 +4586,35 @@
   "evidence": "סריקת בדיקה בזיכרון: 1753 מוצרים. 5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל ב-5. סימני תשלום באתר: Apple pay, Bit, Mastercard, PCI, Visa, כרטיס אשראי. ברקוד תקין ב-12% מהמוצרים. 10 דפים נוספים נבדקו: 10 מתוך 10 מחירים זהים, בלי מחיר מועדון בדף.",
   "barcode_share": 12,
   "checked_by": "integrator-2",
-  "checked_on": "2026-12-10"
+  "checked_on": "2026-12-10",
+  "contact": {
+   "address": "בר כוכבא 17, רחובות",
+   "phone": [
+    "0538225228"
+   ],
+   "email": [],
+   "self_pickup": true,
+   "pickup_note_he": "רגע שהמשלוח יגיע לנקודת האיסוף תקבלו SMS מחברת ההפצה שהחבילה הגיעה,יש לאסוף את החבילה תוך 4 ימי עסקים מרגע קבלת הSMS.במידה ולא תאספו את החבילה בזמן החבילה תוחזר אלינו ותחוייבו בדמי",
+   "source_urls": [
+    "https://www.kitchenware.co.il/",
+    "https://www.kitchenware.co.il/contact-asppage184",
+    "https://www.kitchenware.co.il/contact-asppage184/",
+    "https://www.kitchenware.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   ],
+   "collected": "auto, from the store's home / contact / shipping / terms pages; not hand-checked",
+   "collected_on": "2026-12-10"
+  },
+  "top_categories": [
+   "מבצעי סוף שנה",
+   "Corelle",
+   "ארגון ואחסון",
+   "המותגים שלנו",
+   "WD lifestyle",
+   "שבועות",
+   "Monbento",
+   "Back to school"
+  ],
+  "sells_other_verticals": [],
+  "categories_note_he": "כלי מטבח - כולם בית"
  }
 ]
