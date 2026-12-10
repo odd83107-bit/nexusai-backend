@@ -100,17 +100,26 @@ PUBLIC = ("electronics",)       # mapping a product into these needs the store i
 
 
 def placed(key: str, home: str, category: str):
-    """(vertical, type) of a product of store `key` by its category path; vertical None = leave the product out."""
+    """(vertical, type, dept) of a product of store `key` by its category path; vertical None = leave the product out.
+
+    A rule is [text, vertical, type, dept]; the last two are optional. Vertical "=" keeps the product where its store
+    is ("type only" tables: the rows stay searchable as they are and still get `attrs.type` / `attrs.dept`, so the day
+    the dept's vertical opens only the table changes); "-" leaves the product out; "*" as text matches everything.
+    """
     path = (category or "").lower()
     for rule in CATEGORY_MAP.get(key) or []:
         if len(rule) >= 2 and rule[0] and (rule[0] == "*" or rule[0].lower() in path):
             target = rule[1]
+            kind = rule[2] if len(rule) > 2 else ""
+            dept = rule[3] if len(rule) > 3 else ""
             if target == "-":
-                return None, ""
+                return None, "", ""
+            if target == "=":
+                return home, kind, dept
             if target in PUBLIC and target != home and key not in (CATEGORY_MAP.get("_public_ok") or []):
-                return home, ""
-            return target, (rule[2] if len(rule) > 2 else "")
-    return home, ""
+                return home, "", ""
+            return target, kind, dept
+    return home, "", ""
 
 
 def place_rows(key: str, rows: list) -> list:
@@ -121,17 +130,20 @@ def place_rows(key: str, rows: list) -> list:
         return rows
     kept = []
     for row in rows:
-        vertical, kind = placed(key, row.get("vertical") or "", row.get("category") or "")
+        vertical, kind, dept = placed(key, row.get("vertical") or "", row.get("category") or "")
         if vertical is None:
             continue
         row["vertical"] = vertical
-        if kind:
+        if kind or dept:
             try:
                 facts = json.loads(row.get("attrs") or "{}")
             except ValueError:
                 facts = {}
-            if isinstance(facts, dict) and not facts.get("type"):
-                facts["type"] = kind
+            if isinstance(facts, dict):
+                if kind and not facts.get("type"):
+                    facts["type"] = kind
+                if dept:
+                    facts["dept"] = dept
                 row["attrs"] = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
         kept.append(row)
     return kept
@@ -174,12 +186,14 @@ class Extra:
             code = next((g for g in map(gtin, [facts.get("sku"), *(facts.get("skus") or [])]) if g), "")
             if code:
                 facts["barcode"] = code
-            vertical, kind_of_product = placed(self.KEY, self.vertical, product.category)
+            vertical, kind_of_product, dept = placed(self.KEY, self.vertical, product.category)
             if vertical is None:
                 continue
             product.vertical = vertical
             if kind_of_product and not facts.get("type"):
                 facts["type"] = kind_of_product
+            if dept:
+                facts["dept"] = dept
             if vertical == "pharma":
                 kind = classify(product.title, product.category)
                 if kind in LEFT_OUT:

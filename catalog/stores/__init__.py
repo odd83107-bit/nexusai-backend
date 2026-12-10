@@ -85,7 +85,7 @@ def _load_discovered() -> None:
                 store = konimbo.KonimboStore(key, e["name"], base, vertical)
             else:
                 continue
-            if vertical not in extras.CORE or key in extras.CATEGORY_MAP:    # barcode, "from" prices out, category map; pharma: regulation class
+            if vertical not in extras.CORE:      # barcode, "from" prices out; pharma: regulation class (the category map is applied at merge, for every store)
                 store = extras.Extra(store)
             taken.add(key)
             STORES_BY_VERTICAL.setdefault(vertical, []).append(store)

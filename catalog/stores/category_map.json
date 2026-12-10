@@ -1,6 +1,6 @@
 {
  "_public_ok": [],
- "_about": "store key -> ordered rules [text found in the store's category path, our vertical or '-' (leave out), type (optional)]; first match wins; no match keeps the store's vertical. See extras.placed(). The text '*' matches every product. Type only where the store's categories are a real path; a store that tags one product with many unrelated categories (babyplanet) gets verticals only.",
+ "_about": "store key -> ordered rules [text found in the store's category path, vertical, type (optional), dept (optional)]; first match wins; no match keeps the store's vertical. vertical '=' keeps the product in its store's vertical and only sets attrs.type / attrs.dept (type-only tables for stores whose products stay public); '-' leaves the product out; text '*' matches every product. Type only where the store's categories are a real path; where a store tags one product with many unrelated categories only the vertical / dept is set. See extras.placed().",
  "babyplanet": [
   [
    "נעלים לתינוקות",
@@ -99,6 +99,172 @@
    "בן ציון קון",
    "books",
    "workbook"
+  ]
+ ],
+ "pastel": [
+  [
+   "מגרסות משרדיות",
+   "=",
+   "shredder",
+   "office"
+  ],
+  [
+   "זרועות למסכי מחשב",
+   "=",
+   "monitor_arm",
+   "office"
+  ],
+  [
+   "משטחים לעכבר",
+   "=",
+   "mouse_pad",
+   "electronics"
+  ],
+  [
+   "ריהוט משרדי",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "ניקיון וטואלטיקה",
+   "=",
+   "",
+   "home"
+  ],
+  [
+   "מזון שתייה",
+   "=",
+   "",
+   "grocery"
+  ],
+  [
+   "נייר ומוצריו",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "לוחות תצוגה",
+   "=",
+   "board",
+   "office"
+  ],
+  [
+   "אומנות מיתוג",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "חשמל ומחשבים",
+   "=",
+   "",
+   "electronics"
+  ],
+  [
+   "ציוד משרדי",
+   "=",
+   "",
+   "office"
+  ]
+ ],
+ "kravitz": [
+  [
+   "בקבוקי שתייה",
+   "=",
+   "water_bottle",
+   "home"
+  ],
+  [
+   "תיק גב",
+   "=",
+   "backpack",
+   "office"
+  ],
+  [
+   "תיקי צד",
+   "=",
+   "bag",
+   "office"
+  ],
+  [
+   "מגרסה משרדית",
+   "=",
+   "shredder",
+   "office"
+  ],
+  [
+   "זרוע למסך",
+   "=",
+   "monitor_arm",
+   "office"
+  ]
+ ],
+ "misradia": [
+  [
+   "כיסאות למשרד",
+   "=",
+   "office_chair",
+   "office"
+  ],
+  [
+   "חומרים לציור",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "יצירה",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "חזרה לבית הספר",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "אחסון ואריזה",
+   "=",
+   "",
+   "office"
+  ],
+  [
+   "דיו וטונרים",
+   "=",
+   "",
+   "electronics"
+  ],
+  [
+   "אביזרי מחשוב",
+   "=",
+   "",
+   "electronics"
+  ]
+ ],
+ "officedepot": [
+  [
+   "חשמל גינה ופנאי",
+   "=",
+   "",
+   "home"
+  ]
+ ],
+ "citydeal": [
+  [
+   "טיפוח ויופי",
+   "=",
+   "",
+   "beauty"
+  ],
+  [
+   "לבית ולגן",
+   "=",
+   "",
+   "home"
   ]
  ]
 }
