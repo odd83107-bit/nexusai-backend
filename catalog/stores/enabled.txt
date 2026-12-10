@@ -241,3 +241,24 @@ uzitoys
 shalatrc
 mobiledreams
 # games held: partyconcept (no buy button seen, prices under 1 ILS), shikshuk (4 rows, 'before VAT' text), arcadia (second-hand games, price not confirmed), foxmind (0 rows)
+# pharma batch 2 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button; beautypoint, championshop, probody, drfischer run at 10 s per page
+cosmeticclub
+vitaminsninja
+ybrands
+danel4u
+littlepenguin
+protisupp
+lavendercosmetics
+flormar
+weledashop
+moredeadsea
+drhauschka
+levana
+biocare
+gigilabs
+ygal
+beautypoint
+championshop
+probody
+drfischer
+# pharma held: bealion (3/5 prices), perfumeplus ('test product' at 1 ILS), ecosupp ('log in to...' text on every page), xmed (laboratory / clinic supplies), medela, naturalformula (page price not confirmed), pitsponim, hansmanly, aromadeadsea, moraz (no answer in the test)
