@@ -10,10 +10,11 @@ import glob
 import json
 import os
 
-from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, drgav,
-               dynamica, electricshop, extras, gali, golf, hye, intima, ivory, konimbo, lastprice, lightingil, midea,
-               nespresso, newbalance, nike, officedepot, onepc, p1000, partner, petcom, rikushet, sacara, samsung,
-               shw, steimatzky, superpharm_care, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
+from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carolinalemke, carters, castro, citydeal,
+               crazyline, delta, drgav, dynamica, electricshop, extras, fix, gali, golbary, golf, hye, intima, ivory,
+               keter, konimbo, lastprice, leecooper, lightingil, midea, minene, nautica, nespresso, newbalance, nike,
+               ninewest, officedepot, onepc, p1000, partner, petcom, rikushet, sacara, samsung, shw, steimatzky,
+               stepin, superpharm_care, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -26,10 +27,12 @@ STORES_BY_VERTICAL: dict[str, list] = {
                     ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, petcom, bezeqstore, nespresso, p1000],
     # petcom declares MARKER: the merge serves only rows its new crawler wrote (old VAT-free rows under the key are dropped).
     # Crawled and stored, closed to the public until server.LIVE_VERTICALS says so; attrs filled (checked 2026-12-10).
-    "fashion": [castro, golf, aldo, carters, intima, gali, delta],
+    "fashion": [castro, golf, aldo, carters, intima, gali, delta,
+                nautica, carolinalemke, ninewest, leecooper, golbary, fix, crazyline, stepin],
     "sports": [nike, newbalance, rikushet],
     # Hand-written furniture chains: crawled, not public. Each states card payment on its site (checked 2026-12-10).
-    "furniture": [betili, shw, drgav, lightingil, vardinon],
+    "furniture": [betili, shw, drgav, lightingil, vardinon, keter],
+    "baby": [minene],
     # Book chains: crawled, not public. The regular site price is stored, never the club price.
     "books": [tzomet, steimatzky],
     # Pharmacy chains: crawled, not public. Shelf price is stored; a club price is only a note in specs.
