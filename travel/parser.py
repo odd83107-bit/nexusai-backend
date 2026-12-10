@@ -513,7 +513,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["children"] = (out["children"] or 0) + plus_kids or None
     out["people"] = count_of(r"(?<![א-ת\d])" + _NUM + r"\s*(?:אנשים|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
     if out["adults"] is None:
-        if re.search(r"(?<![א-ת])(?:זוג|couple|שנינו|שניים|אני ו(?:אשתי|בעלי|בת זוגי|בן זוגי|חבר|חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
+        if re.search(r"(?<![א-ת])(?:ל?זוג|couple|ל?שנינו|ל?שניים|אני ו(?:אשתי|בעלי|בת זוגי|בן זוגי|חבר|חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
             out["adults"] = 2
         elif re.search(r"(?<![א-ת])(?:לבד|solo|alone|עבורי)(?![א-ת])|just me|for me|only me", w):
             out["adults"] = 1

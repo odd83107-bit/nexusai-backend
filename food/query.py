@@ -12,13 +12,18 @@ STOP = {"משלוח", "למשלוח", "משלוחים", "הזמנה", "להזמ�
 def parse(text):
     t = norm(text)
     q = {"raw": text, "dish_type": None, "size": None, "cuisine": None, "city": None, "street": None,
-         "kosher": None, "budget": None, "mode": "delivery", "words": []}
+         "kosher": None, "budget": None, "mode": "delivery", "free_delivery": False, "words": []}
     rest = t
 
     m = re.search(r"(?:עד|מתחת ל|פחות מ)\s*-?\s*(\d{1,4})(?:\s*(?:שקלים|שקל|ש\"ח|שח|₪))?", rest) or \
         re.search(r"(\d{1,4})\s*(?:שקלים|שקל|ש\"ח|שח|₪)", rest)
     if m:
         q["budget"] = float(m.group(1))
+        rest = rest.replace(m.group(0), " ")
+
+    m = re.search(r"משלוח(?:ים)? חינם|בלי דמי משלוח|ללא דמי משלוח", rest)
+    if m:
+        q["free_delivery"] = True
         rest = rest.replace(m.group(0), " ")
 
     if re.search(r"מהדרין|בד\"ץ|בדץ", rest):

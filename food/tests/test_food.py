@@ -237,11 +237,68 @@ class LiveSearch(unittest.TestCase):
                    "3": own_page("קראנץ טירת הכרמל", "טירת הכרמל", {"פיצות": [("פיצה משפחתית", 45)]}, fee="0-32")})
         out = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
         rows = out["results"]
-        self.assertEqual([r["restaurant"] for r in rows], ["פאפא חיפה", "דודא חיפה", "קראנץ טירת הכרמל"])   # 48 firm, 35–67, 45–77
-        d = rows[1]
-        self.assertEqual((d["fee_text"], d["total"], d["total_max"], d["total_from"], d["rank_total"]), ("משלוח 0–32 ₪", 35.0, 67.0, True, 51.0))
-        self.assertEqual((rows[0]["total"], rows[0]["total_max"], rows[0]["total_from"]), (48.0, 48.0, False))
-        self.assertEqual([r["other_city"] for r in rows], [False, False, True])                               # a neighbour town is said
+        self.assertEqual([r["restaurant"] for r in rows], ["דודא חיפה", "קראנץ טירת הכרמל", "פאפא חיפה"])   # 35–67, 45–77, 48 firm
+        d = rows[0]
+        self.assertEqual((d["fee_text"], d["total"], d["total_max"], d["total_from"]), ("משלוח 0–32 ₪", 35.0, 67.0, True))
+        self.assertNotEqual(d["fee_text"], "משלוח חינם")                  # a range that starts at 0 is not "free"
+        self.assertEqual((rows[2]["total"], rows[2]["total_max"], rows[2]["total_from"]), (48.0, 48.0, False))
+        self.assertEqual([r["other_city"] for r in rows], [False, True, False])                               # a neighbour town is said
+
+    # tester 3, case 1: the label and the order follow the same total, computed once
+    def test_cheapest_label_is_on_the_lowest_total_and_order_follows_it(self):
+        w = World([card(1, "א פתח תקווה"), card(2, "ב פתח תקווה"), card(3, "ג פתח תקווה"), card(4, "ד פתח תקווה", "משלוח חינם")],
+                  {"1": own_page("א פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 39)]}, fee="12-20"),
+                   "2": own_page("ב פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 44)]}, fee="12"),
+                   "3": own_page("ג פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 45)]}, fee="3-22"),
+                   "4": own_page("ד פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 20)]})})
+        rows = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"]
+        totals = [r["total"] for r in rows]
+        self.assertEqual(totals, [48.0, 51.0, 56.0, None])                # dish + lower end of the fee
+        self.assertEqual([r["cheapest"] for r in rows], [True, False, False, False])
+        self.assertEqual(rows[0]["total"], min(t for t in totals if t is not None))
+        self.assertFalse(rows[3]["cheapest"])                             # no fee known: never "cheapest", always last
+
+    # tester 3, case 2
+    def test_minimum_range_is_shown_as_a_range(self):
+        w = World([card(1, "שיפודי חן פתח תקווה", "₪16 משלוח")],
+                  {"1": own_page("שיפודי חן פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 62)]}, fee="12-17", minimum="60-100")})
+        r = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["fee_text"], r["min_text"], r["min_order"], r["min_order_max"]), ("משלוח 12–17 ₪", "מינימום 60–100 ₪", 60.0, 100.0))
+
+    # tester 3, case 4
+    def test_full_dish_before_half_small_or_pieces(self):
+        w = World([card(1, "שווארמה א באר שבע"), card(2, "סושי ב באר שבע"), card(3, "ווק ג באר שבע")],
+                  {"1": own_page("שווארמה א באר שבע", "באר שבע", {"שווארמה": [("חצי פיתה שווארמה", 32), ("שווארמה בפיתה", 49), ("שווארמה בלאפה", 58)]}, fee="20", minimum="60"),
+                   "2": own_page("סושי ב באר שבע", "באר שבע", {"סושי": [("ניגירי סלמון", 16), ("רול סלמון", 34), ("רול טונה", 36)]}, fee="10"),
+                   "3": own_page("ווק ג באר שבע", "באר שבע", {"מוקפצים": [("נודלס קטן", 29), ("נודלס עוף", 52)]}, fee="10")})
+        r = search("שווארמה בבאר שבע", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["dish"], r["total"], r["min_note"]), ("שווארמה בפיתה", 69.0, "מתחת למינימום ההזמנה (₪60)"))
+        live.reset(per_minute=60)
+        self.assertEqual(search("סושי בבאר שבע", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]["dish"], "רול סלמון")
+        live.reset(per_minute=60)
+        self.assertEqual(search("נודלס בבאר שבע", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]["dish"], "נודלס עוף")
+
+    # tester 3, case 5
+    def test_misspelled_city_and_free_delivery_filter(self):
+        self.assertEqual(parse("פיצה בירושלם")["city"], "ירושלים")
+        q = parse("המבורגר בחיפה משלוח חינם")
+        self.assertEqual((q["dish_type"], q["city"], q["free_delivery"], q["words"]), ("המבורגר", "חיפה", True, []))
+        w = World([card(1, "בורגר א חיפה"), card(2, "בורגר ב חיפה"), card(3, "בורגר ג חיפה")],
+                  {"1": own_page("בורגר א חיפה", "חיפה", {"המבורגרים": [("המבורגר קלאסי", 50)]}, fee="0-20"),
+                   "2": own_page("בורגר ב חיפה", "חיפה", {"המבורגרים": [("המבורגר קלאסי", 55)]}, fee="15"),
+                   "3": own_page("בורגר ג חיפה", "חיפה", {"המבורגרים": [("המבורגר קלאסי", 60)]}, free=True)})
+        out = search("המבורגר בחיפה משלוח חינם", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([r["restaurant"] for r in out["results"]], ["בורגר ג חיפה"])   # a range from 0 is not free
+        w2 = World(w.cards[:2], w.pages)
+        live.reset(per_minute=60)
+        empty = search("המבורגר בחיפה משלוח חינם", fetch=w2.fetch, menu_loader=w2.menu, con=self.con)
+        self.assertEqual(empty["count"], 0)
+        self.assertTrue(any("משלוח חינם" in n and "2 מסעדות" in n for n in empty["notes"]))
+
+    def test_empty_answer_says_why(self):
+        out = self.run_search("פיצה משפחתית טבעונית בפתח תקווה עד 20 שקל")
+        self.assertEqual(out["count"], 0)
+        self.assertTrue(any("טבעונית" in n or "עד 20" in n for n in out["notes"]))
 
     def test_listing_fee_alone_is_a_lower_bound(self):
         w = World([card(2, "פיצה ב פתח תקווה", "₪10 משלוח")], {}, {"2": ({}, [{"name": "פיצה משפחתית", "price": 68.0, "category": "פיצות"}])})
@@ -296,7 +353,7 @@ class LiveSearch(unittest.TestCase):
         live.reset(per_minute=60)                                     # only food.db can answer now
         stored = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=no_network, con=self.con)["results"][0]
         for r in (first, stored):
-            self.assertEqual((r["min_order"], r["below_minimum"], r["min_note"]), (50.0, True, "מינימום הזמנה 50 ₪"))
+            self.assertEqual((r["min_order"], r["below_minimum"], r["min_note"]), (50.0, True, "מתחת למינימום ההזמנה (₪50)"))
         self.assertTrue(stored["freshness"].startswith("עודכן ב-"))
         self.assertEqual(len(w.own_reads()), 1)                       # the second search cost no page read
 
@@ -427,7 +484,7 @@ class StoredAndIndex(unittest.TestCase):
         self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט פתח תקווה", 40.0), ("אושי אושי", 53.0)])
         chain = out["results"][1]
         self.assertTrue(chain["freshness"].startswith("עודכן ב-"))
-        self.assertEqual((chain["min_order"], chain["min_note"], chain["source_label"]), (100.0, "מינימום הזמנה 100 ₪", "אתר הרשת"))
+        self.assertEqual((chain["min_order"], chain["min_note"], chain["source_label"]), (100.0, "מתחת למינימום ההזמנה (₪100)", "אתר הרשת"))
 
     def test_mishloha_menus_are_kept_and_reused_without_a_request(self):
         search("פיצה בפתח תקווה", fetch=self.w.fetch, menu_loader=self.w.menu, con=self.con)

@@ -9,7 +9,7 @@ import json
 import time
 
 from . import config, db, http, live
-from .dishes import canon_city, dish_match, find_city, norm, serves, size_of
+from .dishes import canon_city, dish_match, find_city, is_lesser, norm, serves, size_of
 from .query import parse
 from .sources import clickeat, mishloha, whitelabel
 
@@ -50,6 +50,9 @@ def pick_dish(dishes, q):
         return None
     named = [d for by_name, d in pool if by_name]
     pool = named or [d for _, d in pool]
+    if not q["size"]:
+        full = [d for d in pool if not is_lesser(d["name"])]      # a whole dish before a half, a small one or pieces
+        pool = full or pool
     prices = sorted(d["price"] for d in pool)
     floor = 0.5 * prices[len(prices) // 2]
     return min((d for d in pool if d["price"] >= floor), key=lambda d: d["price"])
@@ -59,7 +62,7 @@ def delivery_terms(page_terms, card=None):
     """-> dict(fee, fee_max, fee_from, fee_text, min_order, time). fee None = unknown, 0 = the page says free."""
     t = page_terms or {}
     out = {"fee": None, "fee_max": None, "fee_from": False, "fee_text": "דמי משלוח: באתר ההזמנה",
-           "min_order": t.get("min_order"), "time": t.get("time_text")}
+           "min_order": t.get("min_order"), "min_order_max": t.get("min_order_max"), "time": t.get("time_text")}
     if t.get("free"):
         out.update(fee=0.0, fee_max=0.0, fee_text="משלוח חינם")
     elif t.get("fee_low") is not None:
@@ -94,8 +97,11 @@ def _row(rest, dish, terms, q, source, checked_at, now, stored=False):
            "total_max": price + terms["fee_max"] if price is not None and fee is not None and terms["fee_max"] is not None else None,
            "rank_total": None,
            "other_city": bool(rest.get("city") and q.get("city") and canon_city(rest["city"]) != q["city"]),
-           "min_order": mn, "below_minimum": below,
-           "min_note": "מינימום הזמנה %s ₪" % _money(mn) if below else None,
+           "min_order": mn, "min_order_max": terms.get("min_order_max") if mn else None, "below_minimum": below,
+           "min_text": None if not mn else ("מינימום %s–%s ₪" % (_money(mn), _money(terms["min_order_max"]))
+                                             if terms.get("min_order_max") else "מינימום %s ₪" % _money(mn)),
+           "min_note": "מתחת למינימום ההזמנה (₪%s)" % _money(mn) if below else None,
+           "cheapest": False,
            "time": terms["time"], "status_now": rest.get("status"),
            "kosher": rest.get("kosher"), "kosher_label": rest.get("kosher_label"), "hours": rest.get("hours"),
            "source": source, "source_label": rest.get("source_label") or ("משלוחה" if source == "mishloha" else "אתר הרשת"),
@@ -437,26 +443,43 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
         rows = [r for r in rows if r["dish_price"] is None or (r["total"] if r["total"] is not None else r["dish_price"]) <= q["budget"]]
         rows = [r for r in rows if r["dish_price"] is not None] or rows
     # priced totals first, then a price without a known fee, then restaurants with no price at all
-    # a fee range ("0–32 ₪") is ranked by its middle, so it never beats a firm price by pretending to be free
-    rows.sort(key=lambda r: (0, r["rank_total"]) if r["total"] is not None else
-              ((1, r["dish_price"]) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999)))
+    if q["free_delivery"]:
+        had = len(rows)
+        rows = [r for r in rows if r["delivery_fee"] == 0 and not r["total_from"]]
+        if had and not rows:
+            notes.append("לא נמצאה מסעדה שדף ההזמנה שלה מציין משלוח חינם. יש %d מסעדות עם דמי משלוח — חפשו בלי \"משלוח חינם\" כדי לראות אותן." % had)
+    # ONE number decides everything: total = dish + the lower end of the delivery fee. The order follows it,
+    # and the "cheapest" label goes to the first row, so the label and the order can never disagree.
+    rows.sort(key=lambda r: (0, r["total"], r["total_max"] if r["total_max"] is not None else r["total"]) if r["total"] is not None else
+              ((1, r["dish_price"], 0) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999, 0)))
+    if rows and rows[0]["total"] is not None:
+        rows[0]["cheapest"] = True
 
     if status == "off" and not rows:
         notes.append("המקור כבוי כרגע.")
     elif status in ("limited", "error", "refused") and not rows:
         notes.append("לא ניתן לבדוק כרגע מול הספק — נסו שוב בעוד דקה.")
-    elif not rows:
-        notes.append("לא נמצאו תוצאות לחיפוש הזה.")
+    elif not rows and not notes:
+        why = []
+        if q["words"]:
+            why.append("אין מנה עם המילים: %s" % " ".join(q["words"]))
+        if q["budget"] is not None:
+            why.append("אין תוצאה עד %s ₪" % _money(q["budget"]))
+        if q["kosher"]:
+            why.append("אין מסעדה בכשרות שביקשתם")
+        if q["size"]:
+            why.append("אין מנה בגודל \"%s\"" % q["size"])
+        notes.append("לא נמצאו תוצאות ב%s" % q["city"] + (" — " + "; ".join(why) + ". נסו חיפוש רחב יותר." if why else " לסוג המנה הזה."))
     shown = rows[:limit]
     if shown and q["mode"] == "delivery":
         notes.append("דמי המשלוח והמינימום הם כפי שמפורסם בדף המסעדה. המחיר הסופי לכתובת המדויקת נקבע באתר ההזמנה.")
         if any(r["delivery_fee"] is None and not r["price_missing"] for r in shown):
             notes.append("במסעדות שכתוב בהן \"דמי משלוח: באתר ההזמנה\" הסכום הוא מחיר המנה בלבד; הן מופיעות אחרי המסעדות עם סכום מלא.")
         if any(r["total_from"] for r in shown):
-            notes.append("כשדמי המשלוח הם טווח (למשל 0–32 ₪, לפי המרחק), מוצג טווח הסכום, והדירוג לפי אמצע הטווח.")
+            notes.append("כשדמי המשלוח הם טווח (למשל 0–32 ₪, לפי המרחק), הסכום מוצג כ\"מ-\" והדירוג לפי הקצה הנמוך.")
         if q["street"]:
             notes.append("הרחוב (%s) לא נשלח לספק — אין דרך לבדוק לפי כתובת מבחוץ." % q["street"])
     if any(r["below_minimum"] for r in shown):
-        notes.append("במסעדות שמסומן בהן \"מינימום הזמנה\" מחיר המנה לבדה נמוך מהמינימום — צריך להוסיף פריטים.")
+        notes.append("\"מתחת למינימום ההזמנה\": המנה לבדה לא מספיקה להזמנה — צריך להוסיף פריטים.")
     out.update({"count": len(rows), "results": shown, "live": status})
     return out

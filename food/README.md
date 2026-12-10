@@ -31,7 +31,10 @@ Mishloha robots.txt (same file on www.mishloha.co.il, order.plweb.online, order.
 The marketplace listing card is not reliable for the fee (it showed "משלוח חינם" for a restaurant whose own page says ₪18 and a ₪75 minimum). So:
 
 - Fee, minimum and time are read from the restaurant's own ordering page (`order.plweb.online/wl/{id}`): "₪18 משלוח", "₪12-18 משלוח", "₪70-140 מינימום", "30-55 דקות למשלוח".
-- A range is shown as a range (`fee_text` "משלוח 0–32 ₪"): `total` is the low end, `total_max` the high end, `total_from: true`, and the row is **ranked by the middle** (`rank_total`), so a range that starts at 0 never beats a firm price by looking free. Many pages print such ranges ("₪0-32 משלוח": the fee depends on distance); checked on four Haifa pages on 2026-12-10.
+- **One total decides the order and the label:** `total` = dish + the lower end of the fee. Rows are sorted by it (ties by `total_max`), and the first row carries `cheapest: true`; the page prints that flag and never computes it. A range is printed as a range (`fee_text` "משלוח 0–32 ₪", `total_from: true`, `total_max`); a range that starts at 0 is never "free". Many pages print such ranges (the fee depends on distance).
+- The minimum can be a range too ("₪60-100 מינימום" → `min_text` "מינימום 60–100 ₪"); a dish under the lower minimum carries `min_note` "מתחת למינימום ההזמנה (₪60)".
+- "משלוח חינם" in the query is a filter: only restaurants whose own page says free. An empty answer always says why in `notes`.
+- A whole dish is chosen before a half portion, a small one or single pieces (`dishes.LESSER`).
 - `other_city: true` marks a restaurant that sits in a neighbouring town of the searched city.
 - Listing fee only (page not read yet): a lower bound, "משלוח מ-10 ₪". Listing "free" only: fee unknown, `total` null, row sorted after every full total.
 - These pages are slow (1–4 MB), so by default (`FOOD_TERMS_MODE=later`) a search prices dishes from the fast catalogue server and the own pages are read right after it in the background, one every 2 seconds, and kept (cache; `food.db` when stored). The daily ingest reads them directly. `FOOD_TERMS_MODE=now` reads them inside the search (20–50 s).
@@ -50,7 +53,7 @@ One hard cap for all shoppers together, 60 requests a minute (`FOOD_LIVE_PER_MIN
 - `query.py`, `dishes.py` — rules: dish type, size, cuisine, city, street, kosher, budget, delivery / pickup. No model call.
 - `search.py` — merges stored and live rows into one list, one dish per restaurant, sorted by dish + delivery.
 - `router.py` — `POST /food/search {"q": "...", "limit": 20}`, `GET /food/health`.
-- `tests/` — 47 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
+- `tests/` — 53 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
 - `smoke.py` — manual check against the real sources: `python -m food.smoke "שניצל בפתח תקווה"`
 
 Wire-up (integrator): `from food.router import router as food_router; app.include_router(food_router)`. Cron on the server: both ingest commands once a day.

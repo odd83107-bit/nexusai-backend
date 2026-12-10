@@ -94,9 +94,10 @@ def parse_fees(page):
 
     "₪18 משלוח", "₪12-18 משלוח", "משלוח חינם", "₪75 מינימום", "30-55 דקות למשלוח". Missing parts stay None."""
     fee = re.search(r"₪\s*([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*משלוח", page)
-    mn = re.search(r"₪\s*([\d.]+)(?:\s*[-–]\s*[\d.]+)?\s*מינ", page)      # "₪70-140 מינימום": the lower one
+    mn = re.search(r"₪\s*([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*מינ", page)      # "₪70-140 מינימום"
     tm = re.search(r"(\d+\s*[-–]\s*\d+)\s*דקות למשלוח", page)
     out = {"fee_low": None, "fee_high": None, "free": False, "min_order": float(mn.group(1)) if mn else None,
+           "min_order_max": float(mn.group(2)) if mn and mn.group(2) else None,
            "time_text": (tm.group(1).replace(" ", "") + " דק'") if tm else None}
     if fee:
         out["fee_low"] = float(fee.group(1))

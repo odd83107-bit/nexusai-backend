@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v48-travel-dates"
+BUILD_TAG = "2026-12-10-v49-qa-search"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -689,6 +689,14 @@ def _catalog_search(query: str) -> list[ProductResponse]:
             pickup_text="יש איסוף עצמי" if pickup else ("אין איסוף עצמי, משלוח בלבד" if pickup is False else None),
         ))
     return responses
+
+
+@app.get("/qa/search")
+async def qa_search(q: str, vertical: str = "electronics", limit: int = 12) -> dict:
+    """For the test sessions: the same grouped search the site runs, on any crawled vertical, open or closed. Read-only."""
+    started = time.perf_counter()
+    hits = catalog_index.search(q, min(limit, 30), vertical=vertical, group_models=True)
+    return {"query": q, "vertical": vertical, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
 
 
 @app.get("/catalog/search")
