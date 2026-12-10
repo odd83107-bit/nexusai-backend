@@ -476,6 +476,9 @@ PY
   if [ "$(count "$WORK/fresh.db")" -gt 0 ]; then
     exec 8>/run/nexus-merge.lock
     flock -w 1500 8 || { log "merge lock busy, new stores merged with the next round"; return 0; }
+    # The crawl above can take an hour: merge with the code that is live NOW, so a store switched off
+    # meanwhile is not brought back by the older registry this run started with.
+    image=$(live_image) || { log "no live image for the merge"; return 1; }
     apply_merge fresh.db "new stores: $keys"
     flock -u 8
   else
