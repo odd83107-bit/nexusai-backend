@@ -47,6 +47,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "adults": s["adults"], "children": s["children"], "infants": s["infants"], "child_ages": s["child_ages"],
         "rooms": s["rooms"], "flexible": s["flexible"], "direct_only": s.get("direct_only"),
         "cheapest": True, "budget": s.get("budget"), "cabin": s.get("cabin"),
+        "boards": s.get("boards") or [], "amenities": s.get("amenities") or [],
     }
     if s.get("holiday"):
         from .parser import HOLIDAY_HE
@@ -87,6 +88,11 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append("%d חדרים" % sl["rooms"])
     if sl["direct_only"] is True:
         parts.append("ישיר בלבד")
+    from .places import AMENITY_HE, BOARD_HE
+    for b in sl.get("boards") or []:
+        parts.append(BOARD_HE[b])
+    for a in sl.get("amenities") or []:
+        parts.append(AMENITY_HE[a])
     if sl["budget"]:
         parts.append("תקציב %s %s" % (sl["budget"]["amount"], sl["budget"]["currency"]))
     return " | ".join(parts)

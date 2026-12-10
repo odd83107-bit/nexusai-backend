@@ -227,6 +227,18 @@ CASES = [
     ("מלון באילת בחנוכה 2 לילות", dict(intent=S, dep="2026-12-10", ret="2026-12-12", aw=None)),
     ("מלון בתל אביב 5.1 3 לילות", dict(intent=S, dest=TLV, dep="2027-01-05", ret="2027-01-08", aw=None)),
     ("טיסה לרומא 12-16.2", dict(intent=F, dest="city:FCO", dep="2027-02-12", ret="2027-02-16", aw=None)),
+    # ---- browser tester 3 / main session, round 3
+    ("טיסה מחיפה לאילת מחר כיוון אחד", dict(intent=F, origin="city:HFA", dest=ETM, dep="2026-12-11", oneway=True, aw=None)),
+    ("טיסה לאתונה ב-21 בינואר חזרה במוצש", dict(intent=F, dep="2027-01-21", ret="2027-01-23", aw=None)),
+    ("טיסה לאתונה ב-21 בינואר חזרה במוצ\"ש", dict(intent=F, dep="2027-01-21", ret="2027-01-23")),
+    ("טיסה לפראג 2-6.1", dict(intent=F, dest="city:PRG", dep="2027-01-02", ret="2027-01-06")),
+    ("מלון באילת הכל כלול 20-22 בינואר", dict(intent=S, dest=ETM, dep="2027-01-20", ret="2027-01-22", boards=["AI"])),
+    ("מלון באילת הכל כלול ספא 20-22 בינואר", dict(intent=S, boards=["AI"], amenities=["SPA"])),
+    ("מלון עם בריכה וחדר כושר בנתניה 3 לילות מ-5.1", dict(intent=S, dest="town:netanya", amenities=["POOL", "GYM"], nights=3)),
+    ("מלון באילת חצי פנסיון על חוף הים 20-22 בינואר", dict(intent=S, boards=["HB"], amenities=["BEACH"])),
+    ("מלון באילת עם ארוחת בוקר 20-22 בינואר", dict(intent=S, boards=["BB"])),
+    ("מלון באילת 20-22 בינואר", dict(intent=S, boards=None, amenities=None)),
+    ("hotel in eilat all inclusive with spa jan 20-22", dict(intent=S, dest=ETM, boards=["AI"], amenities=["SPA"])),
     # ---- weak words without a travel signal are product searches
     ('כרטיס זיכרון 128', dict(travel=False)),
     ('כרטיס זיכרון', dict(travel=False)),

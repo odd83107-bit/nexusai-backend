@@ -115,9 +115,12 @@ class StayQuery:
     children: int = 0
     infants: int = 0
     rooms: int = 1
+    boards: tuple = ()               # RO BB HB FB AI - sent to sources that can filter
+    amenities: tuple = ()            # POOL GYM SPA BEACH
 
     def key(self) -> tuple:
-        return (self.place, self.check_in, self.check_out, self.adults, self.children, self.infants, self.rooms)
+        return (self.place, self.check_in, self.check_out, self.adults, self.children, self.infants, self.rooms,
+                self.boards, self.amenities)
 
 
 class ToolError(Exception):
@@ -146,7 +149,11 @@ def mcp_call(http: Callable[..., Any], url: str, tool: str, arguments: Dict[str,
         return res["structuredContent"]
     for c in res.get("content") or []:
         if c.get("type") == "text":
-            return json.loads(c["text"])
+            data = json.loads(c["text"])
+            if isinstance(data, dict) and data.get("code") and data.get("message") and not any(
+                    k in data for k in ("trips", "packages", "hotels")):
+                raise OSError("source error: %s" % str(data.get("message"))[:120])   # e.g. the airline's backend gave 502
+            return data
     return {}
 
 

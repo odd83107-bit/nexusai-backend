@@ -295,7 +295,20 @@ def _range(g, today):
     return ("r", a, b) if b else None
 
 
-_EMPTY = ["holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_BOARDS = [(r"הכל כלול|הכול כלול|אול אינקלוסיב|all[ -]?inclusive|\bai\b", "AI"),
+           (r"חצי פנסיון|half[ -]?board", "HB"), (r"פנסיון מלא|full[ -]?board", "FB"),
+           (r"לינה וארוחת בוקר|עם ארוחת בוקר|ארוחת בוקר|breakfast", "BB"), (r"לינה בלבד|בלי ארוחות|room only", "RO")]
+_AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])", "SPA"),
+              (r"(?<![א-ת])[בלו]?בריכה(?![א-ת])|(?<![a-z])pool(?![a-z])", "POOL"),
+              (r"חדר כושר|(?<![a-z])gym(?![a-z])", "GYM"),
+              (r"על חוף הים|(?<![א-ת])[בלו]?חוף(?![א-ת])|(?<![a-z])beach(?:front)?(?![a-z])", "BEACH")]
+
+# Optional hook set by the server: PRODUCT_PROBE(query) -> True when the catalogue has exact matches for the whole
+# query. A place name that is also part of a product name ("Pocket", "Milano") is then NOT travel unless the
+# query carries a travel word or a date.
+PRODUCT_PROBE = None
+
+_EMPTY = ["boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -368,6 +381,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             approx = approx or is_approx
             w = _blank(w, mm2.start(), mm2.end())
 
+    rel(r"(?<![א-ת])(?:ב|ל)?מוצ(?:א)?י?ש(?:בת)?(?![א-ת])|(?<![א-ת])מוצאי שבת(?![א-ת])", lambda g: _next_weekday(today, 5), False, "w")
     rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+הקרוב)?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
         lambda g: _next_weekday(today, _WD[g.group(1) or g.group(2)]), False, "w")
     tonight = re.search(r"(?<![א-ת])הלילה(?![א-ת])|(?<![a-z])tonight(?![a-z])", w)
@@ -545,6 +559,20 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["rooms"] = _num(mm.group(1)) if mm.group(1) else 1
         w = _blank(w, mm.start(), mm.end())
 
+    # ---- board basis and amenities (stays)
+    bl, al = [], []
+    for rx, code in _BOARDS:
+        m5 = re.search(rx, w)
+        if m5 and code not in bl:
+            bl.append(code)
+            w = _blank(w, m5.start(), m5.end())
+    for rx, code in _AMENITIES:
+        m6 = re.search(rx, w)
+        if m6 and code not in al:
+            al.append(code)
+            w = _blank(w, m6.start(), m6.end())
+    out["boards"], out["amenities"] = bl or None, al or None
+
     # ---- flags
     if re.search(r"לא\s+(?:חייב\s+)?ישיר|not direct|connecting ok|with (?:a )?(?:stop|layover)s?|עם (?:קונקשן|עצירה|עצירות|קונקשנים)|גם עם קונקשן", w):
         out["direct_only"] = False
@@ -691,6 +719,10 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
                 out[k] = v
         elif k in ("_awaiting", "month", "cabin"):
             out[k] = v if isinstance(v, str) else None
+        elif k in ("boards", "amenities"):
+            ok = ("RO", "BB", "HB", "FB", "AI") if k == "boards" else ("POOL", "GYM", "SPA", "BEACH")
+            if isinstance(v, list):
+                out[k] = [x for x in v if x in ok][:5]
         elif k == "holiday":
             if v in HOLIDAY_HE:
                 out[k] = v
@@ -828,6 +860,13 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     foreign = dest is not None and not dest["domestic"]
     # a foreign place alone ("ברצלונה", "פריז ב-3 במרץ") is travel; a place inside other words ("כדור ברצלונה") is not
     is_travel = (not prod) and (intent != "unknown" or (foreign and (only_place or bool(base))) or tw or bool(base and awaiting))
+    if is_travel and PRODUCT_PROBE is not None and not base and not strong_word and not any(
+            explicit.get(k) is not None for k in ("depart", "ret", "month", "holiday", "nights", "dep_day", "ret_day")):
+        try:
+            if PRODUCT_PROBE(text):                   # only a place name and the catalogue knows this exact product
+                is_travel = False
+        except Exception:
+            pass
     if not is_travel:
         return {"is_travel": False, "intent": "unknown", "slots": {}, "context": {}, "question": None,
                 "awaiting": None, "defaults_used": []}

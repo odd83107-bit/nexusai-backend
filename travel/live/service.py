@@ -21,9 +21,10 @@ from .elal import ElAlAdapter
 from .fattal import FattalAdapter
 from .israir import IsrairAdapter
 from .merge import age_text, merge
+from ..places import AMENITY_HE, BOARD_HE
 from .travelpayouts import TravelpayoutsAdapter
 
-OVERALL_TIMEOUT_SEC = 11.0     # how long one search waits. A source that needs longer keeps running in the background
+OVERALL_TIMEOUT_SEC = 14.0     # how long one search waits. A source that needs longer keeps running in the background
                                # and fills the cache, so the retry a few seconds later is answered at once.
 RETRY_AFTER_SEC = 6
 STAY_PRICE_NOTE = "מחיר החל מ-; המחיר הסופי נקבע באתר המלון"
@@ -234,7 +235,21 @@ def stay_query_from_answer(ans: Dict[str, Any]) -> Optional[StayQuery]:
         return None
     name = (d.get("name_en") or "").split(" (")[0]
     ad, ch, inf = _party(s)
-    return StayQuery(name, dep, ret, ad, ch, inf, s["rooms"])
+    return StayQuery(name, dep, ret, ad, ch, inf, s["rooms"], tuple(s.get("boards") or ()), tuple(s.get("amenities") or ()))
+
+
+NO_SOURCE_NOTE = {
+    "flights": "בקו הזה אין לנו כרגע מחירים חיים (יש לנו ישראייר ואל על מנתב\"ג, ואילת). אפשר לבדוק באתרים שבקישורים למטה.",
+    "stays": "למקום הזה אין לנו כרגע מחירים חיים (יש לנו רשת מלונות פתאל ביעדים נבחרים). אפשר לבדוק באתרים שבקישורים למטה."}
+
+
+def filters_note(s: Dict[str, Any]) -> Optional[str]:
+    """Say what was asked for and where it is applied (the live source filters; the website links do not carry it)."""
+    asked = [BOARD_HE[b] for b in s.get("boards") or []] + [AMENITY_HE[a] for a in s.get("amenities") or []]
+    if not asked:
+        return None
+    return ("ביקשתם: %s. בתוצאות פתאל סיננו לפי זה; בקישורים לאתרים האחרים לא סיננו — צריך לסנן שם בעצמכם."
+            % ", ".join(asked))
 
 
 def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
@@ -291,13 +306,19 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                 block["asked"] = any(x["state"] not in ("off", "not_covered") for x in block["sources"])
                 if not block["asked"]:
                     block["reason"] = "no_live_source_for_this_search"
-                block["note"] = _note(kind, block["sources"], len(ans[field]))
+                    block["note"] = NO_SOURCE_NOTE[kind]
+                else:
+                    block["note"] = _note(kind, block["sources"], len(ans[field]))
                 if any(x["state"] in ("busy", "timeout") for x in block["sources"]):
                     block["retry_after_sec"] = RETRY_AFTER_SEC      # the answer is on its way into the cache
         except Exception:
             ans[field] = []
             block["reason"] = "error"
         live[kind] = block
+    if wants["stays"]:
+        fn = filters_note(s)
+        if fn:
+            live["stays"]["filters_note"] = fn
     ans["live_status"] = live
     return ans
 

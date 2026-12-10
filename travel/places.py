@@ -148,3 +148,7 @@ TOWNS = [
     ("holon", "Holon", "חולון", [], ["holon"]),
     ("hadera", "Hadera", "חדרה", [], ["hadera"]),
 ]
+
+# Hebrew labels for board basis and amenities (shared by the answer text and the live layer)
+BOARD_HE = {"RO": "לינה בלבד", "BB": "לינה וארוחת בוקר", "HB": "חצי פנסיון", "FB": "פנסיון מלא", "AI": "הכל כלול"}
+AMENITY_HE = {"POOL": "בריכה", "GYM": "חדר כושר", "SPA": "ספא", "BEACH": "חוף"}

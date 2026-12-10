@@ -24,6 +24,13 @@ from .live.service import add_live, default_service
 router = APIRouter()
 
 
+def set_product_probe(fn) -> None:
+    """The server may pass `fn(query) -> bool` (True = the catalogue has exact matches for the whole query).
+    A place name inside a product name is then not read as travel without a travel word or a date."""
+    from . import parser
+    parser.PRODUCT_PROBE = fn
+
+
 class TravelSearch(BaseModel):
     query: str
     context: Optional[Dict[str, Any]] = None

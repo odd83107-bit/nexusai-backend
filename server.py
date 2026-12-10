@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v51-routing-fixed"
+BUILD_TAG = "2026-12-10-v52-travel-round3"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -419,6 +419,11 @@ app = FastAPI(title="Autonomous Shopping Agent", version="0.1.0", lifespan=lifes
 try:
     from travel.router import router as _travel_router
     app.include_router(_travel_router)
+    try:   # a bare place name that is also a product in our catalogue ("פוקט", "milano") is a product search
+        from travel.router import set_product_probe as _set_travel_probe
+        _set_travel_probe(lambda q: bool(catalog_index.search_live(q, 1, live=LIVE_VERTICALS).get("results")))
+    except Exception as _probe_exc:
+        print(f"[Travel] product probe not set: {_probe_exc}", flush=True)
 except Exception as _travel_exc:
     print(f"[Travel] not mounted: {type(_travel_exc).__name__}: {_travel_exc}", flush=True)
 

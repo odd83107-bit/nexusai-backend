@@ -27,7 +27,7 @@ def view(r):
                  ret=iso(s.get("ret")), nights=s.get("nights"), adults=s["adults"], kids=s["children"],
                  inf=s["infants"], ages=s["child_ages"], rooms=s["rooms"], direct=s.get("direct_only"),
                  oneway=s["one_way"], month=s.get("month"), flex=s["flexible"], approx=bool(s.get("approx")),
-                 also=s["also_stay"], cabin=s.get("cabin"))
+                 also=s["also_stay"], cabin=s.get("cabin"), boards=s.get("boards") or None, amenities=s.get("amenities") or None)
         b = s.get("budget")
         v.update(budget=b["amount"] if b else None, cur=b["currency"] if b else None, per=b["per"] if b else None)
     return v
@@ -186,6 +186,24 @@ def test_extras_and_kiwi_only_from_pasted_links():
             os.environ.pop(k, None)
             if old[k] is not None:
                 os.environ[k] = old[k]
+
+
+def test_product_probe_guards_place_names():
+    from travel import parser as pr
+    seen = []
+    pr.PRODUCT_PROBE = lambda q: (seen.append(q), q in ("פוקט", "milano", "פריז"))[1]
+    try:
+        assert answer("פוקט", None, TODAY)["is_travel"] is False                 # a product the catalogue knows
+        assert answer("milano", None, TODAY)["is_travel"] is False
+        assert answer("פוקט ב-3 במרץ", None, TODAY)["is_travel"] is True         # a date makes it travel
+        assert answer("טיסה לפוקט", None, TODAY)["is_travel"] is True             # a travel word makes it travel
+        assert answer("ברצלונה", None, TODAY)["is_travel"] is True               # the catalogue says nothing: travel
+        assert answer("פריז", None, TODAY)["is_travel"] is False
+        assert "טיסה לפוקט" not in seen and "פוקט ב-3 במרץ" not in seen         # no catalogue call when not needed
+    finally:
+        pr.PRODUCT_PROBE = lambda q: 1 / 0
+        assert answer("פוקט", None, TODAY)["is_travel"] is True                   # a failing probe never breaks travel
+        pr.PRODUCT_PROBE = None
 
 
 def test_wording_singular_forms():

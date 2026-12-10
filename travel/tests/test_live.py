@@ -504,6 +504,44 @@ def test_slow_source_is_not_silenced_and_lands_in_cache():
         assert not s.breakers["fattal"].open()
 
 
+def test_error_payload_is_a_failure_not_an_empty_answer_and_notes_are_always_there():
+    err = (200, {}, 'data: {"result":{"content":[{"type":"text","text":"{\\"message\\":\\"Tool searchFlights failed with status 502\\",'
+                    '\\"domain\\":\\"TOOL\\",\\"code\\":\\"TOOL_EXECUTION_FAILED\\"}"}]},"jsonrpc":"2.0","id":1}')
+    with env(TRAVEL_LIVE_ISRAIR="0"):
+        s = svc(FakeHttp({ELAL_URL: err}))
+        a = add_live(answer("טיסה לפראג ב-2 בינואר חזרה ב-6 בינואר", None, TODAY), s)
+        f = a["live_status"]["flights"]
+        assert {x["source"]: x["state"] for x in f["sources"]}["elal"] == "failed" and "לא הצלחנו לבדוק כרגע את אל על" in f["note"]
+        assert s.cache.get(("elal",) + FareQuery("TLV", "PRG", dt.date(2027, 1, 2), dt.date(2027, 1, 6)).key()) is None
+        assert not s.breakers["elal"].open()                          # one 502 on one route is not an outage
+    with env():
+        # a route no source flies: still a note, never silence
+        a = add_live(answer("טיסה מחיפה לאילת מחר כיוון אחד", None, TODAY), svc(FakeHttp({})))
+        f = a["live_status"]["flights"]
+        assert f["reason"] == "no_live_source_for_this_search" and f["note"].startswith("בקו הזה אין לנו כרגע מחירים חיים")
+        a = add_live(answer("מלון בסופיה 19-21 בינואר", None, TODAY), svc(FakeHttp({})))
+        assert a["live_status"]["stays"]["note"].startswith("למקום הזה אין לנו כרגע מחירים חיים")
+
+
+def test_board_and_amenity_filters_go_to_fattal_and_are_stated():
+    with env():
+        http = FakeHttp(ALL)
+        a = add_live(answer("מלון באילת הכל כלול ספא 19-21 בינואר", None, TODAY), svc(http))
+        args = http.calls[0]["body"]["params"]["arguments"]
+        assert args["boardTypes"] == ["AI"] and args["amenities"] == ["SPA"]
+        assert a["live_status"]["stays"]["filters_note"] == (
+            "ביקשתם: הכל כלול, ספא. בתוצאות פתאל סיננו לפי זה; בקישורים לאתרים האחרים לא סיננו — צריך לסנן שם בעצמכם.")
+        assert "הכל כלול" in a["understood"] and "ספא" in a["understood"]
+        http2 = FakeHttp(ALL)
+        b = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), svc(http2))
+        assert "boardTypes" not in http2.calls[0]["body"]["params"]["arguments"] and "filters_note" not in b["live_status"]["stays"]
+        # a filtered search is cached apart from an unfiltered one
+        s = svc(FakeHttp(ALL))
+        add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), s)
+        add_live(answer("מלון באילת הכל כלול 19-21 בינואר", None, TODAY), s)
+        assert s.stats()["stay_sources"]["fattal"]["calls"] == 2
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

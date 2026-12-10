@@ -121,8 +121,13 @@ class FattalAdapter(FareAdapter):
             if i == 0 and q.infants:
                 r["infants"] = q.infants
             rooms.append(r)
-        return {"destinations": PLACES[q.place], "checkIn": q.check_in.isoformat(),
-                "checkOut": q.check_out.isoformat(), "rooms": rooms}
+        a = {"destinations": PLACES[q.place], "checkIn": q.check_in.isoformat(),
+             "checkOut": q.check_out.isoformat(), "rooms": rooms}
+        if q.boards:
+            a["boardTypes"] = list(q.boards)           # the tool filters: "hotels matching ANY of the board types"
+        if q.amenities:
+            a["amenities"] = list(q.amenities)         # "a hotel must have all of them"
+        return a
 
     def fetch(self, q: StayQuery, http: Callable[..., Any]) -> List[Dict[str, Any]]:
         try:
