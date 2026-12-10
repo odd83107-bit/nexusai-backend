@@ -104,3 +104,20 @@ santur
 kleymeitar
 guitart
 pianohouse
+# music batch 2 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button; the Konimbo shops run at 10 s per page
+violinshop
+djstore
+pianoworld
+healingsound
+mormusic
+menagenet
+livemusic
+orior
+signalaudio
+musiczol
+topmusic
+magicalnotes
+# music held: musicstore, sharonr, effect, budagov, drummer, virtuoz (display / second-hand departments whose items are not marked in the title); shechter (robots.txt asks 10 s, no "delay" in the entry), rockphonic (asks 5 s, no "delay"); soundstore, kandu (not marked ready by discovery)
+# general (2026-12-10): kitchenware re-checked on 15 product pages, 15/15 prices match, no club price on the page
+kitchenware
+# general held: hayatos (1 of 10 more pages shows a discount the API price lacks), shlomitplants (delivers to the Haifa area only; 11 rows under 1 ILS), hamachsan (0 rows, server dropped the connection)
