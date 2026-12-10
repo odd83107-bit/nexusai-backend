@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import AsyncIterator
 
 import httpx
@@ -52,6 +53,29 @@ def _median(values: list) -> float:
     return ordered[len(ordered) // 2] if ordered else 0.0
 
 
+_SERVICE = re.compile(r"^(?:שירות(?:י)? )?(?:החלפת|תיקון|תיקוני|התקנת|אבחון|שחזור|פריצת|ניקוי מקצועי) ")
+_SLOGAN = re.compile(r"משלוח (?:מהיר|חינם)|יבואן רשמי|אחריות יבואן|מבצע|במלאי|חדש(?:!|$)|sale", re.I)
+_SPEC_ONLY = re.compile(r"(?<![A-Za-z0-9])\d+(?:[.,]\d+)?\s*(?:w|v|mah|gb|tb|ליטר|וואט|אינץ)(?![A-Za-z])", re.I)
+
+
+def not_a_product(title: str) -> str:
+    """Why a row is not a product a shopper compares - "service", "slogan" - or "" when it is one.
+
+    service: the title starts with a repair or installation ("החלפת סוללה Samsung Galaxy S20", "תיקון מחשב נייד").
+    slogan:  the title is a shop-window phrase or a bare figure with at most one other word
+             ("משלוח מהיר", "יבואן רשמי בראון", "120W"); a real name that merely contains such words is kept.
+    """
+    text = (title or "").strip()
+    if _SERVICE.match(text):
+        return "service"
+    words = lambda t: len(re.findall(r"[A-Za-zא-ת]{2,}", t))
+    bare = _SPEC_ONLY.sub(" ", text)
+    without = _SLOGAN.sub(" ", bare)
+    if (without != bare and words(without) <= 1) or (bare != text and words(bare) == 0):
+        return "slogan"
+    return ""
+
+
 class Extra:
     def __init__(self, store) -> None:
         self.inner = store
@@ -61,7 +85,7 @@ class Extra:
         usual: dict[str, list] = {}         # category -> prices seen, to judge a nines price against
         waiting: list[Product] = []         # nines prices met before their category had enough rows
         async for product in self._marked(client):
-            if product.price <= FLOOR:
+            if product.price <= FLOOR or not_a_product(product.title):
                 continue
             seen = usual.setdefault(product.category, [])
             if nines(product.price):
