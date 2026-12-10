@@ -1,10 +1,18 @@
 {
+ "electronics": {
+  "photos": 150,
+  "with_any_text": 85,
+  "with_a_catalogue_code": 7,
+  "code_is_the_product": 5,
+  "ms_median": 113,
+  "ms_p95": 225
+ },
  "fashion": {
   "photos": 60,
   "with_any_text": 15,
   "with_a_catalogue_code": 0,
   "code_is_the_product": 0,
-  "ms_median": 164,
-  "ms_p95": 259
+  "ms_median": 97,
+  "ms_p95": 129
  }
 }

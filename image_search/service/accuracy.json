@@ -1,4 +1,5524 @@
 {
+ "electronics": {
+  "products": 230253,
+  "images": 230253,
+  "kinds": {
+   "": {
+    "sampled": 1832,
+    "in_two_stores": 801,
+    "first": 0.4657,
+    "first_ci": [
+     0.431,
+     0.5
+    ],
+    "top3": 0.6167,
+    "top3_ci": [
+     0.583,
+     0.65
+    ],
+    "cards": 0.6442,
+    "cards_ci": [
+     0.61,
+     0.677
+    ],
+    "kind_recognised": 0.789,
+    "brand5": 0.5178,
+    "brand5_n": 854,
+    "found": null,
+    "high": null
+   },
+   "*": {
+    "sampled": 20000,
+    "in_two_stores": 12167,
+    "first": 0.4508,
+    "first_ci": [
+     0.442,
+     0.46
+    ],
+    "top3": 0.6241,
+    "top3_ci": [
+     0.615,
+     0.633
+    ],
+    "cards": 0.6654,
+    "cards_ci": [
+     0.657,
+     0.674
+    ],
+    "kind_recognised": 0.869,
+    "type5": 0.8746,
+    "type5_n": 18168,
+    "brand5": 0.4858,
+    "brand5_n": 9113,
+    "found": null,
+    "high": null
+   },
+   "action_camera": {
+    "sampled": 24,
+    "in_two_stores": 19,
+    "first": 0.8947,
+    "first_ci": [
+     0.686,
+     0.971
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.832,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.832,
+     1.0
+    ],
+    "kind_recognised": 0.8421,
+    "type5": 0.7833,
+    "type5_n": 24,
+    "brand5": 0.25,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "air_conditioner": {
+    "sampled": 85,
+    "in_two_stores": 65,
+    "first": 0.1231,
+    "first_ci": [
+     0.064,
+     0.225
+    ],
+    "top3": 0.2462,
+    "top3_ci": [
+     0.158,
+     0.363
+    ],
+    "cards": 0.3231,
+    "cards_ci": [
+     0.222,
+     0.444
+    ],
+    "kind_recognised": 0.9692,
+    "type5": 0.9482,
+    "type5_n": 85,
+    "brand5": 0.5083,
+    "brand5_n": 24,
+    "found": null,
+    "high": null
+   },
+   "air_cooler": {
+    "sampled": 18,
+    "in_two_stores": 11,
+    "first": 0.7273,
+    "first_ci": [
+     0.434,
+     0.903
+    ],
+    "top3": 0.8182,
+    "top3_ci": [
+     0.523,
+     0.949
+    ],
+    "cards": 0.8182,
+    "cards_ci": [
+     0.523,
+     0.949
+    ],
+    "kind_recognised": 0.3636,
+    "type5": 0.7222,
+    "type5_n": 18,
+    "brand5": 0.28,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "air_fryer": {
+    "sampled": 43,
+    "in_two_stores": 39,
+    "first": 0.8205,
+    "first_ci": [
+     0.673,
+     0.91
+    ],
+    "top3": 0.9231,
+    "top3_ci": [
+     0.797,
+     0.973
+    ],
+    "cards": 0.9231,
+    "cards_ci": [
+     0.797,
+     0.973
+    ],
+    "kind_recognised": 0.5128,
+    "type5": 0.6977,
+    "type5_n": 43,
+    "brand5": 0.2,
+    "brand5_n": 18,
+    "found": null,
+    "high": null
+   },
+   "air_purifier": {
+    "sampled": 7,
+    "in_two_stores": 7,
+    "first": 0.4286,
+    "first_ci": [
+     0.158,
+     0.75
+    ],
+    "top3": 0.5714,
+    "top3_ci": [
+     0.25,
+     0.842
+    ],
+    "cards": 0.5714,
+    "cards_ci": [
+     0.25,
+     0.842
+    ],
+    "kind_recognised": 0.8571,
+    "type5": 0.8857,
+    "type5_n": 7,
+    "brand5": 0.3,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "alarm_sensor": {
+    "sampled": 15,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.3733,
+    "type5_n": 15,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "all_in_one": {
+    "sampled": 113,
+    "in_two_stores": 60,
+    "first": 0.1333,
+    "first_ci": [
+     0.069,
+     0.242
+    ],
+    "top3": 0.1667,
+    "top3_ci": [
+     0.093,
+     0.28
+    ],
+    "cards": 0.2,
+    "cards_ci": [
+     0.118,
+     0.318
+    ],
+    "kind_recognised": 0.6333,
+    "type5": 0.7947,
+    "type5_n": 113,
+    "brand5": 0.8219,
+    "brand5_n": 73,
+    "found": null,
+    "high": null
+   },
+   "baby_clothing": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.6,
+    "type5_n": 1,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "backpack": {
+    "sampled": 22,
+    "in_two_stores": 10,
+    "first": 0.6,
+    "first_ci": [
+     0.313,
+     0.832
+    ],
+    "top3": 0.9,
+    "top3_ci": [
+     0.596,
+     0.982
+    ],
+    "cards": 0.9,
+    "cards_ci": [
+     0.596,
+     0.982
+    ],
+    "kind_recognised": 0.3,
+    "type5": 0.5818,
+    "type5_n": 22,
+    "brand5": 0.5455,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "bag": {
+    "sampled": 24,
+    "in_two_stores": 4,
+    "first": 0.75,
+    "first_ci": [
+     0.301,
+     0.954
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.301,
+     0.954
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.301,
+     0.954
+    ],
+    "kind_recognised": 0.25,
+    "type5": 0.6083,
+    "type5_n": 24,
+    "brand5": 0.425,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "basketball_shoes": {
+    "sampled": 2,
+    "in_two_stores": 2,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.658
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.658
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.658
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.1,
+    "type5_n": 2,
+    "brand5": 0.6,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "bathroom_fixtures": {
+    "sampled": 8,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.775,
+    "type5_n": 8,
+    "brand5": 0.4,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "bathroom_scale": {
+    "sampled": 6,
+    "in_two_stores": 2,
+    "first": 1.0,
+    "first_ci": [
+     0.342,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.342,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.342,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.7667,
+    "type5_n": 6,
+    "brand5": 0.2,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "batteries": {
+    "sampled": 304,
+    "in_two_stores": 103,
+    "first": 0.2039,
+    "first_ci": [
+     0.137,
+     0.292
+    ],
+    "top3": 0.2524,
+    "top3_ci": [
+     0.178,
+     0.344
+    ],
+    "cards": 0.2913,
+    "cards_ci": [
+     0.212,
+     0.385
+    ],
+    "kind_recognised": 0.7864,
+    "type5": 0.8789,
+    "type5_n": 304,
+    "brand5": 0.4624,
+    "brand5_n": 109,
+    "found": null,
+    "high": null
+   },
+   "belt": {
+    "sampled": 4,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 4,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "bicycle": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "bike_accessories": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "blender": {
+    "sampled": 79,
+    "in_two_stores": 58,
+    "first": 0.8621,
+    "first_ci": [
+     0.751,
+     0.928
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.938,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.938,
+     1.0
+    ],
+    "kind_recognised": 0.6379,
+    "type5": 0.7949,
+    "type5_n": 79,
+    "brand5": 0.208,
+    "brand5_n": 25,
+    "found": null,
+    "high": null
+   },
+   "boxing": {
+    "sampled": 2,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.2,
+    "type5_n": 2,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "bread_maker": {
+    "sampled": 2,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "cable": {
+    "sampled": 331,
+    "in_two_stores": 72,
+    "first": 0.3333,
+    "first_ci": [
+     0.235,
+     0.448
+    ],
+    "top3": 0.4861,
+    "top3_ci": [
+     0.374,
+     0.599
+    ],
+    "cards": 0.5139,
+    "cards_ci": [
+     0.401,
+     0.626
+    ],
+    "kind_recognised": 0.4444,
+    "type5": 0.6961,
+    "type5_n": 331,
+    "brand5": 0.316,
+    "brand5_n": 150,
+    "found": null,
+    "high": null
+   },
+   "calculator": {
+    "sampled": 10,
+    "in_two_stores": 4,
+    "first": 0.5,
+    "first_ci": [
+     0.15,
+     0.85
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.301,
+     0.954
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.301,
+     0.954
+    ],
+    "kind_recognised": 1.0,
+    "type5": 1.0,
+    "type5_n": 10,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "camera": {
+    "sampled": 67,
+    "in_two_stores": 26,
+    "first": 0.6538,
+    "first_ci": [
+     0.462,
+     0.806
+    ],
+    "top3": 0.7692,
+    "top3_ci": [
+     0.579,
+     0.89
+    ],
+    "cards": 0.8077,
+    "cards_ci": [
+     0.621,
+     0.915
+    ],
+    "kind_recognised": 0.4231,
+    "type5": 0.6478,
+    "type5_n": 67,
+    "brand5": 0.575,
+    "brand5_n": 32,
+    "found": null,
+    "high": null
+   },
+   "car_fridge": {
+    "sampled": 3,
+    "in_two_stores": 0,
+    "type5": 0.9333,
+    "type5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "ceiling_fan": {
+    "sampled": 29,
+    "in_two_stores": 6,
+    "first": 1.0,
+    "first_ci": [
+     0.61,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.61,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.61,
+     1.0
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.8966,
+    "type5_n": 29,
+    "brand5": 0.2,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "central_ac": {
+    "sampled": 15,
+    "in_two_stores": 12,
+    "first": 0.0833,
+    "first_ci": [
+     0.015,
+     0.354
+    ],
+    "top3": 0.4167,
+    "top3_ci": [
+     0.193,
+     0.68
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.391,
+     0.862
+    ],
+    "kind_recognised": 0.75,
+    "type5": 0.96,
+    "type5_n": 15,
+    "brand5": 0.2,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "charger": {
+    "sampled": 180,
+    "in_two_stores": 77,
+    "first": 0.3377,
+    "first_ci": [
+     0.242,
+     0.449
+    ],
+    "top3": 0.4416,
+    "top3_ci": [
+     0.336,
+     0.553
+    ],
+    "cards": 0.4675,
+    "cards_ci": [
+     0.36,
+     0.578
+    ],
+    "kind_recognised": 0.6753,
+    "type5": 0.7844,
+    "type5_n": 180,
+    "brand5": 0.5117,
+    "brand5_n": 77,
+    "found": null,
+    "high": null
+   },
+   "chest_freezer": {
+    "sampled": 21,
+    "in_two_stores": 14,
+    "first": 0.8571,
+    "first_ci": [
+     0.601,
+     0.96
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.601,
+     0.96
+    ],
+    "cards": 0.8571,
+    "cards_ci": [
+     0.601,
+     0.96
+    ],
+    "kind_recognised": 0.3571,
+    "type5": 0.5619,
+    "type5_n": 21,
+    "brand5": 0.3667,
+    "brand5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "chopper": {
+    "sampled": 22,
+    "in_two_stores": 15,
+    "first": 0.8,
+    "first_ci": [
+     0.548,
+     0.93
+    ],
+    "top3": 0.8667,
+    "top3_ci": [
+     0.621,
+     0.963
+    ],
+    "cards": 0.8667,
+    "cards_ci": [
+     0.621,
+     0.963
+    ],
+    "kind_recognised": 0.8667,
+    "type5": 0.8,
+    "type5_n": 22,
+    "brand5": 0.0909,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "citrus_juicer": {
+    "sampled": 14,
+    "in_two_stores": 7,
+    "first": 0.7143,
+    "first_ci": [
+     0.359,
+     0.918
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.487,
+     0.974
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.646,
+     1.0
+    ],
+    "kind_recognised": 0.5714,
+    "type5": 0.6714,
+    "type5_n": 14,
+    "brand5": 0.05,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "cleaning_supplies": {
+    "sampled": 20,
+    "in_two_stores": 5,
+    "first": 0.2,
+    "first_ci": [
+     0.036,
+     0.624
+    ],
+    "top3": 0.6,
+    "top3_ci": [
+     0.231,
+     0.882
+    ],
+    "cards": 0.8,
+    "cards_ci": [
+     0.376,
+     0.964
+    ],
+    "kind_recognised": 0.8,
+    "type5": 0.74,
+    "type5_n": 20,
+    "brand5": 0.48,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "coffee_grinder": {
+    "sampled": 27,
+    "in_two_stores": 18,
+    "first": 0.7778,
+    "first_ci": [
+     0.548,
+     0.91
+    ],
+    "top3": 0.9444,
+    "top3_ci": [
+     0.742,
+     0.99
+    ],
+    "cards": 0.9444,
+    "cards_ci": [
+     0.742,
+     0.99
+    ],
+    "kind_recognised": 0.7778,
+    "type5": 0.7852,
+    "type5_n": 27,
+    "brand5": 0.0909,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "coffee_machine": {
+    "sampled": 127,
+    "in_two_stores": 93,
+    "first": 0.7204,
+    "first_ci": [
+     0.622,
+     0.801
+    ],
+    "top3": 0.9247,
+    "top3_ci": [
+     0.853,
+     0.963
+    ],
+    "cards": 0.9462,
+    "cards_ci": [
+     0.88,
+     0.977
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9921,
+    "type5_n": 127,
+    "brand5": 0.2696,
+    "brand5_n": 46,
+    "found": null,
+    "high": null
+   },
+   "console": {
+    "sampled": 25,
+    "in_two_stores": 16,
+    "first": 0.125,
+    "first_ci": [
+     0.035,
+     0.36
+    ],
+    "top3": 0.3125,
+    "top3_ci": [
+     0.142,
+     0.556
+    ],
+    "cards": 0.3125,
+    "cards_ci": [
+     0.142,
+     0.556
+    ],
+    "kind_recognised": 0.1875,
+    "type5": 0.464,
+    "type5_n": 25,
+    "brand5": 0.4364,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "controller": {
+    "sampled": 4,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.3,
+    "type5_n": 4,
+    "brand5": 0.2,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "convector": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "cooktop": {
+    "sampled": 674,
+    "in_two_stores": 543,
+    "first": 0.7127,
+    "first_ci": [
+     0.673,
+     0.749
+    ],
+    "top3": 0.8913,
+    "top3_ci": [
+     0.862,
+     0.915
+    ],
+    "cards": 0.9227,
+    "cards_ci": [
+     0.897,
+     0.942
+    ],
+    "kind_recognised": 0.9595,
+    "type5": 0.9659,
+    "type5_n": 674,
+    "brand5": 0.2577,
+    "brand5_n": 239,
+    "found": null,
+    "high": null
+   },
+   "cookware": {
+    "sampled": 66,
+    "in_two_stores": 14,
+    "first": 0.4286,
+    "first_ci": [
+     0.214,
+     0.674
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.268,
+     0.732
+    ],
+    "cards": 0.5714,
+    "cards_ci": [
+     0.326,
+     0.786
+    ],
+    "kind_recognised": 0.3571,
+    "type5": 0.5667,
+    "type5_n": 66,
+    "brand5": 0.1833,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "cpu": {
+    "sampled": 62,
+    "in_two_stores": 30,
+    "first": 0.2,
+    "first_ci": [
+     0.095,
+     0.373
+    ],
+    "top3": 0.3667,
+    "top3_ci": [
+     0.219,
+     0.545
+    ],
+    "cards": 0.4,
+    "cards_ci": [
+     0.246,
+     0.577
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.7194,
+    "type5_n": 62,
+    "brand5": 0.7667,
+    "brand5_n": 30,
+    "found": null,
+    "high": null
+   },
+   "dashcam": {
+    "sampled": 18,
+    "in_two_stores": 15,
+    "first": 0.9333,
+    "first_ci": [
+     0.702,
+     0.988
+    ],
+    "top3": 0.9333,
+    "top3_ci": [
+     0.702,
+     0.988
+    ],
+    "cards": 0.9333,
+    "cards_ci": [
+     0.702,
+     0.988
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9889,
+    "type5_n": 18,
+    "brand5": 0.3455,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "deep_fryer": {
+    "sampled": 4,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.208,
+     0.939
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.208,
+     0.939
+    ],
+    "kind_recognised": 0.3333,
+    "type5": 0.3,
+    "type5_n": 4,
+    "brand5": 0.0,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "dehumidifier": {
+    "sampled": 4,
+    "in_two_stores": 0,
+    "type5": 0.65,
+    "type5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "desk": {
+    "sampled": 6,
+    "in_two_stores": 5,
+    "first": 0.8,
+    "first_ci": [
+     0.376,
+     0.964
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.566,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.566,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.7667,
+    "type5_n": 6,
+    "brand5": 0.55,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "desktop": {
+    "sampled": 423,
+    "in_two_stores": 196,
+    "first": 0.0969,
+    "first_ci": [
+     0.063,
+     0.146
+    ],
+    "top3": 0.199,
+    "top3_ci": [
+     0.149,
+     0.26
+    ],
+    "cards": 0.2347,
+    "cards_ci": [
+     0.181,
+     0.299
+    ],
+    "kind_recognised": 0.6735,
+    "type5": 0.7939,
+    "type5_n": 423,
+    "brand5": 0.7367,
+    "brand5_n": 297,
+    "found": null,
+    "high": null
+   },
+   "dishwasher": {
+    "sampled": 465,
+    "in_two_stores": 408,
+    "first": 0.5049,
+    "first_ci": [
+     0.457,
+     0.553
+    ],
+    "top3": 0.7255,
+    "top3_ci": [
+     0.68,
+     0.767
+    ],
+    "cards": 0.7549,
+    "cards_ci": [
+     0.711,
+     0.794
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.997,
+    "type5_n": 465,
+    "brand5": 0.3367,
+    "brand5_n": 180,
+    "found": null,
+    "high": null
+   },
+   "display_fridge": {
+    "sampled": 25,
+    "in_two_stores": 20,
+    "first": 0.7,
+    "first_ci": [
+     0.481,
+     0.855
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.839,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.839,
+     1.0
+    ],
+    "kind_recognised": 0.25,
+    "type5": 0.44,
+    "type5_n": 25,
+    "brand5": 0.15,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "dock_hub": {
+    "sampled": 104,
+    "in_two_stores": 64,
+    "first": 0.5312,
+    "first_ci": [
+     0.411,
+     0.648
+    ],
+    "top3": 0.7031,
+    "top3_ci": [
+     0.582,
+     0.801
+    ],
+    "cards": 0.7188,
+    "cards_ci": [
+     0.599,
+     0.814
+    ],
+    "kind_recognised": 0.4844,
+    "type5": 0.675,
+    "type5_n": 104,
+    "brand5": 0.4214,
+    "brand5_n": 56,
+    "found": null,
+    "high": null
+   },
+   "drone": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "dryer": {
+    "sampled": 204,
+    "in_two_stores": 154,
+    "first": 0.5714,
+    "first_ci": [
+     0.492,
+     0.647
+    ],
+    "top3": 0.8247,
+    "top3_ci": [
+     0.757,
+     0.877
+    ],
+    "cards": 0.8636,
+    "cards_ci": [
+     0.801,
+     0.909
+    ],
+    "kind_recognised": 0.9481,
+    "type5": 0.9441,
+    "type5_n": 204,
+    "brand5": 0.3159,
+    "brand5_n": 69,
+    "found": null,
+    "high": null
+   },
+   "dumbbells": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "e_scooter": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "brand5": 0.2,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "egg_cooker": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "brand5": 0.2,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "electric_blanket": {
+    "sampled": 4,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.208,
+     0.939
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.208,
+     0.939
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.35,
+    "type5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "electric_toothbrush": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "emergency_light": {
+    "sampled": 25,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.208,
+     0.939
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.208,
+     0.939
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.616,
+    "type5_n": 25,
+    "brand5": 0.45,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "epilator": {
+    "sampled": 24,
+    "in_two_stores": 6,
+    "first": 0.1667,
+    "first_ci": [
+     0.03,
+     0.564
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.3,
+     0.903
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.3,
+     0.903
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8583,
+    "type5_n": 24,
+    "brand5": 0.24,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   },
+   "ereader": {
+    "sampled": 2,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 2,
+    "brand5": 0.5,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "extension_cord": {
+    "sampled": 19,
+    "in_two_stores": 4,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.49
+    ],
+    "top3": 0.25,
+    "top3_ci": [
+     0.046,
+     0.699
+    ],
+    "cards": 0.25,
+    "cards_ci": [
+     0.046,
+     0.699
+    ],
+    "kind_recognised": 0.75,
+    "type5": 0.7579,
+    "type5_n": 19,
+    "brand5": 0.3,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "external_drive": {
+    "sampled": 48,
+    "in_two_stores": 16,
+    "first": 0.0625,
+    "first_ci": [
+     0.011,
+     0.283
+    ],
+    "top3": 0.4375,
+    "top3_ci": [
+     0.231,
+     0.668
+    ],
+    "cards": 0.5,
+    "cards_ci": [
+     0.28,
+     0.72
+    ],
+    "kind_recognised": 0.875,
+    "type5": 0.75,
+    "type5_n": 48,
+    "brand5": 0.665,
+    "brand5_n": 40,
+    "found": null,
+    "high": null
+   },
+   "fan": {
+    "sampled": 191,
+    "in_two_stores": 87,
+    "first": 0.6092,
+    "first_ci": [
+     0.504,
+     0.705
+    ],
+    "top3": 0.7471,
+    "top3_ci": [
+     0.647,
+     0.827
+    ],
+    "cards": 0.7701,
+    "cards_ci": [
+     0.671,
+     0.846
+    ],
+    "kind_recognised": 0.7701,
+    "type5": 0.7874,
+    "type5_n": 191,
+    "brand5": 0.3922,
+    "brand5_n": 103,
+    "found": null,
+    "high": null
+   },
+   "fan_heater": {
+    "sampled": 45,
+    "in_two_stores": 33,
+    "first": 0.9697,
+    "first_ci": [
+     0.847,
+     0.995
+    ],
+    "top3": 0.9697,
+    "top3_ci": [
+     0.847,
+     0.995
+    ],
+    "cards": 0.9697,
+    "cards_ci": [
+     0.847,
+     0.995
+    ],
+    "kind_recognised": 0.5758,
+    "type5": 0.72,
+    "type5_n": 45,
+    "brand5": 0.2923,
+    "brand5_n": 13,
+    "found": null,
+    "high": null
+   },
+   "feature_phone": {
+    "sampled": 2,
+    "in_two_stores": 0,
+    "type5": 0.1,
+    "type5_n": 2,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "fireplace": {
+    "sampled": 9,
+    "in_two_stores": 4,
+    "first": 1.0,
+    "first_ci": [
+     0.51,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.51,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.51,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 9,
+    "brand5": 0.2,
+    "brand5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "fitness_band": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 1.0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "floor_washer": {
+    "sampled": 15,
+    "in_two_stores": 12,
+    "first": 0.8333,
+    "first_ci": [
+     0.552,
+     0.953
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.468,
+     0.911
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.468,
+     0.911
+    ],
+    "kind_recognised": 0.3333,
+    "type5": 0.56,
+    "type5_n": 15,
+    "brand5": 0.3143,
+    "brand5_n": 7,
+    "found": null,
+    "high": null
+   },
+   "foam_roller": {
+    "sampled": 4,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.55,
+    "type5_n": 4,
+    "brand5": 0.95,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "food_processor": {
+    "sampled": 78,
+    "in_two_stores": 59,
+    "first": 0.7458,
+    "first_ci": [
+     0.622,
+     0.839
+    ],
+    "top3": 0.8814,
+    "top3_ci": [
+     0.775,
+     0.941
+    ],
+    "cards": 0.9153,
+    "cards_ci": [
+     0.816,
+     0.963
+    ],
+    "kind_recognised": 0.9322,
+    "type5": 0.9359,
+    "type5_n": 78,
+    "brand5": 0.1857,
+    "brand5_n": 28,
+    "found": null,
+    "high": null
+   },
+   "food_slicer": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "football_boots": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "freezer": {
+    "sampled": 178,
+    "in_two_stores": 129,
+    "first": 0.6667,
+    "first_ci": [
+     0.582,
+     0.742
+    ],
+    "top3": 0.814,
+    "top3_ci": [
+     0.738,
+     0.872
+    ],
+    "cards": 0.8372,
+    "cards_ci": [
+     0.764,
+     0.891
+    ],
+    "kind_recognised": 0.7364,
+    "type5": 0.8079,
+    "type5_n": 178,
+    "brand5": 0.2196,
+    "brand5_n": 51,
+    "found": null,
+    "high": null
+   },
+   "furniture": {
+    "sampled": 30,
+    "in_two_stores": 11,
+    "first": 0.7273,
+    "first_ci": [
+     0.434,
+     0.903
+    ],
+    "top3": 0.7273,
+    "top3_ci": [
+     0.434,
+     0.903
+    ],
+    "cards": 0.7273,
+    "cards_ci": [
+     0.434,
+     0.903
+    ],
+    "kind_recognised": 0.3636,
+    "type5": 0.64,
+    "type5_n": 30,
+    "brand5": 0.4,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "gaming_chair": {
+    "sampled": 15,
+    "in_two_stores": 13,
+    "first": 0.7692,
+    "first_ci": [
+     0.497,
+     0.918
+    ],
+    "top3": 0.7692,
+    "top3_ci": [
+     0.497,
+     0.918
+    ],
+    "cards": 0.7692,
+    "cards_ci": [
+     0.497,
+     0.918
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8267,
+    "type5_n": 15,
+    "brand5": 0.18,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   },
+   "gaming_desk": {
+    "sampled": 14,
+    "in_two_stores": 8,
+    "first": 0.75,
+    "first_ci": [
+     0.409,
+     0.929
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.676,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.676,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9143,
+    "type5_n": 14,
+    "brand5": 0.4444,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "gaming_headset": {
+    "sampled": 29,
+    "in_two_stores": 17,
+    "first": 0.5882,
+    "first_ci": [
+     0.36,
+     0.784
+    ],
+    "top3": 0.7647,
+    "top3_ci": [
+     0.527,
+     0.904
+    ],
+    "cards": 0.7647,
+    "cards_ci": [
+     0.527,
+     0.904
+    ],
+    "kind_recognised": 0.8235,
+    "type5": 0.731,
+    "type5_n": 29,
+    "brand5": 0.2615,
+    "brand5_n": 13,
+    "found": null,
+    "high": null
+   },
+   "garment_steamer": {
+    "sampled": 12,
+    "in_two_stores": 10,
+    "first": 0.5,
+    "first_ci": [
+     0.237,
+     0.763
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.722,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.722,
+     1.0
+    ],
+    "kind_recognised": 0.3,
+    "type5": 0.45,
+    "type5_n": 12,
+    "brand5": 0.15,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "gas_grill": {
+    "sampled": 14,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.438,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.438,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 14,
+    "found": null,
+    "high": null
+   },
+   "gloves": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "gpu": {
+    "sampled": 37,
+    "in_two_stores": 22,
+    "first": 0.0909,
+    "first_ci": [
+     0.025,
+     0.278
+    ],
+    "top3": 0.3636,
+    "top3_ci": [
+     0.197,
+     0.57
+    ],
+    "cards": 0.5455,
+    "cards_ci": [
+     0.347,
+     0.731
+    ],
+    "kind_recognised": 0.9545,
+    "type5": 0.8649,
+    "type5_n": 37,
+    "brand5": 0.664,
+    "brand5_n": 25,
+    "found": null,
+    "high": null
+   },
+   "grill_electric": {
+    "sampled": 32,
+    "in_two_stores": 17,
+    "first": 0.7647,
+    "first_ci": [
+     0.527,
+     0.904
+    ],
+    "top3": 0.9412,
+    "top3_ci": [
+     0.73,
+     0.99
+    ],
+    "cards": 0.9412,
+    "cards_ci": [
+     0.73,
+     0.99
+    ],
+    "kind_recognised": 0.1765,
+    "type5": 0.5125,
+    "type5_n": 32,
+    "brand5": 0.0933,
+    "brand5_n": 15,
+    "found": null,
+    "high": null
+   },
+   "hair_accessories": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "hair_clipper": {
+    "sampled": 96,
+    "in_two_stores": 56,
+    "first": 0.6607,
+    "first_ci": [
+     0.53,
+     0.771
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.743,
+     0.926
+    ],
+    "cards": 0.9107,
+    "cards_ci": [
+     0.807,
+     0.961
+    ],
+    "kind_recognised": 0.8036,
+    "type5": 0.8438,
+    "type5_n": 96,
+    "brand5": 0.2593,
+    "brand5_n": 27,
+    "found": null,
+    "high": null
+   },
+   "hair_dryer": {
+    "sampled": 33,
+    "in_two_stores": 17,
+    "first": 0.7647,
+    "first_ci": [
+     0.527,
+     0.904
+    ],
+    "top3": 0.8235,
+    "top3_ci": [
+     0.59,
+     0.938
+    ],
+    "cards": 0.8235,
+    "cards_ci": [
+     0.59,
+     0.938
+    ],
+    "kind_recognised": 0.8824,
+    "type5": 0.9152,
+    "type5_n": 33,
+    "brand5": 0.3143,
+    "brand5_n": 14,
+    "found": null,
+    "high": null
+   },
+   "hair_styler": {
+    "sampled": 17,
+    "in_two_stores": 9,
+    "first": 0.5556,
+    "first_ci": [
+     0.267,
+     0.811
+    ],
+    "top3": 0.8889,
+    "top3_ci": [
+     0.565,
+     0.98
+    ],
+    "cards": 0.8889,
+    "cards_ci": [
+     0.565,
+     0.98
+    ],
+    "kind_recognised": 0.7778,
+    "type5": 0.7647,
+    "type5_n": 17,
+    "brand5": 0.2857,
+    "brand5_n": 7,
+    "found": null,
+    "high": null
+   },
+   "hand_blender": {
+    "sampled": 45,
+    "in_two_stores": 31,
+    "first": 0.7419,
+    "first_ci": [
+     0.568,
+     0.863
+    ],
+    "top3": 0.9032,
+    "top3_ci": [
+     0.751,
+     0.967
+    ],
+    "cards": 0.9032,
+    "cards_ci": [
+     0.751,
+     0.967
+    ],
+    "kind_recognised": 0.9355,
+    "type5": 0.8844,
+    "type5_n": 45,
+    "brand5": 0.269,
+    "brand5_n": 29,
+    "found": null,
+    "high": null
+   },
+   "hand_mixer": {
+    "sampled": 31,
+    "in_two_stores": 16,
+    "first": 1.0,
+    "first_ci": [
+     0.806,
+     1.0
+    ],
+    "top3": 0.9375,
+    "top3_ci": [
+     0.717,
+     0.989
+    ],
+    "cards": 0.9375,
+    "cards_ci": [
+     0.717,
+     0.989
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8903,
+    "type5_n": 31,
+    "brand5": 0.0769,
+    "brand5_n": 13,
+    "found": null,
+    "high": null
+   },
+   "hat": {
+    "sampled": 8,
+    "in_two_stores": 2,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.658
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.658
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.658
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.45,
+    "type5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "headphones": {
+    "sampled": 326,
+    "in_two_stores": 217,
+    "first": 0.5115,
+    "first_ci": [
+     0.445,
+     0.577
+    ],
+    "top3": 0.6912,
+    "top3_ci": [
+     0.627,
+     0.749
+    ],
+    "cards": 0.7281,
+    "cards_ci": [
+     0.665,
+     0.783
+    ],
+    "kind_recognised": 0.9355,
+    "type5": 0.9172,
+    "type5_n": 326,
+    "brand5": 0.4101,
+    "brand5_n": 139,
+    "found": null,
+    "high": null
+   },
+   "health_monitor": {
+    "sampled": 2,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "helmet": {
+    "sampled": 2,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 2,
+    "brand5": 0.6,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "hifi": {
+    "sampled": 197,
+    "in_two_stores": 109,
+    "first": 0.3028,
+    "first_ci": [
+     0.224,
+     0.395
+    ],
+    "top3": 0.4771,
+    "top3_ci": [
+     0.386,
+     0.57
+    ],
+    "cards": 0.5046,
+    "cards_ci": [
+     0.412,
+     0.597
+    ],
+    "kind_recognised": 0.6697,
+    "type5": 0.6893,
+    "type5_n": 197,
+    "brand5": 0.4519,
+    "brand5_n": 54,
+    "found": null,
+    "high": null
+   },
+   "home_gym": {
+    "sampled": 3,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.3333,
+    "type5_n": 3,
+    "brand5": 0.2,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "home_textile": {
+    "sampled": 13,
+    "in_two_stores": 5,
+    "first": 0.6,
+    "first_ci": [
+     0.231,
+     0.882
+    ],
+    "top3": 0.6,
+    "top3_ci": [
+     0.231,
+     0.882
+    ],
+    "cards": 0.6,
+    "cards_ci": [
+     0.231,
+     0.882
+    ],
+    "kind_recognised": 0.4,
+    "type5": 0.5692,
+    "type5_n": 13,
+    "brand5": 0.1,
+    "brand5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "hot_drink_maker": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "humidifier": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "ice_cream_maker": {
+    "sampled": 22,
+    "in_two_stores": 20,
+    "first": 0.55,
+    "first_ci": [
+     0.342,
+     0.742
+    ],
+    "top3": 0.85,
+    "top3_ci": [
+     0.64,
+     0.948
+    ],
+    "cards": 0.85,
+    "cards_ci": [
+     0.64,
+     0.948
+    ],
+    "kind_recognised": 0.9,
+    "type5": 0.9182,
+    "type5_n": 22,
+    "brand5": 0.2,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   },
+   "ice_maker": {
+    "sampled": 15,
+    "in_two_stores": 11,
+    "first": 0.2727,
+    "first_ci": [
+     0.097,
+     0.566
+    ],
+    "top3": 0.8182,
+    "top3_ci": [
+     0.523,
+     0.949
+    ],
+    "cards": 0.9091,
+    "cards_ci": [
+     0.623,
+     0.984
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.84,
+    "type5_n": 15,
+    "brand5": 0.1333,
+    "brand5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "ink_toner": {
+    "sampled": 1219,
+    "in_two_stores": 983,
+    "first": 0.2838,
+    "first_ci": [
+     0.257,
+     0.313
+    ],
+    "top3": 0.4028,
+    "top3_ci": [
+     0.373,
+     0.434
+    ],
+    "cards": 0.4354,
+    "cards_ci": [
+     0.405,
+     0.467
+    ],
+    "kind_recognised": 0.944,
+    "type5": 0.9352,
+    "type5_n": 1219,
+    "brand5": 0.5773,
+    "brand5_n": 485,
+    "found": null,
+    "high": null
+   },
+   "insect_killer": {
+    "sampled": 28,
+    "in_two_stores": 13,
+    "first": 0.2308,
+    "first_ci": [
+     0.082,
+     0.503
+    ],
+    "top3": 0.6154,
+    "top3_ci": [
+     0.355,
+     0.823
+    ],
+    "cards": 0.6923,
+    "cards_ci": [
+     0.424,
+     0.873
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9857,
+    "type5_n": 28,
+    "brand5": 0.2,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "instant_camera": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "iron": {
+    "sampled": 140,
+    "in_two_stores": 102,
+    "first": 0.7745,
+    "first_ci": [
+     0.684,
+     0.845
+    ],
+    "top3": 0.8824,
+    "top3_ci": [
+     0.806,
+     0.931
+    ],
+    "cards": 0.8922,
+    "cards_ci": [
+     0.817,
+     0.939
+    ],
+    "kind_recognised": 0.9804,
+    "type5": 0.93,
+    "type5_n": 140,
+    "brand5": 0.2164,
+    "brand5_n": 61,
+    "found": null,
+    "high": null
+   },
+   "jewelry": {
+    "sampled": 2,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "juicer": {
+    "sampled": 32,
+    "in_two_stores": 21,
+    "first": 0.6667,
+    "first_ci": [
+     0.454,
+     0.828
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.654,
+     0.95
+    ],
+    "cards": 0.9048,
+    "cards_ci": [
+     0.711,
+     0.973
+    ],
+    "kind_recognised": 0.9048,
+    "type5": 0.8313,
+    "type5_n": 32,
+    "brand5": 0.15,
+    "brand5_n": 16,
+    "found": null,
+    "high": null
+   },
+   "kettle": {
+    "sampled": 107,
+    "in_two_stores": 72,
+    "first": 0.7361,
+    "first_ci": [
+     0.624,
+     0.824
+    ],
+    "top3": 0.9583,
+    "top3_ci": [
+     0.885,
+     0.986
+    ],
+    "cards": 0.9722,
+    "cards_ci": [
+     0.904,
+     0.992
+    ],
+    "kind_recognised": 0.9861,
+    "type5": 0.9645,
+    "type5_n": 107,
+    "brand5": 0.2054,
+    "brand5_n": 37,
+    "found": null,
+    "high": null
+   },
+   "keyboard": {
+    "sampled": 225,
+    "in_two_stores": 103,
+    "first": 0.5728,
+    "first_ci": [
+     0.476,
+     0.664
+    ],
+    "top3": 0.699,
+    "top3_ci": [
+     0.605,
+     0.779
+    ],
+    "cards": 0.7184,
+    "cards_ci": [
+     0.625,
+     0.796
+    ],
+    "kind_recognised": 0.8544,
+    "type5": 0.8951,
+    "type5_n": 225,
+    "brand5": 0.3528,
+    "brand5_n": 106,
+    "found": null,
+    "high": null
+   },
+   "kitchen_scale": {
+    "sampled": 5,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.438,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.438,
+     1.0
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.76,
+    "type5_n": 5,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "label_printer": {
+    "sampled": 28,
+    "in_two_stores": 21,
+    "first": 0.5714,
+    "first_ci": [
+     0.365,
+     0.755
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.845,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.845,
+     1.0
+    ],
+    "kind_recognised": 0.9048,
+    "type5": 0.8714,
+    "type5_n": 28,
+    "brand5": 0.1833,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "laminator": {
+    "sampled": 4,
+    "in_two_stores": 0,
+    "type5": 0.7,
+    "type5_n": 4,
+    "brand5": 0.3333,
+    "brand5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "landline_phone": {
+    "sampled": 40,
+    "in_two_stores": 17,
+    "first": 0.3529,
+    "first_ci": [
+     0.173,
+     0.587
+    ],
+    "top3": 0.7647,
+    "top3_ci": [
+     0.527,
+     0.904
+    ],
+    "cards": 0.7647,
+    "cards_ci": [
+     0.527,
+     0.904
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.905,
+    "type5_n": 40,
+    "brand5": 0.4286,
+    "brand5_n": 14,
+    "found": null,
+    "high": null
+   },
+   "laptop": {
+    "sampled": 1584,
+    "in_two_stores": 806,
+    "first": 0.0571,
+    "first_ci": [
+     0.043,
+     0.075
+    ],
+    "top3": 0.1663,
+    "top3_ci": [
+     0.142,
+     0.194
+    ],
+    "cards": 0.2146,
+    "cards_ci": [
+     0.188,
+     0.244
+    ],
+    "kind_recognised": 0.969,
+    "type5": 0.9347,
+    "type5_n": 1584,
+    "brand5": 0.7603,
+    "brand5_n": 1203,
+    "found": null,
+    "high": null
+   },
+   "laptop_bag": {
+    "sampled": 28,
+    "in_two_stores": 18,
+    "first": 0.3889,
+    "first_ci": [
+     0.203,
+     0.614
+    ],
+    "top3": 0.9444,
+    "top3_ci": [
+     0.742,
+     0.99
+    ],
+    "cards": 0.9444,
+    "cards_ci": [
+     0.742,
+     0.99
+    ],
+    "kind_recognised": 0.2222,
+    "type5": 0.5214,
+    "type5_n": 28,
+    "brand5": 0.5412,
+    "brand5_n": 17,
+    "found": null,
+    "high": null
+   },
+   "lens": {
+    "sampled": 36,
+    "in_two_stores": 9,
+    "first": 0.8889,
+    "first_ci": [
+     0.565,
+     0.98
+    ],
+    "top3": 0.8889,
+    "top3_ci": [
+     0.565,
+     0.98
+    ],
+    "cards": 0.8889,
+    "cards_ci": [
+     0.565,
+     0.98
+    ],
+    "kind_recognised": 0.4444,
+    "type5": 0.6444,
+    "type5_n": 36,
+    "brand5": 0.58,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   },
+   "lighting": {
+    "sampled": 43,
+    "in_two_stores": 6,
+    "first": 1.0,
+    "first_ci": [
+     0.61,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.61,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.61,
+     1.0
+    ],
+    "kind_recognised": 0.3333,
+    "type5": 0.5907,
+    "type5_n": 43,
+    "brand5": 0.3625,
+    "brand5_n": 16,
+    "found": null,
+    "high": null
+   },
+   "massager": {
+    "sampled": 15,
+    "in_two_stores": 5,
+    "first": 1.0,
+    "first_ci": [
+     0.566,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.566,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.566,
+     1.0
+    ],
+    "kind_recognised": 0.6,
+    "type5": 0.6267,
+    "type5_n": 15,
+    "brand5": 0.0,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "meat_grinder": {
+    "sampled": 27,
+    "in_two_stores": 19,
+    "first": 0.5789,
+    "first_ci": [
+     0.363,
+     0.769
+    ],
+    "top3": 0.8947,
+    "top3_ci": [
+     0.686,
+     0.971
+    ],
+    "cards": 0.9474,
+    "cards_ci": [
+     0.754,
+     0.991
+    ],
+    "kind_recognised": 0.9474,
+    "type5": 0.9333,
+    "type5_n": 27,
+    "brand5": 0.2222,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "memory_card": {
+    "sampled": 38,
+    "in_two_stores": 14,
+    "first": 0.2143,
+    "first_ci": [
+     0.076,
+     0.476
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.268,
+     0.732
+    ],
+    "cards": 0.6429,
+    "cards_ci": [
+     0.388,
+     0.837
+    ],
+    "kind_recognised": 0.9286,
+    "type5": 0.8737,
+    "type5_n": 38,
+    "brand5": 0.4615,
+    "brand5_n": 26,
+    "found": null,
+    "high": null
+   },
+   "microphone": {
+    "sampled": 58,
+    "in_two_stores": 21,
+    "first": 0.5714,
+    "first_ci": [
+     0.365,
+     0.755
+    ],
+    "top3": 0.5714,
+    "top3_ci": [
+     0.365,
+     0.755
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.454,
+     0.828
+    ],
+    "kind_recognised": 0.8095,
+    "type5": 0.7034,
+    "type5_n": 58,
+    "brand5": 0.3769,
+    "brand5_n": 26,
+    "found": null,
+    "high": null
+   },
+   "microwave": {
+    "sampled": 215,
+    "in_two_stores": 162,
+    "first": 0.6728,
+    "first_ci": [
+     0.597,
+     0.74
+    ],
+    "top3": 0.8951,
+    "top3_ci": [
+     0.838,
+     0.933
+    ],
+    "cards": 0.9198,
+    "cards_ci": [
+     0.868,
+     0.953
+    ],
+    "kind_recognised": 0.9136,
+    "type5": 0.9293,
+    "type5_n": 215,
+    "brand5": 0.294,
+    "brand5_n": 83,
+    "found": null,
+    "high": null
+   },
+   "milk_frother": {
+    "sampled": 28,
+    "in_two_stores": 24,
+    "first": 0.5833,
+    "first_ci": [
+     0.388,
+     0.755
+    ],
+    "top3": 0.9167,
+    "top3_ci": [
+     0.742,
+     0.977
+    ],
+    "cards": 0.9583,
+    "cards_ci": [
+     0.798,
+     0.993
+    ],
+    "kind_recognised": 0.8333,
+    "type5": 0.8714,
+    "type5_n": 28,
+    "brand5": 0.1778,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "mini_fridge": {
+    "sampled": 45,
+    "in_two_stores": 29,
+    "first": 0.6897,
+    "first_ci": [
+     0.508,
+     0.827
+    ],
+    "top3": 0.7586,
+    "top3_ci": [
+     0.579,
+     0.878
+    ],
+    "cards": 0.7586,
+    "cards_ci": [
+     0.579,
+     0.878
+    ],
+    "kind_recognised": 0.5517,
+    "type5": 0.7467,
+    "type5_n": 45,
+    "brand5": 0.1833,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "mixer": {
+    "sampled": 148,
+    "in_two_stores": 101,
+    "first": 0.6931,
+    "first_ci": [
+     0.597,
+     0.775
+    ],
+    "top3": 0.8812,
+    "top3_ci": [
+     0.804,
+     0.931
+    ],
+    "cards": 0.8911,
+    "cards_ci": [
+     0.815,
+     0.938
+    ],
+    "kind_recognised": 0.9604,
+    "type5": 0.9676,
+    "type5_n": 148,
+    "brand5": 0.3226,
+    "brand5_n": 62,
+    "found": null,
+    "high": null
+   },
+   "modest_wear": {
+    "sampled": 23,
+    "in_two_stores": 7,
+    "first": 0.2857,
+    "first_ci": [
+     0.082,
+     0.641
+    ],
+    "top3": 0.4286,
+    "top3_ci": [
+     0.158,
+     0.75
+    ],
+    "cards": 0.4286,
+    "cards_ci": [
+     0.158,
+     0.75
+    ],
+    "kind_recognised": 0.5714,
+    "type5": 0.7826,
+    "type5_n": 23,
+    "brand5": 0.4,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "monitor": {
+    "sampled": 813,
+    "in_two_stores": 504,
+    "first": 0.4742,
+    "first_ci": [
+     0.431,
+     0.518
+    ],
+    "top3": 0.6825,
+    "top3_ci": [
+     0.641,
+     0.722
+    ],
+    "cards": 0.7361,
+    "cards_ci": [
+     0.696,
+     0.773
+    ],
+    "kind_recognised": 0.8909,
+    "type5": 0.8964,
+    "type5_n": 813,
+    "brand5": 0.4933,
+    "brand5_n": 446,
+    "found": null,
+    "high": null
+   },
+   "monitor_arm": {
+    "sampled": 2,
+    "in_two_stores": 2,
+    "first": 0.5,
+    "first_ci": [
+     0.095,
+     0.905
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.095,
+     0.905
+    ],
+    "cards": 0.5,
+    "cards_ci": [
+     0.095,
+     0.905
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 2,
+    "brand5": 0.2,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "motherboard": {
+    "sampled": 88,
+    "in_two_stores": 47,
+    "first": 0.5106,
+    "first_ci": [
+     0.372,
+     0.647
+    ],
+    "top3": 0.7021,
+    "top3_ci": [
+     0.56,
+     0.813
+    ],
+    "cards": 0.7234,
+    "cards_ci": [
+     0.582,
+     0.831
+    ],
+    "kind_recognised": 0.8511,
+    "type5": 0.8568,
+    "type5_n": 88,
+    "brand5": 0.5449,
+    "brand5_n": 69,
+    "found": null,
+    "high": null
+   },
+   "mouse": {
+    "sampled": 141,
+    "in_two_stores": 90,
+    "first": 0.6667,
+    "first_ci": [
+     0.564,
+     0.755
+    ],
+    "top3": 0.8556,
+    "top3_ci": [
+     0.768,
+     0.914
+    ],
+    "cards": 0.8889,
+    "cards_ci": [
+     0.807,
+     0.939
+    ],
+    "kind_recognised": 0.9556,
+    "type5": 0.9305,
+    "type5_n": 141,
+    "brand5": 0.4548,
+    "brand5_n": 84,
+    "found": null,
+    "high": null
+   },
+   "mouse_pad": {
+    "sampled": 15,
+    "in_two_stores": 3,
+    "first": 0.3333,
+    "first_ci": [
+     0.061,
+     0.792
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.208,
+     0.939
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.208,
+     0.939
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.8,
+    "type5_n": 15,
+    "brand5": 0.35,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "multi_cooker": {
+    "sampled": 11,
+    "in_two_stores": 5,
+    "first": 1.0,
+    "first_ci": [
+     0.566,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.566,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.566,
+     1.0
+    ],
+    "kind_recognised": 0.8,
+    "type5": 0.7091,
+    "type5_n": 11,
+    "brand5": 0.12,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "network_switch": {
+    "sampled": 78,
+    "in_two_stores": 40,
+    "first": 0.6,
+    "first_ci": [
+     0.446,
+     0.737
+    ],
+    "top3": 0.775,
+    "top3_ci": [
+     0.625,
+     0.877
+    ],
+    "cards": 0.875,
+    "cards_ci": [
+     0.739,
+     0.945
+    ],
+    "kind_recognised": 0.35,
+    "type5": 0.6359,
+    "type5_n": 78,
+    "brand5": 0.3829,
+    "brand5_n": 35,
+    "found": null,
+    "high": null
+   },
+   "office_chair": {
+    "sampled": 9,
+    "in_two_stores": 5,
+    "first": 0.8,
+    "first_ci": [
+     0.376,
+     0.964
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.566,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.566,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.6444,
+    "type5_n": 9,
+    "brand5": 0.0667,
+    "brand5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "oven": {
+    "sampled": 635,
+    "in_two_stores": 487,
+    "first": 0.6242,
+    "first_ci": [
+     0.58,
+     0.666
+    ],
+    "top3": 0.7988,
+    "top3_ci": [
+     0.761,
+     0.832
+    ],
+    "cards": 0.846,
+    "cards_ci": [
+     0.811,
+     0.875
+    ],
+    "kind_recognised": 0.9261,
+    "type5": 0.9348,
+    "type5_n": 635,
+    "brand5": 0.3051,
+    "brand5_n": 196,
+    "found": null,
+    "high": null
+   },
+   "party_speaker": {
+    "sampled": 28,
+    "in_two_stores": 10,
+    "first": 0.8,
+    "first_ci": [
+     0.49,
+     0.943
+    ],
+    "top3": 0.9,
+    "top3_ci": [
+     0.596,
+     0.982
+    ],
+    "cards": 0.9,
+    "cards_ci": [
+     0.596,
+     0.982
+    ],
+    "kind_recognised": 0.6,
+    "type5": 0.6857,
+    "type5_n": 28,
+    "brand5": 0.2,
+    "brand5_n": 7,
+    "found": null,
+    "high": null
+   },
+   "patio_heater": {
+    "sampled": 14,
+    "in_two_stores": 7,
+    "first": 0.8571,
+    "first_ci": [
+     0.487,
+     0.974
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.487,
+     0.974
+    ],
+    "cards": 0.8571,
+    "cards_ci": [
+     0.487,
+     0.974
+    ],
+    "kind_recognised": 0.5714,
+    "type5": 0.7857,
+    "type5_n": 14,
+    "brand5": 0.0,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "pc_case": {
+    "sampled": 61,
+    "in_two_stores": 33,
+    "first": 0.4242,
+    "first_ci": [
+     0.272,
+     0.592
+    ],
+    "top3": 0.5152,
+    "top3_ci": [
+     0.352,
+     0.675
+    ],
+    "cards": 0.6061,
+    "cards_ci": [
+     0.437,
+     0.753
+    ],
+    "kind_recognised": 0.2424,
+    "type5": 0.5016,
+    "type5_n": 61,
+    "brand5": 0.25,
+    "brand5_n": 28,
+    "found": null,
+    "high": null
+   },
+   "pc_cooling": {
+    "sampled": 98,
+    "in_two_stores": 51,
+    "first": 0.6863,
+    "first_ci": [
+     0.55,
+     0.797
+    ],
+    "top3": 0.8431,
+    "top3_ci": [
+     0.72,
+     0.918
+    ],
+    "cards": 0.8824,
+    "cards_ci": [
+     0.766,
+     0.945
+    ],
+    "kind_recognised": 0.3922,
+    "type5": 0.5714,
+    "type5_n": 98,
+    "brand5": 0.4339,
+    "brand5_n": 59,
+    "found": null,
+    "high": null
+   },
+   "perfume": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "brand5": 0.8,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "phone_case": {
+    "sampled": 84,
+    "in_two_stores": 33,
+    "first": 0.1818,
+    "first_ci": [
+     0.086,
+     0.344
+    ],
+    "top3": 0.1818,
+    "top3_ci": [
+     0.086,
+     0.344
+    ],
+    "cards": 0.1818,
+    "cards_ci": [
+     0.086,
+     0.344
+    ],
+    "kind_recognised": 0.6364,
+    "type5": 0.65,
+    "type5_n": 84,
+    "brand5": 0.4211,
+    "brand5_n": 38,
+    "found": null,
+    "high": null
+   },
+   "phone_holder": {
+    "sampled": 28,
+    "in_two_stores": 18,
+    "first": 0.6111,
+    "first_ci": [
+     0.386,
+     0.797
+    ],
+    "top3": 0.7222,
+    "top3_ci": [
+     0.491,
+     0.875
+    ],
+    "cards": 0.7222,
+    "cards_ci": [
+     0.491,
+     0.875
+    ],
+    "kind_recognised": 0.1667,
+    "type5": 0.4643,
+    "type5_n": 28,
+    "brand5": 0.1667,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "pizza_oven": {
+    "sampled": 16,
+    "in_two_stores": 10,
+    "first": 0.6,
+    "first_ci": [
+     0.313,
+     0.832
+    ],
+    "top3": 0.8,
+    "top3_ci": [
+     0.49,
+     0.943
+    ],
+    "cards": 0.8,
+    "cards_ci": [
+     0.49,
+     0.943
+    ],
+    "kind_recognised": 0.8,
+    "type5": 0.7625,
+    "type5_n": 16,
+    "brand5": 0.04,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "popcorn_maker": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.4,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "portable_ac": {
+    "sampled": 13,
+    "in_two_stores": 6,
+    "first": 0.6667,
+    "first_ci": [
+     0.3,
+     0.903
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.61,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.61,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8154,
+    "type5_n": 13,
+    "brand5": 0.1,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "portable_cooktop": {
+    "sampled": 32,
+    "in_two_stores": 28,
+    "first": 0.5714,
+    "first_ci": [
+     0.391,
+     0.735
+    ],
+    "top3": 0.7857,
+    "top3_ci": [
+     0.605,
+     0.898
+    ],
+    "cards": 0.7857,
+    "cards_ci": [
+     0.605,
+     0.898
+    ],
+    "kind_recognised": 0.4286,
+    "type5": 0.5875,
+    "type5_n": 32,
+    "brand5": 0.1412,
+    "brand5_n": 17,
+    "found": null,
+    "high": null
+   },
+   "power_bank": {
+    "sampled": 32,
+    "in_two_stores": 16,
+    "first": 0.25,
+    "first_ci": [
+     0.102,
+     0.495
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.28,
+     0.72
+    ],
+    "cards": 0.5625,
+    "cards_ci": [
+     0.332,
+     0.769
+    ],
+    "kind_recognised": 0.6875,
+    "type5": 0.7562,
+    "type5_n": 32,
+    "brand5": 0.1111,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "power_station": {
+    "sampled": 13,
+    "in_two_stores": 6,
+    "first": 0.6667,
+    "first_ci": [
+     0.3,
+     0.903
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.3,
+     0.903
+    ],
+    "cards": 0.8333,
+    "cards_ci": [
+     0.436,
+     0.97
+    ],
+    "kind_recognised": 1.0,
+    "type5": 1.0,
+    "type5_n": 13,
+    "brand5": 0.68,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "presenter": {
+    "sampled": 5,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.438,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.438,
+     1.0
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.64,
+    "type5_n": 5,
+    "brand5": 0.25,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "pressure_washer": {
+    "sampled": 17,
+    "in_two_stores": 8,
+    "first": 0.75,
+    "first_ci": [
+     0.409,
+     0.929
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.409,
+     0.929
+    ],
+    "cards": 0.875,
+    "cards_ci": [
+     0.529,
+     0.978
+    ],
+    "kind_recognised": 0.625,
+    "type5": 0.6471,
+    "type5_n": 17,
+    "brand5": 0.5273,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "printer": {
+    "sampled": 243,
+    "in_two_stores": 172,
+    "first": 0.5407,
+    "first_ci": [
+     0.466,
+     0.613
+    ],
+    "top3": 0.8372,
+    "top3_ci": [
+     0.775,
+     0.885
+    ],
+    "cards": 0.8605,
+    "cards_ci": [
+     0.801,
+     0.904
+    ],
+    "kind_recognised": 0.9302,
+    "type5": 0.9366,
+    "type5_n": 243,
+    "brand5": 0.5059,
+    "brand5_n": 136,
+    "found": null,
+    "high": null
+   },
+   "printer_3d": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.4,
+    "type5_n": 1,
+    "brand5": 0.6,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "projector": {
+    "sampled": 129,
+    "in_two_stores": 73,
+    "first": 0.5342,
+    "first_ci": [
+     0.421,
+     0.644
+    ],
+    "top3": 0.6849,
+    "top3_ci": [
+     0.571,
+     0.78
+    ],
+    "cards": 0.726,
+    "cards_ci": [
+     0.614,
+     0.815
+    ],
+    "kind_recognised": 0.9863,
+    "type5": 0.9039,
+    "type5_n": 129,
+    "brand5": 0.2952,
+    "brand5_n": 21,
+    "found": null,
+    "high": null
+   },
+   "projector_screen": {
+    "sampled": 25,
+    "in_two_stores": 16,
+    "first": 0.3125,
+    "first_ci": [
+     0.142,
+     0.556
+    ],
+    "top3": 0.4375,
+    "top3_ci": [
+     0.231,
+     0.668
+    ],
+    "cards": 0.5625,
+    "cards_ci": [
+     0.332,
+     0.769
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.696,
+    "type5_n": 25,
+    "brand5": 0.7429,
+    "brand5_n": 7,
+    "found": null,
+    "high": null
+   },
+   "psu": {
+    "sampled": 140,
+    "in_two_stores": 84,
+    "first": 0.3452,
+    "first_ci": [
+     0.252,
+     0.452
+    ],
+    "top3": 0.5714,
+    "top3_ci": [
+     0.465,
+     0.672
+    ],
+    "cards": 0.6429,
+    "cards_ci": [
+     0.536,
+     0.737
+    ],
+    "kind_recognised": 0.8929,
+    "type5": 0.8886,
+    "type5_n": 140,
+    "brand5": 0.6543,
+    "brand5_n": 92,
+    "found": null,
+    "high": null
+   },
+   "racing_wheel": {
+    "sampled": 19,
+    "in_two_stores": 14,
+    "first": 0.4286,
+    "first_ci": [
+     0.214,
+     0.674
+    ],
+    "top3": 0.6429,
+    "top3_ci": [
+     0.388,
+     0.837
+    ],
+    "cards": 0.6429,
+    "cards_ci": [
+     0.388,
+     0.837
+    ],
+    "kind_recognised": 0.9286,
+    "type5": 0.9053,
+    "type5_n": 19,
+    "brand5": 0.6222,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "radiator": {
+    "sampled": 59,
+    "in_two_stores": 45,
+    "first": 0.5778,
+    "first_ci": [
+     0.433,
+     0.71
+    ],
+    "top3": 0.8444,
+    "top3_ci": [
+     0.712,
+     0.923
+    ],
+    "cards": 0.9111,
+    "cards_ci": [
+     0.793,
+     0.965
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9797,
+    "type5_n": 59,
+    "brand5": 0.5704,
+    "brand5_n": 27,
+    "found": null,
+    "high": null
+   },
+   "radio": {
+    "sampled": 33,
+    "in_two_stores": 15,
+    "first": 0.7333,
+    "first_ci": [
+     0.48,
+     0.891
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.796,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.796,
+     1.0
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.6667,
+    "type5_n": 33,
+    "brand5": 0.18,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   },
+   "ram": {
+    "sampled": 98,
+    "in_two_stores": 41,
+    "first": 0.0976,
+    "first_ci": [
+     0.039,
+     0.225
+    ],
+    "top3": 0.2195,
+    "top3_ci": [
+     0.12,
+     0.367
+    ],
+    "cards": 0.2927,
+    "cards_ci": [
+     0.176,
+     0.445
+    ],
+    "kind_recognised": 0.9512,
+    "type5": 0.9061,
+    "type5_n": 98,
+    "brand5": 0.716,
+    "brand5_n": 81,
+    "found": null,
+    "high": null
+   },
+   "range_cooker": {
+    "sampled": 196,
+    "in_two_stores": 136,
+    "first": 0.6838,
+    "first_ci": [
+     0.602,
+     0.756
+    ],
+    "top3": 0.8529,
+    "top3_ci": [
+     0.784,
+     0.903
+    ],
+    "cards": 0.8676,
+    "cards_ci": [
+     0.8,
+     0.915
+    ],
+    "kind_recognised": 0.875,
+    "type5": 0.8224,
+    "type5_n": 196,
+    "brand5": 0.2131,
+    "brand5_n": 61,
+    "found": null,
+    "high": null
+   },
+   "range_hood": {
+    "sampled": 129,
+    "in_two_stores": 73,
+    "first": 0.7671,
+    "first_ci": [
+     0.658,
+     0.849
+    ],
+    "top3": 0.9726,
+    "top3_ci": [
+     0.905,
+     0.992
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.95,
+     1.0
+    ],
+    "kind_recognised": 0.9589,
+    "type5": 0.9674,
+    "type5_n": 129,
+    "brand5": 0.2,
+    "brand5_n": 37,
+    "found": null,
+    "high": null
+   },
+   "refrigerator": {
+    "sampled": 1322,
+    "in_two_stores": 1020,
+    "first": 0.601,
+    "first_ci": [
+     0.571,
+     0.631
+    ],
+    "top3": 0.8059,
+    "top3_ci": [
+     0.78,
+     0.829
+    ],
+    "cards": 0.8373,
+    "cards_ci": [
+     0.813,
+     0.859
+    ],
+    "kind_recognised": 0.9647,
+    "type5": 0.9714,
+    "type5_n": 1322,
+    "brand5": 0.201,
+    "brand5_n": 405,
+    "found": null,
+    "high": null
+   },
+   "remote_control": {
+    "sampled": 99,
+    "in_two_stores": 12,
+    "first": 0.5833,
+    "first_ci": [
+     0.32,
+     0.807
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.468,
+     0.911
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.468,
+     0.911
+    ],
+    "kind_recognised": 0.5833,
+    "type5": 0.8101,
+    "type5_n": 99,
+    "brand5": 0.4757,
+    "brand5_n": 37,
+    "found": null,
+    "high": null
+   },
+   "resistance_bands": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "ring_light": {
+    "sampled": 22,
+    "in_two_stores": 7,
+    "first": 0.4286,
+    "first_ci": [
+     0.158,
+     0.75
+    ],
+    "top3": 0.5714,
+    "top3_ci": [
+     0.25,
+     0.842
+    ],
+    "cards": 0.5714,
+    "cards_ci": [
+     0.25,
+     0.842
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.3636,
+    "type5_n": 22,
+    "brand5": 0.6125,
+    "brand5_n": 16,
+    "found": null,
+    "high": null
+   },
+   "robot_vacuum": {
+    "sampled": 13,
+    "in_two_stores": 10,
+    "first": 0.3,
+    "first_ci": [
+     0.108,
+     0.603
+    ],
+    "top3": 0.3,
+    "top3_ci": [
+     0.108,
+     0.603
+    ],
+    "cards": 0.3,
+    "cards_ci": [
+     0.108,
+     0.603
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.7231,
+    "type5_n": 13,
+    "brand5": 0.36,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "router": {
+    "sampled": 97,
+    "in_two_stores": 66,
+    "first": 0.5455,
+    "first_ci": [
+     0.426,
+     0.66
+    ],
+    "top3": 0.7879,
+    "top3_ci": [
+     0.675,
+     0.869
+    ],
+    "cards": 0.8182,
+    "cards_ci": [
+     0.709,
+     0.893
+    ],
+    "kind_recognised": 0.7576,
+    "type5": 0.8206,
+    "type5_n": 97,
+    "brand5": 0.4383,
+    "brand5_n": 47,
+    "found": null,
+    "high": null
+   },
+   "safe": {
+    "sampled": 9,
+    "in_two_stores": 4,
+    "first": 0.5,
+    "first_ci": [
+     0.15,
+     0.85
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.301,
+     0.954
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.301,
+     0.954
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8889,
+    "type5_n": 9,
+    "brand5": 0.3,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "sandwich_maker": {
+    "sampled": 65,
+    "in_two_stores": 44,
+    "first": 0.8636,
+    "first_ci": [
+     0.733,
+     0.936
+    ],
+    "top3": 0.8864,
+    "top3_ci": [
+     0.76,
+     0.95
+    ],
+    "cards": 0.8864,
+    "cards_ci": [
+     0.76,
+     0.95
+    ],
+    "kind_recognised": 0.9773,
+    "type5": 0.9754,
+    "type5_n": 65,
+    "brand5": 0.1172,
+    "brand5_n": 29,
+    "found": null,
+    "high": null
+   },
+   "scanner": {
+    "sampled": 56,
+    "in_two_stores": 25,
+    "first": 0.36,
+    "first_ci": [
+     0.202,
+     0.555
+    ],
+    "top3": 0.72,
+    "top3_ci": [
+     0.524,
+     0.857
+    ],
+    "cards": 0.84,
+    "cards_ci": [
+     0.653,
+     0.936
+    ],
+    "kind_recognised": 0.96,
+    "type5": 0.9214,
+    "type5_n": 56,
+    "brand5": 0.25,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "screen_protector": {
+    "sampled": 45,
+    "in_two_stores": 8,
+    "first": 0.25,
+    "first_ci": [
+     0.071,
+     0.591
+    ],
+    "top3": 0.375,
+    "top3_ci": [
+     0.137,
+     0.694
+    ],
+    "cards": 0.375,
+    "cards_ci": [
+     0.137,
+     0.694
+    ],
+    "kind_recognised": 0.375,
+    "type5": 0.6489,
+    "type5_n": 45,
+    "brand5": 0.59,
+    "brand5_n": 20,
+    "found": null,
+    "high": null
+   },
+   "security_camera": {
+    "sampled": 80,
+    "in_two_stores": 48,
+    "first": 0.6667,
+    "first_ci": [
+     0.525,
+     0.783
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.612,
+     0.851
+    ],
+    "cards": 0.7708,
+    "cards_ci": [
+     0.635,
+     0.867
+    ],
+    "kind_recognised": 0.2708,
+    "type5": 0.5525,
+    "type5_n": 80,
+    "brand5": 0.4,
+    "brand5_n": 23,
+    "found": null,
+    "high": null
+   },
+   "shabbat_plate": {
+    "sampled": 28,
+    "in_two_stores": 19,
+    "first": 0.3158,
+    "first_ci": [
+     0.154,
+     0.54
+    ],
+    "top3": 0.7368,
+    "top3_ci": [
+     0.512,
+     0.882
+    ],
+    "cards": 0.7368,
+    "cards_ci": [
+     0.512,
+     0.882
+    ],
+    "kind_recognised": 0.7368,
+    "type5": 0.7857,
+    "type5_n": 28,
+    "brand5": 0.3846,
+    "brand5_n": 13,
+    "found": null,
+    "high": null
+   },
+   "shaver": {
+    "sampled": 61,
+    "in_two_stores": 23,
+    "first": 0.5652,
+    "first_ci": [
+     0.368,
+     0.744
+    ],
+    "top3": 0.7391,
+    "top3_ci": [
+     0.535,
+     0.875
+    ],
+    "cards": 0.7391,
+    "cards_ci": [
+     0.535,
+     0.875
+    ],
+    "kind_recognised": 0.8261,
+    "type5": 0.859,
+    "type5_n": 61,
+    "brand5": 0.28,
+    "brand5_n": 15,
+    "found": null,
+    "high": null
+   },
+   "shoulder_bag": {
+    "sampled": 6,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.4667,
+    "type5_n": 6,
+    "brand5": 0.6,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "shredder": {
+    "sampled": 20,
+    "in_two_stores": 13,
+    "first": 0.3077,
+    "first_ci": [
+     0.127,
+     0.576
+    ],
+    "top3": 0.6923,
+    "top3_ci": [
+     0.424,
+     0.873
+    ],
+    "cards": 0.6923,
+    "cards_ci": [
+     0.424,
+     0.873
+    ],
+    "kind_recognised": 0.6923,
+    "type5": 0.83,
+    "type5_n": 20,
+    "brand5": 0.5556,
+    "brand5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "skate": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.8,
+    "type5_n": 1,
+    "brand5": 0.8,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "skirt": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.6,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "sleeping_bag": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "slush_machine": {
+    "sampled": 8,
+    "in_two_stores": 7,
+    "first": 1.0,
+    "first_ci": [
+     0.646,
+     1.0
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.487,
+     0.974
+    ],
+    "cards": 0.8571,
+    "cards_ci": [
+     0.487,
+     0.974
+    ],
+    "kind_recognised": 0.8571,
+    "type5": 0.85,
+    "type5_n": 8,
+    "brand5": 0.25,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "smart_bulb": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.793
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "smart_plug": {
+    "sampled": 3,
+    "in_two_stores": 0,
+    "type5": 0.4,
+    "type5_n": 3,
+    "brand5": 0.4,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "smartphone": {
+    "sampled": 222,
+    "in_two_stores": 154,
+    "first": 0.2013,
+    "first_ci": [
+     0.146,
+     0.272
+    ],
+    "top3": 0.3766,
+    "top3_ci": [
+     0.304,
+     0.455
+    ],
+    "cards": 0.4481,
+    "cards_ci": [
+     0.372,
+     0.527
+    ],
+    "kind_recognised": 0.8831,
+    "type5": 0.8559,
+    "type5_n": 222,
+    "brand5": 0.695,
+    "brand5_n": 179,
+    "found": null,
+    "high": null
+   },
+   "smartwatch": {
+    "sampled": 25,
+    "in_two_stores": 13,
+    "first": 0.0769,
+    "first_ci": [
+     0.014,
+     0.333
+    ],
+    "top3": 0.2308,
+    "top3_ci": [
+     0.082,
+     0.503
+    ],
+    "cards": 0.3077,
+    "cards_ci": [
+     0.127,
+     0.576
+    ],
+    "kind_recognised": 0.8462,
+    "type5": 0.832,
+    "type5_n": 25,
+    "brand5": 0.6182,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "sneakers": {
+    "sampled": 6,
+    "in_two_stores": 2,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.658
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.095,
+     0.905
+    ],
+    "cards": 0.5,
+    "cards_ci": [
+     0.095,
+     0.905
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 6,
+    "brand5": 0.0,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "soda_maker": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.6,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "solar_panel": {
+    "sampled": 3,
+    "in_two_stores": 3,
+    "first": 0.6667,
+    "first_ci": [
+     0.208,
+     0.939
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.208,
+     0.939
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.208,
+     0.939
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9333,
+    "type5_n": 3,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "soundbar": {
+    "sampled": 51,
+    "in_two_stores": 36,
+    "first": 0.5833,
+    "first_ci": [
+     0.422,
+     0.729
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.589,
+     0.862
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.589,
+     0.862
+    ],
+    "kind_recognised": 0.8611,
+    "type5": 0.9098,
+    "type5_n": 51,
+    "brand5": 0.2,
+    "brand5_n": 21,
+    "found": null,
+    "high": null
+   },
+   "space_heater": {
+    "sampled": 79,
+    "in_two_stores": 51,
+    "first": 0.7843,
+    "first_ci": [
+     0.654,
+     0.875
+    ],
+    "top3": 0.8431,
+    "top3_ci": [
+     0.72,
+     0.918
+    ],
+    "cards": 0.8431,
+    "cards_ci": [
+     0.72,
+     0.918
+    ],
+    "kind_recognised": 0.6863,
+    "type5": 0.7823,
+    "type5_n": 79,
+    "brand5": 0.1657,
+    "brand5_n": 35,
+    "found": null,
+    "high": null
+   },
+   "speaker": {
+    "sampled": 212,
+    "in_two_stores": 96,
+    "first": 0.4375,
+    "first_ci": [
+     0.343,
+     0.537
+    ],
+    "top3": 0.6979,
+    "top3_ci": [
+     0.6,
+     0.781
+    ],
+    "cards": 0.7292,
+    "cards_ci": [
+     0.633,
+     0.808
+    ],
+    "kind_recognised": 0.6771,
+    "type5": 0.7264,
+    "type5_n": 212,
+    "brand5": 0.4029,
+    "brand5_n": 69,
+    "found": null,
+    "high": null
+   },
+   "sport_shoes": {
+    "sampled": 6,
+    "in_two_stores": 0,
+    "type5": 0.9333,
+    "type5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "ssd": {
+    "sampled": 130,
+    "in_two_stores": 48,
+    "first": 0.2083,
+    "first_ci": [
+     0.117,
+     0.343
+    ],
+    "top3": 0.5417,
+    "top3_ci": [
+     0.403,
+     0.674
+    ],
+    "cards": 0.5833,
+    "cards_ci": [
+     0.443,
+     0.712
+    ],
+    "kind_recognised": 0.8542,
+    "type5": 0.7846,
+    "type5_n": 130,
+    "brand5": 0.55,
+    "brand5_n": 96,
+    "found": null,
+    "high": null
+   },
+   "steam_cleaner": {
+    "sampled": 5,
+    "in_two_stores": 4,
+    "first": 0.75,
+    "first_ci": [
+     0.301,
+     0.954
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.51,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.51,
+     1.0
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.6,
+    "type5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "steam_station": {
+    "sampled": 6,
+    "in_two_stores": 4,
+    "first": 0.5,
+    "first_ci": [
+     0.15,
+     0.85
+    ],
+    "top3": 0.5,
+    "top3_ci": [
+     0.15,
+     0.85
+    ],
+    "cards": 0.5,
+    "cards_ci": [
+     0.15,
+     0.85
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0667,
+    "type5_n": 6,
+    "brand5": 0.35,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "straightener": {
+    "sampled": 16,
+    "in_two_stores": 8,
+    "first": 0.75,
+    "first_ci": [
+     0.409,
+     0.929
+    ],
+    "top3": 0.75,
+    "top3_ci": [
+     0.409,
+     0.929
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.409,
+     0.929
+    ],
+    "kind_recognised": 0.75,
+    "type5": 0.875,
+    "type5_n": 16,
+    "brand5": 0.2,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "streamer": {
+    "sampled": 11,
+    "in_two_stores": 5,
+    "first": 0.6,
+    "first_ci": [
+     0.231,
+     0.882
+    ],
+    "top3": 0.6,
+    "top3_ci": [
+     0.231,
+     0.882
+    ],
+    "cards": 0.6,
+    "cards_ci": [
+     0.231,
+     0.882
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.7818,
+    "type5_n": 11,
+    "brand5": 0.4,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "stylus": {
+    "sampled": 3,
+    "in_two_stores": 2,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.658
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.658
+    ],
+    "cards": 0.0,
+    "cards_ci": [
+     0.0,
+     0.658
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.4667,
+    "type5_n": 3,
+    "brand5": 0.3,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "suitcase": {
+    "sampled": 7,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.6,
+    "type5_n": 7,
+    "brand5": 0.7333,
+    "brand5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "sunglasses": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "surf_sup": {
+    "sampled": 5,
+    "in_two_stores": 5,
+    "first": 0.6,
+    "first_ci": [
+     0.231,
+     0.882
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.566,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.566,
+     1.0
+    ],
+    "kind_recognised": 0.2,
+    "type5": 0.68,
+    "type5_n": 5,
+    "brand5": 0.6,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "sweatpants": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "swim_goggles": {
+    "sampled": 5,
+    "in_two_stores": 0,
+    "type5": 0.92,
+    "type5_n": 5,
+    "brand5": 0.8,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "table_games": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "tablet": {
+    "sampled": 150,
+    "in_two_stores": 73,
+    "first": 0.0548,
+    "first_ci": [
+     0.022,
+     0.133
+    ],
+    "top3": 0.2877,
+    "top3_ci": [
+     0.197,
+     0.4
+    ],
+    "cards": 0.3288,
+    "cards_ci": [
+     0.232,
+     0.443
+    ],
+    "kind_recognised": 0.9863,
+    "type5": 0.9467,
+    "type5_n": 150,
+    "brand5": 0.7314,
+    "brand5_n": 105,
+    "found": null,
+    "high": null
+   },
+   "tent": {
+    "sampled": 3,
+    "in_two_stores": 0,
+    "type5": 0.6,
+    "type5_n": 3,
+    "brand5": 0.4,
+    "brand5_n": 2,
+    "found": null,
+    "high": null
+   },
+   "thermal_wear": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.4,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "toaster": {
+    "sampled": 92,
+    "in_two_stores": 71,
+    "first": 0.7183,
+    "first_ci": [
+     0.605,
+     0.81
+    ],
+    "top3": 0.9014,
+    "top3_ci": [
+     0.81,
+     0.951
+    ],
+    "cards": 0.9437,
+    "cards_ci": [
+     0.864,
+     0.978
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9739,
+    "type5_n": 92,
+    "brand5": 0.2211,
+    "brand5_n": 38,
+    "found": null,
+    "high": null
+   },
+   "toaster_oven": {
+    "sampled": 55,
+    "in_two_stores": 26,
+    "first": 0.4615,
+    "first_ci": [
+     0.288,
+     0.645
+    ],
+    "top3": 0.6923,
+    "top3_ci": [
+     0.5,
+     0.835
+    ],
+    "cards": 0.6923,
+    "cards_ci": [
+     0.5,
+     0.835
+    ],
+    "kind_recognised": 0.9231,
+    "type5": 0.9564,
+    "type5_n": 55,
+    "brand5": 0.3273,
+    "brand5_n": 22,
+    "found": null,
+    "high": null
+   },
+   "tools_garden": {
+    "sampled": 119,
+    "in_two_stores": 7,
+    "first": 0.4286,
+    "first_ci": [
+     0.158,
+     0.75
+    ],
+    "top3": 0.8571,
+    "top3_ci": [
+     0.487,
+     0.974
+    ],
+    "cards": 0.8571,
+    "cards_ci": [
+     0.487,
+     0.974
+    ],
+    "kind_recognised": 0.5714,
+    "type5": 0.8437,
+    "type5_n": 119,
+    "brand5": 0.24,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "toys_games": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "trail_shoes": {
+    "sampled": 8,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.325,
+    "type5_n": 8,
+    "brand5": 0.225,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "trampoline": {
+    "sampled": 2,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 2,
+    "brand5": 0.6,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "treadmill": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.793
+    ],
+    "top3": 0.0,
+    "top3_ci": [
+     0.0,
+     0.793
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "tripod": {
+    "sampled": 27,
+    "in_two_stores": 3,
+    "first": 0.3333,
+    "first_ci": [
+     0.061,
+     0.792
+    ],
+    "top3": 0.3333,
+    "top3_ci": [
+     0.061,
+     0.792
+    ],
+    "cards": 0.3333,
+    "cards_ci": [
+     0.061,
+     0.792
+    ],
+    "kind_recognised": 0.6667,
+    "type5": 0.7037,
+    "type5_n": 27,
+    "brand5": 0.3167,
+    "brand5_n": 12,
+    "found": null,
+    "high": null
+   },
+   "turntable": {
+    "sampled": 32,
+    "in_two_stores": 11,
+    "first": 0.3636,
+    "first_ci": [
+     0.152,
+     0.646
+    ],
+    "top3": 0.6364,
+    "top3_ci": [
+     0.354,
+     0.848
+    ],
+    "cards": 0.6364,
+    "cards_ci": [
+     0.354,
+     0.848
+    ],
+    "kind_recognised": 0.9091,
+    "type5": 0.9125,
+    "type5_n": 32,
+    "brand5": 0.3143,
+    "brand5_n": 14,
+    "found": null,
+    "high": null
+   },
+   "tv": {
+    "sampled": 1220,
+    "in_two_stores": 999,
+    "first": 0.1451,
+    "first_ci": [
+     0.125,
+     0.168
+    ],
+    "top3": 0.3504,
+    "top3_ci": [
+     0.321,
+     0.38
+    ],
+    "cards": 0.4635,
+    "cards_ci": [
+     0.433,
+     0.494
+    ],
+    "kind_recognised": 0.975,
+    "type5": 0.9669,
+    "type5_n": 1220,
+    "brand5": 0.5816,
+    "brand5_n": 586,
+    "found": null,
+    "high": null
+   },
+   "tv_mount": {
+    "sampled": 10,
+    "in_two_stores": 9,
+    "first": 0.6667,
+    "first_ci": [
+     0.354,
+     0.879
+    ],
+    "top3": 0.8889,
+    "top3_ci": [
+     0.565,
+     0.98
+    ],
+    "cards": 0.8889,
+    "cards_ci": [
+     0.565,
+     0.98
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.02,
+    "type5_n": 10,
+    "brand5": 0.0667,
+    "brand5_n": 6,
+    "found": null,
+    "high": null
+   },
+   "umbrella": {
+    "sampled": 3,
+    "in_two_stores": 0,
+    "type5": 0.8667,
+    "type5_n": 3,
+    "brand5": 0.6667,
+    "brand5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "ups": {
+    "sampled": 29,
+    "in_two_stores": 15,
+    "first": 0.1333,
+    "first_ci": [
+     0.037,
+     0.379
+    ],
+    "top3": 0.4667,
+    "top3_ci": [
+     0.248,
+     0.699
+    ],
+    "cards": 0.6,
+    "cards_ci": [
+     0.357,
+     0.802
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9379,
+    "type5_n": 29,
+    "brand5": 0.6,
+    "brand5_n": 22,
+    "found": null,
+    "high": null
+   },
+   "urn": {
+    "sampled": 27,
+    "in_two_stores": 20,
+    "first": 0.35,
+    "first_ci": [
+     0.181,
+     0.567
+    ],
+    "top3": 0.55,
+    "top3_ci": [
+     0.342,
+     0.742
+    ],
+    "cards": 0.75,
+    "cards_ci": [
+     0.531,
+     0.888
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.9704,
+    "type5_n": 27,
+    "brand5": 0.225,
+    "brand5_n": 8,
+    "found": null,
+    "high": null
+   },
+   "usb_flash": {
+    "sampled": 25,
+    "in_two_stores": 4,
+    "first": 0.0,
+    "first_ci": [
+     0.0,
+     0.49
+    ],
+    "top3": 0.25,
+    "top3_ci": [
+     0.046,
+     0.699
+    ],
+    "cards": 0.25,
+    "cards_ci": [
+     0.046,
+     0.699
+    ],
+    "kind_recognised": 0.75,
+    "type5": 0.84,
+    "type5_n": 25,
+    "brand5": 0.6286,
+    "brand5_n": 21,
+    "found": null,
+    "high": null
+   },
+   "vacuum": {
+    "sampled": 119,
+    "in_two_stores": 87,
+    "first": 0.5862,
+    "first_ci": [
+     0.481,
+     0.684
+    ],
+    "top3": 0.7816,
+    "top3_ci": [
+     0.684,
+     0.855
+    ],
+    "cards": 0.7931,
+    "cards_ci": [
+     0.696,
+     0.865
+    ],
+    "kind_recognised": 0.7931,
+    "type5": 0.8723,
+    "type5_n": 119,
+    "brand5": 0.2186,
+    "brand5_n": 43,
+    "found": null,
+    "high": null
+   },
+   "vacuum_sealer": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.6,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "vest": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.6,
+    "type5_n": 1,
+    "brand5": 1.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "video_doorbell": {
+    "sampled": 20,
+    "in_two_stores": 6,
+    "first": 0.3333,
+    "first_ci": [
+     0.097,
+     0.7
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.3,
+     0.903
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.3,
+     0.903
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.88,
+    "type5_n": 20,
+    "found": null,
+    "high": null
+   },
+   "vinyl_record": {
+    "sampled": 9,
+    "in_two_stores": 3,
+    "first": 1.0,
+    "first_ci": [
+     0.438,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.438,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.438,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.6667,
+    "type5_n": 9,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "vr_headset": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.0,
+    "type5_n": 1,
+    "brand5": 0.0,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "waffle_maker": {
+    "sampled": 11,
+    "in_two_stores": 4,
+    "first": 0.75,
+    "first_ci": [
+     0.301,
+     0.954
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.51,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.51,
+     1.0
+    ],
+    "kind_recognised": 0.5,
+    "type5": 0.5273,
+    "type5_n": 11,
+    "brand5": 0.05,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "waist_bag": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 0.6,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "wallet": {
+    "sampled": 9,
+    "in_two_stores": 2,
+    "first": 0.5,
+    "first_ci": [
+     0.095,
+     0.905
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.342,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.342,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.7778,
+    "type5_n": 9,
+    "found": null,
+    "high": null
+   },
+   "warming_drawer": {
+    "sampled": 12,
+    "in_two_stores": 9,
+    "first": 0.3333,
+    "first_ci": [
+     0.121,
+     0.646
+    ],
+    "top3": 0.6667,
+    "top3_ci": [
+     0.354,
+     0.879
+    ],
+    "cards": 0.6667,
+    "cards_ci": [
+     0.354,
+     0.879
+    ],
+    "kind_recognised": 0.2222,
+    "type5": 0.7167,
+    "type5_n": 12,
+    "brand5": 0.12,
+    "brand5_n": 5,
+    "found": null,
+    "high": null
+   },
+   "washer_dryer": {
+    "sampled": 14,
+    "in_two_stores": 13,
+    "first": 0.8462,
+    "first_ci": [
+     0.578,
+     0.957
+    ],
+    "top3": 0.6154,
+    "top3_ci": [
+     0.355,
+     0.823
+    ],
+    "cards": 0.6923,
+    "cards_ci": [
+     0.424,
+     0.873
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.3286,
+    "type5_n": 14,
+    "brand5": 0.05,
+    "brand5_n": 4,
+    "found": null,
+    "high": null
+   },
+   "washing_machine": {
+    "sampled": 499,
+    "in_two_stores": 368,
+    "first": 0.4429,
+    "first_ci": [
+     0.393,
+     0.494
+    ],
+    "top3": 0.6576,
+    "top3_ci": [
+     0.608,
+     0.704
+    ],
+    "cards": 0.7038,
+    "cards_ci": [
+     0.655,
+     0.748
+    ],
+    "kind_recognised": 0.9837,
+    "type5": 0.9727,
+    "type5_n": 499,
+    "brand5": 0.3745,
+    "brand5_n": 204,
+    "found": null,
+    "high": null
+   },
+   "watch": {
+    "sampled": 14,
+    "in_two_stores": 0,
+    "type5": 0.6714,
+    "type5_n": 14,
+    "found": null,
+    "high": null
+   },
+   "watch_band": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.2,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "water_bar": {
+    "sampled": 2,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 0.0,
+    "type5": 0.0,
+    "type5_n": 2,
+    "brand5": 0.8,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "water_bottle": {
+    "sampled": 11,
+    "in_two_stores": 11,
+    "first": 0.9091,
+    "first_ci": [
+     0.623,
+     0.984
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.741,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.741,
+     1.0
+    ],
+    "kind_recognised": 0.2727,
+    "type5": 0.4182,
+    "type5_n": 11,
+    "brand5": 0.2,
+    "brand5_n": 3,
+    "found": null,
+    "high": null
+   },
+   "water_heater": {
+    "sampled": 1,
+    "in_two_stores": 1,
+    "first": 1.0,
+    "first_ci": [
+     0.207,
+     1.0
+    ],
+    "top3": 1.0,
+    "top3_ci": [
+     0.207,
+     1.0
+    ],
+    "cards": 1.0,
+    "cards_ci": [
+     0.207,
+     1.0
+    ],
+    "kind_recognised": 1.0,
+    "type5": 0.8,
+    "type5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "webcam": {
+    "sampled": 27,
+    "in_two_stores": 15,
+    "first": 0.7333,
+    "first_ci": [
+     0.48,
+     0.891
+    ],
+    "top3": 0.8,
+    "top3_ci": [
+     0.548,
+     0.93
+    ],
+    "cards": 0.8,
+    "cards_ci": [
+     0.548,
+     0.93
+    ],
+    "kind_recognised": 0.8,
+    "type5": 0.7778,
+    "type5_n": 27,
+    "brand5": 0.4,
+    "brand5_n": 11,
+    "found": null,
+    "high": null
+   },
+   "wifi_extender": {
+    "sampled": 37,
+    "in_two_stores": 29,
+    "first": 0.2069,
+    "first_ci": [
+     0.098,
+     0.384
+    ],
+    "top3": 0.4138,
+    "top3_ci": [
+     0.255,
+     0.593
+    ],
+    "cards": 0.5172,
+    "cards_ci": [
+     0.344,
+     0.686
+    ],
+    "kind_recognised": 0.7931,
+    "type5": 0.7676,
+    "type5_n": 37,
+    "brand5": 0.525,
+    "brand5_n": 24,
+    "found": null,
+    "high": null
+   },
+   "window_robot": {
+    "sampled": 1,
+    "in_two_stores": 0,
+    "type5": 1.0,
+    "type5_n": 1,
+    "brand5": 0.4,
+    "brand5_n": 1,
+    "found": null,
+    "high": null
+   },
+   "wine_fridge": {
+    "sampled": 50,
+    "in_two_stores": 33,
+    "first": 0.5152,
+    "first_ci": [
+     0.352,
+     0.675
+    ],
+    "top3": 0.6364,
+    "top3_ci": [
+     0.466,
+     0.778
+    ],
+    "cards": 0.7273,
+    "cards_ci": [
+     0.558,
+     0.849
+    ],
+    "kind_recognised": 0.9394,
+    "type5": 0.92,
+    "type5_n": 50,
+    "brand5": 0.34,
+    "brand5_n": 10,
+    "found": null,
+    "high": null
+   }
+  }
+ },
  "fashion": {
   "products": 91231,
   "images": 146115,
@@ -6,10 +5526,10 @@
    "*": {
     "sampled": 19672,
     "in_two_stores": 2416,
-    "first": 0.707,
+    "first": 0.7082,
     "first_ci": [
-     0.688,
-     0.725
+     0.69,
+     0.726
     ],
     "top3": 0.8328,
     "top3_ci": [
@@ -22,6 +5542,10 @@
      0.867
     ],
     "kind_recognised": 0.9396,
+    "type5": 0.9233,
+    "type5_n": 19672,
+    "brand5": 0.7402,
+    "brand5_n": 10687,
     "found": null,
     "high": null
    },
@@ -44,6 +5568,10 @@
      0.752
     ],
     "kind_recognised": 0.9446,
+    "type5": 0.9291,
+    "type5_n": 7521,
+    "brand5": 0.7545,
+    "brand5_n": 4633,
     "found": null,
     "high": null
    },
@@ -66,16 +5594,20 @@
      0.77
     ],
     "kind_recognised": 0.5981,
+    "type5": 0.7553,
+    "type5_n": 3259,
+    "brand5": 0.7941,
+    "brand5_n": 2056,
     "found": null,
     "high": null
    },
    "shoes": {
     "sampled": 8892,
     "in_two_stores": 1503,
-    "first": 0.7352,
+    "first": 0.7372,
     "first_ci": [
-     0.712,
-     0.757
+     0.714,
+     0.759
     ],
     "top3": 0.9128,
     "top3_ci": [
@@ -88,6 +5620,10 @@
      0.947
     ],
     "kind_recognised": 0.9847,
+    "type5": 0.98,
+    "type5_n": 8892,
+    "brand5": 0.696,
+    "brand5_n": 3998,
     "found": null,
     "high": null
    }

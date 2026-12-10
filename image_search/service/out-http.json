@@ -1,15 +1,21 @@
 {
- "photos": 60,
+ "photos": 210,
  "health_after": {
   "status": "ready",
   "error": null,
-  "loaded_at": "2026-12-10T11:35:42Z",
-  "checked_at": "2026-12-10T11:35:42Z",
+  "loaded_at": "2026-12-10T13:16:47Z",
+  "checked_at": "2026-12-10T13:16:47Z",
   "source": "data",
   "threads": 2,
-  "searches": 60,
-  "memory_mb": 969,
+  "searches": 210,
+  "memory_mb": 1066,
   "engines": {
+   "electronics": {
+    "products": 230253,
+    "images": 230253,
+    "model": "fashion-siglip-v1",
+    "written": "2026-12-10T12:57Z"
+   },
    "fashion": {
     "products": 91231,
     "images": 146115,
@@ -24,9 +30,11 @@
    "similar": "דומה"
   },
   "categories_with_found": {
+   "electronics": [],
    "fashion": []
   },
   "categories_with_high": {
+   "electronics": [],
    "fashion": []
   },
   "enabled": true
@@ -49,15 +57,15 @@
     0.514,
     0.82
    ],
-   "vertical_right": 32,
+   "vertical_right": 31,
    "vertical_right_ci": [
-    0.893,
-    1.0
-   ],
-   "kind_right": 31,
-   "kind_right_ci": [
     0.843,
     0.994
+   ],
+   "kind_right": 30,
+   "kind_right_ci": [
+    0.799,
+    0.983
    ],
    "said_found": 0,
    "said_found_right": 0,
@@ -95,18 +103,50 @@
    "said_found_right": 0,
    "said_high": 0,
    "said_high_right": 0
+  },
+  "electronics": {
+   "n": 150,
+   "first": 53,
+   "first_ci": [
+    0.281,
+    0.433
+   ],
+   "top3": 71,
+   "top3_ci": [
+    0.395,
+    0.553
+   ],
+   "in_cards": 77,
+   "in_cards_ci": [
+    0.434,
+    0.592
+   ],
+   "vertical_right": 146,
+   "vertical_right_ci": [
+    0.933,
+    0.99
+   ],
+   "kind_right": 97,
+   "kind_right_ci": [
+    0.567,
+    0.719
+   ],
+   "said_found": 0,
+   "said_found_right": 0,
+   "said_high": 0,
+   "said_high_right": 0
   }
  },
  "latency_ms": {
-  "n": 57,
-  "median": 493,
-  "p95": 517,
-  "max": 530,
+  "n": 207,
+  "median": 258,
+  "p95": 283,
+  "max": 361,
   "server_median": {
-   "decode": 21,
-   "fingerprint_and_search": 457,
+   "decode": 14,
+   "fingerprint_and_search": 227,
    "cards": 6,
-   "total": 488
+   "total": 252
   }
  },
  "rows": [
@@ -121,7 +161,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 65374
+   "ms": 65554
   },
   {
    "engine": "fashion",
@@ -134,7 +174,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 489
+   "ms": 223
   },
   {
    "engine": "fashion",
@@ -147,7 +187,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 484
+   "ms": 265
   },
   {
    "engine": "fashion",
@@ -160,7 +200,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 486
+   "ms": 241
   },
   {
    "engine": "fashion",
@@ -173,7 +213,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 506
+   "ms": 267
   },
   {
    "engine": "fashion",
@@ -186,7 +226,7 @@
    "top3": false,
    "in_cards": true,
    "label": "similar",
-   "ms": 493
+   "ms": 263
   },
   {
    "engine": "fashion",
@@ -199,7 +239,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 507
+   "ms": 260
   },
   {
    "engine": "fashion",
@@ -212,7 +252,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 484
+   "ms": 240
   },
   {
    "engine": "fashion",
@@ -225,7 +265,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 505
+   "ms": 251
   },
   {
    "engine": "fashion",
@@ -238,7 +278,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 502
+   "ms": 250
   },
   {
    "engine": "fashion",
@@ -251,7 +291,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 447
+   "ms": 263
   },
   {
    "engine": "fashion",
@@ -264,7 +304,7 @@
    "top3": false,
    "in_cards": true,
    "label": "similar",
-   "ms": 524
+   "ms": 240
   },
   {
    "engine": "fashion",
@@ -277,7 +317,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 479
+   "ms": 259
   },
   {
    "engine": "fashion",
@@ -290,7 +330,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 498
+   "ms": 247
   },
   {
    "engine": "fashion",
@@ -303,7 +343,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 504
+   "ms": 248
   },
   {
    "engine": "fashion",
@@ -316,7 +356,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 476
+   "ms": 273
   },
   {
    "engine": "fashion",
@@ -329,7 +369,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 512
+   "ms": 258
   },
   {
    "engine": "fashion",
@@ -342,7 +382,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 509
+   "ms": 249
   },
   {
    "engine": "fashion",
@@ -355,7 +395,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 491
+   "ms": 265
   },
   {
    "engine": "fashion",
@@ -368,7 +408,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 516
+   "ms": 257
   },
   {
    "engine": "fashion",
@@ -381,7 +421,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 500
+   "ms": 263
   },
   {
    "engine": "fashion",
@@ -394,7 +434,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 504
+   "ms": 265
   },
   {
    "engine": "fashion",
@@ -407,7 +447,7 @@
    "top3": false,
    "in_cards": true,
    "label": "similar",
-   "ms": 496
+   "ms": 260
   },
   {
    "engine": "fashion",
@@ -420,7 +460,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 513
+   "ms": 238
   },
   {
    "engine": "fashion",
@@ -433,7 +473,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 500
+   "ms": 244
   },
   {
    "engine": "fashion",
@@ -446,7 +486,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 481
+   "ms": 251
   },
   {
    "engine": "fashion",
@@ -459,7 +499,7 @@
    "top3": false,
    "in_cards": true,
    "label": "similar",
-   "ms": 518
+   "ms": 272
   },
   {
    "engine": "fashion",
@@ -472,7 +512,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 482
+   "ms": 239
   },
   {
    "engine": "fashion",
@@ -485,7 +525,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 530
+   "ms": 270
   },
   {
    "engine": "fashion",
@@ -498,7 +538,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 497
+   "ms": 253
   },
   {
    "engine": "fashion",
@@ -511,7 +551,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 480
+   "ms": 280
   },
   {
    "engine": "fashion",
@@ -524,7 +564,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 495
+   "ms": 243
   },
   {
    "engine": "fashion",
@@ -537,7 +577,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 481
+   "ms": 247
   },
   {
    "engine": "fashion",
@@ -550,7 +590,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 484
+   "ms": 261
   },
   {
    "engine": "fashion",
@@ -563,124 +603,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 484
-  },
-  {
-   "engine": "fashion",
-   "kind": "shoes",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": false,
-   "top3": false,
-   "in_cards": false,
-   "label": "similar",
-   "ms": 475
-  },
-  {
-   "engine": "fashion",
-   "kind": "shoes",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 501
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 497
-  },
-  {
-   "engine": "fashion",
-   "kind": "shoes",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 496
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 483
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": false,
-   "top3": false,
-   "in_cards": false,
-   "label": "similar",
-   "ms": 482
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 517
-  },
-  {
-   "engine": "fashion",
-   "kind": "shoes",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": false,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 481
-  },
-  {
-   "engine": "fashion",
-   "kind": "shoes",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 475
+   "ms": 254
   },
   {
    "engine": "fashion",
@@ -693,7 +616,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 513
+   "ms": 255
   },
   {
    "engine": "fashion",
@@ -706,7 +629,20 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 499
+   "ms": 264
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 244
   },
   {
    "engine": "fashion",
@@ -719,7 +655,72 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 502
+   "ms": 242
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 245
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 253
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 242
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 243
   },
   {
    "engine": "fashion",
@@ -732,33 +733,7 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 478
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 462
-  },
-  {
-   "engine": "fashion",
-   "kind": "clothing",
-   "in_gallery": true,
-   "status": 200,
-   "vertical_right": true,
-   "kind_right": true,
-   "first": true,
-   "top3": true,
-   "in_cards": true,
-   "label": "similar",
-   "ms": 491
+   "ms": 263
   },
   {
    "engine": "fashion",
@@ -771,7 +746,33 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 493
+   "ms": 256
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 260
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 239
   },
   {
    "engine": "fashion",
@@ -784,7 +785,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 495
+   "ms": 256
   },
   {
    "engine": "fashion",
@@ -797,7 +798,20 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 473
+   "ms": 267
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 246
   },
   {
    "engine": "fashion",
@@ -810,7 +824,33 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 479
+   "ms": 266
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 278
+  },
+  {
+   "engine": "fashion",
+   "kind": "clothing",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 256
   },
   {
    "engine": "fashion",
@@ -823,7 +863,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 499
+   "ms": 266
   },
   {
    "engine": "fashion",
@@ -836,7 +876,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 487
+   "ms": 261
   },
   {
    "engine": "fashion",
@@ -849,7 +889,7 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 486
+   "ms": 253
   },
   {
    "engine": "fashion",
@@ -862,11 +902,167 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 465
+   "ms": 239
   },
   {
    "engine": "fashion",
    "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": false,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "fashion",
+   "kind": "shoes",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 236
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 256
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 250
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 243
+  },
+  {
+   "engine": "electronics",
+   "kind": "keyboard",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": false,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "electronics",
+   "kind": "router",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 245
+  },
+  {
+   "engine": "electronics",
+   "kind": "sandwich_maker",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "router",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 256
+  },
+  {
+   "engine": "electronics",
+   "kind": "printer",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 257
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": false,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 266
+  },
+  {
+   "engine": "electronics",
+   "kind": "freezer",
    "in_gallery": true,
    "status": 200,
    "vertical_right": true,
@@ -875,11 +1071,76 @@
    "top3": false,
    "in_cards": false,
    "label": "similar",
-   "ms": 493
+   "ms": 254
   },
   {
-   "engine": "fashion",
-   "kind": "shoes",
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 257
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 238
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "electronics",
+   "kind": "oven",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 253
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
    "in_gallery": true,
    "status": 200,
    "vertical_right": true,
@@ -888,7 +1149,1736 @@
    "top3": true,
    "in_cards": true,
    "label": "similar",
-   "ms": 493
+   "ms": 254
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 270
+  },
+  {
+   "engine": "electronics",
+   "kind": "washing_machine",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 249
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 244
+  },
+  {
+   "engine": "electronics",
+   "kind": "iron",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 254
+  },
+  {
+   "engine": "electronics",
+   "kind": "microwave",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 268
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 246
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 273
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 280
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 262
+  },
+  {
+   "engine": "electronics",
+   "kind": "video_doorbell",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 279
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 275
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 229
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 284
+  },
+  {
+   "engine": "electronics",
+   "kind": "speaker",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 260
+  },
+  {
+   "engine": "electronics",
+   "kind": "cooktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 242
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 246
+  },
+  {
+   "engine": "electronics",
+   "kind": "all_in_one",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 298
+  },
+  {
+   "engine": "electronics",
+   "kind": "cpu",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 245
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 266
+  },
+  {
+   "engine": "electronics",
+   "kind": "washing_machine",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 269
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 272
+  },
+  {
+   "engine": "electronics",
+   "kind": "vinyl_record",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 235
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 247
+  },
+  {
+   "engine": "electronics",
+   "kind": "ink_toner",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 275
+  },
+  {
+   "engine": "electronics",
+   "kind": "microphone",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 279
+  },
+  {
+   "engine": "electronics",
+   "kind": "shaver",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "mouse_pad",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 247
+  },
+  {
+   "engine": "electronics",
+   "kind": "psu",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "dishwasher",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 264
+  },
+  {
+   "engine": "electronics",
+   "kind": "vacuum",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 238
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 264
+  },
+  {
+   "engine": "electronics",
+   "kind": "printer",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "tablet",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 241
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 271
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 262
+  },
+  {
+   "engine": "electronics",
+   "kind": "charger",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 279
+  },
+  {
+   "engine": "electronics",
+   "kind": "washing_machine",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 260
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 241
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 301
+  },
+  {
+   "engine": "electronics",
+   "kind": "ring_light",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 260
+  },
+  {
+   "engine": "electronics",
+   "kind": "food_processor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": false,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 262
+  },
+  {
+   "engine": "electronics",
+   "kind": "cooktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 246
+  },
+  {
+   "engine": "electronics",
+   "kind": "ups",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "vacuum",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 247
+  },
+  {
+   "engine": "electronics",
+   "kind": "cooktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 249
+  },
+  {
+   "engine": "electronics",
+   "kind": "keyboard",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "dryer",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 249
+  },
+  {
+   "engine": "electronics",
+   "kind": "motherboard",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 287
+  },
+  {
+   "engine": "electronics",
+   "kind": "cable",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 245
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 286
+  },
+  {
+   "engine": "electronics",
+   "kind": "wine_fridge",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 233
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 280
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 246
+  },
+  {
+   "engine": "electronics",
+   "kind": "tablet",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 269
+  },
+  {
+   "engine": "electronics",
+   "kind": "racing_wheel",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 247
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "network_switch",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 235
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 268
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 310
+  },
+  {
+   "engine": "electronics",
+   "kind": "furniture",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 263
+  },
+  {
+   "engine": "electronics",
+   "kind": "speaker",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 238
+  },
+  {
+   "engine": "electronics",
+   "kind": "washing_machine",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 255
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "tablet",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 239
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 269
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 285
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 247
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 275
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "mouse",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 244
+  },
+  {
+   "engine": "electronics",
+   "kind": "ink_toner",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 236
+  },
+  {
+   "engine": "electronics",
+   "kind": "ink_toner",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 236
+  },
+  {
+   "engine": "electronics",
+   "kind": "tools_garden",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": false,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "cooktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "router",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 256
+  },
+  {
+   "engine": "electronics",
+   "kind": "smartphone",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 257
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 263
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 237
+  },
+  {
+   "engine": "electronics",
+   "kind": "cleaning_supplies",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 253
+  },
+  {
+   "engine": "electronics",
+   "kind": "smartphone",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 262
+  },
+  {
+   "engine": "electronics",
+   "kind": "hifi",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 237
+  },
+  {
+   "engine": "electronics",
+   "kind": "tablet",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 245
+  },
+  {
+   "engine": "electronics",
+   "kind": "security_camera",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "laptop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 291
+  },
+  {
+   "engine": "electronics",
+   "kind": "hat",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 240
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 278
+  },
+  {
+   "engine": "electronics",
+   "kind": "iron",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 240
+  },
+  {
+   "engine": "electronics",
+   "kind": "phone_holder",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 270
+  },
+  {
+   "engine": "electronics",
+   "kind": "pc_case",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 259
+  },
+  {
+   "engine": "electronics",
+   "kind": "smartphone",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 268
+  },
+  {
+   "engine": "electronics",
+   "kind": "desktop",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 271
+  },
+  {
+   "engine": "electronics",
+   "kind": "smartphone",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 252
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 361
+  },
+  {
+   "engine": "electronics",
+   "kind": "urn",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 273
+  },
+  {
+   "engine": "electronics",
+   "kind": "dishwasher",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "projector_screen",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 260
+  },
+  {
+   "engine": "electronics",
+   "kind": "oven",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 248
+  },
+  {
+   "engine": "electronics",
+   "kind": "charger",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 271
+  },
+  {
+   "engine": "electronics",
+   "kind": "ink_toner",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 276
+  },
+  {
+   "engine": "electronics",
+   "kind": "ink_toner",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 242
+  },
+  {
+   "engine": "electronics",
+   "kind": "oven",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 252
+  },
+  {
+   "engine": "electronics",
+   "kind": "oven",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 268
+  },
+  {
+   "engine": "electronics",
+   "kind": "video_doorbell",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 269
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 263
+  },
+  {
+   "engine": "electronics",
+   "kind": "headphones",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 250
+  },
+  {
+   "engine": "electronics",
+   "kind": "network_switch",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 253
+  },
+  {
+   "engine": "electronics",
+   "kind": "keyboard",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 269
+  },
+  {
+   "engine": "electronics",
+   "kind": "iron",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 236
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 263
+  },
+  {
+   "engine": "electronics",
+   "kind": "dishwasher",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 258
+  },
+  {
+   "engine": "electronics",
+   "kind": "camera",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 261
+  },
+  {
+   "engine": "electronics",
+   "kind": "",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 243
+  },
+  {
+   "engine": "electronics",
+   "kind": "refrigerator",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 262
+  },
+  {
+   "engine": "electronics",
+   "kind": "oven",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 250
+  },
+  {
+   "engine": "electronics",
+   "kind": "tv",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 307
+  },
+  {
+   "engine": "electronics",
+   "kind": "tablet",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "electronics",
+   "kind": "security_camera",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": true,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 265
+  },
+  {
+   "engine": "electronics",
+   "kind": "freezer",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 251
+  },
+  {
+   "engine": "electronics",
+   "kind": "monitor",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 264
+  },
+  {
+   "engine": "electronics",
+   "kind": "smartwatch",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": true,
+   "in_cards": true,
+   "label": "similar",
+   "ms": 270
+  },
+  {
+   "engine": "electronics",
+   "kind": "washing_machine",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": true,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 301
+  },
+  {
+   "engine": "electronics",
+   "kind": "hair_accessories",
+   "in_gallery": true,
+   "status": 200,
+   "vertical_right": true,
+   "kind_right": false,
+   "first": false,
+   "top3": false,
+   "in_cards": false,
+   "label": "similar",
+   "ms": 257
   }
  ]
 }

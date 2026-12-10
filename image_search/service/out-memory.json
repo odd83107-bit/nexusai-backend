@@ -1,11 +1,17 @@
 {
  "rss_before_mb": 40,
- "rss_loaded_mb": 589,
+ "rss_loaded_mb": 633,
  "load_seconds": 0.6,
- "rss_after_searches_mb": 597,
- "searches": 60,
- "ms_median_without_cards": 485.1,
+ "rss_after_searches_mb": 659,
+ "searches": 210,
+ "ms_median_without_cards": 248.2,
  "engines": {
+  "electronics": {
+   "products": 230253,
+   "images": 230253,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-10T12:57Z"
+  },
   "fashion": {
    "products": 91231,
    "images": 146115,
