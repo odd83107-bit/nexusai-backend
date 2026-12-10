@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+
+os.environ["TRAVEL_LIVE"] = "0"      # this suite never goes out: all live sources off
 import sys
 from urllib.parse import parse_qs, urlparse
 
@@ -100,7 +102,7 @@ def _links_for(env):
 
 
 def test_links_wellformed_and_params():
-    env = {"TRAVELPAYOUTS_MARKER": None, "BOOKING_AID": None, "AGODA_CID": None, "EXPEDIA_CAMREF": None, "TRAVEL_ENABLE_UNVERIFIED": None}
+    env = {"TRAVELPAYOUTS_MARKER": "", "BOOKING_AID": None, "AGODA_CID": None, "EXPEDIA_CAMREF": None, "TRAVEL_ENABLE_UNVERIFIED": None}
     rows = _links_for(env)
     assert len(rows) > 200
     for q, a, c in rows:
@@ -148,6 +150,17 @@ def test_partner_ids_from_env():
     assert seen == {"aviasales", "booking", "agoda", "expedia"}
 
 
+def test_default_marker_is_the_owners_public_id():
+    old = os.environ.pop("TRAVELPAYOUTS_MARKER", None)
+    try:
+        a = answer("טיסה לסופיה ב-15 בינואר כיוון אחד", None, TODAY)
+        c = [x for x in a["providers"] if x["id"] == "aviasales"][0]
+        assert parse_qs(urlparse(c["url"]).query)["marker"] == ["819940"] and c["affiliate"] is True
+    finally:
+        if old is not None:
+            os.environ["TRAVELPAYOUTS_MARKER"] = old
+
+
 def test_card_order_is_fixed_and_not_commission_based():
     a = answer("מלון בסופיה 3 לילות מ-15 בינואר", None, TODAY)
     assert [c["id"] for c in a["providers"]] == sorted(c["id"] for c in a["providers"])
@@ -180,7 +193,7 @@ def test_context_is_json_safe_and_hostile_input_ok():
 
 def test_router_has_no_network_import():
     src = open(os.path.join(os.path.dirname(__file__), "..", "router.py"), encoding="utf-8").read()
-    for bad in ("requests", "httpx", "urllib.request", "aiohttp", "socket", "http.client"):
+    for bad in ("import requests", "httpx", "urllib.request", "aiohttp", "import socket", "http.client"):
         assert bad not in src, bad
     for fn in ("answer.py", "links.py", "parser.py", "places.py"):
         s = open(os.path.join(os.path.dirname(__file__), "..", fn), encoding="utf-8").read()

@@ -1,0 +1,90 @@
+# -*- coding: utf-8 -*-
+"""Small in-memory helpers: TTL cache, per-source rate limit, circuit breaker, call/cost counters. Thread-safe."""
+from __future__ import annotations
+
+import threading
+import time
+from typing import Any, Callable, Dict, Optional, Tuple
+
+
+class TTLCache:
+    def __init__(self, max_items: int = 500, clock: Callable[[], float] = time.monotonic):
+        self._d: Dict[Any, Tuple[float, Any]] = {}
+        self._max, self._clock, self._lock = max_items, clock, threading.Lock()
+
+    def get(self, key: Any) -> Optional[Any]:
+        with self._lock:
+            hit = self._d.get(key)
+            if not hit:
+                return None
+            if hit[0] <= self._clock():
+                del self._d[key]
+                return None
+            return hit[1]
+
+    def put(self, key: Any, value: Any, ttl: float) -> None:
+        with self._lock:
+            if len(self._d) >= self._max:
+                now = self._clock()
+                for k in [k for k, v in self._d.items() if v[0] <= now] or list(self._d)[: self._max // 4]:
+                    self._d.pop(k, None)
+            self._d[key] = (self._clock() + ttl, value)
+
+
+class RateLimiter:
+    """Hard cap across ALL shoppers: at most `per_minute` calls in any 60 s window and one call at a time.
+    acquire(wait) queues: it waits up to `wait` seconds for a free slot, then gives up (the search falls back)."""
+    def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep):
+        self._n, self._clock, self._sleep, self._times, self._lock = per_minute, clock, sleep, [], threading.Lock()
+        self._busy = False
+
+    def _try(self) -> bool:
+        with self._lock:
+            now = self._clock()
+            self._times = [t for t in self._times if now - t < 60.0]
+            if self._busy or len(self._times) >= self._n:
+                return False
+            self._times.append(now)
+            self._busy = True
+            return True
+
+    def acquire(self, wait: float = 0.0) -> bool:
+        deadline = self._clock() + wait
+        while True:
+            if self._try():
+                return True
+            if self._clock() >= deadline:
+                return False
+            self._sleep(0.1)
+
+    def release(self) -> None:
+        with self._lock:
+            self._busy = False
+
+
+class Breaker:
+    """After a failure the source is skipped for `cooldown` seconds (the card falls back to its phase-0 link)."""
+    def __init__(self, cooldown: float = 600.0, clock: Callable[[], float] = time.monotonic):
+        self._until, self._cooldown, self._clock = 0.0, cooldown, clock
+
+    def open(self) -> bool:
+        return self._clock() < self._until
+
+    def trip(self) -> None:
+        self._until = self._clock() + self._cooldown
+
+
+class Counters:
+    def __init__(self):
+        self._lock = threading.Lock()
+        self.data: Dict[str, Dict[str, float]] = {}
+
+    def add(self, source: str, what: str, n: float = 1) -> None:
+        with self._lock:
+            self.data.setdefault(source, {"calls": 0, "cache_hits": 0, "errors": 0, "rate_limited": 0, "cost": 0.0})
+            self.data[source][what] += n
+
+    def snapshot(self) -> Dict[str, Dict[str, float]]:
+        with self._lock:
+            return {k: dict(v) for k, v in self.data.items()}

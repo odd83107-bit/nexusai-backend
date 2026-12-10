@@ -1,0 +1,438 @@
+# -*- coding: utf-8 -*-
+"""Live layer tests. NO live call: every source gets a fake `http`. Run from the repo root:
+    C:\\Users\\User\\AppData\\Local\\Python\\bin\\python.exe -m travel.tests.test_live
+
+Fixtures (travel/tests/fixtures/), all recorded on 2026-12-10 by one real query each unless said otherwise:
+  israir_tlv_etm_recorded.sse        TLV-ETM round trip 21-24.1.2027, 1 adult (5 packages)
+  israir_tlv_sof_empty_recorded.sse  TLV-SOF 21-25.1.2027: Israir had no flights -> {"packages": []}
+  elal_tlv_ath_recorded.sse          TLV-ATH round trip 21-25.1.2027, 1 adult (2 trips)
+  fattal_eilat_recorded.sse          Eilat 19-21.1.2027, 2 adults (10 hotels, 1 available)
+  travelpayouts_doc_example.txt      NOT recorded: the documentation-style example of /aviasales/v3/prices_for_dates
+"""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import sys
+
+os.environ["TRAVEL_LIVE"] = "0"          # safety net for anything imported below; each test sets its own switches
+
+from travel.answer import answer
+from travel.live.base import FareAdapter, FareQuery, Itinerary, Leg, StayQuery
+from travel.live.cache import Breaker, RateLimiter, TTLCache
+from travel.live.elal import ElAlAdapter
+from travel.live.fattal import FattalAdapter
+from travel.live.israir import IsrairAdapter
+from travel.live.merge import merge
+from travel.live.service import LiveService, add_live, query_from_answer, stay_query_from_answer
+from travel.live.travelpayouts import TravelpayoutsAdapter
+
+HERE = os.path.dirname(__file__)
+TODAY = dt.date(2026, 12, 10)
+NOW = dt.datetime(2026, 12, 10, 12, 0, tzinfo=dt.timezone.utc)
+ENV = ("TRAVEL_LIVE", "TRAVEL_LIVE_ISRAIR", "TRAVEL_LIVE_ELAL", "TRAVEL_LIVE_FATTAL", "TRAVEL_LIVE_TRAVELPAYOUTS",
+       "TRAVELPAYOUTS_TOKEN", "TRAVELPAYOUTS_MARKER", "TRAVEL_FX_USD_ILS", "TRAVEL_CONTACT")
+
+
+def fx(name):
+    return open(os.path.join(HERE, "fixtures", name), encoding="utf-8").read()
+
+
+class env:
+    """Clean environment for one test: only the given variables are set (so the sources are at their defaults)."""
+    def __init__(self, **kw):
+        self.kw = kw
+
+    def __enter__(self):
+        self.old = {k: os.environ.get(k) for k in ENV}
+        for k in ENV:
+            os.environ.pop(k, None)
+        os.environ.update(self.kw)
+
+    def __exit__(self, *a):
+        for k, v in self.old.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+
+
+class FakeHttp:
+    def __init__(self, routes):
+        self.routes, self.calls = routes, []
+
+    def __call__(self, method, url, headers=None, json_body=None, timeout=0):
+        self.calls.append({"method": method, "url": url, "headers": headers or {}, "body": json_body})
+        for prefix, resp in self.routes.items():
+            if url.startswith(prefix):
+                if isinstance(resp, Exception):
+                    raise resp
+                return resp
+        raise AssertionError("unexpected outgoing call: " + url)
+
+    def to(self, host):
+        return [c for c in self.calls if host in c["url"]]
+
+
+ISRAIR_URL, ELAL_URL, FATTAL_URL = "https://israir.bazak.ai/mcp", "https://elal.bazak.ai/mcp", "https://fattal.bazak.ai/mcp"
+ALL = {ISRAIR_URL: (200, {}, fx("israir_tlv_etm_recorded.sse")), ELAL_URL: (200, {}, fx("elal_tlv_ath_recorded.sse")),
+       FATTAL_URL: (200, {}, fx("fattal_eilat_recorded.sse")),
+       "https://api.travelpayouts.com/": (200, {}, fx("travelpayouts_doc_example.txt"))}
+Q_ETM = FareQuery("TLV", "ETM", dt.date(2027, 1, 21), dt.date(2027, 1, 24))
+Q_ATH = FareQuery("TLV", "ATH", dt.date(2027, 1, 21), dt.date(2027, 1, 25))
+Q_TP = FareQuery("MAD", "BCN", dt.date(2023, 7, 15), dt.date(2023, 7, 20))
+S_EILAT = StayQuery("Eilat", dt.date(2027, 1, 19), dt.date(2027, 1, 21))
+OFF = dict(TRAVEL_LIVE_ISRAIR="0", TRAVEL_LIVE_ELAL="0", TRAVEL_LIVE_FATTAL="0")
+
+
+def svc(http, **kw):
+    return LiveService(http=http, now=lambda: dt.datetime.now(dt.timezone.utc), queue_wait_sec=0, **kw)
+
+
+def test_defaults_and_switches():
+    with env():
+        on = {a.name: a.enabled() for a in LiveService().adapters + LiveService().stay_adapters}
+        assert on == {"israir": True, "elal": True, "fattal": True, "travelpayouts": False}
+    for sw, name in (("TRAVEL_LIVE_ISRAIR", "israir"), ("TRAVEL_LIVE_ELAL", "elal"), ("TRAVEL_LIVE_FATTAL", "fattal")):
+        with env(**{sw: "0"}):
+            s = LiveService()
+            assert [a.enabled() for a in s.adapters + s.stay_adapters if a.name == name] == [False]
+    with env(TRAVEL_LIVE="0", TRAVELPAYOUTS_TOKEN="t"):
+        s = LiveService()
+        assert not any(a.enabled() for a in s.adapters + s.stay_adapters)          # one setting takes all down
+
+
+def test_all_off_nothing_goes_out_and_answer_is_phase0():
+    with env(TRAVEL_LIVE="0"):
+        http = FakeHttp({})
+        s = svc(http)
+        for q in ("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", "מלון באילת 19-21 בינואר"):
+            base = answer(q, None, TODAY)
+            got = add_live(answer(q, None, TODAY), s)
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base
+        assert http.calls == [] and s._pool is None and s.stats()["total_cost"] == 0
+
+
+def test_failures_fall_back_to_phase0():
+    q = "טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר"
+    base = answer(q, None, TODAY)
+    with env():
+        for bad in (OSError("down"), (200, {}, "<html>challenge</html>"), (403, {}, ""), (429, {}, ""),
+                    (200, {}, 'data: {"result":{"isError":true,"content":[]},"jsonrpc":"2.0","id":1}')):
+            http = FakeHttp({ISRAIR_URL: bad, ELAL_URL: bad})
+            got = add_live(answer(q, None, TODAY), svc(http))
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base, bad
+        http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
+        s = svc(http)
+        assert s.search(Q_ATH) == [] and s.breakers["elal"].open() and s.breakers["israir"].open()
+        n = len(http.calls)
+        assert s.search(FareQuery("TLV", "LCA", dt.date(2027, 2, 1))) == [] and len(http.calls) == n      # breaker
+        # "the source cannot serve this query" is not an outage: no breaker
+        tool_err = (200, {}, 'data: {"result":{"isError":true,"content":[]},"jsonrpc":"2.0","id":1}')
+        s2 = svc(FakeHttp({ISRAIR_URL: tool_err, ELAL_URL: tool_err}))
+        assert s2.search(Q_ATH) == [] and not s2.breakers["elal"].open()
+
+
+def test_only_complete_requests_reach_the_sources():
+    for q in ("טיסה לסופיה", "מקרר סמסונג", "טיסה לסופיה ב-15 בינואר", "פריז", "מלון באילת", "מלון באילת 3 לילות"):
+        a = answer(q, None, TODAY)
+        assert query_from_answer(a) is None and stay_query_from_answer(a) is None, q
+    fq = query_from_answer(answer("טיסה לסופיה ב-15 בינואר חזרה אחרי שבוע 2 מבוגרים וילד בן 5 ישיר", None, TODAY))
+    assert fq == FareQuery("TLV", "SOF", dt.date(2027, 1, 15), dt.date(2027, 1, 22), 2, 1, 0, True)
+    sq = stay_query_from_answer(answer("מלון באילת 19-21 בינואר 2 מבוגרים", None, TODAY))
+    assert sq == StayQuery("Eilat", dt.date(2027, 1, 19), dt.date(2027, 1, 21), 2, 0, 0, 1)
+    assert stay_query_from_answer(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY)) is None
+    both = answer("טיסה ומלון לרומא 10-15 במרץ", None, TODAY)
+    assert query_from_answer(both) is not None and stay_query_from_answer(both).place == "Rome"
+
+
+def test_israir_recorded():
+    with env(TRAVEL_LIVE_ELAL="0"):
+        http = FakeHttp(ALL)
+        s = svc(http)
+        out = s.search(Q_ETM)
+        assert len(http.calls) == 1                                    # one request per search
+        c = http.calls[0]
+        assert c["method"] == "POST" and c["url"] == ISRAIR_URL and c["body"]["method"] == "tools/call"
+        assert c["body"]["params"]["name"] == "searchFlights"          # the read-only search tool, nothing else
+        assert c["body"]["params"]["arguments"] == {
+            "origin": "TLV", "destination": ["ETM"], "oneWay": False,
+            "exactSearch": {"departureDate": "2027-01-21", "returnDate": "2027-01-24"},
+            "adults": 1, "children": 0, "infants": 0}
+        assert len(out) == 5 and [o["price"] for o in out] == sorted(o["price"] for o in out)
+        it = out[0]
+        assert it["airline"] == "6H" and it["source"] == "israir" and it["is_live"] is True and it["direct"] is True
+        assert it["outbound"]["flight_numbers"] == ["6H41"] and it["outbound"]["dep"] == "2027-01-21T06:30"
+        assert it["outbound"]["arr"] == "2027-01-21T07:30" and it["inbound"]["dep"].startswith("2027-01-24T")
+        assert it["price"] == 313 and it["currency"] == "ILS" and it["price_ils"] == 313 and it["price_basis"] == "total"
+        assert it["baggage_included"] is False and it["trolley_included"] is True and it["is_full"] is False
+        assert it["booking_url"].startswith("https://link.bazak.ai/israir-")
+        assert it["checked_label"] in ("נבדק עכשיו", "נבדק לפני דקה") and it["fetched_at"] and it["price_note"]
+        s.search(Q_ETM)                                                # cached: no second request
+        assert len(http.calls) == 1 and s.stats()["sources"]["israir"]["cache_hits"] == 1
+        assert s.stats()["total_cost"] == 0
+        # an honest empty answer stays empty
+        empty = svc(FakeHttp({ISRAIR_URL: (200, {}, fx("israir_tlv_sof_empty_recorded.sse"))}))
+        assert empty.search(FareQuery("TLV", "SOF", dt.date(2027, 1, 21), dt.date(2027, 1, 25))) == []
+        assert not empty.breakers["israir"].open()
+        # a recorded answer is never shown for other dates
+        assert svc(FakeHttp(ALL)).search(FareQuery("TLV", "ETM", dt.date(2027, 1, 22), dt.date(2027, 1, 24))) == []
+
+
+def test_israir_coverage():
+    a = IsrairAdapter()
+    assert a.covers(Q_ETM) and a.covers(FareQuery("TLV", "FCO", TODAY)) and a.covers(FareQuery("ATH", "TLV", TODAY))
+    assert a.arguments(FareQuery("TLV", "FCO", TODAY))["destination"] == ["ROM"]
+    assert not a.covers(FareQuery("TLV", "BKK", TODAY)) and not a.covers(FareQuery("HFA", "ATH", TODAY))
+    assert not a.covers(FareQuery("ATH", "TLV", TODAY, TODAY + dt.timedelta(days=3)))      # round trip only from TLV/LON/ETM
+    assert not a.covers(FareQuery("TLV", "ATH", TODAY, None, 8)) and not a.covers(FareQuery("TLV", "ATH", TODAY, None, 1, 0, 2))
+
+
+def test_elal_recorded():
+    with env(TRAVEL_LIVE_ISRAIR="0"):
+        http = FakeHttp(ALL)
+        s = svc(http)
+        out = s.search(Q_ATH)
+        assert len(http.calls) == 1 and http.calls[0]["url"] == ELAL_URL
+        p = http.calls[0]["body"]["params"]
+        assert p["name"] == "searchFlights" and p["arguments"] == {
+            "origin": "TLV", "destination": "ATH", "tripType": "round_trip", "departureDate": "2027-01-21",
+            "returnDate": "2027-01-25", "passengers": {"adults": 1, "children": 0, "infants": 0}, "locale": "he"}
+        assert [o["price"] for o in out] == [404, 484] and all(o["currency"] == "USD" for o in out)
+        it = out[0]
+        assert it["airline"] == "LY" and it["outbound"]["flight_numbers"] == ["LY543"] and it["direct"] is True
+        assert it["outbound"]["dep"] == "2027-01-21T19:05" and it["outbound"]["arr"] == "2027-01-21T21:20"
+        assert it["inbound"]["flight_numbers"] == ["LY542"] and it["inbound"]["dep"] == "2027-01-25T10:05"
+        assert it["price_ils"] is None and it["baggage_included"] is None and it["seats_left"] is None
+        assert it["booking_url"].startswith("https://link.bazak.ai/elal-") and it["source"] == "elal"
+    a = ElAlAdapter()
+    assert a.covers(Q_ATH) and a.covers(FareQuery("NYC", "TLV", TODAY))
+    assert not a.covers(FareQuery("TLV", "ETM", TODAY)) and not a.covers(FareQuery("ATH", "LON", TODAY))
+
+
+def test_same_route_both_airlines_merged_and_sorted():
+    with env(TRAVEL_FX_USD_ILS="3.6"):
+        etm_as_ath = fx("israir_tlv_etm_recorded.sse").replace('"ETM"', '"ATH"').replace("24/01/2027", "25/01/2027")
+        http = FakeHttp({ISRAIR_URL: (200, {}, etm_as_ath), ELAL_URL: ALL[ELAL_URL]})
+        out = svc(http).search(Q_ATH)
+        assert len(http.to("israir")) == 1 and len(http.to("elal")) == 1      # one request per source
+        assert {o["source"] for o in out} == {"israir", "elal"}
+        keys = [o["price_ils"] for o in out]
+        assert keys == sorted(keys) and out[0]["source"] == "israir" and out[0]["price_ils"] == 313
+        ly = [o for o in out if o["source"] == "elal"][0]
+        assert ly["price_ils"] == 1454.4 and ly["price_ils_approx"] is True
+
+
+def test_fattal_recorded():
+    with env():
+        http = FakeHttp(ALL)
+        s = svc(http)
+        a = add_live(answer("מלון באילת 19-21 בינואר 2 מבוגרים", None, TODAY), s)
+        assert a["itineraries"] == [] and len(http.calls) == 1 and http.calls[0]["url"] == FATTAL_URL
+        p = http.calls[0]["body"]["params"]
+        assert p["name"] == "searchHotels" and p["arguments"] == {
+            "destinations": ["Eilat"], "checkIn": "2027-01-19", "checkOut": "2027-01-21", "rooms": [{"adults": 2}]}
+        assert len(a["stays"]) == 1                                    # 9 of the 10 hotels were closed for sale
+        h = a["stays"][0]
+        assert h["name"].startswith("לאונרדו פריוילג") and h["city"] == "אילת" and h["brand"] == "Leonardo Hotels"
+        assert h["price_total"] == 1752 and h["currency"] == "ILS" and h["nights"] == 2 and h["price_per_night"] == 876
+        assert h["price_kind"] == "from" and h["price_label"] == "החל מ-₪1,752 ל-2 לילות"
+        assert h["club_price"] == 1577 and h["base_price"] == 2190
+        assert h["board"] == "AI" and h["board_he"] == "הכל כלול" and h["free_cancel_until"] == "2027-01-17"
+        assert h["rooms_left"] == 5 and h["payment_he"] == "תשלום במלון" and h["room_name"]
+        assert h["booking_url"].startswith("https://link.bazak.ai/fattal-") and h["source"] == "fattal"
+        assert h["checked_label"] in ("נבדק עכשיו", "נבדק לפני דקה") and isinstance(h["fetched_at"], str)
+        assert "המחיר הסופי" in h["price_note"] and a["providers"]      # phase-0 cards are still there
+        import json
+        json.dumps(a, ensure_ascii=False)
+        add_live(answer("מלון באילת 19-21 בינואר 2 מבוגרים", None, TODAY), s)
+        assert len(http.calls) == 1                                    # cached
+    f = FattalAdapter()
+    assert f.covers(S_EILAT) and not f.covers(StayQuery("Sofia", TODAY, TODAY + dt.timedelta(days=2)))
+    assert not f.covers(StayQuery("Eilat", TODAY, TODAY + dt.timedelta(days=31)))
+    assert f.arguments(StayQuery("Eilat", TODAY, TODAY + dt.timedelta(days=1), 4, 2, 1, 2))["rooms"] == [
+        {"adults": 2, "children": 2, "infants": 1}, {"adults": 2}]
+    assert f.arguments(StayQuery("Northern District, Israel", TODAY, TODAY + dt.timedelta(days=1)))["destinations"] == [
+        "Tiberias", "Zefat", "Haifa"]
+
+
+def test_foreign_links_are_dropped():
+    from travel.live.base import bazak_link
+    assert bazak_link("https://link.bazak.ai/israir-x", "israir.co.il") and bazak_link("https://www.israir.co.il/a", "israir.co.il")
+    for bad in ("http://link.bazak.ai/x", "https://evil.example/israir.co.il", "https://link.bazak.ai.evil.example/x",
+                "javascript:alert(1)", None, ""):
+        assert bazak_link(bad, "israir.co.il") == "", bad
+
+
+def test_travelpayouts_needs_switch_and_token_and_parses_doc_example():
+    with env(TRAVEL_LIVE_TRAVELPAYOUTS="1", **OFF):
+        assert not TravelpayoutsAdapter().enabled()                    # no token -> off, whatever the switch says
+    with env(TRAVELPAYOUTS_TOKEN="t0k", TRAVEL_LIVE_TRAVELPAYOUTS="0", **OFF):
+        assert not TravelpayoutsAdapter().enabled()                    # explicit off switch wins
+    with env(TRAVELPAYOUTS_TOKEN="t0k", **OFF):
+        assert TravelpayoutsAdapter().enabled()                        # only the token is needed
+        it = svc(FakeHttp(ALL)).search(Q_TP)[0]
+        assert "marker=819940" in it["booking_url"]                    # the owner's public partner ID by default
+    with env(TRAVELPAYOUTS_TOKEN="t0k", TRAVELPAYOUTS_MARKER="m1", **OFF):
+        http = FakeHttp(ALL)
+        s = svc(http)
+        out = s.search(Q_TP)
+        c = http.calls[0]
+        assert len(http.calls) == 1 and c["method"] == "GET" and c["headers"]["X-Access-Token"] == "t0k"
+        assert "t0k" not in c["url"] and "origin=MAD" in c["url"] and "departure_at=2023-07-15" in c["url"]
+        assert "return_at=2023-07-20" in c["url"] and "currency=ils" in c["url"]
+        it = out[0]
+        assert len(out) == 1 and it["airline"] == "UX" and it["outbound"]["flight_numbers"] == ["UX7701"]
+        assert it["is_live"] is False and it["price_basis"] == "per_adult" and it["price_ils"] == it["price"] == 1183
+        assert it["checked_label"].startswith("מחיר שנמצא ב-48 השעות האחרונות")
+        assert it["booking_url"].startswith("https://www.aviasales.com/search/") and "marker=m1" in it["booking_url"]
+        assert "utm_source=actolyx" in it["booking_url"] and it["baggage_included"] is None
+        assert s.search(FareQuery("MAD", "BCN", dt.date(2023, 7, 16), dt.date(2023, 7, 20))) == []
+
+
+def _it(src, live, price, cur="ILS", fn="6H745", stops=0, date="2027-01-15", ret=None):
+    ob = Leg(fn[:2], [fn], date + "T08:00", None, stops)
+    ib = Leg(fn[:2], [ret], "2027-01-22T12:00", None, 0) if ret else None
+    return Itinerary(ob, ib, price, cur, "total", src, src, live, NOW - dt.timedelta(minutes=7),
+                     "https://x.example/" + src)
+
+
+def test_merge_same_flight_cheapest_seller_first_and_sorting():
+    items = [_it("aggr", False, 400), _it("israir", True, 400), _it("other", False, 350, fn="LY557"),
+             _it("aggr", False, 300, fn="W64411", stops=1), _it("israir", True, 500, date="2027-01-16")]
+    out = merge(items, NOW)
+    assert [o["outbound"]["flight_numbers"][0] for o in out] == ["W64411", "LY557", "6H745", "6H745"]
+    same = out[2]
+    assert [s["source"] for s in same["sellers"]] == ["israir", "aggr"]        # same price: live first
+    assert same["source"] == "israir" and same["checked_label"] == "נבדק לפני 7 דקות" and same["age_minutes"] == 7
+    assert out[0]["direct"] is False and out[1]["direct"] is True
+    assert [o["outbound"]["flight_numbers"][0] for o in merge(items, NOW, direct_only=True)] == ["LY557", "6H745", "6H745"]
+    cheaper = merge([_it("aggr", False, 390), _it("israir", True, 400)], NOW)
+    assert len(cheaper) == 1 and cheaper[0]["source"] == "aggr" and cheaper[0]["price"] == 390
+    assert len(merge([_it("a", True, 1, ret="6H746"), _it("b", True, 2, ret="6H748")], NOW)) == 2
+    assert len(merge([_it("a", True, 1, ret="6H746"), _it("b", True, 2, ret="6H746")], NOW)) == 1
+
+
+def test_currency_rate_only_from_env():
+    with env():
+        a = merge([_it("israir", True, 113, "USD"), _it("x", False, 500, "ILS", fn="LY1")], NOW)
+        assert a[0]["currency"] == "ILS" and a[1]["price_ils"] is None
+    with env(TRAVEL_FX_USD_ILS="3.6"):
+        a = merge([_it("israir", True, 113, "USD"), _it("x", False, 500, "ILS", fn="LY1")], NOW)
+        assert a[0]["source"] == "israir" and a[0]["price_ils"] == 406.8 and a[0]["price_ils_approx"] is True
+
+
+def test_cache_rate_limit_queue_breaker():
+    t = [0.0]
+    c = TTLCache(clock=lambda: t[0])
+    c.put("k", 1, 900)
+    t[0] = 899
+    assert c.get("k") == 1
+    t[0] = 901
+    assert c.get("k") is None                                   # never served after its lifetime
+    slept = []
+
+    def sleep(x):
+        slept.append(x)
+        t[0] += x
+    r = RateLimiter(2, clock=lambda: t[0], sleep=sleep)
+    assert r.acquire() and not r.acquire()                      # one at a time
+    r.release()
+    assert r.acquire()
+    r.release()
+    assert not r.acquire()                                      # hard cap: 2 per minute
+    assert not r.acquire(wait=3.0) and 2.9 < sum(slept) < 3.2   # queued 3 s, then gave up
+    assert r.acquire(wait=70.0)                                 # queued until the window freed a slot
+    b = Breaker(600, clock=lambda: t[0])
+    b.trip()
+    assert b.open()
+    t[0] += 601
+    assert not b.open()
+
+
+def test_rate_cap_in_service_and_paid_adapter_refused():
+    class Paid(FareAdapter):
+        name, cost_per_call = "paid", 0.005
+    try:
+        LiveService(adapters=[Paid()])
+        raise AssertionError("paid adapter must be refused")
+    except ValueError:
+        pass
+    with env(TRAVEL_LIVE_ELAL="0"):
+        http = FakeHttp(ALL)
+        s = svc(http)
+        for d in range(1, 10):
+            s.search(FareQuery("TLV", "ETM", dt.date(2027, 2, d)))
+        assert len(http.calls) == 6 and s.stats()["sources"]["israir"]["rate_limited"] == 3
+
+
+def test_client_name_has_no_personal_detail():
+    from travel.live import http as h
+    with env():
+        assert h.user_agent() == "actolyx.com price comparison"
+    with env(TRAVEL_CONTACT="info@example.org"):
+        assert h.user_agent() == "actolyx.com price comparison (info@example.org)"
+    src = open(h.__file__, encoding="utf-8").read()
+    assert "@" not in src.replace("info@example.org", "")
+
+
+def test_parser_links_answer_stay_offline():
+    root = os.path.join(HERE, "..")
+    for fn in ("answer.py", "links.py", "parser.py", "places.py", "__init__.py", "hotels_static.py"):
+        s = open(os.path.join(root, fn), encoding="utf-8").read()
+        for bad in ("urllib.request", "import requests", "httpx", "aiohttp", "import socket", "http.client", ".live"):
+            assert bad not in s, (fn, bad)
+    for fn in os.listdir(os.path.join(root, "live")):               # in the live layer only http.py may connect
+        if fn.endswith(".py") and fn != "http.py":
+            s = open(os.path.join(root, "live", fn), encoding="utf-8").read()
+            for bad in ("urllib.request", "import requests", "httpx", "aiohttp", "import socket", "http.client"):
+                assert bad not in s, (fn, bad)
+    # only read-only search tools are ever named
+    for fn in ("israir.py", "elal.py", "fattal.py"):
+        s = open(os.path.join(root, "live", fn), encoding="utf-8").read()
+        assert s.count("mcp_call(") == 1 and ('"searchFlights"' in s or '"searchHotels"' in s)
+
+
+def test_router_adds_lists_and_health():
+    try:
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+    except Exception:
+        return
+    with env(TRAVEL_LIVE="0"):
+        from travel.router import router
+        app = FastAPI()
+        app.include_router(router)
+        c = TestClient(app)
+        r = c.post("/travel/search", json={"query": "טיסה לסופיה ב-15 בינואר כיוון אחד"}).json()
+        assert r["itineraries"] == [] and r["stays"] == [] and r["providers"] and r["status"] == "ready"
+        h = c.get("/travel/health").json()
+        assert h["phase"] == 0 and h["network_calls"] is False and h["live"]["total_cost"] == 0
+        assert set(h["live"]["sources"]) == {"israir", "elal", "travelpayouts"} and set(h["live"]["stay_sources"]) == {"fattal"}
+        assert h["live"]["sources"]["israir"]["switch"] == "TRAVEL_LIVE_ISRAIR"
+
+
+def test_static_israeli_hotels_offline():
+    from travel import hotels_static as hs
+    rows = hs.load()
+    assert len(rows) > 400 and all(29.3 < h["lat"] < 33.5 and 34.0 < h["lon"] < 36.0 for h in rows)
+    assert len(hs.in_place("city:ETM")) >= 10 and len(hs.in_place("city:JRS")) >= 30
+    hit = hs.find_by_name("מלון פאלמס אילת")
+    assert hit and hit[0]["place"] == "city:ETM" and "_tok" not in hs.public(hit[0])
+    assert hs.find_by_name("מקרר סמסונג") == [] and "OpenStreetMap" in hs.CREDIT
+
+
+if __name__ == "__main__":
+    n = bad = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            n += 1
+            try:
+                fn()
+                print("PASS", name)
+            except AssertionError as e:
+                bad += 1
+                import traceback
+                traceback.print_exc()
+                print("FAIL", name, str(e)[:2000])
+    print("live tests:", n, "failed:", bad)
+    sys.exit(1 if bad else 0)

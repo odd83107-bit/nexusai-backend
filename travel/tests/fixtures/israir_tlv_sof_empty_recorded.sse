@@ -1,0 +1,3 @@
+event: message
+data: {"result":{"_meta":{"ui":{"resourceUri":"ui://israir/searchFlights"},"ui/resourceUri":"ui://israir/searchFlights","ai.bazak/identity":{"callId":"7fd90a98-ec31-49c2-910f-c17e0ed9fd92","platform":"other"}},"content":[{"type":"text","text":"{\"packages\":[]}"}],"structuredContent":{"packages":[]},"isError":false},"jsonrpc":"2.0","id":1}
+

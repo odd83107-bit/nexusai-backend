@@ -47,6 +47,15 @@ def _env(name: str) -> Optional[str]:
     return v or None
 
 
+# The owner's Travelpayouts partner ID. Public (it appears in every partner link), so it may live in code.
+# TRAVELPAYOUTS_MARKER overrides it; setting it to an empty string removes the marker (plain link, no commission).
+DEFAULT_TRAVELPAYOUTS_MARKER = "819940"
+
+
+def travelpayouts_marker() -> Optional[str]:
+    return os.environ.get("TRAVELPAYOUTS_MARKER", DEFAULT_TRAVELPAYOUTS_MARKER).strip() or None
+
+
 def _unverified_on() -> bool:
     return _env("TRAVEL_ENABLE_UNVERIFIED") == "1"
 
@@ -84,11 +93,11 @@ def aviasales(s: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     else:
         q += [("adults", s["adults"]), ("children", s["children"]), ("infants", s["infants"])]
     q.append(("currency", "ILS"))
-    if _env("TRAVELPAYOUTS_MARKER"):
-        q.append(("marker", _env("TRAVELPAYOUTS_MARKER")))
+    if travelpayouts_marker():
+        q.append(("marker", travelpayouts_marker()))
     url = "https://www.aviasales.com/search/%s?%s" % (path, urlencode(q + UTM))
     return _card("aviasales", "Aviasales", url, "מנוע חיפוש טיסות שמשווה הרבה מוכרים. כדאי לבדוק מה כלול (כבודה, בחירת מושב).",
-                 bool(_env("TRAVELPAYOUTS_MARKER")), "provider")
+                 bool(travelpayouts_marker()), "provider")
 
 
 def booking(s: Dict[str, Any]) -> Optional[Dict[str, Any]]:
