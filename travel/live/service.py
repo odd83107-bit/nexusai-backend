@@ -76,6 +76,7 @@ class LiveService:
             self.counters.add(a.name, "cost", a.cost_per_call)
             res = a.fetch(q, self._http_fn())
             self.cache.put(key, res, a.cache_ttl_sec)
+            self.breakers[a.name].ok()
             return done(res, False)
         except Exception as e:
             self.counters.add(a.name, "errors")
@@ -135,6 +136,11 @@ class LiveService:
             d["price_label"] = "החל מ-₪%s ל-%d לילות" % (format(int(round(s["price_total"])), ","), s["nights"]) \
                 if s["nights"] != 1 else "החל מ-₪%s ללילה" % format(int(round(s["price_total"])), ",")
             d["price_note"] = STAY_PRICE_NOTE
+            d["price_per_night"] = int(round(d["price_per_night"]))
+            n = d.get("rooms_left")
+            d["rooms_left_label"] = None if not n else ("נותר חדר אחד" if n == 1 else "נותרו %d חדרים" % n)
+            d["guests_label"] = "המחיר ל" + guests_text(q.adults, q.children, q.infants) + (
+                " ב-%d חדרים" % q.rooms if q.rooms > 1 else "")
             out.append(d)
         out.sort(key=lambda d: (d["price_total"], d["name"] or ""))      # total price only; never commission
         return out[:limit]
@@ -161,6 +167,22 @@ def default_service() -> LiveService:
     return _default
 
 
+def guests_text(adults: int, children: int, infants: int) -> str:
+    parts = ["מבוגר אחד" if adults == 1 else "-%d מבוגרים" % adults]
+    if children:
+        parts.append("ילד אחד" if children == 1 else "%d ילדים" % children)
+    if infants:
+        parts.append("תינוק אחד" if infants == 1 else "%d תינוקות" % infants)
+    return " + ".join(parts)
+
+
+def _party(s: Dict[str, Any]):
+    """Adults / children (2-12) / infants as the sources count them: a child of 13+ is priced as an adult."""
+    teens = sum(1 for a in (s.get("child_ages") or []) if a > 12)
+    teens = min(teens, s["children"])
+    return s["adults"] + teens, s["children"] - teens, s["infants"]
+
+
 def _dates(s: Dict[str, Any]):
     dep = _dt.date.fromisoformat(s["depart"])
     ret = _dt.date.fromisoformat(s["return"]) if s.get("return") else None
@@ -179,8 +201,9 @@ def query_from_answer(ans: Dict[str, Any]) -> Optional[FareQuery]:
         dep, ret = _dates(s)
     except ValueError:
         return None
-    return FareQuery(o["code"], d["code"], dep, None if s.get("one_way") else ret, s["adults"], s["children"],
-                     s["infants"], s.get("direct_only") is True)
+    ad, ch, inf = _party(s)
+    return FareQuery(o["code"], d["code"], dep, None if s.get("one_way") else ret, ad, ch, inf,
+                     s.get("direct_only") is True)
 
 
 def stay_query_from_answer(ans: Dict[str, Any]) -> Optional[StayQuery]:
@@ -198,7 +221,8 @@ def stay_query_from_answer(ans: Dict[str, Any]) -> Optional[StayQuery]:
     except ValueError:
         return None
     name = (d.get("name_en") or "").split(" (")[0]
-    return StayQuery(name, dep, ret, s["adults"], s["children"], s["infants"], s["rooms"])
+    ad, ch, inf = _party(s)
+    return StayQuery(name, dep, ret, ad, ch, inf, s["rooms"])
 
 
 def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
@@ -220,7 +244,7 @@ def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     return (". ".join(parts) + ". " + tail).strip()
 
 
-def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None) -> Dict[str, Any]:
+def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: bool = True) -> Dict[str, Any]:
     """Add `itineraries`, `stays` and `live_status` to a phase-0 answer. Nothing else in the answer changes.
 
     live_status = {"flights": {"asked": bool, "reason": str|None, "sources": [...], "note": str|None}, "stays": {...}}
@@ -229,6 +253,10 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None) -> Dict
       timeout | not_covered | off.   note: one Hebrew line to show when the list is empty or a source failed.
     """
     ans["itineraries"], ans["stays"] = [], []
+    if not live:                                  # quick first call from the page: understanding and links only
+        skipped = {"asked": False, "reason": "live_not_requested", "sources": [], "note": None}
+        ans["live_status"] = {"flights": dict(skipped), "stays": dict(skipped)}
+        return ans
     svc = service or default_service()
     s = ans.get("slots") or {}
     wants = {"flights": bool(ans.get("is_travel")) and ans.get("intent") == "flight",

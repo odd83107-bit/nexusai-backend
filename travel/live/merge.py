@@ -27,7 +27,7 @@ def _to_ils(price: float, cur: str) -> Optional[float]:
         rate = float(os.environ.get("TRAVEL_FX_%s_ILS" % cur, ""))
     except ValueError:
         return None
-    return round(price * rate, 2) if 1 < rate * 1.0 < 100 else None
+    return float(round(price * rate)) if 1 < rate * 1.0 < 100 else None      # whole shekels: it is approximate
 
 
 def age_text(mins: int) -> str:

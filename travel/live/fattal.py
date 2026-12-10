@@ -105,7 +105,7 @@ class FattalAdapter(FareAdapter):
     is_live = True
     cache_ttl_sec = 900
     max_per_minute = 6
-    timeout_sec = 6.0
+    timeout_sec = 8.0                # the 70 KB answer sometimes needs more than 6 s from the server
 
     def covers(self, q: StayQuery) -> bool:
         nights = (q.check_out - q.check_in).days

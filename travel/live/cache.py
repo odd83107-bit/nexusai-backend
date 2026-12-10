@@ -64,15 +64,22 @@ class RateLimiter:
 
 
 class Breaker:
-    """After a failure the source is skipped for `cooldown` seconds (the card falls back to its phase-0 link)."""
-    def __init__(self, cooldown: float = 600.0, clock: Callable[[], float] = time.monotonic):
-        self._until, self._cooldown, self._clock = 0.0, cooldown, clock
+    """After `threshold` failures in a row the source is skipped for `cooldown` seconds, then tried again.
+    One slow answer must not silence a source: a single failure only counts, a success resets the count."""
+    def __init__(self, cooldown: float = 120.0, clock: Callable[[], float] = time.monotonic, threshold: int = 2):
+        self._until, self._cooldown, self._clock, self._threshold, self._fails = 0.0, cooldown, clock, threshold, 0
 
     def open(self) -> bool:
         return self._clock() < self._until
 
     def trip(self) -> None:
-        self._until = self._clock() + self._cooldown
+        self._fails += 1
+        if self._fails >= self._threshold:
+            self._until = self._clock() + self._cooldown
+            self._fails = 0
+
+    def ok(self) -> None:
+        self._fails = 0
 
 
 class Counters:

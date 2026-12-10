@@ -27,11 +27,12 @@ router = APIRouter()
 class TravelSearch(BaseModel):
     query: str
     context: Optional[Dict[str, Any]] = None
+    live: bool = True          # false: answer at once (understanding + links), no source is asked
 
 
 @router.post("/travel/search")
 def travel_search(body: TravelSearch) -> Dict[str, Any]:
-    return add_live(answer(body.query, body.context))
+    return add_live(answer(body.query, body.context), live=body.live)
 
 
 @router.get("/travel/health")

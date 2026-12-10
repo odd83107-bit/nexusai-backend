@@ -48,6 +48,9 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "rooms": s["rooms"], "flexible": s["flexible"], "direct_only": s.get("direct_only"),
         "cheapest": True, "budget": s.get("budget"), "cabin": s.get("cabin"),
     }
+    if s.get("holiday"):
+        from .parser import HOLIDAY_HE
+        out["holiday_he"] = HOLIDAY_HE.get(s["holiday"])
     if s.get("origin_note"):
         out["origin_note"] = s["origin_note"]
     return out
@@ -69,14 +72,16 @@ def summary(sl: Dict[str, Any]) -> str:
     if sl["return"]:
         parts.append(("חזרה " if sl["intent"] == "flight" else "יציאה ") + _fd(sl["return"]))
     if sl["intent"] == "stay" and sl["nights"]:
-        parts.append("%d לילות" % sl["nights"])
+        parts.append("לילה אחד" if sl["nights"] == 1 else "%d לילות" % sl["nights"])
+    if sl.get("holiday_he"):
+        parts.append("%s (תאריך משוער)" % sl["holiday_he"])
     if sl["one_way"]:
         parts.append("כיוון אחד")
     pax = "%d מבוגרים" % sl["adults"] if sl["adults"] != 1 else "מבוגר 1"
     if sl["children"]:
-        pax += ", %d ילדים" % sl["children"]
+        pax += ", ילד אחד" if sl["children"] == 1 else ", %d ילדים" % sl["children"]
     if sl["infants"]:
-        pax += ", %d תינוקות" % sl["infants"]
+        pax += ", תינוק אחד" if sl["infants"] == 1 else ", %d תינוקות" % sl["infants"]
     parts.append(pax)
     if sl["intent"] == "stay" and sl["rooms"] > 1:
         parts.append("%d חדרים" % sl["rooms"])

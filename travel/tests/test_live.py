@@ -126,9 +126,11 @@ def test_failures_fall_back_to_phase0():
             assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base, bad
         http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
         s = svc(http)
-        assert s.search(Q_ATH) == [] and s.breakers["elal"].open() and s.breakers["israir"].open()
+        assert s.search(Q_ATH) == [] and not s.breakers["elal"].open()       # one failure does not silence a source
+        assert s.search(FareQuery("TLV", "LCA", dt.date(2027, 2, 1))) == []
+        assert s.breakers["elal"].open() and s.breakers["israir"].open()    # two in a row do, for two minutes
         n = len(http.calls)
-        assert s.search(FareQuery("TLV", "LCA", dt.date(2027, 2, 1))) == [] and len(http.calls) == n      # breaker
+        assert s.search(FareQuery("TLV", "LCA", dt.date(2027, 2, 2))) == [] and len(http.calls) == n      # breaker
         # "the source cannot serve this query" is not an outage: no breaker
         tool_err = (200, {}, 'data: {"result":{"isError":true,"content":[]},"jsonrpc":"2.0","id":1}')
         s2 = svc(FakeHttp({ISRAIR_URL: tool_err, ELAL_URL: tool_err}))
@@ -222,7 +224,7 @@ def test_same_route_both_airlines_merged_and_sorted():
         keys = [o["price_ils"] for o in out]
         assert keys == sorted(keys) and out[0]["source"] == "israir" and out[0]["price_ils"] == 313
         ly = [o for o in out if o["source"] == "elal"][0]
-        assert ly["price_ils"] == 1454.4 and ly["price_ils_approx"] is True
+        assert ly["price_ils"] == 1454 and ly["price_ils_approx"] is True
 
 
 def test_fattal_recorded():
@@ -242,6 +244,7 @@ def test_fattal_recorded():
         assert h["club_price"] == 1577 and h["base_price"] == 2190
         assert h["board"] == "AI" and h["board_he"] == "הכל כלול" and h["free_cancel_until"] == "2027-01-17"
         assert h["rooms_left"] == 5 and h["payment_he"] == "תשלום במלון" and h["room_name"]
+        assert h["rooms_left_label"] == "נותרו 5 חדרים" and h["guests_label"] == "המחיר ל-2 מבוגרים"
         assert h["booking_url"].startswith("https://link.bazak.ai/fattal-") and h["source"] == "fattal"
         assert h["checked_label"] in ("נבדק עכשיו", "נבדק לפני דקה") and isinstance(h["fetched_at"], str)
         assert "המחיר הסופי" in h["price_note"] and a["providers"]      # phase-0 cards are still there
@@ -321,7 +324,7 @@ def test_currency_rate_only_from_env():
         assert a[0]["currency"] == "ILS" and a[1]["price_ils"] is None
     with env(TRAVEL_FX_USD_ILS="3.6"):
         a = merge([_it("israir", True, 113, "USD"), _it("x", False, 500, "ILS", fn="LY1")], NOW)
-        assert a[0]["source"] == "israir" and a[0]["price_ils"] == 406.8 and a[0]["price_ils_approx"] is True
+        assert a[0]["source"] == "israir" and a[0]["price_ils"] == 407 and a[0]["price_ils_approx"] is True
 
 
 def test_cache_rate_limit_queue_breaker():
@@ -345,10 +348,15 @@ def test_cache_rate_limit_queue_breaker():
     assert not r.acquire()                                      # hard cap: 2 per minute
     assert not r.acquire(wait=3.0) and 2.9 < sum(slept) < 3.2   # queued 3 s, then gave up
     assert r.acquire(wait=70.0)                                 # queued until the window freed a slot
-    b = Breaker(600, clock=lambda: t[0])
+    b = Breaker(120, clock=lambda: t[0])
+    b.trip()
+    assert not b.open()                                         # first failure: still tried
+    b.ok()
+    b.trip()
+    assert not b.open()                                         # a success in between resets the count
     b.trip()
     assert b.open()
-    t[0] += 601
+    t[0] += 121
     assert not b.open()
 
 
@@ -457,6 +465,28 @@ def test_live_status_says_what_each_source_did():
     with env(TRAVEL_LIVE_ELAL="0"):
         a = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY), svc(FakeHttp(ALL)))
         assert {x["source"]: x["state"] for x in a["live_status"]["flights"]["sources"]}["elal"] == "off"
+
+
+def test_party_children_and_quick_mode():
+    from travel.live.service import guests_text
+    assert guests_text(1, 1, 1) == "מבוגר אחד + ילד אחד + תינוק אחד" and guests_text(2, 2, 0) == "-2 מבוגרים + 2 ילדים"
+    with env():
+        http = FakeHttp(ALL)
+        a = add_live(answer("מלון באילת 19-21 בינואר זוג + 2 ילדים בני 4 ו-14", None, TODAY), svc(http))
+        # the 14-year-old is priced as an adult; the 4-year-old as a child - and the card says who the price is for
+        assert http.calls[0]["body"]["params"]["arguments"]["rooms"] == [{"adults": 3, "children": 1}]
+        assert a["stays"][0]["guests_label"] == "המחיר ל-3 מבוגרים + ילד אחד"
+        # children without ages: one question first, the source is not asked with a wrong party
+        a = add_live(answer("מלון באילת לסוף שבוע זוג + 2", None, TODAY), svc(FakeHttp({})))
+        assert a["question"] == "בני כמה הילדים? (למשל 4 ו-9)" and a["live_status"]["stays"]["reason"] == "needs_details"
+        fq = query_from_answer(answer("טיסה לדובאי 1-8 במרץ 2+2", None, TODAY))
+        assert (fq.adults, fq.children) == (2, 2)
+        # quick mode: nothing goes out, the answer is the phase-0 answer
+        http = FakeHttp({})
+        q = "טיסה לאתונה ב-21 בינואר חזרה ב-25"
+        a = add_live(answer(q, None, TODAY), svc(http), live=False)
+        assert http.calls == [] and a["itineraries"] == [] and a["status"] == "ready" and a["providers"]
+        assert a["live_status"]["flights"]["reason"] == "live_not_requested"
 
 
 if __name__ == "__main__":
