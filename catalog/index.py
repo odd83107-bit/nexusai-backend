@@ -101,7 +101,7 @@ _LINE_OF = {form: line for line, forms in _LINES.items() for form in forms}
 # ("Apple Watch ... Titanium Case") only together with a price far below the products themselves.
 _ACCESSORY_WORDS = frozenset((
     "מגן כיסוי כיסויים כבל כבלים מטען מעמד רצועה רצועת נרתיק סוללה סוללת מדבקה מדבקות מתאם קייס עט מתקן ערכה ערכת זכוכית "
-    "מחזיק בקר משחק מקלדת מארז עמדת עמדה טעינה כיסויי מגני כבלי מטעני רצועות החלפת החלפה תיקון חלופי חלופית חילוף case cases cover glass protector cable charger adapter strap band stand holder shell "
+    "מחזיק בקר משחק מקלדת מארז עמדת עמדה טעינה כיסויי מגני כבלי מטעני רצועות החלפת החלפה תיקון חלופי חלופית חילוף בודדת בודד case cases cover glass protector cable charger adapter strap band stand holder shell "
     "backcover sleeve folio lens skin kit pencil keyboard magsafe wallet mount dock hub film bumper controller").split())
 _NOT_AN_ACCESSORY_AFTER = frozenset("ללא כולל עם בלי with without including incl".split())    # "כולל מטען" is not a charger
 _FOR = frozenset(("for", "ל", "עבור", "תואם", "compatible"))                               # "for iPhone", "ל-iPhone"
@@ -167,6 +167,8 @@ def _join_taxonomy() -> None:
         _LINE_WORDS[name] = _LINE_WORDS.get(name, _ACCESSORY_WORDS) | taxo.accessory_words(key)
         if line["needs_brand"]:
             _LINE_BRAND[name] = line["brand_names"]
+        if line["type"]:
+            _LINE_TYPE.setdefault(name, line["type"])
         # spellings of the line that sound the same are one word: "גלקסי", "גאלקסי", "galaxy"
         by_sound: dict[str, list[str]] = {}
         for f in forms:
@@ -184,10 +186,29 @@ def _join_taxonomy() -> None:
     _FILLERS = _FILLERS | (taxo.IGNORED_WORDS - set(_ALIASES) - set(_LINE_OF) - set(_UNIT_ALIASES))
 
 
+_LINE_TYPE: dict[str, str] = {}                         # line -> its product type in the taxonomy
+# Types whose own titles say what they are (a game for the console does not): for these, a line query leads with titles
+# that name the type, or carry a model word and a storage size. The words are the taxonomy's own names of the type.
+_TYPES_NAMED_IN_TITLE = frozenset(("console",))
+_MODEL_WORDS = frozenset("series slim oled lite portal pro digital".split())
 _LINE_WORDS: dict[str, frozenset] = {}                  # line -> the words that mark an accessory of it
 _LINE_BRAND: dict[str, tuple] = {}                      # line whose name is an ordinary word -> its brand's names
 _join_taxonomy()
+_TYPE_WORDS: dict[str, frozenset] = {                   # type -> the single words of its names ("קונסולה", "console")
+    # only the head word of a name: "קונסולת" of "קונסולת משחקים", never "משחקים" or "gaming", which a game's title may say
+    kind: frozenset(name.split(" ")[0] for name, k in taxo.NAME_TO_TYPE.items() if k == kind
+                    and name.split(" ")[0].startswith(("קונסול", "console")))
+    for kind in _TYPES_NAMED_IN_TITLE}
 _LINE_STARTS = frozenset(form.split(" ")[0] for form in _LINE_OF)
+
+
+def _names_its_type(words: list[str], kind: str) -> bool:
+    """A title that says what it is: "קונסולת … " or "console", or a model word with a storage size ("Series S 512GB SSD",
+    "PlayStation 5 Slim 1TB"). A game or an accessory for the same console does neither."""
+    if not _TYPE_WORDS[kind].isdisjoint(words):
+        return True
+    return not _MODEL_WORDS.isdisjoint(words) and any(
+        i and w in ("gb", "tb") and words[i - 1].isdigit() and (w == "tb" or int(words[i - 1]) >= 100) for i, w in enumerate(words))
 
 
 def _lines_in(words: list[str], strict: bool = False, every: bool = False) -> list[tuple[int, str]]:
@@ -473,22 +494,41 @@ def _line_key(words: list[str], brand: str) -> str | None:
 
 # Not a new product: a different offer from the same model sold new. One word, or two words in a row.
 _CONDITION_WORDS = {"מחודש": "refurbished", "מחודשת": "refurbished", "מחודשים": "refurbished", "מוחדש": "refurbished",
-                    "מוחדשת": "refurbished", "refurbished": "refurbished", "renewed": "refurbished", "מציאון": "refurbished",
-                    "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus"}
+                    "מוחדשת": "refurbished", "refurbished": "refurbished", "renewed": "refurbished",
+                    "מתוקן": "refurbished",            # Ivory's "מציאון … מתוקן": repaired and sold again
+                    "מציאון": "surplus",               # Ivory's deals label (463 of its 479 also say "מוחדש", which wins)
+                    "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus",
+                    "מהחזרה": "open_box", "מוחזר": "open_box"}
 _CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used", ("יד", "2"): "used", ("כמו", "חדש"): "used",
                     ("אריזה", "פתוחה"): "open_box", ("ללא", "אריזה"): "open_box", ("open", "box"): "open_box",
-                    ("second", "hand"): "used", ("pre", "owned"): "used"}
+                    ("אריזה", "פגומה"): "open_box", ("אריזה", "שנפתחה"): "open_box", ("אריזה", "נפתחה"): "open_box",
+                    ("קרטון", "פגום"): "open_box", ("קרטון", "פתוח"): "open_box", ("מארז", "פגום"): "open_box",
+                    ("קופסה", "פגומה"): "open_box", ("ללא", "קופסה"): "open_box", ("מוצר", "שנפתח"): "open_box",
+                    ("damaged", "packaging"): "open_box", ("damaged", "package"): "open_box", ("damaged", "box"): "open_box",
+                    ("open", "packaging"): "open_box", ("החזרת", "לקוח"): "open_box", ("החזרת", "לקוחות"): "open_box",
+                    ("ללא", "אחריות"): "no_warranty", ("second", "hand"): "used", ("pre", "owned"): "used"}
+# "טסטר" / "tester" is a perfume without its packaging only when the title is a perfume's; a voltage tester is a tool
+_TESTER_WORDS = frozenset(("טסטר", "tester"))
+_PERFUME_WORDS = frozenset("edp edt edc parfum perfume ml מל בושם בשמים eau".split())
+# When a title says several things, the first of these wins
+_CONDITION_ORDER = ("refurbished", "used", "display", "tester", "open_box", "compatible", "no_warranty", "surplus")
+CONDITION_LABELS = {"refurbished": "מחודש", "used": "משומש", "display": "מוצר תצוגה", "tester": "טסטר, ללא אריזה",
+                    "open_box": "אריזה פתוחה או פגומה", "compatible": "תואם, לא מקורי",
+                    "no_warranty": "ללא אחריות יבואן", "surplus": "מציאון / עודפים"}
 # "תצוגה" is a display unit — except where it is what the product is: "מקרר תצוגה", "מסך תצוגה"
 _DISPLAY_IS_PRODUCT_AFTER = frozenset("מקרר מקררי מקפיא ארון ארונית ויטרינת מסך מסכי לוח יחידת מדף מעמד כרטיס חלון מצב שולחן דוכן".split())
 
 
-_CONDITION_STARTS = frozenset(_CONDITION_WORDS) | {first for first, _ in _CONDITION_PAIRS} | {"תצוגה", "תואם", "תואמת", "compatible", "חלופי", "חלופית"}
+_CONDITION_STARTS = (frozenset(_CONDITION_WORDS) | {first for first, _ in _CONDITION_PAIRS} | _TESTER_WORDS
+                     | {"תצוגה", "תואם", "תואמת", "compatible", "חלופי", "חלופית"})
 
 
 _COMPATIBLE = ("תואם", "תואמת", "compatible", "חלופי", "חלופית")
 _ORIGINAL = frozenset(("מקורי", "מקורית", "original", "genuine", "oem"))
 # the condition words as they appear in a store's link, percent-encoded or plain: a cheap test before decoding it
-_URL_MARKS = tuple({quote(w).lower() for w in (*_CONDITION_WORDS, "תצוגה", *_COMPATIBLE)} | {"refurb", "renewed", "open-box", "compatible"})
+_URL_MARKS = tuple({quote(w).lower() for w in (*_CONDITION_WORDS, "תצוגה", *_COMPATIBLE, *_TESTER_WORDS,
+                                                   *(w for pair in _CONDITION_PAIRS for w in pair if len(w) > 2))}
+                   | {"refurb", "renewed", "open-box", "compatible", "damaged"})
 
 
 def _condition_of(words: list[str], url: str | None, specs: str | None) -> str | None:
@@ -529,17 +569,24 @@ def _row_condition(row: dict) -> str | None:
 
 
 def _condition(words: list[str]) -> str | None:
-    """"refurbished" / "display" / "used" / "open_box" / "surplus" when the title says the item is not new; None for new."""
+    """"refurbished" / "used" / "display" / "tester" / "open_box" / "compatible" / "no_warranty" / "surplus" when the
+    title says the item is not new; None for new. When it says several things the order of _CONDITION_ORDER decides."""
+    found: set[str] = set()
     for i, w in enumerate(words):
-        found = _CONDITION_WORDS.get(w)
-        if found:
-            return found
-        if w == "תצוגה" and not (i and words[i - 1] in _DISPLAY_IS_PRODUCT_AFTER):
-            return "display"
-        if i + 1 < len(words) and (w, words[i + 1]) in _CONDITION_PAIRS:
-            return _CONDITION_PAIRS[(w, words[i + 1])]
-        if w in _COMPATIBLE and not _CONSUMABLES.isdisjoint(words) and _ORIGINAL.isdisjoint(words):
-            return "compatible"                          # a compatible toner is not the manufacturer's toner
+        state = _CONDITION_WORDS.get(w)
+        if state:
+            found.add(state)
+        elif w == "תצוגה" and not (i and words[i - 1] in _DISPLAY_IS_PRODUCT_AFTER):
+            found.add("display")
+        elif i + 1 < len(words) and (w, words[i + 1]) in _CONDITION_PAIRS:
+            found.add(_CONDITION_PAIRS[(w, words[i + 1])])
+        elif w in _COMPATIBLE and not _CONSUMABLES.isdisjoint(words) and _ORIGINAL.isdisjoint(words):
+            found.add("compatible")                      # a compatible toner is not the manufacturer's toner
+        elif w in _TESTER_WORDS and not _PERFUME_WORDS.isdisjoint(words):
+            found.add("tester")
+    for state in _CONDITION_ORDER:
+        if state in found:
+            return state
     return None
 
 
@@ -771,6 +818,15 @@ class _Builder:
             for part in category.split(" > "):                           # a part number kept only there: "MFHP4ZM/A"
                 if 6 <= len(part) <= 24 and " " not in part and part.isascii() and any(c.isdigit() for c in part)                         and any(c.isalpha() for c in part):
                     facts.update(w for w in _words(part) if w not in seen)
+        if "playstation" in seen or "פלייסטיישן" in seen:                 # "PlayStation 5" is also "PS5", and the other way round
+            for i, w in enumerate(words[:-1]):
+                if w in ("playstation", "פלייסטיישן") and words[i + 1] in ("4", "5"):
+                    facts.add("ps" + words[i + 1])
+        if _TYPE_WORDS and named:
+            for _, line in _lines_in(words, every=True):
+                kind = _LINE_TYPE.get(line)
+                if kind in _TYPE_WORDS and _names_its_type(words, kind):
+                    facts.add(_FACET + "e:" + kind)
         for w in facts:
             _add(words_p, w, n)
         numbers, units = _read_sizes(words, specs or "")
@@ -1348,6 +1404,15 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
         main = [r for r in found if r not in accessory]
         rest: list[int] = []
         last = [r for r in found if r in accessory]
+        kind = _LINE_TYPE.get(line)
+        if kind in _TYPES_NAMED_IN_TITLE:
+            span = ix.words.span(_FACET + "e:" + kind)
+            named_rows = (_rows_of([span]) & set(main)) if span else set()
+            if named_rows:                               # the console itself first; games and the rest after it
+                rest = [r for r in main if r not in named_rows]
+                main = [r for r in main if r in named_rows]
+            else:
+                hits.missing = taxo.TYPES.get(kind, {}).get("name_he") or None
     else:
         mains = _main_words(ix, head)
         first = ix.first
@@ -1386,6 +1451,7 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
 
 class _Hits(list):
     """Matching rows in the order they are shown: the product itself, then other products, then accessories for it."""
+    missing: str | None = None                           # the product type the query names, when none of it is in stock
     main: set = frozenset()
     last: set = frozenset()
     special: set = frozenset()
@@ -1656,6 +1722,15 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
 
 
 def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
+    out = _present_rows(ix, hits, mains, limit, group_models, asked)
+    missing = getattr(hits, "missing", None)
+    if missing:                                          # "ps5": games and accessories are shown, but the console is not here
+        for d in out:
+            d["product_missing"] = missing
+    return out
+
+
+def _present_rows(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
     if group_models:
         return _group_by_model(ix, hits, mains, limit, asked)
     chosen = hits[:max(limit, 1)]                        # (store, sku) is the primary key: no row comes twice
@@ -1986,7 +2061,8 @@ def _offer(row: dict) -> dict:
     total = price + (fee or 0)
     return {
         "row": row, "store": store, "store_name": row["store_name"], "title": row["title"],
-        "condition": _row_condition(row), "import_type": _import_type(row), "price": price,
+        "condition": _row_condition(row), "condition_label": CONDITION_LABELS.get(_row_condition(row) or ""),
+        "import_type": _import_type(row), "price": price,
         "price_text": _price_text(price), "url": affiliates.tag(store, row["url"]),
         "shipping_fee": fee, "shipping_text": text, "total": total, "total_text": _price_text(total),
         "instalments": shipping.instalments(store), "pickup": shipping.pickup(store),
@@ -2001,6 +2077,7 @@ def _to_dict(row: dict) -> dict:
     d["price_text"] = _price_text(row["price"])
     d["updated_at"] = row["updated_at"]
     d["condition"] = _row_condition(row)
+    d["condition_label"] = CONDITION_LABELS.get(d["condition"] or "")        # Hebrew words for the card; None for new
     d["import_type"] = _import_type(row)                 # "parallel" / "official" / None    # None = new; "refurbished", "display", "used", "open_box", "surplus"
     return d
 

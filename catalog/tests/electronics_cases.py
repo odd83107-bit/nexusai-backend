@@ -126,6 +126,11 @@ CASES: list[tuple[str, dict]] = [
     ("M110w", {"top": 0, "grouped_min": 5}),                                          # model name and part number join
     ("WH-1000XM6", {"top": 0, "uniform_colour": True, "sane_groups": True}),
     ("Pixel 9 Pro", {"top": 0, "has_field": "import_type"}),
+    # ── a console leads the games made for it; a single earbud is a part ──
+    ("nintendo switch", {"top": 3, "any": ["קונסול", "console"], "min": 5}),
+    ("ps5", {"top": 2, "any": ["קונסול", "ps5 slim", "playstation 5", "pro"], "none": ["משחק"], "min": 5}),
+    ("xbox series x", {"top": 2, "any": ["series"], "none": ["משחק", "קוד", "gift", "game pass"], "min": 3}),
+    ("AirPods Pro 3", {"top": 3, "any": ["airpods", "איירפודס"], "none": ["בודדת", "ימין", "שמאל"], "min": 3}),
     ("מזגן עילי 240NG", {"top": 0, "sane_groups": True, "one_family": ["solo", "apollo", "supreme", "alpha", "joy"]}),
     # ── the ordinary kind leads a bare type, with or without a cheapest-word ──
     ("המקרר הכי זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
@@ -162,6 +167,86 @@ def insane(results: list[dict]) -> list[str]:
     return wrong
 
 
+# Titles as stores really write them (2026-12-10, from the published file), and the condition each must be read as.
+# These need no database: a store that is not in the catalogue yet (Konimbo's xistore) is covered by its wordings.
+CONDITION_TITLES: list[tuple[str, str | None]] = [
+    ("שעון חכם Amazfit דגם CHEETAH ROUND GREY בצבע אפור אריזה פגומה", "open_box"),
+    ("קומקום חשמלי בראון (אריזה פגומה מחיר מיוחד) | Braun WK-1100", "open_box"),
+    ("מחשב נייד אריזה פתוחה HP Dragonfly G4 i7/32GB/1TB SSD", "open_box"),
+    ("טלפון סלולרי Samsung Galaxy S25 מהחזרה", "open_box"),
+    ("מכשיר החזרת לקוח Apple iPhone 15 128GB", "open_box"),
+    ("טאבלט ילדים Blackview Tab 50 Kids ללא קופסה", "open_box"),
+    ("מוצר שנפתח LG OLED65C4", "open_box"),
+    ("Dior Homme Edt 100 ml Tester (Damaged/Open Packaging) טסטר", "tester"),
+    ("Hugo Boss The Scent EDT Tester 100 ML טסטר", "tester"),
+    ("ספק כוח 12 וולט 5 אמפר ללא אחריות", "no_warranty"),
+    ("מציאון - אוזניות בלוטוס אלחוטיות סנהייזר", "surplus"),
+    ("כיריים קרמיות דומינו SOL יבואן רשמי – דגם FQ3VT146 עודפים", "surplus"),
+    ("מציאון - מקלדת גיימינג חוטית Logitech G213 RGB Prodigy - מוחדש", "refurbished"),
+    ("מציאון - מחשב נייד 16 אינץ ASUS Vivobook 16 - מתוקן", "refurbished"),
+    ("טלפון סלולרי Apple iPhone 14 Pro Max 128GB מתצוגה", "display"),
+    ("טלוויזיה 77 חכמה LG OLED דגם OLED77C56LA מתצוגה עם פגם", "display"),
+    ("טלפון סלולרי Samsung Galaxy A54 256GB משומש", "used"),
+    # not a condition: what the word means in these titles is something else
+    ("טסטר דו קוטבי T150 FLUKE", None), ("מברג טסטר 190 מ״מ", None), ("נס קפה טסטר צ'ויס מכסה אדום", None),
+    ("הרחבת אחריות Acer מחשבי aspire איסוף והחזרה", None), ("בריסטול ממוחזר אקולוגי פרילייף", None),
+    ("סרום לשיער יבש ופגום", None), ("מקרר תצוגה 156 ליטר בעיצוב רטרו", None), ("כיסוי ספר נפתח למעמד iPad", None),
+    ("Samsung Galaxy S25 Ultra 256GB חדש באריזה", None), ("מזגן Tadiran Alpha Pro Inverter 240NG", None),
+]
+
+
+def check_condition_titles() -> list[str]:
+    from .. import index
+    wrong = []
+    for title, want in CONDITION_TITLES:
+        got = index._condition_of(index._words(title), None, None)
+        if got != want:
+            wrong.append(f"{title[:60]!r}: read as {got}, expected {want}")
+        if want and not index.CONDITION_LABELS.get(want):
+            wrong.append(f"no Hebrew label for {want}")
+    url = "https://shop.test/product/%d7%9e%d7%97%d7%a9%d7%91-dell-%d7%90%d7%a8%d7%99%d7%96%d7%94-%d7%a4%d7%92%d7%95%d7%9e%d7%94/"
+    if index._condition_of(index._words("מחשב נייד Dell"), url, None) != "open_box":
+        wrong.append("a damaged package named only in the product link is not read")
+    return wrong
+
+
+def check_console_rule() -> list[str]:
+    """On a small database of its own: a console leads games and controllers made for it; with no console in stock the
+    answer still lists them, but every result says which product type is missing."""
+    import shutil
+    import sqlite3
+    import tempfile
+    from .. import index
+    work = tempfile.mkdtemp(prefix="console-rule-")
+    wrong = []
+    rows = [("shopA", "1", "PS5 Ghost of Yotei", 199.0), ("shopA", "2", "PS5 GTA V", 73.0), ("shopB", "3", "Payday 3 – PS5 משחק", 80.0),
+            ("shopB", "4", "בקר אלחוטי DualSense ל-PS5 שחור", 299.0), ("shopC", "5", "אוזניות גיימינג Sony INZONE H9 ל PS5 ולמחשב", 1499.0),
+            ("shopC", "6", "הגה מרוצים Thrustmaster T248 PS4/PS5", 1279.0)]
+    console = ("shopD", "7", "קונסולת Sony PlayStation 5 Slim 1TB דיסק", 2390.0)
+    keep, keep_path = index.DB_PATH, index.DB_PATH
+    try:
+        for with_console in (True, False):
+            path = os.path.join(work, f"c{int(with_console)}.db")
+            con = sqlite3.connect(path)
+            con.execute(index._SCHEMA)
+            for store, sku, title, price in rows + ([console] if with_console else []):
+                con.execute("INSERT INTO products (store, store_name, sku, title, price, url, vertical, in_stock, updated_at) "
+                            "VALUES (?,?,?,?,?,?, 'electronics', 1, 0)", (store, store, sku, title, price, "https://x.test/" + sku))
+            con.commit()
+            con.close()
+            index.DB_PATH = path
+            index.load()
+            found = index.search("ps5", 12, vertical="electronics", group_models=True)
+            if with_console and (not found or "קונסולת" not in found[0]["title"] or found[0].get("product_missing")):
+                wrong.append(f"console in stock: leads with {found[0]['title'] if found else None}")
+            if not with_console and not (found and all(h.get("product_missing") == "קונסולת משחקים" for h in found)):
+                wrong.append("no console in stock: results do not say the console is missing")
+    finally:
+        index.DB_PATH = keep_path
+        shutil.rmtree(work, ignore_errors=True)
+    return wrong
+
+
 def main(argv: list[str]) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -174,6 +259,14 @@ def main(argv: list[str]) -> int:
     index.DB_PATH = os.environ["CATALOG_DB"]
     index.load()
     failed = 0
+    for line in check_console_rule():
+        failed += 1
+        print("FAIL  console rule: " + line)
+    index.DB_PATH = os.environ["CATALOG_DB"]
+    index.load()
+    for line in check_condition_titles():
+        failed += 1
+        print("FAIL  condition: " + line)
     for query, want in CASES:
         results = index.search(query, 12, vertical="electronics", group_models=True)
         wrong = []
@@ -233,7 +326,7 @@ def main(argv: list[str]) -> int:
             print(f"FAIL  {query}")
             for w in wrong[:5]:
                 print("        " + w)
-    print(f"{len(CASES)} cases: {len(CASES) - failed} as expected, {failed} not")
+    print(f"{len(CASES)} search cases and {len(CONDITION_TITLES) + 1} condition titles: {failed} not as expected")
     return 1 if failed else 0
 
 
