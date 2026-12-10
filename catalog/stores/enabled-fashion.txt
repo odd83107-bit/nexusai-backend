@@ -1,1 +1,21 @@
 # Keys enabled by the fashion integrator. Same format as enabled.txt; the loader reads every enabled*.txt.
+
+# --- Shopify (UCP) stores of other verticals, price confirmed against <product url>.js and the product page (10.12.2026) ---
+# pharma, batch 1
+dealcosmetics
+vitaminzol
+mist
+pharm2u
+koreanbeauty
+narsil
+dealhair
+loccitane
+amalurra
+puresup
+ahavail
+feet
+kamedis
+laline
+premierdeadsea
+lavido
+thebeauty
