@@ -102,6 +102,13 @@ $1 {
 		uri strip_prefix /data
 		reverse_proxy 127.0.0.1:8200
 	}
+	# A summary without anything sensitive (round time, new-store queue, each store's last result): no key.
+	handle /data/public/* {
+		header Access-Control-Allow-Origin *
+		header Cache-Control no-store
+		uri strip_prefix /data
+		reverse_proxy 127.0.0.1:8200
+	}
 	handle /data/* {
 		basic_auth {
 			admin $ADMIN_HASH

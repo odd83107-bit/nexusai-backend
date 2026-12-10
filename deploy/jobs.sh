@@ -271,17 +271,27 @@ grocery() {
   [ -s "$GROCERY_DIR/grocery.db" ] && cp "$GROCERY_DIR/grocery.db" "$GROCERY_DIR/grocery.new.db"
   : > "$GROCERY_DIR/ingest.out"
   log "grocery load started: $chains"
+  local try loaded
   for chain in $chains; do
-    t0=$(date +%s)
-    docker rm -f nexus-grocery-ingest >/dev/null 2>&1   # a chain that hangs is stopped after 4 hours
-    if timeout 14400 docker run --rm --name nexus-grocery-ingest --network host --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 \
-         -e PYTHONIOENCODING=utf-8 -v "$GROCERY_DIR":/data "$image" \
-         python grocery/ingest.py --chain "$chain" --branches 100000 --db /data/grocery.new.db >> "$GROCERY_DIR/ingest.out" 2>&1; then
+    t0=$(date +%s); loaded=""
+    # One file that cannot be fetched ends the chain's run (the portals' download links expire). The run is
+    # started again, up to 8 times: the file list is read afresh and files already loaded are skipped.
+    for try in 1 2 3 4 5 6 7 8; do
+      docker rm -f nexus-grocery-ingest >/dev/null 2>&1   # a chain that hangs is stopped after 4 hours
+      if timeout 14400 docker run --rm --name nexus-grocery-ingest --network host --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 \
+           -e PYTHONIOENCODING=utf-8 -e PYTHONUNBUFFERED=1 -v "$GROCERY_DIR":/data "$image" \
+           python grocery/ingest.py --chain "$chain" --branches 100000 --db /data/grocery.new.db >> "$GROCERY_DIR/ingest.out" 2>&1; then
+        loaded=1; break
+      fi
+      log "grocery $chain: attempt $try stopped after $(( $(date +%s) - t0 ))s: $(tail -1 "$GROCERY_DIR/ingest.out" | cut -c1-110)"
+      sleep 20
+    done
+    if [ -n "$loaded" ]; then
       ok=$(( ok + 1 ))
-      log "grocery $chain: $(( $(date +%s) - t0 ))s $(grep -a "^\[$chain\] {" "$GROCERY_DIR/ingest.out" | tail -1 | cut -c1-200)"
+      log "grocery $chain: $(( $(date +%s) - t0 ))s in $try attempt(s) $(grep -a "^\[$chain\] {" "$GROCERY_DIR/ingest.out" | tail -1 | cut -c1-200)"
     else
       failed="$failed $chain"
-      log "grocery $chain FAILED after $(( $(date +%s) - t0 ))s: $(tail -2 "$GROCERY_DIR/ingest.out" | tr '\n' ' ' | cut -c1-240)"
+      log "grocery $chain FAILED after $(( $(date +%s) - t0 ))s and 8 attempts"
     fi
   done
   if [ "$ok" -eq 0 ]; then log "grocery: no chain loaded, database left as it was"; rm -f "$GROCERY_DIR/grocery.new.db"*; return 1; fi
@@ -306,6 +316,72 @@ sys.exit(0 if a[1] > 0 and a[2] > 0 and a[0] >= b[0] * 0.7 and a[1] >= b[1] * 0.
   rm -f "$GROCERY_DIR"/grocery.new.db-* "$GROCERY_DIR/grocery.refused.db"
   echo "$(date -u +%FT%TZ) branches/prices/products: $after; $(( ($(date +%s) - started) / 60 )) minutes; $(du -m "$GROCERY_DIR/grocery.db" | cut -f1) MB; chains ok $ok, failed:${failed:- none}" > "$STATE/grocery.done"
   log "grocery load done: $(cat "$STATE/grocery.done")"
+}
+
+# A small page anyone may read (no key): https://<server>/data/public/summary.json. Round time, the new-store
+# queue, and for every store its last result as a class only (saved N / blocked / error name), never page text.
+public_summary() {
+  mkdir -p "$PUB/public"
+  python3 - "$PUB/status/rounds.log" "$STATE/pending.json" "$IL_LOG" "$WORK/fresh.out" "$STATE/fresh_running" \
+            "$STATE/crawl.parallel" "$STATE/crawl.konimbo" "$STATE/grocery.done" "$FRESH_PARALLEL" "$FRESH_KONIMBO" \
+            > "$PUB/public/summary.json.tmp" 2>/dev/null <<'PY' && mv "$PUB/public/summary.json.tmp" "$PUB/public/summary.json"
+import json, re, sys, time
+rounds, pend_path, il_log, fresh_out, running_path, par, kon, groc, fpar, fkon = sys.argv[1:11]
+def text(p, tail=0):
+    try:
+        t = open(p, encoding="utf-8", errors="replace").read()
+        return t[-tail:] if tail else t
+    except OSError:
+        return ""
+def load(p):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return {}
+fmt = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)) if t else None
+def classify(msg):
+    m = re.match(r"saved (\d+) in (\d+)s", msg)
+    if m:
+        return {"ok": True, "products": int(m.group(1)), "seconds": int(m.group(2))}
+    if msg.startswith("skipped"):
+        return None
+    err = re.search(r"stored, ([A-Za-z_.]+)", msg)
+    code = re.search(r"HTTP (\d{3})", msg)
+    kind = "blocked" if ("Blocked" in msg or "bot gate" in msg or "Just a moment" in msg or (code and code.group(1) in ("403", "429"))) \
+        else (err.group(1) if err else ("found nothing" if "0 found" in msg else "partial" if "partial" in msg else "not saved"))
+    return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None}
+stores = {}
+for source, body in (("round", text(il_log, 600000)), ("new-store lane", text(fresh_out))):
+    for key, msg in re.findall(r"^\[crawl\] ([a-z0-9_\-]+): (.*)$", body, re.M):
+        c = classify(msg)
+        if c:
+            c["from"] = source
+            stores[key] = c
+pending = load(pend_path)
+untried = {k: v for k, v in pending.items() if not v.get("last_try")}
+per = {}
+for v in untried.values():
+    per[v.get("vertical") or "?"] = per.get(v.get("vertical") or "?", 0) + 1
+oldest = min(untried, key=lambda k: untried[k].get("since") or 0) if untried else None
+last_round = [l for l in text(rounds).splitlines() if " round " in l][-3:]
+out = {
+    "written": fmt(time.time()),
+    "regular_round": {"last": [l.split(" | search")[0][:200] for l in last_round],
+                      "next_parallel": text(par).strip(), "next_konimbo": text(kon).strip()},
+    "new_store_lane": {
+        "at_once": int(fpar), "konimbo_at_once": int(fkon),
+        "being_crawled_now": text(running_path).split(),
+        "not_yet_crawled": len(untried), "by_vertical": per,
+        "waiting_longest": {"store": oldest, "since": fmt(untried[oldest].get("since")),
+                            "hours": round((time.time() - (untried[oldest].get("since") or time.time())) / 3600, 1)} if oldest else None,
+        "waiting": {k: {"vertical": v.get("vertical"), "since": fmt(v.get("since"))} for k, v in sorted(untried.items())},
+        "tried_and_gave_nothing": sorted(k for k, v in pending.items() if v.get("last_try")),
+    },
+    "grocery_last_load": text(groc).strip() or None,
+    "stores": dict(sorted(stores.items())),
+}
+print(json.dumps(out, ensure_ascii=False, indent=1))
+PY
 }
 
 # One line a minute: time, memory used / available (MB), load, crawls running, backend search ms, products.
@@ -418,6 +494,7 @@ status() {
     echo; echo "== deploy log"; grep -E '^20[0-9-]+T' /var/log/nexus-deploy.log 2>/dev/null | tail -15
     echo; echo "== crawl log (start and end lines)"; grep -aiE 'start|finish|done|total|elapsed|crawl took' /home/ec2-user/il_crawl.log 2>/dev/null | tail -12
     echo; echo "== stores not saved in the last crawl rounds"; grep -a 'KEPT OLD\|partial' /home/ec2-user/il_crawl.log 2>/dev/null | tail -25 | cut -c1-200
+    public_summary
     echo; echo "== newest row per store, oldest first (served catalogue)"
     python3 - "$WORK/catalog.db" <<'PY' 2>&1 | head -12
 import sqlite3, sys, time
