@@ -438,6 +438,19 @@ sample() {
   tune
   close_scraper_port
   round_step
+  fresh_cap
+}
+
+# A run of the new-store lane is stopped after 75 minutes: what finished is merged, and the queue is read again,
+# so stores registered meanwhile (a whole new vertical, say) never wait hours behind a few slow shops. A store
+# that was cut off is crawled by the regular round, which has the long time limit.
+fresh_cap() {
+  local pid age
+  pid=$(pgrep -f 'CATALOG_DB=/data/fresh.db' | head -1)
+  [ -n "$pid" ] || return 0
+  age=$(ps -o etimes= -p "$pid" 2>/dev/null | tr -d ' ')
+  [ "${age:-0}" -gt 4500 ] || return 0
+  kill -TERM "$pid" 2>/dev/null && log "new-store run stopped after $(( age / 60 )) minutes; the queue is read again"
 }
 
 # A one-time step in the regular round's parallelism, decided by hand after a measured round. When ROUND_STEP
@@ -771,7 +784,7 @@ PY
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
   docker run --rm --network host --cpu-shares 128 --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=180 \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=60 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &

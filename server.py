@@ -788,6 +788,7 @@ async def catalog_stats() -> dict:
     stats = dict(catalog_index.stats())
     state = catalog_refresh.STATE
     stats["refresh"] = {k: state.get(k) for k in ("status", "last_check", "last_update", "source", "load_error")}
+    stats["rate_limit"] = dict(guard.STATS)
     stats["healthy"] = stats.get("products", 0) > 0 and not str(state.get("status", "")).startswith(("error", "rejected", "download failed"))
     return stats
 

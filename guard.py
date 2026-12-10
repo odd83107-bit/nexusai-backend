@@ -38,6 +38,9 @@ SEARCH_PREFIXES = ("/amazon/search", "/amazon/details", "/amazon/open", "/catalo
                    "/food/search", "/image/")
 _WINDOW = 60.0
 _counts: dict[tuple[str, str], list[float]] = {}
+# What the limit has refused since this process started (shown in /catalog/stats, no addresses).
+STATS = {"per_minute": RATE_LIMIT_PER_MIN, "refused": 0, "refused_search": 0, "last_refused": None, "addresses_refused": 0}
+_refused_addresses: set[str] = set()
 
 
 def origin_allowed(origin: str | None) -> bool:
@@ -94,6 +97,12 @@ async def protect(request, call_next):
     if RATE_LIMIT_PER_MIN > 0:
         wait = _over_limit(_address(request), path)
         if wait:
+            STATS["refused"] += 1
+            STATS["refused_search"] += 1 if path.startswith(SEARCH_PREFIXES) else 0
+            STATS["last_refused"] = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+            if len(_refused_addresses) < 1000:
+                _refused_addresses.add(_address(request))
+            STATS["addresses_refused"] = len(_refused_addresses)
             headers = {"Retry-After": str(wait)}
             if origin_allowed(request.headers.get("origin")):
                 headers["Access-Control-Allow-Origin"] = request.headers["origin"]
