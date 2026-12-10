@@ -226,7 +226,22 @@ class LiveSearch(unittest.TestCase):
         b = out["results"][1]
         self.assertEqual((b["fee_text"], b["delivery_fee"], b["delivery_fee_max"], b["total"], b["total_from"]),
                          ("משלוח 12–18 ₪", 12.0, 18.0, 80.0, True))
-        self.assertTrue(any("מ-" in n for n in out["notes"]))
+        self.assertEqual(b["total_max"], 86.0)
+        self.assertTrue(any("טווח" in n for n in out["notes"]))
+
+    # live check after build v42: pages that print "₪0-32 משלוח" came first with total = dish price
+    def test_range_starting_at_zero_does_not_outrank_a_firm_price(self):
+        w = World([card(1, "דודא חיפה"), card(2, "פאפא חיפה"), card(3, "קראנץ טירת הכרמל")],
+                  {"1": own_page("דודא חיפה", "חיפה", {"פיצות": [("פיצה משפחתית", 35)]}, fee="0-32", minimum="50"),
+                   "2": own_page("פאפא חיפה", "חיפה", {"פיצות": [("פיצה משפחתית", 30)]}, fee="18", minimum="75"),
+                   "3": own_page("קראנץ טירת הכרמל", "טירת הכרמל", {"פיצות": [("פיצה משפחתית", 45)]}, fee="0-32")})
+        out = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        rows = out["results"]
+        self.assertEqual([r["restaurant"] for r in rows], ["פאפא חיפה", "דודא חיפה", "קראנץ טירת הכרמל"])   # 48 firm, 35–67, 45–77
+        d = rows[1]
+        self.assertEqual((d["fee_text"], d["total"], d["total_max"], d["total_from"], d["rank_total"]), ("משלוח 0–32 ₪", 35.0, 67.0, True, 51.0))
+        self.assertEqual((rows[0]["total"], rows[0]["total_max"], rows[0]["total_from"]), (48.0, 48.0, False))
+        self.assertEqual([r["other_city"] for r in rows], [False, False, True])                               # a neighbour town is said
 
     def test_listing_fee_alone_is_a_lower_bound(self):
         w = World([card(2, "פיצה ב פתח תקווה", "₪10 משלוח")], {}, {"2": ({}, [{"name": "פיצה משפחתית", "price": 68.0, "category": "פיצות"}])})

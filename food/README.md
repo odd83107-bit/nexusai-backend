@@ -31,7 +31,8 @@ Mishloha robots.txt (same file on www.mishloha.co.il, order.plweb.online, order.
 The marketplace listing card is not reliable for the fee (it showed "משלוח חינם" for a restaurant whose own page says ₪18 and a ₪75 minimum). So:
 
 - Fee, minimum and time are read from the restaurant's own ordering page (`order.plweb.online/wl/{id}`): "₪18 משלוח", "₪12-18 משלוח", "₪70-140 מינימום", "30-55 דקות למשלוח".
-- A range is shown as a range (`fee_text` "משלוח 12–18 ₪"); the total uses the lower end and carries `total_from: true` ("מ-"). Zero is shown only when that page itself says free or prints a range that starts at 0.
+- A range is shown as a range (`fee_text` "משלוח 0–32 ₪"): `total` is the low end, `total_max` the high end, `total_from: true`, and the row is **ranked by the middle** (`rank_total`), so a range that starts at 0 never beats a firm price by looking free. Many pages print such ranges ("₪0-32 משלוח": the fee depends on distance); checked on four Haifa pages on 2026-12-10.
+- `other_city: true` marks a restaurant that sits in a neighbouring town of the searched city.
 - Listing fee only (page not read yet): a lower bound, "משלוח מ-10 ₪". Listing "free" only: fee unknown, `total` null, row sorted after every full total.
 - These pages are slow (1–4 MB), so by default (`FOOD_TERMS_MODE=later`) a search prices dishes from the fast catalogue server and the own pages are read right after it in the background, one every 2 seconds, and kept (cache; `food.db` when stored). The daily ingest reads them directly. `FOOD_TERMS_MODE=now` reads them inside the search (20–50 s).
 - A restaurant whose own city is far from the searched city is dropped even if the listing shows it (`dishes.NEIGHBOURS`).

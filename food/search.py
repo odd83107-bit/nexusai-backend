@@ -9,7 +9,7 @@ import json
 import time
 
 from . import config, db, http, live
-from .dishes import dish_match, find_city, norm, serves, size_of
+from .dishes import canon_city, dish_match, find_city, norm, serves, size_of
 from .query import parse
 from .sources import clickeat, mishloha, whitelabel
 
@@ -90,6 +90,10 @@ def _row(rest, dish, terms, q, source, checked_at, now, stored=False):
            "dish_price": price, "delivery_fee": fee, "delivery_fee_max": terms["fee_max"], "fee_text": terms["fee_text"],
            "total": price + fee if price is not None and fee is not None else None,
            "total_from": bool(fee_from and price is not None),
+           # a range is not a price: the highest total the page allows, and the middle we rank by
+           "total_max": price + terms["fee_max"] if price is not None and fee is not None and terms["fee_max"] is not None else None,
+           "rank_total": None,
+           "other_city": bool(rest.get("city") and q.get("city") and canon_city(rest["city"]) != q["city"]),
            "min_order": mn, "below_minimum": below,
            "min_note": "מינימום הזמנה %s ₪" % _money(mn) if below else None,
            "time": terms["time"], "status_now": rest.get("status"),
@@ -99,6 +103,8 @@ def _row(rest, dish, terms, q, source, checked_at, now, stored=False):
            "image": (dish.get("image") if dish else None) or rest.get("image"),
            "price_missing": price is None,
            "checked_minutes_ago": None, "updated_on": None, "freshness": None}
+    if row["total"] is not None:
+        row["rank_total"] = (row["total"] + (row["total_max"] if row["total_max"] is not None else row["total"])) / 2.0
     if stored:
         row["updated_on"] = time.strftime("%d.%m.%Y", time.localtime(checked_at)) if checked_at else None
         row["freshness"] = "עודכן ב-%s" % row["updated_on"] if checked_at else None
@@ -431,7 +437,8 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
         rows = [r for r in rows if r["dish_price"] is None or (r["total"] if r["total"] is not None else r["dish_price"]) <= q["budget"]]
         rows = [r for r in rows if r["dish_price"] is not None] or rows
     # priced totals first, then a price without a known fee, then restaurants with no price at all
-    rows.sort(key=lambda r: (0, r["total"]) if r["total"] is not None else
+    # a fee range ("0–32 ₪") is ranked by its middle, so it never beats a firm price by pretending to be free
+    rows.sort(key=lambda r: (0, r["rank_total"]) if r["total"] is not None else
               ((1, r["dish_price"]) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999)))
 
     if status == "off" and not rows:
@@ -446,7 +453,7 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
         if any(r["delivery_fee"] is None and not r["price_missing"] for r in shown):
             notes.append("במסעדות שכתוב בהן \"דמי משלוח: באתר ההזמנה\" הסכום הוא מחיר המנה בלבד; הן מופיעות אחרי המסעדות עם סכום מלא.")
         if any(r["total_from"] for r in shown):
-            notes.append("\"מ-\" ליד הסכום: דמי המשלוח הם טווח, והחישוב לפי הקצה הנמוך.")
+            notes.append("כשדמי המשלוח הם טווח (למשל 0–32 ₪, לפי המרחק), מוצג טווח הסכום, והדירוג לפי אמצע הטווח.")
         if q["street"]:
             notes.append("הרחוב (%s) לא נשלח לספק — אין דרך לבדוק לפי כתובת מבחוץ." % q["street"])
     if any(r["below_minimum"] for r in shown):
