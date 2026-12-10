@@ -60,3 +60,26 @@ carpetcoil
 kingmagic
 mandelboim
 # furniture held (WooCommerce): solnik, madafim, lagan, kadohome, splashgarden (no statement of card payment found on the pages read); bradex, rockingchair, dupen (display / surplus items not marked in the title); rcity, home26 (deposit option, home26 also made to order); turkizhouse, halomot, chairsil, saloncoil (page price not confirmed); makalde, ranco, sleepdepot (robots.txt asks 10 s between requests; no "delay" in the entry); wallart (0 rows); zometrahitim (deposit only); salesale (same catalogue as razco), diningchair (same company as barchairs)
+# books batch 2 (2026-12-10): Shopify shops, crawled, not public. Product pages answer 429 to automated requests, so 3 pages per shop were read in a regular browser: 3/3 prices match, buy button on each
+sipurpashut
+ybook
+yadvashem
+babel
+# furniture batch 5 (2026-12-10): Konimbo shops (10 s between pages), crawled, not public. 5/5 prices vs product pages, buy-now form, payment terms stated
+gardensale
+shopgarden
+insnet
+bigsleeper
+arthome
+sofa4u
+lazula
+effectiveshop
+sfree
+bbcenter
+labebe
+hamechola
+todo
+pierrecardinkids
+homebath
+# furniture held (Konimbo): ysrihut (its listed category is 'catalogue - for purchase in the shops', odd prices such as 4725.25), sleepnet (4/5 prices), kazamia, nativeran (no payment terms found on the pages read)
+# furniture held (Shopify, all 32): the Shopify reader takes the cheapest variant as the price and marks no price range, so 'from' prices by size are not left out (13-78% of the products at vastu, aminach, polyron, dreema, marmor, naturefurniture, simmons, ambatya, urbanhome, chillshop, terminal, mokahome, modu, pandazzz); waits for a fix in ucp.py
