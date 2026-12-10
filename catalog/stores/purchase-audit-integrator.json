@@ -70,5 +70,29 @@
   "evidence": "המחיר שנשמר הוא 'מחיר רגיל' (כולל מע\"מ, לכל הארץ) מדף המוצר, מאומת מול נתוני האנליטיקס; JBL Tune 520BT = ₪125 (מחיר אילת ₪106 נשמר רק כהערה).",
   "checked_by": "integrator",
   "checked_on": "2026-12-10"
+ },
+ {
+  "key": "nespresso",
+  "name": "נספרסו",
+  "url": "https://www.nespresso.com/il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר: 5 מתוך 5 מחירים זהים, 'הוספה לסל' ונתיב קופה; מכונות ואביזרים בלבד, בלי קפסולות.",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "p1000",
+  "name": "P1000",
+  "url": "https://www.p1000.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר: 5 מתוך 5 מחירים זהים, 'הוסף לסל'/'קנה עכשיו'; מחיר 'תן הצעה' אינו בשימוש - נקרא מחיר הקנייה הקבוע.",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
  }
 ]
