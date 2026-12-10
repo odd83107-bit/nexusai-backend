@@ -397,6 +397,26 @@ sample() {
   tail -6000 "$PUB/status/metrics.log" > "$PUB/status/metrics.log.tmp" && mv "$PUB/status/metrics.log.tmp" "$PUB/status/metrics.log"
   tune
   close_scraper_port
+  round_step
+}
+
+# A one-time step in the regular round's parallelism, decided by hand after a measured round. When ROUND_STEP
+# changes, the two limits are raised to its values (never lowered) and a round that is running on the old limits
+# is started again at once; stores it already saved stay saved. After that the tuner moves the limits as before.
+ROUND_STEP="2026-12-10b 16 16"
+round_step() {
+  [ "$TOTAL_MB" -ge 7000 ] || return 0
+  [ "$(cat "$STATE/round.step" 2>/dev/null)" = "$ROUND_STEP" ] && return 0
+  local id p k cur
+  read -r id p k <<< "$ROUND_STEP"
+  cur=$(cat "$STATE/crawl.parallel" 2>/dev/null); [ "${cur:-0}" -lt "$p" ] && echo "$p" > "$STATE/crawl.parallel"
+  cur=$(cat "$STATE/crawl.konimbo" 2>/dev/null);  [ "${cur:-0}" -lt "$k" ] && echo "$k" > "$STATE/crawl.konimbo"
+  echo "$ROUND_STEP" > "$STATE/round.step"
+  if [ "$(systemctl is-active ilcrawl.service 2>/dev/null)" = activating ]; then
+    echo "[round] stopped $(date -u +%FT%TZ): starting again with parallel=$(cat "$STATE/crawl.parallel") konimbo=$(cat "$STATE/crawl.konimbo")" >> "$IL_LOG"
+    systemctl restart --no-block ilcrawl.service
+  fi
+  log "regular round limits raised to parallel=$(cat "$STATE/crawl.parallel") konimbo=$(cat "$STATE/crawl.konimbo")"
 }
 
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
@@ -424,17 +444,16 @@ ms = sorted(int(r[6]) for r in rows if int(r[6]) >= 0)
 p90 = ms[int(len(ms) * 0.9)] if ms else -1
 fails = sum(1 for r in rows if int(r[6]) < 0)
 low = min((int(r[7]) for r in rows if int(r[7]) >= 0), default=-1)
-ladder = [6, 10, 16, 24, 32]
+ladder = [6, 10, 16, 20, 24, 32]
 i = max([k for k, v in enumerate(ladder) if v <= p] or [0])
-kl = [8, 12, 20]
+kl = [8, 12, 16, 20, 24]
 j = max([n for n, v in enumerate(kl) if v <= k] or [0])
-if avail >= 0 and (avail < 200 or p90 > 1500 or fails > 2):
+# The machine has two cores: a load that stays near 4 is the ceiling, above 6 the site starts to feel it.
+if avail >= 0 and (avail < 200 or p90 > 1500 or fails > 2 or load > 6):
     nxt, nk = ladder[max(i - 1, 0)], kl[max(j - 1, 0)]
-elif avail >= 350 and 0 <= p90 <= 1000 and fails == 0:
-    # one knob at a time: Konimbo shops first (they mostly wait), then the general stores
-    nxt, nk = p, kl[min(j + 1, len(kl) - 1)]
-    if nk == k:
-        nxt = ladder[min(i + 1, len(ladder) - 1)]
+elif avail >= 350 and 0 <= p90 <= 1000 and fails == 0 and load < 4:
+    # both lanes go up one step while memory, search speed and load all have room
+    nxt, nk = ladder[min(i + 1, len(ladder) - 1)], kl[min(j + 1, len(kl) - 1)]
 else:
     nxt, nk = p, k
 try:
@@ -442,10 +461,11 @@ try:
 except Exception:
     t = {}
 longest = sorted(t.items(), key=lambda x: -x[1])[:8]
+work = "%d stores, %.1f store-hours of crawling" % (len(t), sum(t.values()) / 3600)
 print(nxt)
 print(nk)
-print("round parallel=%d konimbo=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | longest: %s | next parallel=%d konimbo=%d" % (
-    p, k, dur / 3600, len(rows), avail, used, load, p90, fails, low, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
+print("round parallel=%d konimbo=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | %s | longest: %s | next parallel=%d konimbo=%d" % (
+    p, k, dur / 3600, len(rows), avail, used, load, p90, fails, low, work, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
 PY
 ) || return 0
   next=$(sed -n 1p <<< "$report"); nextk=$(sed -n 2p <<< "$report")
