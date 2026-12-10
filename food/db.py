@@ -51,12 +51,17 @@ def connect(path=None):
     con = sqlite3.connect(path or config.DB_PATH, timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
-    for table, col in (("restaurants", "image"), ("dishes", "image"), ("restaurants", "terms")):
+    for table, col in (("restaurants", "image"), ("dishes", "image"), ("restaurants", "terms"), ("zones", "time_text")):
         # image: the URL only, the file is never copied. terms: json of the restaurant page's own
         # delivery terms (fee_low, fee_high, free, min_order, time_text, city, address, hours)
         if col not in [r[1] for r in con.execute("PRAGMA table_info(%s)" % table)]:
             con.execute("ALTER TABLE %s ADD COLUMN %s TEXT" % (table, col))
     return con
+
+
+def _put_zones(con, rid, zones):
+    con.executemany("INSERT OR REPLACE INTO zones (restaurant_id, city, fee, min_order, time_text) VALUES (?,?,?,?,?)",
+                    [(rid, z["city"], z.get("fee"), z.get("min_order"), z.get("time_text")) for z in zones])
 
 
 def save_catalogue(con, rest, zones, dishes, replace_zones=True):
@@ -69,8 +74,7 @@ def save_catalogue(con, rest, zones, dishes, replace_zones=True):
                                 ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
     if not replace_zones:                # zones arrive one city at a time: keep the others, hash the menu alone
         h = hashlib.sha1(json.dumps(key, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
-        con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)",
-                        [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
+        _put_zones(con, rest["id"], zones)
     row = con.execute("SELECT menu_hash FROM restaurants WHERE id=?", (rest["id"],)).fetchone()
     now = time.time()
     terms = json.dumps(rest["terms"], ensure_ascii=False) if rest.get("terms") else None
@@ -85,8 +89,7 @@ def save_catalogue(con, rest, zones, dishes, replace_zones=True):
     if replace_zones:
         con.execute("DELETE FROM zones WHERE restaurant_id=?", (rest["id"],))
     con.execute("DELETE FROM dishes WHERE restaurant_id=?", (rest["id"],))
-    con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)",
-                    [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
+    _put_zones(con, rest["id"], zones)
     con.executemany("INSERT INTO dishes (restaurant_id, name, description, price, category, in_stock, image) VALUES (?,?,?,?,?,?,?)",
                     [(rest["id"], d["name"].strip(), (d.get("description") or "")[:400], float(d["price"]),
                       d.get("category") or "", 1 if d.get("in_stock", True) else 0, d.get("image"))
@@ -108,7 +111,7 @@ def stored_menu(con, restaurant_id, max_age_hours=None):
 def catalogue_for_city(con, city):
     """-> [(restaurant row, zone row or None, [dish dicts])] of stored restaurants that deliver to / sit in the city."""
     out = []
-    for r in con.execute("SELECT r.*, z.fee, z.min_order, z.city AS zone_city FROM restaurants r "
+    for r in con.execute("SELECT r.*, z.fee, z.min_order, z.time_text AS zone_time, z.city AS zone_city FROM restaurants r "
                          "LEFT JOIN zones z ON z.restaurant_id=r.id AND z.city=? WHERE z.city IS NOT NULL OR r.city=?",
                          (city, city)).fetchall():
         dishes = [dict(d) for d in con.execute("SELECT * FROM dishes WHERE restaurant_id=?", (r["id"],))]
