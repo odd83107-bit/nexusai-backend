@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v37-bare-queries"
+BUILD_TAG = "2026-12-10-v38-open-search-live-only"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -661,7 +661,8 @@ def _catalog_search(query: str) -> list[ProductResponse]:
 @app.get("/catalog/search")
 async def catalog_search(q: str, limit: int = 20) -> dict:
     started = time.perf_counter()
-    hits = catalog_index.search(q, min(limit, 100))
+    # only verticals that are open to the public: crawled-but-closed ones (fashion, pharma, games, furniture) stay out
+    hits = [h for v in LIVE_VERTICALS for h in catalog_index.search(q, min(limit, 100), vertical=v)][: min(limit, 100)]
     return {"query": q, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
 
 
