@@ -237,8 +237,13 @@ if [ -n "$LIVE_COLOUR" ]; then
   docker rm -f "nexus-$LIVE_COLOUR" >/dev/null 2>&1
   log "old version on $LIVE_COLOUR stopped"
 fi
-docker image prune -af >/dev/null 2>&1
-docker builder prune -af >/dev/null 2>&1   # the build cache is what filled the disk; the images keep their layers
+# The disk is 50 GB now: the previous images stay two days (a roll-back needs no rebuild) and the build cache a
+# week (builds reuse the pip and Chromium layers). Below 5 GB free everything unused goes, as before.
+if [ "$(free_mb)" -lt 5000 ]; then
+  docker image prune -af >/dev/null 2>&1; docker builder prune -af >/dev/null 2>&1
+else
+  docker image prune -af --filter until=48h >/dev/null 2>&1; docker builder prune -af --filter until=168h >/dev/null 2>&1
+fi
 ensure_files
 ensure_jobs "$LATEST"
 

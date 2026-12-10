@@ -303,6 +303,13 @@ PY
     rm -f "$WORK/next.db" "$WORK/$1"; return 1
   fi
   gzip -6 -c "$WORK/next.db" > "$PUB/catalog/catalog.db.gz.tmp" || { log "gzip failed"; rm -f "$PUB/catalog/catalog.db.gz.tmp" "$WORK/next.db" "$WORK/$1"; return 1; }
+  # Roll-back copies: the three catalogues published before this one stay in $WORK/history (not served).
+  # To go back: copy one over $PUB/catalog/catalog.db.gz and gunzip it over $WORK/catalog.db.
+  if [ -s "$PUB/catalog/catalog.db.gz" ]; then
+    mkdir -p "$WORK/history"
+    cp -p "$PUB/catalog/catalog.db.gz" "$WORK/history/catalog-$(date -u -r "$PUB/catalog/catalog.db.gz" +%Y%m%dT%H%MZ).db.gz"
+    ls -1t "$WORK/history"/catalog-*.db.gz 2>/dev/null | tail -n +4 | xargs -r rm -f
+  fi
   mv "$WORK/next.db" "$WORK/catalog.db"
   mv "$PUB/catalog/catalog.db.gz.tmp" "$PUB/catalog/catalog.db.gz"
   rm -f "$WORK/$1"

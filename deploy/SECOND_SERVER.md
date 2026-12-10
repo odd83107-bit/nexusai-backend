@@ -4,22 +4,36 @@ Written 2026-12-10. Prices are from AWS's own price list for il-central-1
 (`https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/il-central-1/index.json`, published
 2026-12-09) and the public-IPv4 price from `https://aws.amazon.com/vpc/pricing/`. A month is 730 hours.
 
-## Why
+## Where things stand (2026-12-10)
 
-The Tel Aviv server (t3.small: 2 vCPU, 1.9 GB RAM, 8 GB disk) runs the backend, Caddy, the scraper service, the
-crawl, the merge and the monitor. Two of its limits have shown up:
+The disk problem is solved: the volume was grown from 8 to 50 GiB on 2026-12-10 (43 GB free). What is left is
+**memory**. Measured on the t3.small (1.9 GB) while a crawl round runs at 6 stores in parallel:
 
-- **Disk**: 8 GB, now 90-94% used. When free space drops below the updater's gate (700 MB), deploys and merges
-  stop and the catalogue stops refreshing.
-- **Memory**: while a crawl round runs, only about 250-320 MB stay available next to the backend (300-430 MB),
-  so the crawl cannot run many stores at once. The 20 big Konimbo shops need more.
+- memory available: 250-460 MB (lowest sample 248 MB); the backend holds 300-430 MB, the crawl up to ~600 MB;
+- CPU load: 0.2-1.4 on 2 vCPU, so the processor is not the limit;
+- local search time during the crawl: 20-150 ms per request, so the site itself is not slowed yet.
 
-## Cheaper first step (recommended before, or instead of, a second server)
+So more stores in parallel (the 20 large Konimbo shops) and more backend capacity for many users both need RAM.
 
-Grow the existing disk from 8 GB to 20 GB. It is online (no stop, no downtime): console > EC2 > Volumes > select
-the 8 GB volume > Modify volume > 20 GB; then on the server `sudo growpart /dev/nvme0n1 1 && sudo xfs_growfs /`.
-Cost: 12 GB x $0.1056 = **+$1.27 per month**. This ends the disk emergency. It does not give more memory. The
-AWS free plan allows only t3.micro and t3.small, so the instance itself cannot be made bigger.
+## Two options compared (official il-central-1 prices, 730 hours a month)
+
+| | A. Second t3.small, crawling only | B. One larger box for everything |
+|---|---|---|
+| Added cost per month | **+$23.3** (instance 17.52 + public IPv4 3.65 + 20 GB disk 2.11) | t3.medium 4 GB: **+$17.5** (34.97 - 17.52); t3a.medium 4 GB: **+$13.8** (31.32); t4g.medium 4 GB (ARM): **+$10.7** (28.18) |
+| Total per month (with the 50 GB disk, $5.28, and the address, $3.65) | about $49.7 | about $43.9 / $40.3 / $37.1 |
+| Memory gained | +2 GB for the crawl; the backend gets back ~600 MB | +2 GB shared by backend and crawl |
+| Helps the crawl | yes | yes |
+| Helps many users at once | a little (the backend is alone on its box) | yes: room for a second backend worker and a bigger catalogue |
+| Work needed | about a day of code (roles, file pull over the private network), a migration, two machines to watch | none in code. t3.medium / t3a.medium: stop, change type, start (about 2-5 minutes of downtime; address and disk stay). t4g is ARM: a new instance and a reinstall, untested with this image |
+| AWS free-plan limit | allowed (t3.small) | **not allowed**: the free plan offers only t3.micro and t3.small. Needs the account moved to the paid plan first (owner's decision; check in Billing what happens to the remaining credit) |
+
+**What the measurements support: B.** The one scarce resource is memory, on one machine; a 4 GB instance fixes it
+for both the crawl and the site, costs less than a second server, and adds no moving parts. A splits the work
+across two machines to solve the same shortage and helps visitors only indirectly. Choose A only if the account
+must stay on the free plan. Neither option fits "+$10" exactly: the closest are t4g.medium (+$10.7, but a
+migration to ARM) and t3a.medium (+$13.8, a type change in place). My pick: **t3a.medium, changed in place**.
+
+The $100 credit lasts about 2.5 months at $40 a month, about 2 months at $50.
 
 ## What a second server costs (official il-central-1 prices)
 
@@ -32,9 +46,8 @@ AWS free plan allows only t3.micro and t3.small, so the instance itself cannot b
 
 - t3.small crawler: 17.52 + 3.65 + 2.11 = **about $23.3 per month**. t3.micro: about $14.5 (1 GB is too tight for
   Konimbo at scale; not recommended).
-- The existing server costs about 17.52 + 3.65 + 0.84 = $22.0 per month. Both together: about **$45 per month**.
-- The account has a $100 credit: that is **about 2.2 months** for both servers. After the credit the owner pays
-  by card. This is the decision the owner is really making.
+- The existing server costs 17.52 + 3.65 + 5.28 (50 GB disk) = $26.5 per month. Both together: about **$50 per month**.
+- The account has a $100 credit: **about 2 months** for both servers. After the credit the owner pays by card.
 - An Elastic IP would cost the same $0.005/hour as the auto-assigned address, but the crawler does not need a fixed
   address (nothing connects to it from outside; the main server reaches it by private address).
 
@@ -98,5 +111,14 @@ or may not help; it is a free test once the box exists.
    storage: **20 GiB gp3**. Launch.
 3. Tell me the new instance id (or open the browser terminal for it: Connect > EC2 Instance Connect). I do the rest
    from the terminal: install, verify, run side by side, switch the backend, watch two rounds.
-4. Optional, cheaper first: do the disk growth above on the current server right now.
-5. Decide whether to continue paying after the $100 credit (about 2 months for both servers).
+4. Decide whether to continue paying after the $100 credit (about 2 months for both servers).
+
+## Steps for option B instead (larger instance, in place)
+
+1. Billing: move the account to the paid plan if the console refuses the type (the free plan allows only t3.micro
+   and t3.small); check there what happens to the remaining credit.
+2. EC2 > Instances > `i-012bf39ad467da420` > Instance state > **Stop**. Wait for "stopped".
+3. Actions > Instance settings > **Change instance type** > `t3a.medium` (or `t3.medium`) > Apply.
+4. Instance state > **Start**. The Elastic IP, the disk and everything on it stay. Docker, the backend, Caddy and
+   all timers start by themselves at boot; the site is back in 2-5 minutes (the backend loads the catalogue first).
+5. Tell me: I raise the backend's memory limit and the crawl's parallelism and watch a full round.
