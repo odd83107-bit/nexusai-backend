@@ -28,7 +28,7 @@ LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
 # Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=800m; FRESH_PARALLEL=4
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=1500m; FRESH_PARALLEL=4
 elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3
 else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; fi
 MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
@@ -363,6 +363,28 @@ merge() {
   fi
 }
 
+# record_results <keys>: write each finished store's crawl result into the pending list; prints the WooCommerce
+# stores that gave nothing ("key base-url"), for the probe.
+record_results() {
+  python3 - "$STATE/pending.json" "$WORK/fresh.out" "$STATE/registry.jsonl" "$@" <<'PY'
+import json, re, sys, time
+pend_path, out_path, reg_path, keys = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+pending = json.load(open(pend_path))
+reg = {json.loads(l)["key"]: json.loads(l) for l in open(reg_path) if l.strip()}
+out = open(out_path, encoding="utf-8", errors="replace").read()
+for k in keys:
+    m = re.findall(r"\[crawl\] " + re.escape(k) + r": (.*)", out)
+    p = pending.setdefault(k, {"since": time.time(), "why": "?"})
+    if not m:
+        continue                      # still being crawled
+    p["last_try"] = time.time()
+    p["result"] = m[-1][:200]
+    if reg.get(k, {}).get("woo") and "0 found" in p["result"]:
+        print(k, reg[k]["base"])
+json.dump(pending, open(pend_path, "w"))
+PY
+}
+
 # The fast path for new stores: every 10 minutes, compare the deployed store registry with the catalogue.
 # A registered store with no rows yet, or whose own crawler file changed, is crawled at once on its own
 # (same crawler, same politeness, same time limit) and merged as soon as it finishes. It never crawls a store
@@ -427,12 +449,17 @@ for r in reg:
     if p.get("last_try") and now - p["last_try"] < 6 * 3600 and not changed:
         continue
     todo.append(k)
+# Stores that were launched least often go first, so a few slow stores cannot keep the others waiting.
+todo.sort(key=lambda k: pending[k].get("starts", 0))
+todo = todo[:40]
+for k in todo:
+    pending[k]["starts"] = pending[k].get("starts", 0) + 1
 for k in list(pending):
     if k not in {r["key"] for r in reg}:
         pending.pop(k)
 json.dump(pending, open(pend_path, "w"))
 json.dump(hashes, open(hash_path, "w"))
-print(" ".join(todo[:6]))
+print(" ".join(todo))
 PY
 )
   publish_pending
@@ -441,29 +468,34 @@ PY
   if [ "$avail" -lt 300 ]; then log "new stores waiting ($keys), only ${avail} MB memory available, later"; return 0; fi
   if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "new stores waiting, only $(free_mb) MB disk free"; return 0; fi
   log "crawling now, on their own: $keys"
+  exec 8>/run/nexus-merge.lock
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
   docker run --rm --network host --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
     -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_STORE_MINUTES=180 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
-    "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1
+    "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &
+  # While the crawl runs (general stores FRESH_PARALLEL at a time, Konimbo shops on their own limit), every
+  # 10 minutes the stores that have finished so far are merged and published; nobody waits for the slowest.
+  local crawl_pid=$! merged_stores=0 now_stores tick=0
+  while kill -0 "$crawl_pid" 2>/dev/null; do
+    sleep 30; tick=$(( tick + 1 ))
+    [ $(( tick % 20 )) -eq 0 ] || continue
+    now_stores=$(python3 -c 'import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute("SELECT COUNT(DISTINCT store) FROM products").fetchone()[0])' "$WORK/fresh.db" 2>/dev/null || echo 0)
+    [ "$now_stores" -gt "$merged_stores" ] || continue
+    python3 -c 'import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()' "$WORK/fresh.db" "$WORK/fresh_part.db" 2>/dev/null || continue
+    if flock -w 600 8; then
+      image=$(live_image) && apply_merge fresh_part.db "new stores so far: $now_stores finished" && merged_stores=$now_stores
+      flock -u 8
+    fi
+    rm -f "$WORK/fresh_part.db"
+    record_results $keys > /dev/null
+    publish_pending
+  done
+  wait "$crawl_pid"
   : > "$STATE/fresh_running"
-  python3 - "$STATE/pending.json" "$WORK/fresh.out" "$STATE/registry.jsonl" $keys > "$WORK/fresh.probe" <<'PY'
-import json, re, sys, time
-pend_path, out_path, reg_path, keys = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
-pending = json.load(open(pend_path))
-reg = {json.loads(l)["key"]: json.loads(l) for l in open(reg_path) if l.strip()}
-out = open(out_path, encoding="utf-8", errors="replace").read()
-for k in keys:
-    m = re.findall(r"\[crawl\] " + re.escape(k) + r": (.*)", out)
-    p = pending.setdefault(k, {"since": time.time(), "why": "?"})
-    p["last_try"] = time.time()
-    p["result"] = (m[-1] if m else "no result line")[:200]
-    if reg.get(k, {}).get("woo") and "0 found" in p["result"]:
-        print(k, reg[k]["base"])
-json.dump(pending, open(pend_path, "w"))
-PY
+  record_results $keys > "$WORK/fresh.probe"
   # A WooCommerce store that gave nothing: record what this server's address actually receives from it.
   local k base code
   while read -r k base; do
@@ -476,7 +508,6 @@ PY
     log "$k gives nothing to this server; its Store API answers: $code"
   done < "$WORK/fresh.probe"
   if [ "$(count "$WORK/fresh.db")" -gt 0 ]; then
-    exec 8>/run/nexus-merge.lock
     flock -w 1500 8 || { log "merge lock busy, new stores merged with the next round"; return 0; }
     # The crawl above can take an hour: merge with the code that is live NOW, so a store switched off
     # meanwhile is not brought back by the older registry this run started with.
