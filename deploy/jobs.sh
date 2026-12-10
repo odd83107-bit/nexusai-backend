@@ -142,7 +142,20 @@ MemorySwapMax=0
 TimeoutStartSec=infinity
 EOF
     [ -s "$STATE/crawl.parallel" ] || echo 6 > "$STATE/crawl.parallel"
-    chmod 644 "$STATE/crawl.parallel"
+    [ -s "$STATE/crawl.konimbo" ] || echo 8 > "$STATE/crawl.konimbo"
+    chmod 644 "$STATE/crawl.parallel" "$STATE/crawl.konimbo"
+    # The next round starts 30 minutes after the previous one ENDS (never two at once: a oneshot service cannot
+    # start while it runs, and crawl.sh also refuses). Replaces the fixed "every 4 hours at :10" calendar.
+    mkdir -p /etc/systemd/system/ilcrawl.timer.d
+    cat > /etc/systemd/system/ilcrawl.timer.d/nexus.conf <<'EOF'
+[Timer]
+OnCalendar=
+OnBootSec=
+OnUnitInactiveSec=
+Persistent=false
+OnBootSec=5min
+OnUnitInactiveSec=30min
+EOF
   else
     rm -f /opt/nexus/crawl.sh.new
   fi
@@ -170,18 +183,19 @@ sample() {
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
 # Up (6 -> 10 -> 16 -> 24) while memory and the site stayed comfortable; down when either did not.
 tune() {
-  local end start p ends starts dur report next
+  local end start p k ends starts dur report next nextk
   end=$(grep -a '^\[round\] end ' "$IL_LOG" 2>/dev/null | tail -1) || return 0
   [ -n "$end" ] && [ "$end" != "$(cat "$STATE/round.last" 2>/dev/null)" ] || return 0
   echo "$end" > "$STATE/round.last"
   start=$(grep -a '^\[round\] start ' "$IL_LOG" | tail -1)
   p=$(sed -n 's/.*parallel=\([0-9]*\).*/\1/p' <<< "$start")
+  k=$(sed -n 's/.*konimbo=\([0-9]*\).*/\1/p' <<< "$start"); [ -n "$k" ] || k=8
   starts=$(date -d "$(cut -d' ' -f3 <<< "$start")" +%s 2>/dev/null) || return 0
   ends=$(date -d "$(cut -d' ' -f3 <<< "$end")" +%s 2>/dev/null) || return 0
   dur=$(( ends - starts ))
-  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json <<'PY'
+  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json "$k" <<'PY'
 import json, sys
-path, a, b, p, dur, times = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+path, a, b, p, dur, times, k = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7])
 rows = [l.split() for l in open(path) if l.strip()]
 rows = [r for r in rows if len(r) >= 8 and a <= int(r[0]) <= b]
 avail = min((int(r[3]) for r in rows), default=-1)
@@ -193,24 +207,31 @@ fails = sum(1 for r in rows if int(r[6]) < 0)
 low = min((int(r[7]) for r in rows if int(r[7]) >= 0), default=-1)
 ladder = [6, 10, 16, 24]
 i = max([k for k, v in enumerate(ladder) if v <= p] or [0])
+kl = [8, 12, 20]
+j = max([n for n, v in enumerate(kl) if v <= k] or [0])
 if avail >= 0 and (avail < 200 or p90 > 1500 or fails > 2):
-    nxt = ladder[max(i - 1, 0)]
+    nxt, nk = ladder[max(i - 1, 0)], kl[max(j - 1, 0)]
 elif avail >= 350 and 0 <= p90 <= 1000 and fails == 0:
-    nxt = ladder[min(i + 1, len(ladder) - 1)]
+    # one knob at a time: Konimbo shops first (they mostly wait), then the general stores
+    nxt, nk = p, kl[min(j + 1, len(kl) - 1)]
+    if nk == k:
+        nxt = ladder[min(i + 1, len(ladder) - 1)]
 else:
-    nxt = p
+    nxt, nk = p, k
 try:
     t = json.load(open(times))
 except Exception:
     t = {}
 longest = sorted(t.items(), key=lambda x: -x[1])[:8]
 print(nxt)
-print("round parallel=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | longest: %s | next parallel=%d" % (
-    p, dur / 3600, len(rows), avail, used, load, p90, fails, low, ", ".join("%s %.1fh" % (k, v / 3600) for k, v in longest), nxt))
+print(nk)
+print("round parallel=%d konimbo=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | longest: %s | next parallel=%d konimbo=%d" % (
+    p, k, dur / 3600, len(rows), avail, used, load, p90, fails, low, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
 PY
 ) || return 0
-  next=$(head -1 <<< "$report")
+  next=$(sed -n 1p <<< "$report"); nextk=$(sed -n 2p <<< "$report")
   [[ "$next" =~ ^[0-9]+$ ]] && echo "$next" > "$STATE/crawl.parallel"
+  [[ "$nextk" =~ ^[0-9]+$ ]] && echo "$nextk" > "$STATE/crawl.konimbo"
   echo "$(date -u +%FT%TZ) $(tail -1 <<< "$report")" >> "$PUB/status/rounds.log"
   log "$(tail -1 <<< "$report")"
 }

@@ -17,6 +17,8 @@ if pgrep -f "python3 -m catalog.crawl" >/dev/null; then
   echo "[round] skipped $(date -u +%FT%TZ): the previous round is still running" >> "$LOG"
   exit 0
 fi
+K=$(cat /var/lib/nexus/crawl.konimbo 2>/dev/null)
+[[ "$K" =~ ^[0-9]+$ ]] && [ "$K" -ge 1 ] && [ "$K" -le 30 ] || K=8
 P=$(cat /var/lib/nexus/crawl.parallel 2>/dev/null)
 [[ "$P" =~ ^[0-9]+$ ]] && [ "$P" -ge 1 ] && [ "$P" -le 40 ] || P=6
 
@@ -25,8 +27,8 @@ rm -rf nexus.new && mkdir nexus.new \
   && curl -fsSL -m 180 "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" | tar xz -C nexus.new --strip-components=1 \
   && rm -rf nexus && mv nexus.new nexus || { echo "[round] download failed $(date -u +%FT%TZ)" >> "$LOG"; exit 1; }
 
-echo "[round] start $(date -u +%FT%TZ) parallel=$P" >> "$LOG"
-cd "$H/nexus" && CATALOG_DB=$H/il_catalog.db CRAWL_STORE_MINUTES=180 CRAWL_PARALLEL=$P CRAWL_TIMES=$H/il_crawl_times.json \
+echo "[round] start $(date -u +%FT%TZ) parallel=$P konimbo=$K" >> "$LOG"
+cd "$H/nexus" && CATALOG_DB=$H/il_catalog.db CRAWL_STORE_MINUTES=180 CRAWL_PARALLEL=$P CRAWL_KONIMBO_PARALLEL=$K CRAWL_TIMES=$H/il_crawl_times.json \
   CRAWL_RUNNING_FILE=$H/il_crawl_running CRAWL_SKIP_FILE=/var/lib/nexus/fresh_running \
   PYTHONIOENCODING=utf-8 python3 -m catalog.crawl all >> "$LOG" 2>&1
 echo "[round] end $(date -u +%FT%TZ) parallel=$P code=$?" >> "$LOG"

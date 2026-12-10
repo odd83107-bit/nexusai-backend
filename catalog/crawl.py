@@ -14,7 +14,7 @@ import time
 import httpx
 
 from . import index
-from .stores import STORES_BY_VERTICAL
+from .stores import STORES_BY_VERTICAL, konimbo
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -23,6 +23,11 @@ HEADERS = {
 }
 STORE_TIME_LIMIT_SECONDS = int(os.environ.get("CRAWL_STORE_MINUTES", "40")) * 60
 PARALLEL_STORES = int(os.environ.get("CRAWL_PARALLEL", "8"))
+# Konimbo shops are slow because each honours its own robots.txt Crawl-delay, not because they are heavy:
+# they wait most of the time. They get their own limit, outside PARALLEL_STORES, so the general stores
+# are not held up behind them. Each shop is still crawled by one sequential crawler, so no shop ever sees
+# more than one request at a time. Memory is the real cost (each shop holds its products until it ends).
+KONIMBO_PARALLEL = int(os.environ.get("CRAWL_KONIMBO_PARALLEL", "8"))
 # Seconds each store took last time (JSON {key: seconds}). The longest stores start first, so a round is not
 # left waiting on one long store that happened to start last; a store never seen before counts as long.
 TIMES_FILE = os.environ.get("CRAWL_TIMES", "")
@@ -90,10 +95,11 @@ async def main(vertical: str, only: list[str]) -> int:
     unknown = max(times.values(), default=0) + 1
     modules.sort(key=lambda m: -times.get(m.KEY, unknown))
     gate = asyncio.Semaphore(PARALLEL_STORES)
+    konimbo_gate = asyncio.Semaphore(KONIMBO_PARALLEL)
     running: set[str] = set()
 
     async def limited(module) -> tuple[str, int, str]:
-        async with gate:
+        async with (konimbo_gate if isinstance(module, konimbo.KonimboStore) else gate):
             if SKIP_FILE and module.KEY in _read_keys(SKIP_FILE):
                 print(f"[crawl] {module.KEY}: skipped, being crawled separately right now", flush=True)
                 return module.KEY, 0, "skipped"
