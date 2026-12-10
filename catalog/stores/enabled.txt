@@ -281,3 +281,25 @@ mizran
 matzaim
 keisar
 # furniture held: ambat4u (phone ordering mentioned next to card payment), brira (deposit and monthly-payment text), sogrimdira (made to order, price not confirmed), americansleep (pages failed to load)
+# books batch 1 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button
+bookland
+onebook
+yadtabenkin
+shalempress
+# books held: ybz (tickets and events mixed in), nextstory (4/5: one page price differs), resling, tchelet, sifrut, selasfarim (page price not confirmed)
+# general batch 1 (2026-12-10; verticals pets / home / office / baby): crawled, not public. 5/5 prices vs product pages, buy button
+royalpet
+zoolu
+cookshop
+chabadstore
+michlol
+petplanet
+speedog
+jungle
+olamahay
+officeshop
+petsmall
+plantit
+babyplanet
+petco
+# general held: kitchenware (club-member text on product pages), shlomitplants (delivers to the Haifa area only), hamachsan (partly business packs; one page failed), hayatos (page price differs from the API)

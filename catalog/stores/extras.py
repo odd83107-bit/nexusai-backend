@@ -1,4 +1,4 @@
-"""What every product of the newer verticals (pharma, games, furniture) gets on top of its platform crawler.
+"""What every product of the newer verticals (everything except electronics, fashion and sports) gets on top of its platform crawler.
 
 `Extra(store)` wraps a platform store (WooCommerce, UCP, Konimbo) and, for each product it yields:
 
@@ -22,7 +22,7 @@ import httpx
 from ..models import Product
 from .pharma_rules import classify
 
-VERTICALS = ("pharma", "games", "furniture", "music", "books", "general")
+CORE = ("electronics", "fashion", "sports")     # verticals whose rows are left exactly as their crawlers write them
 LEFT_OUT = frozenset(("rx", "cannabis", "adult"))
 
 

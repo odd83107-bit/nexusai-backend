@@ -71,15 +71,16 @@ def _load_discovered() -> None:
                 print(f"[stores] {key}: in more than one discovered file, not loaded", flush=True)
                 continue
             vertical = e.get("vertical") or default_vertical
-            if e.get("platform") == "woocommerce" and e.get("base_url"):
-                store = woocommerce.WooStore(key, e["name"], e["base_url"].rstrip("/"), vertical, float(e.get("delay") or 0.3))
+            base = (e.get("base_url") or e.get("site") or "").rstrip("/")       # newer lists give only "site"
+            if e.get("platform") == "woocommerce" and base:
+                store = woocommerce.WooStore(key, e["name"], base, vertical, float(e.get("delay") or 0.3))
             elif e.get("platform") == "ucp" and e.get("endpoint"):
                 store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
-            elif e.get("platform") == "konimbo" and e.get("base_url"):
-                store = konimbo.KonimboStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
+            elif e.get("platform") == "konimbo" and base:
+                store = konimbo.KonimboStore(key, e["name"], base, vertical)
             else:
                 continue
-            if vertical in extras.VERTICALS:         # barcode in attrs; pharma: regulation class, prescription items left out
+            if vertical not in extras.CORE:          # barcode in attrs, "from" prices out; pharma: regulation class
                 store = extras.Extra(store)
             taken.add(key)
             STORES_BY_VERTICAL.setdefault(vertical, []).append(store)
