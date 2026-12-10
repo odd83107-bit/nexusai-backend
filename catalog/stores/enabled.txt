@@ -262,3 +262,12 @@ championshop
 probody
 drfischer
 # pharma held: bealion (3/5 prices), perfumeplus ('test product' at 1 ILS), ecosupp ('log in to...' text on every page), xmed (laboratory / clinic supplies), medela, naturalformula (page price not confirmed), pitsponim, hansmanly, aromadeadsea, moraz (no answer in the test)
+# batch 6: Konimbo electronics shops (2026-12-10). 5/5 prices vs product pages, buy button
+amk
+electrocohen
+scenter
+voltstreet
+enjoystick
+drchip
+sfo
+# Konimbo held: freedio (member price / before-VAT / monthly-payment text), gamemobile, leadercomputers, fre (refurbished units, titles not checked for the marker), rikotek (2 rows), orpc, nirtech (0 rows in the test); music shops wait for discovered-music.json

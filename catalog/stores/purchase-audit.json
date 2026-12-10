@@ -2819,5 +2819,89 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים ל-API, כפתור הוספה לסל בכולם; מחיר מדף רגיל.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "amk",
+    "name": "אלאנואר מקאלדה",
+    "url": "https://www.amk.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "electrocohen",
+    "name": "אלקטרו כהן",
+    "url": "https://www.electrocohen.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "scenter",
+    "name": "סמקו סנטר",
+    "url": "https://www.scenter.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "voltstreet",
+    "name": "וולט סטריט",
+    "url": "https://www.voltstreet.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "enjoystick",
+    "name": "Enjoystick",
+    "url": "https://www.enjoystick.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "drchip",
+    "name": "ד\"ר צ'יפ",
+    "url": "https://www.drchip.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "sfo",
+    "name": "SFO",
+    "url": "https://www.sfo.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, כפתור קנייה (טופס הזמנה של Konimbo) בכולם; 'לחברי מועדון' בדף הוא טקסט הרשמה לדיוור, לא מחיר.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]
