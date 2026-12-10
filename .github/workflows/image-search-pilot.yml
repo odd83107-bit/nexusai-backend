@@ -30,6 +30,10 @@ on:
         description: "Run id whose images and fingerprints to reuse: only the measuring step runs again"
         required: false
         default: ""
+      scale_run:
+        description: "Run id whose fingerprints to use for the 500k / 1M / 2M serving benchmark only (nothing else runs)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,7 +50,7 @@ env:
 
 jobs:
   data:
-    if: ${{ inputs.reuse_run == '' && inputs.data_run == '' }}
+    if: ${{ inputs.reuse_run == '' && inputs.data_run == '' && inputs.scale_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -103,7 +107,7 @@ jobs:
 
   embed:
     needs: data
-    if: ${{ !cancelled() && inputs.reuse_run == '' && (needs.data.result == 'success' || inputs.data_run != '') }}
+    if: ${{ !cancelled() && inputs.reuse_run == '' && inputs.scale_run == '' && (needs.data.result == 'success' || inputs.data_run != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -163,7 +167,7 @@ jobs:
 
   pick:
     needs: embed
-    if: ${{ !cancelled() && inputs.reuse_run == '' }}
+    if: ${{ !cancelled() && inputs.reuse_run == '' && inputs.scale_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
@@ -243,7 +247,7 @@ jobs:
 
   report:
     needs: embed-extra
-    if: ${{ !cancelled() && (inputs.reuse_run != '' || needs.embed-extra.result == 'success') }}
+    if: ${{ !cancelled() && inputs.scale_run == '' && (inputs.reuse_run != '' || needs.embed-extra.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -303,4 +307,36 @@ jobs:
           git config user.email "image-pilot-bot@users.noreply.github.com"
           git add -A
           git commit -q -m "Image search pilot results $(date -u +%Y-%m-%dT%H:%MZ), run ${GITHUB_RUN_ID}, data from run ${FROM_RUN}"
+          git push -q origin HEAD:image-pilot-data
+
+  scale:
+    if: ${{ inputs.scale_run != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.5 faiss-cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: emb-fashion-siglip-0
+          path: work/emb
+          run-id: ${{ inputs.scale_run }}
+          github-token: ${{ github.token }}
+      - name: Exact and approximate search at 500k, 1M and 2M fingerprints
+        run: mkdir -p out && python -m image_search.bench_scale work fashion-siglip out/search-scale.json
+      - name: Publish the numbers to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
+          cp out/search-scale.json /tmp/data/image_search/results/
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search pilot: serving benchmark at 500k / 1M / 2M, run ${GITHUB_RUN_ID}"
           git push -q origin HEAD:image-pilot-data
