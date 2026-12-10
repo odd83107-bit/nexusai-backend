@@ -146,6 +146,8 @@ EOF
   else
     rm -f /opt/nexus/crawl.sh.new
   fi
+  # Housekeeping that is always safe: package-manager cache and old systemd journal.
+  dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
   systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer >/dev/null 2>&1
   log "timers installed"
@@ -230,6 +232,8 @@ status() {
 ' ' ')"
     echo "new stores being crawled on their own now: $(tr '\n' ' ' < "$STATE/fresh_running" 2>/dev/null)"
     echo; echo "== crawl rounds"; tail -8 "$PUB/status/rounds.log" 2>/dev/null
+    echo; echo "== disk: biggest folders (MB)"; du -xm --max-depth=3 / 2>/dev/null | sort -rn | sed -n 2,22p
+    echo; echo "== docker"; docker system df 2>/dev/null; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' 2>/dev/null | cut -c1-80
     echo; echo "== jobs log"; tail -40 "$LOG" 2>/dev/null
     echo; echo "== deploy log"; grep -E '^20[0-9-]+T' /var/log/nexus-deploy.log 2>/dev/null | tail -15
     echo; echo "== crawl log (start and end lines)"; grep -aiE 'start|finish|done|total|elapsed|crawl took' /home/ec2-user/il_crawl.log 2>/dev/null | tail -12
