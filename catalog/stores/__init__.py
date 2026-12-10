@@ -20,7 +20,9 @@ _FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "
 
 STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug_full, lastprice, citydeal, brimag, dynamica, electricshop,
-                    ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, petcom, nespresso, p1000],
+                    ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, nespresso, p1000],
+    # petcom: imported but NOT registered - the server's crawl db still holds the old VAT-free rows under this key and
+    # registering it put them back on the site (2026-12-10). Register only after those rows are gone or over 36 h old.
     # Crawled and stored, closed to the public until server.LIVE_VERTICALS says so; attrs filled (checked 2026-12-10).
     "fashion": [castro, golf, aldo, carters, intima, gali, delta],
     "sports": [nike, newbalance, rikushet],
