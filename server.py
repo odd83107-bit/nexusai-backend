@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v44-fashion-routing"
+BUILD_TAG = "2026-12-10-v45-routing-on"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -634,7 +634,11 @@ _CONDITION_HE = {"refurbished": "מחודש", "display": "מוצר תצוגה", 
 def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
-        hits = [h for v in LIVE_VERTICALS for h in catalog_index.search(query, CATALOG_RESULT_LIMIT, vertical=v, group_models=True)]
+        try:   # one vertical answers; a word of a closed vertical answers nothing rather than junk from another vertical
+            hits = catalog_index.search_live(query, CATALOG_RESULT_LIMIT, live=LIVE_VERTICALS, group_models=True)["results"]
+        except Exception as route_exc:
+            print(f"[Catalog] search_live failed, plain search used: {route_exc}", flush=True)
+            hits = [h for v in LIVE_VERTICALS for h in catalog_index.search(query, CATALOG_RESULT_LIMIT, vertical=v, group_models=True)]
     except Exception as exc:
         print(f"[Catalog] search failed: {exc}", flush=True)
         return []
@@ -776,7 +780,12 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
         print(f"[Search] method=None query='{request.query}' results=0 (not in catalogue)", flush=True)
         missing = None
         try:
-            missing = catalog_index.known_type_not_stocked(request.query, vertical="electronics")
+            try:
+                missing = catalog_index.search_live(request.query, 1, live=LIVE_VERTICALS).get("not_stocked")
+            except Exception:
+                missing = None
+            if not missing:
+                missing = catalog_index.known_type_not_stocked(request.query, vertical="electronics")
         except Exception as exc:
             print(f"[Search] known_type_not_stocked failed: {exc}", flush=True)
         note = f"אין לנו כרגע {missing}" if missing else None
