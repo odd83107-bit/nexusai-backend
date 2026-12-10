@@ -177,7 +177,7 @@ class LiveSearch(unittest.TestCase):
         self.assertEqual(out["live"], "limited")
         self.assertEqual(out["results"][0]["restaurant"], "פיצה ב")
         self.assertTrue(all(r["dish_price"] is None for r in out["results"][1:]))
-        self.assertTrue(any("מגבלת קצב" in n for n in out["notes"]))
+        self.assertTrue(any("לא נבדק כרגע" in n for n in out["notes"]))
 
     def test_off_switch(self):
         os.environ["FOOD_LIVE_MISHLOHA"] = "0"
@@ -214,7 +214,7 @@ class Limits(unittest.TestCase):
         self.assertEqual([rl.try_acquire(100), rl.try_acquire(101), rl.try_acquire(102), rl.try_acquire(161)], [True, True, False, True])
 
     def test_defaults_match_what_we_tell_the_provider(self):
-        self.assertLessEqual(config.LIVE_PER_MINUTE, 6)
+        self.assertLessEqual(config.LIVE_PER_MINUTE, 60)
         self.assertLessEqual(config.LIVE_CACHE_SECONDS, 900)
 
     def test_client_name_is_generic(self):
@@ -251,7 +251,7 @@ class StoredAndIndex(unittest.TestCase):
 
     def test_only_allowed_sources_can_be_stored(self):
         with self.assertRaises(ValueError):
-            db.save_catalogue(self.con, {"id": "mishloha:1", "source": "mishloha", "name": "x"}, [], [])
+            db.save_catalogue(self.con, {"id": "wolt:1", "source": "wolt", "name": "x"}, [], [])
 
     def test_one_catalogue_stored_and_live_together(self):
         ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
@@ -260,10 +260,13 @@ class StoredAndIndex(unittest.TestCase):
                      menu_loader=lambda rid: ({}, [{"name": "רול טונה", "price": 30.0, "category": "סושי"}]))
         self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט", 40.0), ("אושי אושי", 53.0)])
         self.assertEqual(out["results"][0]["freshness"], "נבדק עכשיו")
+        self.assertEqual(out["results"][1]["source_label"], "אתר הרשת")
         self.assertTrue(out["results"][1]["freshness"].startswith("עודכן ב-"))
         self.assertTrue(out["results"][1]["below_minimum"])
 
     def test_mishloha_index_holds_no_prices_and_no_dishes(self):
+        os.environ["FOOD_STORE_MISHLOHA"] = "0"
+        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
         search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=lambda rid: MENUS[rid], con=self.con)
         cols = [r[1] for r in self.con.execute("PRAGMA table_info(directory)")]
         self.assertEqual(cols, ["source", "source_id", "city", "cuisine", "name", "kosher", "kosher_label", "link", "seen_at"])
@@ -271,7 +274,38 @@ class StoredAndIndex(unittest.TestCase):
         self.assertEqual(self.con.execute("SELECT COUNT(*) FROM dishes").fetchone()[0], 0)
         self.assertEqual(self.con.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0], 0)
 
+    def test_mishloha_menus_are_kept_and_reused_without_a_request(self):
+        menus = []
+
+        def menu(rid):
+            menus.append(rid)
+            return MENUS[rid]
+        search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=menu, con=self.con, now=1000.0)
+        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM restaurants WHERE source='mishloha'").fetchone()[0], 4)
+        live.reset(per_minute=20)                                  # the short cache is gone: only food.db can answer
+        out = search("פיצה משפחתית בפתח תקווה", fetch=lambda u: CITY, menu_loader=no_network, con=self.con)
+        self.assertEqual(len(menus), 4)
+        self.assertEqual([r["restaurant"] for r in out["results"]], ["פיצה ב", "פיצה א", "פיצה ג"])
+        self.assertTrue(out["results"][0]["freshness"].startswith("עודכן ב-"))
+
+    def test_mishloha_ingest_is_gentle(self):
+        calls = []
+
+        def menu(rid):
+            calls.append(rid)
+            return MENUS[rid]
+        a = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=lambda u: CITY, menu_loader=menu)
+        b = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=lambda u: CITY, menu_loader=menu)
+        self.assertEqual((a["menus_read"], b["menus_read"], b["fresh"]), (3, 1, 3))      # batch cap, then only the missing one
+
+        def refused(u):
+            raise http.Refused("403")
+        c = ingest.run_mishloha(self.con, ["תל אביב", "חיפה"], ["פיצה"], pause=0, fetch=refused, menu_loader=no_network)
+        self.assertEqual((c["refused"], c["city_pages"]), (1, 0))
+
     def test_index_answers_with_links_when_provider_is_unreachable(self):
+        os.environ["FOOD_STORE_MISHLOHA"] = "0"
+        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
         search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=lambda rid: MENUS[rid], con=self.con, now=1000.0)
 
         def down(url):

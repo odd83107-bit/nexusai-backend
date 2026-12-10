@@ -1,0 +1,213 @@
+"""python -m unittest grocery.tests.test_grocery   (or: python tests/test_grocery.py)"""
+from __future__ import annotations
+import os, sys, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+import basket, fixture  # noqa: E402
+
+# line -> (substring that must be in the FIRST matched product name, qty, qty_unit)
+LINES = [
+ ("חלב 3%", "חלב", 1, "unit"), ("חלב תנובה 3%", "תנובה 3%", 1, "unit"), ("2 חלב 3%", "חלב", 2, "unit"), ("חלב 1%", "1%", 1, "unit"),
+ ("חלב טרה", "טרה", 1, "unit"), ("חלב שופרסל 3%", "שופרסל", 1, "unit"), ("חלב 3% ליטר", "חלב", 1, "unit"), ("3 חלב טרה 3%", "טרה", 3, "unit"),
+ ("לחם אחיד", "אחיד", 1, "unit"), ("לחם אחיד פרוס", "אחיד", 1, "unit"), ("2 לחם אחיד", "אחיד", 2, "unit"), ("לחם קמח מלא", "מלא", 1, "unit"),
+ ("12 ביצים L", "L תבנית 12", 1, "unit"), ("ביצים L 12", "L תבנית 12", 1, "unit"), ("ביצים M", "M", 1, "unit"), ("18 ביצים L", "18", 1, "unit"),
+ ("2 ביצים L 12", "L תבנית 12", 2, "unit"), ("ביצים", "ביצים", 1, "unit"), ("ביצה L", "ביצים L", 1, "unit"), ("12 ביצים M", "M תבנית 12", 1, "unit"),
+ ("קוטג'", "קוטג", 1, "unit"), ("קוטג תנובה", "תנובה", 1, "unit"), ("2 קוטג' שטראוס", "שטראוס", 2, "unit"), ("קוטג 250 גרם", "קוטג", 1, "unit"),
+ ("קפה נמס עלית", "עלית", 1, "unit"), ("קפה נמס עלית 200 גרם", "200 גרם", 1, "unit"), ("קפה נמס עלית 100 גרם", "100 גרם", 1, "unit"), ("קפה נמס עלית 50 גרם", "50 גרם", 1, "unit"),
+ ("נס קפה גולד", "נסקפה", 1, "unit"), ("קפה טחון עלית", "טחון", 1, "unit"), ("קפה נמס", "נמס", 1, "unit"), ("2 קפה נמס עלית", "עלית", 2, "unit"),
+ ("עגבניות קילו", "עגבניה", 1, "kg"), ("2 קילו עגבניות", "עגבניה", 2, "kg"), ("חצי קילו עגבניות", "עגבניה", 0.5, "kg"), ("עגבניות 1.5 ק\"ג", "עגבניה", 1.5, "kg"),
+ ("קילו מלפפונים", "מלפפון", 1, "kg"), ("מלפפון 2 קילו", "מלפפון", 2, "kg"), ("חזה עוף קילו וחצי", "חזה עוף", 1.5, "kg"), ("בננות קילו", "בננה", 1, "kg"),
+ ("אורז בסמטי", "בסמטי", 1, "unit"), ("אורז פרסי", "פרסי", 1, "unit"), ("אורז סוגת", "סוגת", 1, "unit"), ("3 אורז אוסם", "אוסם", 3, "unit"),
+ ("שמן זית", "שמן זית", 1, "unit"), ("שמן זית 750 מל", "שמן זית", 1, "unit"), ("סוכר", "סוכר", 1, "unit"), ("סוכר 1 קילו", "סוכר", 1, "kg"),
+ ("מים נביעות", "נביעות", 1, "unit"), ("מים מינרלים 1.5 ליטר", "מים מינרלים", 1, "unit"), ("קולה", "קולה", 1, "unit"), ("6 קוקה קולה", "קולה", 6, "unit"),
+ ("נייר טואלט", "נייר טואלט", 1, "unit"), ("טואלט לילי", "לילי", 1, "unit"), ("שוקולד עלית", "שוקולד", 1, "unit"), ("טונה סטארקיסט", "טונה", 1, "unit"),
+ ("פסטה אסם", "פסטה", 1, "unit"), ("ספגטי", "ספגטי", 1, "unit"), ("קמח", "קמח", 1, "unit"), ("יוגורט דנונה", "יוגורט", 1, "unit"),
+]
+
+
+class TestResolution(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = fixture.build()
+        cls.cat = basket.Catalog(cls.db)
+        cls.avail = {r[0]: r[1] for r in cls.db.execute("SELECT item_id,COUNT(*) FROM prices GROUP BY 1")}
+
+    def test_60_lines(self):
+        self.assertGreaterEqual(len(LINES), 60)
+        bad = []
+        for raw, sub, qty, unit in LINES:
+            ln = basket.parse_line(raw)
+            r = basket.resolve_line(self.cat, ln, self.avail)
+            names = [p["name"] for p in r["set"]]
+            ok = r["status"] == "ok" and names and all(abs(ln["qty"] - qty) < 1e-9 for _ in [0]) and ln["qty_unit"] == unit \
+                and sub.replace("'", "") in names[0].replace("'", "")
+            if not ok:
+                bad.append((raw, ln["qty"], ln["qty_unit"], names[:2]))
+        self.assertEqual(bad, [], "\n".join(map(str, bad)))
+
+    def test_typo_and_plural(self):
+        for raw, sub in (("עגבניות", "עגבניה"), ("עגבנייות קילו", "עגבניה"), ("קוטז'", "קוטג"), ("חלב תנובא 3%", "תנובה")):
+            r = basket.resolve_line(self.cat, basket.parse_line(raw), self.avail)
+            self.assertTrue(r["set"] and any(sub in p["name"] for p in r["set"][:3]), raw)
+
+    def test_unknown_item_is_missing_not_guessed(self):
+        r = basket.resolve_line(self.cat, basket.parse_line("רכב חשמלי"), self.avail)
+        self.assertEqual(r["status"], "missing")
+
+    def test_split_lines(self):
+        self.assertEqual(basket.split_lines("חלב 3%, לחם אחיד, 12 ביצים L\nקוטג'; עגבניות קילו"),
+                         ["חלב 3%", "לחם אחיד", "12 ביצים L", "קוטג'", "עגבניות קילו"])
+
+    def test_clarifying_question_only_when_ambiguous(self):
+        r = basket.resolve_line(self.cat, basket.parse_line("קפה"), self.avail)
+        self.assertIsNotNone(r["question"])
+        r = basket.resolve_line(self.cat, basket.parse_line("קפה נמס עלית 200 גרם"), self.avail)
+        self.assertIsNone(r["question"])
+
+
+class TestPromos(unittest.TestCase):
+    P = lambda self, **k: dict(dict(min_qty=1, price=None, rate=None, reward=1, gift=0, club=0, coupon=0, min_purchase=None, days="", hours="", desc="x"), **k)
+
+    def test_bundle(self):
+        pr = self.P(min_qty=2, price=8.0)
+        self.assertEqual(basket.promo_total(1, 5.0, [pr])[0], 5.0)
+        self.assertEqual(basket.promo_total(2, 5.0, [pr])[0], 8.0)
+        self.assertEqual(basket.promo_total(3, 5.0, [pr])[0], 13.0)
+        self.assertEqual(basket.promo_total(5, 5.0, [pr])[0], 21.0)
+
+    def test_percent(self):
+        pr = self.P(min_qty=2, rate=50)
+        self.assertEqual(basket.promo_total(3, 10.0, [pr])[0], 20.0)
+
+    def test_club_coupon_gift_not_headline(self):
+        for k in (dict(club=1), dict(coupon=1), dict(gift=1)):
+            tot, p = basket.promo_total(2, 5.0, [self.P(min_qty=2, price=6.0, **k)])
+            self.assertEqual((tot, p), (10.0, None))
+        tot, p = basket.promo_total(2, 5.0, [self.P(min_qty=2, price=6.0, club=1)], include_club=True)
+        self.assertEqual(tot, 6.0)
+
+    def test_bogus_promo_dearer_than_shelf_ignored(self):
+        self.assertEqual(basket.promo_total(2, 5.0, [self.P(min_qty=2, price=11.0)])[0], 10.0)
+
+    def test_best_of_several(self):
+        a, b = self.P(min_qty=2, price=9.0), self.P(min_qty=3, price=10.0)
+        self.assertEqual(basket.promo_total(3, 5.0, [a, b])[0], 10.0)
+
+    def test_xml_loader(self):
+        import ingest, sqlite3
+        db = ingest.open_db(":memory:")
+        db.execute("INSERT INTO items(id,key,barcode,name) VALUES(1,'7290000000001','7290000000001','x')")
+        xml = ("<Root><Promotions><Promotion><PromotionID>9</PromotionID><PromotionDescription>2 ב 8</PromotionDescription>"
+               "<PromotionStartDateTime>2026-12-01T00:00:00</PromotionStartDateTime><PromotionEndDateTime>2026-12-31T23:59:00</PromotionEndDateTime>"
+               "<ClubID>5</ClubID><Groups><Group><GroupID>1</GroupID><PromotionItems><PromotionItem><ItemCode>7290000000001</ItemCode>"
+               "<ItemType>1</ItemType><MinQty>2</MinQty><DiscountedPrice>8.00</DiscountedPrice></PromotionItem></PromotionItems></Group></Groups>"
+               "</Promotion></Promotions></Root>").encode()
+        cache = ingest.ItemCache(db)
+        self.assertEqual(ingest.load_promos(db, cache, xml, "1", 1), 1)
+        self.assertEqual(db.execute("SELECT club_only,description FROM promos").fetchone(), (1, "2 ב 8"))
+        self.assertEqual(db.execute("SELECT min_qty,price FROM promo_items").fetchone(), (2.0, 8.0))
+
+
+class TestRanking(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = fixture.build()
+        cls.cat = basket.Catalog(cls.db)
+
+    def run_basket(self, text, city="תל אביב - יפו", radius=15):
+        return basket.compare(self.db, self.cat, text, city, radius, now=fixture.NOW, geo=fixture.GEO)
+
+    def test_order_and_totals(self):
+        r = self.run_basket("חלב טרה 3%\nלחם אחיד\nקוטג שטראוס")
+        base = 6.5 + 7.5 + 5.5
+        tot = {b["branch"]: b["total"] for b in r["branches"]}
+        self.assertAlmostEqual(tot["ב רמת גן"], round(6.5 * .95, 2) + round(7.5 * .95, 2) + round(5.5 * .95, 2), 2)
+        self.assertAlmostEqual(tot["א תל אביב"], base, 2)
+        self.assertEqual(r["branches"][0]["branch"], "ב רמת גן")
+        self.assertEqual([b["branch"] for b in r["branches"]][-1], "ג תל אביב")
+        self.assertNotIn("ג חיפה", [b["branch"] for b in r["branches"]])      # outside 15 km
+
+    def test_radius_and_distance(self):
+        r = self.run_basket("חלב טרה 3%", radius=2)
+        self.assertEqual({b["branch"] for b in r["branches"]}, {"א תל אביב", "ג תל אביב"})
+        r = self.run_basket("חלב טרה 3%", radius=500)
+        self.assertEqual(len(r["branches"]), 5)
+
+    def test_missing_item_is_reported_and_ranked_after_complete(self):
+        r = self.run_basket("חלב טרה 3%\n12 ביצים L")
+        b3 = [b for b in r["branches"] if b["branch"] == "ב רמת גן"][0]
+        self.assertEqual(b3["missing"], ["12 ביצים L"])
+        self.assertEqual([i for i in b3["items"] if not i["found"]][0]["text"], "לא נמצא בסניף הזה")
+        self.assertEqual(r["branches"][-1]["branch"], "ב רמת גן")      # incomplete after complete ones? it is the only incomplete
+        self.assertGreater(b3["estimated_total"], b3["total"])
+
+    def test_savings(self):
+        r = self.run_basket("חלב טרה 3%\nלחם אחיד")
+        tots = [b["estimated_total"] for b in r["branches"]]
+        top = r["branches"][0]
+        self.assertAlmostEqual(top["saving_vs_dearest"], round(max(tots) - min(tots), 2), 2)
+        self.assertAlmostEqual(top["saving_vs_average"], round(sum(tots) / len(tots) - top["estimated_total"], 2), 2)
+
+    def test_weighted_kilo(self):
+        r = self.run_basket("2 קילו עגבניות")
+        a = [b for b in r["branches"] if b["branch"] == "א תל אביב"][0]
+        self.assertAlmostEqual(a["total"], 15.8, 2)
+
+    def test_promo_applied_and_club_separate(self):
+        db = fixture.build()
+        fixture.add_promo(db, 1, "p1", "7290000000002", "2 ב-11", 2, price=11.0)
+        fixture.add_promo(db, 1, "p2", "7290000000002", "מועדון 2 ב-9", 2, price=9.0, club=1)
+        cat = basket.Catalog(db)
+        r = basket.compare(db, cat, "2 חלב טרה 3%", "תל אביב - יפו", 5, now=fixture.NOW, geo=fixture.GEO)
+        a = [b for b in r["branches"] if b["branch"] == "א תל אביב"][0]
+        self.assertEqual(a["total"], 11.0)                              # headline: public promo only
+        it = a["items"][0]
+        self.assertEqual(it["promo"]["saving"], 2.0)
+        self.assertEqual(it["club_note"]["total_with_club"], 9.0)
+        self.assertTrue(it["club_note"]["needs_club"])
+
+    def test_expired_promo_ignored(self):
+        db = fixture.build()
+        fixture.add_promo(db, 1, "p1", "7290000000002", "פג", 1, price=1.0, end=fixture.NOW - 86400)
+        r = basket.compare(db, basket.Catalog(db), "חלב טרה 3%", "תל אביב - יפו", 5, now=fixture.NOW, geo=fixture.GEO)
+        self.assertEqual([b for b in r["branches"] if b["branch"] == "א תל אביב"][0]["total"], 6.5)
+
+    def test_variants_and_freshness(self):
+        r = self.run_basket("חלב תנובה 3%\nקפה נמס עלית 200 גרם\nלחם אחיד")
+        self.assertIn("split_two", r["variants"])
+        self.assertIn("cheaper_equivalents", r["variants"])
+        self.assertGreater(r["variants"]["cheaper_equivalents"]["saving"], 0)
+        self.assertTrue(r["prices_as_of"].startswith("מחירים מעודכנים ל-10.12.2026 04:30"))
+
+    def test_unknown_location(self):
+        with self.assertRaises(ValueError):
+            self.run_basket("חלב", city="עיר שלא קיימת")
+
+    def test_online_link(self):
+        r = self.run_basket("חלב טרה 3%")
+        self.assertEqual([b for b in r["branches"] if b["chain"] == "רשת א"][0]["order_online"], "https://a.example/online")
+
+
+class TestApi(unittest.TestCase):
+    def test_endpoints(self):
+        try:
+            from fastapi.testclient import TestClient
+            from fastapi import FastAPI
+        except Exception:
+            self.skipTest("fastapi/httpx not installed")
+        import tempfile, router
+        p = os.path.join(tempfile.mkdtemp(), "g.db")
+        fixture.build(p).close()
+        os.environ["GROCERY_DB"] = p
+        basket.load_geo = lambda: fixture.GEO
+        app = FastAPI(); app.include_router(router.router)
+        c = TestClient(app)
+        self.assertTrue(c.get("/grocery/health").json()["ok"])
+        self.assertEqual(len(c.get("/grocery/branches", params={"city": "רמת"}).json()), 2)
+        r = c.post("/grocery/basket", json={"items": "חלב טרה 3%, לחם אחיד", "location": "רמת גן", "radius_km": 5})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(c.post("/grocery/basket", json={"items": "חלב", "location": "???"}).status_code, 400)
+
+
+if __name__ == "__main__":
+    unittest.main()

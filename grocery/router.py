@@ -1,0 +1,85 @@
+"""grocery/router.py - FastAPI router.  Mount in server.py:  from grocery.router import router; app.include_router(router)
+Reads only the SQLite database (GROCERY_DB, default grocery/grocery.db).  No outgoing network calls."""
+from __future__ import annotations
+
+import os
+import sqlite3
+import time
+from typing import Any, Optional
+
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel
+
+try:
+    from . import basket
+except ImportError:                       # run as a plain module in tests
+    import basket  # type: ignore
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+router = APIRouter(prefix="/grocery", tags=["grocery"])
+_cache = {"path": None, "mtime": None, "db": None, "cat": None}
+
+
+def db_path():
+    return os.environ.get("GROCERY_DB", os.path.join(HERE, "grocery.db"))
+
+
+def get_db():
+    p = db_path()
+    if not os.path.exists(p):
+        raise HTTPException(503, "מסד המחירים עדיין לא נטען")
+    m = os.path.getmtime(p)
+    if _cache["path"] != p or _cache["mtime"] != m:
+        db = sqlite3.connect("file:%s?mode=ro" % p.replace("\\", "/"), uri=True, check_same_thread=False)
+        try:
+            cat = basket.Catalog(db)
+        except sqlite3.OperationalError:
+            raise HTTPException(503, "שכבת המוצרים עדיין לא נבנתה (products.py)")
+        _cache.update(path=p, mtime=m, db=db, cat=cat)
+    return _cache["db"], _cache["cat"]
+
+
+class BasketRequest(BaseModel):
+    items: Any                         # free text, or a list of lines
+    location: Any                      # "עיר" or {"city": ..} or {"lat":..,"lon":..}
+    radius_km: Optional[float] = 10
+
+
+@router.post("/basket")
+def post_basket(req: BasketRequest):
+    db, cat = get_db()
+    try:
+        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/branches")
+def get_branches(city: Optional[str] = None, chain: Optional[str] = None, limit: int = Query(100, le=500)):
+    db, _ = get_db()
+    q = ("SELECT c.name,b.name,b.address,b.city,b.prices_at,c.online_url FROM branches b JOIN chains c ON c.id=b.chain_id "
+         "WHERE b.prices_at IS NOT NULL")
+    args = []
+    if city:
+        q += " AND b.city LIKE ?"; args.append("%" + city + "%")
+    if chain:
+        q += " AND c.name LIKE ?"; args.append("%" + chain + "%")
+    q += " ORDER BY c.name,b.city LIMIT ?"; args.append(limit)
+    return [dict(chain=r[0], branch=r[1], address=r[2], city=r[3], prices_as_of=basket.fmt_time(r[4]), order_online=r[5])
+            for r in db.execute(q, args)]
+
+
+@router.get("/health")
+def get_health():
+    p = db_path()
+    if not os.path.exists(p):
+        return dict(ok=False, reason="no database")
+    db, _ = get_db()
+    one = lambda s: db.execute(s).fetchone()[0]
+    chains = [dict(chain=r[0], branches=r[1], oldest=basket.fmt_time(r[2]), newest=basket.fmt_time(r[3]))
+              for r in db.execute("SELECT c.name,COUNT(b.id),MIN(b.prices_at),MAX(b.prices_at) FROM chains c LEFT JOIN branches b "
+                                  "ON b.chain_id=c.id AND b.prices_at IS NOT NULL GROUP BY c.id")]
+    newest = one("SELECT MAX(prices_at) FROM branches")
+    return dict(ok=True, branches=one("SELECT COUNT(*) FROM branches WHERE prices_at IS NOT NULL"), products=one("SELECT COUNT(*) FROM products"),
+                prices=one("SELECT COUNT(*) FROM prices"), newest=basket.fmt_time(newest),
+                stale=bool(newest and time.time() - newest > 36 * 3600), chains=chains)

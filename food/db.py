@@ -12,7 +12,18 @@ import time
 
 from . import config
 
-STORED_SOURCES = ("clickeat",)          # the only sources allowed into restaurants / zones / dishes
+import os
+
+MENU_TTL_HOURS = float(os.environ.get("FOOD_MENU_TTL_HOURS", "24"))
+
+
+def stored_sources():
+    """Sources allowed into restaurants / zones / dishes. Mishloha by the owner's decision of 2026-12-10
+    (see README); FOOD_STORE_MISHLOHA=0 takes it back to index + live only."""
+    out = ["clickeat"]
+    if os.environ.get("FOOD_STORE_MISHLOHA", "1") not in ("0", "false", "off", ""):
+        out.append("mishloha")
+    return tuple(out)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS restaurants (
   id TEXT PRIMARY KEY, source TEXT NOT NULL, name TEXT NOT NULL, chain TEXT, city TEXT,
@@ -43,13 +54,17 @@ def connect(path=None):
     return con
 
 
-def save_catalogue(con, rest, zones, dishes):
+def save_catalogue(con, rest, zones, dishes, replace_zones=True):
     """Store one restaurant of a stored source. Rewrites dishes only when the menu changed. -> changed?"""
-    if rest["source"] not in STORED_SOURCES:
+    if rest["source"] not in stored_sources():
         raise ValueError("source %s may not be stored" % rest["source"])
     key = sorted((d["name"], d["price"], d.get("category") or "", bool(d.get("in_stock", True))) for d in dishes)
     h = hashlib.sha1(json.dumps([key, sorted((z["city"], z.get("fee"), z.get("min_order")) for z in zones)],
                                 ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
+    if not replace_zones:                # zones arrive one city at a time: keep the others, hash the menu alone
+        h = hashlib.sha1(json.dumps(key, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
+        con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)",
+                        [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
     row = con.execute("SELECT menu_hash FROM restaurants WHERE id=?", (rest["id"],)).fetchone()
     now = time.time()
     if row and row["menu_hash"] == h:
@@ -59,7 +74,8 @@ def save_catalogue(con, rest, zones, dishes):
                 (rest["id"], rest["source"], rest["name"], rest.get("chain"), rest.get("city"),
                  json.dumps(rest.get("cuisines") or [], ensure_ascii=False), rest.get("kosher"),
                  rest.get("kosher_label"), rest.get("order_url"), h, now))
-    con.execute("DELETE FROM zones WHERE restaurant_id=?", (rest["id"],))
+    if replace_zones:
+        con.execute("DELETE FROM zones WHERE restaurant_id=?", (rest["id"],))
     con.execute("DELETE FROM dishes WHERE restaurant_id=?", (rest["id"],))
     con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)",
                     [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
@@ -68,6 +84,16 @@ def save_catalogue(con, rest, zones, dishes):
                       d.get("category") or "", 1 if d.get("in_stock", True) else 0)
                      for d in dishes if d.get("price") is not None])
     return True
+
+
+def stored_menu(con, restaurant_id, max_age_hours=None):
+    """-> (updated_at, [dish dicts]) when a stored menu exists and is young enough, else None."""
+    row = con.execute("SELECT updated_at FROM restaurants WHERE id=?", (restaurant_id,)).fetchone()
+    if not row or not row["updated_at"]:
+        return None
+    if max_age_hours is not None and time.time() - row["updated_at"] > max_age_hours * 3600:
+        return None
+    return row["updated_at"], [dict(x) for x in con.execute("SELECT * FROM dishes WHERE restaurant_id=?", (restaurant_id,))]
 
 
 def catalogue_for_city(con, city):
