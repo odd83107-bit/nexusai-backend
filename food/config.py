@@ -11,7 +11,7 @@ USER_AGENT = os.environ.get("FOOD_USER_AGENT", "Mozilla/5.0 (compatible; food-ca
 HTTP_TIMEOUT = float(os.environ.get("FOOD_HTTP_TIMEOUT", "20"))
 
 # Live side.
-LIVE_TIMEOUT = float(os.environ.get("FOOD_LIVE_TIMEOUT", "8"))
+LIVE_TIMEOUT = float(os.environ.get("FOOD_LIVE_TIMEOUT", "12"))
 LIVE_CACHE_SECONDS = int(os.environ.get("FOOD_LIVE_CACHE_SECONDS", "900"))
 LIVE_PER_MINUTE = int(os.environ.get("FOOD_LIVE_PER_MINUTE", "60"))
 

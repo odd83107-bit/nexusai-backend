@@ -9,11 +9,15 @@ import json
 import time
 
 from . import config, db, http, live
-from .dishes import canon_city, dish_match, find_city, is_lesser, norm, serves, size_of
+from .dishes import canon_city, dish_match, find_city, is_lesser, is_side, norm, serves, size_of
 from .query import parse
 from .sources import clickeat, mishloha, whitelabel
 
-CATEGORY_OF_TYPE = {"סלט": "סלטים", "נודלס": "אסייתי", "סטייק": "בשרים", "קבב": "בשרים", "שניצל": "בשרים"}
+# Mishloha's category pages that exist (checked 2026-12-10; the others answer 404). Dish type -> category page.
+FALLBACK_CATEGORIES = ["בשרים", "כריכים", "איטלקי", "אסייתי", "חומוס", "קינוחים"]
+CATEGORY_OF_TYPE = {"סלט": "סלטים", "נודלס": "אסייתי", "סטייק": "בשרים", "קבב": "בשרים", "שניצל": "בשרים",
+                    "פסטה": "איטלקי", "כריך": "כריכים", "טוסט": "כריכים", "שקשוקה": "בשרים", "ארוחת בוקר": "כריכים",
+                    "ג'חנון": "בשרים", "מלאווח": "בשרים", "גלידה": "קינוחים", "בורקס": "כריכים", "סביח": "חומוס", "קפה": "כריכים"}
 WORST = {"live": 0, "cached": 0, "skipped": 0, "limited": 1, "error": 2, "refused": 3, "off": 4}
 
 
@@ -23,6 +27,11 @@ def _fetch(url):
 
 def _money(x):
     return ("%.2f" % x).rstrip("0").rstrip(".")
+
+
+def wants_menu(q):
+    """Does this query ask about dishes (a type, a cuisine, or any dish word)?"""
+    return bool(q["dish_type"] or q["cuisine"] or q["words"])
 
 
 def pick_dish(dishes, q):
@@ -38,8 +47,8 @@ def pick_dish(dishes, q):
         kind, by_name = dish_match(d["name"], d.get("category") or "")
         if q["dish_type"] and kind != q["dish_type"]:
             continue
-        if not q["dish_type"] and kind is None:
-            continue
+        if not q["dish_type"] and is_side(d["name"], d.get("category") or ""):
+            continue                                     # a word or a cuisine: any main dish, never a side or a deal line
         text = norm(d["name"] + " " + (d.get("description") or ""))
         if any(w not in text for w in q["words"]):
             continue
@@ -59,22 +68,40 @@ def pick_dish(dishes, q):
 
 
 def delivery_terms(page_terms, card=None):
-    """-> dict(fee, fee_max, fee_from, fee_text, min_order, time). fee None = unknown, 0 = the page says free."""
-    t = page_terms or {}
+    """One answer from the two places that state delivery terms.
+
+    card  = the listing of the searched city: the fee, minimum and time for THAT city ("₪22 משלוח").
+    page  = the restaurant's own page: one firm value, or a range over all its delivery zones
+            ("₪1-20 משלוח", "₪1-90 מינימום", "1-100 דקות") whose low end is often a filler (0, 1 or 3).
+    Order of trust: a firm value on the page; the city listing; otherwise the range is shown as a range and
+    never added up. A listing that says "free" proves nothing. A minimum or a time whose low end is 0 or 1 is
+    never shown. -> dict(fee, fee_max, fee_from, fee_text, min_order, min_order_max, time). fee None = unknown."""
+    t, c = page_terms or {}, card or {}
+    lo, hi = t.get("fee_low"), t.get("fee_high")
     out = {"fee": None, "fee_max": None, "fee_from": False, "fee_text": "דמי משלוח: באתר ההזמנה",
-           "min_order": t.get("min_order"), "min_order_max": t.get("min_order_max"), "time": t.get("time_text")}
+           "min_order": None, "min_order_max": None, "time": None}
     if t.get("free"):
         out.update(fee=0.0, fee_max=0.0, fee_text="משלוח חינם")
-    elif t.get("fee_low") is not None:
-        lo, hi = t["fee_low"], t.get("fee_high") or t["fee_low"]
-        out.update(fee=lo, fee_max=hi, fee_from=hi > lo,
-                   fee_text="משלוח %s–%s ₪" % (_money(lo), _money(hi)) if hi > lo else "משלוח %s ₪" % _money(lo))
-    elif card and card.get("fee"):                        # listing card only: a lower bound, and never "free"
-        out.update(fee=card["fee"], fee_from=True, fee_text="משלוח מ-%s ₪" % _money(card["fee"]))
-    if out["min_order"] is None and card:
-        out["min_order"] = card.get("min_order")
-    if not out["time"] and card:
-        out["time"] = card.get("time_text")
+    elif lo is not None and (hi is None or hi == lo):
+        out.update(fee=lo, fee_max=lo, fee_text="משלוח %s ₪" % _money(lo))
+    elif c.get("fee"):
+        out.update(fee=c["fee"], fee_max=c["fee"], fee_text="משלוח %s ₪" % _money(c["fee"]))
+    elif lo is not None:                                  # a range over all zones: shown, never added up
+        out.update(fee_text="משלוח %s–%s ₪, לפי המרחק" % (_money(lo), _money(hi)) if lo >= 2
+                   else "משלוח עד %s ₪, לפי המרחק" % _money(hi))
+
+    mlo, mhi = t.get("min_order"), t.get("min_order_max")
+    if mlo is not None and not mhi and mlo >= 2:
+        out["min_order"] = mlo
+    elif c.get("min_order"):
+        out["min_order"] = c["min_order"]
+    elif mlo is not None and mlo >= 2:
+        out.update(min_order=mlo, min_order_max=mhi)
+
+    page_time = t.get("time_text")
+    if page_time and page_time.split("-")[0].strip() in ("0", "1"):
+        page_time = None                                  # "1-100 דק'" is a filler, not a time
+    out["time"] = c.get("time_text") or page_time
     return out
 
 
@@ -168,7 +195,7 @@ def drain(fetch=None, con=None, pause=0.0, limit=None):
             sid = _pending.pop(0)
         if live.peek(("terms", sid)) is not None:
             continue
-        terms, st, _ = live.ask(("terms", sid), lambda: read_terms(sid, fetch))
+        terms, st, _ = live.ask(("terms", sid), lambda: read_terms(sid, fetch), limiter=live.background_limit)
         if st in ("limited", "refused"):
             if st == "limited":
                 with _pending_lock:
@@ -222,6 +249,8 @@ def _stored_rows(q, now, con, skip_source=None):
         terms = json.loads(r["terms"]) if r["terms"] else {}
         if serves(terms.get("city"), q["city"]) is False:
             continue
+        if q["cuisine"] and not q["dish_type"] and q["cuisine"] not in (r["cuisines"] or ""):
+            continue
         dish = pick_dish(dishes, q)
         if not dish:
             continue
@@ -230,7 +259,8 @@ def _stored_rows(q, now, con, skip_source=None):
         rest = {"name": r["name"], "chain": r["chain"], "kosher": r["kosher"], "kosher_label": r["kosher_label"],
                 "order_url": r["order_url"], "image": r["image"], "address": terms.get("address"),
                 "city": terms.get("city"), "hours": terms.get("hours")}
-        rows.append(_row(rest, dish, delivery_terms(terms, {"min_order": r["min_order"]}), q, r["source"],
+        rows.append(_row(rest, dish, delivery_terms(terms, {"fee": r["fee"] if r["source"] == "mishloha" else None, "min_order": r["min_order"],
+                                                "time_text": r["zone_time"]}), q, r["source"],
                          r["updated_at"], now, stored=True))
     return rows
 
@@ -281,9 +311,29 @@ def _chain_search(q, chain, now, fetch):
 def _mishloha_search(q, now, fetch, menu_loader, con, notes):
     """-> (rows, status, answered?)"""
     rows = []
-    category = CATEGORY_OF_TYPE.get(q["dish_type"], q["dish_type"]) or q["cuisine"]
-    cards, status, at = live.ask(("city", category, q["city"]),
-                                 lambda: mishloha.parse_city_page(fetch(mishloha.city_url(category, q["city"]))), now)
+    category = CATEGORY_OF_TYPE.get(q["dish_type"], q["dish_type"]) or q["cuisine"] or FALLBACK_CATEGORIES[0]
+
+    def city_cards(cat):
+        def load():
+            try:
+                return mishloha.parse_city_page(fetch(mishloha.city_url(cat, q["city"])))
+            except IOError as e:
+                if "404" in str(e):
+                    return []                            # no such page for this category / city: an empty answer, not a failure
+                raise
+        return live.ask(("city", cat, q["city"]), load, now)
+    cards, status, at = city_cards(category)
+    if cards == [] and status in ("live", "cached") and q["words"] and not q["dish_type"] and not q["cuisine"]:
+        merged, seen = [], set()                         # an unknown dish word: look for it in the menus of the broad categories
+        for cat in FALLBACK_CATEGORIES:
+            got, st, at = city_cards(cat)
+            for c in got or []:
+                if c["source_id"] not in seen:
+                    seen.add(c["source_id"])
+                    merged.append(c)
+            if len(merged) >= config.MENUS_PER_SEARCH or st not in ("live", "cached"):
+                break
+        cards, category = merged, FALLBACK_CATEGORIES[0]
     link = lambda c: mishloha.order_url(c["source_id"], c["slug"])
     if cards and status == "live" and con is not None:
         try:                                             # the index: name, city, cuisine, kashrut, link. No prices.
@@ -306,10 +356,10 @@ def _mishloha_search(q, now, fetch, menu_loader, con, notes):
     cards = [c for c in cards if serves(find_city(c["name"])[0], q["city"]) is not False]
 
     kept = {}
-    if store and q["dish_type"]:
+    if store and wants_menu(q):
         for c in cards:
             kept[c["source_id"]] = db.stored_menu(con, "mishloha:%s" % c["source_id"], db.MENU_TTL_HOURS)
-    need = [c for c in cards if q["dish_type"] and not kept.get(c["source_id"])][:config.MENUS_PER_SEARCH]
+    need = [c for c in cards if wants_menu(q) and not kept.get(c["source_id"])][:config.MENUS_PER_SEARCH]
     deadline = time.time() + config.SEARCH_SECONDS
 
     later = config.TERMS_MODE == "later"
@@ -339,7 +389,7 @@ def _mishloha_search(q, now, fetch, menu_loader, con, notes):
         sid, rid = c["source_id"], "mishloha:%s" % c["source_id"]
         rest = dict(c, order_url=link(c))
         dishes, terms, m_at, from_store, read_ok = None, {}, at, False, False
-        if not q["dish_type"]:
+        if not wants_menu(q):
             pass
         elif kept.get(sid):
             m_at, dishes, terms = kept[sid]
@@ -355,7 +405,7 @@ def _mishloha_search(q, now, fetch, menu_loader, con, notes):
                     db.save_catalogue(con, {"id": rid, "source": "mishloha", "name": c["name"], "cuisines": [category],
                                             "kosher": c["kosher"], "kosher_label": c["kosher_label"],
                                             "order_url": rest["order_url"], "image": c.get("image"), "terms": terms},
-                                      [{"city": q["city"], "fee": c["fee"], "min_order": c["min_order"]}],
+                                      [{"city": q["city"], "fee": c["fee"], "min_order": c["min_order"], "time_text": c["time_text"]}],
                                       dishes, replace_zones=False)
                 except Exception:
                     pass
@@ -378,12 +428,17 @@ def _mishloha_search(q, now, fetch, menu_loader, con, notes):
         rest.update(address=terms.get("address"), city=terms.get("city"), hours=terms.get("hours"))
         if serves(terms.get("city"), q["city"]) is False:
             continue
+        if not terms.get("city") and terms.get("address") and find_city(c["name"])[0] is None:
+            there = find_city(terms["address"])[0]       # no city in the branch name: the address ends with the town
+            if serves(there, q["city"]) is False or (there is None and norm(q["city"]) not in norm(terms["address"])):
+                continue
+        rest["city"] = rest.get("city") or find_city(c["name"])[0]
         dish = None
-        if q["dish_type"] and dishes is not None:
+        if wants_menu(q) and dishes is not None:
             dish = pick_dish(dishes, q)
             if not dish:
                 continue                                 # menu read, no such dish in that size: not a result
-        elif q["dish_type"]:
+        elif wants_menu(q):
             unread += 1
         rows.append(_row(rest, dish, delivery_terms(terms, c), q, "mishloha", m_at or at, now, stored=from_store))
     if store:
@@ -417,7 +472,7 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     if not q["city"]:
         notes.append("כתבו גם עיר (למשל \"פיצה משפחתית בפתח תקווה\") — דמי המשלוח והמסעדות תלויים בעיר.")
         return out
-    if not (q["dish_type"] or q["cuisine"] or chain):
+    if not (wants_menu(q) or chain):
         notes.append("כתבו סוג מנה או מטבח (פיצה, המבורגר, סושי, שווארמה…).")
         return out
 
@@ -434,7 +489,7 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     else:
         rows, status, answered = _mishloha_search(q, now, fetch, menu_loader, con, notes)
         covered = "mishloha" if answered else None       # these restaurants came from the listing, not twice
-    if con is not None and q["dish_type"]:
+    if con is not None and wants_menu(q):
         rows.extend(_stored_rows(q, now, con, skip_source=covered))
     if own and con is not None:
         con.close()
@@ -443,6 +498,12 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
         rows = [r for r in rows if r["dish_price"] is None or (r["total"] if r["total"] is not None else r["dish_price"]) <= q["budget"]]
         rows = [r for r in rows if r["dish_price"] is not None] or rows
     # priced totals first, then a price without a known fee, then restaurants with no price at all
+    # the searched city's own restaurants first; a neighbouring town only when the city itself has almost nothing
+    local = [r for r in rows if not r["other_city"]]
+    if len([r for r in local if not r["price_missing"]]) >= 3:
+        rows = local
+    elif len(local) < len(rows):
+        notes.append("יש מעט מסעדות ב%s עצמה — מוצגות גם מסעדות מערים צמודות, מסומנות בשם העיר." % q["city"])
     if q["free_delivery"]:
         had = len(rows)
         rows = [r for r in rows if r["delivery_fee"] == 0 and not r["total_from"]]
@@ -450,33 +511,36 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
             notes.append("לא נמצאה מסעדה שדף ההזמנה שלה מציין משלוח חינם. יש %d מסעדות עם דמי משלוח — חפשו בלי \"משלוח חינם\" כדי לראות אותן." % had)
     # ONE number decides everything: total = dish + the lower end of the delivery fee. The order follows it,
     # and the "cheapest" label goes to the first row, so the label and the order can never disagree.
-    rows.sort(key=lambda r: (0, r["total"], r["total_max"] if r["total_max"] is not None else r["total"]) if r["total"] is not None else
-              ((1, r["dish_price"], 0) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999, 0)))
+    # the city's own restaurants before any neighbouring town's, each group by the same total
+    rows.sort(key=lambda r: (r["other_city"],) + ((0, r["total"], r["total_max"] if r["total_max"] is not None else r["total"]) if r["total"] is not None else
+              ((1, r["dish_price"], 0) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999, 0))))
     if rows and rows[0]["total"] is not None:
         rows[0]["cheapest"] = True
 
     if status == "off" and not rows:
         notes.append("המקור כבוי כרגע.")
-    elif status in ("limited", "error", "refused") and not rows:
-        notes.append("לא ניתן לבדוק כרגע מול הספק — נסו שוב בעוד דקה.")
-    elif not rows and not notes:
+    elif not rows and status in ("live", "cached", "skipped") and wants_menu(q):
+        what = " ".join(q["words"]) if q["words"] and not q["dish_type"] else (q["dish_type"] or q["cuisine"])
         why = []
-        if q["words"]:
-            why.append("אין מנה עם המילים: %s" % " ".join(q["words"]))
         if q["budget"] is not None:
-            why.append("אין תוצאה עד %s ₪" % _money(q["budget"]))
+            why.append("עד %s ₪" % _money(q["budget"]))
         if q["kosher"]:
-            why.append("אין מסעדה בכשרות שביקשתם")
+            why.append("בכשרות שביקשתם")
         if q["size"]:
-            why.append("אין מנה בגודל \"%s\"" % q["size"])
-        notes.append("לא נמצאו תוצאות ב%s" % q["city"] + (" — " + "; ".join(why) + ". נסו חיפוש רחב יותר." if why else " לסוג המנה הזה."))
+            why.append("בגודל \"%s\"" % q["size"])
+        if q["free_delivery"]:
+            why.append("עם משלוח חינם")
+        notes.append("לא מצאנו %s%s ב%s. נסו שם אחר, סוג מטבח (אסייתי, איטלקי…), פחות סינונים או עיר סמוכה."
+                     % (what, (" " + " ".join(why)) if why else "", q["city"]))
+    elif status in ("limited", "error", "refused") and not rows:
+        notes.append("לא ניתן לבדוק כרגע מול הספק, ואין עדיין מסעדות שמורות ב%s לסוג המנה הזה — נסו שוב בעוד דקה." % q["city"])
     shown = rows[:limit]
+    if rows and status in ("limited", "error", "refused") and not any(r["checked_minutes_ago"] is not None for r in shown):
+        notes.append("לא ניתן לבדוק כרגע מול הספק — מוצגים מחירים שמורים, עם תאריך העדכון על כל תוצאה.")
     if shown and q["mode"] == "delivery":
-        notes.append("דמי המשלוח והמינימום הם כפי שמפורסם בדף המסעדה. המחיר הסופי לכתובת המדויקת נקבע באתר ההזמנה.")
+        notes.append("דמי המשלוח והמינימום הם לעיר %s, כפי שהספק מפרסם. המחיר הסופי לכתובת המדויקת נקבע באתר ההזמנה." % q["city"])
         if any(r["delivery_fee"] is None and not r["price_missing"] for r in shown):
             notes.append("במסעדות שכתוב בהן \"דמי משלוח: באתר ההזמנה\" הסכום הוא מחיר המנה בלבד; הן מופיעות אחרי המסעדות עם סכום מלא.")
-        if any(r["total_from"] for r in shown):
-            notes.append("כשדמי המשלוח הם טווח (למשל 0–32 ₪, לפי המרחק), הסכום מוצג כ\"מ-\" והדירוג לפי הקצה הנמוך.")
         if q["street"]:
             notes.append("הרחוב (%s) לא נשלח לספק — אין דרך לבדוק לפי כתובת מבחוץ." % q["street"])
     if any(r["below_minimum"] for r in shown):

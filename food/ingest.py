@@ -57,9 +57,9 @@ def run_mishloha(con, cities, categories, max_menus=100, pause=None, fetch=None,
             time.sleep(pause)
             for c in cards:
                 rid = "mishloha:%s" % c["source_id"]
-                zone = [{"city": city, "fee": c["fee"], "min_order": c["min_order"]}]
+                zone = [{"city": city, "fee": c["fee"], "min_order": c["min_order"], "time_text": c["time_text"]}]
                 if db.stored_menu(con, rid, db.MENU_TTL_HOURS):
-                    con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)", [(rid, city, c["fee"], c["min_order"])])
+                    db._put_zones(con, rid, zone)
                     stats["fresh"] += 1
                     continue
                 if stats["menus_read"] >= max_menus:

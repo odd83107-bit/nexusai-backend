@@ -34,7 +34,7 @@ QUERY_ALIASES = {"פיצות": "פיצה", "בורגר": "המבורגר", "המ
 SIDE_CATEGORIES = ["שתי", "רטב", "תוספ", "קינוח", "משקאות", "בקבוק", "מתנה", "gift", "אביזר", "נלוו"]
 # words in a title that mean it is an add-on, not the dish
 SIDE_WORDS = ["רוטב", "תוספת ל", "תוספת על", "תוספת:", "שובר", "גיפט", "הטבת", "לחמניות", "ילדים", "בהרכבה",
-              "לחם שום", "קרואסון", "ספרינג", "אגרול", "סמבוסק", "1 יח", "2 יח", "יחידה אחת"]
+              "לחם שום", "קרואסון", "ספרינג", "אגרול", "סמבוסק", "1 יח", "2 יח", "יחידה אחת", "בצק ", "בצק\"", "להכנה", "קפוא"]
 
 SIZES = {
     "משפחתית": ["משפחתית", "משפחתי", " L ", "XL", "ענקית", "גדולה"],
@@ -101,6 +101,12 @@ PROMO = re.compile(r"\d\s*₪|₪\s*\d|\d\s*(?:ש\"ח|שח|שקל)|(?<![א-ת])�
 def is_promo(name):
     """A deal or promotion line ("פיצה מרגריטה משפחתית ב 24.1 ₪"), not a dish with a menu price."""
     return PROMO.search(norm(name)) is not None
+
+
+def is_side(name, category=""):
+    """An add-on, a drink, a dessert, a sauce, a deal line: never "the dish" of a cuisine search."""
+    n = " " + norm(name) + " "
+    return any(w in norm(category) for w in SIDE_CATEGORIES) or any(w in n for w in SIDE_WORDS) or is_promo(name)
 
 
 def dish_match(name, category=""):

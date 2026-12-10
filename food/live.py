@@ -17,7 +17,10 @@ _limit = http.RateLimit(config.LIVE_PER_MINUTE)
 stats = {"asked": 0, "cached": 0, "limited": 0, "errors": 0, "refused": 0}
 
 
-def ask(key, loader, now=None):
+background_limit = http.RateLimit(max(1, config.LIVE_PER_MINUTE // 3))     # the background reader's own budget
+
+
+def ask(key, loader, now=None, limiter=None):
     """-> (value or None, status, checked_at). status: live | cached | limited | error | refused."""
     now = time.time() if now is None else now
     with _lock:
@@ -28,7 +31,7 @@ def ask(key, loader, now=None):
     if hit:
         stats["cached"] += 1
         return hit[1], "cached", hit[0]
-    if not _limit.try_acquire(now):
+    if not (limiter or _limit).try_acquire(now):
         stats["limited"] += 1
         return None, "limited", None
     stats["asked"] += 1
@@ -64,6 +67,7 @@ def put(key, value, now=None):
 def reset(per_minute=None):
     _cache.clear()
     _limit.calls = []
+    background_limit.calls = []
     _limit.per_minute = per_minute or config.LIVE_PER_MINUTE
     for k in stats:
         stats[k] = 0

@@ -1,0 +1,2532 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "diez",
+    "name": "דיאז",
+    "base_url": "https://diez.co.il",
+    "site": "https://diez.co.il",
+    "vertical": "music",
+    "products": 26988,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "כלי נגינה: גיטרות, קלידים ופסנתרים, כלי קשת ונשיפה, נרתיקים ואביזרים",
+    "categories": [
+      "guitars",
+      "keys",
+      "bowed",
+      "wind",
+      "accessories"
+    ],
+    "sample_titles": [
+      "גיטרה חשמלית  שכטר SCHECTER  Hellraiser C-7 FR S, Black Cherry",
+      "ארגז קשיח לגיטרה חשמלית JACKSON Case 6/7 RR Randy Rhoads RH",
+      "גיטרה חשמלית שמאלית שכטר SCHECTER Hellraiser C-1, Black Cherry"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוסף לעגלה",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://diez.co.il/product/%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%97%d7%a9%d7%9e%d7%9c%d7%99%d7%aa-%d7%a9%d7%9b%d7%98%d7%a8-schecter-hellraiser-c-7-fr-s-black-cherry/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (21%), brand field (50%), model code in title (77%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.97,
+      "store_category": 1.0,
+      "brand": 0.33,
+      "model": 0.69,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "price_range_share": 0.0,
+    "median_price": 1770.0,
+    "live_in_catalogue": false,
+    "notes": "הקטלוג הגדול ביותר שאינו רשום כבר בקובץ אחר. מותג בשדה נפרד רק בחצי מהמוצרים (השאר בכותרת).",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shechter",
+    "name": "שכטר מוסיקה",
+    "base_url": "https://www.shechtermusic.com",
+    "site": "https://www.shechtermusic.com",
+    "vertical": "music",
+    "products": 15369,
+    "priced_share": 1.0,
+    "in_stock_share": 0.82,
+    "what_it_sells": "כלי נגינה, חלקים ואביזרים לגיטרה, ציוד אולפן, תווים",
+    "categories": [
+      "guitars",
+      "accessories",
+      "studio",
+      "sheet_music",
+      "bowed"
+    ],
+    "sample_titles": [
+      "נרתיק לגיטרה חשמלית שחור Moratti gc24-E 8MM PADDED",
+      "מקלדת שליטה Akai Professional MPK Mini IV בצבע אפור",
+      "מקלדת שליטה Akai Professional MPK Mini IV בצבע שחור"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.shechtermusic.com/product/%d7%a0%d7%a8%d7%aa%d7%99%d7%a7-%d7%9c%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%97%d7%a9%d7%9e%d7%9c%d7%99%d7%aa-%d7%a9%d7%97%d7%95%d7%a8-moratti-gc24-e-8mm-padded/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (97%), brand field (73%), model code in title (67%); no barcode field",
+      "sku_examples": [
+        "046-gc24-E",
+        "MPKMINI4GY",
+        "MPKMINI4BK",
+        "MGB-15"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.89,
+      "store_category": 1.0,
+      "brand": 0.99,
+      "model": 0.8,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.027
+    },
+    "price_range_share": 0.0,
+    "median_price": 109.5,
+    "live_in_catalogue": false,
+    "notes": "הרבה חלקי חילוף ואביזרים (חציון מחיר 110 ₪). מק\"ט = מק\"ט יצרן עם קידומת ספק (046-gc24-E, MPKMINI4GY).",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "askol",
+    "name": "אסקול",
+    "base_url": "https://www.askol.co.il",
+    "site": "https://www.askol.co.il",
+    "vertical": "music",
+    "products": 14741,
+    "priced_share": 1.0,
+    "in_stock_share": 0.76,
+    "what_it_sells": "יבואן: הגברה, רמקולים, תאורת במה, כלי נגינה, סטנדים וכבלים",
+    "categories": [
+      "live_sound",
+      "accessories",
+      "keys",
+      "guitars"
+    ],
+    "sample_titles": [
+      "פנס אפקט מיני דרבי LED RGBW 2x10W דגם LIGHTEK MS-2026",
+      "כבל רמקול Speakon מקצועי 4&#215;2.5 ממ&quot;ר באורך 1 מטר עם מחברי Neu",
+      "תיק נשיאה מרופד לזוג סטנדים לרמקולים Apextone BAG 2-STANDS"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "+ מע",
+        "ללא מע"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.askol.co.il/product/ms-2026/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (100%), model code in title (78%); no barcode field",
+      "sku_examples": [
+        "MS-2026",
+        "KR NEUTRIK NL4FX 1m",
+        "BAG 2-STANDS",
+        "HARP-10 MAHOGANY"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.77,
+      "store_category": 1.0,
+      "brand": 0.99,
+      "model": 0.54,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.007
+    },
+    "price_range_share": 0.0,
+    "median_price": 765.0,
+    "live_in_catalogue": false,
+    "notes": "כרבע מהמוצרים תאורת במה (בתחום, לפי החלטת הבעלים). מק\"ט = דגם היצרן.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kolhamusica",
+    "name": "קול המוסיקה",
+    "base_url": "https://kolhamusica.com",
+    "site": "https://kolhamusica.com",
+    "vertical": "music",
+    "products": 11823,
+    "priced_share": 0.99,
+    "in_stock_share": 0.83,
+    "what_it_sells": "כלי נגינה, ציוד אולפן והגברה, כלי נשיפה; גם מקרנים וריהוט לחדרי ישיבות",
+    "categories": [
+      "keys",
+      "wind",
+      "guitars",
+      "studio",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "פסנתר חשמלי NUX NCK-430 שחור",
+      "צלצלי רוח למדיטציה, שחור מט – גובה 36 אינץ&#8217; Meinl FOLMC36BK",
+      "מגבר לגיטרה חשמלית 35W  LX שחור Laney"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://kolhamusica.com/%d7%a4%d7%a1%d7%a0%d7%aa%d7%a8-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-nux-nck-430-%d7%a9%d7%97%d7%95%d7%a8/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (48%), model code in title (75%); no barcode field",
+      "sku_examples": [
+        "050-NCK-430BLACK",
+        "FOLMC36BK",
+        "LX35R",
+        "KORB2+WH"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 297,
+      "type": 0.71,
+      "store_category": 1.0,
+      "brand": 0.99,
+      "model": 0.88,
+      "barcode": 0.0,
+      "condition_marked": 0.007,
+      "bundle": 0.125
+    },
+    "price_range_share": 0.0,
+    "median_price": 586.5,
+    "live_in_catalogue": false,
+    "notes": "כ-1.5% פריטי יד שנייה, מסומנים בכותרת (\"סקסופון טנור יד שניה\"). חלק מהקטלוג מקרנים ולוחות — לא מוזיקה.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "rockphonic",
+    "name": "רוקפוניק",
+    "base_url": "https://rockphonic.co.il",
+    "site": "https://rockphonic.co.il",
+    "vertical": "music",
+    "products": 5635,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "הגברה, כלי נגינה ותאורה",
+    "categories": [
+      "live_sound",
+      "guitars",
+      "wind",
+      "accessories"
+    ],
+    "sample_titles": [
+      "⁧קלמרה חובקת לצינור ולטראס⁩ | ⁦Stone CL641⁩",
+      "⁧פדאל סוסטיין לפסנתר חשמלי⁩ | ⁦Artesia ASP-1⁩",
+      "⁧פסנתר חשמלי עם ליווי אוטומטי וסטנד⁩ | ⁦Ringway RP60 &#8211; שחור⁩"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "הצעת מחיר"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://rockphonic.co.il/product/%d7%a7%d7%9c%d7%9e%d7%a8%d7%94-%d7%97%d7%95%d7%91%d7%a7%d7%aa-%d7%9c%d7%a6%d7%99%d7%a0%d7%95%d7%a8-%d7%95%d7%9c%d7%98%d7%a8%d7%90%d7%a1-stone-cl641/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (99%), model code in title (74%); no barcode field",
+      "sku_examples": [
+        "CL641",
+        "ARTESIA ASP-1",
+        "RINGWAY RP60+stand BLK",
+        "32890 RM702A BRACKET"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.64,
+      "store_category": 1.0,
+      "brand": 0.97,
+      "model": 0.68,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.063
+    },
+    "price_range_share": 0.0,
+    "median_price": 432.0,
+    "live_in_catalogue": false,
+    "notes": "\"הצעת מחיר\" בדף הוא קישור \"הצעת מחיר לעסקים\" בתפריט, לצד הוספה לסל. כשליש תאורה.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ginges",
+    "name": "ג'ינג'ס",
+    "base_url": "https://www.ginges.co.il",
+    "site": "https://www.ginges.co.il",
+    "vertical": "music",
+    "products": 5425,
+    "priced_share": 1.0,
+    "in_stock_share": 0.86,
+    "what_it_sells": "הגברה, תאורה, ציוד אולפן, מיקרופונים, כלי הקשה",
+    "categories": [
+      "live_sound",
+      "studio",
+      "accessories"
+    ],
+    "sample_titles": [
+      "מערכת הגברה SOLTON SIERA",
+      "מערכת הגברה מוגברת SOLTON ACT SAT",
+      "רמקול מוגבר נייד SOLTON MIRA"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.ginges.co.il/product/%d7%9e%d7%a2%d7%a8%d7%9b%d7%aa-%d7%94%d7%92%d7%91%d7%a8%d7%94-%d7%a2%d7%9e%d7%95%d7%93%d7%99%d7%aa-%d7%9e%d7%95%d7%92%d7%91%d7%a8%d7%aa-solton-siera/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (57%), model code in title (60%); no barcode field",
+      "sku_examples": [
+        "8SIS",
+        "8SISAS",
+        "8CASMIRA",
+        "8SILL35"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 299,
+      "type": 0.82,
+      "store_category": 1.0,
+      "brand": 0.74,
+      "model": 0.81,
+      "barcode": 0.0,
+      "condition_marked": 0.01,
+      "bundle": 0.05
+    },
+    "price_range_share": 0.0,
+    "median_price": 475.5,
+    "live_in_catalogue": false,
+    "notes": "כולל מסכי לד ותאורה.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "drumbite",
+    "name": "דראם בייט",
+    "base_url": "https://www.drumbite.co.il",
+    "site": "https://www.drumbite.co.il",
+    "vertical": "music",
+    "products": 5327,
+    "priced_share": 0.77,
+    "in_stock_share": 0.39,
+    "what_it_sells": "תופים, מצילות וכלי הקשה; גם גיטרות, קלידים והגברה (ירושלים)",
+    "categories": [
+      "drums",
+      "guitars",
+      "keys"
+    ],
+    "sample_titles": [
+      "כסא לפסנתר שחור מתכוונן לגובה",
+      "רמקול 15&quot; מוגבר 1500וואט Haymer Q15A",
+      "אודיופיל זן מסנני סאונד שחור Audiofeel Zen"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוסף לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.drumbite.co.il/product/%d7%9b%d7%a1%d7%90-%d7%9c%d7%a4%d7%a1%d7%a0%d7%aa%d7%a8-%d7%a9%d7%97%d7%95%d7%a8-%d7%9e%d7%aa%d7%9b%d7%95%d7%95%d7%a0%d7%9f-%d7%9c%d7%92%d7%95%d7%91%d7%94/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (95%), model code in title (8%); no barcode field",
+      "sku_examples": [
+        "104399",
+        "106694",
+        "104338",
+        "106883"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 286,
+      "type": 0.96,
+      "store_category": 1.0,
+      "brand": 0.96,
+      "model": 0.1,
+      "barcode": 0.0,
+      "condition_marked": 0.007,
+      "bundle": 0.003
+    },
+    "price_range_share": 0.0,
+    "median_price": 1370.5,
+    "live_in_catalogue": false,
+    "notes": "רק 77% מהמוצרים עם מחיר ו-39% במלאי; השאר בהזמנה מיוחדת. מק\"ט פנימי (מספר), הדגם בכותרת בעברית.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shalmon",
+    "name": "שלמון כלי נגינה",
+    "base_url": "https://shalmonmusic.co.il",
+    "site": "https://shalmonmusic.co.il",
+    "vertical": "music",
+    "products": 4371,
+    "priced_share": 1.0,
+    "in_stock_share": 0.57,
+    "what_it_sells": "יבואן: כלי נגינה, מגברים (Laney), הגברה, כבלים",
+    "categories": [
+      "guitars",
+      "amps_effects",
+      "live_sound",
+      "accessories"
+    ],
+    "sample_titles": [
+      "קונטרולר DJ מקצועי ממונע Hercules Dj DJControl T10 – פלטות ויניל 10 אי",
+      "גיטרה חשמלית Stagg Silveray Special | SVY SPCL BK",
+      "גיטרה אקוסטית Vintage מדגם Sauvignon DCE Cut מוגברת"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לעגלה",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "סיטונא"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://shalmonmusic.co.il/product/shalmon-t10-dj-controller"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (93%), model code in title (52%); no barcode field",
+      "sku_examples": [
+        "DJCONTROL T10",
+        "SVY SPCL BK",
+        "SAUVIGNON DCE",
+        "SAUVIGNON DC"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 299,
+      "type": 0.81,
+      "store_category": 0.96,
+      "brand": 0.93,
+      "model": 0.84,
+      "barcode": 0.0,
+      "condition_marked": 0.003,
+      "bundle": 0.007
+    },
+    "price_range_share": 0.0,
+    "median_price": 410.0,
+    "live_in_catalogue": false,
+    "notes": "\"כניסת סיטונאים\" הוא קישור בתפריט; המחיר שנקרא הוא המחיר לגולש רגיל.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "musicgate",
+    "name": "Music Gate",
+    "base_url": "https://musicgate.co.il",
+    "site": "https://musicgate.co.il",
+    "vertical": "music",
+    "products": 4208,
+    "priced_share": 1.0,
+    "in_stock_share": 0.78,
+    "what_it_sells": "גיטרות, תופים, קלידים, הגברה, אביזרים וחלקים לגיטרה",
+    "categories": [
+      "guitars",
+      "accessories",
+      "drums",
+      "keys"
+    ],
+    "sample_titles": [
+      "טיונר לתופים tune-bot Drum Tuners",
+      "טיונר לתופים tune-bot gig Drum Tuners",
+      "גיטרה חשמלית בצבע שחור CORT X-200 BK HSH"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://musicgate.co.il/product/%d7%98%d7%99%d7%95%d7%a0%d7%a8-%d7%9c%d7%aa%d7%95%d7%a4%d7%99%d7%9d-tune-bot-drum-tuners"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (98%), model code in title (69%); no barcode field",
+      "sku_examples": [
+        "063-tune-bot",
+        "063-tune-bot-gig",
+        "081-X200 BK",
+        "050-B-11Pro"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.93,
+      "store_category": 1.0,
+      "brand": 0.99,
+      "model": 0.99,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.143
+    },
+    "price_range_share": 0.0,
+    "median_price": 527.5,
+    "live_in_catalogue": false,
+    "notes": "מותג ב-98%, דגם בכותרת ב-99%.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nextpro",
+    "name": "NEXT-PRO",
+    "base_url": "https://www.next-pro.co.il",
+    "site": "https://www.next-pro.co.il",
+    "vertical": "music",
+    "products": 3671,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "יבואן: הגברה, הקלטה, DJ, תאורה וכלי נגינה",
+    "categories": [
+      "live_sound",
+      "studio",
+      "dj",
+      "accessories"
+    ],
+    "sample_titles": [
+      "מפצל סטנד מיקרופון Alctron MAS020",
+      "זרוע שולחנית למיקרופון Alctron MA601",
+      "מיקרופון למצלמה Alctron M568"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.next-pro.co.il/product/%d7%9e%d7%a4%d7%a6%d7%9c-%d7%a1%d7%98%d7%a0%d7%93-%d7%9e%d7%99%d7%a7%d7%a8%d7%95%d7%a4%d7%95%d7%9f-alctron-mas020/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (99%), model code in title (62%); no barcode field",
+      "sku_examples": [
+        "ALC-MAS020",
+        "ALC-MA601",
+        "ALC-M568",
+        "ALC-LS009"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 299,
+      "type": 0.92,
+      "store_category": 1.0,
+      "brand": 0.99,
+      "model": 0.73,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.04
+    },
+    "price_range_share": 0.04,
+    "median_price": 325.0,
+    "live_in_catalogue": false,
+    "notes": "4% מהמוצרים עם טווח מחירים (וריאציות) — יוצאים דרך Extra.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "musicmart",
+    "name": "MUSICMART",
+    "base_url": "https://musicmart.co.il",
+    "site": "https://musicmart.co.il",
+    "vertical": "music",
+    "products": 2739,
+    "priced_share": 1.0,
+    "in_stock_share": 0.94,
+    "what_it_sells": "אביזרים למוזיקאים: מיתרים, מקלות, עורות, כבלים (D'Addario, Evans, Promark)",
+    "categories": [
+      "accessories",
+      "drums"
+    ],
+    "sample_titles": [
+      "עור פנימי שקט לתוף בס אוונס -&quot;EVANS BD22S01 dB Zero Bass Drumhead",
+      "עור חיצוני לתוף בס אוונס &#8211;   Evans BD16RB-NP EQ3 Resonant 16&quo",
+      "פדל אוברדרייב &#8211; JHS ANGRY CHARLIE V3 Overdrive Pedal"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "ללא מע"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://musicmart.co.il/product/%d7%a2%d7%95%d7%a8-%d7%a4%d7%a0%d7%99%d7%9e%d7%99-%d7%a9%d7%a7%d7%98-%d7%9c%d7%aa%d7%95%d7%a3-%d7%91%d7%a1-%d7%90%d7%95%d7%95%d7%a0%d7%a1-evans-bd22s01-db-zero-bass-drumhead-22"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (68%), model code in title (94%); no barcode field",
+      "sku_examples": [
+        "5556",
+        "5555",
+        "5553",
+        "5552"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.99,
+      "store_category": 1.0,
+      "brand": 0.72,
+      "model": 0.77,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.027
+    },
+    "price_range_share": 0.0,
+    "median_price": 138.0,
+    "live_in_catalogue": false,
+    "notes": "\"מבצע ללא מע\"מ\" בדף הוא שם מבצע הנחה; המחיר כולל מע\"מ.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "marom",
+    "name": "מרום כלי נגינה",
+    "base_url": "https://www.marom-music.com",
+    "site": "https://www.marom-music.com",
+    "vertical": "music",
+    "products": 2316,
+    "priced_share": 0.89,
+    "in_stock_share": 1.0,
+    "what_it_sells": "גיטרות, קלידים, אקורדיונים, תופים; מחלקת יד שנייה גדולה",
+    "categories": [
+      "guitars",
+      "keys",
+      "drums",
+      "amps_effects"
+    ],
+    "sample_titles": [
+      "תיק למקלות תופים MONO Studio Stick Case (שחור) – M80-ST-BLK",
+      "יחידת 3 פדאלים לפסנתר חשמלי Casio SP-34",
+      "אקורדיון גרמני 40 בס (גודל Lady) &#8211; יד שנייה Weltmeister"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.marom-music.com/shop/drums-perc/drums-misc/drum-cases/mono-studio-stick-case-black-m80-st-blk/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (73%), brand field (27%), model code in title (29%); no barcode field",
+      "sku_examples": [
+        "638702"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 261,
+      "type": 0.97,
+      "store_category": 1.0,
+      "brand": 0.14,
+      "model": 0.32,
+      "barcode": 0.0,
+      "condition_marked": 0.111,
+      "bundle": 0.061
+    },
+    "price_range_share": 0.0,
+    "median_price": 2500.0,
+    "live_in_catalogue": false,
+    "notes": "11–17% מהמוצרים יד שנייה, מסומנים בכותרת (\"– יד שנייה\") ובקטגוריה \"גיטרות מקצועיות + יד שניה\". 11% בלי מחיר.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soundsystems",
+    "name": "סאונד סיסטמס",
+    "base_url": "https://www.sound-systems.co.il",
+    "site": "https://www.sound-systems.co.il",
+    "vertical": "music",
+    "products": 1808,
+    "priced_share": 0.99,
+    "in_stock_share": 1.0,
+    "what_it_sells": "הגברה, תאורה, קריוקי, כלי נגינה; גם מקרנים ומסכים",
+    "categories": [
+      "live_sound",
+      "guitars"
+    ],
+    "sample_titles": [
+      "מקרן 4K לגיימינג ולקולנוע ביתי Optoma UHD38X אופטומה – 4,000 לומן",
+      "מקרן ביתי Optoma H183X ברזולוציית HD Ready עם 3,200 לומן",
+      "מקרן Epson EB-U32 אפסון – WUXGA עם Wi-Fi מובנה, 3,200 לומן"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.sound-systems.co.il/products/%d7%9e%d7%a7%d7%a8%d7%9f-4k-%d7%9c%d7%92%d7%99%d7%99%d7%9e%d7%99%d7%a0%d7%92-%d7%95%d7%9c%d7%a7%d7%95%d7%9c%d7%a0%d7%95%d7%a2-%d7%91%d7%99%d7%aa%d7%99-optoma-uhd38x-%d7%90%d7%95%d7%a4%d7%98%d7%95/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (76%), model code in title (67%); no barcode field",
+      "sku_examples": [
+        "Optoma UHD38X",
+        "Optoma H183X",
+        "Epson EB-U32",
+        "Epson EB-S27"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 298,
+      "type": 0.64,
+      "store_category": 0.99,
+      "brand": 0.79,
+      "model": 0.97,
+      "barcode": 0.0,
+      "condition_marked": 0.047,
+      "bundle": 0.017
+    },
+    "price_range_share": 0.0,
+    "median_price": 2740.5,
+    "live_in_catalogue": false,
+    "notes": "כשליש מקרנים ומסכי הקרנה — מסומנים attrs.vertical=electronics (החלטת הבעלים).",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "virtuoz",
+    "name": "וירטואוז שוהם",
+    "base_url": "https://virtuoz-shop.co.il",
+    "site": "https://virtuoz-shop.co.il",
+    "vertical": "music",
+    "products": 1794,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "כלי נגינה, כלי קשת, מיתרים ואביזרים, תווים",
+    "categories": [
+      "guitars",
+      "bowed",
+      "accessories",
+      "drums"
+    ],
+    "sample_titles": [
+      "מקלות תופים ראש ניילון FLEET 5AN",
+      "10 עלים לקלרינט &#8211; ריקו מידה 1.5 RICO",
+      "25 עלים לקלרינט &#8211; ריקו מידה 1.5 RICO"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "אילת",
+        "החל מ "
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://virtuoz-shop.co.il/product/%d7%9e%d7%a7%d7%9c%d7%95%d7%aa-%d7%aa%d7%95%d7%a4%d7%99%d7%9d-%d7%a8%d7%90%d7%a9-%d7%a0%d7%99%d7%99%d7%9c%d7%95%d7%9f-fleet-5an/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (83%), brand field (82%), model code in title (64%); no barcode field",
+      "sku_examples": [
+        "024-5AN",
+        "029-RCA1015",
+        "029-RCA0115-B25",
+        "029-RCA1020"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.83,
+      "store_category": 1.0,
+      "brand": 0.65,
+      "model": 0.64,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.037
+    },
+    "price_range_share": 0.0,
+    "median_price": 194.0,
+    "live_in_catalogue": false,
+    "notes": "\"החל מ-70 ₪ לחודש\" בדף הוא באנר השכרה, לא מחיר המוצר.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soundcenter",
+    "name": "סאונד סנטר",
+    "base_url": "https://soundcenter.co.il",
+    "site": "https://soundcenter.co.il",
+    "vertical": "music",
+    "products": 1736,
+    "priced_share": 1.0,
+    "in_stock_share": 0.97,
+    "what_it_sells": "ציוד DJ, הגברה, מולטימדיה; גם מקרנים",
+    "categories": [
+      "dj",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "אוזניות אולפן Superlux HD668B – חצי פתוחות, עם שני כבלים ונרתיק",
+      "אוזניות עם מיקרופון Sound Friend SF-SH011IP – דרייבר 40 מ&#8221;מ וחיב",
+      "אוזניות Superlux HD651 – דרייבר 40 מ&#8221;מ וכריות רכות, למוזיקה ולאו"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://soundcenter.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%a2%d7%9d-%d7%9e%d7%99%d7%a7%d7%a8%d7%95%d7%a4%d7%95%d7%9f-sound-friend-sf-sh011ip-%d7%93%d7%a8%d7%99%d7%99%d7%91%d7%a8-40-%d7%9e%d7%9e-%d7%95/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (0%), brand field (98%), model code in title (79%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.85,
+      "store_category": 1.0,
+      "brand": 0.88,
+      "model": 0.79,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.103
+    },
+    "price_range_share": 0.0,
+    "median_price": 2032.5,
+    "live_in_catalogue": false,
+    "notes": "אין מק\"ט בממשק; הדגם בכותרת (79%). חלק מקרנים.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "avigil",
+    "name": "אבי גיל — מרכז הגיטרות",
+    "base_url": "https://avigil.co.il",
+    "site": "https://avigil.co.il",
+    "vertical": "music",
+    "products": 1632,
+    "priced_share": 1.0,
+    "in_stock_share": 0.89,
+    "what_it_sells": "גיטרות, מיתרים ואביזרים לגיטרה",
+    "categories": [
+      "guitars",
+      "accessories"
+    ],
+    "sample_titles": [
+      "גיטרה אקוסטית ימאהה &#8211; YAMAHA FG830 Tobacco Brown Sunburst",
+      "חבילת גיטרה קלאסית 3/4 + נרתיק &#8211; CLASSIC With GigBag",
+      "פדל אוברדרייב לגיטרה חשמלית  &#8211; JHS ANGRY CHARLIE V3 Overdrive Pe"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "Add to cart",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://avigil.co.il/product/%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%90%d7%a7%d7%95%d7%a1%d7%98%d7%99%d7%aa-%d7%99%d7%9e%d7%90%d7%94%d7%94-yamaha-fg830-tobacco-brown-sunburst/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (99%), brand field (0%), model code in title (86%); no barcode field",
+      "sku_examples": [
+        "5562",
+        "5450",
+        "5553",
+        "5552"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.99,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.84,
+      "barcode": 0.0,
+      "condition_marked": 0.01,
+      "bundle": 0.067
+    },
+    "price_range_share": 0.23,
+    "median_price": 138.0,
+    "live_in_catalogue": false,
+    "notes": "23% מהמוצרים עם טווח מחירים (יוצאים). אין שדה מותג — המותג בכותרת. מעט גיטרות יד 2, מסומנות בכותרת.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "funkydj",
+    "name": "פאנקי דיג'יי",
+    "base_url": "https://www.funkydj.co.il",
+    "site": "https://www.funkydj.co.il",
+    "vertical": "music",
+    "products": 1097,
+    "priced_share": 1.0,
+    "in_stock_share": 0.8,
+    "what_it_sells": "ציוד DJ, אולפן ואקוסטיקה, הגברה",
+    "categories": [
+      "dj",
+      "studio",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "iCON LivePod Plus ערכת שידור לפודקאסט",
+      "MXL VPS SOLO ערכת פודקאסט עם מצלמה",
+      "Primacoustic VoxGuard VU מסך אקוסטי למיקרופון"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.funkydj.co.il/product/icon-livepod-plus-%d7%a2%d7%a8%d7%9b%d7%aa-%d7%a9%d7%99%d7%93%d7%95%d7%a8-%d7%9c%d7%a4%d7%95%d7%93%d7%a7%d7%90%d7%a1%d7%98/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (91%), brand field (99%), model code in title (28%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.91,
+      "store_category": 1.0,
+      "brand": 0.96,
+      "model": 0.95,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.047
+    },
+    "price_range_share": 0.0,
+    "median_price": 1487.0,
+    "live_in_catalogue": false,
+    "notes": "",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "acord",
+    "name": "אקורד",
+    "base_url": "https://acord.co.il",
+    "site": "https://acord.co.il",
+    "vertical": "music",
+    "products": 750,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "כלי נגינה ואביזרים (מודיעין עילית, בית שמש)",
+    "categories": [
+      "guitars",
+      "keys",
+      "accessories",
+      "wind"
+    ],
+    "sample_titles": [
+      "אורגן קסיו CASIO CT-S200 אדום",
+      "אורגן ימהה PSR-E483",
+      "פד אימון 8&quot; מתומן בסיס עץ Moratti IM-CT-800"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://acord.co.il/product/%d7%90%d7%95%d7%a8%d7%92%d7%9f-%d7%a7%d7%a1%d7%99%d7%95-casio-ct-s200-%d7%90%d7%93%d7%95%d7%9d/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (97%), brand field (0%), model code in title (39%); no barcode field",
+      "sku_examples": [
+        "101052",
+        "101051",
+        "107044",
+        "401681"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.93,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.35,
+      "barcode": 0.0,
+      "condition_marked": 0.003,
+      "bundle": 0.027
+    },
+    "price_range_share": 0.0,
+    "median_price": 140.0,
+    "live_in_catalogue": false,
+    "notes": "אין שדה מותג.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "prodj",
+    "name": "PRODJ",
+    "base_url": "https://prodj.co.il",
+    "site": "https://prodj.co.il",
+    "vertical": "music",
+    "products": 725,
+    "priced_share": 1.0,
+    "in_stock_share": 0.94,
+    "what_it_sells": "הגברה, תאורה, פירוטכניקה ומולטימדיה",
+    "categories": [
+      "live_sound",
+      "dj"
+    ],
+    "sample_titles": [
+      "פנס רטרו זהוב Golden Retro 1 ‏SKYLIGHT",
+      "צינור פיקסל לד RGB + לבן חם/קר ‏SKYLIGHT Pixel Tube 66",
+      "בר לד רטרו זהוב 18×10W פיקסל ‏SKYLIGHT Golden Retro Bar"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://prodj.co.il/product/%d7%a4%d7%a0%d7%a1-%d7%a8%d7%98%d7%a8%d7%95-%d7%96%d7%94%d7%95%d7%91-skylight-golden-retro-1/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (9%), brand field (61%), model code in title (46%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 0.89,
+      "store_category": 1.0,
+      "brand": 0.51,
+      "model": 0.52,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.003
+    },
+    "price_range_share": 0.0,
+    "median_price": 799.0,
+    "live_in_catalogue": false,
+    "notes": "חלק גדול תאורה ואפקטים.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "santur",
+    "name": "סנטור",
+    "base_url": "https://www.santur.co.il",
+    "site": "https://www.santur.co.il",
+    "vertical": "music",
+    "products": 552,
+    "priced_share": 0.99,
+    "in_stock_share": 0.28,
+    "what_it_sells": "כלי נגינה אתניים: עוד, סאז, קאנון, טאר, דרבוקות, ריק",
+    "categories": [
+      "ethnic",
+      "drums"
+    ],
+    "sample_titles": [
+      "טאר פרסי מקצועי בעבודת יד של אמין קשאוורז, 2 חתימות",
+      "סטאר פרסי &#8211; מאסטר הומאיון, עץ אגוז ומייפל",
+      "לאוטה טורקית מקצועית מעץ אגוז"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.santur.co.il/shop/%d7%98%d7%90%d7%a8-%d7%a4%d7%a8%d7%a1%d7%99-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99-%d7%91%d7%a2%d7%91%d7%95%d7%93%d7%aa-%d7%99%d7%93-%d7%a9%d7%9c-%d7%90%d7%9e%d7%99%d7%9f-%d7%a7%d7%a9%d7%90%d7%95%d7%95/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (66%), brand field (3%), model code in title (3%); no barcode field",
+      "sku_examples": [
+        "IL-TAR-AKM-2",
+        "IL-SET-H2",
+        "IL-LAV-GC",
+        "IL-CUR-MAMS"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 297,
+      "type": 0.9,
+      "store_category": 0.97,
+      "brand": 0.02,
+      "model": 0.3,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.01
+    },
+    "price_range_share": 0.02,
+    "median_price": 1200.0,
+    "live_in_catalogue": false,
+    "notes": "כלים בעבודת יד — רובם פריט יחיד (compare_mode similar); רק 28% במלאי.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kleymeitar",
+    "name": "כלי-מיתר",
+    "base_url": "https://www.kley-meitar.co.il",
+    "site": "https://www.kley-meitar.co.il",
+    "vertical": "music",
+    "products": 511,
+    "priced_share": 1.0,
+    "in_stock_share": 0.82,
+    "what_it_sells": "גיטרות ואביזרים (פתח תקווה), דגמים בלעדיים",
+    "categories": [
+      "guitars",
+      "accessories"
+    ],
+    "sample_titles": [
+      "נרתיק לגיטרה אקוסטית Addyson HF-6127-AC – הגנה מקסימלית",
+      "נרתיק לגיטרה קלאסית HF-10251 – נוחות והגנה ברמה גבוהה",
+      "נרתיק לגיטרה קלאסית FLAMENCO HF-10252 – מגן אידיאלי לגיטרה שלך"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.kley-meitar.co.il/product/%d7%a0%d7%a8%d7%aa%d7%99%d7%a7-%d7%9c%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%90%d7%a7%d7%95%d7%a1%d7%98%d7%99%d7%aa-addyson-hf-6127-ac-%d7%94%d7%92%d7%a0%d7%94-%d7%9e%d7%a7%d7%a1%d7%99%d7%9e/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (14%), brand field (0%), model code in title (83%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 300,
+      "type": 1.0,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.72,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "price_range_share": 0.0,
+    "median_price": 420.0,
+    "live_in_catalogue": false,
+    "notes": "אין שדה מותג; רבים מהדגמים מותג הבית — אין השוואה בין חנויות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "guitart",
+    "name": "Guitart",
+    "base_url": "https://guitart.co.il",
+    "site": "https://guitart.co.il",
+    "vertical": "music",
+    "products": 408,
+    "priced_share": 0.99,
+    "in_stock_share": 0.57,
+    "what_it_sells": "גיטרות ואביזרים (תל אביב)",
+    "categories": [
+      "guitars",
+      "accessories"
+    ],
+    "sample_titles": [
+      "תיק רך מרופד bullet case EHSG Eart electic guitar gigbag",
+      "גיטרה אקוסטית 3/4 בצבע שנהב נרתיק CORT AD MINI OPIV",
+      "גיטרה אקוסטית מוגברת D&#8217;Angelico PREMIER GRAMERCY LS SATIN VINTAG"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://guitart.co.il/product/%d7%aa%d7%99%d7%a7-%d7%a8%d7%9a-%d7%9e%d7%a8%d7%95%d7%a4%d7%93-bullet-case-ehsg-eart-electic-guitar-gigbag/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (99%), brand field (0%), model code in title (60%); no barcode field",
+      "sku_examples": [
+        "EHSG תיק רך מרופד Eart electic guitar gigbag",
+        "גיטרה אקוסטית 3/4 בצבע שנהב נרתיק CORT AD MINI OPIV",
+        "גיטרה אקוסטית מוגברת D&#8217;Angelico PREMIER GRAMERCY",
+        "גיטרה קלאסית + נרתיק 10mm bag ALHAMBRA Z NATURE"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 299,
+      "type": 0.98,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.63,
+      "barcode": 0.0,
+      "condition_marked": 0.003,
+      "bundle": 0.1
+    },
+    "price_range_share": 0.0,
+    "median_price": 739.0,
+    "live_in_catalogue": false,
+    "notes": "57% במלאי.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pianohouse",
+    "name": "בית הפסנתר",
+    "base_url": "https://pianohouse.co.il",
+    "site": "https://pianohouse.co.il",
+    "vertical": "music",
+    "products": 291,
+    "priced_share": 0.89,
+    "in_stock_share": 0.79,
+    "what_it_sells": "פסנתרים חשמליים ואקוסטיים, אורגניות, גיטרות, כיסאות",
+    "categories": [
+      "keys",
+      "guitars"
+    ],
+    "sample_titles": [
+      "גיטרה קלאסית HOMAGE גודל 4/4 דגם 3911N צבע עץ טבעי",
+      "ספסל 701-3 מתקפל לפסנתר או קלידים",
+      "גיטרה קלאסית HOMAGE גודל 4/4 דגם 3900N צבע עץ טבעי"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "1/1 (בדפדפן; המחיר נטען בסקריפט)",
+      "phrases_seen_and_read_in_context": [
+        "ללא מע"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://pianohouse.co.il/product/%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%a7%d7%9c%d7%90%d7%a1%d7%99%d7%aa-homage-%d7%92%d7%95%d7%93%d7%9c-4-4-%d7%93%d7%92%d7%9d-3911n-%d7%a6%d7%91%d7%a2-%d7%a2%d7%a5-%d7%98%d7%91%d7%a2%d7%99/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (90%), brand field (0%), model code in title (64%); no barcode field",
+      "sku_examples": [
+        "HOMAGE 3911N-2",
+        "Quiklok-BX8-1",
+        "HOMAGE 3900N",
+        "FC06 N"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 177,
+      "type": 0.96,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.87,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.136
+    },
+    "price_range_share": 0.0,
+    "median_price": 610.0,
+    "live_in_catalogue": false,
+    "notes": "המחיר בדף נטען בסקריפט; אומת בדפדפן (ספסל 701-3: 250 ₪ בדף וב-API). \"ללא מעליות\" — לא מע\"מ.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "violinshop",
+    "name": "צאהן כינורות",
+    "base_url": "https://violinshop.co.il",
+    "site": "https://violinshop.co.il",
+    "vertical": "music",
+    "products": 238,
+    "priced_share": 0.88,
+    "in_stock_share": 0.92,
+    "what_it_sells": "כינורות, ויולות, צ'לו, מיתרים, תווים",
+    "categories": [
+      "bowed",
+      "sheet_music",
+      "accessories"
+    ],
+    "sample_titles": [
+      "סט מיתרים לויולה 4/4 DOMINANT",
+      "מיתרים לויולה 4/4 Evah Pirazzi",
+      "קונטרבס SV-3100"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://violinshop.co.il/product/%d7%a1%d7%98-%d7%9e%d7%99%d7%aa%d7%a8%d7%99%d7%9d-%d7%9c%d7%95%d7%99%d7%95%d7%9c%d7%94-4-4-dominant/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (0%), model code in title (6%); no barcode field",
+      "sku_examples": [
+        "4707",
+        "4706",
+        "4578",
+        "4577"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 175,
+      "type": 0.98,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.06,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "price_range_share": 0.07,
+    "median_price": 10.0,
+    "live_in_catalogue": false,
+    "notes": "חלק גדול תווים בודדים ב-10 ₪; 7% עם טווח מחירים.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "djstore",
+    "name": "DJ Store",
+    "base_url": "https://dj-store.co.il",
+    "site": "https://dj-store.co.il",
+    "vertical": "music",
+    "products": 196,
+    "priced_share": 0.96,
+    "in_stock_share": 1.0,
+    "what_it_sells": "ציוד DJ: קונטרולרים, נגנים, עמדות, תאורה",
+    "categories": [
+      "dj",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "ספיידר Big Dipper LM30A Mini Spider – 8 קרני RGBW",
+      "פס אפקטים פיקסלי Big Dipper LF1421 – RGB 42×3W + סטרוב לבן",
+      "פנס תומאס LED Big Dipper LPC1218 – 12×18W שישה צבעים 6-in-1 כולל UV"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://dj-store.co.il/product/big-dipper-lm30a-mini-spider-led-119901/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (100%), brand field (45%), model code in title (62%); no barcode field",
+      "sku_examples": [
+        "DJL-119901",
+        "DJL-119884",
+        "DJL-119872",
+        "DJL-119853"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 192,
+      "type": 0.7,
+      "store_category": 1.0,
+      "brand": 0.45,
+      "model": 1.0,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.026
+    },
+    "price_range_share": 0.0,
+    "median_price": 1208.0,
+    "live_in_catalogue": false,
+    "notes": "",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pianoworld",
+    "name": "עולם הפסנתרים",
+    "base_url": "https://www.piano-world.co.il",
+    "site": "https://www.piano-world.co.il",
+    "vertical": "music",
+    "products": 171,
+    "priced_share": 0.6,
+    "in_stock_share": 0.75,
+    "what_it_sells": "פסנתרים אקוסטיים חדשים ויד שנייה, פסנתרים חשמליים",
+    "categories": [
+      "keys"
+    ],
+    "sample_titles": [
+      "פסנתר כנף חדש Hailun HG161",
+      "מוצרים מובילים מערכת השתקה Silent + התקנה",
+      "גלגלים לפסנתר כנף"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.piano-world.co.il/shop/%d7%9e%d7%91%d7%a6%d7%a2%d7%99%d7%9d/%d7%a4%d7%a1%d7%a0%d7%aa%d7%a8-%d7%9b%d7%a0%d7%a3-%d7%97%d7%93%d7%a9-hailun-hg161/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (0%), brand field (0%), model code in title (33%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 84,
+      "type": 0.93,
+      "store_category": 0.98,
+      "brand": 0.0,
+      "model": 0.38,
+      "barcode": 0.0,
+      "condition_marked": 0.429,
+      "bundle": 0.0
+    },
+    "price_range_share": 0.0,
+    "median_price": 5447.5,
+    "live_in_catalogue": false,
+    "notes": "43% פסנתרים יד שנייה (\"פסנתר כנף יד שניה Yamaha G3\") — פריט יחיד, מסומן בכותרת; רק 60% עם מחיר.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "healingsound",
+    "name": "Healing Sound Shop",
+    "base_url": "https://healingsoundshop.com",
+    "site": "https://healingsoundshop.com",
+    "vertical": "music",
+    "products": 143,
+    "priced_share": 0.99,
+    "in_stock_share": 0.97,
+    "what_it_sells": "קערות טיבטיות, גונגים, קולנים, פעמונים",
+    "categories": [
+      "ethnic"
+    ],
+    "sample_titles": [
+      "סט קערות טיבטיות מורחב",
+      "סט קערות טיבטיות סט בסיסי שלם",
+      "גונג אדמה בגדלים שונים 40-80 ס&quot;מ"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://healingsoundshop.com/product/%d7%a1%d7%98-%d7%a7%d7%a2%d7%a8%d7%95%d7%aa-%d7%98%d7%99%d7%91%d7%98%d7%99%d7%95%d7%aa-%d7%9e%d7%95%d7%a8%d7%97%d7%91/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (99%), brand field (0%), model code in title (0%); no barcode field",
+      "sku_examples": [
+        "BWL-SET-XL01",
+        "BWL-SET-BW02",
+        "GNG-EAR-41",
+        "STD-GNG-0011"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 140,
+      "type": 0.85,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.96,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.021
+    },
+    "price_range_share": 0.59,
+    "median_price": 630.0,
+    "live_in_catalogue": false,
+    "notes": "59% מהמוצרים עם טווח מחירים (לפי גודל) — יוצאים דרך Extra; נשארים כ-60.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mormusic",
+    "name": "מור מיוזיק",
+    "base_url": "https://mormusicstore.co.il",
+    "site": "https://mormusicstore.co.il",
+    "vertical": "music",
+    "products": 89,
+    "priced_share": 1.0,
+    "in_stock_share": 0.72,
+    "what_it_sells": "תופים, מצילות, סנרים וחומרה למתופפים",
+    "categories": [
+      "drums"
+    ],
+    "sample_titles": [
+      "קייס לסנר MONO M80 עד 14×7 אינץ׳, שחור",
+      "סנר TAMA STARPHONIC Copper 14×7″ PCP147 | Mor Music",
+      "מערכת תופים Yamaha Maple Custom Absolute 5pc – Gold Sparkle Fade | Mor"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://mormusicstore.co.il/product/mono-m80-snare-case-black/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (70%), brand field (93%), model code in title (49%); no barcode field",
+      "sku_examples": [
+        "M80-SN-BLK",
+        "PCP147",
+        "HS70S",
+        "HH75DS"
+      ],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 89,
+      "type": 0.99,
+      "store_category": 1.0,
+      "brand": 0.93,
+      "model": 0.81,
+      "barcode": 0.0,
+      "condition_marked": 0.079,
+      "bundle": 0.034
+    },
+    "price_range_share": 0.0,
+    "median_price": 2190.0,
+    "live_in_catalogue": false,
+    "notes": "כ-8% משומש / מתצוגה, מסומן בכותרת (\"משומש\", \"מתצוגה\", \"Used\").",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "menagenet",
+    "name": "קהילה מנגנת",
+    "base_url": "https://menagenet.store",
+    "site": "https://menagenet.store",
+    "vertical": "music",
+    "products": 70,
+    "priced_share": 0.97,
+    "in_stock_share": 0.97,
+    "what_it_sells": "חוברות לימוד נגינה ועזרי הוראה",
+    "categories": [
+      "sheet_music"
+    ],
+    "sample_titles": [
+      "גיטרה קלאסית פנדק FANNDEC G-100",
+      "גיטרה קלאסית מלגה CLS-390",
+      "גיטרה קלאסית SALVADORI כולל נרתיק"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://menagenet.store/product/%d7%92%d7%99%d7%98%d7%a8%d7%94-%d7%a7%d7%9c%d7%90%d7%a1%d7%99%d7%aa-salvadori/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (37%), brand field (0%), model code in title (12%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.26
+    },
+    "coverage": {
+      "sample": 68,
+      "type": 0.75,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.12,
+      "barcode": 0.26,
+      "condition_marked": 0.0,
+      "bundle": 0.015
+    },
+    "price_range_share": 0.04,
+    "median_price": 155.0,
+    "live_in_catalogue": false,
+    "notes": "26% עם ברקוד תקין (ISBN).",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soundstore",
+    "name": "Sound Store",
+    "base_url": "https://soundstore.co.il",
+    "site": "https://soundstore.co.il",
+    "vertical": "music",
+    "products": 134,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "רמקולים שקועים ולגינה, מערכות סאונד להתקנה",
+    "categories": [
+      "live_sound"
+    ],
+    "sample_titles": [
+      "רמקול קיר ותקרה פסיבי PA-COM 5 אינץ' למוזיקת רקע",
+      "זוג רמקולי קיר מוגברים Pro-Acoustics HYB-102-4A – אקטיבי + פסיבי",
+      "רמקול כדור 5 אינץ' PA לתלייה מהתקרה או לקיר – לעסקים"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "הוספה לסל",
+      "product_pages_checked": 3,
+      "api_price_equals_page_price": "3/3",
+      "phrases_seen_and_read_in_context": [
+        "הזמנה טלפונית",
+        "הצעת מחיר"
+      ],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://soundstore.co.il/product/pa-com-5-inch-wall-speaker/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (0%), brand field (0%), model code in title (61%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 117,
+      "type": 0.57,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.63,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.026
+    },
+    "price_range_share": 0.0,
+    "median_price": 1240.0,
+    "live_in_catalogue": false,
+    "notes": "רמקולי התקנה (תקרה, קיר, גינה) — לפי החלטת הבעלים שייך לאלקטרוניקה, לא ל-music. עבר את בדיקות הקנייה והמחיר; להעביר לרשימת האלקטרוניקה.",
+    "ready_to_enable": false,
+    "suggested_vertical": "electronics"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kandu",
+    "name": "קנדו קחונים",
+    "base_url": "https://www.cajon.co.il",
+    "site": "https://www.cajon.co.il",
+    "vertical": "music",
+    "products": 165,
+    "priced_share": 1.0,
+    "in_stock_share": 0.8,
+    "what_it_sells": "קחונים וכלי הקשה (יצרן)",
+    "categories": [
+      "drums"
+    ],
+    "sample_titles": [
+      "קחון Sol",
+      "nithin",
+      "תוף סנר &#8211; טינקה"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "Add to cart",
+      "product_pages_checked": 2,
+      "api_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.cajon.co.il/product/%d7%a7%d7%97%d7%95%d7%9f-sol/"
+    },
+    "robots": {
+      "crawl_delay": null,
+      "store_api_allowed": true
+    },
+    "identifiers": {
+      "where": "Store API: sku (0%), brand field (0%), model code in title (0%); no barcode field",
+      "sku_examples": [],
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 165,
+      "type": 0.76,
+      "store_category": 0.99,
+      "brand": 0.0,
+      "model": 0.0,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.036
+    },
+    "price_range_share": 0.0,
+    "median_price": 412.0,
+    "live_in_catalogue": false,
+    "notes": "הממשק עונה ב-cajon.co.il אך דפי המוצר מפנים ל-kanducajons.com; דף אחד מתוך שלושה החזיר 404. לא נבדק עד הסוף.",
+    "ready_to_enable": false
+  },
+  {
+    "platform": "konimbo",
+    "key": "musicstore",
+    "name": "מיוזיק סטור",
+    "base_url": "https://www.musicstore.co.il",
+    "site": "https://www.musicstore.co.il",
+    "vertical": "music",
+    "products": 8528,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, הגברה ואביזרים",
+    "categories": [
+      "guitars",
+      "keys",
+      "studio",
+      "accessories"
+    ],
+    "sample_titles": [
+      "נרתיק לגיטרה חשמלית בצבע חאקי Gator GT-ELECTRIC-TAN Transit ",
+      "גיטרה קלאסית מוגברת CORT AC-120CE CUTWAY",
+      "גיטרה אקוסטית מוגברת D'Angelico PREMIER LEXINGTON LS AGED MA"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.musicstore.co.il/items/9295872-%D7%A0%D7%A8%D7%AA%D7%99%D7%A7-%D7%9C%D7%92%D7%99%D7%98%D7%A8%D7%94-%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%AA-%D7%91%D7%A6%D7%91%D7%A2-%D7%97%D7%90%D7%A7%D7%99-Gator-GT-ELECTRIC-TAN-Transit-series-bag-tan"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (100%), data-item-code (56%), model code in title (96%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 52,
+      "type": 0.83,
+      "store_category": 1.0,
+      "brand": 1.0,
+      "model": 0.96,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "live_in_catalogue": false,
+    "notes": "מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-71 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "livemusic",
+    "name": "לייב מיוזיק",
+    "base_url": "https://livemusic.shop",
+    "site": "https://livemusic.shop",
+    "vertical": "music",
+    "products": 8191,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה וציוד נגינה",
+    "categories": [
+      "guitars",
+      "keys",
+      "drums"
+    ],
+    "sample_titles": [
+      "גיטרה קלאסית מוגרת ALICANTE | Angel Lopez SM-CE",
+      "גיטרה קלאסית מוגברת Angel Lopez | GRACIANO CM-CE",
+      "גיטרה קלאסית מוגברת Angel Lopez | GRACIANO SM-CE"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://livemusic.shop/items/7333386-%D7%92%D7%99%D7%98%D7%A8%D7%94-%D7%A7%D7%9C%D7%90%D7%A1%D7%99%D7%AA-%D7%9E%D7%95%D7%92%D7%A8%D7%AA-ALICANTE-Angel-Lopez-SM-CE-Antelope-Audio"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (68%), data-item-code (0%), model code in title (52%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 56,
+      "type": 1.0,
+      "store_category": 1.0,
+      "brand": 0.68,
+      "model": 0.52,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.107
+    },
+    "live_in_catalogue": false,
+    "notes": "מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-68 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "orior",
+    "name": "אוריאור כלי נגינה",
+    "base_url": "https://www.orior.co.il",
+    "site": "https://www.orior.co.il",
+    "vertical": "music",
+    "products": 4761,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה לכל הרמות, אתני ומזרחי",
+    "categories": [
+      "guitars",
+      "ethnic",
+      "accessories"
+    ],
+    "sample_titles": [
+      "סט מפתחות כיוון לגיטרה חשמלית או אקוסטית 6X1",
+      "Mooer Grey Faze",
+      "גיטרה בס Short Scale (34) מדגם Tattoo"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.orior.co.il/items/9692928-%D7%A1%D7%98-%D7%9E%D7%A4%D7%AA%D7%97%D7%95%D7%AA-%D7%9B%D7%99%D7%95%D7%95%D7%9F-%D7%9C%D7%92%D7%99%D7%98%D7%A8%D7%94-%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%AA-%D7%90%D7%95-%D7%90%D7%A7%D7%95%D7%A1%D7%98%D7%99%D7%AA-6X1-Stagg"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (78%), data-item-code (100%), model code in title (61%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 54,
+      "type": 0.81,
+      "store_category": 1.0,
+      "brand": 0.78,
+      "model": 0.61,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.093
+    },
+    "live_in_catalogue": false,
+    "notes": "מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-40 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "sharonr",
+    "name": "שרון ר. הגברה ותאורה",
+    "base_url": "https://www.sharonr.co.il",
+    "site": "https://www.sharonr.co.il",
+    "vertical": "music",
+    "products": 4599,
+    "priced_share": 1.0,
+    "what_it_sells": "הגברה, תאורה וציוד במה",
+    "categories": [
+      "live_sound",
+      "studio"
+    ],
+    "sample_titles": [
+      "MIC300 Tube קדם מגבר שפופרתי, חד ערוצי כניסות מיקרופון וליין",
+      "MIC100 Tube קדם מגבר שופרפרתי, חד ערוצי כניסות מיקרופון וליי",
+      "GO GUITAR PRO כרטיס קול נייד לגיטרה של TC Helicon"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [
+        "החל מ ",
+        "החל מ-"
+      ],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.sharonr.co.il/items/7192835-MIC300-Tube-%D7%A7%D7%93%D7%9D-%D7%9E%D7%92%D7%91%D7%A8-%D7%A9%D7%A4%D7%95%D7%A4%D7%A8%D7%AA%D7%99-%D7%97%D7%93-%D7%A2%D7%A8%D7%95%D7%A6%D7%99-%D7%9B%D7%A0%D7%99%D7%A1%D7%95%D7%AA-%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A4%D7%95%D7%9F-%D7%95%D7%9C%D7%99%D7%99%D7%9F-%D7%A9%D7%9C-Behringer"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (95%), data-item-code (0%), model code in title (59%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 41,
+      "type": 0.73,
+      "store_category": 1.0,
+      "brand": 0.95,
+      "model": 0.59,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "live_in_catalogue": false,
+    "notes": "\"החל מ-₪250\" בדף הוא באנר השכרה. מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-38 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "effect",
+    "name": "אפקט כלי נגינה",
+    "base_url": "https://www.effect.co.il",
+    "site": "https://www.effect.co.il",
+    "vertical": "music",
+    "products": 2718,
+    "priced_share": 1.0,
+    "what_it_sells": "גיטרות, מגברים ואפקטים",
+    "categories": [
+      "guitars",
+      "amps_effects"
+    ],
+    "sample_titles": [
+      "VOX AC4C1",
+      "VOX AC10C1",
+      "VOX AC15C1"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.effect.co.il/items/3317771-VOX-AC4C1"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (82%), data-item-code (0%), model code in title (66%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 50,
+      "type": 1.0,
+      "store_category": 1.0,
+      "brand": 0.82,
+      "model": 0.66,
+      "barcode": 0.0,
+      "condition_marked": 0.02,
+      "bundle": 0.0
+    },
+    "live_in_catalogue": false,
+    "notes": "גיטרות משומשות מסומנות בכותרת (\"חשמלית משומשת Gibson Les Paul\"). מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-23 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "drummer",
+    "name": "Drummer",
+    "base_url": "https://www.shop.drummer.co.il",
+    "site": "https://www.shop.drummer.co.il",
+    "vertical": "music",
+    "products": 2530,
+    "priced_share": 1.0,
+    "what_it_sells": "תופים, גיטרות, קלידים, כלי נשיפה (יבואן)",
+    "categories": [
+      "drums",
+      "keys",
+      "wind",
+      "guitars"
+    ],
+    "sample_titles": [
+      "מבצע פסנתר חשמלי P-200 בצבע לבן + סטנד כפול + כסא מרופד + פד",
+      "עמוד תווים תזמורתי מתקפל OMS-15 בצבע שחור 900745 מבית GEWA (",
+      "עמוד תווים תזמורתי מתקפל OMS-10 בצבע שחור 900743 מבית GEWA ("
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 1,
+      "tile_price_equals_page_price": "1/1",
+      "phrases_seen_and_read_in_context": [
+        "חברי מועדון",
+        "סיטונא"
+      ],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.shop.drummer.co.il/49382-חליל-צד (מוצר ראשון ברשימה)"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (86%), data-item-code (65%), model code in title (93%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 44,
+      "type": 1.0,
+      "store_category": 1.0,
+      "brand": 0.86,
+      "model": 0.93,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.114
+    },
+    "live_in_catalogue": false,
+    "notes": "הרבה באנדלים (\"פסנתר חשמלי + סטנד + כסא\") — מסומנים bundle. מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-21 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "budagov",
+    "name": "בודגוב",
+    "base_url": "https://www.budagov.co.il",
+    "site": "https://www.budagov.co.il",
+    "vertical": "music",
+    "products": 2432,
+    "priced_share": 1.0,
+    "what_it_sells": "גיטרות, ציוד אולפן והגברה (תל אביב)",
+    "categories": [
+      "studio",
+      "guitars",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "חבילת אולפן StudioX Start Recording",
+      "אקיוליזר-JDK Audio V14",
+      "מגבר אוזניות אישי נייד BK4"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [
+        "אילת"
+      ],
+      "eilat_price_shown_next_to_regular": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.budagov.co.il/items/8938006-%D7%97%D7%91%D7%99%D7%9C%D7%AA-%D7%90%D7%95%D7%9C%D7%A4%D7%9F-StudioX-Start-Recording-STUDIO-X"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (97%), data-item-code (91%), model code in title (38%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 39,
+      "type": 0.97,
+      "store_category": 1.0,
+      "brand": 0.97,
+      "model": 0.38,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.026
+    },
+    "live_in_catalogue": false,
+    "notes": "מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-20 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "signalaudio",
+    "name": "סיגנאל מעבדות",
+    "base_url": "https://www.signal-audio.co.il",
+    "site": "https://www.signal-audio.co.il",
+    "vertical": "music",
+    "products": 1011,
+    "priced_share": 1.0,
+    "what_it_sells": "יבואן: ציוד אולפן, הגברה, DJ, ליוצרי תוכן",
+    "categories": [
+      "studio",
+      "live_sound"
+    ],
+    "sample_titles": [
+      "מעמד קלידים כפול בצבע לבן דגם KSX-2-W מבית GRAVITY",
+      "מעמד תווים תזמורתי מדגם GNSORC2 מבית GRAVITY",
+      "מעמד קלידים כפול בצבע שחור דגם KSX-2 מבית GRAVITY"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.signal-audio.co.il/items/5039666-%D7%9E%D7%A2%D7%9E%D7%93-%D7%A7%D7%9C%D7%99%D7%93%D7%99%D7%9D-%D7%9B%D7%A4%D7%95%D7%9C-%D7%91%D7%A6%D7%91%D7%A2-%D7%9C%D7%91%D7%9F-%D7%93%D7%92%D7%9D-KSX-2-W-%D7%9E%D7%91%D7%99%D7%AA-GRAVITY"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (0%), data-item-code (0%), model code in title (42%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 80,
+      "type": 0.39,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.42,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.113
+    },
+    "live_in_catalogue": false,
+    "notes": "אין מותג ואין מק\"ט באריחי הרשימה; המותג בכותרת (\"מבית GRAVITY\"). מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-8 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "musiczol",
+    "name": "מיוזיק-זול",
+    "base_url": "https://www.musiczol.co.il",
+    "site": "https://www.musiczol.co.il",
+    "vertical": "music",
+    "products": 893,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה ואביזרים",
+    "categories": [
+      "guitars",
+      "keys"
+    ],
+    "sample_titles": [
+      "כרטיס קול קורצוויל KURZWEIL UNITE-2",
+      "גיטרללה טנור רוקטון ROCKTONE AGL28",
+      "KORG - nanoKey"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [
+        "החל מ "
+      ],
+      "eilat_price_shown_next_to_regular": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.musiczol.co.il/items/2241794-%D7%9B%D7%A8%D7%98%D7%99%D7%A1-%D7%A7%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%A6%D7%95%D7%95%D7%99%D7%9C-KURZWEIL-UNITE-2"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (0%), data-item-code (0%), model code in title (57%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 37,
+      "type": 0.86,
+      "store_category": 1.0,
+      "brand": 0.0,
+      "model": 0.57,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.108
+    },
+    "live_in_catalogue": false,
+    "notes": "בחלק מהמוצרים \"מכירה אישית — הצעות החל מ-450 ₪\" לצד מחיר \"קנה עכשיו\"; הסורק לוקח רק את מחיר הקנייה. קטגוריית \"SALE - מציאון\" = עודפים. מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-7 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "topmusic",
+    "name": "Top Music",
+    "base_url": "https://www.topmusic.co.il",
+    "site": "https://www.topmusic.co.il",
+    "vertical": "music",
+    "products": 247,
+    "priced_share": 1.0,
+    "what_it_sells": "פסנתרים, אורגנים ואביזרים לקלידים",
+    "categories": [
+      "keys",
+      "accessories"
+    ],
+    "sample_titles": [
+      "תיק מרופד לאורגנית 5 אוקטבות",
+      "סטנד קלידים",
+      "ספסל X מתקפל ARTESIA"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 2,
+      "tile_price_equals_page_price": "2/2",
+      "phrases_seen_and_read_in_context": [
+        "חברי מועדון"
+      ],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.topmusic.co.il/items/9672760-%D7%AA%D7%99%D7%A7-%D7%9E%D7%A8%D7%95%D7%A4%D7%93-%D7%9C%D7%90%D7%95%D7%A8%D7%92%D7%A0%D7%99%D7%AA-5-%D7%90%D7%95%D7%A7%D7%98%D7%91%D7%95%D7%AA-BTS"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (87%), data-item-code (47%), model code in title (20%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 15,
+      "type": 1.0,
+      "store_category": 1.0,
+      "brand": 0.87,
+      "model": 0.2,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.2
+    },
+    "live_in_catalogue": false,
+    "notes": "מספר המוצרים = דפי /items/ במפת האתר. robots.txt מבקש Crawl-delay 10 — סריקה מלאה כ-5 דקות.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "ucp",
+    "key": "djzone",
+    "name": "DJzone",
+    "base_url": "https://djzone.co.il",
+    "site": "https://djzone.co.il",
+    "endpoint": "https://fex44a-90.myshopify.com/api/ucp/mcp",
+    "vertical": "music",
+    "products": 1000,
+    "priced_share": null,
+    "what_it_sells": "ציוד DJ, הגברה, תאורה ואולפן",
+    "categories": [
+      "dj",
+      "live_sound"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "product_pages_checked": 1,
+      "checked_in": "browser (plain requests to product pages answer 429)",
+      "vat_excluded_marker": null,
+      "currency": "ILS"
+    },
+    "robots": {
+      "crawl_delay": null
+    },
+    "identifiers": {
+      "where": "Shopify: sku through UCP; barcode only on the product page",
+      "share_with_barcode": null
+    },
+    "coverage": null,
+    "live_in_catalogue": false,
+    "notes": "דף מוצר נבדק בדפדפן: \"הוספה לסל\", ‎₪2,890 (מחיר מבצע; המחוק ‎₪3,715). מספר המוצרים ממפת האתר (לפחות 1,000). לסורק ה-UCP אין מילות זרע ל-music (SEEDS[\"music\"]) — ראו music-discovery.md.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "ucp",
+    "key": "coral",
+    "name": "קורל מוזיקה",
+    "base_url": "https://www.musical.org.il",
+    "site": "https://www.musical.org.il",
+    "endpoint": "https://xkngt0-ww.myshopify.com/api/ucp/mcp",
+    "vertical": "music",
+    "products": 279,
+    "priced_share": null,
+    "what_it_sells": "תופים אלקטרוניים ואקוסטיים, גיטרות, כלי נשיפה (יבואן)",
+    "categories": [
+      "drums",
+      "guitars",
+      "wind"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "product_pages_checked": 1,
+      "checked_in": "browser (plain requests to product pages answer 429)",
+      "vat_excluded_marker": null,
+      "currency": "ILS"
+    },
+    "robots": {
+      "crawl_delay": null
+    },
+    "identifiers": {
+      "where": "Shopify: sku through UCP; barcode only on the product page",
+      "share_with_barcode": null
+    },
+    "coverage": null,
+    "live_in_catalogue": false,
+    "notes": "דף מוצר נבדק בדפדפן: \"הוסף לעגלה\", 15.00 ₪. \"סיטונאים\" הוא קישור בתפריט. לסורק ה-UCP אין מילות זרע ל-music (SEEDS[\"music\"]) — ראו music-discovery.md.",
+    "ready_to_enable": true
+  },
+  {
+    "platform": "konimbo",
+    "key": "magicalnotes",
+    "name": "מג'יקל נוטס",
+    "base_url": "https://www.magical-notes.co.il",
+    "site": "https://www.magical-notes.co.il",
+    "vertical": "music",
+    "products": 3562,
+    "priced_share": 1.0,
+    "what_it_sells": "כלי נגינה, הגברה ותאורה: קלידים ואורגנים, גיטרות, תופים, רמקולים",
+    "categories": [
+      "keys",
+      "guitars",
+      "drums",
+      "live_sound",
+      "lighting"
+    ],
+    "sample_titles": [
+      "אורגנית Tokai TK-01",
+      "אורגן Kurzweil KP70 כולל שנאי מקורי",
+      "אורגנית Yamaha PSRF52 ימאהה"
+    ],
+    "evidence": {
+      "add_to_cart_on_product_page": true,
+      "buy_button_text": "קנה עכשיו / הוסף לסל",
+      "product_pages_checked": 1,
+      "tile_price_equals_page_price": "1/1 (אורגנית Tokai TK-01: 328 ₪ ברשימה ובדף)",
+      "phrases_seen_and_read_in_context": [],
+      "eilat_price_shown_next_to_regular": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.magical-notes.co.il/items/4138252-Tokai-TK-01-"
+    },
+    "robots": {
+      "crawl_delay": 10.0,
+      "listing_pages_allowed": true
+    },
+    "delay": 10.0,
+    "identifiers": {
+      "where": "listing tile: data-brand-title (96%), no item code, model code in title (76%)",
+      "share_with_barcode": 0.0
+    },
+    "coverage": {
+      "sample": 49,
+      "type": 0.8,
+      "store_category": 1.0,
+      "brand": 0.96,
+      "model": 0.76,
+      "barcode": 0.0,
+      "condition_marked": 0.0,
+      "bundle": 0.0
+    },
+    "live_in_catalogue": false,
+    "added_by": "owner 2026-12-10",
+    "notes": "חנות שהבעלים הוסיף. לפי הבעלים בקופה אפשר לבחור אפשרויות שנותנות הנחה — המחיר שנקרא הוא המחיר שבדף, לפני הנחות קופה. יש קטגוריית \"רמקולים להתקנה\" (שייכת לאלקטרוניקה). מספר המוצרים = דפי /items/ במפת האתר. Crawl-delay 10 — סריקה מלאה כ-30 דקות.",
+    "ready_to_enable": true
+  }
+]
