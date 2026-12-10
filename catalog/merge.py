@@ -68,6 +68,9 @@ def merge(source: str) -> int:
         try:
             from .stores.extras import not_a_product
             rows = [r for r in rows if not not_a_product(r["title"] or "")]
+            # a store that sells several kinds of things: each product goes to the vertical its own category says
+            from .stores.extras import place_rows
+            rows = place_rows(store, rows)
         except Exception as exc:                      # the rule is a filter, never a reason to stop a merge
             print(f"[merge] not_a_product skipped: {exc}", flush=True)
         if len(rows) < full:
