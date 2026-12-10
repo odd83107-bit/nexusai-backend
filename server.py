@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v45-routing-on"
+BUILD_TAG = "2026-12-10-v46-routing-off"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -599,6 +599,9 @@ CATALOG_MIN_HITS = 1
 LEGACY_SEARCH = os.getenv("LEGACY_SEARCH", "0") == "1"
 # Verticals shoppers can search. A vertical is crawled first and switched on here only after its search rules are tested.
 LIVE_VERTICALS = ["electronics"]
+# routing between verticals (search_live). Off since 10.12: it answered "not stocked" for electronics models whose name
+# holds a fashion word ("Apple Watch SE"). Back on when the engine's fix is committed and verified.
+ROUTED_SEARCH = os.getenv("ROUTED_SEARCH", "0") == "1"
 
 
 # Stop-gap until the index groups models strictly: a comparison is only shown when the group is believable.
@@ -635,6 +638,8 @@ def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
         try:   # one vertical answers; a word of a closed vertical answers nothing rather than junk from another vertical
+            if not ROUTED_SEARCH:
+                raise RuntimeError("routing switched off")
             hits = catalog_index.search_live(query, CATALOG_RESULT_LIMIT, live=LIVE_VERTICALS, group_models=True)["results"]
         except Exception as route_exc:
             print(f"[Catalog] search_live failed, plain search used: {route_exc}", flush=True)
@@ -781,7 +786,7 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
         missing = None
         try:
             try:
-                missing = catalog_index.search_live(request.query, 1, live=LIVE_VERTICALS).get("not_stocked")
+                missing = catalog_index.search_live(request.query, 1, live=LIVE_VERTICALS).get("not_stocked") if ROUTED_SEARCH else None
             except Exception:
                 missing = None
             if not missing:
