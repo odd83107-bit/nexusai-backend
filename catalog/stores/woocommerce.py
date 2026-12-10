@@ -78,7 +78,9 @@ def _apparel(it: dict, prices: dict, price: float) -> str:
     except (TypeError, ValueError):
         regular = 0
     tags = [clean_text(t.get("name")) for t in it.get("tags") or []]
+    span = prices.get("price_range") or {}          # set when the variations cost differently: `price` is then a "from" price
     return apparel_attrs(
+        range=[span.get("min_amount"), span.get("max_amount")] if span and span.get("min_amount") != span.get("max_amount") else None,
         sku=clean_text(it.get("sku"))[:60], handle=unquote(str(it.get("slug") or ""))[:120],
         brand=", ".join(clean_text(b.get("name")) for b in (it.get("brands") or [])[:3]),
         tags=[t for t in tags if 0 < len(t) <= 60][:40], list=regular if regular > price else None, attr=attributes,

@@ -5,6 +5,8 @@
 - `attrs.barcode`: the product's GTIN (EAN-8, UPC-A, EAN-13 or GTIN-14) when the store's SKU - `attrs.sku`, or one of
   `attrs.skus` - is such a number with a correct check digit. This is the key for comparing the same item across
   stores; the raw SKU stays in `attrs.sku`.
+- a product whose variations cost differently (WooCommerce `price_range`, kept as `attrs.range`) is left out: its listed
+  price is a "from" price, not what the shopper pays for the size they want.
 - pharma only: `attrs.reg`, the regulation class from `pharma_rules.classify` ("ok", "supplement", "otc", "device",
   "infant_formula", "treatment"). Owner's decision of 2026-12-10: prescription medicines and medical cannabis are
   left out (and adult products, which were never in scope); every other class is kept and marked, so a class can be
@@ -44,6 +46,8 @@ class Extra:
                 facts = json.loads(product.attrs) if product.attrs else {}
             except ValueError:
                 facts = {}
+            if facts.get("range"):          # variations at different prices: the listed price is only a "from" price
+                continue
             code = next((g for g in map(gtin, [facts.get("sku"), *(facts.get("skus") or [])]) if g), "")
             if code:
                 facts["barcode"] = code
