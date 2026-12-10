@@ -2702,5 +2702,1221 @@
       "blocking_phrases": [],
       "price_matches_page": true
     }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "makalde",
+    "name": "אחים מקאלדה",
+    "base_url": "https://www.makalde.com",
+    "site": "https://www.makalde.com",
+    "products": 3494,
+    "priced_share": 1.0,
+    "what_it_sells": "לבית, לגן ולחקלאות: ריהוט גן, פינות אוכל, כלי עבודה",
+    "categories": [],
+    "sample_titles": [
+      "גרזן J-60",
+      "מפתח רטיטה / מברגת אימפקט 20V WORX WU279 Brushless – כולל 2 סוללות 4.0Ah ומטען",
+      "יחידת אירוח רב-תכליתית נפתחת לגינה ולמרפסת – דמוי עץ גוון חום אגוז – כתר 271647"
+    ],
+    "notes": "בדף \"כולל מע\"מ\"; רק חלק מהקטלוג רהיטים",
+    "vertical": "furniture",
+    "products_estimate": 3494,
+    "delivery": "משלוח רגיל 39 ₪ (לפריט קטן)",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.makalde.com/product/%d7%92%d7%a8%d7%96%d7%9f-j-60/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 574,
+      "image_share": 1.0,
+      "in_stock_share": 0.95
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kadohome",
+    "name": "KADO HOME",
+    "base_url": "https://kadohome.co.il",
+    "site": "https://kadohome.co.il",
+    "products": 2199,
+    "priced_share": 0.99,
+    "what_it_sells": "ריהוט, תמונות ועיצוב קיר, הום סטיילינג",
+    "categories": [],
+    "sample_titles": [
+      "שולחן סלון רולינג בול כדור אגוז סטיל זכוכית כהה חום דגם סופיטל | ייבוא קאדו הום",
+      "הדום סטול מעוצב בבד אריג שמנת ורגל אגוז דגם קבאנה",
+      "כד לבן פרופיל פנים זהב גבוה"
+    ],
+    "notes": "יש גם כפתור הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 2199,
+    "delivery": "משלוחים לכל הארץ; סכום לא נקרא",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://kadohome.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%a1%d7%9c%d7%95%d7%9f-%d7%a8%d7%95%d7%9c%d7%99%d7%a0%d7%92-%d7%91%d7%95%d7%9c-%d7%9b%d7%93%d7%95%d7%a8-%d7%90%d7%92%d7%95%d7%96-%d7%a1%d7%98%d7%99%d7%9c-%d7%96%d7%9b/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 790,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ktl",
+    "name": "קניה טובה",
+    "base_url": "https://ktl.co.il",
+    "site": "https://ktl.co.il",
+    "products": 1874,
+    "priced_share": 0.99,
+    "what_it_sells": "ספות, חדרי שינה, חדרי ילדים, ארונות (יש גם תכשיטים)",
+    "categories": [],
+    "sample_titles": [
+      "ספה דו מושבית רחבה לסלון דגם מנהטן",
+      "ספה מעוצבת מעוגלת לסלון דגם יסמין",
+      "ספה מעוצבת רחבה + הדום רחב נשלף  דגם דניאלה"
+    ],
+    "notes": "יש מק\"ט בדף (KTL-...)",
+    "vertical": "furniture",
+    "products_estimate": 1874,
+    "delivery": "בדף המוצר טווח תאריכי אספקה משוער (כ-2–5 שבועות)",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://ktl.co.il/product/%d7%a1%d7%a4%d7%94-%d7%93%d7%95-%d7%9e%d7%95%d7%a9%d7%91%d7%99%d7%aa-%d7%a8%d7%97%d7%91%d7%94-%d7%9c%d7%a1%d7%9c%d7%95%d7%9f-%d7%93%d7%92%d7%9d-%d7%9e%d7%a0%d7%94%d7%98%d7%9f/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3499,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "turkizhouse",
+    "name": "טורקיז האוס",
+    "base_url": "https://www.turkizhouse.co.il",
+    "site": "https://www.turkizhouse.co.il",
+    "products": 1804,
+    "priced_share": 0.88,
+    "what_it_sells": "ריהוט גן ופנים, תאורה כפרית, כורסאות",
+    "categories": [],
+    "sample_titles": [
+      "כורסת בד דגם לומי בגוון בז' 04",
+      "ספה דגם קוזי 2.15 מטר בגוון קרם",
+      "ספה דגם דאקירי בגוון ירוק 504"
+    ],
+    "notes": "12% בלי מחיר; יש גם הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 1804,
+    "delivery": "לא נקרא",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.turkizhouse.co.il/קטלוג/מוצרים/%d7%9b%d7%95%d7%a8%d7%a1%d7%aa-%d7%91%d7%93-%d7%93%d7%92%d7%9d-%d7%9c%d7%95%d7%9e%d7%99-%d7%91%d7%92%d7%95%d7%95%d7%9f-%d7%91%d7%96-04/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 1071,
+      "image_share": 1.0,
+      "in_stock_share": 0.96
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "chairsil",
+    "name": "Chairs",
+    "base_url": "https://chairs.co.il",
+    "site": "https://chairs.co.il",
+    "products": 1793,
+    "priced_share": 0.94,
+    "what_it_sells": "כיסאות, כיסאות בר, כיסאות לפינת אוכל",
+    "categories": [],
+    "sample_titles": [
+      "כסא נוגה",
+      "שולחן מוריה 110×70",
+      "שולחן אריה אגוז"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 1793,
+    "delivery": "לא נמצא פירוט בדף",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://chairs.co.il/produit/%d7%9b%d7%a1%d7%90-%d7%a0%d7%95%d7%92%d7%94/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 488,
+      "image_share": 1.0,
+      "in_stock_share": 0.95
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tzemer",
+    "name": "צמר שטיחים",
+    "base_url": "https://tzemer.co.il",
+    "site": "https://tzemer.co.il",
+    "products": 1733,
+    "priced_share": 0.99,
+    "what_it_sells": "שטיחים, פופים",
+    "categories": [],
+    "sample_titles": [
+      "פוף BELLO אפור כהה",
+      "פוף BELLO אפור כסף",
+      "פוף BELLO אפרסק"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 1733,
+    "delivery": "משלוח מהיר; החזר כספי עד 14 יום",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://tzemer.co.il/product/%d7%a4%d7%95%d7%a3-bello-%d7%90%d7%a4%d7%95%d7%a8-%d7%9b%d7%94%d7%94/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 950,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "galor",
+    "name": "גלאור ריהוט גן",
+    "base_url": "https://www.galor-online.co.il",
+    "site": "https://www.galor-online.co.il",
+    "products": 1094,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן, מערכות ישיבה, מתקני חצר",
+    "categories": [],
+    "sample_titles": [
+      "מערכת ישיבה וינה",
+      "שולחן מדריד אפור רגל איקס XL",
+      "שולחן מדריד שמפניה רגל איקס XL"
+    ],
+    "notes": "52% מסומנים חסרים במלאי",
+    "vertical": "furniture",
+    "products_estimate": 1094,
+    "delivery": "\"עלות משלוח מסובסד\" במבצע; סכום לא נקרא",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.galor-online.co.il/product/%d7%9e%d7%a2%d7%a8%d7%9b%d7%aa-%d7%99%d7%a9%d7%99%d7%91%d7%94-%d7%95%d7%99%d7%a0%d7%94-2/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2878,
+      "image_share": 0.98,
+      "in_stock_share": 0.48
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "dreamhome",
+    "name": "Dream Home",
+    "base_url": "https://dreamhomeil.com",
+    "site": "https://dreamhomeil.com",
+    "products": 1032,
+    "priced_share": 1.0,
+    "what_it_sells": "מזנונים, קומודות, שידות, ספות",
+    "categories": [],
+    "sample_titles": [
+      "קומודה מעוצבת דגם דורין",
+      "עודפים- סלון פינתי קטן לחללים קטנים- ₪1690 במקום ₪3190",
+      "קומודה מעוצבת דגם דיאן"
+    ],
+    "notes": "מחיר לפי רוחב בחלק מהמוצרים; יש גם הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 1032,
+    "delivery": "משלוח 399 ₪; הרכבה בנפרד",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://dreamhomeil.com/product/%d7%a7%d7%95%d7%9e%d7%95%d7%93%d7%94-%d7%9e%d7%a2%d7%95%d7%a6%d7%91%d7%aa-%d7%93%d7%92%d7%9d-%d7%93%d7%95%d7%a8%d7%99%d7%9f/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 1990,
+      "image_share": 1.0,
+      "in_stock_share": 0.98
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "rcity",
+    "name": "רהיטי הסיטי",
+    "base_url": "https://www.rcity.co.il",
+    "site": "https://www.rcity.co.il",
+    "products": 1023,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות, מיטות, ריהוט משלים, ריהוט גן",
+    "categories": [],
+    "sample_titles": [
+      "ארון דגם בראשית – 120/240 גוון סהרה",
+      "ארון דגם רן – 120/240 גוון סהרה",
+      "ארון דגם יהלום – 3 דלתות גוון שחור + תאורה 120/240"
+    ],
+    "notes": "רשת; יש גם הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 1023,
+    "delivery": "משלוחים 7–14 ימי עסקים; עד 10 תשלומים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.rcity.co.il/product/%d7%90%d7%a8%d7%95%d7%9f-%d7%93%d7%92%d7%9d-%d7%91%d7%a8%d7%90%d7%a9%d7%99%d7%aa-120-240-%d7%92%d7%95%d7%95%d7%9f-%d7%a1%d7%94%d7%a8%d7%94/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 1490,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lagan",
+    "name": "לה גן",
+    "base_url": "https://www.la-gan.co.il",
+    "site": "https://www.la-gan.co.il",
+    "products": 902,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן, מערכות ישיבה מאלומיניום, גרילים",
+    "categories": [],
+    "sample_titles": [
+      "גריל גז FREESTYLE PHANTOM PRO 425 IL",
+      "גריל גז FREESTYLE PRO 425 IL עם כירת צד אינפרא אדום – שחור",
+      "גריל גז FREESTYLE 425 IL שחור עם כירת צד"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 902,
+    "delivery": "משלוח לכל הארץ; העלות בבירור מול השירות",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.la-gan.co.il/product/%d7%92%d7%a8%d7%99%d7%9c-%d7%92%d7%96-freestyle-phantom-pro-425-il/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2470,
+      "image_share": 1.0,
+      "in_stock_share": 0.86
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "chaircoil",
+    "name": "מרכז הכסאות",
+    "base_url": "https://chair.co.il",
+    "site": "https://chair.co.il",
+    "products": 829,
+    "priced_share": 0.9,
+    "what_it_sells": "כיסאות, כורסאות, כיסאות משרד",
+    "categories": [],
+    "sample_titles": [
+      "hpl אלון מרובע",
+      "אבן ולוריה עגול hpl",
+      "אבן ולרויה מרובע hpl"
+    ],
+    "notes": "10% בלי מחיר; יש גם הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 829,
+    "delivery": "משלוחים לכל הארץ",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://chair.co.il/product/hpl-אלון-מרובע/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 1250,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "dupen",
+    "name": "DUPEN ישראל",
+    "base_url": "https://www.dupen.co.il",
+    "site": "https://www.dupen.co.il",
+    "products": 759,
+    "priced_share": 0.99,
+    "what_it_sells": "רהיטים מספרד: ויטרינות, שולחנות, מיטות, ספות",
+    "categories": [],
+    "sample_titles": [
+      "ויטרינה בעיצוב עתיק צרה 913",
+      "מיטה אפריקה 120X190 ס\"מ מתצוגה",
+      "עבור הובלה"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 759,
+    "delivery": "הובלה והרכבה 450 ₪ (למיטה, לפי חיפוש); אפשר לאסוף",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.dupen.co.il/product/complementary-furniture/vitrine/%d7%95%d7%99%d7%98%d7%a8%d7%99%d7%a0%d7%94-%d7%91%d7%a2%d7%99%d7%a6%d7%95%d7%91-%d7%a2%d7%aa%d7%99%d7%a7-%d7%a6%d7%a8%d7%94-913/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1455,
+      "image_share": 1.0,
+      "in_stock_share": 0.94
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "zvz",
+    "name": "ZVZ Style",
+    "endpoint": "https://c4c906.myshopify.com/api/ucp/mcp",
+    "site": "https://zvzstyle.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות ורהיטים בהתאמה אישית",
+    "categories": [],
+    "sample_titles": [
+      "ZARNY | ספה מודרנית לסלון",
+      "AMY |  ספה מודרנית לסלון",
+      "DIZZY | ספה רביצה מודרנית לסלון"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 737,
+    "delivery": "מדיניות משלוחים בדף נפרד",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://zvzstyle.com/products/zarny",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "halomot",
+    "name": "חלומות",
+    "base_url": "https://halomot.co.il",
+    "site": "https://halomot.co.il",
+    "products": 729,
+    "priced_share": 0.99,
+    "what_it_sells": "מיטות ומזרנים, מיטות ילדים ונוער",
+    "categories": [],
+    "sample_titles": [
+      "ראש מיטה דגם וגאס",
+      "מיטה יהודית דגם רימון",
+      "מיטה זוגית מרופדת דגם קרין"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 729,
+    "delivery": "משלוחים — דף נפרד; מיטות בהזמנה אישית",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://halomot.co.il/product/%d7%a8%d7%90%d7%a9-%d7%9e%d7%99%d7%98%d7%94-%d7%93%d7%92%d7%9d-%d7%95%d7%92%d7%90%d7%a1/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3200,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cohencenter",
+    "name": "כהן סנטר",
+    "base_url": "https://cohencenter.co.il",
+    "site": "https://cohencenter.co.il",
+    "products": 523,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן: מערכות ישיבה, פינות אוכל, מטבחי חוץ",
+    "categories": [],
+    "sample_titles": [
+      "פינת ישיבה דגם סאן- קיימת במגוון צבעים",
+      "מיטת רביצה זוגית צבע שמפניה/ אפור כהה / לבן",
+      "פינת אוריה 3+1+1 ותוספת ספסל צבע לבן"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 523,
+    "delivery": "משלוחים לכל חלקי הארץ",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://cohencenter.co.il/product/%d7%a4%d7%99%d7%a0%d7%aa-%d7%99%d7%a9%d7%99%d7%91%d7%94-%d7%93%d7%92%d7%9d-%d7%a1%d7%90%d7%9f-%d7%a7%d7%99%d7%99%d7%9e%d7%aa-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3200,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shorpitronot",
+    "name": "שור פתרונות",
+    "base_url": "https://shorpitronot.co.il",
+    "site": "https://shorpitronot.co.il",
+    "products": 482,
+    "priced_share": 0.99,
+    "what_it_sells": "מזנונים צפים, ארונות אחסון, מדפים, הצללה",
+    "categories": [],
+    "sample_titles": [
+      "מדידה בבית הלקוח – כל הארץ",
+      "מדידה בבית הלקוח – מרכז הארץ",
+      "בד יוטה לגדר 190 גרם – לפי מידה"
+    ],
+    "notes": "יש שירותים שאינם מוצר (\"מדידה בבית הלקוח\"); יש הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 482,
+    "delivery": "משלוחים והחזרות — דף נפרד",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://shorpitronot.co.il/product/%d7%9e%d7%93%d7%99%d7%93%d7%94-%d7%91%d7%91%d7%99%d7%aa-%d7%94%d7%9c%d7%a7%d7%95%d7%97-%d7%9b%d7%9c-%d7%94%d7%90%d7%a8%d7%a5/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 499,
+      "image_share": 1.0,
+      "in_stock_share": 0.82
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zaga",
+    "name": "ZAGA",
+    "base_url": "https://www.zaga.co.il",
+    "site": "https://www.zaga.co.il",
+    "products": 466,
+    "priced_share": 1.0,
+    "what_it_sells": "פינות אוכל, שולחנות, כיסאות",
+    "categories": [],
+    "sample_titles": [
+      "פינת אוכל מלבנית נפתחת אדמירל CPL טבעי + 4 כיסאות קוסמוס דמוי עור שחור – נפתחת עד 22 סועדים!",
+      "פינת אוכל מלבנית נפתחת טייפון CPL בטון + 8 ג’וניור דמוי עור שחור – נפתחת ל 14 סועדים",
+      "פינת אוכל נפתחת דגם רדיוס CPL טבעי + 6 כסאות אספרסו שמנת – נפתחת ל-18 סועדים"
+    ],
+    "notes": "יש מסנן \"מספר סועדים\" באתר",
+    "vertical": "furniture",
+    "products_estimate": 466,
+    "delivery": "הובלה והרכבה לפי מחירון; תיאום טלפוני לפני אספקה",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.zaga.co.il/product/admiral-cosmos/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 1045,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "visionsee",
+    "name": "ויז'ן סי",
+    "base_url": "https://visionsee.co.il",
+    "site": "https://visionsee.co.il",
+    "products": 439,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, שולחנות שיש, ריהוט בהתאמה אישית",
+    "categories": [],
+    "sample_titles": [
+      "שולחן צד משיש טבעי יוקרתי בעבודת יד דגם \"קלאורה\"",
+      "שולחן צד נשכן מאבן טרוורטין טבעית דגם \"אוורין\"",
+      "שולחן אוכל עגול פיברגלס דמוי טרוורטין דגם \"טרה\""
+    ],
+    "notes": "יש גם הצעת מחיר להתאמה",
+    "vertical": "furniture",
+    "products_estimate": 439,
+    "delivery": "מדיניות משלוחים בדף נפרד",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://visionsee.co.il/product/luxury-natural-marble-side-table/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 2832,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "vdivani",
+    "name": "ויטוריו דיוואני",
+    "base_url": "https://vdivani.co.il",
+    "site": "https://vdivani.co.il",
+    "products": 430,
+    "priced_share": 1.0,
+    "what_it_sells": "פינות אוכל, ספות, רהיטים מעוצבים",
+    "categories": [],
+    "sample_titles": [
+      "שולחן אוכל מרובע נפתח דגם אקובה בגימור דמוי שיש לבן מבריק – 12 סועדים",
+      "פינת אוכל מרובעת נפתחת דגם אקובה דמוי שיש לבן מבריק + 4 כסאות – 12 סועדים",
+      "פינת אוכל נפתחת מלבנית דגם אנקרידו בגימור אגוז אמריקאי + 6 כסאות – 18 סועדים"
+    ],
+    "notes": "רשת; יש גם הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 430,
+    "delivery": "אספקה מהירה עד 12 ימי עסקים (במסומנים)",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://vdivani.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%90%d7%95%d7%9b%d7%9c-%d7%9e%d7%a8%d7%95%d7%91%d7%a2-%d7%a0%d7%a4%d7%aa%d7%97-%d7%93%d7%92%d7%9d-%d7%90%d7%a7%d7%95%d7%91%d7%94-%d7%91%d7%92%d7%99%d7%9e%d7%95%d7%a8-4/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 2648,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "nammal",
+    "name": "הנמל ONLINE",
+    "base_url": "https://www.nammalonline.co.il",
+    "site": "https://www.nammalonline.co.il",
+    "products": 407,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, שולחנות, ריהוט חוץ",
+    "categories": [],
+    "sample_titles": [
+      "ספה מנדיס חוץ",
+      "ספה לדרס חוץ",
+      "שולחן אוכל EVE"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 407,
+    "delivery": "מדיניות משלוחים בדף; לפי המדריך באתר 199 ₪ עד 2,000 ₪, תוספת 150 ₪ לדרום",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.nammalonline.co.il/product/%d7%a1%d7%a4%d7%94-%d7%9e%d7%a0%d7%93%d7%99%d7%a1-%d7%97%d7%95%d7%a5/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "לתיאום פגישה"
+      ],
+      "median_price": 2400,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "splashgarden",
+    "name": "ספלאש גרדן",
+    "base_url": "https://splash-garden.co.il",
+    "site": "https://splash-garden.co.il",
+    "products": 379,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן, פינות אוכל מאלומיניום",
+    "categories": [],
+    "sample_titles": [
+      "שולחן אלומיניום טקסס צבע אפור כהה נפתח ל-2.43 מ'",
+      "שולחן רגל X סופר פרימיום אלומיניום אפור כהה נפתח ל-3 מ'",
+      "שולחן אלומיניום סופר פרימיום *ענק* אפור כהה נפתח ל4 מטר"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 379,
+    "delivery": "משלוח מהיר לכל חלקי הארץ",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://splash-garden.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%90%d7%9c%d7%95%d7%9e%d7%99%d7%a0%d7%99%d7%95%d7%9d-%d7%98%d7%a7%d7%a1%d7%a1-%d7%a6%d7%91%d7%a2-%d7%90%d7%a4%d7%95%d7%a8-%d7%9b%d7%94%d7%94-%d7%a0%d7%a4%d7%aa%d7%97-2/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1499,
+      "image_share": 1.0,
+      "in_stock_share": 0.96
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "chillshop",
+    "name": "צ'יל שופ",
+    "endpoint": "https://chill-il.myshopify.com/api/ucp/mcp",
+    "site": "https://chill-shop.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "פופים, כריות, ספות בוקלה, ריהוט גינה",
+    "categories": [],
+    "sample_titles": [
+      "פוף שפיץ (85X110 ס”מ)",
+      "פוף שפיץ XL (85X130 ס”מ)",
+      "צ'יל פוף גדול (85X130 ס”מ)"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 290,
+    "delivery": "אספקה מהירה",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.chill-shop.co.il/products/%D7%A4%D7%95%D7%A3-%D7%A9%D7%A4%D7%99%D7%A5-1",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "vidadesign",
+    "name": "VIDA Design",
+    "endpoint": "https://vidadesign.myshopify.com/api/ucp/mcp",
+    "site": "https://vida-design.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שידות, מזנונים, פינות אוכל",
+    "categories": [],
+    "sample_titles": [
+      "שידת כניסה דגם אלנורה",
+      "סט פינת אוכל ו6 כסאות סטיבן 160 ס\"מ גוון עץ",
+      "חיפוי קיר בשילוב מזנון דגם הובר 280 ס\"מ - אפור"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 259,
+    "delivery": "הובלה בלבד 179 ₪; הובלה והרכבה בתוספת",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.vida-design.co.il/products/%D7%A9%D7%99%D7%93%D7%AA-%D7%9B%D7%A0%D7%99%D7%A1%D7%94-%D7%93%D7%92%D7%9D-%D7%90%D7%9C%D7%A0%D7%95%D7%A8%D7%94",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 48
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "terminal",
+    "name": "טרמינל רהיטים",
+    "endpoint": "https://terminal-rehitim.myshopify.com/api/ucp/mcp",
+    "site": "https://terminalrehitim.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, שולחנות, רהיטים לסלון (ראשון לציון)",
+    "categories": [],
+    "sample_titles": [
+      "ספה קרן פינתית",
+      "ספה דגם אופל",
+      "ספה דגם מאיו"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 246,
+    "delivery": "נציג מתאם משלוח אחרי ההזמנה",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://terminalrehitim.co.il/products/%D7%A1%D7%A4%D7%94-%D7%93%D7%92%D7%9D-%D7%A7%D7%A8%D7%9F-%D7%A4%D7%99%D7%A0%D7%AA%D7%99%D7%AA",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "rahitli",
+    "name": "רהיט לי",
+    "base_url": "https://www.rahit-li.co.il",
+    "site": "https://www.rahit-li.co.il",
+    "products": 234,
+    "priced_share": 0.71,
+    "what_it_sells": "חדרי הורים, ילדים ונוער: ארונות, מיטות, מזרנים",
+    "categories": [],
+    "sample_titles": [
+      "ארון 5 דלתות דגם גילי מעץ מלא רוחב 140",
+      "ארון 3 דלתות דגם ראם בצבע לבן אטום רוחב 160",
+      "כוננית אחסון דניאל"
+    ],
+    "notes": "29% בלי מחיר",
+    "vertical": "furniture",
+    "products_estimate": 234,
+    "delivery": "משלוחים מהירים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.rahit-li.co.il/product/%d7%90%d7%a8%d7%95%d7%9f-5-%d7%93%d7%9c%d7%aa%d7%95%d7%aa-%d7%93%d7%92%d7%9d-%d7%92%d7%99%d7%9c%d7%99-%d7%9e%d7%a2%d7%a5-%d7%9e%d7%9c%d7%90-%d7%a8%d7%95%d7%97%d7%91-140/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2405,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "aradtextile",
+    "name": "ערד טקסטיל",
+    "base_url": "https://www.aradtextile.com",
+    "site": "https://www.aradtextile.com",
+    "products": 225,
+    "priced_share": 1.0,
+    "what_it_sells": "מצעים, מגבות, טקסטיל לבית",
+    "categories": [],
+    "sample_titles": [
+      "מארז 3 מגבות גוף לבנות יוקרתיות 672 gsm בית מלון מידה גדולה",
+      "כירבולית פלנל רופין 130/180",
+      "שכמיה עם כובע"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 225,
+    "delivery": "משלוח חינם מעל סף (2xx ₪)",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.aradtextile.com/product/%d7%97%d7%93%d7%a8-%d7%a8%d7%97%d7%a6%d7%94/%d7%9e%d7%92%d7%91%d7%95%d7%aa/%d7%9e%d7%90%d7%a8%d7%96-3-%d7%9e%d7%92%d7%91%d7%95%d7%aa-%d7%92%d7%95%d7%a3-%d7%9c%d7%91%d7%a0%d7%95%d7%aa-%d7%99%d7%95%d7%a7%d7%a8%d7%aa%d7%99%d7%95%d7%aa-672-gsm-%d7%91%d7%99%d7%aa-%d7%9e%d7%9c/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 199,
+      "image_share": 0.98,
+      "in_stock_share": 0.96
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bathroomcoil",
+    "name": "bathroom.co.il",
+    "base_url": "https://bathroom.co.il",
+    "site": "https://bathroom.co.il",
+    "products": 224,
+    "priced_share": 0.99,
+    "what_it_sells": "אביזרי אמבטיה",
+    "categories": [],
+    "sample_titles": [
+      "סבוניה שחורה מעוצבת איכותית לסבון נוזלי",
+      "מראה לשירותי נכים קבועה על הקיר",
+      "וו זוגי מלבני"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 224,
+    "delivery": "משלוחים והחזרות — בדף",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://bathroom.co.il/product/%d7%a1%d7%91%d7%95%d7%a0%d7%99%d7%94-%d7%a9%d7%97%d7%95%d7%a8%d7%94-%d7%9e%d7%a2%d7%95%d7%a6%d7%91%d7%aa-%d7%90%d7%99%d7%9b%d7%95%d7%aa%d7%99%d7%aa-%d7%9c%d7%a1%d7%91%d7%95%d7%9f-%d7%a0%d7%95%d7%96/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 419,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "onedin",
+    "name": "אונידין",
+    "base_url": "https://onedintex.com",
+    "site": "https://onedintex.com",
+    "products": 211,
+    "priced_share": 0.99,
+    "what_it_sells": "מצעים וטקסטיל לבית",
+    "categories": [],
+    "sample_titles": [
+      "סט מצעים  לילך סאטן 300",
+      "סט מצעים שחור  סאטן 300",
+      "סט מצעים אפרסק בהיר סאטן 500"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 211,
+    "delivery": "משלוח חינם מעל 399 ₪",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://onedintex.com/product/%d7%a1%d7%98-%d7%9e%d7%a6%d7%a2%d7%99%d7%9d-%d7%9c%d7%99%d7%9c%d7%9a-%d7%a1%d7%90%d7%98%d7%9f-300/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 60,
+      "image_share": 0.93,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mrahit",
+    "name": "מרכז הרהיטים באר שבע",
+    "base_url": "https://mrahit.com",
+    "site": "https://mrahit.com",
+    "products": 203,
+    "priced_share": 0.84,
+    "what_it_sells": "מיטות, ארונות, ספות",
+    "categories": [],
+    "sample_titles": [
+      "מיטה מרופדת עם ארגז מצעים דגם ג'ולי",
+      "ספת אירוח / ספת נוער נפתחת למיטה זוגית – דגם BLINK (בלינק) מבית Simmons",
+      "מיטת נוער אורטפדית + מיטת חבר דגם בראשית מבית סימונס"
+    ],
+    "notes": "16% בלי מחיר",
+    "vertical": "furniture",
+    "products_estimate": 203,
+    "delivery": "הובלה והרכבה 400 ₪; עד 30 ימי עסקים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://mrahit.com/product/%d7%9e%d7%99%d7%98%d7%94-%d7%9e%d7%a8%d7%95%d7%a4%d7%93%d7%aa-%d7%a2%d7%9d-%d7%90%d7%a8%d7%92%d7%96-%d7%9e%d7%a6%d7%a2%d7%99%d7%9d-%d7%93%d7%92%d7%9d-%d7%92%d7%95%d7%9c%d7%99/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3990,
+      "image_share": 0.97,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sleepspa",
+    "name": "Sleep Spa",
+    "base_url": "https://www.sleepspa.co.il",
+    "site": "https://www.sleepspa.co.il",
+    "products": 201,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים (פולירון ועוד), מיטות",
+    "categories": [],
+    "sample_titles": [
+      "מזרון פולירון דגם רסטפול סליפ-ספא",
+      "ספה נפתחת דגם BOLERO בולרו",
+      "מיטה אדלין ADLIN (עמינח)"
+    ],
+    "notes": "משווק מותגים",
+    "vertical": "furniture",
+    "products_estimate": 201,
+    "delivery": "הובלה 250 ₪; תוספת לאזורים מרוחקים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.sleepspa.co.il/חנות/%d7%9e%d7%96%d7%a8%d7%95%d7%9f-%d7%a4%d7%95%d7%9c%d7%99%d7%a8%d7%95%d7%9f-%d7%93%d7%92%d7%9d-%d7%a8%d7%a1%d7%98%d7%a4%d7%95%d7%9c-%d7%a1%d7%9c%d7%99%d7%a4-%d7%a1%d7%a4%d7%90/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2790,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "salesale",
+    "name": "Sale-Sale",
+    "base_url": "https://sale-sale.co.il",
+    "site": "https://sale-sale.co.il",
+    "products": 172,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסאות, שידות, ריהוט זול",
+    "categories": [],
+    "sample_titles": [
+      "רביעיית כיסאות פנים וחוץ דגם דגה במגוון צבעים לבחירה",
+      "חמישיית כיסאות חוץ דגם רוק במגוון צבעים לבחירה",
+      "רביעיית כיסאות חוץ דגם רנסאנס – צבעים לבחירה"
+    ],
+    "notes": "נראה אותו קטלוג של רזקו (אותם מוצרים) — לבדוק כפילות",
+    "vertical": "furniture",
+    "products_estimate": 172,
+    "delivery": "משלוח חינם עם שליח",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://sale-sale.co.il/product/%d7%a8%d7%91%d7%99%d7%a2%d7%99%d7%99%d7%aa-%d7%9b%d7%99%d7%a1%d7%90%d7%95%d7%aa-%d7%a4%d7%a0%d7%99%d7%9d-%d7%95%d7%97%d7%95%d7%a5-%d7%93%d7%92%d7%9d-%d7%93%d7%92%d7%94-%d7%91%d7%9e%d7%92%d7%95%d7%95",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 499,
+      "image_share": 1.0,
+      "in_stock_share": 0.95
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "redwood",
+    "name": "Redwood",
+    "base_url": "https://www.redwood.co.il",
+    "site": "https://www.redwood.co.il",
+    "products": 149,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות הזזה בהתאמה אישית",
+    "categories": [],
+    "sample_titles": [
+      "ארון הזזה ליצ׳י 300",
+      "ארון הזזה ליצ׳י 270",
+      "ארון הזזה ליצ׳י 240"
+    ],
+    "notes": "יש קטגוריה בשם \"בדיקה\"",
+    "vertical": "furniture",
+    "products_estimate": 149,
+    "delivery": "הובלה והרכבה 470 ₪ למתקין; תוספת מעבר לאזור ולקומות",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.redwood.co.il/sliding-closet-store/%d7%90%d7%a8%d7%95%d7%9f-%d7%94%d7%96%d7%96%d7%94-%d7%9c%d7%99%d7%a6%d7%b3%d7%99-300/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 4093,
+      "image_share": 1.0,
+      "in_stock_share": 0.95
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "diningchair",
+    "name": "כסאות פינת אוכל (סטייל מאסטר)",
+    "base_url": "https://diningchair.co.il",
+    "site": "https://diningchair.co.il",
+    "products": 148,
+    "priced_share": 0.91,
+    "what_it_sells": "כיסאות ופינות אוכל",
+    "categories": [],
+    "sample_titles": [
+      "פינת אוכל קומפקטית עם 4 כיסאות מרופדים",
+      "פינת אוכל קרמיקה עם 4 כיסאות",
+      "ארונית מטבח משולבת לתנור ולמיקרוגל"
+    ],
+    "notes": "אותה חברה כמו בר צ'יירס (סטייל מאסטר) — לבדוק כפילות",
+    "vertical": "furniture",
+    "products_estimate": 148,
+    "delivery": "משלוח 299 ₪; 7–14 ימי עסקים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://diningchair.co.il/product/mitbach-mudrani-levan-2-meter/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 475,
+      "image_share": 0.88,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "mokahome",
+    "name": "MOKA HOME",
+    "endpoint": "https://avanti-israel.myshopify.com/api/ucp/mcp",
+    "site": "https://moka-home.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מיטות וספות בייצור ישראלי",
+    "categories": [],
+    "sample_titles": [
+      "מיטה דגם Dali",
+      "מיטה דגם Viton",
+      "מיטה דגם הדס"
+    ],
+    "notes": "יש גם כפתור הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 121,
+    "delivery": "משלוח והרכבה עד הבית בכל הארץ",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://moka-home.co.il/products/bed-dali",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "modu",
+    "name": "MODU",
+    "endpoint": "https://uhfrn0-qd.myshopify.com/api/ucp/mcp",
+    "site": "https://houseofmodu.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, מיטות ושולחנות שיש בהתאמה אישית",
+    "categories": [],
+    "sample_titles": [
+      "ספה פינתית דגם סוהו",
+      "ספה דגם רומא",
+      "ספה דגם סיסיליה"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 117,
+    "delivery": "משלוח תוך 3 ימי עסקים לרוב חלקי הארץ",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://houseofmodu.com/products/%D7%A1%D7%A4%D7%94-%D7%93%D7%92%D7%9D",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 26
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "pandazzz",
+    "name": "PandaZzz",
+    "endpoint": "https://panda-zzz.myshopify.com/api/ucp/mcp",
+    "site": "https://pandazzz.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים, ספות, מיטות",
+    "categories": [],
+    "sample_titles": [
+      "מזרן פנדה קלאסי",
+      "מזרן פנדה פרימיום",
+      "מזרן פנדה DeLuxe"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 85,
+    "delivery": "משלוחים והחזרות חינם; 100 לילות ניסיון",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://pandazzz.co.il/products/%D7%9E%D7%96%D7%A8%D7%9F",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 27
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kingmagic",
+    "name": "King Magic",
+    "base_url": "https://kingmagic.co.il",
+    "site": "https://kingmagic.co.il",
+    "products": 36,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסאות, מיטות ומזרנים (אשקלון)",
+    "categories": [],
+    "sample_titles": [
+      "כיסא בר מעוצב מעץ מלא – דגם לאבל מוקה",
+      "כיסא פינת אוכל דגם פריז בד קטיפה אפור",
+      "כיסא פינת אוכל דגם יהלום בד קטיפה אפור"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 36,
+    "delivery": "מיטה עם ארגז 400–450 ₪; אין משלוחים לצפון",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://kingmagic.co.il/product/%d7%9b%d7%99%d7%a1%d7%90-%d7%91%d7%a8-%d7%9e%d7%a2%d7%95%d7%a6%d7%91-%d7%9e%d7%a2%d7%a5-%d7%9e%d7%9c%d7%90-%d7%93%d7%92%d7%9d-%d7%9c%d7%90%d7%91%d7%9c/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 900,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "ysrihut",
+    "name": "יופי של ריהוט",
+    "base_url": "https://www.ysrihut.co.il",
+    "site": "https://www.ysrihut.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, ספות נפתחות, מיטות, ארונות (ירושלים)",
+    "categories": [],
+    "sample_titles": [
+      "ספה נפתחת למיטה 1,53,64 אפור כהה",
+      "ספה נפתחת למיטה 1,53,64 קרם",
+      "ספה נפתחת למיטה 1,53,64 אפור בהיר"
+    ],
+    "notes": "שם שנתן הבעלים. הסורק הכללי מוסר רק מוצרים שיש להם מחיר וכפתור \"קנה עכשיו\"; האתר מבקש 10 שניות בין בקשות, ולכן הסריקה איטית (11 מוצרים ב-100 שניות); הסורק הכללי אסף 11 מוצרים בבדיקה; מחיר מוצר אחד אומת מול הדף",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "\"מחיר משלוח והתקנה: שאול את המוכר\" — העלות לא נקובה; חלק מהמוצרים \"משלוח חינם\"",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.ysrihut.co.il/items/9653922-%D7%A1%D7%A4%D7%94-%D7%A0%D7%A4%D7%AA%D7%97%D7%AA-%D7%9C%D7%9E%D7%99%D7%98%D7%94-2-61-13-%D7%A7%D7%A8%D7%9D-",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "price_matches_page": true
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "insnet",
+    "name": "אינסנט Instyle",
+    "base_url": "https://www.insnet.co.il",
+    "site": "https://www.insnet.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות, חדרי שינה, פינות אוכל, מזנונים, מזרנים",
+    "categories": [],
+    "sample_titles": [
+      "ארון הזזה NADAV גובה 200 Instyle",
+      "ארון הזזה NOAM 140",
+      "ארון הזזה NOAM 160"
+    ],
+    "notes": "דמי ההובלה משולמים למוביל; הסורק הכללי אסף 40 מוצרים בבדיקה; מחיר מוצר אחד אומת מול הדף",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "\"משלוח חינם\" בכותרת, אבל הובלה 170–200 ₪ משולמת למוביל",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.insnet.co.il/items/5934088-%D7%90%D7%A8%D7%95%D7%9F-%D7%A0%D7%A2%D7%9C%D7%99%D7%99%D7%9D-MERY",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "price_matches_page": true
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "hamechola",
+    "name": "המכולה",
+    "base_url": "https://www.hamechola.co.il",
+    "site": "https://www.hamechola.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן, מחסני גינה, טרמפולינות",
+    "categories": [],
+    "sample_titles": [
+      "מחסן מתכת GELATO A במידות 143X89 ס\"מ",
+      "מחסן מתכת CHANNELO B במידות 163X86 ס\"מ",
+      "מחסן מתכת POLLY B במידות 173X101 ס\"מ"
+    ],
+    "notes": "הסורק הכללי אסף 36 מוצרים בבדיקה; מחיר מוצר אחד אומת מול הדף",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "משלוח חינם בחלק מהמוצרים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.hamechola.co.il/items/9698522-%D7%9E%D7%97%D7%A1%D7%9F-%D7%9E%D7%AA%D7%9B%D7%AA-SOHO-D-%D7%91%D7%9E%D7%99%D7%93%D7%95%D7%AA-277X259-%D7%A1-%D7%9E-SUPER-GARDEN-SHED",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "price_matches_page": true
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "todo",
+    "name": "טודו (עפולה)",
+    "base_url": "https://www.todob.co.il",
+    "site": "https://www.todob.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מצעים, כלי מטבח, עיצוב הבית",
+    "categories": [],
+    "sample_titles": [
+      "סט כותנה דגם עמית יחיד 90/200",
+      "סט כותנה דגם בריטני יחיד 90/200",
+      "סט כותנה דגם גולן יחיד 90/200"
+    ],
+    "notes": "הסורק הכללי אסף 36 מוצרים בבדיקה; מחיר מוצר אחד אומת מול הדף",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "משלוח עד הבית 33 ₪; 5 ימי עסקים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.todob.co.il/items/9509032-%D7%A1%D7%98-100-%D7%9B%D7%95%D7%AA%D7%A0%D7%94-%D7%A1%D7%A4%D7%99%D7%99%D7%93%D7%A8%D7%9E%D7%9F-%D7%91%D7%A2%D7%99%D7%A8-%D7%9E%D7%99%D7%98%D7%94-%D7%95%D7%97%D7%A6%D7%99-HOME-STYLE",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "price_matches_page": true
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "shopgarden",
+    "name": "שופ גארדן",
+    "base_url": "https://www.shopgarden.co.il",
+    "site": "https://www.shopgarden.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט וציוד לגינה ולמרפסת",
+    "categories": [],
+    "sample_titles": [
+      "סט ישיבה מעוצב דגם אלגנט מוקה",
+      "מערכת גן שולחן ו-4 כסאות דגם קנברה",
+      "שולחן אלומיניום 135x90 זכוכית נפתח ל-270 ס\"מ לבן"
+    ],
+    "notes": "הסורק הכללי אסף 40 מוצרים בבדיקה; מחיר מוצר אחד אומת מול הדף",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "משלוח לפי גודל (בינוני 79 ₪); 7 ימים",
+    "round": 3,
+    "evidence": {
+      "product_page": "https://www.shopgarden.co.il/items/5915235-%D7%9B%D7%A1%D7%90-%D7%90%D7%9C%D7%95%D7%9E%D7%99%D7%A0%D7%99%D7%95%D7%9D-%D7%93%D7%92%D7%9D-%D7%91%D7%95%D7%A0%D7%93%D7%99-%D7%9C%D7%91%D7%9F-%D7%A9%D7%95%D7%A4-%D7%92%D7%90%D7%A8%D7%93%D7%9F",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "price_matches_page": true
+    }
   }
 ]

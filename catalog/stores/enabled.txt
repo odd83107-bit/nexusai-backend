@@ -271,3 +271,13 @@ enjoystick
 drchip
 sfo
 # Konimbo held: freedio (member price / before-VAT / monthly-payment text), gamemobile, leadercomputers, fre (refurbished units, titles not checked for the marker), rikotek (2 rows), orpc, nirtech (0 rows in the test); music shops wait for discovered-music.json
+# furniture batch 2 (2026-12-10): crawled, not public. 5/5 prices vs pages, buy button, card payment stated on the site
+hashmalashemesh
+yashaswood
+nisko
+wlight
+sharonceramic
+mizran
+matzaim
+keisar
+# furniture held: ambat4u (phone ordering mentioned next to card payment), brira (deposit and monthly-payment text), sogrimdira (made to order, price not confirmed), americansleep (pages failed to load)
