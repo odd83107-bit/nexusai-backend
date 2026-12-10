@@ -1,0 +1,146 @@
+[
+  {
+    "platform": "woocommerce",
+    "key": "nicoletti",
+    "name": "ניקולטי",
+    "site": "https://www.nicoletti.co.il",
+    "what_it_sells": "ספות וריהוט יוקרה מעור",
+    "vertical": "furniture",
+    "why": "רק ל-17% מהמוצרים יש מחיר; בדף המוצר: \"לפרטים ומחיר זמין לצפייה באולמות התצוגה שלנו\""
+  },
+  {
+    "platform": "woocommerce",
+    "key": "redesign",
+    "name": "רידיזיין",
+    "site": "https://redesign-israel.co.il",
+    "what_it_sells": "חדרי רחצה, ריהוט גן, סלונים",
+    "vertical": "furniture",
+    "why": "אולם תצוגה בצפון; לאף אחד מ-692 המוצרים אין מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shtihim",
+    "name": "שטיחים shtihim.co.il",
+    "site": "https://www.shtihim.co.il",
+    "what_it_sells": "שטיחים",
+    "vertical": "furniture",
+    "why": "לאף אחד מ-172 המוצרים אין מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pashutsignon",
+    "name": "פשוט סגנון",
+    "site": "https://pashut-signon.co.il",
+    "what_it_sells": "רהיטי עץ כפריים לפי הזמנה",
+    "vertical": "furniture",
+    "why": "\"המחיר יינתן לפי המפרט: סוג העץ, מידות, גימור וריפוד\"; אספקה עד 3 חודשים; אין כפתור קנייה"
+  },
+  {
+    "platform": "custom",
+    "key": "moroffice",
+    "name": "מור אופיס",
+    "site": "https://moroffice.com",
+    "what_it_sells": "ריהוט משרדי",
+    "vertical": "furniture",
+    "why": "בקשת הצעת מחיר; רק לחלק מהפריטים יש מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "modulr",
+    "name": "מודולר מטבחים",
+    "site": "https://www.modulr.co.il",
+    "what_it_sells": "מטבחים",
+    "vertical": "furniture",
+    "why": "אתר תדמית וקטלוג PDF; אין חנות (ממשק החנות מחזיר 404)"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mody",
+    "name": "מודי MODY",
+    "site": "https://mody.co.il",
+    "what_it_sells": "קרמיקה, כלים סניטריים, מטבחים",
+    "vertical": "furniture",
+    "why": "אתר תדמית; אין ממשק חנות"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hezibank",
+    "name": "חזי בנק",
+    "site": "https://hezibank.co.il",
+    "what_it_sells": "ריצוף, חיפוי, חדרי רחצה",
+    "vertical": "furniture",
+    "why": "אתר תדמית; אין ממשק חנות ואין עגלה בדף הבית"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tollmans",
+    "name": "טולמנ'ס",
+    "site": "https://www.tollmans.co.il",
+    "what_it_sells": "ריהוט מעצבים",
+    "vertical": "furniture",
+    "why": "אתר תדמית; אין ממשק חנות ואין עגלה"
+  },
+  {
+    "platform": "custom",
+    "key": "habitat",
+    "name": "הביטאט",
+    "site": "https://www.habitat.co.il",
+    "what_it_sells": "ריהוט מעצבים",
+    "vertical": "furniture",
+    "why": "אתר תדמית; אין עגלה בדף הבית"
+  },
+  {
+    "platform": "custom",
+    "key": "shukrehut",
+    "name": "שוק ריהוט",
+    "site": "https://shukrehut.co.il",
+    "what_it_sells": "ספות, מיטות, ארונות",
+    "vertical": "furniture",
+    "why": "בדף המוצר לא נמצא כפתור קנייה אלא \"הזמינו בטלפון\"; לבדיקה חוזרת בדפדפן"
+  },
+  {
+    "platform": "custom",
+    "key": "ikar",
+    "name": "איכר",
+    "site": "https://www.ikar.co.il",
+    "what_it_sells": "ריהוט חוץ ומבני עץ",
+    "vertical": "furniture",
+    "why": "הצעת מחיר; אין עגלה"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shaked",
+    "name": "שקד",
+    "site": "https://www.shaked.co.il",
+    "what_it_sells": "ריהוט גן ומבני חוץ",
+    "vertical": "furniture",
+    "why": "הצעת מחיר; אין ממשק חנות"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "spigel",
+    "name": "שפיגל",
+    "site": "https://spigel.co.il",
+    "what_it_sells": "שיש ומשטחים",
+    "vertical": "furniture",
+    "why": "אתר תדמית"
+  },
+  {
+    "platform": "custom",
+    "key": "arcosteel",
+    "name": "ארקוסטיל",
+    "site": "https://www.arcosteel.co.il",
+    "what_it_sells": "כלי בית",
+    "vertical": "furniture",
+    "why": "בדף הבית אין עגלה ואין כפתור קנייה; דף מוצר לא נבדק"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ghaun",
+    "name": "גאון ghaun.online",
+    "site": "https://ghaun.online",
+    "what_it_sells": "כלי עבודה, אחסון, ריהוט גן",
+    "vertical": "furniture",
+    "why": "8,301 מוצרים אבל ממשק החנות מחזיר מחיר 0 לכולם ורק 23% במלאי — אי אפשר לקבל מחיר בדרך הרגילה; לבדיקה חוזרת"
+  }
+]

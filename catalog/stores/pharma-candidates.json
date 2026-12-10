@@ -1,0 +1,3116 @@
+[
+ {
+  "host": "shop.super-pharm.co.il",
+  "result": "answers",
+  "title": "סופר-פארם | מוצרי קוסמטיקה, בית מרקחת ומוצרי פארם אונליין",
+  "platform_guess": "hybris",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bestore.co.il",
+  "result": "answers",
+  "title": "מוצרי פארם, קוסמטיקה ובית מרקחת אונליין | Be",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.new-pharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.goodpharm.co.il",
+  "result": "answers",
+  "title": "עמוד הבית - גוד פארם - GOOD PHARM",
+  "platform_guess": "wordpress",
+  "woo_products": 400,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "shop.sano.co.il",
+  "result": "answers",
+  "title": "סנו הזמנות אונליין: חומרי ניקוי, חיטוי, היגיינה ועוד | סנו ע",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "shop.hazi-hinam.co.il",
+  "result": "answers",
+  "title": "חצי חינם אונל&",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shufersal.co.il",
+  "result": "answers",
+  "title": "שופרסל אונלי&#",
+  "platform_guess": "hybris",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.clubpharm.co.il",
+  "result": "answers",
+  "title": "בית מרקחת אונליין: בית טבע - תוספי מזון ועוד! | קלאב פארם - ",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hay-pharm.co.il",
+  "result": "answers",
+  "title": "חי פארם - בית מרקחת און ליין",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.maxpharm.co.il",
+  "result": "http 402",
+  "title": "החנות אינה זמינה",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.safapharm.co.il",
+  "result": "answers",
+  "title": "בית מרקחת ספא ",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.o-pharm.co.il",
+  "result": "answers",
+  "title": "או-פארם | בית מרקחת | בית מרקחת אונליין | בית מרקחת בתל אביב",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "medi-pharm.co.il",
+  "result": "answers",
+  "title": "בית מרקחת אונליין – פארם, בריאות וטיפוח | מדי פארם",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "pharmaplus.co.il",
+  "result": "answers",
+  "title": "בית מרקחת באינטרנט - פארמה פלוס תל אביב",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "hadetpharm.com",
+  "result": "answers",
+  "title": "האדיט פארם | בושם לגבר, בושם לאישה, טיפוח פנים, טיפוח שיער ו",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "il.loccitane.com",
+  "result": "answers",
+  "title": "L'Occitane | ל'אוקסיטן | מוצרי טיפוח וקוסמטיקה טבעית מפרובאנ",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "365mashbir.co.il",
+  "result": "answers",
+  "title": "המשביר MASHBIR - כל המותגים במקום אחד. משלוח מהיר והחזרות חי",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.sacara.co.il",
+  "result": "answers",
+  "title": "סקארה | SACARA - חנות איפור ומוצרי קוסמטיקה אונליין | Sacara",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.guilty.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dealcosmetics.co.il",
+  "result": "answers",
+  "title": "דיל קוסמטיקס ✔️ מותגי טיפוח מקצועיים אונליין | משלוח מהיר עד",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "thebeauty.co.il",
+  "result": "answers",
+  "title": "קוסמטיקה ואיפור ממותגי יוקרה בין-לאומיים | The Beauty",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.narscosmetics.co.il",
+  "result": "answers",
+  "title": "NARS Cosmetics | החנות הרשמית | חנויות איפור וטיפוח",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.buybeauty.co.il",
+  "result": "answers",
+  "title": "קניון אונליין לקוסמטיקה טיפוח ושיער | BuyBeauty - ביי ביוטי!",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.clinique.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "kolboyehuda.co.il",
+  "result": "answers",
+  "title": "חנות בשמים | הזמנת בשמים באינטרנט אונליין - כלבו יהודה",
+  "platform_guess": "wordpress",
+  "woo_products": 9778,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "lolaray.co.il",
+  "result": "answers",
+  "title": "לולה ריי: חנות בשמים | הזמנת בשמי נישה יוקרתיים מקוריים אונל",
+  "platform_guess": "wordpress",
+  "woo_products": 5521,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "perelado.co.il",
+  "result": "answers",
+  "title": "פרלדו - בשמי יוקרה לגברים ונשים | בושם לגבר | בושם לאישה",
+  "platform_guess": "wordpress",
+  "woo_products": 13235,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "la-essence.com",
+  "result": "answers",
+  "title": "לה אסנס: חנות בשמים - הזמנת בשמים אונליין - La Essence",
+  "platform_guess": "wordpress",
+  "woo_products": 2576,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.lovenmour.co.il",
+  "result": "answers",
+  "title": "בשמי נישה ויוקרה מקוריים | לובן מור - בוטיק בשמים",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.joymobile.co.il",
+  "result": "answers",
+  "title": "JOY Mobile ג׳וי מובייל | סלולר, מחשבים ואלקטרוניקה",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.klilhateva.co.il",
+  "result": "answers",
+  "title": "חנות טבע - מוצרי טבע ובריאות להזמנה אונליין - כליל הטבע",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.puresup.co.il",
+  "result": "answers",
+  "title": "חנות אונליין לרכישת ויטמינים ותוספי מזון בזול - Pure Supplem",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.almondo.co.il",
+  "result": "answers",
+  "title": "חנות טבע ובריאות - מוצרים אורגניים - הזמינו משלוח אונליין - ",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.teva-stock.com",
+  "result": "http 402",
+  "title": "החנות אינה זמינה",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.yeshlibotten.co.il",
+  "result": "answers",
+  "title": "יש לי בוטן טבע",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "vitamins4all.co.il",
+  "result": "answers",
+  "title": "חנות ויטמינים – תוספי תזונה – הכי זול ב- vitamins4all",
+  "platform_guess": "wordpress",
+  "woo_products": 4324,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "hila-bateva.co.il",
+  "result": "answers",
+  "title": "חנות טבע אונליין – תוספי תזונה, ויטמינים וטיפוח טבעי | הילה ",
+  "platform_guess": "wordpress",
+  "woo_products": 3068,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.vitaminless4u.co.il",
+  "result": "answers",
+  "title": "חנות ויטמינים אונליין: מבחר ויטמינים ותוספי תזונה | Vitamin ",
+  "platform_guess": "wordpress",
+  "woo_products": 1773,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.htiveit.co.il",
+  "result": "answers",
+  "title": "הפינה הטבעית online",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shilav.co.il",
+  "result": "answers",
+  "title": "כל מה שהקטנטנים צריכים, במקום אחד - SHILAV – Shilav",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "ucare.co.il",
+  "result": "answers",
+  "title": "יוקאר פארם אונליין - עד 50% חיסכון ממחירי השוק - U Care",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "littlepenguin.co.il",
+  "result": "answers",
+  "title": "מוצרי תינוקות אונליין עם משלוחים לכל הארץ | ליטל פינגווין",
+  "platform_guess": "wordpress",
+  "woo_products": 428,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.mamo-israel.co.il",
+  "result": "answers",
+  "title": "חנות מוצרי תינוקות - מוצרים וציוד לתינוק ולילד להזמנה אונליי",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.bbk.co.il",
+  "result": "answers",
+  "title": "מוצרי תינוקות: מגוון רחב של ציוד לתינוק לרכישה אונליין - BBK",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "pitsponim.co.il",
+  "result": "answers",
+  "title": "מוצרי תינוקות - פיצפונים - חנות ענקית של מוצרים לתינוק ולילד",
+  "platform_guess": "wordpress",
+  "woo_products": 532,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.olibaby.co.il",
+  "result": "answers",
+  "title": "Olibaby- חנות אונליין למוצרי תינוקות - מוצרי תינוקות- Olibab",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.hair4you.co.il",
+  "result": "answers",
+  "title": "מוצרי שיער מקצועיים - שמפו, מסכות, סרומים ומוצרי עיצוב | Hai",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lashantel.co.il",
+  "result": "answers",
+  "title": "מוצרי שיער | לה שנטל - מוצרים לשיער ומוצרי טיפוח ממותגים מוב",
+  "platform_guess": "wordpress",
+  "woo_products": 3341,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "dealhair.co.il",
+  "result": "answers",
+  "title": "חנות מוצרי שיער מקצועיים לטיפוח ולמספרות - הזמינו אונליין - ",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "lahavhairdesign.co.il",
+  "result": "answers",
+  "title": "מספרת גברים בזכרון יעקב | תספורות גברים ועיצוב זקן - להב",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.haircosmetics.co.il",
+  "result": "answers",
+  "title": "חנות למוצרי שיער Hair Cosmetics - הייר קוסמטיקס",
+  "platform_guess": "konimbo",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "tera-market.co.il",
+  "result": "answers",
+  "title": "Tera Market | צבעי שיער, קוסמטיקה מים המלח, תחפושות ומתנות",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "aromadeadsea.co.il",
+  "result": "answers",
+  "title": "ארומה ים המלח | קוסמטיקה ומוצרי טיפוח עם מינרלים מים המלח",
+  "platform_guess": "wordpress",
+  "woo_products": 147,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.careandbeauty.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "more-deadsea.com",
+  "result": "answers",
+  "title": "מוצרי טיפוח מים המלח - מוצרי קוסמטיקה להזמנה אונליין - מור ב",
+  "platform_guess": "shopify",
+  "woo_products": 152,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.deadseaonline.shop",
+  "result": "answers",
+  "title": "מוצרי ים המלח קוסמטיקה ים המלח ,אהבה,פרמייר ים המלח,סי אוף ס",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.deadseaproduct.shop",
+  "result": "answers",
+  "title": "מוצרי קוסמטיקה מים המלח באיכות גבוהה | DeadSeaProduct.shop",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sabon.co.il",
+  "result": "answers",
+  "title": "SABON | GOLF&CO",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "tevahagalil.co.il",
+  "result": "answers",
+  "title": "טבע הגליל - מפעל לקוסמטיקה טבעית",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "rani-organi.co.il",
+  "result": "answers",
+  "title": "רני אורגני",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nizat.com",
+  "result": "answers",
+  "title": "ניצת הדובדבן-חנות טבע-בית טבע",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "ama-lurra.com",
+  "result": "answers",
+  "title": "קוסמטיקה טבעית ופיתוח נטורופתי AMA LURRA – Ama-Lurra",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.teva-beauty.com",
+  "result": "http 402",
+  "title": "החנות אינה זמינה",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "joy365.co.il",
+  "result": "answers",
+  "title": "דף הבית - ג'וי 365 - קניון קוסמטיקה אונליין - JOY365",
+  "platform_guess": "wordpress",
+  "woo_products": 676,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.beautyshopmotagim.co.il",
+  "result": "answers",
+  "title": "ביוטישופ מותגים: חנות למוצרי שיער, קוסמטיקה וציפורניים לרכיש",
+  "platform_guess": "wordpress",
+  "woo_products": 4555,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "start-home.co.il",
+  "result": "answers",
+  "title": "סטארט הום - מוצרי טיפוח תוצרת גרמניה, גאדג'טים, מטבח וגינה |",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "hansmanlycare.com",
+  "result": "answers",
+  "title": "הנס - רוזל - אפרקאט דלוקס | מוצרי טיפוח לגבר: לזקן, לשיער ול",
+  "platform_guess": "wordpress",
+  "woo_products": 190,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.nataliecosmetics.com",
+  "result": "answers",
+  "title": "תכשירים לטיפוח היופי - חנות מוצרי טיפוח, קוסמטיקה להזמנה אונ",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.barberus.shop",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "koreanbeauty.co.il",
+  "result": "answers",
+  "title": "Korean Beauty Israel | קוסמטיקה קוריאנית בישראל",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "careandshine.com",
+  "result": "answers",
+  "title": "Интернет-магазин разных товаров со скидками",
+  "platform_guess": "wordpress",
+  "woo_products": 101,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "he.careandshine.com",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "makeupstore.co.il",
+  "result": "answers",
+  "title": "MAKEUP מוצרי קוסמטיקה ויופי, בשמים בחנות המקוונת",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.biogaya.co.il",
+  "result": "blocked 403",
+  "title": "Attention Required! | Cloudflare",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.thebodyshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "il.thebodyshop.com",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kikocosmetics.co.il",
+  "result": "answers",
+  "title": "קיקו מילאנו - מוצרי איפור, טיפוח וביוטי",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kikomilano.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.maccosmetics.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sephora.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ahava.co.il",
+  "result": "answers",
+  "title": "מוצרי ים המלח | אהבה AHAVA® – AHAVA Israel",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "il.ahava.com",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.premier-dead-sea.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.seacret.co.il",
+  "result": "answers",
+  "title": "סיקרט - מוצרי טיפוח ויופי שעושים טוב לעור שלך – SEACRET",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.esteelauder.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lancome.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.loreal-paris.co.il",
+  "result": "answers",
+  "title": "איפור וטיפוח לעור ולשיער לוריאל פריז | L'Oréal Paris",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nivea.co.il",
+  "result": "answers",
+  "title": "WELCOME TO NIVEA",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.maybelline.co.il",
+  "result": "answers",
+  "title": "מייבלין ניו יורק – מותג האיפור מספר 1 בעולם | Maybelline",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.neutrogena.co.il",
+  "result": "answers",
+  "title": "טיפים ומוצרים לטיפוח מראה עור בריא | ניוטרוג'ינה®",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dermalogica.co.il",
+  "result": "answers",
+  "title": "דרמלוג’יקה - בריאות העור שלך מוגדרת מחדש | dermalogica.co.il",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.vichy.co.il",
+  "result": "answers",
+  "title": "וישי – מוצרי דרמו-קוסמטיקה טיפוח ויופי | VICHY",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.larocheposay.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cerave.co.il",
+  "result": "answers",
+  "title": "מוצרים לטיפוח עור הפנים והגוף מבית סרווה ישראל | CeraVe",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.eucerin.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bioderma.co.il",
+  "result": "blocked 403",
+  "title": "403 Forbidden",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.avene.co.il",
+  "result": "blocked 503",
+  "title": "Site under maintenance",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mustela.co.il",
+  "result": "answers",
+  "title": "Mustela® - מוסטלה, מומחים בעור של תינוקות",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.chicco.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bobbibrown.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hairplus.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.perfumeplus.co.il",
+  "result": "answers",
+  "title": "Perfume Plus | חנות בשמים אונליין – מותגי הבישום המובילים בע",
+  "platform_guess": "wordpress",
+  "woo_products": 268,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.perfume.co.il",
+  "result": "answers",
+  "title": "Ein Gedi Cosmetics ltd",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.basamim.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.vitaminim.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.supherb.co.il",
+  "result": "blocked 403",
+  "title": "Attention Required! | Cloudflare",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.solgar.co.il",
+  "result": "answers",
+  "title": "סולגאר - תוספי תזונה, צמחי מרפא, ויטמינים, ומינרלים, | Solga",
+  "platform_guess": "wordpress",
+  "woo_products": 99,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.gnc.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.eden-teva.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babycare.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babyland.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babyzone.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ibaby.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.tivtaam.co.il",
+  "result": "answers",
+  "title": "",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.carmelwinery.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dr-fischer.co.il",
+  "result": "answers",
+  "title": "ד\"ר פישר - מוצרי הגנה וטיפוח המתבססים על טכנולוגיה וידע מהמת",
+  "platform_guess": "wordpress",
+  "woo_products": 534,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.kedem-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ahava.com",
+  "result": "answers",
+  "title": "Dead Sea Skin Care Products | Vegan & Natural – AHAVA USA",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cosmetic-pro.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.beautyplaza.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mis-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.noa-cosmetics.co.il",
+  "result": "answers",
+  "title": "דף בית - נועה קוסמטיקס",
+  "platform_guess": "wordpress",
+  "woo_products": 3,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharmacy-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharm-net.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.drugstore.co.il",
+  "result": "answers",
+  "title": "דראגסטור | בית מרקחת באינטרנט, מוצרי טבע בריאות וקוסמטיקה | ",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lifepharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.naturalpharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.vitamin-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharmashop.co.il",
+  "result": "answers",
+  "title": "פארמאשופ סחר ושיווק",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharmacy.co.il",
+  "result": "answers",
+  "title": "Material Design for Bootstrap",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.iherb.com",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sabon.com",
+  "result": "answers",
+  "title": "Luxury Soap, Bath & Body Products – SABON",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cosmetics.co.il",
+  "result": "answers",
+  "title": "אנה לוטן - יצרנית קוסמטיקה מקצועית",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lilit.co.il",
+  "result": "answers",
+  "title": "Lilit Cosmetics Online לילית קוסמטיקה אונליין | Lilit Cosmet",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shamoo.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hairshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.esteelauder.com",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kerastase.co.il",
+  "result": "answers",
+  "title": "קרסטס – מוצרים לטיפוח השיער בבית ובסלון | Kérastase",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.loreal-professionnel.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.olaplex.co.il",
+  "result": "answers",
+  "title": "דף הבית | OLAPLEX",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.moroccanoil.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.schwarzkopf.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sebamed.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.weleda.co.il",
+  "result": "answers",
+  "title": "וולדה - יופי טבעי, שאפשר לסמוך עליו",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.oralb.co.il",
+  "result": "answers",
+  "title": "Oral-B Service Israel (English)",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.philips.co.il",
+  "result": "answers",
+  "title": "Philips - ישראל | Philips",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.braun.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.gillette.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.colgate.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dove.co.il",
+  "result": "answers",
+  "title": "",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.garnier.co.il",
+  "result": "answers",
+  "title": "גרנייה - מוצרי טיפוח עם מרכיבים טבעיים ליופי טבעי | Garnier",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.revlon.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.maxfactor.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.fromnature.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.naturalcare.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharma-link.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.superpharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pampers.co.il",
+  "result": "answers",
+  "title": "הריון, טיפול בתינוקות ומידע להורים | Pampers",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.huggies.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.materna.co.il",
+  "result": "blocked 403",
+  "title": "403 - Forbidden",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.similac.co.il",
+  "result": "answers",
+  "title": "סימילאק - תרכובות מזון לתינוקות (תמ\"ל) | בגלל המדע",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nutricia.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kidsmarket.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.tinok.co.il",
+  "result": "answers",
+  "title": "Suspended Domain",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babystar.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.maamaa.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.makeup.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sheba-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.orly.co.il",
+  "result": "answers",
+  "title": "דומיין זה תפוס אך מוצע למכירה",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.opi.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shellac.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nailstore.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pedicure-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cosmetic-center.co.il",
+  "result": "answers",
+  "title": "האקדמיה ללימודי קוסמטיקה חיה בן ניסים",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.il-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.beautyrise.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ofra.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.glamour-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.chic.co.il",
+  "result": "answers",
+  "title": "Chic Hlavin - שיק חלאבין",
+  "platform_guess": "wordpress",
+  "woo_products": 683,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pinkshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lipstick.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.makeupplus.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mycosmetics.co.il",
+  "result": "answers",
+  "title": "אחסון אתרים | קניית דומיין | שרתים | Hosting",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.stylist.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.beauty4u.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.biocare.co.il",
+  "result": "answers",
+  "title": "דף הבית - BIO CARE",
+  "platform_guess": "wordpress",
+  "woo_products": 96,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.supplementsisrael.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.vitaminhouse.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nutri-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ironshop.co.il",
+  "result": "blocked 503",
+  "title": "ironshop.co.il — דומיין למכירה | DevStudio",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.proteinshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.herbalife.co.il",
+  "result": "answers",
+  "title": "הרבלייף ישראל - סגנון החיים, אורח חיים בריא ותזונה מאוזנת",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.april.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.laline.co.il",
+  "result": "answers",
+  "title": "מוצרי טיפוח: הנאות קטנות יוצרות רגעים גדולים - Laline | ללין",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.motzetzim.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.drbaby.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.altman.co.il",
+  "result": "answers",
+  "title": "אלטמן בריאות - תוספי תזונה - Altman Health",
+  "platform_guess": "wordpress",
+  "woo_products": 284,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.nutricare.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.monplatin.co.il",
+  "result": "answers",
+  "title": "Mon Platin - מון פלטין מוצרי טיפוח מקצועיים לשיער",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sarynakey.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.naturalformula.co.il",
+  "result": "answers",
+  "title": "נטורל פורמולה - מומחים בשיער",
+  "platform_guess": "wordpress",
+  "woo_products": 43,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.seaofspa.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.premier-deadsea.co.il",
+  "result": "answers",
+  "title": "פרמייר ים המלח ® קוסמטיקה איכותית נגד קמטים על בסיס מינרלים",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.kedma.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mineralcare.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hb-deadsea.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.rituals.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lush.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.yves-rocher.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kiehls.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.clarins.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bathandbodyworks.co.il",
+  "result": "answers",
+  "title": "מוצרי טיפוח ומתנות | Bath and Body Works ישראל",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.inglot.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.flormar.co.il",
+  "result": "answers",
+  "title": "פלורמר: מותג האיפור הבינלאומי | מוצרי איפור מקצועיים במחירים",
+  "platform_guess": "wordpress",
+  "woo_products": 192,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.goldenrose.co.il",
+  "result": "answers",
+  "title": "Golden Rose ישראל – מוצרי איפור, בישום וטיפוח במחירים מעולים",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.careline.co.il",
+  "result": "answers",
+  "title": "אתר קרליין: מוצרי קוסמטיקה, איפור וטיפוח אונליין | Careline",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pupa.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.jade.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ilmakiage.co.il",
+  "result": "blocked 403",
+  "title": "Attention Required! | Cloudflare",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ofracosmetics.co.il",
+  "result": "http 521",
+  "title": "ofracosmetics.co.il | 521: Web server is down",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.christina-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.gigi.co.il",
+  "result": "answers",
+  "title": "מעבדות GIGI חברת הקוסמטיקה המקצועית המובילה בישראל",
+  "platform_guess": "wordpress",
+  "woo_products": 93,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.hlcosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.onmacabim.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.tevacastel.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.anise.co.il",
+  "result": "answers",
+  "title": "אניס מטבחים: מטבחים מעוצבים בהתאמה אישית",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.moraz.co.il",
+  "result": "answers",
+  "title": "מורז צמחי מרפא MORAZ - מורז צמחי מרפא בע\"מ",
+  "platform_guess": "wordpress",
+  "woo_products": 134,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.olea.co.il",
+  "result": "answers",
+  "title": "OLEA מובילה בין הזית לבקבוק",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hlavin.co.il",
+  "result": "answers",
+  "title": "Chic Hlavin - שיק חלאבין",
+  "platform_guess": "wordpress",
+  "woo_products": 683,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dr-lek.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.neca.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.thebodyshop.com",
+  "result": "answers",
+  "title": "Nature Inspired Skincare, Body & Beauty Products | The Body ",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mac-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shiseido.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dior.co.il",
+  "result": "answers",
+  "title": "dior.co.il",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.chanel.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.terminalx.com",
+  "result": "answers",
+  "title": "!כל מותגי האופנה במקום אחד – קונים היום מקבלים מחר | Termina",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.factory54.co.il",
+  "result": "answers",
+  "title": "פקטורי 54 | FACTORY 54 — אופנת יוקרה ומותגים בינלאומיים",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.adika.co.il",
+  "result": "answers",
+  "title": "Security Management",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shein.co.il",
+  "result": "http 525",
+  "title": "shein.co.il | 525: SSL handshake failed",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ksp.co.il",
+  "result": "blocked 403",
+  "title": "KSP Forbidden 403",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharm-store.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharmacy4u.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharmexpress.co.il",
+  "result": "answers",
+  "title": "פארם אקספרס – Pharm Express",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.express-pharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.epharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.e-pharm.co.il",
+  "result": "blocked 403",
+  "title": "Request Blocked",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ipharm.co.il",
+  "result": "answers",
+  "title": "ציוד עזרה ראשונה | חיטוי | תחבושות | פלסטרים | חיתולים למבוג",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mypharm.co.il",
+  "result": "answers",
+  "title": "בריאות ויופי - חנות הפארם אונליין המקיפה והאיכותית ביותר",
+  "platform_guess": "wordpress",
+  "woo_products": 392,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.pharm2u.co.il",
+  "result": "answers",
+  "title": "Pharm2U | בשמי נישה, מעצבים ודיופ, איפור וטיפוח",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.pharmadeal.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.superdeal.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.linoypharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.alonpharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shorpharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bishulim.co.il",
+  "result": "blocked 403",
+  "title": "403 - Forbidden",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.natureshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bio-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.organi.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.teva-market.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.tevabari.co.il",
+  "result": "answers",
+  "title": "מוצרי בריאות, ויטמינים ותוספי תזונה טבעיים: מבחר מוצרים ענק ",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.vitamedic.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.vitaminclub.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.myvitamins.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.il.iherb.com",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sportnutrition.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.all-in.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.muscleshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bodyandfit.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.fitness-shop.co.il",
+  "result": "answers",
+  "title": "פיטנס שופ - חנות תוספי מזון לספורטאים | Fitness Shop - Fitne",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.perfumeoutlet.co.il",
+  "result": "answers",
+  "title": "Perfume Outlet · דילים יומיים על בשמים מקוריים",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.fragrance.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.niche.co.il",
+  "result": "answers",
+  "title": "Niche.co.il - Diplomain",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.scent.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.parfum.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.perfumes4u.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bosem.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bsamim.co.il",
+  "result": "answers",
+  "title": "Lindo – the biggest importer and distributer of perfumes in ",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.perfumeshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.notino.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.makeup.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.makeupforever.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sephora.com",
+  "result": "answers",
+  "title": "Makeup, Skincare, Fragrance, Hair & Beauty Products | Sephor",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lookfantastic.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.titulim.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babylove.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.baby-star.co.il",
+  "result": "blocked 429",
+  "title": "Verifying your connection...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shilav.com",
+  "result": "blocked 429",
+  "title": "Verifying your connection...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babydeal.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.tinokot.co.il",
+  "result": "answers",
+  "title": "תינוקות – מידע מקיף להורים לתינוקות בישראל",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.motsesim.co.il",
+  "result": "blocked 429",
+  "title": "Verifying your connection...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.babysale.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dr-brown.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.avent.co.il",
+  "result": "answers",
+  "title": "Philips - ישראל | Philips",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nuk.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.b-free.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hairexpress.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hair-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.hairstore.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.prohair.co.il",
+  "result": "answers",
+  "title": "פרו הייר - מוצרי שיער, ציפורניים וריסים למקצוענים - ProHair ",
+  "platform_guess": "wordpress",
+  "woo_products": 2448,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.kevin-murphy.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.moroccanoil.com",
+  "result": "blocked 429",
+  "title": "Verifying your connection...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.wella.co.il",
+  "result": "answers",
+  "title": "Professional Hair Products | Wella Professionals US",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nailart.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.shilo-cosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cosmoshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.cosmeticshop.co.il",
+  "result": "http 500",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.beautystore.co.il",
+  "result": "answers",
+  "title": "קוסמטיקה, ציפורניים וטיפוח - ביוטי סטור | Beauty Store",
+  "platform_guess": "wordpress",
+  "woo_products": 2873,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.beautycare.co.il",
+  "result": "answers",
+  "title": "ביוטיקייר מוצרי טיפוח וקוסמטיקה - ביוטיקייר",
+  "platform_guess": "wordpress",
+  "woo_products": 999,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.beauty-shop.co.il",
+  "result": "answers",
+  "title": "חנות מוצרים מן הטבע - איפור, קוסמטיקה, טיפוח ותוספי תזונה טב",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.pharma-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.derma-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dermashop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.skinshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.skincare.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.lierac.co.il",
+  "result": "answers",
+  "title": "חברת הדרמו קוסמטיקה המובילה בעולם - ליראק ישראל - Lierac IL",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.uriage.co.il",
+  "result": "answers",
+  "title": "Home | Uriage Israel Copy",
+  "platform_guess": "wix",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.nuxe.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.caudalie.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ducray.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.dermalosophy.co.il",
+  "result": "answers",
+  "title": "dermalosophy — קוסמטיקה מתקדמת",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.drorcosmetics.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.sano.co.il",
+  "result": "answers",
+  "title": "סנו - מה הבעיה? קחו סנו!",
+  "platform_guess": "wordpress",
+  "woo_products": 870,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.unilever.co.il",
+  "result": "blocked 403",
+  "title": "Access Denied",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.yellow.co.il",
+  "result": "answers",
+  "title": "אפליקציית yellow",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.wolt.com",
+  "result": "http 404",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.rami-levy.co.il",
+  "result": "answers",
+  "title": "רמי לוי באינטרנט - אתר קניות אונליין הגדול והזול בישראל!",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.victoryonline.co.il",
+  "result": "answers",
+  "title": "ויקטורי אונליין — קניות מהבית",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ybitan.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.quik.co.il",
+  "result": "blocked 403",
+  "title": "Just a moment...",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "shop.osherad.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.bagira.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.kravitz.co.il",
+  "result": "answers",
+  "title": "ציוד משרדי וטכנולוגיה ברכישה אונליין - קרביץ החברה המובילה ו",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.max.co.il",
+  "result": "answers",
+  "title": "Radware Captcha Page",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.zolstock.co.il",
+  "result": "answers",
+  "title": "דף בית - זול סטוק | זול סטוק",
+  "platform_guess": "wordpress",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.the-body-shop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.thebodyshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "thebodyshop.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.golfco.co.il",
+  "result": "answers",
+  "title": "גולף אנד קו: מותג עיצוב הבית המוביל בישראל | GOLF&CO",
+  "platform_guess": "magento",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.mac.co.il",
+  "result": "answers",
+  "title": "mac.co.il",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.superpharm.com",
+  "result": "blocked 403",
+  "title": "Request Blocked",
+  "platform_guess": "?",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.newpharm.co.il",
+  "result": "answers",
+  "title": "מוצרי בישום, משלוח חינם עד הבית - New Pharm",
+  "platform_guess": "wordpress",
+  "woo_products": 334,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "newpharm.co.il",
+  "result": "answers",
+  "title": "מוצרי בישום, משלוח חינם עד הבית - New Pharm",
+  "platform_guess": "wordpress",
+  "woo_products": 334,
+  "ucp": false,
+  "in_discovered_pharma": true
+ },
+ {
+  "host": "www.good-pharm.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.estee.co.il",
+  "result": "dead (no such site)",
+  "title": "",
+  "platform_guess": "",
+  "woo_products": null,
+  "ucp": false,
+  "in_discovered_pharma": false
+ },
+ {
+  "host": "www.ahava.co.il",
+  "result": "answers",
+  "title": "מוצרי ים המלח | אהבה AHAVA® – AHAVA Israel",
+  "platform_guess": "shopify",
+  "woo_products": null,
+  "ucp": true,
+  "in_discovered_pharma": true
+ }
+]

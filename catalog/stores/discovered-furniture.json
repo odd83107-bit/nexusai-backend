@@ -1,0 +1,1557 @@
+[
+  {
+    "platform": "ucp",
+    "key": "homecenter",
+    "name": "הום סנטר",
+    "endpoint": "https://homecenter2.myshopify.com/api/ucp/mcp",
+    "site": "https://homecenter.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "רהיטים, ריהוט גן, תאורה, טקסטיל, שטיחים, כלי בית, אמבט",
+    "categories": [],
+    "sample_titles": [
+      "ספה דו מושבית עם ארגז מצעים דגם רקפת צבע אפור",
+      "ספה לולה דו מושבית דמוי עור שחור",
+      "ספה נפתחת למיטה דגם הדס צבע אפור"
+    ],
+    "notes": "כבר מחובר לקטלוג כחנות חשמל — לרהיטים צריך רק מילות זרע של ריהוט. מחיר האתר נמוך ממחיר הסניפים, והמחיר שמתקבל הוא מחיר האתר",
+    "vertical": "furniture",
+    "products_estimate": 12001,
+    "delivery": "משלוח לפי פריט (ספה: 200–449 ₪), רהיטים גדולים עד 21 ימי עסקים; פריטים קטנים 39.90 ₪ ו-7 ימי עסקים או איסוף חינם מסניף",
+    "evidence": {
+      "product_page": "https://www.homecenter.co.il/products/1781532011055",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "mashbir",
+    "name": "המשביר לצרכן",
+    "endpoint": "https://mashbir.myshopify.com/api/ucp/mcp",
+    "site": "https://365mashbir.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "כלבו: מצעים, מגבות, כלי בית, לצד אופנה וקוסמטיקה",
+    "categories": [],
+    "sample_titles": [
+      "סט מצעים כותנה זוגי דגם איתי 160/200 ס\"מ | פרייבט קולקשיין",
+      "סט מצעים מיטה וחצי דגם עופרה 120/200 ס\"מ",
+      "סט מצעים כותנה מיטה וחצי דגם איתי 120/200 ס\"מ | פרייבט קולקשיין"
+    ],
+    "notes": "כבר רשום בקטלוג (אופנה). מספר המוצרים הוא לכל הכלבו, לא רק לבית",
+    "vertical": "furniture",
+    "products_estimate": 9587,
+    "delivery": "משלוח עד הבית 19.90 ₪, נקודת חלוקה 12.90 ₪",
+    "evidence": {
+      "product_page": "https://365mashbir.co.il/products/pc-%D7%A1%D7%98-%D7%9E%D7%99%D7%98%D7%94-%D7%96%D7%95%D7%92%D7%99%D7%AA-200-160-%D7%90%D7%99%D7%AA%D7%99",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "shilav",
+    "name": "שילב",
+    "endpoint": "https://shilav-prod.myshopify.com/api/ucp/mcp",
+    "site": "https://shilav.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט וחדרי תינוקות, מיטות תינוק, עגלות, מוצרי תינוקות",
+    "categories": [],
+    "sample_titles": [
+      "מיטת תינוק דגם מיילי",
+      "מיטה פאן לבן",
+      "מיטת תינוק דגם אמה"
+    ],
+    "notes": "כבר נמצא ברשימת האופנה. מספר המוצרים הוא לכל האתר",
+    "vertical": "furniture",
+    "products_estimate": 6059,
+    "delivery": "משלוח עד הבית 29 ₪; ייתכנו עיכובים",
+    "evidence": {
+      "product_page": "https://www.shilav.co.il/products/%D7%9E%D7%99%D7%98%D7%AA-%D7%AA%D7%99%D7%A0%D7%95%D7%A7-%D7%93%D7%92%D7%9D-%D7%9E%D7%99%D7%99%D7%9C%D7%99-1",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "ledmarket",
+    "name": "לד מרקט",
+    "endpoint": "https://ledmarket-co-il.myshopify.com/api/ucp/mcp",
+    "site": "https://ledmarket.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "גופי תאורה לבית ולגן, נברשות, מנורות תלייה",
+    "categories": [],
+    "sample_titles": [
+      "מנורה צמודת תקרה BASIC",
+      "מנורה צמודת תקרה SLIM  + שלט + 3 גווני אור מובנים + דימר - מבחר צבעים",
+      "מנורה צמודת תקרה מלבן SLIM  + שלט + 3 גווני אור מובנים + דימר"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 4570,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "product_page": "https://ledmarket.co.il/products/%D7%9E%D7%A0%D7%95%D7%A8%D7%94-%D7%A6%D7%9E%D7%95%D7%93%D7%AA-%D7%AA%D7%A7%D7%A8%D7%94-basic",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "kuala",
+    "name": "KUALA",
+    "endpoint": "https://kuala-design.myshopify.com/api/ucp/mcp",
+    "site": "https://kualastyle.com",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, מזנונים, שולחנות, מיטות, שטיחים, חדרי תינוקות",
+    "categories": [],
+    "sample_titles": [
+      "OLIPOP | ספה תלת-מושבית מודרנית עם מסגרת עץ מלא",
+      "GLADE | ספה תלת-מושבית רכה עם הדום תואם, מרופדת בבד אריג",
+      "SOFT | ספת רביצה מודרנית עם כריות מושב כפולות"
+    ],
+    "notes": "יש מק\"ט בדף המוצר",
+    "vertical": "furniture",
+    "products_estimate": 4376,
+    "delivery": "הובלה, סבלות ו/או הרכבה 450 ₪; תיאום בוואטסאפ; שטיחים עד 14 ימי עסקים",
+    "evidence": {
+      "product_page": "https://kualastyle.com/products/olipop",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "motsesim",
+    "name": "מוצצים",
+    "endpoint": "https://motsesim.myshopify.com/api/ucp/mcp",
+    "site": "https://motsesim.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי תינוקות וריהוט לחדרי ילדים",
+    "categories": [],
+    "sample_titles": [
+      "מיטת תינוק עדן לבן/ אלון אדום- זמינה לאספקה החל מסוף דצמבר",
+      "סדין מיטה Rainbow",
+      "מיטה פליפ קשמיר"
+    ],
+    "notes": "רוב הקטלוג מוצרי תינוקות, לא רהיטים",
+    "vertical": "furniture",
+    "products_estimate": 3706,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "product_page": "https://motsesim.co.il/products/4953712-%D7%9E%D7%99%D7%98%D7%AA-%D7%AA%D7%99%D7%A0%D7%95%D7%A7-%D7%A2%D7%93%D7%9F-%D7%A1%D7%92%D7%9C-segal",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kare",
+    "name": "KARE ישראל",
+    "base_url": "https://kare.co.il",
+    "site": "https://kare.co.il",
+    "products": 3681,
+    "priced_share": 1.0,
+    "what_it_sells": "רהיטי מעצבים ואביזרי נוי: שולחנות, כיסאות, ספות, תאורה, מראות",
+    "categories": [
+      "living_room",
+      "chairs",
+      "decor",
+      "lighting"
+    ],
+    "sample_titles": [
+      "Coffee Table Coffee Rush 80x80cm",
+      "Console Coffee Rush 120x75cm",
+      "Bench  Phoebe Brown 121cm"
+    ],
+    "notes": "שמות המוצרים באנגלית; המחירים בשקלים; רק 56% מהמוצרים במלאי",
+    "vertical": "furniture",
+    "products_estimate": 3681,
+    "delivery": "לא נמצא פירוט משלוח בדף המוצר",
+    "evidence": {
+      "product_page": "https://kare.co.il/product/coffee-table-coffee-rush-80x80cm/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1609,
+      "image_share": 1.0,
+      "in_stock_share": 0.56
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "hootam",
+    "name": "חותם",
+    "endpoint": "https://hootam-il.myshopify.com/api/ucp/mcp",
+    "site": "https://hootam.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "שולחנות אוכל מעץ מלא, ספות, מזנונים, תאורה ואביזרי נוי",
+    "categories": [],
+    "sample_titles": [
+      "במבחר מידות ספה דגם סופיה",
+      "ספה דגם אמסטרדם קוניאק עור ממוחזר מידה 277",
+      "ספה פינתית דגם אמסטרדם קוניאק שזלונג ימין"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 3427,
+    "delivery": "איסוף עצמי חינם; הובלה מחיפה עד אשדוד בקו החוף, שאר הארץ לפי תקנון; דמי משלוח מחושבים בקופה",
+    "evidence": {
+      "product_page": "https://www.hootam.co.il/products/%D7%A1%D7%A4%D7%AA-%D7%AA%D7%9C%D7%AA-%D7%93%D7%92%D7%9D-%D7%A1%D7%95%D7%A4%D7%99%D7%94-270-%D7%A1%D7%9E",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "boxstyle",
+    "name": "בוקס סטייל",
+    "base_url": "https://www.boxstyle.co.il",
+    "site": "https://www.boxstyle.co.il",
+    "products": 3192,
+    "priced_share": 0.98,
+    "what_it_sells": "כלי בית ומטבח (סולתם ועוד), מתנות, אביזרים",
+    "categories": [
+      "housewares",
+      "cookware"
+    ],
+    "sample_titles": [
+      "תבנית סיליקון 16.5 ס״מ לאייר פרייר Air Fryer – סולתם",
+      "תבנית סיליקון 20.5 ס״מ לאייר פרייר Air Fryer – סולתם",
+      "תבנית סיליקון עגולה 19 ס״מ לאייר פרייר Air Fryer – סולתם"
+    ],
+    "notes": "כלי בית; חלק מהקטלוג גאדג'טים ואביזרי סלולר; יש קישור להצעת מחיר לעסקים",
+    "vertical": "furniture",
+    "products_estimate": 3192,
+    "delivery": "משלוח חינם מעל 299 ₪; 3–8 ימי עסקים",
+    "evidence": {
+      "product_page": "https://www.boxstyle.co.il/shop/%d7%9b%d7%9c%d7%99-%d7%9e%d7%98%d7%91%d7%97/%d7%9b%d7%9c%d7%99-%d7%91%d7%99%d7%a9%d7%95%d7%9c/%d7%aa%d7%91%d7%a0%d7%99%d7%95%d7%aa-%d7%a1%d7%99%d7%9c%d7%99%d7%a7%d7%95%d7%9f/%d7%aa%d7%91%d7%a0%d7%99%d7%aa-%d7%a1%d7%99%d7%9c%d7%99%d7%a7%d7%95%d7%9f-16-5-%d7%a1%d7%b4%d7%9e-%d7%9c%d7%90%d7%99%d7%99%d7%a8-%d7%a4%d7%a8%d7%99%d7%99%d7%a8-air-fryer-%d7%a1%d7%95%d7%9c/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 88,
+      "image_share": 1.0,
+      "in_stock_share": 0.97
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "babystar",
+    "name": "בייבי סטאר",
+    "endpoint": "https://babystarisrael.myshopify.com/api/ucp/mcp",
+    "site": "https://baby-star.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי תינוקות, ריהוט וחדרי תינוקות",
+    "categories": [],
+    "sample_titles": [
+      "מיטת תינוק סגל ג'וי - לבן + אלון אדום",
+      "לול קמפינג / מיטה ניידת טופז שמנת - עם מנגנון קיפול מהיר - BABY Queenix",
+      "מיטת תינוק ההופכת למיטת מעבר להלה מעץ מלא SEGAL טבעי"
+    ],
+    "notes": "רוב הקטלוג מוצרי תינוקות",
+    "vertical": "furniture",
+    "products_estimate": 3135,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "product_page": "https://www.baby-star.co.il/products/91931",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "barchairs",
+    "name": "בר צ'יירס",
+    "base_url": "https://barchairs.co.il",
+    "site": "https://barchairs.co.il",
+    "products": 2908,
+    "priced_share": 0.99,
+    "what_it_sells": "כיסאות בר, כיסאות פינת אוכל, כורסאות, שולחנות, ארונות מטבח",
+    "categories": [
+      "chairs",
+      "tables",
+      "kitchen"
+    ],
+    "sample_titles": [
+      "כסא בר שחור מסתובב מדמוי עור",
+      "כסא בר שחור מסתובב מדמוי עור",
+      "כסא בר שחור מסתובב מדמוי עור"
+    ],
+    "notes": "ל-14% מהמוצרים במדגם אין תמונה",
+    "vertical": "furniture",
+    "products_estimate": 2908,
+    "delivery": "אספקה 7–14 ימי עסקים; בדף המוצר סכומי המשלוח וההרכבה מופיעים כתבנית ריקה \"[מחיר]\" — העלות לא ידועה; תוספת 40 ₪ לקומה מקומה שלישית בלי מעלית",
+    "evidence": {
+      "product_page": "https://barchairs.co.il/product/kasa-ber-shchor-mistovev-midmuy-or-4/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 569,
+      "image_share": 0.86,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lilachrahitim",
+    "name": "לילך רהיטים",
+    "base_url": "https://lilach-rahitim.co.il",
+    "site": "https://lilach-rahitim.co.il",
+    "products": 2040,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות, מזנונים, ספות נפתחות, כורסאות, חדרי שינה",
+    "categories": [
+      "wardrobes",
+      "living_room",
+      "sofas"
+    ],
+    "sample_titles": [
+      "ארון משולב טואלט דגם 707-2 ב' ר.א",
+      "ארון משולב טואלט דגם 708-1 ר.א",
+      "ארון משולב טואלט דגם 707-2 א' ר.א"
+    ],
+    "notes": "בדף המוצר כתוב \"כולל מע\"מ\"; בדף הבית יש גם טופס הצעת מחיר",
+    "vertical": "furniture",
+    "products_estimate": 2040,
+    "delivery": "הובלה והרכבה בכל הארץ, תוספת ליישובי כביש 90 מבית שאן ודרומה; הסכום לא נקוב בדף",
+    "evidence": {
+      "product_page": "https://lilach-rahitim.co.il/product/707-2-b-ra/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1884,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "homedecor",
+    "name": "הום דקור",
+    "base_url": "https://www.home-decor.co.il",
+    "site": "https://www.home-decor.co.il",
+    "products": 1928,
+    "priced_share": 1.0,
+    "what_it_sells": "שולחנות ופינות אוכל, מיטות, ספות, כורסאות, מזרנים",
+    "categories": [
+      "dining",
+      "beds",
+      "sofas",
+      "mattresses"
+    ],
+    "sample_titles": [
+      "שולחן אוכל אבן קרמית 1.8 מ' נפתח ל- 2.6 מ' עם רגלי ברזל בגימור אלון דגם דבש",
+      "שולחן אוכל אבן קרמית 1.6 מ' נפתח ל- 2.4 מ' עם רגלי ברזל בגימור אלון דגם דבש",
+      "שולחן אוכל אבן קרמית 1.4 מ' נפתח ל- 2.0 מ' עם רגלי ברזל בגימור אלון דגם דבש"
+    ],
+    "notes": "נבדק בסורק הכללי: 300 מוצרים ב-15 שניות, 5 מתוך 5 מחירים זהים לדף",
+    "vertical": "furniture",
+    "products_estimate": 1928,
+    "delivery": "משלוח בתשלום לפי פריט (למזרן 249 ₪); ערבה, ים המלח ואילת: עד 21 ימי עסקים נוספים ותוספת 199 ₪",
+    "evidence": {
+      "product_page": "https://www.home-decor.co.il/product/%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%90%d7%95%d7%9b%d7%9c-%d7%90%d7%91%d7%9f-%d7%a7%d7%a8%d7%9e%d7%99%d7%aa-1-8-%d7%9e-%d7%a0%d7%a4%d7%aa%d7%97-%d7%9c-2-6-%d7%9e-%d7%a2%d7%9d-%d7%a8%d7%92%d7%9c-4/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2150,
+      "image_share": 1.0,
+      "in_stock_share": 0.89
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "finelab",
+    "name": "Fine Lab",
+    "endpoint": "https://fine-lab-home.myshopify.com/api/ucp/mcp",
+    "site": "https://finelab.shop",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "פריטי עיצוב לבית, שטיחים",
+    "categories": [],
+    "sample_titles": [
+      "שטיח שאגי פרוותי",
+      "שטיח חבל - גבע",
+      "שטיח אמבטיה חול עבה 100% כותנה"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 1737,
+    "delivery": "לפי תוצאת חיפוש: משלוח חינם, 5–7 ימי עסקים (לא אומת בדף)",
+    "evidence": {
+      "product_page": "https://finelab.shop/products/shaggy-rug",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "shtihimonline",
+    "name": "בית השטיחים (שטיחים אונליין)",
+    "base_url": "https://shtihim-online.co.il",
+    "site": "https://shtihim-online.co.il",
+    "products": 1641,
+    "priced_share": 1.0,
+    "what_it_sells": "שטיחים לסלון, לחדרי ילדים ולמסדרון, לפי מידה",
+    "categories": [
+      "rugs"
+    ],
+    "sample_titles": [
+      "שטיח האסקי בגוון שמנת עם קווי אלכסון מצטלבים בתבליט 6292",
+      "שטיח האסקי בגוון אבן במרקם מדורג 6292",
+      "שטיח האסקי בגוון שמנת עם קווים אורגניים מעוגלים 6191"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 1641,
+    "delivery": "משלוח חינם בקנייה מעל 300 ₪; איסוף מהחנות בפתח תקווה",
+    "evidence": {
+      "product_page": "https://shtihim-online.co.il/product/%d7%a9%d7%98%d7%99%d7%97-%d7%94%d7%90%d7%a1%d7%a7%d7%99-%d7%91%d7%92%d7%95%d7%95%d7%9f-%d7%a9%d7%9e%d7%a0%d7%aa-%d7%a2%d7%9d-%d7%a7%d7%95%d7%95%d7%99-%d7%90%d7%9c%d7%9b%d7%a1%d7%95%d7%9f-%d7%9e%d7%a6/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 860,
+      "image_share": 1.0,
+      "in_stock_share": 0.97
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "basisoren",
+    "name": "בסיסי עץ האורן",
+    "base_url": "https://basisoren.co.il",
+    "site": "https://basisoren.co.il",
+    "products": 1546,
+    "priced_share": 0.99,
+    "what_it_sells": "מיטות ובסיסי מיטה מעץ מלא, מיטות ילדים, מזרנים (ייצור עצמי)",
+    "categories": [
+      "beds",
+      "kids",
+      "mattresses"
+    ],
+    "sample_titles": [
+      "מיטת מעבר מונטסורית לילדים – דגם קאמפי – 120/190 + מיטת חבר",
+      "מיטת מעבר מונטסורית לילדים – דגם קאמפי + מזרן + מיטת חבר – 120/190",
+      "מיטת מעבר מונטסורית לילדים – דגם קאמפי – 80/190 + מיטת חבר"
+    ],
+    "notes": "הרבה מוצרים הם אותה מיטה בצירופים שונים (עם מזרן / ארגז)",
+    "vertical": "furniture",
+    "products_estimate": 1546,
+    "delivery": "ייצור במפעל ומשלוח עד הבית; סכום וזמן לא נקובים בדף המוצר",
+    "evidence": {
+      "product_page": "https://basisoren.co.il/מוצרים/%d7%9e%d7%99%d7%98%d7%95%d7%aa-%d7%9e%d7%95%d7%a0%d7%98%d7%a1%d7%95%d7%a8%d7%99%d7%95%d7%aa-%d7%93%d7%92%d7%9d-%d7%91%d7%99%d7%aa/%d7%9e%d7%99%d7%98%d7%aa-%d7%9e%d7%a2%d7%91%d7%a8-%d7%9e%d7%95%d7%a0%d7%98%d7%a1%d7%95%d7%a8%d7%99%d7%aa-%d7%9c%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%93%d7%92%d7%9d-%d7%a7%d7%90%d7%9e%d7%a4%d7%99-%d7%97/%d7%9e%d7%99%d7%98%d7%aa-%d7%9e%d7%a2%d7%91%d7%a8-%d7%9e%d7%95%d7%a0%d7%98%d7%a1%d7%95%d7%a8%d7%99%d7%aa-%d7%9c%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%93%d7%92%d7%9d-%d7%a7%d7%90%d7%9e%d7%a4-12/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3589,
+      "image_share": 0.98,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kesi",
+    "name": "KESI",
+    "base_url": "https://www.kesi.co.il",
+    "site": "https://www.kesi.co.il",
+    "products": 1486,
+    "priced_share": 1.0,
+    "what_it_sells": "מזנונים, ויטרינות, מדפים וריהוט לסלון (קולקציות מודולריות)",
+    "categories": [
+      "living_room",
+      "storage"
+    ],
+    "sample_titles": [
+      "‏ויטרינה לסלון בצורת קוביה Switch",
+      "‏ויטרינה צפה לסלון Switch",
+      "‏ויטרינה לסלון עם תאורה Switch"
+    ],
+    "notes": "בנתונים יש חומר, צבע וקולקציה לכל מוצר",
+    "vertical": "furniture",
+    "products_estimate": 1486,
+    "delivery": "הזמנה מראש; הובלה והרכבה בתשלום, תוספת ליישובים מרוחקים; סכום לא נקוב בקטע שנקרא",
+    "evidence": {
+      "product_page": "https://www.kesi.co.il/product/%d7%95%d7%99%d7%98%d7%a8%d7%99%d7%a0%d7%aa-switch-zz-sw-ww-5",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 5025,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bananashops",
+    "name": "בננה שופס",
+    "base_url": "https://bananashops.co.il",
+    "site": "https://bananashops.co.il",
+    "products": 1198,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, מיטות, ארונות, כיסאות, פינות אוכל (גם בהתאמה אישית)",
+    "categories": [
+      "sofas",
+      "beds",
+      "wardrobes",
+      "chairs"
+    ],
+    "sample_titles": [
+      "VERONA | ספה פינתית נפתחת למיטה עם ארגז מצעים דגם ורונה",
+      "ספת מזרון דגם אינפיניטי",
+      "שידת איפור דגם TORNADO | טורנדו"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 1198,
+    "delivery": "הובלה והרכבה עד הבית; סכום לא נקוב בדף המוצר",
+    "evidence": {
+      "product_page": "https://bananashops.co.il/products/verona-%d7%a1%d7%a4%d7%94-%d7%a4%d7%99%d7%a0%d7%aa%d7%99%d7%aa-%d7%a0%d7%a4%d7%aa%d7%97%d7%aa-%d7%9c%d7%9e%d7%99%d7%98%d7%94-%d7%a2%d7%9d-%d7%90%d7%a8%d7%92%d7%96-%d7%9e%d7%a6%d7%a2%d7%99%d7%9d-%d7%93%d7%92%d7%9d-%d7%95%d7%a8%d7%95%d7%a0%d7%94",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1000,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "soltam",
+    "name": "סולתם",
+    "base_url": "https://www.soltam.co.il",
+    "site": "https://www.soltam.co.il",
+    "products": 1137,
+    "priced_share": 1.0,
+    "what_it_sells": "סירים, מחבתות, כלי בישול וכלי בית",
+    "categories": [
+      "cookware",
+      "housewares"
+    ],
+    "sample_titles": [
+      "מחבת נירוסטה 20 ס”מ Alon",
+      "סוטאז’ 7.5*30 ס”מ 4.5 ליטר מסדרת Ideal",
+      "סיר 20 ס”מ מסדרת Creama"
+    ],
+    "notes": "כלי בית, לא רהיטים",
+    "vertical": "furniture",
+    "products_estimate": 1137,
+    "delivery": "משלוח 29 ₪, חינם מעל 249 ₪; עד 7 ימי עסקים",
+    "evidence": {
+      "product_page": "https://soltam.co.il/product/%d7%90%d7%9c%d7%95%d7%9f-%d7%9e%d7%97%d7%91%d7%aa-20-%d7%a1%d7%9e-%d7%a0%d7%99%d7%a8%d7%95%d7%a1%d7%98%d7%94/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 200,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "vastu",
+    "name": "Vastu",
+    "endpoint": "https://vastu-xnfw8ced.myshopify.com/api/ucp/mcp",
+    "site": "https://vastu.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, שולחנות אוכל מעץ מלא, רהיטים בסגנון כפרי",
+    "categories": [],
+    "sample_titles": [
+      "ספה ארמונס",
+      "ספה לינן פשתן",
+      "ספה צ'סטפילד"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 909,
+    "delivery": "משלוח עד הבית לכל הארץ; סכום מחושב בקופה; עד 12 תשלומים",
+    "evidence": {
+      "product_page": "https://www.vastu.co.il/products/sofa-th49686",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 24
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "idana",
+    "name": "עידנה רהיטים",
+    "endpoint": "https://idana-shop.myshopify.com/api/ucp/mcp",
+    "site": "https://idanahome.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט סקנדינבי: ספות, שידות, שולחנות",
+    "categories": [],
+    "sample_titles": [
+      "ספת AYA בעיצוב ג'פנדי",
+      "מודולים לספת Hailey",
+      "מגש עץ לספה דגם Amy"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 908,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "product_page": "https://idanahome.co.il/products/aya-japandi-design-sofa",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "design4you",
+    "name": "Design4You",
+    "base_url": "https://design4you.co.il",
+    "site": "https://design4you.co.il",
+    "products": 853,
+    "priced_share": 0.97,
+    "what_it_sells": "סלונים, ספות, פינות אוכל, חדרי שינה",
+    "categories": [
+      "sofas",
+      "dining",
+      "beds"
+    ],
+    "sample_titles": [
+      "סלון אמריקן סופה דגם 5045 תלת ודו 3+2 עם ריקליינרים ובר – מגוון צבעים",
+      "ספה או פינתית פרפקטו בעיצוב איטלקי עם גב מתכוונן גוון קרם מהתצוגה",
+      "שולחן סלון/קפה דגם פיטר מלאי עודפים ותצוגות"
+    ],
+    "notes": "בדף יש גם כפתור הצעת מחיר, לצד הוספה לסל",
+    "vertical": "furniture",
+    "products_estimate": 853,
+    "delivery": "משלוח 500 ₪ לפריט; הובלה והרכבה בנפרד; אספקה עד 30 ימי עסקים; מומלץ לוודא מלאי לפני הזמנה",
+    "evidence": {
+      "product_page": "https://design4you.co.il/product/%d7%a1%d7%9c%d7%95%d7%9f-%d7%90%d7%9e%d7%a8%d7%99%d7%a7%d7%9f-%d7%a1%d7%95%d7%a4%d7%94-%d7%aa%d7%9c%d7%aa-%d7%95%d7%93%d7%95-32-%d7%a2%d7%9d-%d7%a8%d7%99%d7%a7%d7%9c%d7%99%d7%99%d7%a0%d7%a8%d7%99/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר"
+      ],
+      "median_price": 2990,
+      "image_share": 0.99,
+      "in_stock_share": 0.96
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kamchi",
+    "name": "קמחי תאורה",
+    "base_url": "https://www.kamchi.co.il",
+    "site": "https://www.kamchi.co.il",
+    "products": 809,
+    "priced_share": 0.99,
+    "what_it_sells": "גופי תאורה מעוצבים, מנורות תלייה, תאורת חוץ",
+    "categories": [
+      "lighting"
+    ],
+    "sample_titles": [
+      "תאורת הצפה מוגנת מים BY LIGMAN",
+      "תאורת קיר מוגנת מים BY ARTEMIDE",
+      "צילינדר חוץ מוגן מים BY ARTEMIDE"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 809,
+    "delivery": "משלוח חינם מעל 2,000 ₪; עד 14 ימי עסקים",
+    "evidence": {
+      "product_page": "https://www.kamchi.co.il/product/%d7%aa%d7%90%d7%95%d7%a8%d7%aa-%d7%94%d7%a6%d7%a4%d7%94-%d7%9e%d7%95%d7%92%d7%a0%d7%aa-%d7%9e%d7%99%d7%9d-by-ligman/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "לתיאום פגישה"
+      ],
+      "median_price": 790,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "adamshome",
+    "name": "Adam's Home Designs",
+    "base_url": "https://adamshomedesigns.co.il",
+    "site": "https://adamshomedesigns.co.il",
+    "products": 796,
+    "priced_share": 0.99,
+    "what_it_sells": "מזנונים, שידות איפור, פינות אוכל, פתרונות שינה (חלק בהתאמה אישית)",
+    "categories": [
+      "living_room",
+      "dining",
+      "beds"
+    ],
+    "sample_titles": [
+      "מזנון עם קמין חשמלי בהתאמה אישית – דגם ROLEX",
+      "שידת איפור פינתית בהתאמה אישית – דגם מונקו",
+      "סט מזנון ושולחן סלון דגם ולנסיה VALENCIA – סהרה בשילוב אגוז אמריקאי"
+    ],
+    "notes": "עד 12 תשלומים בעסקה טלפונית — ההזמנה עצמה באתר",
+    "vertical": "furniture",
+    "products_estimate": 796,
+    "delivery": "הובלה והרכבה לא כלולות במחיר המוצר",
+    "evidence": {
+      "product_page": "https://adamshomedesigns.co.il/shop/%d7%9e%d7%96%d7%a0%d7%95%d7%9f-%d7%a2%d7%9d-%d7%a7%d7%9e%d7%99%d7%9f-%d7%97%d7%a9%d7%9e%d7%9c%d7%99-%d7%a8%d7%95%d7%9c%d7%a7%d7%a1/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "טלפונית בלבד"
+      ],
+      "median_price": 2500,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "asherian",
+    "name": "אשריאן",
+    "endpoint": "https://feb5e6.myshopify.com/api/ucp/mcp",
+    "site": "https://ay-f.net",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות, ספות נפתחות, מזנונים, ויטרינות",
+    "categories": [],
+    "sample_titles": [
+      "LIMA | ספה מפנקת לסלון עם הטבעת עץ ייחודית",
+      "TANGO | ספה דו נפתחת למיטה זוגית עם אחסון",
+      "NAPOLI | ספה דו מושבית איכותית נפתחת למיטה זוגית"
+    ],
+    "notes": "מידות וצבעים בהתאמה",
+    "vertical": "furniture",
+    "products_estimate": 756,
+    "delivery": "מוצר בייצור: אספקה עד 30 ימי עסקים; הובלה לפי אזור",
+    "evidence": {
+      "product_page": "https://ay-f.net/products/lima-sofa",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "homestyle",
+    "name": "הום סטייל",
+    "endpoint": "https://homestyle-25.myshopify.com/api/ucp/mcp",
+    "site": "https://homestyle.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "טקסטיל לבית: מצעים, שמיכות, כיסויי ספה",
+    "categories": [],
+    "sample_titles": [
+      "סט כיסוי סלון 3 חלקים דו צדדי - אפור",
+      "סט כיסוי סלון 3 חלקים דו צדדי - בז'",
+      "שמיכת חורף שניל Benetton - אבן"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 588,
+    "delivery": "משלוח חינם מעל 299 ₪",
+    "evidence": {
+      "product_page": "https://www.homestyle.co.il/products/1535-104",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 21
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "greenisrael",
+    "name": "גרין ריהוט גן",
+    "base_url": "https://green-israel.co.il",
+    "site": "https://green-israel.co.il",
+    "products": 569,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן: פינות ישיבה, פינות אוכל, מיטות שיזוף, כיסאות בר",
+    "categories": [
+      "garden"
+    ],
+    "sample_titles": [
+      "פינת ישיבה - ENZO",
+      "פינת ישיבה דו מושבית - COSTA",
+      "כיסא - YULI"
+    ],
+    "notes": "בנתונים יש חומר וצבע שלדה",
+    "vertical": "furniture",
+    "products_estimate": 569,
+    "delivery": "משלוח מתואם; אחסון עד חודש אם הלקוח דוחה; סכום לא נקוב בקטע שנקרא",
+    "evidence": {
+      "product_page": "https://green-israel.co.il/product/%d7%a4%d7%99%d7%a0%d7%aa-%d7%99%d7%a9%d7%99%d7%91%d7%94-enzo/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 4015,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "carpetim",
+    "name": "קרפטים שטיחים",
+    "base_url": "https://www.carpetim.co.il",
+    "site": "https://www.carpetim.co.il",
+    "products": 466,
+    "priced_share": 1.0,
+    "what_it_sells": "שטיחים לכל חדרי הבית",
+    "categories": [
+      "rugs"
+    ],
+    "sample_titles": [
+      "שטיח לולאות קרם",
+      "שטיח מסדרון מירה לבן-שמנת",
+      "שטיח מסדרון מירה אפור בהיר"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 466,
+    "delivery": "משלוח מהיר; סכום לא נקוב בקטע שנקרא",
+    "evidence": {
+      "product_page": "https://www.carpetim.co.il/product/round-mira-cream/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 390,
+      "image_share": 1.0,
+      "in_stock_share": 0.97
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "home26",
+    "name": "26Home",
+    "base_url": "https://www.26home.co.il",
+    "site": "https://www.26home.co.il",
+    "products": 410,
+    "priced_share": 1.0,
+    "what_it_sells": "מזנונים, שידות, מיטות, ויטרינות בהתאמה אישית",
+    "categories": [
+      "living_room",
+      "beds",
+      "storage"
+    ],
+    "sample_titles": [
+      "מזנון לסלון 3 מטר AUREL – יוקרה מינימליסטית בהתאמה אישית",
+      "שולחן סלוני ‏בהתאמה אישית – דגם Mercedes",
+      "שולחן סלון מרובע בהתאמה אישית – דגם Memories"
+    ],
+    "notes": "ייצור לפי הזמנה — זמן אספקה ארוך",
+    "vertical": "furniture",
+    "products_estimate": 410,
+    "delivery": "אספקה 75 יום מאישור התשלום; משלוח 200–650 ₪; עד 3 תשלומים",
+    "evidence": {
+      "product_page": "https://www.26home.co.il/product/aurel-3m-minimalist-floating-tv-stand/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1970,
+      "image_share": 0.99,
+      "in_stock_share": 0.8
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "chancehome",
+    "name": "צ'אנס רהיטים",
+    "base_url": "https://chancehome.co.il",
+    "site": "https://chancehome.co.il",
+    "products": 362,
+    "priced_share": 0.95,
+    "what_it_sells": "מזנונים, שידות טלוויזיה, ויטרינות, סלונים",
+    "categories": [
+      "living_room",
+      "storage"
+    ],
+    "sample_titles": [
+      "שידת טלוויזיה Meguro Max עד 85 אינץ' בגוון קשמיר",
+      "שידת טלוויזיה Greco באלון טבעי עם נגיעת שחור שיש",
+      "שידת טלוויזיה Meguro בגוון קשמיר עם רגליים שחורות"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 362,
+    "delivery": "זמן אספקה משתנה לפי זמינות; אולם תצוגה באשקלון",
+    "evidence": {
+      "product_page": "https://chancehome.co.il/מוצר/mediolan-m12/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1980,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kalnoach",
+    "name": "קל נוח ריהוט משרדי",
+    "base_url": "https://www.kalnoach.co.il",
+    "site": "https://www.kalnoach.co.il",
+    "products": 344,
+    "priced_share": 0.9,
+    "what_it_sells": "כיסאות משרד, שולחנות, ארונות, פינות המתנה",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "כסא אירוח דגם \"לינו\" גוון שחור",
+      "שולחן מנהל דגם A-45 לבן עם בחירת גוון פלטה",
+      "ספה לונה"
+    ],
+    "notes": "בדף כתוב \"כולל מע\"מ\"; יש גם הצעת מחיר לכמויות; 10% מהמוצרים בלי מחיר",
+    "vertical": "furniture",
+    "products_estimate": 344,
+    "delivery": "משלוח 85 ₪ לכיסא ארוז, עד הבית; איסוף עצמי חינם; עד 14 ימי עסקים",
+    "evidence": {
+      "product_page": "https://www.kalnoach.co.il/product/%d7%9b%d7%a1%d7%90-%d7%90%d7%99%d7%a8%d7%95%d7%97-%d7%93%d7%92%d7%9d-%d7%95%d7%99%d7%96%d7%99-%d7%a9%d7%97%d7%95%d7%a8/",
+      "buy_button_seen": true,
+      "blocking_phrases": [
+        "הצעת מחיר",
+        "חדר תצוגה"
+      ],
+      "median_price": 1750,
+      "image_share": 1.0,
+      "in_stock_share": 0.98
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "homepluss",
+    "name": "הום פלוס",
+    "base_url": "https://homepluss.co.il",
+    "site": "https://homepluss.co.il",
+    "products": 319,
+    "priced_share": 1.0,
+    "what_it_sells": "קומודות, שידות, מזנונים, שולחנות סלון",
+    "categories": [
+      "storage",
+      "living_room"
+    ],
+    "sample_titles": [
+      "Pillar | קונסולה מעודנת בגוון אגוז",
+      "Crest | שידה עם כוורת דקורטיבית",
+      "Astoria | ארון ספריה בגוון כחול בהיר"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 319,
+    "delivery": "משלוח חינם לכל הארץ, מלבד מעבר לקו הירוק, הערבה ואילת",
+    "evidence": {
+      "product_page": "https://homepluss.co.il/מוצר/pillar-%d7%a7%d7%95%d7%a0%d7%a1%d7%95%d7%9c%d7%94-%d7%9e%d7%a2%d7%95%d7%93%d7%a0%d7%aa-%d7%91%d7%92%d7%95%d7%95%d7%9f-%d7%90%d7%92%d7%95%d7%96/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2690,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "aminach",
+    "name": "עמינח",
+    "endpoint": "https://aminach-main.myshopify.com/api/ucp/mcp",
+    "site": "https://aminach.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים, מיטות, ספות נוער ואירוח",
+    "categories": [],
+    "sample_titles": [
+      "ספת נוער קליק | Click",
+      "ספת נוער דלוקס | Delux",
+      "ספת אירוח קארמה | Karma"
+    ],
+    "notes": "נבדק בסורק הכללי: 150 מוצרים ב-19 שניות, 5 מתוך 5 מחירים זהים לדף",
+    "vertical": "furniture",
+    "products_estimate": 244,
+    "delivery": "דמי משלוח 380 ₪; במלאי — עד 21 ימי עסקים",
+    "evidence": {
+      "product_page": "https://www.aminach.co.il/products/%D7%A1%D7%A4%D7%94-%D7%A0%D7%A4%D7%AA%D7%97%D7%AA-%D7%A7%D7%9C%D7%99%D7%A7-click",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 31
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "shviro",
+    "name": "שבירו",
+    "endpoint": "https://shviro.myshopify.com/api/ucp/mcp",
+    "site": "https://shviro.net",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ריהוט גן: ספות מודולריות, פינות אוכל, כיסויים",
+    "categories": [],
+    "sample_titles": [
+      "כיסוי לריהוט גן 180/180 ס''מ",
+      "קולקציית SUNSET - ספה מודולרית",
+      "כיסוי לריהוט גן 230/230 סמ"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 238,
+    "delivery": "הובלה והרכבה לפי מחירון, יש מינימום; תיאום תוך 48 שעות",
+    "evidence": {
+      "product_page": "https://www.shviro.net/products/garden-furniture-cover-medium",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "simplywood",
+    "name": "Simply Wood",
+    "base_url": "https://simply-wood.co.il",
+    "site": "https://simply-wood.co.il",
+    "products": 230,
+    "priced_share": 0.98,
+    "what_it_sells": "ספות, מיטות, שידות, ריהוט נוער ודיור מוגן",
+    "categories": [
+      "sofas",
+      "beds",
+      "storage"
+    ],
+    "sample_titles": [
+      "ספה MONDAY",
+      "בסיס עץ + מזרן BETTER SLEEP (מיטת יחיד)",
+      "חבילת בסיס מרופד + מזרן BETTER SLEEP"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 230,
+    "delivery": "הובלה והרכבה 150–500 ₪ לפי מוצר ומקום; מחלקת אספקות יוצרת קשר תוך 2 ימי עסקים",
+    "evidence": {
+      "product_page": "https://simply-wood.co.il/shop/shop/%d7%91%d7%a1%d7%99%d7%a1-%d7%a2%d7%a5-%d7%9e%d7%96%d7%a8%d7%9f-better-sleep-%d7%9e%d7%99%d7%98%d7%aa-%d7%99%d7%97%d7%99%d7%93/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2191,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sirshome",
+    "name": "Sir's Home (אינטרביג)",
+    "base_url": "https://www.sirshome.co.il",
+    "site": "https://www.sirshome.co.il",
+    "products": 225,
+    "priced_share": 1.0,
+    "what_it_sells": "מיטות מרופדות, מערכות ישיבה, ספות נפתחות, מזנונים",
+    "categories": [
+      "beds",
+      "sofas",
+      "living_room"
+    ],
+    "sample_titles": [
+      "מיטה עם ריפוד 160*200 דגם KARL בצבע קרם עם מזרון",
+      "מיטה מרופדת עם ארגז מצעים 140*190 דגם KARL בצבע קרם",
+      "ספה נפתחת למיטה זוגית בגודל 165×200 ס\"מ VERSAL בירוק"
+    ],
+    "notes": "בנתונים יש מידות (רוחב/גובה/אורך), ריפוד, גודל מיטה, זמן אספקה",
+    "vertical": "furniture",
+    "products_estimate": 225,
+    "delivery": "דמי משלוח 450 ₪ (למיטה שנבדקה)",
+    "evidence": {
+      "product_page": "https://www.sirshome.co.il/product/bed-karl-160-cream-box/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1990,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "solnik",
+    "name": "Solnik Furniture",
+    "base_url": "https://solnikfurniture.com",
+    "site": "https://solnikfurniture.com",
+    "products": 218,
+    "priced_share": 1.0,
+    "what_it_sells": "חדרי שינה, סלון, פינות אוכל (אתר באנגלית, מוכר בישראל)",
+    "categories": [
+      "beds",
+      "sofas",
+      "dining"
+    ],
+    "sample_titles": [
+      "287 Bar Stools",
+      "SP397 Armchair Bed",
+      "SP397-2 Couch Bed"
+    ],
+    "notes": "שמות המוצרים באנגלית",
+    "vertical": "furniture",
+    "products_estimate": 218,
+    "delivery": "לא נמצא פירוט משלוח בדף המוצר",
+    "evidence": {
+      "product_page": "https://solnikfurniture.com/product/287-bar-stools/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3700,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "arista",
+    "name": "עריסטה",
+    "base_url": "https://arista.co.il",
+    "site": "https://arista.co.il",
+    "products": 216,
+    "priced_share": 1.0,
+    "what_it_sells": "עריסות, מיטות תינוק, שידות החתלה, מזרנים, טקסטיל לתינוק",
+    "categories": [
+      "kids"
+    ],
+    "sample_titles": [
+      "SaPappy – ספה לילדים ספפי כתום פנטזיה",
+      "SaPappy – ספה לילדים ספפי אדום חזק",
+      "SaPappy – ספה לילדים ספפי בז' אדמה'"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 216,
+    "delivery": "משלוח חינם מעל 299 ₪ (לא כולל ריהוט)",
+    "evidence": {
+      "product_page": "https://arista.co.il/product/sapappy-%d7%a1%d7%a4%d7%94-%d7%9c%d7%99%d7%9c%d7%93%d7%99%d7%9d-%d7%a1%d7%a4%d7%a4%d7%99-%d7%9b%d7%aa%d7%95%d7%9d-%d7%a4%d7%a0%d7%98%d7%96%d7%99%d7%94-copy/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 429,
+      "image_share": 1.0,
+      "in_stock_share": 0.94
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "aronharel",
+    "name": "ארונות הראל",
+    "base_url": "https://www.aron.co.il",
+    "site": "https://www.aron.co.il",
+    "products": 207,
+    "priced_share": 0.99,
+    "what_it_sells": "ארונות הזזה ופתיחה, חדרי שינה, שידות",
+    "categories": [
+      "wardrobes",
+      "beds"
+    ],
+    "sample_titles": [
+      "שידת לילה בדגם איתמר",
+      "למכירה מתצוגה!!! מיטה בדגם אנה 160X200 צבע כחול",
+      "למכירה מתצוגה!!! מיטה בדגם אנה 160X200"
+    ],
+    "notes": "עלות המשלוח לא מופיעה באתר",
+    "vertical": "furniture",
+    "products_estimate": 207,
+    "delivery": "הובלה והרכבה; איסוף עצמי מהמפעל בראשון לציון; עלות המשלוח בבירור בוואטסאפ",
+    "evidence": {
+      "product_page": "https://www.aron.co.il/product/%d7%a9%d7%99%d7%93%d7%aa-%d7%9c%d7%99%d7%9c%d7%94-%d7%91%d7%93%d7%92%d7%9d-%d7%90%d7%99%d7%aa%d7%9e%d7%a8/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 3195,
+      "image_share": 1.0,
+      "in_stock_share": 0.99
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "razco",
+    "name": "רזקו",
+    "base_url": "https://razco.co.il",
+    "site": "https://razco.co.il",
+    "products": 180,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסאות, שידות איפור, ספריות, שולחנות מחשב, אחסון",
+    "categories": [
+      "chairs",
+      "storage",
+      "office"
+    ],
+    "sample_titles": [
+      "רביעיית כיסאות גינה לשימוש חוץ דגם ניס – צבעים לבחירה",
+      "רביעיית כיסאות פנים וחוץ דגם דגה במגוון צבעים לבחירה",
+      "חמישיית כיסאות חוץ דגם רוק במגוון צבעים לבחירה"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 180,
+    "delivery": "משלוח חינם על כל האתר",
+    "evidence": {
+      "product_page": "https://razco.co.il/product/%d7%a8%d7%91%d7%99%d7%a2%d7%99%d7%99%d7%aa-%d7%9b%d7%99%d7%a1%d7%90%d7%95%d7%aa-%d7%92%d7%99%d7%a0%d7%94-%d7%9c%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%97%d7%95%d7%a5-%d7%93%d7%92%d7%9d-%d7%a0%d7%99%d7%a1",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 499,
+      "image_share": 1.0,
+      "in_stock_share": 0.97
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "zometrahitim",
+    "name": "צומת רהיטים",
+    "base_url": "https://zometrahitim.co.il",
+    "site": "https://zometrahitim.co.il",
+    "products": 177,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות הזזה, ארונות בגדים, מזרנים",
+    "categories": [
+      "wardrobes",
+      "mattresses"
+    ],
+    "sample_titles": [
+      "מזרן 4 שכבות ספוג",
+      "מזרן קפיצים רך",
+      "מזרן קפיצים וספוג"
+    ],
+    "notes": "43% מהמוצרים מסומנים חסרים במלאי; התשלום באתר הוא מקדמה בלבד — להחלטת הבעלים",
+    "vertical": "furniture",
+    "products_estimate": 177,
+    "delivery": "באתר משלמים מקדמה 400–600 ₪ והיתרה אחרי תיאום האספקה",
+    "evidence": {
+      "product_page": "https://zometrahitim.co.il/product/%d7%9e%d7%96%d7%a8%d7%9f-4-%d7%a9%d7%9b%d7%91%d7%95%d7%aa-%d7%a1%d7%a4%d7%95%d7%92/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 2299,
+      "image_share": 1.0,
+      "in_stock_share": 0.57
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bradex",
+    "name": "בראדקס",
+    "base_url": "https://www.bradex.co.il",
+    "site": "https://www.bradex.co.il",
+    "products": 173,
+    "priced_share": 1.0,
+    "what_it_sells": "מיטות, ארונות ושידות, כיסאות, מזרנים, ריהוט משרדי",
+    "categories": [
+      "beds",
+      "storage",
+      "chairs",
+      "mattresses"
+    ],
+    "sample_titles": [
+      "FIRMIANA שולחן צד או כסא עגול כחול \\ לבן",
+      "RAMSEY סט 4 כסאות אוכל מרופד דמוי עור",
+      "HOMMY מזנון טלוויזיה קומודה רוחב 135 ס”מ"
+    ],
+    "notes": "נבדק בסורק הכללי: 173 מוצרים ב-15 שניות, 5 מתוך 5 מחירים זהים לדף",
+    "vertical": "furniture",
+    "products_estimate": 173,
+    "delivery": "אספקה עד 14 ימי עבודה; דמי משלוח לפי מוצר (חינם בחלק, 149 ₪ במזרן); מחיר אחיד לכל הארץ",
+    "evidence": {
+      "product_page": "https://www.bradex.co.il/shop/%d7%a9%d7%95%d7%9c%d7%97%d7%a0%d7%95%d7%aa-%d7%a1%d7%9c%d7%95%d7%9f/firmiana-%d7%a9%d7%95%d7%9c%d7%97%d7%9f-%d7%a6%d7%93-%d7%90%d7%95-%d7%9b%d7%a1%d7%90-%d7%a2%d7%92%d7%95%d7%9c-%d7%9b%d7%97%d7%95%d7%9c-%d7%9c%d7%91%d7%9f/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 690,
+      "image_share": 0.99,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "polyron",
+    "name": "פולירון",
+    "endpoint": "https://polyron-uzscrzu3.myshopify.com/api/ucp/mcp",
+    "site": "https://polyron.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים, מיטות, כריות, ספות אירוח",
+    "categories": [],
+    "sample_titles": [
+      "מזרן זוגי דור X7",
+      "מזרן זוגי בריז",
+      "מזרן זוגי סוף"
+    ],
+    "notes": "מחיר לפי מידה (טווח)",
+    "vertical": "furniture",
+    "products_estimate": 132,
+    "delivery": "אספקה מהירה; סכום לא נקרא",
+    "evidence": {
+      "product_page": "https://www.polyron.co.il/products/mattress-dor-x7-double",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "design2easy",
+    "name": "Design2Easy",
+    "base_url": "https://design2easy.co.il",
+    "site": "https://design2easy.co.il",
+    "products": 130,
+    "priced_share": 1.0,
+    "what_it_sells": "ארונות הזזה ופתיחה, קומודות, אחסון",
+    "categories": [
+      "wardrobes",
+      "storage"
+    ],
+    "sample_titles": [
+      "קומודה 8 מגירות דגם “ליהי”",
+      "ארונית אחסון דגם “גארדה” עם מגירה ושתי דלתות",
+      "שידה לצד מיטה דגם “לוטוס” עם 2 מגירות"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 130,
+    "delivery": "הובלה בלבד 100 ₪; הובלה והרכבה 300 ₪ (לפריט שנבדק)",
+    "evidence": {
+      "product_page": "https://design2easy.co.il/shop/cabinets-and-service-cabinets/%d7%a7%d7%95%d7%9e%d7%95%d7%93%d7%94-%d7%a7%d7%a9%d7%9e%d7%99%d7%a8-8-%d7%9e%d7%92%d7%99%d7%a8%d7%95%d7%aa-%d7%93%d7%92%d7%9d-%d7%9c%d7%99%d7%94%d7%99/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1324,
+      "image_share": 1.0,
+      "in_stock_share": 0.93
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "dreema",
+    "name": "Dreema",
+    "endpoint": "https://dcvjwz-1b.myshopify.com/api/ucp/mcp",
+    "site": "https://dreema.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "כורסאות טלוויזיה, כורסאות מעוצבות",
+    "categories": [],
+    "sample_titles": [
+      "כורסה מסתובבת דגם ANDROS – מעטפת מעוגלת ובסיס עץ מחורץ",
+      "כורסה מסתובבת דגם PUNTA – בסיס חרוט פיסולי ובסיס מתכת ברונזה, בד או דמוי עור",
+      "כורסת לאונג' מעוצבת דגם ALMA – גב פיסולי וריפוד בוקלה"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 124,
+    "delivery": "לפי האתר ההובלה לא כלולה במחיר והכורסאות בהזמנה",
+    "evidence": {
+      "product_page": "https://dreema.co.il/products/%D7%9B%D7%95%D7%A8%D7%A1%D7%94-%D7%9E%D7%A1%D7%AA%D7%95%D7%91%D7%91%D7%AA-%D7%93%D7%92%D7%9D-andros-%D7%9E%D7%A2%D7%98%D7%A4%D7%AA-%D7%9E%D7%A2%D7%95%D7%92%D7%9C%D7%AA-%D7%95%D7%91%D7%A1%D7%99%D7%A1-%D7%A2%D7%A5-%D7%9E%D7%97%D7%95%D7%A8%D7%A5",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sleepdepot",
+    "name": "סליפ דיפו",
+    "base_url": "https://sleepdepot.co.il",
+    "site": "https://sleepdepot.co.il",
+    "products": 105,
+    "priced_share": 0.89,
+    "what_it_sells": "מזרנים (פולירון), מיטות מרופדות",
+    "categories": [
+      "mattresses",
+      "beds"
+    ],
+    "sample_titles": [
+      "פולירון אייר",
+      "פולירון גרין אנרג'י",
+      "פולירון פולירול S"
+    ],
+    "notes": "11% מהמוצרים בלי מחיר",
+    "vertical": "furniture",
+    "products_estimate": 105,
+    "delivery": "משלוח מהיר עד 48 שעות במרכז, בכפוף למלאי",
+    "evidence": {
+      "product_page": "https://sleepdepot.co.il/product/polyron-air/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1220,
+      "image_share": 0.84,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "marmor",
+    "name": "Marmor House",
+    "endpoint": "https://h3j3db-sy.myshopify.com/api/ucp/mcp",
+    "site": "https://marmor-house.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מצעי כותנה ובמבוק, מגבות, שמיכות",
+    "categories": [],
+    "sample_titles": [
+      "סט מצעים שמנת - כותנה סאטן 500",
+      "סט מצעים שמפניה - במבוק",
+      "סט מצעים חול - כותנה סאטן 500"
+    ],
+    "notes": "מחיר לפי מידה (טווח 99–879 ₪)",
+    "vertical": "furniture",
+    "products_estimate": 97,
+    "delivery": "משלוח חינם מעל 299 ₪",
+    "evidence": {
+      "product_page": "https://marmor-house.co.il/products/cream-egyptian-cotton-bedding-set",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mizranonline",
+    "name": "מזרן אונליין",
+    "base_url": "https://mizran-online.com",
+    "site": "https://mizran-online.com",
+    "products": 88,
+    "priced_share": 1.0,
+    "what_it_sells": "מיטות מרופדות, מזרנים, בסיסי מיטה",
+    "categories": [
+      "beds",
+      "mattresses"
+    ],
+    "sample_titles": [
+      "מיטה זוגית מרופדת עם אחסון 160*200 דגם אדל",
+      "מיטה זוגית עם אחסון 160*200 בצבע אפור דגם אדל",
+      "מיטה זוגית מרופדת עם ארגז מצעים 140*190 צבע אפור דגם אדל"
+    ],
+    "notes": "דמי ההובלה משולמים במזומן למוביל, לא באתר",
+    "vertical": "furniture",
+    "products_estimate": 88,
+    "delivery": "הובלה והרכבה למיטה 350 ₪, מיטה + מזרן 450 ₪, משולם למוביל; עד 21 ימי עסקים; קריית שמונה עד באר שבע",
+    "evidence": {
+      "product_page": "https://mizran-online.com/product/%d7%9e%d7%99%d7%98%d7%94-%d7%96%d7%95%d7%92%d7%99%d7%aa-%d7%9e%d7%a8%d7%95%d7%a4%d7%93%d7%aa-%d7%a2%d7%9d-%d7%90%d7%97%d7%a1%d7%95%d7%9f-160200-%d7%93%d7%92%d7%9d-%d7%90%d7%93%d7%9c/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1295,
+      "image_share": 1.0,
+      "in_stock_share": 1.0
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "naturefurniture",
+    "name": "רהיטי טבע",
+    "endpoint": "https://naturefurniture-3.myshopify.com/api/ucp/mcp",
+    "site": "https://naturefurniture.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "רהיטי עץ אלון מלא: שולחנות, מיטות, שידות",
+    "categories": [],
+    "sample_titles": [
+      "ספריית אלון סקנדינבית מעץ אלון מלא",
+      "LUR | שולחן צד/קפה מעוצב מעץ אלון מלא"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 86,
+    "delivery": "משלוח והתקנה חינם עד בית הלקוח; עד 10 תשלומים",
+    "evidence": {
+      "product_page": "https://naturefurniture.co.il/products/scandinavian-solid-oak-bookcase",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 2
+    }
+  },
+  {
+    "platform": "woocommerce",
+    "key": "waxman",
+    "name": "וקסמן שופ",
+    "base_url": "https://shop.waxman.co.il",
+    "site": "https://shop.waxman.co.il",
+    "products": 46,
+    "priced_share": 1.0,
+    "what_it_sells": "כיסאות משרד ומנהלים, שולחנות משרדיים",
+    "categories": [
+      "office"
+    ],
+    "sample_titles": [
+      "כסא ארגונומי מפואר League אפור, משענת ראש",
+      "כסא פרימיום World LM Chair",
+      "כסא ארגונומי פרימיום ZODY II אפור"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 46,
+    "delivery": "משלוח מהיר; 3 שנות אחריות",
+    "evidence": {
+      "product_page": "https://shop.waxman.co.il/product/%d7%9b%d7%a1%d7%90-%d7%90%d7%a8%d7%92%d7%95%d7%a0%d7%95%d7%9e%d7%99-%d7%9e%d7%a4%d7%95%d7%90%d7%a8-league-%d7%90%d7%a4%d7%95%d7%a8-%d7%9e%d7%a9%d7%a2%d7%a0%d7%aa-%d7%a8%d7%90%d7%a9/",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "median_price": 1617,
+      "image_share": 1.0,
+      "in_stock_share": 0.98
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "kore",
+    "name": "KOR-E",
+    "endpoint": "https://rzgtr0-ki.myshopify.com/api/ucp/mcp",
+    "site": "https://kor-e.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "ספות נפתחות ומודולריות באריזת ואקום",
+    "categories": [],
+    "sample_titles": [
+      "ספת Modo - בד קורדרוי",
+      "ספת MODO MAX - בד קורדרוי",
+      "NEST - ספה מודלורית"
+    ],
+    "notes": "",
+    "vertical": "furniture",
+    "products_estimate": 25,
+    "delivery": "משלוח למלאי זמין עד 2 ימי עסקים; \"מחיר כולל מסים\"",
+    "evidence": {
+      "product_page": "https://kor-e.co.il/products/modo",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 10
+    }
+  },
+  {
+    "platform": "ucp",
+    "key": "simmons",
+    "name": "סימונס",
+    "endpoint": "https://tufg1d-0i.myshopify.com/api/ucp/mcp",
+    "site": "https://simmons.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים",
+    "categories": [],
+    "sample_titles": [
+      "מזרן Black Hybrid",
+      "מזרן Classic",
+      "מזרן Beyond"
+    ],
+    "notes": "מספר המוצרים לא נספר (האתר הגביל בקשות)",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "product_page": "https://simmons.co.il/products/mattress-black-hybrid",
+      "buy_button_seen": true,
+      "blocking_phrases": [],
+      "search_results_first_page": 50
+    }
+  },
+  {
+    "platform": "konimbo",
+    "key": "bigsleeper",
+    "name": "ביג סליפר",
+    "base_url": "https://www.big-sleeper.co.il",
+    "site": "https://www.big-sleeper.co.il",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "מזרנים (סילי, פולירון, קיסריה, מנדלבוים), מיטות, כורסאות טלוויזיה",
+    "categories": [
+      "mattresses",
+      "beds"
+    ],
+    "sample_titles": [
+      "מזרן זוגי סילי הייט פרזידנט hayatt",
+      "מיטת מתכת לוס אנג'לס R.D.A",
+      "מזרן פולירון אייר לטקס"
+    ],
+    "notes": "נבדק בסורק קונימבו הכללי: 74 מוצרים ב-118 שניות (הסורק האיטי בכוונה), 5 מתוך 5 מחירים זהים לדף. הקטלוג המלא לא נספר",
+    "vertical": "furniture",
+    "products_estimate": null,
+    "delivery": "לא נקרא פירוט משלוח",
+    "evidence": {
+      "buy_button_seen": true,
+      "blocking_phrases": []
+    }
+  }
+]

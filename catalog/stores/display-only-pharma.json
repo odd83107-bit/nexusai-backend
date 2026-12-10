@@ -1,0 +1,202 @@
+[
+  {
+    "platform": "custom",
+    "key": "be",
+    "name": "Be (בי פארם, שופרסל)",
+    "site": "https://www.bestore.co.il",
+    "vertical": "pharma",
+    "why": "בדף הבית: 'אתר בי פארם עבר לאפליקציה' - ההזמנה רק באפליקציה או במתחם Be בשופרסל Online; באתר עצמו אין מוצרים, מחירים או סל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "solgar",
+    "name": "סולגאר ישראל",
+    "site": "https://www.solgar.co.il",
+    "vertical": "pharma",
+    "why": "99 מוצרים ב-Store API, לאף אחד אין מחיר (קטלוג יצרן). בנוסף כולו תוספי תזונה."
+  },
+  {
+    "platform": "custom",
+    "key": "lorealparis",
+    "name": "לוריאל פריז ישראל",
+    "site": "https://www.loreal-paris.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: בדף הבית אין מחירים ואין סל; דף מוצר לא נבדק."
+  },
+  {
+    "platform": "custom",
+    "key": "maybelline",
+    "name": "מייבלין ישראל",
+    "site": "https://www.maybelline.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: בדף הקטגוריה שנבדק אין מחיר ואין כפתור הוספה לסל."
+  },
+  {
+    "platform": "custom",
+    "key": "garnier",
+    "name": "גרנייה ישראל",
+    "site": "https://www.garnier.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: בדף הבית אין מחירים ואין סל; דף מוצר לא נבדק."
+  },
+  {
+    "platform": "custom",
+    "key": "vichy",
+    "name": "וישי ישראל",
+    "site": "https://www.vichy.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: בדף הבית אין מחירים ואין סל; דף מוצר לא נבדק."
+  },
+  {
+    "platform": "custom",
+    "key": "cerave",
+    "name": "CeraVe ישראל",
+    "site": "https://www.cerave.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: בדף הבית אין מחירים ואין סל; דף מוצר לא נבדק."
+  },
+  {
+    "platform": "custom",
+    "key": "neutrogena",
+    "name": "ניוטרוג'ינה ישראל",
+    "site": "https://www.neutrogena.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג (טיפים ומוצרים): אין מחירים ואין סל בדף הבית."
+  },
+  {
+    "platform": "custom",
+    "key": "nivea",
+    "name": "ניוואה ישראל",
+    "site": "https://www.nivea.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג: אין מחירים ואין סל בדף הבית."
+  },
+  {
+    "platform": "custom",
+    "key": "kerastase",
+    "name": "קרסטס ישראל",
+    "site": "https://www.kerastase.co.il",
+    "vertical": "pharma",
+    "why": "בדף המוצר שנבדק אין מחיר ואין הוספה לסל; יש 'איתור סלון'."
+  },
+  {
+    "platform": "custom",
+    "key": "pampers",
+    "name": "פמפרס ישראל",
+    "site": "https://www.pampers.co.il",
+    "vertical": "pharma",
+    "why": "אתר תוכן להורים; אין מחירים ואין סל."
+  },
+  {
+    "platform": "wordpress",
+    "key": "similac",
+    "name": "סימילאק ישראל",
+    "site": "https://www.similac.co.il",
+    "vertical": "pharma",
+    "why": "אתר מידע על תמ\"ל; אין מכירה. (תמ\"ל - קטגוריה שדורשת חוות דעת.)"
+  },
+  {
+    "platform": "wordpress",
+    "key": "herbalife",
+    "name": "הרבלייף ישראל",
+    "site": "https://www.herbalife.co.il",
+    "vertical": "pharma",
+    "why": "שיווק דרך מפיצים; אין מחירים ואין סל."
+  },
+  {
+    "platform": "wordpress",
+    "key": "annalotan",
+    "name": "אנה לוטן",
+    "site": "https://www.cosmetics.co.il",
+    "vertical": "pharma",
+    "why": "אתר יצרן (קוסמטיקה מקצועית); אין מחירים ואין סל בדף הבית."
+  },
+  {
+    "platform": "custom",
+    "key": "eingedicosmetics",
+    "name": "עין גדי קוסמטיקס",
+    "site": "https://www.perfume.co.il",
+    "vertical": "pharma",
+    "why": "אתר חברה; אין מוצרים למכירה."
+  },
+  {
+    "platform": "custom",
+    "key": "lindo",
+    "name": "לינדו (יבואן בשמים)",
+    "site": "https://www.bsamim.co.il",
+    "vertical": "pharma",
+    "why": "אתר יבואן/מפיץ; אין מחירים ואין סל."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "sanobrand",
+    "name": "סנו (אתר המותג)",
+    "site": "https://www.sano.co.il",
+    "vertical": "pharma",
+    "why": "קטלוג מותג: רק ל-51% מהמוצרים מחיר, 62% 'במלאי'; החנות האמיתית היא shop.sano.co.il (ברשימת 'צריך סורק ייעודי')."
+  },
+  {
+    "platform": "custom",
+    "key": "wellail",
+    "name": "Wella ישראל",
+    "site": "https://www.wella.co.il",
+    "vertical": "pharma",
+    "why": "מפנה לאתר הבינלאומי wella.com (ארה\"ב); אין מכירה לישראל."
+  },
+  {
+    "platform": "custom",
+    "key": "philipsil",
+    "name": "Philips / Avent ישראל",
+    "site": "https://www.philips.co.il",
+    "vertical": "pharma",
+    "why": "אתר יצרן; אין מחירים בדף הבית (כבר ב-display-only של האלקטרוניקה)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "noacosmetics",
+    "name": "נועה קוסמטיקס",
+    "site": "https://www.noa-cosmetics.co.il",
+    "vertical": "pharma",
+    "why": "3 'מוצרים' שהם קורסים; לא חנות מוצרים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "careandshine",
+    "name": "Care and Shine",
+    "site": "https://careandshine.com",
+    "vertical": "pharma",
+    "why": "101 מוצרים, 0% במלאי, קטלוג ברוסית שרובו בגדים ('Скоро появится'); לא חנות פעילה."
+  },
+  {
+    "platform": "none",
+    "key": "thebodyshop",
+    "name": "The Body Shop ישראל",
+    "site": "https://www.thebodyshop.co.il",
+    "vertical": "pharma",
+    "why": "לא נמצא אתר ישראלי פעיל (thebodyshop.co.il / the-body-shop.co.il לא עונים); thebodyshop.com הוא האתר הבינלאומי ואינו מוכר בשקלים."
+  },
+  {
+    "platform": "none",
+    "key": "sephora",
+    "name": "Sephora",
+    "site": "https://www.sephora.com",
+    "vertical": "pharma",
+    "why": "אין אתר ישראלי (sephora.co.il לא קיים); האתר הבינלאומי אינו חנות ישראלית."
+  },
+  {
+    "platform": "ucp",
+    "key": "sabonglobal",
+    "name": "Sabon (האתר הבינלאומי)",
+    "site": "https://www.sabon.com",
+    "vertical": "pharma",
+    "why": "אתר ארה\"ב במחירי דולר; החנות הישראלית היא sabon.co.il (ברשימת 'צריך סורק ייעודי')."
+  },
+  {
+    "platform": "ucp",
+    "key": "ahavaglobal",
+    "name": "AHAVA (האתר הבינלאומי)",
+    "site": "https://www.ahava.com",
+    "vertical": "pharma",
+    "why": "אתר צפון אמריקה במחירי דולר; החנות הישראלית היא ahava.co.il (ברשימה)."
+  }
+]

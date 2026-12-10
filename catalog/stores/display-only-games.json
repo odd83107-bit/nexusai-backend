@@ -1,0 +1,262 @@
+[
+  {
+    "platform": "unknown",
+    "key": "redpirate",
+    "name": "הפיראט האדום",
+    "base_url": "https://redpirate.co.il",
+    "site": "https://redpirate.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "עמוד נחיתה ריק (Wix) - רשת/זיכיון חנויות צעצועים וקופסא בסניפים (כפר סבא, חולון, מודיעין עילית); אין חנות באתר"
+  },
+  {
+    "platform": "unknown",
+    "key": "hapirat",
+    "name": "האתר הפיראט (דומיין תפוס)",
+    "base_url": "https://hapirat.co.il",
+    "site": "https://hapirat.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "דומיין חונה (Diplomain), אין חנות"
+  },
+  {
+    "platform": "unknown",
+    "key": "gamingstore",
+    "name": "Gaming Store",
+    "base_url": "https://gamingstore.co.il",
+    "site": "https://gamingstore.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "דף הבית כולל \"אין אפשרות לרכוש\" - לא נבדק לעומק; לא מחברים עד בדיקה ידנית"
+  },
+  {
+    "platform": "unknown",
+    "key": "animangaisrael",
+    "name": "Animanga",
+    "base_url": "https://animanga-israel.com",
+    "site": "https://animanga-israel.com",
+    "vertical": "games",
+    "products": null,
+    "why": "אתר Wix ללא סל קניות בדף הבית; לא הוכח שאפשר לרכוש"
+  },
+  {
+    "platform": "unknown",
+    "key": "rotemz",
+    "name": "Rotemz",
+    "base_url": "https://rotemz.co.il",
+    "site": "https://rotemz.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "אתר Wix ללא סל קניות; לא הוכח שאפשר לרכוש"
+  },
+  {
+    "platform": "unknown",
+    "key": "torgaming",
+    "name": "TorGaming",
+    "base_url": "https://torgaming.co.il",
+    "site": "https://torgaming.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "אתר תדמית של יבואן (Wix), אין חנות"
+  },
+  {
+    "platform": "unknown",
+    "key": "popiece",
+    "name": "Popiece",
+    "base_url": "https://popiece.co.il",
+    "site": "https://popiece.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "מכונות מיסטרי ושידורי לייב - לא קטלוג מוצרים רגיל"
+  },
+  {
+    "platform": "unknown",
+    "key": "steimatzky",
+    "name": "סטימצקי",
+    "base_url": "https://steimatzky.co.il",
+    "site": "https://steimatzky.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "רשת ספרים; משחקים ופאזלים רק חלק קטן, פלטפורמת Magento - נדרש קראולר ייעודי, לא נבדק"
+  },
+  {
+    "platform": "unknown",
+    "key": "ksp",
+    "name": "KSP",
+    "base_url": "https://ksp.co.il",
+    "site": "https://ksp.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "403 - חסום לבוט; נרשם והחנות נשארת בשקט"
+  },
+  {
+    "platform": "unknown",
+    "key": "1pc",
+    "name": "1PC",
+    "base_url": "https://1pc.co.il",
+    "site": "https://1pc.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "עמוד הגנה מ-DDoS (403); נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "lego",
+    "name": "LEGO.com",
+    "base_url": "https://lego.com",
+    "site": "https://lego.com",
+    "vertical": "games",
+    "products": null,
+    "why": "Cloudflare \"Just a moment\" (403); נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "cardshop",
+    "name": "Cardshop",
+    "base_url": "https://cardshop.co.il",
+    "site": "https://cardshop.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "Cloudflare 403; נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "toyworld",
+    "name": "Toy World",
+    "base_url": "https://toyworld.co.il",
+    "site": "https://toyworld.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "Cloudflare 403; נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "dungeons",
+    "name": "Dungeons",
+    "base_url": "https://dungeons.co.il",
+    "site": "https://dungeons.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "שער בוט; נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "roleplay",
+    "name": "Roleplay",
+    "base_url": "https://roleplay.co.il",
+    "site": "https://roleplay.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "שער בוט; נרשם ולא נעקף"
+  },
+  {
+    "platform": "unknown",
+    "key": "eclipsictcg",
+    "name": "Eclipsic TCG",
+    "base_url": "https://eclipsic-tcg.co.il",
+    "site": "https://eclipsic-tcg.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "שגיאת SSL (525) בצד האתר; לא נבדק"
+  },
+  {
+    "platform": "unknown",
+    "key": "diamondcclub",
+    "name": "Diamond Club",
+    "base_url": "https://diamondcclub.co.il",
+    "site": "https://diamondcclub.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "זמן חיבור פג; לא נבדק"
+  },
+  {
+    "platform": "unknown",
+    "key": "thebrick",
+    "name": "TheBrick",
+    "base_url": "https://thebrick.co.il",
+    "site": "https://thebrick.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "כשל לחיצת יד SSL מהמחשב הזה; לנסות מהשרת בתל אביב"
+  },
+  {
+    "platform": "unknown",
+    "key": "boardgames",
+    "name": "קהילת משחקי הלוח",
+    "base_url": "https://boardgames.co.il",
+    "site": "https://boardgames.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "קהילה/פורום, לא חנות"
+  },
+  {
+    "platform": "unknown",
+    "key": "gamesbox",
+    "name": "Gamesbox",
+    "base_url": "https://gamesbox.co.il",
+    "site": "https://gamesbox.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "דומיין חונה"
+  },
+  {
+    "platform": "unknown",
+    "key": "puzzles",
+    "name": "Puzzles",
+    "base_url": "https://puzzles.co.il",
+    "site": "https://puzzles.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "דומיין חונה"
+  },
+  {
+    "platform": "unknown",
+    "key": "gamers",
+    "name": "Gamers",
+    "base_url": "https://gamers.co.il",
+    "site": "https://gamers.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "דומיין למכירה"
+  },
+  {
+    "platform": "unknown",
+    "key": "tabletop",
+    "name": "Tabletop",
+    "base_url": "https://tabletop.co.il",
+    "site": "https://tabletop.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "כלי שולחן ומטבח, לא משחקים"
+  },
+  {
+    "platform": "unknown",
+    "key": "kidikids",
+    "name": "קידי קידס",
+    "base_url": "https://kidikids.co.il",
+    "site": "https://kidikids.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "ריהוט חדרי ילדים, לא צעצועים"
+  },
+  {
+    "platform": "unknown",
+    "key": "ridm",
+    "name": "RIDM",
+    "base_url": "https://ridm.co.il",
+    "site": "https://ridm.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "חומרי מודלים אדריכליים; לא נבדק"
+  },
+  {
+    "platform": "unknown",
+    "key": "hobby3",
+    "name": "הובי",
+    "base_url": "https://hobby-3.co.il",
+    "site": "https://hobby-3.co.il",
+    "vertical": "games",
+    "products": null,
+    "why": "חנות יצירה; לא נבדק"
+  }
+]

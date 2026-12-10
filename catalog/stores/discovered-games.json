@@ -1,0 +1,960 @@
+[
+  {
+    "platform": "ucp",
+    "key": "toysrus",
+    "name": "טויס אר אס ישראל",
+    "base_url": "https://toysrus.co.il",
+    "site": "https://toysrus.co.il",
+    "vertical": "games",
+    "products": 30735,
+    "priced_share": null,
+    "what_it_sells": "רשת צעצועים: לגו, בובות, משחקי קופסא, משחקי וידאו וקונסולות",
+    "categories": [
+      "toys",
+      "board_games",
+      "video_games"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://toysrus.co.il/products/%D7%A7%D7%99%D7%99-%D7%A4%D7%95%D7%A4-%D7%A6%D7%99%D7%99%D7%93%D7%99-%D7%94%D7%A9%D7%93%D7%99%D7%9D-%D7%91%D7%95%D7%91%D7%AA-%D7%90%D7%95%D7%A4%D7%A0%D7%94-%D7%93%D7%9C%D7%95%D7%A7%D7%A1-%D7%A8%D7%95%D7%9E%D7%99-3"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify, מספר מגיע ממפות האתר (30,735 מוצרים). הרשת הגדולה בתחום. לבדוק ביחס לגודל הקטלוג אם לסנן אביזרי תינוקות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "amigo",
+    "name": "אמיגו",
+    "base_url": "https://amigo.co.il",
+    "site": "https://amigo.co.il",
+    "vertical": "games",
+    "products": 8791,
+    "priced_share": null,
+    "what_it_sells": "צעצועים, תחפושות, בריכות, משחקים ומוצרי תינוקות",
+    "categories": [
+      "toys",
+      "board_games"
+    ],
+    "sample_titles": [
+      "עודפים - מפרץ ההרפתקאות - משאית ענקית כולל דמות ריידר וטרקטורון",
+      "עודפים - סט משחק אסם וחווה לפעוטות",
+      "עודפים - לגו 60430 סיטי חללית בין-כוכבית"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.amigo.co.il/product/%d7%a2%d7%95%d7%93%d7%a4%d7%99%d7%9d-%d7%9e%d7%a4%d7%a8%d7%a5-%d7%94%d7%94%d7%a8%d7%a4%d7%aa%d7%a7%d7%90%d7%95%d7%aa-%d7%9e%d7%a9%d7%90%d7%99%d7%aa-%d7%a2%d7%a0%d7%a7%d7%99%d7%aa-%d7%9b%d7%95/"
+    },
+    "live_in_catalogue": false,
+    "notes": "חנות צעצועים גדולה; חלק מהקטלוג תחפושות ובריכות עונתיות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "popstop",
+    "name": "PopStop",
+    "base_url": "https://popstop.co.il",
+    "site": "https://popstop.co.il",
+    "vertical": "games",
+    "products": 6112,
+    "priced_share": null,
+    "what_it_sells": "בובות Funko Pop ואספנות",
+    "categories": [
+      "collectibles"
+    ],
+    "sample_titles": [
+      "Black Clover - Asta with Devil Arm Pop! Vinyl Figure",
+      "Black Clover - Nacht Pop! Vinyl Figure",
+      "Masters of the Universe - Keldor Pop! Vinyl Figure"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://popstop.co.il/product/black-clover-asta-with-devil-arm-pop-vinyl-figure/"
+    },
+    "live_in_catalogue": false,
+    "notes": "כמעט כל הקטלוג Funko POP (6,112 בקטגוריה). אספנות בלבד."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tevatnoah",
+    "name": "תיבת נח",
+    "base_url": "https://tevatnoah.com",
+    "site": "https://tevatnoah.com",
+    "vertical": "games",
+    "products": 4406,
+    "priced_share": null,
+    "what_it_sells": "צעצועי עץ, מונטסורי, פאזלים ומשחקי חשיבה",
+    "categories": [
+      "toys",
+      "board_games",
+      "puzzles"
+    ],
+    "sample_titles": [
+      "בובת עצלן רכה 38 ס\"מ",
+      "בובת כלב לברדור רכה 39 ס\"מ",
+      "בובת חד קרן רכה 40 ס\"מ"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://tevatnoah.com/items/besitos-soft-sloth-38/"
+    },
+    "live_in_catalogue": false,
+    "notes": "חנות בוטיק בראשון לציון; 278 פאזלים ומשחקי חשיבה."
+  },
+  {
+    "platform": "ucp",
+    "key": "brickland",
+    "name": "Brickland",
+    "base_url": "https://brickland.co.il",
+    "site": "https://brickland.co.il",
+    "vertical": "games",
+    "products": 3519,
+    "priced_share": null,
+    "what_it_sells": "לגו ומשחקי הרכבה",
+    "categories": [
+      "toys",
+      "lego"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.brickland.co.il/products/flower-bouquet-10280"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify; חנות לגו גדולה."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "hobbytech",
+    "name": "הוביטק",
+    "base_url": "https://hobbytech.co.il",
+    "site": "https://hobbytech.co.il",
+    "vertical": "games",
+    "products": 3503,
+    "priced_share": null,
+    "what_it_sells": "דגמים להרכבה, צבעים וכלים לבוני דגמים",
+    "categories": [
+      "hobby"
+    ],
+    "sample_titles": [
+      "Mecha Color Grey Green",
+      "Diorama Arid Yellow 2-5 mm",
+      "Diorama Arid Yellow 0.5-2 mm"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://hobbytech.co.il/product/mecha-color-grey-green/"
+    },
+    "live_in_catalogue": false,
+    "notes": "חנות לבוני דגמים; גם צבעים וכלים (לא רק דגמים)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kindertoys",
+    "name": "קינדר טויס",
+    "base_url": "https://kindertoys.co.il",
+    "site": "https://kindertoys.co.il",
+    "vertical": "games",
+    "products": 2860,
+    "priced_share": null,
+    "what_it_sells": "צעצועים ומשחקים לילדים",
+    "categories": [
+      "toys",
+      "board_games"
+    ],
+    "sample_titles": [
+      "הזמנגמר – משחק קלפים מהיר",
+      "תדר",
+      "איש תלוי – משחק הניחושים"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://kindertoys.co.il/product/%d7%94%d7%96%d7%9e%d7%a0%d7%92%d7%9e%d7%a8-%d7%9e%d7%a9%d7%97%d7%a7-%d7%a7%d7%9c%d7%a4%d7%99%d7%9d-%d7%9e%d7%94%d7%99%d7%a8/"
+    },
+    "live_in_catalogue": false,
+    "notes": "בני ברק; כולל גם ריהוט גן ובובות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mediland",
+    "name": "מדילנד",
+    "base_url": "https://mediland.co.il",
+    "site": "https://mediland.co.il",
+    "vertical": "games",
+    "products": 2549,
+    "priced_share": null,
+    "what_it_sells": "צעצועים ומשחקים לילדים",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "דמפלינג",
+      "קופסת הפתעה היג'ו - בובות סקווישי הארי פוטר",
+      "קופסת הפתעה היג'ו - בובות סקווישי קריספי"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://mediland.co.il/product/%d7%93%d7%9e%d7%a4%d7%9c%d7%99%d7%a0%d7%92/"
+    },
+    "live_in_catalogue": false,
+    "notes": "תל אביב."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lahitoys",
+    "name": "להיט צעצועים",
+    "base_url": "https://lahitoys.co.il",
+    "site": "https://lahitoys.co.il",
+    "vertical": "games",
+    "products": 2166,
+    "priced_share": null,
+    "what_it_sells": "צעצועים, פאזלים, מתנות",
+    "categories": [
+      "toys",
+      "puzzles"
+    ],
+    "sample_titles": [
+      "ארבעת המינים המהודרים סיטונאות לחג סוכות – בלחיצת כפתור!",
+      "ארבעת המינים המהודרים לחג סוכות – הסט המושלם, בלחיצת כפתור!",
+      "שולחן טניס חוץ JOOLA J500A: עובי 6 מ\"מ של איכות וביצועים"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://lahitoys.co.il/product/%d7%90%d7%a8%d7%91%d7%a2%d7%aa-%d7%94%d7%9e%d7%99%d7%a0%d7%99%d7%9d-%d7%94%d7%9e%d7%94%d7%95%d7%93%d7%a8%d7%99%d7%9d-%d7%a1%d7%99%d7%98%d7%95%d7%a0%d7%90%d7%95%d7%aa-%d7%9c%d7%97%d7%92-%d7%a1%d7%95/"
+    },
+    "live_in_catalogue": false,
+    "notes": "חלק מהקטלוג מתנות וחגים (למשל ארבעת המינים) שאינם משחקים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "puzzleland",
+    "name": "פאזלנד",
+    "base_url": "https://puzzleland.co.il",
+    "site": "https://puzzleland.co.il",
+    "vertical": "games",
+    "products": 2109,
+    "priced_share": null,
+    "what_it_sells": "פאזלים, מודלים, משחקי הרכבה ומשחקי חשיבה",
+    "categories": [
+      "puzzles",
+      "hobby",
+      "board_games"
+    ],
+    "sample_titles": [
+      "ערכת GRAVITRAX - פעולה, סט ספיידרמן",
+      "ערכת GRAVITRAX - סט בניה גו'ניור XXL - מפרץ ההרפתקאות",
+      "ערכת GRAVITRAX - סט ג'וניור מפרץ ההרפתקאות"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://puzzleland.co.il/product/%d7%a2%d7%a8%d7%9b%d7%aa-gravitrax-%d7%a4%d7%a2%d7%95%d7%9c%d7%94-%d7%a1%d7%98-%d7%a1%d7%a4%d7%99%d7%99%d7%93%d7%a8%d7%9e%d7%9f/"
+    },
+    "live_in_catalogue": false,
+    "notes": "רשת פאזלים ומודלים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "misterhelium",
+    "name": "מיסטר הליום",
+    "base_url": "https://mister-helium.co.il",
+    "site": "https://mister-helium.co.il",
+    "vertical": "games",
+    "products": 2061,
+    "priced_share": null,
+    "what_it_sells": "קלפי TCG, בובות פופ ואספנות",
+    "categories": [
+      "trading_cards",
+      "collectibles"
+    ],
+    "sample_titles": [
+      "פוקימון סיני | Gem Pack Vol.7 Booster Box",
+      "Funko Pop RORONOA ZORO 327 - One Piece",
+      "Funko Pop LOTSO 1748 (Flocked) Special Edition - Toy Story"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://mister-helium.co.il/shop/%d7%a4%d7%95%d7%a7%d7%99%d7%9e%d7%95%d7%9f-%d7%97%d7%93%d7%a9/%d7%a4%d7%95%d7%a7%d7%99%d7%9e%d7%95%d7%9f-%d7%a4%d7%95%d7%a7%d7%99%d7%9e%d7%95%d7%9f-%d7%97%d7%93%d7%a9/pokemon-chinese-booster-boxes/%d7%a4%d7%95%d7%a7%d7%99%d7%9e%d7%95%d7%9f-%d7%a1%d7%99%d7%a0%d7%99-gem-pack-vol-7-booster-box-2/"
+    },
+    "live_in_catalogue": false,
+    "notes": "אשקלון; 539 קלפי אספנות, 859 בובות פופ."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "alltech",
+    "name": "אולטק",
+    "base_url": "https://alltech.co.il",
+    "site": "https://alltech.co.il",
+    "vertical": "games",
+    "products": 2056,
+    "priced_share": null,
+    "what_it_sells": "מדע, רובוטיקה, יצירה ומשחקי חשיבה",
+    "categories": [
+      "toys",
+      "hobby"
+    ],
+    "sample_titles": [
+      "משחק חשיבה לילדים ולמבוגרים – אתגר התרת החוטים Brainstring Original מבית Recent Toys",
+      "משחק חשיבה לילדים ולמבוגרים – אתגר המספרים איקוסוקו Icosoku מבית Recent Toys!",
+      "משחק חשיבה לילדים ולמבוגרים – אתגר החוטים הסבוכים Brainstring R מבית Recent Toys"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.alltech.co.il/product/recent-toys-brainstring-original/"
+    },
+    "live_in_catalogue": false,
+    "notes": "רק חלק מהקטלוג משחקים (משחקי הרכבה 183, חשיבה 114)."
+  },
+  {
+    "platform": "ucp",
+    "key": "animemarket",
+    "name": "Anime Market",
+    "base_url": "https://animemarket.co.il",
+    "site": "https://animemarket.co.il",
+    "vertical": "games",
+    "products": 1666,
+    "priced_share": null,
+    "what_it_sells": "אנימה, פופים, קלפים",
+    "categories": [
+      "collectibles",
+      "trading_cards"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://anime-market.co.il/products/gift-card"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify; גם anime-market.co.il (אותה חנות)."
+  },
+  {
+    "platform": "ucp",
+    "key": "toishop",
+    "name": "toi.shop",
+    "base_url": "https://toishop.co.il",
+    "site": "https://toishop.co.il",
+    "vertical": "games",
+    "products": 1230,
+    "priced_share": null,
+    "what_it_sells": "משחקי קופסא ומשחקי עץ",
+    "categories": [
+      "board_games",
+      "toys"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.toishop.co.il/products/%D7%92%D7%99%D7%A4%D7%98%D7%A7%D7%90%D7%A8%D7%93-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify."
+  },
+  {
+    "platform": "ucp",
+    "key": "legoisrael",
+    "name": "LEGO Store Israel",
+    "base_url": "https://lego.certifiedstore.co.il",
+    "site": "https://lego.certifiedstore.co.il",
+    "vertical": "games",
+    "products": 1142,
+    "priced_share": null,
+    "what_it_sells": "לגו - האתר הרשמי של לגו ישראל",
+    "categories": [
+      "toys",
+      "lego"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://lego.certifiedstore.co.il/products/ideas-21375"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify; האתר הרשמי של היבואן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mindx",
+    "name": "מיינדקס",
+    "base_url": "https://mindx.co.il",
+    "site": "https://mindx.co.il",
+    "vertical": "games",
+    "products": 1125,
+    "priced_share": null,
+    "what_it_sells": "משחקי חשיבה, חברה, פאזלים וקלפים",
+    "categories": [
+      "board_games",
+      "puzzles"
+    ],
+    "sample_titles": [
+      "Mystery House (מהדורה באיטלקית)",
+      "Schüttel's (כולל חוקים באנגלית)",
+      "Fiesta Mexicana (כולל חוקים באנגלית)"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://mindx.co.il/online-store/outlet-mystery-house-italian/"
+    },
+    "live_in_catalogue": false,
+    "notes": "בוטיק משחקי קופסא מאז 2015; חלק מהמשחקים באיטלקית/אנגלית - מהדורה היא חלק מזהות המוצר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yonigames",
+    "name": "YoniGames",
+    "base_url": "https://yonigames.com",
+    "site": "https://yonigames.com",
+    "vertical": "games",
+    "products": 1040,
+    "priced_share": null,
+    "what_it_sells": "משחקי PS5, PS4, Switch ו-Xbox במחירי יבוא",
+    "categories": [
+      "video_games"
+    ],
+    "sample_titles": [
+      "Hot Wheels Unleashed 2: Turbocharged PS5",
+      "lego harry potter collection switch 2",
+      "invincible vs collectors edition ps5"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://yonigames.com/product/hot-wheels-unleashed-2-turbocharged-ps5/"
+    },
+    "live_in_catalogue": false,
+    "notes": "משחקי וידאו חדשים; PS5 480, PS4 209, Switch 2 63. לבדוק מקור היבוא (מקבילי) ואחריות."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "playmobil",
+    "name": "פליימוביל ישראל",
+    "base_url": "https://playmobil.co.il",
+    "site": "https://playmobil.co.il",
+    "vertical": "games",
+    "products": 736,
+    "priced_share": null,
+    "what_it_sells": "פליימוביל",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "פליימוביל פיראטים - מפרץ הפיראטים 71792",
+      "פליימוביל החיים שלי - האכלת כלבי ים 71448",
+      "פליימוביל קלנדר - סט פיראטים 71636"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.playmobil.co.il/product/%d7%a4%d7%9c%d7%99%d7%99%d7%9e%d7%95%d7%91%d7%99%d7%9c-%d7%a4%d7%99%d7%a8%d7%90%d7%98%d7%99%d7%9d-%d7%9e%d7%a4%d7%a8%d7%a5-%d7%94%d7%a4%d7%99%d7%a8%d7%90%d7%98%d7%99%d7%9d-71792"
+    },
+    "live_in_catalogue": false,
+    "notes": "חנות מותג."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "toyworld",
+    "name": "עולם הצעצוע",
+    "base_url": "https://toy-world.co.il",
+    "site": "https://toy-world.co.il",
+    "vertical": "games",
+    "products": 637,
+    "priced_share": null,
+    "what_it_sells": "צעצועים, ברבי, משחקי הרכבה",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "סקווישי רינג (טבעת) ריחני בעל מרקם חלק ונעים למגע - RINGPOP",
+      "סקווישי מיני לחמים בהפתעה בעלי מרקם חלק ונעים למגע - MINI BREAD MYSTERY BOX",
+      "סקווישי הפתעה מאכלי פאסט פוד בעלי מרקם חלק ונעים למגע - MYSTERY BOX"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://toy-world.co.il/product/%d7%a1%d7%a7%d7%95%d7%95%d7%99%d7%a9%d7%99-%d7%a8%d7%99%d7%a0%d7%92-%d7%98%d7%91%d7%a2%d7%aa-%d7%a8%d7%99%d7%97%d7%a0%d7%99-%d7%91%d7%a2%d7%9c-%d7%9e%d7%a8%d7%a7%d7%9d-%d7%97%d7%9c%d7%a7-%d7%95/"
+    },
+    "live_in_catalogue": false,
+    "notes": "."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "avora",
+    "name": "Avora",
+    "base_url": "https://avora.co.il",
+    "site": "https://avora.co.il",
+    "vertical": "games",
+    "products": 586,
+    "priced_share": null,
+    "what_it_sells": "משחקי קופסא, משחקים טיפוליים (CBT)",
+    "categories": [
+      "board_games"
+    ],
+    "sample_titles": [
+      "מה לעשות כשדואגים יותר מדי",
+      "Exit: הרפתקה בקטאן",
+      "קטאן: יורדי הים - הרחבה ל 5-6 שחקנים"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://avora.co.il/product/14733/"
+    },
+    "live_in_catalogue": false,
+    "notes": "90 משחקי קופסא; חלק מהקטלוג ספרים ומוצרי טיפול."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mobiledreams",
+    "name": "מובייל",
+    "base_url": "https://mobiledreams.co.il",
+    "site": "https://mobiledreams.co.il",
+    "vertical": "games",
+    "products": 511,
+    "priced_share": null,
+    "what_it_sells": "משחקים וצעצועים לילדים, לגו, משחקי קופסא",
+    "categories": [
+      "toys",
+      "board_games"
+    ],
+    "sample_titles": [
+      "לייזר טאג",
+      "קרב סביבונים",
+      "כרטיספר"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://mobiledreams.co.il/product/%d7%9c%d7%99%d7%99%d7%96%d7%a8-%d7%98%d7%90%d7%92/"
+    },
+    "live_in_catalogue": false,
+    "notes": "לבדוק שהחנות פעילה (עדכון ישן לפי תוצאות החיפוש)."
+  },
+  {
+    "platform": "ucp",
+    "key": "modino",
+    "name": "מודינו",
+    "base_url": "https://modino.co.il",
+    "site": "https://modino.co.il",
+    "vertical": "games",
+    "products": 497,
+    "priced_share": null,
+    "what_it_sells": "צעצועים ומשחקים",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://modino.co.il/products/modino-rail-magnetic-electric-train"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify."
+  },
+  {
+    "platform": "ucp",
+    "key": "popimon",
+    "name": "Popimon",
+    "base_url": "https://popimon.co.il",
+    "site": "https://popimon.co.il",
+    "vertical": "games",
+    "products": 451,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון, פופים",
+    "categories": [
+      "trading_cards",
+      "collectibles"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": null,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": null
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify; כפר סבא."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "jedcards",
+    "name": "JEDCARDS",
+    "base_url": "https://jedcards.com",
+    "site": "https://jedcards.com",
+    "vertical": "games",
+    "products": 372,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון, וואן פיס, מג'יק ואביזרים",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [
+      "Radiance - Booster Display",
+      "Gift of the Rift Bundle",
+      "Premium Card Collection -Live Action Edition vol.2 Baroque Works-"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.jedcards.com/product/riftbound-radiance-booster-display/"
+    },
+    "live_in_catalogue": false,
+    "notes": "."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "supertoy",
+    "name": "סופר טוי",
+    "base_url": "https://supertoy.co.il",
+    "site": "https://supertoy.co.il",
+    "vertical": "games",
+    "products": 361,
+    "priced_share": null,
+    "what_it_sells": "צעצועים (חיפה)",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "אופני ילדים Marin Bayview Trail 20",
+      "רכב שטח על שלט Machina Explorer Truck Pro",
+      "רכב שטח על שלט Machina Concept Off Road Pro"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.supertoy.co.il/product/%d7%90%d7%95%d7%a4%d7%a0%d7%99-%d7%99%d7%9c%d7%93%d7%99%d7%9d-marin-bayview-trail-20/"
+    },
+    "live_in_catalogue": false,
+    "notes": "חלק מהקטלוג אופניים."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gltcg",
+    "name": "GL TCG",
+    "base_url": "https://gltcg.co.il",
+    "site": "https://gltcg.co.il",
+    "vertical": "games",
+    "products": 289,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון מקוריים ומדורגים",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [
+      "מארז קלפי פוקימון | Fall 2025 Collector Chest",
+      "מארז קלפי פוקימון ETB | Prismatic Evolutions Pokemon Center Elite Trainer Box",
+      "מארז קלפי פוקימון | Team Up Build &#38; Battle Box"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": false,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://gltcg.co.il/product/fall-2025-collector-chest/"
+    },
+    "live_in_catalogue": false,
+    "notes": "בבדיקה עמוד המוצר לא הציג כפתור הוספה לסל - מוצרים אזלו; יש לאמת."
+  },
+  {
+    "platform": "ucp",
+    "key": "hapopionerit",
+    "name": "הפופיונרית",
+    "base_url": "https://hapopionerit.co.il",
+    "site": "https://hapopionerit.co.il",
+    "vertical": "games",
+    "products": 279,
+    "priced_share": null,
+    "what_it_sells": "Funko Pop וקלפי פוקימון",
+    "categories": [
+      "collectibles",
+      "trading_cards"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://hapopionerit.co.il/collections/new-funkos/products/funko-pop-aquaman-1301-aquaman-and-the-lost-kingdom-%D7%91%D7%95%D7%91%D7%AA-%D7%A4%D7%95%D7%A4-%D7%90%D7%A7%D7%95%D7%95%D7%90%D7%9E%D7%9F"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "toystore",
+    "name": "Toystore",
+    "base_url": "https://toystore.co.il",
+    "site": "https://toystore.co.il",
+    "vertical": "games",
+    "products": 172,
+    "priced_share": null,
+    "what_it_sells": "צעצועים, אופני איזון, בובות",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "אופני איזון Sport Pro",
+      "BIMBA MOTOR BIKE",
+      "מכונית ספורט שלט הגה 4 ערוצים SPORT CARS - סוללות"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://toystore.co.il/product/%d7%90%d7%95%d7%a4%d7%a0%d7%99-%d7%90%d7%99%d7%96%d7%95%d7%9f-sport-pro/"
+    },
+    "live_in_catalogue": false,
+    "notes": "."
+  },
+  {
+    "platform": "konimbo",
+    "key": "toyland",
+    "name": "טוילנד",
+    "base_url": "https://toyland.co.il",
+    "site": "https://toyland.co.il",
+    "vertical": "games",
+    "products": 131,
+    "priced_share": null,
+    "what_it_sells": "מוצרי תינוקות וילדים",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.toyland.co.il/?items=all"
+    },
+    "live_in_catalogue": false,
+    "notes": "Konimbo; המספר הוא דפי מפת האתר (רצפה)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pokebliss",
+    "name": "Pokebliss",
+    "base_url": "https://pokebliss.co.il",
+    "site": "https://pokebliss.co.il",
+    "vertical": "games",
+    "products": 108,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [
+      "Palkia Vstar Premium Collection",
+      "Pitch Black ETB Pokemon center",
+      "Prismatic Evolution"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.pokebliss.co.il/product/palkia-vstar-premium-collection/"
+    },
+    "live_in_catalogue": false,
+    "notes": "כולל הזמנות מוקדמות (pre-order) שיש לסמן."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "girudim",
+    "name": "גירודים",
+    "base_url": "https://girudim.co.il",
+    "site": "https://girudim.co.il",
+    "vertical": "games",
+    "products": 102,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון ווואן פיס",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [
+      "הזמנה מוקדמת: 30th Celebration Booster Box (JP)",
+      "הזמנה מוקדמת: Aura Seeker M7 Booster Box (JP)",
+      "Drayton 229/187 SAR – Terastal Festival (JP)"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://girudim.co.il/product/preorder-30th-celebration-booster-box/"
+    },
+    "live_in_catalogue": false,
+    "notes": "כולל הזמנות מוקדמות (pre-order)."
+  },
+  {
+    "platform": "ucp",
+    "key": "japan2il",
+    "name": "Japan2il",
+    "base_url": "https://japan2il.com",
+    "site": "https://japan2il.com",
+    "vertical": "games",
+    "products": 48,
+    "priced_share": null,
+    "what_it_sells": "מוצרי פוקימון יפניים",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.japan2il.com/products/%D7%A4%D7%A8%D7%95%D7%9E%D7%95-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%90%D7%95%D7%93%D7%94-shueisha-summer-comics-fair-2026"
+    },
+    "live_in_catalogue": false,
+    "notes": "Shopify; הזמנה מוקדמת, ההגעה עד שבועיים."
+  },
+  {
+    "platform": "konimbo",
+    "key": "myst",
+    "name": "Myst",
+    "base_url": "https://myst.co.il",
+    "site": "https://myst.co.il",
+    "vertical": "games",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "בובות Funko Pop, משחקי לוח למבוגרים, אספנות",
+    "categories": [
+      "collectibles",
+      "board_games"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.myst.co.il/?items=all"
+    },
+    "live_in_catalogue": false,
+    "notes": "Konimbo; לא נספר."
+  },
+  {
+    "platform": "konimbo",
+    "key": "pokezone",
+    "name": "פוקיזון",
+    "base_url": "https://pokezone.co.il",
+    "site": "https://pokezone.co.il",
+    "vertical": "games",
+    "products": null,
+    "priced_share": null,
+    "what_it_sells": "קלפי פוקימון, יבוא רשמי",
+    "categories": [
+      "trading_cards"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": null,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": null
+    },
+    "live_in_catalogue": false,
+    "notes": "Konimbo; לא נספר (דף הבית נבדק, דף מוצר לא)."
+  }
+]
