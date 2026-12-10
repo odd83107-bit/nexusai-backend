@@ -18,7 +18,7 @@ LOG=/var/log/nexus-deploy.log
 SRC=/opt/nexus/src
 MEMORY=${NEXUS_MEMORY:-700m}
 DRAIN_SECONDS=90
-MIN_FREE_MB=1200
+MIN_FREE_MB=700   # a code-only build adds ~100 MB of layers (Chromium and pip layers are reused, see the Dockerfile)
 
 mkdir -p "$STATE" "$CADDY_DIR" "$STATE/caddy-data"
 exec 9>/run/nexus-update.lock
@@ -159,8 +159,14 @@ LATEST=$(curl -fsS -m 20 -H 'Accept: application/vnd.github.sha' "https://api.gi
 
 if [ "$LATEST" = "$LIVE_SHA" ]; then log "environment file changed, restarting $LATEST"; else log "new commit $LATEST (running: ${LIVE_SHA:-nothing})"; fi
 if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then
+  # Free what is safe to free before giving up: build cache, images no container uses, stopped containers,
+  # package-manager cache and old journal.
   docker builder prune -af >/dev/null 2>&1
+  docker container prune -f >/dev/null 2>&1
+  docker image prune -af >/dev/null 2>&1
+  dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   if [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; then log "only $(free_mb) MB free on disk, not building"; exit 1; fi
+  log "freed disk before building: $(free_mb) MB free"
 fi
 
 rm -rf "$SRC" && mkdir -p "$SRC"
@@ -173,7 +179,8 @@ STARTED=$(date +%s)
 if docker image inspect "nexus-backend:$LATEST" >/dev/null 2>&1; then
   :
 elif ! docker build -q -t "nexus-backend:$LATEST" "$SRC" >> "$LOG" 2>&1; then
-  log "BUILD FAILED for $LATEST, still running ${LIVE_SHA:-nothing}"
+  log "BUILD FAILED for $LATEST, still running ${LIVE_SHA:-nothing}; $(free_mb) MB free"
+  docker builder prune -af >/dev/null 2>&1; docker image prune -f >/dev/null 2>&1   # what a half-built image left behind
   echo "$LATEST" > "$STATE/failed"; exit 1
 fi
 log "built in $(( $(date +%s) - STARTED ))s, $(free_mb) MB free"
