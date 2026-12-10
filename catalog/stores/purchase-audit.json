@@ -3711,5 +3711,101 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לדף ('מחיר מוצר', מחיר מבצע גלוי לכולם, לא מחיר מועדון), כפתור הוספה לסל.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "switchy",
+    "name": "סוויטשי",
+    "url": "https://www.switchy.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "sontronics",
+    "name": "סנטרוניקס",
+    "url": "https://www.sontronics.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "makorhachashmal",
+    "name": "מקור החשמל",
+    "url": "https://www.makorhachashmal.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "lpcomputers",
+    "name": "LP מחשבים",
+    "url": "https://lpcomputers.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "refaeli",
+    "name": "רפאלי",
+    "url": "https://refaeli.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "hashmalonline",
+    "name": "חשמל אונליין",
+    "url": "https://www.hashmalonline.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "welovecoffee",
+    "name": "ווי לאב קופי",
+    "url": "https://www.welovecoffee.co.il",
+    "source": "discovered-konimbo.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "lumines",
+    "name": "לומינס תאורה",
+    "url": "https://www.lumines.co.il",
+    "source": "discovered.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]

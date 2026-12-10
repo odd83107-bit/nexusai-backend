@@ -334,3 +334,13 @@ shilatbio
 # still held: baitbari ('from' wording on every product page, all supplements), nirtech ('not including VAT' text on every page), rikotek (4 rows only)
 # prohair: owner's decision 2026-12-10 - nail-product shops go in. 5/5 prices vs pages, VAT included, open to every shopper (my survey + the pharma session's re-check)
 prohair
+# batch 7 (2026-12-10): electronics stores marked usable that nobody had enabled. 5/5 prices vs product pages, buy button; full prices (a 'per month' line on some pages is the instalment display)
+switchy
+sontronics
+makorhachashmal
+lpcomputers
+refaeli
+hashmalonline
+welovecoffee
+lumines
+# electronics held after this pass: ocpc (API price below the page price), cheaphone, maorled, polack (page price not confirmed), neshermobile ('log in' text on every page), softride, ehh (monthly-payment text), mkelectronics (distributor catalogue, 'from' wording), cellcomshop, ercell ('from' wording on phones), photofreak (second-hand items), computergiants, pixcellstore (3-4 rows in the test), jsale (0 rows), jrubin (barber supplies, not electronics); car audio, bikes and scooters (autopower, wheele, syncopeaudio, orielcar) stay out as before
