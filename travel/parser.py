@@ -686,15 +686,27 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     # ---- words and places
     toks = [x for x in _clean_phrase(w).split(" ") if x]
     allw = [x for x in _clean_phrase(t).split(" ") if x]
-    f = any(_is_word(x, _FLIGHT_W) for x in allw)
-    s = any(_is_word(x, _STAY_W) for x in allw)
-    tw = any(_is_word(x, _TRAVEL_W) for x in allw)
+    # A travel word used as the PURPOSE of a thing ("סוללה ניידת לטיסה", "תיק למלון") is a product search. It is
+    # recognised by the "ל" prefix after a word that is not a request word or a ticket/booking noun.
+    purpose_ok_before = _FILLER | {"כרטיס", "כרטיסים", "כרטיסי", "מחיר", "מחירי", "הזמנה", "הזמנת", "חיפוש", "בדיקת", "ticket",
+                                   "tickets", "תמצא", "תבדוק", "חפש", "מצא", "טיפ", "טיפים", "דילים", "דיל", "מבצע", "מבצעים"}
+    purpose_nouns = {"טיסה", "טיסות", "מלון", "מלונות", "חופשה", "נופש", "טיול", "טיולים", "נסיעה", "צימר", "בקתה"}
+    eff = []
+    for i, x in enumerate(allw):
+        if (len(x) > 3 and x[0] == "ל" and x[1:] in purpose_nouns and i > 0
+                and allw[i - 1] not in purpose_ok_before and not re.fullmatch(r"\d+", allw[i - 1])):
+            continue                                   # skipped: not counted as a travel word
+        eff.append(x)
+    out["_purpose"] = len(eff) != len(allw)
+    f = any(_is_word(x, _FLIGHT_W) for x in eff)
+    s = any(_is_word(x, _STAY_W) for x in eff)
+    tw = any(_is_word(x, _TRAVEL_W) for x in eff)
     prod = any(_is_word(x, _PRODUCT_W) for x in allw)
     places = _find_places(toks, False)
     # weak words need a travel signal next to them (see the vocabulary note)
     strong = f or s or tw                              # strong words only: weak words never enable typo repair
     signal = f or s or tw or bool(places) or has_ctx
-    fw = any(_is_word(x, _FLIGHT_WEAK) for x in allw) or bool(
+    fw = any(_is_word(x, _FLIGHT_WEAK) for x in eff) or bool(
         re.search(r"round[ -]?trip|one[ -]?way|הלוך וחזור|הלוך חזור|כיוון אחד|הלוך בלבד", t))
     sw = any(_is_word(x, _STAY_WEAK) for x in allw) or out["rooms"] is not None
     b = signal and any(_is_word(x, _BOTH_W) for x in allw)
@@ -748,7 +760,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
              _TRAVEL_WEAK, _BOTH_W)
     out["_unknown"] = len([x for i, x in enumerate(toks) if i not in used and len(x) > 1 and not x.isdigit()
                            and not any(_is_word(x, v) for v in known)])
-    out["_strong"] = any(_is_word(x, v) for x in allw for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W)) or (
+    out["_strong"] = any(_is_word(x, v) for x in eff for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W)) or (
         has_ctx and any(x in ("שניהם", "both") for x in allw))
     out["_origin"], out["_dest"] = origin, dest
     out["_flags"] = (f, s, b, tw, prod)
@@ -908,6 +920,7 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     f, s, b, tw, prod = x.pop("_flags")
     only_place = x.pop("_bare")
     unknown, strong_word = x.pop("_unknown"), x.pop("_strong")
+    x.pop("_purpose", None)
 
     if prod:
         msg_intent = None
