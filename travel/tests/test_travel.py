@@ -237,6 +237,21 @@ def test_hebrew_calendar_and_israel_clock():
     assert "חול המועד פסח: 23.4.2027–27.4.2027 (תאריך משוער)" in b["understood"]
 
 
+def test_common_words_are_never_places():
+    from travel import parser as pr
+    from travel.commonwords import ENGLISH, WORDS
+    bad = []
+    for w in WORDS.split() + ENGLISH:
+        for pre in ("", "ל", "ב", "מ", "ה", "ו", "ש"):
+            for fuzzy in (False, True):
+                if pr._find_places([pre + w], fuzzy):
+                    bad.append((pre + w, fuzzy))
+    assert not bad, bad[:10]
+    # a typo of a place still works next to a strong travel word, and only then
+    assert answer("טיסה לבארצלונה ב-3 במרץ", None, TODAY)["slots"]["destination"]["name_he"] == "ברצלונה"
+    assert answer("בארצלונה", None, TODAY)["is_travel"] is False
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

@@ -245,6 +245,7 @@ def test_fattal_recorded():
         assert h["board"] == "AI" and h["board_he"] == "הכל כלול" and h["free_cancel_until"] == "2027-01-17"
         assert h["rooms_left"] == 5 and h["payment_he"] == "תשלום במלון" and h["room_name"]
         assert h["rooms_left_label"] == "נותרו 5 חדרים" and h["guests_label"] == "המחיר ל-2 מבוגרים"
+        assert h["guests_text"] == "2 מבוגרים"
         assert h["booking_url"].startswith("https://link.bazak.ai/fattal-") and h["source"] == "fattal"
         assert h["checked_label"] in ("נבדק עכשיו", "נבדק לפני דקה") and isinstance(h["fetched_at"], str)
         assert "המחיר הסופי" in h["price_note"] and a["providers"]      # phase-0 cards are still there

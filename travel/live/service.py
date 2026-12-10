@@ -154,6 +154,8 @@ class LiveService:
                     d[k] = int(round(d[k]))
             n = d.get("rooms_left")
             d["rooms_left_label"] = None if not n else ("נותר חדר אחד" if n == 1 else "נותרו %d חדרים" % n)
+            d["guests_text"] = guests_text(q.adults, q.children, q.infants).lstrip("-") + (
+                " ב-%d חדרים" % q.rooms if q.rooms > 1 else "")       # short, to wrap on its own line
             d["guests_label"] = "המחיר ל" + guests_text(q.adults, q.children, q.infants) + (
                 " ב-%d חדרים" % q.rooms if q.rooms > 1 else "")
             out.append(d)

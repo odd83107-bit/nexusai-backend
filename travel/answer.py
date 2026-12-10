@@ -54,6 +54,9 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         out["holiday_he"] = s.get("holiday_label") or HOLIDAY_HE.get(s["holiday"])
         out["holiday_range"] = s.get("holiday_range")
     out["heb_dates"] = [h for h in (s.get("heb") or []) if h["iso"] in (iso(s.get("depart")), iso(s.get("ret")))]
+    if s.get("window"):
+        out["window"] = s["window"]
+        out["window_start_used"] = bool(s.get("window_start_used"))
     if s.get("origin_note"):
         out["origin_note"] = s["origin_note"]
     return out

@@ -20,6 +20,7 @@ import difflib
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from .commonwords import ENGLISH as _COMMON_EN, WORDS as _COMMON_HE
 from .hebcal import (HEBREW_MONTH_HE, HOLIDAY_HE, chol_hamoed, gematria, holiday_dates, israel_today,
                      next_hebrew_date)
 from .places import CITIES, COUNTRIES, REGIONS, TOWNS
@@ -80,7 +81,8 @@ for _code, _en, _he, _cc, _hea, _ena in CITIES:
     CITY_BY_CODE[_code] = _e
     BY_REF[_e["ref"]] = _e
     for _a in [_he, _en] + list(_hea) + list(_ena):
-        _add(_a, _e)
+        if _a.lower() not in ("nice", "split"):          # English words: only the Hebrew names (ניס, ספליט) count
+            _add(_a, _e)
 for _cc, _en, _he, _gw, _hea, _ena in COUNTRIES:
     if _cc == "IL":
         continue
@@ -150,7 +152,8 @@ _STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חד�
 _BOTH_W = {"שניהם", "both", "חבילה", "package"}                      # all weak
 _TRAVEL_W = {"חופשה", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
 _TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
-_PRODUCT_W = {"מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
+_PRODUCT_W = {"נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
+              "מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
               "טלוויזיה", "טלויזיה", "מחשב", "אייפון", "סמסונג", "שואב", "מכונת", "ספה", "מיטה", "מזרן", "כיסא",
               "שולחן", "מדף", "אוזניות", "טלפון", "סלולרי", "מקלדת", "עכבר", "מסך", "לפטופ", "מזגן", "תנור",
               "מיקרוגל", "מכשיר", "שעון", "בגד", "בגדי", "חולצה", "חולצת", "מכנסיים", "שמלה", "מעיל", "מחצלת", "אוהל",
@@ -177,6 +180,7 @@ _FILLER = {"אני", "אנחנו", "רוצה", "רוצים", "צריך", "צרי
            "one", "way", "round", "roundtrip", "cheap", "cheapest", "flexible", "business", "economy", "class", "night",
            "nights", "day", "days", "week", "weeks", "adult", "adults", "kid", "kids", "child", "children", "infant",
            "people", "persons", "of", "us", "me", "next", "this", "budget", "under", "max", "per", "aged", "age", "ages"}
+_COMMON = set(_COMMON_HE.split()) | set(_COMMON_EN) | _FILLER | _NOT_PLACE
 _PREFIX = "בלמוהש"
 
 
@@ -301,7 +305,7 @@ _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])",
 # query carries a travel word or a date.
 PRODUCT_PROBE = None
 
-_EMPTY = ["holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -390,7 +394,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
                 d2 = holiday_dates(h2, d1[1] + _dt.timedelta(days=1)) or d2
             b1 = d2[0] - _dt.timedelta(days=1)
             if b1 > a1:
-                found.append((mm.start(), ("r", max(a1, today), b1)))
+                # a range between two holidays is a WINDOW to travel in, not a trip of that length
+                out["window"] = [max(a1, today).isoformat(), b1.isoformat()]
                 out["holiday"], out["holiday_range"] = h1, [a1.isoformat(), b1.isoformat()]
                 out["holiday_label"] = "בין %s ל%s" % (HOLIDAY_HE[h1], HOLIDAY_HE[h2])
                 approx = True
@@ -687,6 +692,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     prod = any(_is_word(x, _PRODUCT_W) for x in allw)
     places = _find_places(toks, False)
     # weak words need a travel signal next to them (see the vocabulary note)
+    strong = f or s or tw                              # strong words only: weak words never enable typo repair
     signal = f or s or tw or bool(places) or has_ctx
     fw = any(_is_word(x, _FLIGHT_WEAK) for x in allw) or bool(
         re.search(r"round[ -]?trip|one[ -]?way|הלוך וחזור|הלוך חזור|כיוון אחד|הלוך בלבד", t))
@@ -701,7 +707,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         s = any(_fuzzy_word(x, list(_STAY_W)) for x in allw)
         if f or s:                                # a typo of a strong word is a signal for the weak ones too
             b = any(_is_word(x, _BOTH_W) for x in allw)
-    if (f or s or b or tw or out["depart"] or out["nights"]) and not prod:
+            strong = True
+    if strong and not prod:
         places = _find_places(toks, True)
     # IATA codes typed in capitals ("TLV to PRG")
     used_i = {p["i"] for p in places}
@@ -771,7 +778,7 @@ def _find_places(toks: List[str], allow_fuzzy: bool) -> List[Dict[str, Any]]:
                     if not fuzzy_pass:
                         if cand in _PLACE:
                             got = (_PLACE[cand], pref)
-                    elif n == 1 and len(cand) >= 4 and not cand.isdigit() and not _is_word(first, _NOT_PLACE) and not any(
+                    elif n == 1 and len(cand) >= 4 and not cand.isdigit() and not _is_word(first, _COMMON) and not any(
                             _is_word(first, v) for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W, _BOTH_W, _PRODUCT_W, _FLIGHT_WEAK,
                                                          _STAY_WEAK, _TRAVEL_WEAK)):
                         k = _SKEL.get(_skeleton(cand))
@@ -817,6 +824,11 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
         elif k == "holiday":
             if v in HOLIDAY_HE:
                 out[k] = v
+        elif k == "window" and isinstance(v, list) and len(v) == 2:
+            try:
+                out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
+            except (TypeError, ValueError):
+                pass
         elif k == "holiday_label":
             if isinstance(v, str):
                 out[k] = v[:30]
@@ -971,6 +983,7 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
             pass
     if merged.get("depart"):
         merged.pop("hmonth", None)
+        merged.pop("window", None)
     explicit = {k: v for k, v in merged.items() if v is not None}
 
     intent = explicit.get("intent") or "unknown"
@@ -1029,6 +1042,9 @@ def _finish(e: Dict[str, Any], intent: str) -> Tuple[Dict[str, Any], List[str]]:
     s["one_way"] = bool(e.get("one_way"))
     s.setdefault("direct_only", None)
     dep, ret, nights = e.get("depart"), e.get("ret"), e.get("nights")
+    if e.get("window") and not dep and nights:         # inside a window: start at its beginning, for N nights
+        dep = _dt.date.fromisoformat(e["window"][0])
+        s["window_start_used"] = True
     if dep and ret and not nights:
         nights = (ret - dep).days
     if dep and nights and not ret and not s["one_way"]:
@@ -1054,6 +1070,10 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
         return "מאיזה שדה תעופה יוצאים?", "origin"
     if s.get("date_conflict"):
         return "תאריך החזרה צריך להיות אחרי היציאה. מתי חוזרים?", "return"
+    if e.get("window") and not s["depart"]:
+        w0, w1 = (_dt.date.fromisoformat(x) for x in e["window"])
+        return ("לכמה %s? התקופה היא %d.%d–%d.%d.%d; נתחיל מתחילתה (אפשר גם לכתוב תאריך מדויק בתוכה)."
+                % ("לילות" if intent == "stay" else "ימים", w0.day, w0.month, w1.day, w1.month, w1.year)), "nights"
     if not s["depart"]:
         if e.get("hmonth"):
             mh = HEBREW_MONTH_HE[e["hmonth"]]
