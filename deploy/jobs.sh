@@ -234,6 +234,13 @@ EOF
   else
     rm -f /opt/nexus/crawl.sh.new
   fi
+  # The owner's tool for putting a secret on the server by hand (see deploy/OWNER_SECRETS.md).
+  if image=$(live_image) && docker run --rm --network none "$image" cat /app/deploy/nexus-secret 2>/dev/null | tr -d '\r' > /usr/local/bin/nexus-secret.new \
+     && [ -s /usr/local/bin/nexus-secret.new ] && bash -n /usr/local/bin/nexus-secret.new; then
+    chmod 755 /usr/local/bin/nexus-secret.new && mv -f /usr/local/bin/nexus-secret.new /usr/local/bin/nexus-secret
+  else
+    rm -f /usr/local/bin/nexus-secret.new
+  fi
   # The updater looks for a new commit 75 seconds after its last run ended (was 3 minutes).
   mkdir -p /etc/systemd/system/nexus-update.timer.d
   printf "[Timer]
