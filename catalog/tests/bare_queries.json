@@ -222,19 +222,6 @@
    ]
   },
   {
-   "q": "פלטת גריל",
-   "entry": "w_פלטה",
-   "kind": "clarified",
-   "category": "clarified phrases",
-   "expect": [
-    "grill_electric"
-   ],
-   "also_ok": [],
-   "forbid_lead": [
-    "shabbat_plate"
-   ]
-  },
-  {
    "q": "מחשב",
    "entry": "w_מחשב",
    "kind": "ambiguous",
@@ -2099,20 +2086,21 @@
    ]
   },
   {
-   "q": "כירה",
-   "entry": "w_כירה",
+   "q": "כירים",
+   "entry": "w_כיריים",
    "kind": "ambiguous",
    "category": "ambiguous words",
    "expect": [
-    "portable_cooktop"
-   ],
-   "also_ok": [
     "cooktop"
    ],
-   "forbid_lead": []
+   "also_ok": [],
+   "forbid_lead": [
+    "portable_cooktop",
+    "range_hood"
+   ]
   },
   {
-   "q": "כירים",
+   "q": "כירה",
    "entry": "w_כירה",
    "kind": "ambiguous",
    "category": "ambiguous words",
@@ -4188,21 +4176,6 @@
   },
   {
    "q": "מפזר חום",
-   "entry": "type_fan_heater",
-   "kind": "type",
-   "category": "climate",
-   "expect": [
-    "fan_heater"
-   ],
-   "also_ok": [
-    "radiator",
-    "space_heater",
-    "convector"
-   ],
-   "forbid_lead": []
-  },
-  {
-   "q": "תנור אמבטיה",
    "entry": "type_fan_heater",
    "kind": "type",
    "category": "climate",
@@ -7615,8 +7588,8 @@
     "tv",
     "smartphone",
     "refrigerator",
-    "monitor",
-    "tablet"
+    "tablet",
+    "monitor"
    ]
   },
   {
@@ -7636,8 +7609,8 @@
     "tv",
     "smartphone",
     "refrigerator",
-    "monitor",
-    "tablet"
+    "tablet",
+    "monitor"
    ]
   },
   {
@@ -7658,9 +7631,9 @@
    "main_types": [
     "smartphone",
     "tv",
+    "robot_vacuum",
     "headphones",
-    "monitor",
-    "security_camera"
+    "camera"
    ]
   },
   {
@@ -7681,9 +7654,9 @@
    "main_types": [
     "smartphone",
     "tv",
+    "robot_vacuum",
     "headphones",
-    "monitor",
-    "security_camera"
+    "camera"
    ]
   },
   {
@@ -7746,8 +7719,8 @@
    "main_types": [
     "lens",
     "tv",
-    "camera",
     "headphones",
+    "camera",
     "console"
    ]
   },
@@ -7767,8 +7740,8 @@
    "main_types": [
     "lens",
     "tv",
-    "camera",
     "headphones",
+    "camera",
     "console"
    ]
   },
@@ -7784,7 +7757,7 @@
    "expect": [],
    "also_ok": [],
    "forbid_lead": [],
-   "accessory_brand": false,
+   "accessory_brand": true,
    "main_types": [
     "console",
     "gaming_headset",
@@ -7805,7 +7778,7 @@
    "expect": [],
    "also_ok": [],
    "forbid_lead": [],
-   "accessory_brand": false,
+   "accessory_brand": true,
    "main_types": [
     "console",
     "gaming_headset",
@@ -8126,10 +8099,10 @@
    "accessory_brand": false,
    "main_types": [
     "headphones",
-    "speaker",
     "robot_vacuum",
+    "speaker",
     "power_bank",
-    "security_camera"
+    "party_speaker"
    ]
   },
   {
@@ -8150,10 +8123,10 @@
    "accessory_brand": false,
    "main_types": [
     "headphones",
-    "speaker",
     "robot_vacuum",
+    "speaker",
     "power_bank",
-    "security_camera"
+    "party_speaker"
    ]
   },
   {
@@ -8168,7 +8141,7 @@
    "expect": [],
    "also_ok": [],
    "forbid_lead": [],
-   "accessory_brand": true,
+   "accessory_brand": false,
    "main_types": [
     "smartphone",
     "power_bank",
@@ -8189,7 +8162,7 @@
    "expect": [],
    "also_ok": [],
    "forbid_lead": [],
-   "accessory_brand": true,
+   "accessory_brand": false,
    "main_types": [
     "smartphone",
     "power_bank",
@@ -8600,8 +8573,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "range_cooker",
     "kettle",
+    "range_cooker",
     "toaster",
     "oven",
     "refrigerator"
@@ -8621,8 +8594,8 @@
    "forbid_lead": [],
    "accessory_brand": false,
    "main_types": [
-    "range_cooker",
     "kettle",
+    "range_cooker",
     "toaster",
     "oven",
     "refrigerator"
@@ -8855,8 +8828,8 @@
     "refrigerator",
     "washing_machine",
     "cooktop",
-    "freezer",
-    "range_cooker"
+    "range_cooker",
+    "freezer"
    ]
   },
   {
@@ -8876,8 +8849,8 @@
     "refrigerator",
     "washing_machine",
     "cooktop",
-    "freezer",
-    "range_cooker"
+    "range_cooker",
+    "freezer"
    ]
   },
   {
@@ -9318,8 +9291,8 @@
     "vacuum",
     "hair_dryer",
     "hair_styler",
-    "straightener",
-    "floor_washer"
+    "floor_washer",
+    "straightener"
    ]
   },
   {
@@ -9340,8 +9313,8 @@
     "vacuum",
     "hair_dryer",
     "hair_styler",
-    "straightener",
-    "floor_washer"
+    "floor_washer",
+    "straightener"
    ]
   },
   {
@@ -9397,8 +9370,8 @@
    "accessory_brand": false,
    "main_types": [
     "vacuum",
-    "robot_vacuum",
     "floor_washer",
+    "robot_vacuum",
     "tv",
     "washing_machine"
    ]
@@ -9418,8 +9391,8 @@
    "accessory_brand": false,
    "main_types": [
     "vacuum",
-    "robot_vacuum",
     "floor_washer",
+    "robot_vacuum",
     "tv",
     "washing_machine"
    ]
@@ -9581,8 +9554,8 @@
    "main_types": [
     "blender",
     "air_fryer",
-    "ice_cream_maker",
     "grill_electric",
+    "ice_cream_maker",
     "coffee_machine"
    ]
   },
@@ -9603,8 +9576,8 @@
    "main_types": [
     "blender",
     "air_fryer",
-    "ice_cream_maker",
     "grill_electric",
+    "ice_cream_maker",
     "coffee_machine"
    ]
   },
@@ -9924,8 +9897,8 @@
    "main_types": [
     "urn",
     "shabbat_plate",
-    "fan",
     "kettle",
+    "fan",
     "fan_heater"
    ]
   },
@@ -9945,8 +9918,8 @@
    "main_types": [
     "urn",
     "shabbat_plate",
-    "fan",
     "kettle",
+    "fan",
     "fan_heater"
    ]
   },
@@ -10052,8 +10025,8 @@
     "space_heater",
     "sandwich_maker",
     "mixer",
-    "smartphone",
-    "kettle"
+    "kettle",
+    "iron"
    ]
   },
   {
@@ -10074,8 +10047,8 @@
     "space_heater",
     "sandwich_maker",
     "mixer",
-    "smartphone",
-    "kettle"
+    "kettle",
+    "iron"
    ]
   },
   {
@@ -10095,7 +10068,7 @@
     "radiator",
     "cooktop",
     "sandwich_maker",
-    "oven",
+    "space_heater",
     "refrigerator"
    ]
   },
@@ -10116,7 +10089,7 @@
     "radiator",
     "cooktop",
     "sandwich_maker",
-    "oven",
+    "space_heater",
     "refrigerator"
    ]
   },

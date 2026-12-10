@@ -48,7 +48,7 @@ class Meaning:
     """The reading of one query. `expect` are shown first, `also_ok` after them, `forbid` last; `accessory_ok` types
     (OtterBox …) count their accessories as products."""
     __slots__ = ("kind", "entry", "expect", "also_ok", "forbid", "name_he", "brand", "main_types", "accessory_brand",
-                 "clarified", "whole")
+                 "clarified", "whole", "other_words")
 
     def __init__(self, kind: str, expect=(), also_ok=(), forbid=(), name_he: str = "", entry: str = "", brand: str = "",
                  main_types=(), accessory_brand: bool = False, clarified: bool = False, whole: bool = False) -> None:
@@ -56,6 +56,7 @@ class Meaning:
         self.name_he, self.brand, self.main_types = name_he, brand, tuple(main_types)
         self.accessory_brand, self.clarified = accessory_brand, clarified
         self.whole = whole                               # the meaning accounts for every word of the query
+        self.other_words: tuple = ()                     # words that would have switched the entry to another type
 
 
 class _Names:
@@ -133,6 +134,18 @@ class Typer:
         self.number = {tid: i + 1 for i, tid in enumerate(self.ids)}
         self.accessory_like = frozenset(tid for tid, t in self.types.items() if t.get("accessory_for"))
         self.low = {tid: (t.get("price_range") or {}).get("low") or 0 for tid, t in self.types.items()}
+        self.lead, self.next = (), ""
+        self.ref = None
+        try:                                                             # taxonomy/title_type.py is a script, not a package module
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("catalog_taxonomy_title_type", os.path.join(_HERE, "title_type.py"))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            ref = module.Classifier()
+            ref.classify("מקרר 500 ליטר", 3000.0)
+            self.ref = ref
+        except Exception:                                                # noqa: BLE001 — missing or broken: this file's own rules
+            self.ref = None
 
     def resolve(self, name: str) -> str:
         ids = self.index.names[name]
@@ -142,6 +155,25 @@ class Typer:
         return d if d in ids else ids[0]
 
     def classify(self, title: str, price: float = 0.0) -> tuple[str | None, str]:
+        """The taxonomy's own classifier (taxonomy/title_type.py) when it is there, so that the engine and the
+        controls read a title the same way; this file's copy of its rules otherwise."""
+        ref = self.ref
+        if ref is None:
+            return self._classify_own(title, price)
+        self.lead, self.next = (), ""
+        tid, role = ref.classify(title, price)
+        if tid not in self.types:
+            return None, "none"
+        if role == "product":                                          # where the type's name stands: for doubtful()
+            tokens = _GLUE.sub(" ", taxo.norm(title).replace("+", " + ").replace("&", " & ")).split()
+            for first, after, _, name in self.index.find(tokens):
+                if tid in self.index.names[name]:
+                    self.lead = tokens[:first]
+                    self.next = tokens[after] if after < len(tokens) and not self.types[tid].get("accessory_for") else ""
+                    break
+        return tid, role
+
+    def _classify_own(self, title: str, price: float = 0.0) -> tuple[str | None, str]:
         t = taxo.norm(title)
         if _NOT_THE_PRODUCT.search(t):
             return None, "none"
@@ -155,6 +187,8 @@ class Typer:
         typ = self.types[tid]
         before = " ".join(tokens[:first]) + (" " if first else "")
         btoks = tokens[:first]
+        self.lead = btoks                                              # read by doubtful() right after this call
+        self.next = tokens[after_first] if after_first < len(tokens) and not typ.get("accessory_for") else ""
         accw = self.acc_words[tid]
         if prefix0 in _FOR_PREFIXES or _FOR.search(before):
             return tid, "accessory"
@@ -320,8 +354,12 @@ def resolve(words: list[str]) -> Meaning | None:
                                    name_he=type_name(expect[0]), entry=entry.get("id", ""), clarified=True,
                                    whole=hit >= len(rest))
         if expect:
-            return Meaning(entry.get("kind", "ambiguous"), expect=expect, also_ok=also, forbid=forbid,
-                           name_he=type_name(expect[0]), entry=entry.get("id", ""), whole=not rest)
+            m = Meaning(entry.get("kind", "ambiguous"), expect=expect, also_ok=also, forbid=forbid,
+                        name_he=type_name(expect[0]), entry=entry.get("id", ""), whole=not rest)
+            # "תנור" is a cooking oven: a title that says "הלוגן" or "חימום" is probably the other reading
+            m.other_words = tuple(sorted({taxo.norm(w) for c in entry.get("clarify", []) if not set(c.get("expect", [])) & set(expect)
+                                          for w in c.get("words", []) if " " not in w}))
+            return m
         return None
     tid = d.type_names.get(text)                                          # a type's own name, as written
     if tid and tid in typer.types:
@@ -344,6 +382,22 @@ def _clarify_hits(clarify: dict, rest: list[str]) -> int:
             n += 1
     text = " ".join(rest)
     return n + sum(1 for w in cw if " " in w and w in text)
+
+
+_LEAD_OK = frozenset("מבצע חדש חדשה דגם מקורי מקורית יבואן רשמי מכשיר".split())
+
+
+def doubtful() -> int:
+    """After TYPER.classify() said "product": 1 when a Hebrew word that is not a brand stands before the type's
+    name ("דלת מייבש כביסה", "גלגל … פלטה") — the title's own noun is something else; 2 when the name is followed
+    by what it is for ("פלטה לראש", "פלטה לקופסא") — often a part by that name. Neither is ever a top pick."""
+    for w in getattr(TYPER, "lead", ()) or ():
+        if "א" <= w[0] <= "ת" and w not in _LEAD_OK and w not in _DICT.brands:
+            return 1
+    nxt = getattr(TYPER, "next", "")
+    if len(nxt) > 2 and nxt[0] == "ל" and "א" <= nxt[1] <= "ת":
+        return 2
+    return 0
 
 
 def brands_of(title: str, brand_field: str | None = None) -> list[str]:

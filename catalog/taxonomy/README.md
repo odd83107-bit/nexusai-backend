@@ -108,8 +108,17 @@
 | `build_default_meanings.py`, `default_meanings_manual.py` | הבנייה: ההחלטות הידניות נמצאות ב-`default_meanings_manual.py`; `python catalog/taxonomy/build_default_meanings.py <catalog.db>` מוסיף שמות כל סוג, מותגים וקווים, מודד ראיות וכותב גם `tests/bare_queries.json`. |
 | `CATALOGUE_PROBLEMS.md` | מילים שבהן הבעיה בקטלוג ולא בחיפוש (לבעלי הסורקים). |
 
-הבקרה: `python catalog/tests/bare_queries.py <catalog.db>` (או `--live https://51-17-133-113.sslip.io`). שאילתה עוברת כששניים מתוך שלוש התוצאות הראשונות הם מהסוג הצפוי,
+הבקרה: `python catalog/tests/bare_queries.py <catalog.db>` (או `--live https://51-17-133-113.sslip.io` לחיפוש הקטלוג החי, או `--shopper https://51-17-133-113.sslip.io` למסלול המלא של הקונה — שלושת הכרטיסים הראשונים). שאילתה עוברת כששניים מתוך שלוש התוצאות הראשונות הם מהסוג הצפוי,
 60% מ-8 הראשונות צפויים או מותרים, והראשונה אינה אביזר ואינה בין `forbid_lead`. סף: 90%.
+
+### המסווג (`title_type.py`): מה קובע את הסוג
+
+- **ראש הכותרת קובע.** שם הסוג הראשון בכותרת הוא הסוג. מפרט ("16GB RAM") או פריט נלווה אחרי "עם / כולל / +" ("עם קייס טעינה") לא משנים אותו. יוצא מן הכלל: שם מדויק יותר מאותה משפחה בהמשך ("מקרר קובייה ויטרינה" = מקרר ויטרינה).
+- **שלושה תפקידים:** `product` (המוצר עצמו), `accessory` (נמכר בשבילו: כיסוי, מדף, "ל<מכשיר>"), `part` (חלק חילוף: דלת, גלגל, ידית, מנוע, מסנן, רצועה, "חלק חילוף", "מקורי ל…"). רק `product` רשאי להוביל רשימה.
+- **קו מוצר אינו שם סוג.** "airpods", "אייפון", "vivobook" נקראים רק כשאין בכותרת אף שם סוג. קו שנמצא על כמה סוגי מוצרים (`line_rules.json`, רשימה ידנית ב-`default_meanings_manual.py`: rog strix, tuf, legion, ryzen, redmi, xbox, ps5 …) לעולם אינו קובע סוג: "Asus ROG STRIX B650-A" בלי שם סוג נשאר בלי סוג.
+- **פלטפורמת משחק:** כותרת שנפתחת ב-PS5 / Xbox / Switch ואינה קונסולה ("PS5 The Crew"), או שנפתחת ב"משחק", היא `video_game`.
+- שמות שחסרים בסוג קיים נמצאים ב-`types_extra.json` (`name_additions`, `refine_by_word`), והמסווג קורא אותם. `types.json` לא שונה.
+- מקרים כתובים: `title_type_cases.json` (26); `check.py` מריץ אותם.
 
 ## בנייה מחדש
 

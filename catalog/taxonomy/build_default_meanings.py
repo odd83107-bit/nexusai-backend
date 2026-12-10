@@ -31,7 +31,39 @@ SKIP_LINES = {"redmi", "the_frame"}                # a line that spans several p
 THIN = 8                                   # fewer products than this: reported, not scored
 
 
+def line_rules(db_path):
+    """Which brand lines sit on several product types ("rog strix": laptops, motherboards, monitors). Measured on titles
+    that also carry a type name: a line whose own type is under 70% of them never decides a type."""
+    clf = Classifier()
+    db = sqlite3.connect("file:%s?mode=ro" % db_path.replace("\\", "/"), uri=True)
+    seen = collections.defaultdict(collections.Counter)
+    longest = max((n.count(" ") + 1 for n in clf.all_lines), default=1)
+    for title, price in db.execute("select title, price from products where vertical='electronics'"):
+        t = norm(title)
+        if not clf._rx.search(t):
+            continue
+        tid, role = clf.classify(title, price or 0)
+        if role != "product" or clf.types[tid].get("accessory_for"):
+            continue                                   # a case "for AirPods" says nothing about what AirPods are
+        toks = t.split()
+        for size in range(1, longest + 1):
+            for i in range(len(toks) - size + 1):
+                k = " ".join(toks[i:i + size])
+                if k in clf.all_lines:
+                    seen[k][tid] += 1
+    spanning, detail = sorted({norm(x) for x in M.SPANNING_LINES}), {}
+    for k in spanning:
+        c = seen.get(k)
+        if c and k in clf.all_lines:
+            n = sum(c.values())
+            detail[k] = {"line_type": clf.all_lines[k], "titles": n, "share_of_line_type": round(c[clf.all_lines[k]] / n, 2), "found_on": dict(c.most_common(4))}
+    json.dump({"about": "brand lines that span several product types (list decided by hand in default_meanings_manual.py SPANNING_LINES): the classifier never lets them decide a type. `detail` is what the catalogue shows for each, among titles that also carry a type name.",
+               "spanning": spanning, "detail": detail}, open(os.path.join(HERE, "line_rules.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return spanning
+
+
 def measure(db_path):
+    print("spanning lines:", line_rules(db_path))
     clf = Classifier()
     db = sqlite3.connect("file:%s?mode=ro" % db_path.replace("\\", "/"), uri=True)
     rows = []
@@ -50,7 +82,7 @@ def evidence(rows):
             by[tid]["p"].append(price)
             by[tid]["stores"].add(store)
         else:
-            by[tid]["acc"] += 1
+            by[tid]["acc"] += 1                # accessories and spare parts together
     return {tid: {"products": len(d["p"]), "stores": len(d["stores"]),
                   "median_price": int(statistics.median([x for x in d["p"] if x] or [0])), "accessories": d["acc"]}
             for tid, d in by.items()}
@@ -230,9 +262,9 @@ def main(db_path):
         "entries": entries,
         "brand_entries": brand_entries,
         "line_entries": line_entries,
-        "synonyms": {"מחולל": "power_station", "גנרטור": "power_station", "מדחס": "air_compressor", "קומפרסור": "air_compressor", "מיבש": "מייבש",
+        "synonyms": {"מחולל": "power_station", "גנרטור": "power_station", "מדחס": "air_compressor", "קומפרסור": "air_compressor", "מיבש": "מייבש", "כרטיס מתנה": "gift_card", "גיפט קארד": "gift_card",
                      "כירים": "כיריים", "תחנת כח": "power_station", "תחנת כוח": "power_station"},
-        "name_additions": {"mini_fridge": ["מקרר קוביה", "מקרר מיני בר", "מקרר סטודנט"], "display_fridge": ["מקרר/מקפיא תצוגה"]},
+        "name_additions": extra.get("name_additions", {}),
         "simple_names": simple,
         "thin_types": thin,
         "unknown_type_ids_dropped": dict(unknown),

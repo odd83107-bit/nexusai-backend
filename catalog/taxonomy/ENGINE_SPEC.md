@@ -94,3 +94,12 @@ Name additions for `types.json` (not applied there; add to the type's `names`): 
 * `מייבש` → clothes dryers first, then (`also_ok`) washer-dryers; hair dryers / food dehydrators / dish racks after.
 * No accessory, part, service listing ("החלפת …", "השכרת …") or untyped title among the first 3 of any entry.
 * Timing: the entries are a dictionary lookup; no extra pass over the catalogue per query.
+
+## 8. Round 2 (after build v37)
+
+* Roles are now three: `product`, `accessory`, `part` (spare part: "דלת מייבש כביסה", "גלגל … פלטה", "ידית לתנור", "חלק חילוף", "מקורי ל…"). Tier 4 holds both; the top picks (cheapest / recommended cards) must be `product` only.
+* The head of the title decides the type: a spec ("16GB RAM") or an included item after "עם / כולל / +" never does.
+* A brand line is not a type name: it is read only when the title has no type name, and the lines of `line_rules.json` `spanning` never decide. A title opening with a console platform that is not a console is a `video_game`.
+* `types_extra.json` now carries `name_additions` (e.g. "תנור תליה / הלוגן / קוורץ / אמבטיה" → `space_heater`, "פלטת אינדוקציה" → `portable_cooktop`, "כרטיס מתנה / גיפט קארד" → `gift_card`) and `refine_by_word`.
+* "תחנת כוח" stays `power_station`: the catalogue has 238 such titles in 23 stores (Bluetti, Jackery, EcoFlow), most as "<model> תחנת כוח ניידת" with the noun at the end; the docking stations are the wrong answer.
+* The whole live path is checked by `bare_queries.py --shopper <base URL>` (three top cards).

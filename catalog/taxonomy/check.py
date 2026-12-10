@@ -30,6 +30,18 @@ def main():
     print("ambiguous words (%d):" % len(declared))
     for a in data["types"]["ambiguous_words"]:
         print("  %s -> %s (default %s)" % (a["word"], ", ".join(a["types"]), a["default"]))
+    try:                                                     # the reference classifier against its written cases
+        sys.path.insert(0, HERE)
+        from title_type import Classifier
+        clf = Classifier()
+        cases = json.load(open(os.path.join(HERE, "title_type_cases.json"), encoding="utf-8"))["cases"]
+        for title, price, tid, role in cases:
+            got = clf.classify(title, price)
+            if got != (tid, role):
+                errors.append("title case '%s': expected %s / %s, got %s / %s" % (title, tid, role, got[0], got[1]))
+        print("title cases %d" % len(cases))
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append("title cases could not run: %s" % exc)
     for e in errors:
         print("ERROR", e)
     return 1 if errors else 0

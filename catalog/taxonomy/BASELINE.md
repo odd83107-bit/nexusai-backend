@@ -559,4 +559,110 @@
 - דייסון (brands): אביזר בשלוש הראשונות — vacuum* vacuum vacuum hair_dryer
 - רובורוק (brands): אביזר בשלוש הראשונות — robot_vacuum* floor_washer floor_washer floor_washer
 
+
+## ג. סבב שני — 2026-12-10, אחרי חיבור המילון למנוע (build v37) ותיקון המסווג
+
+המסווג תוקן (ראש הכותרת קובע; חלקי חילוף בתפקיד `part`; קו מוצר אינו שם סוג; משחקי PS5 הם משחקים), הטבלה עודכנה (711 שאילתות), ונוסף מצב `--shopper` שבודק את שלושת הכרטיסים הראשונים במסלול החי.
+
+### מנוע מקומי, קטלוג מלא: 701 מתוך 711 (98.6%)
+
+| category | pass | total | rate |
+|---|---|---|---|
+| smart_home | 25 | 28 | 89.3% |
+| brand lines | 21 | 22 | 95.5% |
+| cameras | 23 | 24 | 95.8% |
+| small_kitchen | 49 | 50 | 98.0% |
+| ambiguous words | 103 | 105 | 98.1% |
+| computers | 61 | 62 | 98.4% |
+| clarified phrases | 82 | 83 | 98.8% |
+| general words | 13 | 13 | 100.0% |
+| large_appliances | 33 | 33 | 100.0% |
+| home_care | 7 | 7 | 100.0% |
+| climate | 24 | 24 | 100.0% |
+| tv_audio | 36 | 36 | 100.0% |
+| phones_wearables | 41 | 41 | 100.0% |
+| gaming | 14 | 14 | 100.0% |
+| office | 31 | 31 | 100.0% |
+| personal_care | 17 | 17 | 100.0% |
+| tools_extra | 1 | 1 | 100.0% |
+| brands | 120 | 120 | 100.0% |
+
+- כרטיס מתנה (clarified phrases): הראשונה: memory_card — memory_card gpu gpu memory_card gpu
+- קונסולות (ambiguous words): 0 מ-3 הראשונות מהסוג — - - video_game video_game -
+- תחנת כוח (smart_home): 0 מ-3 הראשונות מהסוג — - dock_hub - dock_hub dock_hub
+- תחנת כח (smart_home): 0 מ-3 הראשונות מהסוג — - dock_hub - dock_hub dock_hub
+- מצלמת אינטרנט (computers): 0 מ-3 הראשונות מהסוג — - camera - camera security_camera
+- מדפסת תמונות (cameras): 1 מ-3 הראשונות מהסוג — printer instant_camera printer printer printer
+- מצלמות (ambiguous words): הראשונה: security_camera* — security_camera* security_camera* security_camera camera security_camera
+- מצלמות אבטחה (smart_home): 50% מ-8 מהסוג — security_camera security_camera camera security_camera security_camera
+- בלנדר מקצועי (small_kitchen): 1 מ-3 הראשונות מהסוג — hand_blender blender hand_blender hand_blender blender
+- גופרו (brand lines): 37% מ-8 מהסוג — action_camera action_camera action_camera cable cable
+
+### המסלול החי של הקונה (`--shopper`, שלושת הכרטיסים הראשונים): 670 מתוך 711 (94.2%)
+
+נמדד רגע לפני שני תיקוני המסווג האחרונים (מפרט "512GB SSD" שקבע סוג, וכותרת בלי סוג שנספרה כאביזר), ולכן כמה שורות (xbox, xiaomi, חצובה, עט מגע) הן רעש של הגרסה הקודמת.
+
+| category | pass | total | rate |
+|---|---|---|---|
+| cameras | 20 | 24 | 83.3% |
+| ambiguous words | 92 | 105 | 87.6% |
+| smart_home | 25 | 28 | 89.3% |
+| brand lines | 20 | 22 | 90.9% |
+| phones_wearables | 38 | 41 | 92.7% |
+| gaming | 13 | 14 | 92.9% |
+| brands | 112 | 120 | 93.3% |
+| clarified phrases | 79 | 83 | 95.2% |
+| computers | 60 | 62 | 96.8% |
+| tv_audio | 35 | 36 | 97.2% |
+| general words | 13 | 13 | 100.0% |
+| large_appliances | 33 | 33 | 100.0% |
+| home_care | 7 | 7 | 100.0% |
+| small_kitchen | 50 | 50 | 100.0% |
+| climate | 24 | 24 | 100.0% |
+| office | 31 | 31 | 100.0% |
+| personal_care | 17 | 17 | 100.0% |
+| tools_extra | 1 | 1 | 100.0% |
+
+- כרטיס מתנה (clarified phrases): הראשונה: memory_card — memory_card gpu gpu gpu memory_card
+- קונסולות (ambiguous words): הראשונה: - — - video_game - video_game -
+- תחנת כוח (smart_home): הראשונה: dock_hub — dock_hub dock_hub power_station - ssd*
+- תחנת כח (smart_home): הראשונה: dock_hub — dock_hub dock_hub power_station - ssd*
+- חצובה למצלמה (cameras): הראשונה: smartphone* — smartphone* - tripod smartphone* smartphone*
+- מצלמת אינטרנט (computers): 1 מ-3 הראשונות מהסוג — camera camera webcam webcam webcam
+- פלטה (ambiguous words): הראשונה: shabbat_plate* — shabbat_plate* shabbat_plate shabbat_plate shabbat_plate* -
+- xbox (brand lines): 1 מ-3 הראשונות מהסוג — ssd ssd console ssd console
+- otterbox (brands): אביזר בשלוש הראשונות — phone_case* smartphone* phone_case smartphone* smartphone*
+- אוטרבוקס (brands): אביזר בשלוש הראשונות — phone_case* smartphone* phone_case smartphone* smartphone*
+- מדפסת תמונות (cameras): 37% מ-8 מהסוג — printer instant_camera instant_camera printer printer
+- מסחטת הדרים (clarified phrases): 1 מ-3 הראשונות מהסוג — citrus_juicer - - citrus_juicer citrus_juicer
+- קונסולה (ambiguous words): הראשונה: console* — console* video_game console console console
+- חצובה (cameras): 50% מ-8 מהסוג — tripod tripod* tripod smartphone* tripod
+- חצובה מקצועית (cameras): 50% מ-8 מהסוג — tripod tripod* tripod smartphone* tripod
+- מנעול חכם (smart_home): 50% מ-8 מהסוג — smart_lock smart_lock* smart_lock smart_lock smart_lock*
+- קונסולת משחק (gaming): 1 מ-3 הראשונות מהסוג — console video_game ssd video_game console
+- כבל (ambiguous words): הראשונה: printer* — printer* cable cable ups* printer*
+- כבלים (ambiguous words): הראשונה: printer* — printer* cable cable ups* printer*
+- מצלמות (ambiguous words): הראשונה: - — - camera camera security_camera* camera
+- מצלמת אבטחה (clarified phrases): הראשונה: camera — camera security_camera security_camera security_camera camera
+- צג (computers): הראשונה: - — - monitor monitor monitor monitor
+- גופרו (brand lines): 37% מ-8 מהסוג — action_camera action_camera action_camera action_camera* action_camera*
+- כבל usb (phones_wearables): הראשונה: printer* — printer* cable cable cable cable
+- כוננים (ambiguous words): הראשונה: ssd* — ssd* external_drive external_drive external_drive ssd*
+- סלולר (phones_wearables): הראשונה: - — - smartphone smartphone - smartphone
+- שלט רחוק (tv_audio): 50% מ-8 מהסוג — remote_control remote_control remote_control remote_control camera*
+- xiaomi (brands): אביזר בשלוש הראשונות — - tv tv smartphone tv
+- כביסה (ambiguous words): הראשונה: dryer* — dryer* dryer dryer washing_machine dryer
+- מיבש (ambiguous words): הראשונה: dryer* — dryer* dryer dryer dryer dryer
+- מייבש (ambiguous words): הראשונה: dryer* — dryer* dryer dryer dryer dryer
+- מייבש כביסה (clarified phrases): הראשונה: dryer* — dryer* dryer dryer dryer dryer
+- מייבשים (ambiguous words): הראשונה: dryer* — dryer* dryer dryer dryer dryer
+- עט מגע (phones_wearables): הראשונה: smartphone* — smartphone* stylus stylus stylus stylus
+- שיאומי (brands): אביזר בשלוש הראשונות — - tv tv smartphone tv
+- תנור (ambiguous words): הראשונה: space_heater — space_heater oven oven oven oven
+- תנורים (ambiguous words): הראשונה: space_heater — space_heater oven oven oven oven
+- blomberg (brands): אביזר בשלוש הראשונות — freezer* refrigerator refrigerator refrigerator refrigerator
+- hemilton (brands): אביזר בשלוש הראשונות — sandwich_maker space_heater - space_heater space_heater
+- בלומברג (brands): אביזר בשלוש הראשונות — freezer* refrigerator refrigerator refrigerator refrigerator
+- המילטון (brands): אביזר בשלוש הראשונות — sandwich_maker space_heater - space_heater space_heater
+
 </div>

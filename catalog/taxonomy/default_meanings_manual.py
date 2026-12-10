@@ -21,7 +21,7 @@ AMBIGUOUS = [
       ("מייבש כביסה", ["dryer"], ["כביסה", "קונדנסור", "משאבת חום", "ק\"ג"])],
      "מייבש כביסה 1,369 מוצרים ב-42 חנויות, ₪2,890; מייבש שיער 468, ₪308. מתלי ייבוש כלים אינם מכשיר חשמלי כלל."),
     ("פלטה", [], ["shabbat_plate"], ["portable_cooktop"], ["cooktop", "gaming_mouse_pad"],
-     [("פלטה חשמלית", ["shabbat_plate"], ["חשמלית", "שבת", "חימום"]), ("פלטת אינדוקציה", ["portable_cooktop"], ["אינדוקציה", "כירה"]), ("פלטת גריל", ["grill_electric"], ["גריל", "פלנצה"])],
+     [("פלטה חשמלית", ["shabbat_plate"], ["חשמלית", "שבת", "חימום"]), ("פלטת אינדוקציה", ["portable_cooktop"], ["אינדוקציה", "כירה"])],
      "בישראל 'פלטה' = פלטה חשמלית לשבת (363 מוצרים ב-37 חנויות). פלטות צבע ופלטות איפור אינן מוצר חשמל."),
     ("מחשב", ["מחשבים"], ["laptop", "desktop"], ["all_in_one"], ["calculator", "tablet", "laptop_bag", "mini_pc_stick"],
      [("מחשב נייד", ["laptop"], ["נייד", "לפטופ"]), ("מחשב נייח", ["desktop"], ["נייח", "שולחני", "גיימינג", "מיני"]), ("מחשבון", ["calculator"], ["מדעי", "כיס", "מחשבון"])],
@@ -104,8 +104,8 @@ AMBIGUOUS = [
     ("מקרן", ["מקרנים"], ["projector"], [], ["soundbar", "projector_screen"], [("מקרן קול", ["soundbar"], ["קול", "סאונדבר"])], "מקרן 1,151 מוצרים, ₪4,151; 'מקרן קול' הוא סאונדבר."),
     ("סטרימר", ["סטרימרים"], ["streamer"], [], ["garment_steamer"], [], "סטרימר טלוויזיה 171 מוצרים."),
     ("מדיח", ["מדיחים", "מדיח כלים"], ["dishwasher"], [], [], [], "מדיח כלים 3,650 מוצרים; נוזלים וטבליות הם אביזרים."),
-    ("כיריים", [], ["cooktop"], [], ["portable_cooktop", "range_hood"], [], "כיריים גז/אינדוקציה 4,580 מוצרים ב-50 חנויות."),
-    ("כירה", ["כירים"], ["portable_cooktop"], ["cooktop"], [], [], "כירה = כירה ניידת (299, ₪249) או כיריים בנויות."),
+    ("כיריים", ["כירים"], ["cooktop"], [], ["portable_cooktop", "range_hood"], [], "כיריים גז/אינדוקציה 4,580 מוצרים ב-50 חנויות."),
+    ("כירה", [], ["portable_cooktop"], ["cooktop"], [], [], "כירה = כירה ניידת (299, ₪249) או כיריים בנויות."),
     ("מדפסת", ["מדפסות"], ["printer"], ["label_printer"], ["ink_toner", "printer_3d", "scanner"],
      [("מדפסת תלת מימד", ["printer_3d"], ["תלת", "3d"]), ("מדפסת מדבקות", ["label_printer"], ["מדבקות", "תוויות", "ברקוד"])],
      "מדפסת 1,372 מוצרים, ₪1,259; דיו וטונר (5,774, ₪159) הם חומרים."),
@@ -140,3 +140,12 @@ LINE_MEANINGS = {
     "iphone": ["smartphone"], "ipad": ["tablet"], "airpods": ["headphones"], "macbook": ["laptop"], "playstation": ["console"],
     "ps5": ["console"], "קינדל": ["ereader"], "kindle": ["ereader"], "gopro": ["action_camera"], "גופרו": ["action_camera"], "xbox": ["console"], "nintendo switch": ["console"], "galaxy": ["smartphone"], "apple watch": ["smartwatch"],
 }
+
+# Brand lines that sit on several product types, so the line alone never says what the product is (title_type.py reads
+# them from line_rules.json). Decided by hand; build_default_meanings.py attaches what it measured for each.
+# Console platforms are here too: "PS5 …" is a game, a headset or the console — the classifier decides by the title's head.
+SPANNING_LINES = [
+    "rog", "rog strix", "rog zephyrus", "tuf", "tuf gaming", "legion", "loq", "omen", "nitro", "alienware", "predator", "aorus",
+    "ryzen", "ryzen 5", "ryzen 7", "ryzen 9", "surface", "redmi", "רדמי", "poco", "pixel", "פיקסל", "nest", "foodi", "soundlink",
+    "xbox", "xbox series x", "xbox series s", "ps5", "ps4", "ps5 pro", "ps5 slim", "playstation", "פלייסטיישן", "nintendo switch", "switch 2", "סוויץ",
+]
