@@ -249,6 +249,8 @@ status() {
     echo "last merge $(cat "$STATE/merge.done" 2>/dev/null)"
     echo "catalogue file $(stat -c '%s bytes, %y' "$PUB/catalog/catalog.db.gz" 2>/dev/null)"
     echo "crawl db $(stat -c '%s bytes, %y' "$IL_DB" 2>/dev/null); crawls running: $(pgrep -fc catalog.crawl)"
+    echo "limits for this machine (${TOTAL_MB} MB): crawl $CRAWL_MEMORY, merge $MERGE_MEMORY, new-store path $FRESH_MEMORY x$FRESH_PARALLEL; konimbo next round: $(cat "$STATE/crawl.konimbo" 2>/dev/null); warm spare port: $(cat "$STATE/warm" 2>/dev/null)"
+    echo "crawl MemoryMax in effect: $(systemctl show ilcrawl.service -p MemoryMax --value 2>/dev/null); uptime: $(uptime -s 2>/dev/null)"
     echo; df -m / ; echo; free -m
     echo; docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' 2>/dev/null
     echo; du -sm /var/lib/docker "$STATE" 2>/dev/null
@@ -529,7 +531,7 @@ case "$JOB" in
   merge)   merge; status ;;
   monitor) monitor; status ;;
   status)  status ;;
-  sample)  sample ;;
+  sample)  sample; [ $(( 10#$(date +%M) % 5 )) -eq 0 ] && status ;;   # the status page is never older than 5 minutes
   fresh)   fresh; status ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
