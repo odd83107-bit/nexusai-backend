@@ -42,6 +42,7 @@ class LiveService:
         self.breakers = {a.name: Breaker() for a in self.adapters + self.stay_adapters}
         self.counters = Counters()
         self._pool: Optional[_cf.ThreadPoolExecutor] = None
+        self._status_of: Dict[int, List[Dict[str, Any]]] = {}
 
     def _http_fn(self) -> Callable[..., Any]:
         if self._http is None:
@@ -49,41 +50,63 @@ class LiveService:
             self._http = request
         return self._http
 
-    def _one(self, a: FareAdapter, q: Any) -> List[Any]:
+    def _one(self, a: FareAdapter, q: Any, st: Dict[str, Any]) -> List[Any]:
+        """Fetch from one source. `st` receives the outcome: answered | empty | failed | busy."""
+        def done(res: List[Any], cached: bool) -> List[Any]:
+            st.update(state="answered" if res else "empty", count=len(res), cached=cached)
+            return res
         key = (a.name,) + q.key()
         hit = self.cache.get(key)
         if hit is not None:
             self.counters.add(a.name, "cache_hits")
-            return hit
+            return done(hit, True)
         if self.breakers[a.name].open():
+            st.update(state="failed", reason="paused_after_error")
             return []
         if not self.limits[a.name].acquire(self._wait):
             self.counters.add(a.name, "rate_limited")
+            st.update(state="busy")
             return []
         try:
             hit = self.cache.get(key)             # someone ahead of us in the queue may have fetched the same search
             if hit is not None:
                 self.counters.add(a.name, "cache_hits")
-                return hit
+                return done(hit, True)
             self.counters.add(a.name, "calls")
             self.counters.add(a.name, "cost", a.cost_per_call)
             res = a.fetch(q, self._http_fn())
             self.cache.put(key, res, a.cache_ttl_sec)
-            return res
-        except Exception:
+            return done(res, False)
+        except Exception as e:
             self.counters.add(a.name, "errors")
             self.breakers[a.name].trip()
+            st.update(state="failed", reason=type(e).__name__)
             return []
         finally:
             self.limits[a.name].release()
 
     def _run(self, adapters: List[FareAdapter], q: Any) -> List[Any]:
-        active = [a for a in adapters if a.enabled() and a.covers(q)]
+        """Returns the items; self.last_status (per call, returned by search*/status) says what each source did:
+        off | not_covered | answered | empty | failed | busy | timeout."""
+        status: List[Dict[str, Any]] = []
+        active = []
+        for a in adapters:
+            st = {"source": a.name, "name_he": a.display_name, "state": "off", "count": 0}
+            if a.enabled():
+                if a.covers(q):
+                    st["state"] = "timeout"       # replaced by the real outcome when the source returns in time
+                    active.append((a, st))
+                else:
+                    st["state"] = "not_covered"
+            elif not a.env_switch or a.name == "travelpayouts":
+                continue                          # a source that is not set up yet is not reported to the page
+            status.append(st)
+        self._status_of[id(q)] = status
         if not active:
             return []
         if self._pool is None:
             self._pool = _cf.ThreadPoolExecutor(max_workers=6, thread_name_prefix="travel-live")
-        futs = [self._pool.submit(self._one, a, q) for a in active]
+        futs = [self._pool.submit(self._one, a, q, st) for a, st in active]
         items: List[Any] = []
         try:
             for f in _cf.as_completed(futs, timeout=OVERALL_TIMEOUT_SEC):
@@ -94,6 +117,9 @@ class LiveService:
         except _cf.TimeoutError:
             pass
         return items
+
+    def take_status(self, q: Any) -> List[Dict[str, Any]]:
+        return [dict(x) for x in self._status_of.pop(id(q), [])]
 
     def search(self, q: FareQuery) -> List[Dict[str, Any]]:
         return merge(self._run(self.adapters, q), self._now(), q.direct_only)
@@ -175,22 +201,59 @@ def stay_query_from_answer(ans: Dict[str, Any]) -> Optional[StayQuery]:
     return StayQuery(name, dep, ret, s["adults"], s["children"], s["infants"], s["rooms"])
 
 
+def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
+    """One honest Hebrew line for the page when a live list is empty or partial."""
+    asked = [x for x in status if x["state"] in ("answered", "empty", "failed", "busy", "timeout")]
+    if not asked:
+        return None
+    bad = [x["name_he"] for x in asked if x["state"] in ("failed", "busy", "timeout")]
+    empty = [x["name_he"] for x in asked if x["state"] == "empty"]
+    what = "טיסות" if kind == "flights" else "חדרים פנויים"
+    parts = []
+    if empty:
+        parts.append("ב%s לא נמצאו %s בתאריכים האלה" % (" וב".join(empty), what))
+    if bad:
+        parts.append("לא הצלחנו לבדוק כרגע את %s" % " ואת ".join(bad))
+    if not parts:
+        return None
+    tail = "אפשר לבדוק באתרים שבקישורים למטה." if not found else ""
+    return (". ".join(parts) + ". " + tail).strip()
+
+
 def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None) -> Dict[str, Any]:
-    """Add `itineraries` and `stays` (possibly empty) to a phase-0 answer. Nothing else in the answer changes."""
+    """Add `itineraries`, `stays` and `live_status` to a phase-0 answer. Nothing else in the answer changes.
+
+    live_status = {"flights": {"asked": bool, "reason": str|None, "sources": [...], "note": str|None}, "stays": {...}}
+      asked=False + reason "needs_details": the request is not complete yet (the clarifying question is shown);
+      reason "not_requested": this kind was not asked for.  sources[].state: answered | empty | failed | busy |
+      timeout | not_covered | off.   note: one Hebrew line to show when the list is empty or a source failed.
+    """
     ans["itineraries"], ans["stays"] = [], []
     svc = service or default_service()
-    try:
-        q = query_from_answer(ans)
-        if q is not None:
-            ans["itineraries"] = svc.search(q)
-    except Exception:
-        ans["itineraries"] = []
-    try:
-        sq = stay_query_from_answer(ans)
-        if sq is not None:
-            ans["stays"] = svc.search_stays(sq)
-    except Exception:
-        ans["stays"] = []
+    s = ans.get("slots") or {}
+    wants = {"flights": bool(ans.get("is_travel")) and ans.get("intent") == "flight",
+             "stays": bool(ans.get("is_travel")) and (ans.get("intent") == "stay" or bool(s.get("also_stay")))}
+    live: Dict[str, Any] = {}
+    for kind, build, run, field in (("flights", query_from_answer, lambda q: svc.search(q), "itineraries"),
+                                    ("stays", stay_query_from_answer, lambda q: svc.search_stays(q), "stays")):
+        block: Dict[str, Any] = {"asked": False, "reason": None if wants[kind] else "not_requested", "sources": [], "note": None}
+        try:
+            q = build(ans)
+            if q is None:
+                if wants[kind]:
+                    block["reason"] = "needs_details"
+            else:
+                ans[field] = run(q)
+                block["sources"] = svc.take_status(q)
+                block["asked"] = any(x["state"] not in ("off", "not_covered") for x in block["sources"])
+                if not block["asked"]:
+                    block["reason"] = "no_live_source_for_this_search"
+                block["note"] = _note(kind, block["sources"], len(ans[field]))
+        except Exception:
+            ans[field] = []
+            block["reason"] = "error"
+        live[kind] = block
+    ans["live_status"] = live
     return ans
 
 

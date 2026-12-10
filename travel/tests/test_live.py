@@ -108,6 +108,8 @@ def test_all_off_nothing_goes_out_and_answer_is_phase0():
         for q in ("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", "מלון באילת 19-21 בינואר"):
             base = answer(q, None, TODAY)
             got = add_live(answer(q, None, TODAY), s)
+            st = got.pop("live_status")
+            assert st["flights"]["asked"] is False and st["stays"]["asked"] is False
             assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base
         assert http.calls == [] and s._pool is None and s.stats()["total_cost"] == 0
 
@@ -120,6 +122,7 @@ def test_failures_fall_back_to_phase0():
                     (200, {}, 'data: {"result":{"isError":true,"content":[]},"jsonrpc":"2.0","id":1}')):
             http = FakeHttp({ISRAIR_URL: bad, ELAL_URL: bad})
             got = add_live(answer(q, None, TODAY), svc(http))
+            st = got.pop("live_status")
             assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base, bad
         http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
         s = svc(http)
@@ -419,6 +422,41 @@ def test_static_israeli_hotels_offline():
     hit = hs.find_by_name("מלון פאלמס אילת")
     assert hit and hit[0]["place"] == "city:ETM" and "_tok" not in hs.public(hit[0])
     assert hs.find_by_name("מקרר סמסונג") == [] and "OpenStreetMap" in hs.CREDIT
+
+
+def test_live_status_says_what_each_source_did():
+    with env():
+        # incomplete request: nothing is asked, and the page is told why
+        a = add_live(answer("טיסה לאתונה ב-15 בינואר", None, TODAY), svc(FakeHttp({})))
+        assert a["question"] and a["itineraries"] == []
+        assert a["live_status"]["flights"] == {"asked": False, "reason": "needs_details", "sources": [], "note": None}
+        assert a["live_status"]["stays"]["reason"] == "not_requested"
+        # El Al answers, Israir has nothing that day
+        http = FakeHttp({ISRAIR_URL: (200, {}, fx("israir_tlv_sof_empty_recorded.sse")), ELAL_URL: ALL[ELAL_URL]})
+        a = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY), svc(http))
+        f = a["live_status"]["flights"]
+        states = {x["source"]: (x["state"], x["count"]) for x in f["sources"]}
+        assert f["asked"] is True and states == {"israir": ("empty", 0), "elal": ("answered", 2)}
+        assert f["note"] == "בישראייר לא נמצאו טיסות בתאריכים האלה." and len(a["itineraries"]) == 2
+        # both empty / failed -> a line the page can show instead of nothing
+        empty = (200, {}, fx("israir_tlv_sof_empty_recorded.sse"))
+        a = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY),
+                     svc(FakeHttp({ISRAIR_URL: empty, ELAL_URL: OSError("x")})))
+        f = a["live_status"]["flights"]
+        assert {x["source"]: x["state"] for x in f["sources"]} == {"israir": "empty", "elal": "failed"}
+        assert f["note"] == "בישראייר לא נמצאו טיסות בתאריכים האלה. לא הצלחנו לבדוק כרגע את אל על. אפשר לבדוק באתרים שבקישורים למטה."
+        # destination no live source flies to
+        a = add_live(answer("טיסה לבנגקוק ב-21 בינואר כיוון אחד", None, TODAY), svc(FakeHttp({ELAL_URL: ALL[ELAL_URL]})))
+        assert a["live_status"]["flights"]["sources"][0]["state"] == "not_covered"
+        # stays
+        a = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), svc(FakeHttp(ALL)))
+        assert a["live_status"]["stays"]["sources"] == [
+            {"source": "fattal", "name_he": "פתאל", "state": "answered", "count": 1, "cached": False}]
+        a = add_live(answer("מלון בסופיה 19-21 בינואר", None, TODAY), svc(FakeHttp({})))
+        assert a["live_status"]["stays"]["asked"] is False and a["live_status"]["stays"]["reason"] == "no_live_source_for_this_search"
+    with env(TRAVEL_LIVE_ELAL="0"):
+        a = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY), svc(FakeHttp(ALL)))
+        assert {x["source"]: x["state"] for x in a["live_status"]["flights"]["sources"]}["elal"] == "off"
 
 
 if __name__ == "__main__":
