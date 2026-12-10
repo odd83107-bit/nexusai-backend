@@ -20,6 +20,7 @@ import traceback
 import zlib
 from array import array
 from bisect import bisect_left
+from urllib.parse import quote, unquote
 
 from . import affiliates, apparel, shipping, taxo
 from .models import APPAREL_VERTICALS, Product
@@ -282,12 +283,55 @@ def model_key(title: str) -> str | None:
 # "iPhone16", "Series9", "Gen3": a name with its number glued on, not a code
 _NAME_WITH_NUMBER = frozenset("iphone ipad galaxy pixel redmi poco note tab watch series gen generation mark model type version ver vol "
                               "pro max plus ultra mini air lite hero switch xbox playstation windows android core ryzen".split())
+def code_hint(title: str) -> bool:
+    """Cheap test before looking for codes: a letter and a digit side by side somewhere in the title."""
+    return _LETTER_DIGIT.search(title) is not None
+
+
+_LETTER_DIGIT = re.compile(r"[A-Za-z]\d|\d[A-Za-z]")
+
+
+def _is_part_number(code: str) -> bool:
+    """A full part number (21QC003BIV, RF60C7012SL): ten characters or more, letters and digits both thrice or more."""
+    letters = sum(c.isalpha() for c in code)
+    return len(code) >= 10 and letters >= 3 and len(code) - letters >= 3
+
+
+def _codes(title: str) -> list[str]:
+    """Every token of a title that model_key() would accept, longest first."""
+    found = []
+    for token in _MODEL_TOKEN.findall(title):
+        code = token.translate(_NOT_CODE)
+        if len(code) >= 5:
+            letters = len(code.translate(_DIGITS))
+            if letters >= 2 and len(code) - letters >= 2 and not _NOT_A_MODEL.match(code.upper()) \
+                    and code.rstrip("0123456789").lower() not in _NAME_WITH_NUMBER:
+                found.append(code.upper())
+    return sorted(dict.fromkeys(found), key=len, reverse=True)       # stable: the first of the longest, as model_key()
+
+
+_TIER_AFTER_CODE = re.compile(r"^[\s\-–]*(pro|plus|max|ultra|lite|fe|mini|פרו|פלוס|מקס|אולטרה|אולטרא|לייט|מיני)(?![a-zא-ת0-9])", re.IGNORECASE)
+_TIER_NAMES = {"פרו": "pro", "פלוס": "plus", "מקס": "max", "אולטרה": "ultra", "אולטרא": "ultra", "לייט": "lite", "מיני": "mini"}
+
+
+def _tier_after(title: str, code: str) -> str:
+    """"65E7KQ PRO" is not "65E7KQ": the model word that follows the code in the title, if any."""
+    for m in _MODEL_TOKEN.finditer(title):
+        if m.group(0).translate(_NOT_CODE).upper() == code:
+            tier = _TIER_AFTER_CODE.match(title[m.end():])
+            if tier:
+                word = tier.group(1).lower()
+                return _TIER_NAMES.get(word, word)
+    return ""
+
+
 # Shapes that many different products share. Matched against the upper-cased token without punctuation.
 _NOT_A_MODEL = re.compile(
     r"^(?:"
-    r"(?:\d+(?:GB|TB|MB|KB|G|T))+(?:RAM|SSD|HDD|ROM|NVME|EMMC|DDR\d?)?"          # 256GB, 8GB256GB, 16GBRAM
+    r"(?:\d+(?:GB|TB|MB|KB|G|T))+(?:RAM|SSD|HDD|ROM|NVME|EMMC|UFS|DDR\d?)?"
+    r"|\d+(?:GB|TB|G|T)?(?:NVME|SSD|HDD|EMMC|UFS|M2|RAM|ROM)\w*"          # 256GB, 8GB256GB, 16GBRAM
     r"|\d+(?:MAH|WH|HZ|KHZ|MHZ|GHZ|MM|CM|KW|BTU|RPM|FPS|DPI|MBPS|GBPS|MBS|GBS|CRS|CORES?|THREADS?|LM|NITS?|ML|KG|GR|INCH|PCS|PACK|MP|MS|DB|PSI|BAR|VA|AH|MA|LTR)"
-    r"|\d+X\d+(?:X\d+)?(?:MM|CM|M)?"                                            # 60X60, 1920X1080
+    r"|\d+X\d+(?:X\d+)?(?:MM|CM|M|GB|TB)?"                                            # 60X60, 1920X1080
     r"|\d{3,4}[PI]|[248]K\d*(?:HDR|UHD)?|(?:UHD|FHD|QHD|WQHD|HD)\d*"            # 1080P, 4K, QHD
     r"|(?:AX|AC|BE|AXE)\d{3,5}|WIFI\d[A-Z]?|WI\d|BT\d+|BLUETOOTH\d+"           # Wi-Fi classes
     r"|DDR\d[A-Z]?(?:\d+)?|PC\d\d+|SODIMM\d*|M2\d*|NVME\d*|SATA\d*|USB\d+[A-Z]*|USBC\d*|TYPEC\d*|HDMI\d+|DP\d+|RJ\d+|CAT\d[A-Z]?"
@@ -372,6 +416,9 @@ def _read_sizes(words: list[str], specs: str) -> tuple[set, dict]:
     return numbers, units
 
 
+# A short code of digits and a letter or three is often a size that several models share ("240NG", "350X"):
+# only there do contradicting model names in the titles take the group apart. Long codes are trusted.
+_SIZE_LIKE_CODE = re.compile(r"^\d{2,4}[A-Z]{1,3}$")
 _MAX_PRICE_RATIO = 2.0      # one model does not cost twice as much in another store: such a "group" is two products
 _BRAND_OF: dict[str, str] = {}
 for _id, _names in taxo.BRAND_NAMES.items():
@@ -397,8 +444,26 @@ def _traits(words: list[str], brand: str) -> tuple[str, str, str, str]:
         kind = taxo.NAME_TO_TYPE.get(" ".join(words[:size]), "")
         if kind:
             break
-    colour = next((_COLOUR_OF[w] for w in words if w in _COLOUR_OF), "")
+    colour = "/".join(sorted({_COLOUR_OF[w] for w in words if w in _COLOUR_OF}))     # "אפור זית" is not "כסוף"
     return "+".join(storage), maker, kind, colour
+
+
+_LINE_KEY_DROP = frozenset("with and new original the for of by in edition generation gen".split())
+
+
+def _line_key(words: list[str], brand: str) -> str | None:
+    """For a title without a model code that names a product line ("AirPods Pro 3"): the line plus every other Latin
+    word and number of the title, brand names, colours and storage set apart. "אוזניות Apple AirPods Pro 3" and
+    "AirPods Pro 3" meet; "AirPods 4 with Active Noise Cancellation" does not meet "AirPods 4"."""
+    if not any(w in _LINE_OF for w in words):
+        return None
+    storage, maker, _, colour = _traits(words, brand)
+    latin = sorted({w for w in words if w.isascii() and w not in _LINE_KEY_DROP and w not in _BRAND_OF
+                    and w not in _COLOUR_OF and w not in ("gb", "tb")
+                    and not (w.isdigit() and storage and any(w + u == s for s in storage.split("+") for u in ("gb", "tb")))})
+    if len(latin) < 2:
+        return None
+    return "line:" + " ".join(latin) + "|" + storage + "|" + colour        # the line names its maker already
 
 
 # Not a new product: a different offer from the same model sold new. One word, or two words in a row.
@@ -415,6 +480,49 @@ _DISPLAY_IS_PRODUCT_AFTER = frozenset("מקרר מקררי מקפיא ארון �
 _CONDITION_STARTS = frozenset(_CONDITION_WORDS) | {first for first, _ in _CONDITION_PAIRS} | {"תצוגה", "תואם", "תואמת", "compatible", "חלופי", "חלופית"}
 
 
+_COMPATIBLE = ("תואם", "תואמת", "compatible", "חלופי", "חלופית")
+_ORIGINAL = frozenset(("מקורי", "מקורית", "original", "genuine", "oem"))
+# the condition words as they appear in a store's link, percent-encoded or plain: a cheap test before decoding it
+_URL_MARKS = tuple({quote(w).lower() for w in (*_CONDITION_WORDS, "תצוגה", *_COMPATIBLE)} | {"refurb", "renewed", "open-box", "compatible"})
+
+
+def _condition_of(words: list[str], url: str | None, specs: str | None) -> str | None:
+    """The condition as the title states it, else as the link's last part does ("…-תואם-hp-219a-w2190a/"), else, for a
+    compatible consumable only, as the description does ("טונר תואם"). A title that says "מקורי" is the original."""
+    state = _condition(words)
+    if state or _ORIGINAL.intersection(words):
+        return state
+    if url and any(m in url.lower() for m in _URL_MARKS):
+        slug = unquote(url.rstrip("/").rsplit("/", 1)[-1].split("?")[0]).lower()
+        state = _condition([w for w in re.split(r"[^0-9a-zא-ת]+", slug) if w] + [w for w in words if w in _CONSUMABLES])
+        if state:
+            return state
+    if specs and _CONSUMABLES.intersection(words) and any(c in specs for c in _COMPATIBLE[:2]):
+        said = _words(specs)
+        if any(w in _COMPATIBLE and i and said[i - 1] in _CONSUMABLES for i, w in enumerate(said)) \
+                and not _ORIGINAL.intersection(said):
+            return "compatible"                          # "טונר תואם", never "תואם למדפסות" of an original
+    return None
+
+
+_PARALLEL = ("יבוא מקביל", "ייבוא מקביל", "יבואן מקביל", "parallel import")
+_OFFICIAL = ("יבואן רשמי", "יבוא רשמי", "ייבוא רשמי", "official importer")
+
+
+def _import_type(row: dict) -> str | None:
+    """"parallel" / "official" as the title or description says; None when it says neither."""
+    text = (row.get("title") or "") + " " + (row.get("specs") or "")
+    if any(w in text for w in _PARALLEL):
+        return "parallel"
+    if any(w in text for w in _OFFICIAL):
+        return "official"
+    return None
+
+
+def _row_condition(row: dict) -> str | None:
+    return _condition_of(_words(row["title"]), row.get("url"), row.get("specs"))
+
+
 def _condition(words: list[str]) -> str | None:
     """"refurbished" / "display" / "used" / "open_box" / "surplus" when the title says the item is not new; None for new."""
     for i, w in enumerate(words):
@@ -425,7 +533,7 @@ def _condition(words: list[str]) -> str | None:
             return "display"
         if i + 1 < len(words) and (w, words[i + 1]) in _CONDITION_PAIRS:
             return _CONDITION_PAIRS[(w, words[i + 1])]
-        if w in ("תואם", "תואמת", "compatible", "חלופי", "חלופית") and not _CONSUMABLES.isdisjoint(words):
+        if w in _COMPATIBLE and not _CONSUMABLES.isdisjoint(words) and _ORIGINAL.isdisjoint(words):
             return "compatible"                          # a compatible toner is not the manufacturer's toner
     return None
 
@@ -542,7 +650,7 @@ class _Index:
     dozen rows that end up in the answer.
     """
     __slots__ = ("n", "rowid", "guard", "price", "total", "group", "store", "stores", "first", "vertical", "verticals",
-                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped")
+                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped", "fee_known")
 
     def __len__(self) -> int:
         return self.n
@@ -577,6 +685,9 @@ class _Builder:
         self.coded: dict[tuple, dict[tuple, str]] = {}          # (code, condition, storage) -> traits seen -> group key
         self.own = array("i")                                   # per row: the group it has by its title alone
         self.dead: set[int] = set()                             # rows that failed: kept as unreachable placeholders
+        self.fee_known = array("b")                             # per row: the store publishes its delivery fee
+        self.names: list = []                                   # per row with a code: its Latin name words, else None
+        self.second: dict[tuple, set] = {}                      # (a second code, product type) -> the main codes seen with it
         self.problems = 0
 
     def recover(self, row: tuple, before: int, exc: BaseException) -> None:
@@ -590,7 +701,8 @@ class _Builder:
         if self.n == before:                             # never registered: placeholder, unreachable
             self.dead.add(n)
             self.n = n + 1
-        fill = ((self.rowid, -1), (self.guard, 0), (self.price, 0.0), (self.total, 0.0), (self.group, -(n + 1)),
+        fill = ((self.rowid, -1), (self.guard, 0), (self.price, 0.0), (self.total, 0.0), (self.fee_known, 0), (self.group, -(n + 1)),
+                *(((self.names, None),) if not self.apparel else ()),
                 (self.store_of, 0), (self.vertical_of, 0), (self.first_word, None))
         for seq, filler in fill:
             del seq[self.n:]
@@ -622,7 +734,8 @@ class _Builder:
         for table in (self.words_p, self.stems_p, self.numbers_p, *self.units_p.values()):
             purge(table)
 
-    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs) -> None:
+    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs,
+            url=None) -> None:
         n = self.n
         words_p = self.words_p
         title = clean_text(title)
@@ -665,17 +778,31 @@ class _Builder:
                 if value == value:
                     _add(per_unit, value, n)
         fee = shipping.delivery(store, row_price, title, (units.get("אינץ") or [None])[0])[0]
-        state = None if seen.isdisjoint(_CONDITION_STARTS) else _condition(words)
+        state = _condition_of(words, url, specs) if not seen.isdisjoint(_CONDITION_STARTS) or (
+            url and any(m in url.lower() for m in _URL_MARKS)) or (specs and "תואם" in specs) else None
         if state:                                        # never one store's offer of the new model
             _add(words_p, _FACET + "k:", n)
         own = "title:" + _NOT_KEY.sub("", title.lower()) + "|" + (state or "")
-        code = model_key(title)
+        codes = _codes(title) if code_hint(title) else []
+        code = codes[0] if codes else None
         if code:                                         # same code, and nothing in the two titles that contradicts
             storage, maker, kind, colour = _traits(words, brand or "")
+            tier = _tier_after(title, code)
+            if tier:
+                code += "+" + tier                       # a different model under the same code
+            elif _is_part_number(code):                  # a full part number is one product, whatever else is written
+                storage = colour = ""
+            for other in codes[1:]:                      # "LaserJet M110w (7MD66F)": two names of one product
+                self.second.setdefault((other, kind), set()).add(code)
+            self.names.append(tuple(sorted({w for w in words if w.isascii() and w.isalpha() and len(w) >= 3
+                                            and w not in _BRAND_OF and w not in _COLOUR_OF and w not in _LINE_KEY_DROP})))
             key = "|".join((code, state or "", storage, maker, kind, colour))
             self.coded.setdefault((code, state, storage), {})[(maker, kind, colour)] = key
         else:
-            key = own
+            self.names.append(None)
+            key = _line_key(words, brand or "") or own
+            if key is not own:
+                key += "|" + (state or "")
         self._row(rid, store, store_name, sku, row_price, vertical, updated, key, fee, words)
         self.own.append(self.group_ids.setdefault(own, len(self.group_ids)) if code else self.group[n])
 
@@ -693,6 +820,7 @@ class _Builder:
         self.guard.append(_stale_guard(sku))
         self.price.append(row_price)
         self.total.append(row_price + (fee or 0))
+        self.fee_known.append(fee is not None)
         self.group.append(gid)
         self.store_of.append(sid)
         self.vertical_of.append(vid)
@@ -709,6 +837,22 @@ class _Builder:
         group, ids = self.group, self.group_ids
         if not self.coded:
             return
+        # "M110W" alone joins "7MD66F" when titles of the same product type carry both, and only one main code
+        for (other, kind), mains in self.second.items():
+            if len(mains) != 1:
+                continue
+            main = next(iter(mains))
+            for (code, state, storage), traits in list(self.coded.items()):
+                if code != other:
+                    continue
+                target = self.coded.get((main, state, storage))
+                if target is None:
+                    continue
+                for t, key in list(traits.items()):
+                    if t[1] == kind and t not in target:
+                        target[t] = key
+                        del traits[t]
+        self.second = None
         merge: dict[int, int] = {}
         for traits in self.coded.values():
             if len(traits) < 2:
@@ -755,6 +899,40 @@ class _Builder:
                 for n, g in enumerate(group):
                     if g in apart:                       # back to its own title; if that too is shared and far apart, alone
                         group[n] = own[n] if by_code and own[n] != g else -(n + 1)
+        self._split_contradicting_names(coded)
+
+    def _split_contradicting_names(self, coded: set) -> None:
+        self.code_of = {self.group_ids[key]: key.split("|", 1)[0] for traits in self.coded.values()
+                        for key in traits.values() if key in self.group_ids}
+        """A code shared by different models ("240NG" is the size of Tadiran's Solo, Apollo and Alpha Pro alike):
+        when two stores' titles under one code both name the model in Latin letters and have no name word in common,
+        the code is not a model, and its rows go back to standing by their own titles. Words that appear in many
+        titles ("inverter", "wifi", "smart") are not model names and are left out of the comparison."""
+        group, store_of, own, names = self.group, self.store_of, self.own, self.names
+        common = max(50, self.n // 200)                  # a word in more than 0.5% of titles is no model name
+        words_p = self.words_p
+
+        def frequent(w: str) -> bool:
+            have = words_p.get(w)
+            return have is not None and have.__class__ is not int and len(have) > common
+        members: dict[int, list[int]] = {}
+        for n, g in enumerate(group):
+            if g in coded and names[n]:
+                members.setdefault(g, []).append(n)
+        broken = set()
+        for g, rows in members.items():
+            if len({store_of[n] for n in rows}) < 2 or not _SIZE_LIKE_CODE.match(self.code_of.get(g, "")):
+                continue
+            sets = {frozenset(w for w in names[n] if not frequent(w)) for n in rows}
+            sets.discard(frozenset())
+            sets = list(sets)
+            if any(not (a & b) for i, a in enumerate(sets) for b in sets[i + 1:]):
+                broken.add(g)
+        if broken:
+            for n, g in enumerate(group):
+                if g in broken:
+                    group[n] = own[n]
+        self.split_by_names = len(broken)
         self.coded = self.own = None
 
     def finish(self) -> _Index:
@@ -768,9 +946,10 @@ class _Builder:
                 self.group = kept
                 _log(f"grouping by model code failed, products stay grouped by title: {type(exc).__name__}: {exc}")
                 traceback.print_exc()
-            self.coded = self.own = None
+            self.coded = self.own = self.names = None
         ix = _Index()
         ix.skipped = len(self.dead)
+        ix.fee_known = self.fee_known
         ix.apparel = self.apparel
         ix.n = self.n
         ix.rowid, ix.guard, ix.price, ix.total, ix.group = self.rowid, self.guard, self.price, self.total, self.group
@@ -834,7 +1013,8 @@ class _ApparelBuilder(_Builder):
         self.lacking: list[int] = []                             # rows with an identity but no brand or no colour
         self.late: dict[str, list[int]] = {}
 
-    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs) -> None:
+    def add(self, rid, store, store_name, sku, title, row_price, vertical, updated, specs, brand, category, attrs,
+            url=None) -> None:
         n = self.n
         words_p = self.words_p
         title = clean_text(title)
@@ -941,7 +1121,7 @@ def _build(path: str) -> _Catalogue:
         columns = [c[1] for c in con.execute("PRAGMA table_info(products)")]
         cur = con.execute(
             "SELECT rowid, " + _optional(columns, "store", "store_name", "sku", "title") + ", price, "
-            + _optional(columns, "vertical", "updated_at", "specs", "brand", "category", "attrs")
+            + _optional(columns, "vertical", "updated_at", "specs", "brand", "category", "attrs", "url")
             + " FROM products WHERE " + ("in_stock = 1 AND " if "in_stock" in columns else "")
             + "typeof(price) IN ('integer', 'real') AND price > 0 ORDER BY rowid")
         for row in cur:
@@ -1180,6 +1360,7 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     kind = head if head in _SPECIAL_KINDS or not head or head[0] != "ה" else head[1:]      # "המקרר הכי זול"
     kinds = [k for k in _SPECIAL_KINDS.get(kind, ()) if k not in words]
     special: set[int] = set()
+    not_new: set[int] = set()
     if kinds and len(kinds) == len(_SPECIAL_KINDS[kind]):                  # special-purpose kinds: office, wine, pizza
         special |= _rows_of([span for span in (ix.words.span(k) for k in kinds) if span])
         unit, least = _ORDINARY_FROM.get(kind, ("", 0))                    # and miniatures: a 40-litre minibar
@@ -1190,8 +1371,8 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     if _condition(words) is None and not any(w in ("תצוגה", "יד") for w in words):   # refurbished, display, used
         span = ix.words.span(_FACET + "k:")
         if span:
-            special |= _rows_of([span])
-    hits.special = special & set(main) if special else frozenset()
+            not_new = _rows_of([span]) & set(found)      # whatever the query: never ahead of the new units
+    hits.special = (special & set(main)) | not_new if (special or not_new) else frozenset()
     hits.main, hits.last, hits.line = set(main), set(last), bool(line and not wants_accessory)
     return hits
 
@@ -1622,6 +1803,7 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
                 per_store[s] = r
 
     unpaid = [not affiliates.is_active(s) for s in ix.stores]
+    known = ix.fee_known
     g_rows: list = []                                 # per model: its row, or its rows ordered cheapest total first
     g_price: list[float] = []
     g_main: list[bool] = []
@@ -1635,7 +1817,10 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
             g_rows.append(r)
             g_price.append(total[r])
         else:
-            offers = sorted(per_store.values(), key=lambda r: (total[r], unpaid[store[r]]))
+            # Compared on price with delivery when every store publishes its fee; otherwise on the product price
+            # alone — the measure the comparison line names, so the lead is the cheapest by what the line says.
+            measure = total if all(known[r] for r in per_store.values()) else price
+            offers = sorted(per_store.values(), key=lambda r: (measure[r], total[r], unpaid[store[r]]))
             g_rows.append(offers)
             g_price.append(total[offers[0]])
         g_main.append(f in mains)
@@ -1710,7 +1895,8 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
             group_colours = next((f.colours for f in known if f.colours), [])
         d["stores_count"] = len(offers)
         d["other_offers"] = [{k: v for k, v in o.items() if k != "row"} for o in offers[1:]]
-        d["saving"] = round(max(o["total"] for o in offers) - best["total"], 2) if len(offers) > 1 else 0
+        on = "total" if all(o["shipping_fee"] is not None for o in offers) else "price"     # same measure as the order
+        d["saving"] = round(max(o[on] for o in offers) - best[on], 2) if len(offers) > 1 else 0
         if d["saving"] and max(o["price"] for o in offers) > min(o["price"] for o in offers) * _MAX_PRICE_RATIO:
             d["saving"] = 0                              # offers this far apart are not one product: claim nothing
         d["shipping_all_known"] = all(o["shipping_fee"] is not None for o in offers)
@@ -1793,7 +1979,7 @@ def _offer(row: dict) -> dict:
     total = price + (fee or 0)
     return {
         "row": row, "store": store, "store_name": row["store_name"], "title": row["title"],
-        "condition": _condition(_words(row["title"])), "price": price,
+        "condition": _row_condition(row), "import_type": _import_type(row), "price": price,
         "price_text": _price_text(price), "url": affiliates.tag(store, row["url"]),
         "shipping_fee": fee, "shipping_text": text, "total": total, "total_text": _price_text(total),
         "instalments": shipping.instalments(store), "pickup": shipping.pickup(store),
@@ -1807,7 +1993,8 @@ def _to_dict(row: dict) -> dict:
     d["url"] = affiliates.tag(row["store"], d["url"])
     d["price_text"] = _price_text(row["price"])
     d["updated_at"] = row["updated_at"]
-    d["condition"] = _condition(_words(row["title"]))    # None = new; "refurbished", "display", "used", "open_box", "surplus"
+    d["condition"] = _row_condition(row)
+    d["import_type"] = _import_type(row)                 # "parallel" / "official" / None    # None = new; "refurbished", "display", "used", "open_box", "surplus"
     return d
 
 

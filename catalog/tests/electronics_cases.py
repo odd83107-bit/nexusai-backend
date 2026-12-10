@@ -111,6 +111,12 @@ CASES: list[tuple[str, dict]] = [
     ("טונר hp", {"top": 0, "sane_groups": True}), ("מחשב נייד", {"top": 0, "sane_groups": True}),
     ("מקרר", {"top": 0, "sane_groups": True, "grouped": True}), ("טלוויזיה 65 אינץ", {"top": 0, "sane_groups": True, "grouped": True}),
     ("זיכרון ddr5 16gb", {"top": 0, "sane_groups": True}), ("כרטיס מסך rtx", {"top": 0, "sane_groups": True}),
+    # ── inspector's findings, 2026-12-10 ──
+    ("W2190A", {"top": 0, "sane_groups": True, "condition_of": {"printerdeal": "compatible"}}),      # "תואם" only in its link
+    ("WH-1000XM5", {"top": 0, "sane_groups": True, "lead_cheapest": True, "grouped_min": 4}),
+    ("65QNED80A6A", {"top": 1, "any": ["65qned80a6a"], "new_only": 1, "grouped_min": 5, "sane_groups": True}),   # display after
+    ("AirPods Pro 3", {"top": 0, "sane_groups": True, "grouped_min": 4}),
+    ("מזגן עילי 240NG", {"top": 0, "sane_groups": True, "one_family": ["solo", "apollo", "supreme", "alpha", "joy"]}),
     # ── the ordinary kind leads a bare type, with or without a cheapest-word ──
     ("המקרר הכי זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
     ("מקרר זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
@@ -175,6 +181,21 @@ def main(argv: list[str]) -> int:
                   for n, h in enumerate(results[:want["top"]], 1) if want.get("condition") and h.get("condition") != want["condition"]]
         if want.get("sane_groups"):
             wrong += insane(results)
+        for n, h in enumerate(results, 1):
+            offers = [h] + h["other_offers"]
+            if want.get("lead_cheapest") and len(offers) > 1:
+                on = "total" if h["shipping_all_known"] else "price"      # the measure the comparison line names
+                if h[on] > min(o[on] for o in offers):
+                    wrong.append(f"#{n} lead {h['store']} {h[on]} is not the cheapest {on} of its group")
+            if want.get("one_family") and len(offers) > 1:
+                families = {next((f for f in want["one_family"] if f in o["title"].lower()), "") for o in offers} - {""}
+                if len(families) > 1:
+                    wrong.append(f"#{n} groups different models: {sorted(families)}")
+            for o in offers:
+                if o["store"] in want.get("condition_of", {}) and o.get("condition") != want["condition_of"][o["store"]]:
+                    wrong.append(f"#{n} {o['store']} has condition {o.get('condition')}, expected {want['condition_of'][o['store']]}")
+        if want.get("grouped_min") and not any(h["stores_count"] >= want["grouped_min"] for h in results):
+            wrong.append(f"no result compares {want['grouped_min']} stores or more")
         if want.get("grouped") and not any(h["stores_count"] >= 2 for h in results):
             wrong.append("no result compares two stores")
         for n, h in enumerate(results[:want["top"]], 1):
