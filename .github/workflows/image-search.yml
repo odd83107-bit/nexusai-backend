@@ -5,6 +5,8 @@ name: Image search
 # changed since the files of the previous run. Nothing heavy runs on the web server or on anyone's computer.
 
 on:
+  schedule:
+    - cron: "23 */4 * * *"
   workflow_dispatch:
     inputs:
       engines:
