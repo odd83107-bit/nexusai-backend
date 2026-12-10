@@ -1,0 +1,14 @@
+# Keys enabled by the second integrator (games, furniture, books, general, music, pharma leftovers). Same format as
+# enabled.txt; the loader reads every enabled*.txt. Evidence per store: purchase-audit-verticals.json.
+# games batch 3 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button on each
+inbartoy
+magikids
+kitos
+jedcards
+supertoy
+playetz
+yanshoofi
+toystore
+girudim
+pollitos
+# games held: pokebliss (whole site at VAT-free Eilat prices), toyland (rows are baby car seats, not games), arcadia (2 of 48 second-hand games not marked in the title), gltcg, myst, pokezone (held by discovery); the 12 Shopify shops (toysrus, brickland, puzzleworld, animemarket, toishop, legoisrael, modino, popimon, choopy, hapopionerit, japan2il, shoppingzol) have no "endpoint" in discovered-games.json, so the loader skips them
