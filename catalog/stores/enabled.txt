@@ -332,3 +332,5 @@ divamakeup
 bbk
 shilatbio
 # still held: baitbari ('from' wording on every product page, all supplements), nirtech ('not including VAT' text on every page), rikotek (4 rows only)
+# prohair: owner's decision 2026-12-10 - nail-product shops go in. 5/5 prices vs pages, VAT included, open to every shopper (my survey + the pharma session's re-check)
+prohair

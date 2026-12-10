@@ -3566,5 +3566,20 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים, טופס הזמנה של Konimbo בכולם.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "prohair",
+    "name": "פרו הייר",
+    "url": "https://www.prohair.co.il",
+    "source": "discovered-pharma.json",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "professional_supplies"
+    ],
+    "vertical": "pharma",
+    "evidence": "5 מתוך 5 מחירים זהים לדף, כפתור הוספה לסל, מחירים כוללים מע\"מ, מכירה פתוחה לכולם; החלטת הבעלים 10.12.2026: חנויות מוצרי ציפורניים נכנסות.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]
