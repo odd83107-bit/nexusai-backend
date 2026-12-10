@@ -16,7 +16,12 @@ CADDY_DIR=/etc/nexus/caddy
 ENV_FILE=/etc/nexus/backend.env
 LOG=/var/log/nexus-deploy.log
 SRC=/opt/nexus/src
-MEMORY=${NEXUS_MEMORY:-700m}
+# Limits follow the machine: they rise by themselves when the instance is resized (t3.small 2 GB -> t3.large 8 GB).
+TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
+if   [ "$TOTAL_MB" -ge 7000 ]; then DEFAULT_MEMORY=2500m; KEEP_WARM=1
+elif [ "$TOTAL_MB" -ge 3500 ]; then DEFAULT_MEMORY=1200m; KEEP_WARM=""
+else                                DEFAULT_MEMORY=700m;  KEEP_WARM=""; fi
+MEMORY=${NEXUS_MEMORY:-$DEFAULT_MEMORY}
 DRAIN_SECONDS=90
 MIN_FREE_MB=700   # a code-only build adds ~100 MB of layers (Chromium and pip layers are reused, see the Dockerfile)
 
@@ -54,6 +59,16 @@ write_caddy() {
 		}
 	}"
   fi
+  # On a large machine the previous version stays running as a warm spare: if the live slot stops answering,
+  # Caddy sends visitors to it until the live one is back.
+  local warm warm_upstream="" warm_policy=""
+  warm=$(cat "$STATE/warm" 2>/dev/null)
+  if [[ "$warm" =~ ^810[12]$ ]] && [ "$warm" != "$2" ] && [ -z "$3" ]; then
+    warm_upstream=" 127.0.0.1:$warm"
+    warm_policy="
+			lb_policy first
+			fail_duration 10s"
+  fi
   cat > "$CADDY_DIR/Caddyfile.new" <<EOF
 $1 {
 	encode zstd gzip
@@ -69,7 +84,7 @@ $1 {
 	}$status_block
 	handle {
 		# A request that arrives while the backend restarts waits for it instead of failing.
-		reverse_proxy 127.0.0.1:$2 {
+		reverse_proxy 127.0.0.1:$2$warm_upstream {$warm_policy
 			lb_try_duration 25s
 			lb_try_interval 500ms
 		}
@@ -186,6 +201,7 @@ fi
 log "built in $(( $(date +%s) - STARTED ))s, $(free_mb) MB free"
 
 NEW_COLOUR=blue; [ "$LIVE_COLOUR" = blue ] && NEW_COLOUR=green
+rm -f "$STATE/warm"   # the spare slot, if any, is the one the new version is about to use
 NEW_PORT=$(port_of "$NEW_COLOUR")
 run_backend "$NEW_COLOUR" "$LATEST"
 OK=""
@@ -233,9 +249,14 @@ log "LIVE: $LATEST on $NEW_COLOUR (port $NEW_PORT)"
 
 if [ -n "$LIVE_COLOUR" ]; then
   sleep "$DRAIN_SECONDS"
+  if [ -n "$KEEP_WARM" ]; then
+    echo "$OLD_PORT" > "$STATE/warm"
+    log "old version on $LIVE_COLOUR kept running as a warm spare"
+  else
+    docker rm -f "nexus-$LIVE_COLOUR" >/dev/null 2>&1
+    log "old version on $LIVE_COLOUR stopped"
+  fi
   write_caddy "$HOST" "$NEW_PORT" "" "$LATEST" "$NOW" && ensure_caddy reload
-  docker rm -f "nexus-$LIVE_COLOUR" >/dev/null 2>&1
-  log "old version on $LIVE_COLOUR stopped"
 fi
 # The disk is 50 GB now: the previous images stay two days (a roll-back needs no rebuild) and the build cache a
 # week (builds reuse the pip and Chromium layers). Below 5 GB free everything unused goes, as before.

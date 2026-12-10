@@ -26,6 +26,11 @@ IL_URL=http://127.0.0.1:8000/catalog/il.db
 IL_LOG=/home/ec2-user/il_crawl.log
 LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
+# Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
+TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=800m; FRESH_PARALLEL=4
+elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3
+else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; fi
 MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
 
 log() { echo "$(date -u +%FT%TZ) [$JOB] $*" >> "$LOG"; }
@@ -133,11 +138,11 @@ EOF
   if image=$(live_image) && docker run --rm "$image" cat /app/deploy/crawl.sh > /opt/nexus/crawl.sh.new 2>/dev/null      && [ -s /opt/nexus/crawl.sh.new ] && bash -n /opt/nexus/crawl.sh.new; then
     chmod 755 /opt/nexus/crawl.sh.new && mv /opt/nexus/crawl.sh.new /opt/nexus/crawl.sh
     mkdir -p /etc/systemd/system/ilcrawl.service.d
-    cat > /etc/systemd/system/ilcrawl.service.d/nexus.conf <<'EOF'
+    cat > /etc/systemd/system/ilcrawl.service.d/nexus.conf <<EOF
 [Service]
 ExecStart=
 ExecStart=/opt/nexus/crawl.sh
-MemoryMax=900M
+MemoryMax=$CRAWL_MEMORY
 MemorySwapMax=0
 TimeoutStartSec=infinity
 EOF
@@ -205,7 +210,7 @@ ms = sorted(int(r[6]) for r in rows if int(r[6]) >= 0)
 p90 = ms[int(len(ms) * 0.9)] if ms else -1
 fails = sum(1 for r in rows if int(r[6]) < 0)
 low = min((int(r[7]) for r in rows if int(r[7]) >= 0), default=-1)
-ladder = [6, 10, 16, 24]
+ladder = [6, 10, 16, 24, 32]
 i = max([k for k, v in enumerate(ladder) if v <= p] or [0])
 kl = [8, 12, 20]
 j = max([n for n, v in enumerate(kl) if v <= k] or [0])
@@ -277,7 +282,7 @@ apply_merge() {
   local before after started=$(date +%s)
   before=$(count "$WORK/catalog.db")
   cp "$WORK/catalog.db" "$WORK/next.db"
-  if ! docker run --rm --network none --memory 500m --memory-swap 500m -v "$WORK":/data -e CATALOG_DB=/data/next.db \
+  if ! docker run --rm --network none --memory "$MERGE_MEMORY" --memory-swap "$MERGE_MEMORY" -v "$WORK":/data -e CATALOG_DB=/data/next.db \
         "$image" python -m catalog.merge /data/$1 > "$WORK/merge.out" 2>&1; then
     log "MERGE FAILED, catalogue left as it was: $(tail -3 "$WORK/merge.out" | tr '\n' ' ' | cut -c1-300)"
     rm -f "$WORK/next.db" "$WORK/$1"; return 1
@@ -436,8 +441,8 @@ PY
   log "crawling now, on their own: $keys"
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
-  docker run --rm --network host --memory 250m --memory-swap 250m -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL=2 -e CRAWL_STORE_MINUTES=180 \
+  docker run --rm --network host --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_STORE_MINUTES=180 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1
