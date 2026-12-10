@@ -22,7 +22,7 @@ import httpx
 from ..models import Product
 from .pharma_rules import classify
 
-VERTICALS = ("pharma", "games", "furniture")
+VERTICALS = ("pharma", "games", "furniture", "music", "books", "general")
 LEFT_OUT = frozenset(("rx", "cannabis", "adult"))
 
 

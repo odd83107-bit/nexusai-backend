@@ -18,7 +18,8 @@ from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carters,
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
 _FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "fashion", "discovered-sports.json": "sports",
-                  "discovered-pharma.json": "pharma", "discovered-games.json": "games", "discovered-furniture.json": "furniture"}
+                  "discovered-pharma.json": "pharma", "discovered-games.json": "games", "discovered-furniture.json": "furniture",
+                  "discovered-music.json": "music", "discovered-books.json": "books", "discovered-general.json": "general"}
 
 STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug_full, lastprice, citydeal, brimag, dynamica, electricshop,
