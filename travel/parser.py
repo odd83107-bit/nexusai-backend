@@ -128,20 +128,27 @@ _MON_EN_RE = r"(?<![a-z])" + _alt({k: 0 for k in _MON if re.match("[a-z]", k)}) 
 _WD = {"ראשון": 6, "שני": 0, "שלישי": 1, "רביעי": 2, "חמישי": 3, "שישי": 4, "שבת": 5,
        "sunday": 6, "monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5}
 
-_FLIGHT_W = {"טיסה", "טיסות", "טיסת", "לטוס", "טס", "טסים", "טסה", "כרטיס", "כרטיסים", "כרטיסי", "flight",
-             "flights", "fly", "flying", "airfare", "ticket", "tickets", "airline", "טיסתי"}
-_STAY_W = {"מלון", "מלונות", "לינה", "ללון", "לישון", "צימר", "צימרים", "דירה", "דירת", "וילה", "אכסניה",
-           "הוסטל", "אירוח", "חדר", "חדרים", "hotel", "hotels", "stay", "apartment", "hostel", "resort",
-           "airbnb", "accommodation", "room", "rooms", "lodging", "bnb", "villa", "מלונית", "בקתה", "יחידת"}
-_BOTH_W = {"שניהם", "both", "חבילה", "package"}
-_TRAVEL_W = {"חופשה", "טיול", "נסיעה", "נופש", "לנפוש", "לטייל", "vacation", "holiday", "trip", "travel",
-             "טיולים", "חופש", "לנסוע", "getaway", "weekend"}
+# STRONG words claim a query for travel on their own. WEAK words ("כרטיס", "חדר", "טיול", "חבילה" ...) are everyday
+# product words too ("כרטיס זיכרון", "ארון לחדר", "עגלת טיול", "חבילת גלישה"), so they count ONLY together with a
+# travel signal: a strong word, a recognised place, or an open travel conversation (context from the last turn).
+_FLIGHT_W = {"טיסה", "טיסות", "טיסת", "לטוס", "טסים", "flight", "flights", "fly", "flying", "airfare", "טיסתי"}
+_FLIGHT_WEAK = {"כרטיס", "כרטיסים", "כרטיסי", "ticket", "tickets", "airline", "טס", "טסה"}
+_STAY_W = {"מלון", "מלונות", "לינה", "ללון", "צימר", "צימרים", "אכסניה", "הוסטל", "hotel", "hotels", "hostel",
+           "airbnb", "accommodation", "lodging", "bnb", "מלונית"}
+_STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חדרים", "לישון", "stay", "apartment", "resort", "room", "rooms",
+              "villa", "בקתה", "יחידת"}
+_BOTH_W = {"שניהם", "both", "חבילה", "package"}                      # all weak
+_TRAVEL_W = {"חופשה", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
+_TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
 _PRODUCT_W = {"מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
               "טלוויזיה", "טלויזיה", "מחשב", "אייפון", "סמסונג", "שואב", "מכונת", "ספה", "מיטה", "מזרן", "כיסא",
               "שולחן", "מדף", "אוזניות", "טלפון", "סלולרי", "מקלדת", "עכבר", "מסך", "לפטופ", "מזגן", "תנור",
-              "מיקרוגל", "מכשיר", "שעון", "בגד", "בגדי", "חולצה", "מכנסיים", "שמלה", "מעיל", "מחצלת", "אוהל",
+              "מיקרוגל", "מכשיר", "שעון", "בגד", "בגדי", "חולצה", "חולצת", "מכנסיים", "שמלה", "מעיל", "מחצלת", "אוהל",
               "ילקוט", "luggage", "suitcase", "backpack", "camera", "adapter", "charger", "laptop", "phone",
-              "tv", "fridge", "shoes", "sofa", "mattress", "headphones", "טאבלט", "משקפי", "מצלמות"}
+              "tv", "fridge", "shoes", "sofa", "mattress", "headphones", "טאבלט", "משקפי", "מצלמות",
+              "זיכרון", "sim", "סים", "אשראי", "מתנה", "טיסן", "טיסנים", "רחפן", "רחפנים", "מלונאית", "מלונאי", "עגלה",
+              "עגלת", "מזוודת", "ארון", "כדור", "משחק", "ספר", "צעצוע", "gb", "ssd", "usb", "sd", "כבל", "מגבת",
+              "מצעים", "סדין", "שמיכה", "כוס", "בקבוק", "drone", "card", "memory"}
 _NOT_PLACE = {"כיוון", "הלוך", "חזרה", "וחזרה", "אחד", "אחת", "שבוע", "לילות", "ימים", "מבוגרים", "ילדים", "ילד",
               "תינוק", "חדר", "חדרים", "זוג", "לבד", "גמיש", "ישיר", "זול", "בבקשה", "תמצא", "מחפש", "רוצה", "אפשר",
               "ישירה", "הבא", "הקרוב", "מחר", "היום", "בחודש", "אחרי", "גמישים", "תאריכים", "משפחה", "ביזנס"}
@@ -215,7 +222,7 @@ _EMPTY = ["intent", "also_stay", "origin", "destination", "anywhere", "depart", 
           "budget", "cabin", "family", "people"]
 
 
-def _extract(text0: str, today: _dt.date, ctx_intent: Optional[str]) -> Dict[str, Any]:
+def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     t = _norm(text0)
     w = t
     out: Dict[str, Any] = {k: None for k in _EMPTY}
@@ -447,16 +454,25 @@ def _extract(text0: str, today: _dt.date, ctx_intent: Optional[str]) -> Dict[str
     toks = [x for x in _clean_phrase(w).split(" ") if x]
     allw = [x for x in _clean_phrase(t).split(" ") if x]
     f = any(_is_word(x, _FLIGHT_W) for x in allw)
-    s = any(_is_word(x, _STAY_W) for x in allw) or (out["rooms"] is not None and not f)
-    b = any(_is_word(x, _BOTH_W) for x in allw)
+    s = any(_is_word(x, _STAY_W) for x in allw)
     tw = any(_is_word(x, _TRAVEL_W) for x in allw)
     prod = any(_is_word(x, _PRODUCT_W) for x in allw)
-    if re.search(r"round[ -]?trip|one[ -]?way|הלוך וחזור|הלוך חזור|כיוון אחד|הלוך בלבד", t):
-        f = True
     places = _find_places(toks, False)
+    # weak words need a travel signal next to them (see the vocabulary note)
+    signal = f or s or tw or bool(places) or has_ctx
+    fw = any(_is_word(x, _FLIGHT_WEAK) for x in allw) or bool(
+        re.search(r"round[ -]?trip|one[ -]?way|הלוך וחזור|הלוך חזור|כיוון אחד|הלוך בלבד", t))
+    sw = any(_is_word(x, _STAY_WEAK) for x in allw) or out["rooms"] is not None
+    b = signal and any(_is_word(x, _BOTH_W) for x in allw)
+    if signal:
+        f = f or fw
+        s = s or (sw and not f)
+        tw = tw or any(_is_word(x, _TRAVEL_WEAK) for x in allw)
     if not (f or s or b) and (places or out["depart"] or out["month"]) and not prod:
         f = any(_fuzzy_word(x, list(_FLIGHT_W)) for x in allw)
         s = any(_fuzzy_word(x, list(_STAY_W)) for x in allw)
+        if f or s:                                # a typo of a strong word is a signal for the weak ones too
+            b = any(_is_word(x, _BOTH_W) for x in allw)
     if (f or s or b or tw or out["depart"] or out["nights"]) and not prod:
         places = _find_places(toks, True)
     origin = dest = None
@@ -479,6 +495,10 @@ def _extract(text0: str, today: _dt.date, ctx_intent: Optional[str]) -> Dict[str
                 origin, dest = cities[0]["entry"], rest[1]["entry"]
     if dest is None and rest:
         dest = (marked or rest)[0]["entry"]
+    used = set()
+    for p in places:
+        used.update(range(p["i"], p["i"] + p.get("n", 1)))
+    out["_bare"] = not [x for i, x in enumerate(toks) if i not in used and len(x) > 1 and not x.isdigit()]
     out["_origin"], out["_dest"] = origin, dest
     out["_flags"] = (f, s, b, tw, prod)
     return out
@@ -508,7 +528,8 @@ def _find_places(toks: List[str], allow_fuzzy: bool) -> List[Dict[str, Any]]:
                         if cand in _PLACE:
                             got = (_PLACE[cand], pref)
                     elif n == 1 and len(cand) >= 4 and not cand.isdigit() and not _is_word(first, _NOT_PLACE) and not any(
-                            _is_word(first, v) for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W, _BOTH_W, _PRODUCT_W)):
+                            _is_word(first, v) for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W, _BOTH_W, _PRODUCT_W, _FLIGHT_WEAK,
+                                                         _STAY_WEAK, _TRAVEL_WEAK)):
                         k = _SKEL.get(_skeleton(cand))
                         if not k and len(cand) >= 5:
                             cm = difflib.get_close_matches(cand, pools, n=1, cutoff=0.86)
@@ -518,7 +539,7 @@ def _find_places(toks: List[str], allow_fuzzy: bool) -> List[Dict[str, Any]]:
                     if got:
                         break
                 if got:
-                    hits.append({"i": i, "fuzzy": fuzzy_pass, "entry": got[0], "prefix": got[1][-1:] if got[1] else "",
+                    hits.append({"i": i, "n": n, "fuzzy": fuzzy_pass, "entry": got[0], "prefix": got[1][-1:] if got[1] else "",
                                  "prev": toks[i - 1] if i else ""})
                     for j in range(i, i + n):
                         used[j] = True
@@ -590,9 +611,10 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     ctx = _ctx_load(context or {})
     awaiting = ctx.pop("_awaiting", None)
     text = (query or "").strip()[:500]
-    x = _extract(text, today, ctx.get("intent"))
+    x = _extract(text, today, bool(ctx))
     org_e, dst_e = x.pop("_origin"), x.pop("_dest")
     f, s, b, tw, prod = x.pop("_flags")
+    only_place = x.pop("_bare")
 
     if prod:
         msg_intent = None
@@ -644,7 +666,8 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     intent = explicit.get("intent") or "unknown"
     dest = explicit.get("destination")
     foreign = dest is not None and not dest["domestic"]
-    is_travel = (not prod) and (intent != "unknown" or foreign or tw or bool(base and awaiting))
+    # a foreign place alone ("ברצלונה", "פריז ב-3 במרץ") is travel; a place inside other words ("כדור ברצלונה") is not
+    is_travel = (not prod) and (intent != "unknown" or (foreign and (only_place or bool(base))) or tw or bool(base and awaiting))
     if not is_travel:
         return {"is_travel": False, "intent": "unknown", "slots": {}, "context": {}, "question": None,
                 "awaiting": None, "defaults_used": []}
