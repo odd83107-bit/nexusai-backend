@@ -1,0 +1,23 @@
+{
+ "files": {
+  "vectors-fashion.npz": {
+   "engine": "fashion",
+   "model": "fashion-siglip-v1",
+   "products": 91231,
+   "rows": 146115,
+   "bytes": 22363838,
+   "sha256": "5d6c7517b85eaedb5f49dea9b2c380de55716cc4f5931ecfe20c85b3597b6b46"
+  }
+ },
+ "models": {
+  "fashion-siglip-v1": {
+   "onnx": "model-fashion-siglip-v1.onnx",
+   "card": "model-fashion-siglip-v1.json"
+  }
+ },
+ "written": "2026-12-10T11:31Z",
+ "labels": {
+  "file": "labels.json",
+  "sha256": "1f31180535912745fff0dea7e2da65bb6dde5eccb4d11304fa3146a388a80e97"
+ }
+}

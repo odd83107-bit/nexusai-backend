@@ -1,0 +1,96 @@
+{
+ "fashion": {
+  "products": 91231,
+  "images": 146115,
+  "kinds": {
+   "*": {
+    "sampled": 19672,
+    "in_two_stores": 2416,
+    "first": 0.707,
+    "first_ci": [
+     0.688,
+     0.725
+    ],
+    "top3": 0.8328,
+    "top3_ci": [
+     0.817,
+     0.847
+    ],
+    "cards": 0.8535,
+    "cards_ci": [
+     0.839,
+     0.867
+    ],
+    "kind_recognised": 0.9396,
+    "found": null,
+    "high": null
+   },
+   "clothing": {
+    "sampled": 7521,
+    "in_two_stores": 704,
+    "first": 0.6605,
+    "first_ci": [
+     0.625,
+     0.695
+    ],
+    "top3": 0.6989,
+    "top3_ci": [
+     0.664,
+     0.732
+    ],
+    "cards": 0.7202,
+    "cards_ci": [
+     0.686,
+     0.752
+    ],
+    "kind_recognised": 0.9446,
+    "found": null,
+    "high": null
+   },
+   "other": {
+    "sampled": 3259,
+    "in_two_stores": 209,
+    "first": 0.6603,
+    "first_ci": [
+     0.594,
+     0.721
+    ],
+    "top3": 0.7081,
+    "top3_ci": [
+     0.643,
+     0.766
+    ],
+    "cards": 0.7129,
+    "cards_ci": [
+     0.648,
+     0.77
+    ],
+    "kind_recognised": 0.5981,
+    "found": null,
+    "high": null
+   },
+   "shoes": {
+    "sampled": 8892,
+    "in_two_stores": 1503,
+    "first": 0.7352,
+    "first_ci": [
+     0.712,
+     0.757
+    ],
+    "top3": 0.9128,
+    "top3_ci": [
+     0.898,
+     0.926
+    ],
+    "cards": 0.9355,
+    "cards_ci": [
+     0.922,
+     0.947
+    ],
+    "kind_recognised": 0.9847,
+    "found": null,
+    "high": null
+   }
+  }
+ }
+}

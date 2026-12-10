@@ -1,0 +1,10 @@
+{
+ "fashion": {
+  "photos": 60,
+  "with_any_text": 15,
+  "with_a_catalogue_code": 0,
+  "code_is_the_product": 0,
+  "ms_median": 164,
+  "ms_p95": 259
+ }
+}
