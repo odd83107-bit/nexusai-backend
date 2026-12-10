@@ -28,9 +28,11 @@ LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
 # Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=1500m; FRESH_PARALLEL=4
-elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3
-else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; fi
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=12; FRESH_BATCH=120
+elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3; FRESH_KONIMBO=4; FRESH_BATCH=40
+else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; FRESH_KONIMBO=2; FRESH_BATCH=40; fi
+GROCERY_DIR=$STATE/grocery   # mounted read-only into the backend as /grocery (GROCERY_DB=/grocery/grocery.db)
+GROCERY_MEMORY=1200m
 MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
 
 log() { echo "$(date -u +%FT%TZ) [$JOB] $*" >> "$LOG"; }
@@ -132,6 +134,29 @@ AccuracySec=5s
 [Install]
 WantedBy=timers.target
 EOF
+  cat > /etc/systemd/system/nexus-grocery.service <<EOF
+[Unit]
+Description=Load the supermarkets' official price files into the grocery database
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=$self grocery
+TimeoutStartSec=12h
+Nice=15
+EOF
+  cat > /etc/systemd/system/nexus-grocery.timer <<'EOF'
+[Unit]
+Description=Grocery prices: full load at 04:30 Israel time, a refresh at 14:00
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+OnCalendar=*-*-* 12:00:00 UTC
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+EOF
   cat > /etc/systemd/system/nexus-secupdate.service <<EOF
 [Unit]
 Description=Install operating-system security updates and a newer Caddy image
@@ -190,7 +215,9 @@ EOF
   # Housekeeping that is always safe: package-manager cache and old systemd journal.
   dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
-  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer >/dev/null 2>&1
+  systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer nexus-grocery.timer >/dev/null 2>&1
+  # The very first load does not wait for the night.
+  [ -s "$GROCERY_DIR/grocery.db" ] || systemctl start --no-block nexus-grocery.service
   log "timers installed"
 }
 
@@ -224,6 +251,61 @@ secupdate() {
     log "caddy image updated, containers recreated"
   fi
   date -u +%FT%TZ > "$STATE/secupdate.done"
+}
+
+# Grocery prices (see grocery/README.md): every chain that publishes its price files openly, one chain after
+# another, one connection, one second between requests (the ingest's own politeness). The work is done on a copy
+# (grocery.new.db: files already loaded are skipped, so the midday run is a short refresh), checked, and swapped
+# in with one rename; the backend sees the new file by its changed time. The previous database is kept.
+grocery() {
+  exec 5>/run/nexus-grocery.lock
+  flock -n 5 || exit 0
+  local image chains chain started=$(date +%s) t0 ok=0 failed="" before after
+  image=$(live_image) || return 0
+  mkdir -p "$GROCERY_DIR"; chmod 755 "$GROCERY_DIR"
+  if [ "$(free_mb)" -lt 8000 ]; then log "only $(free_mb) MB disk free, grocery load skipped"; return 1; fi
+  docker image inspect "$image" >/dev/null 2>&1 || return 0
+  chains=$(docker run --rm --network none "$image" python -c 'from grocery.ingest import CHAINS; print(" ".join(CHAINS))' 2>/dev/null) \
+    || { log "this version has no grocery package"; return 0; }
+  rm -f "$GROCERY_DIR/grocery.new.db"*
+  [ -s "$GROCERY_DIR/grocery.db" ] && cp "$GROCERY_DIR/grocery.db" "$GROCERY_DIR/grocery.new.db"
+  : > "$GROCERY_DIR/ingest.out"
+  log "grocery load started: $chains"
+  for chain in $chains; do
+    t0=$(date +%s)
+    docker rm -f nexus-grocery-ingest >/dev/null 2>&1   # a chain that hangs is stopped after 4 hours
+    if timeout 14400 docker run --rm --name nexus-grocery-ingest --network host --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 \
+         -e PYTHONIOENCODING=utf-8 -v "$GROCERY_DIR":/data "$image" \
+         python grocery/ingest.py --chain "$chain" --branches 100000 --db /data/grocery.new.db >> "$GROCERY_DIR/ingest.out" 2>&1; then
+      ok=$(( ok + 1 ))
+      log "grocery $chain: $(( $(date +%s) - t0 ))s $(grep -a "^\[$chain\] {" "$GROCERY_DIR/ingest.out" | tail -1 | cut -c1-200)"
+    else
+      failed="$failed $chain"
+      log "grocery $chain FAILED after $(( $(date +%s) - t0 ))s: $(tail -2 "$GROCERY_DIR/ingest.out" | tr '\n' ' ' | cut -c1-240)"
+    fi
+  done
+  if [ "$ok" -eq 0 ]; then log "grocery: no chain loaded, database left as it was"; rm -f "$GROCERY_DIR/grocery.new.db"*; return 1; fi
+  docker run --rm --network none --memory "$GROCERY_MEMORY" --memory-swap "$GROCERY_MEMORY" --cpus 1 -v "$GROCERY_DIR":/data "$image" \
+    python grocery/products.py --db /data/grocery.new.db > "$GROCERY_DIR/products.out" 2>&1 \
+    || { log "grocery: product layer FAILED, database left as it was: $(tail -2 "$GROCERY_DIR/products.out" | tr '\n' ' ' | cut -c1-240)"; rm -f "$GROCERY_DIR/grocery.new.db"*; return 1; }
+  numbers() { python3 -c 'import sqlite3,sys
+d = sqlite3.connect(sys.argv[1]); q = lambda s: d.execute(s).fetchone()[0]
+print(q("SELECT COUNT(*) FROM branches WHERE prices_at IS NOT NULL"), q("SELECT COUNT(*) FROM prices"), q("SELECT COUNT(*) FROM products"))' "$1" 2>/dev/null || echo "0 0 0"; }
+  python3 -c 'import sqlite3,sys; d = sqlite3.connect(sys.argv[1]); d.execute("PRAGMA wal_checkpoint(TRUNCATE)"); d.execute("PRAGMA journal_mode=DELETE"); d.close()' "$GROCERY_DIR/grocery.new.db" 2>/dev/null
+  after=$(numbers "$GROCERY_DIR/grocery.new.db"); before="0 0 0"
+  [ -s "$GROCERY_DIR/grocery.db" ] && before=$(numbers "$GROCERY_DIR/grocery.db")
+  # Never swap in a database that lost more than 30% of its branches or price rows.
+  if ! python3 -c 'import sys
+b, a = [int(x) for x in sys.argv[1].split()], [int(x) for x in sys.argv[2].split()]
+sys.exit(0 if a[1] > 0 and a[2] > 0 and a[0] >= b[0] * 0.7 and a[1] >= b[1] * 0.7 else 1)' "$before" "$after"; then
+    log "grocery: REFUSED the new database (branches prices products: was $before, new $after); the old one keeps serving"
+    mv -f "$GROCERY_DIR/grocery.new.db" "$GROCERY_DIR/grocery.refused.db"; return 1
+  fi
+  [ -s "$GROCERY_DIR/grocery.db" ] && cp -f "$GROCERY_DIR/grocery.db" "$GROCERY_DIR/grocery.prev.db"
+  chmod 644 "$GROCERY_DIR/grocery.new.db" && mv -f "$GROCERY_DIR/grocery.new.db" "$GROCERY_DIR/grocery.db"
+  rm -f "$GROCERY_DIR"/grocery.new.db-* "$GROCERY_DIR/grocery.refused.db"
+  echo "$(date -u +%FT%TZ) branches/prices/products: $after; $(( ($(date +%s) - started) / 60 )) minutes; $(du -m "$GROCERY_DIR/grocery.db" | cut -f1) MB; chains ok $ok, failed:${failed:- none}" > "$STATE/grocery.done"
+  log "grocery load done: $(cat "$STATE/grocery.done")"
 }
 
 # One line a minute: time, memory used / available (MB), load, crawls running, backend search ms, products.
@@ -305,7 +387,7 @@ status() {
     echo "last merge $(cat "$STATE/merge.done" 2>/dev/null)"
     echo "catalogue file $(stat -c '%s bytes, %y' "$PUB/catalog/catalog.db.gz" 2>/dev/null)"
     echo "crawl db $(stat -c '%s bytes, %y' "$IL_DB" 2>/dev/null); crawls running: $(pgrep -fc catalog.crawl)"
-    echo "limits for this machine (${TOTAL_MB} MB): crawl $CRAWL_MEMORY, merge $MERGE_MEMORY, new-store path $FRESH_MEMORY x$FRESH_PARALLEL; konimbo next round: $(cat "$STATE/crawl.konimbo" 2>/dev/null); warm spare port: $(cat "$STATE/warm" 2>/dev/null)"
+    echo "limits for this machine (${TOTAL_MB} MB): crawl $CRAWL_MEMORY, merge $MERGE_MEMORY, new-store path $FRESH_MEMORY, $FRESH_PARALLEL stores at once + $FRESH_KONIMBO Konimbo shops, up to $FRESH_BATCH a run; konimbo next round: $(cat "$STATE/crawl.konimbo" 2>/dev/null); warm spare port: $(cat "$STATE/warm" 2>/dev/null)"
     echo "crawl MemoryMax in effect: $(systemctl show ilcrawl.service -p MemoryMax --value 2>/dev/null); uptime: $(uptime -s 2>/dev/null)"
     echo; df -m / ; echo; free -m
     echo; docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' 2>/dev/null
@@ -314,7 +396,12 @@ status() {
     echo "crawl parallel next round: $(cat "$STATE/crawl.parallel" 2>/dev/null); crawl unit: $(systemctl show ilcrawl.service -p ExecStart --value 2>/dev/null | grep -o 'path=[^ ;]*' | head -1)"
     echo "crawl timer: $(systemctl cat ilcrawl.timer 2>/dev/null | grep -E '^On|^Persistent' | tr '
 ' ' ')"
+    echo "new stores waiting: $(cat "$PUB/status/queue.txt" 2>/dev/null)"
     echo "new stores being crawled on their own now: $(tr '\n' ' ' < "$STATE/fresh_running" 2>/dev/null)"
+    echo; echo "== grocery"
+    echo "last load: $(cat "$STATE/grocery.done" 2>/dev/null)"
+    echo "running now: $(systemctl is-active nexus-grocery.service 2>/dev/null); files so far: $(grep -ac 'gz=' "$GROCERY_DIR/ingest.out" 2>/dev/null); $(ls -la "$GROCERY_DIR" 2>/dev/null | grep -a 'grocery\.' | awk '{print $9"="int($5/1048576)"MB"}' | tr '\n' ' ')"
+    echo "last lines: $(tail -2 "$GROCERY_DIR/ingest.out" 2>/dev/null | cut -c1-160 | tr '\n' '|')"
     echo; echo "== security"
     echo "listening sockets: $(ss -Hltn 2>/dev/null | awk '{print $4}' | sort -u | tr '\n' ' ')"
     echo "port 8000 closed to the outside (firewall rules): $(iptables -S INPUT 2>/dev/null | grep -c 'dport 8000')"
@@ -477,9 +564,10 @@ for vertical, stores in STORES_BY_VERTICAL.items():
                           "woo": type(s).__name__ == "WooStore"}))
 ' > "$STATE/registry.jsonl" 2>/dev/null || { log "could not read the store registry"; return 1; }
   keys=$(python3 - "$STATE/registry.jsonl" "$WORK/catalog.db" "$STATE/pending.json" "$STATE/store_hashes.json" \
-           /home/ec2-user/il_crawl_running <<'PY'
+           /home/ec2-user/il_crawl_running "$FRESH_BATCH" <<'PY'
 import json, os, sqlite3, sys, time
 reg_path, cat, pend_path, hash_path, running_path = sys.argv[1:6]
+batch = int(sys.argv[6])
 reg = [json.loads(l) for l in open(reg_path) if l.strip()]
 have = {}
 if os.path.exists(cat):
@@ -514,9 +602,20 @@ for r in reg:
     if p.get("last_try") and now - p["last_try"] < 6 * 3600 and not changed:
         continue
     todo.append(k)
-# Stores that were launched least often go first, so a few slow stores cannot keep the others waiting.
-todo.sort(key=lambda k: pending[k].get("starts", 0))
-todo = todo[:40]
+# Every vertical moves: one store from each in turn (electronics, fashion, pharma, games, furniture ...).
+# Inside a vertical, stores launched least often go first, then the ones waiting longest.
+vertical = {r["key"]: r["vertical"] for r in reg}
+lanes = {}
+for k in sorted(todo, key=lambda k: (pending[k].get("starts", 0), pending[k].get("since", now))):
+    lanes.setdefault(vertical.get(k, "?"), []).append(k)
+todo = []
+while any(lanes.values()):
+    for v in list(lanes):
+        if lanes[v]:
+            todo.append(lanes[v].pop(0))
+todo = todo[:batch]
+for k in pending:
+    pending[k]["vertical"] = vertical.get(k, "?")
 for k in todo:
     pending[k]["starts"] = pending[k].get("starts", 0) + 1
 for k in list(pending):
@@ -537,21 +636,23 @@ PY
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
   docker run --rm --network host --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_STORE_MINUTES=180 \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=180 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &
-  # While the crawl runs (general stores FRESH_PARALLEL at a time, Konimbo shops on their own limit), every
-  # 10 minutes the stores that have finished so far are merged and published; nobody waits for the slowest.
-  local crawl_pid=$! merged_stores=0 now_stores tick=0
+  # While the crawl runs (general stores FRESH_PARALLEL at a time, Konimbo shops in their own lane), it is checked
+  # every minute: as soon as another store has finished, what is finished so far is merged and published. Merges
+  # are at least 3 minutes apart, because each one makes the backend load the whole catalogue again.
+  local crawl_pid=$! merged_stores=0 now_stores last_merge=0
   while kill -0 "$crawl_pid" 2>/dev/null; do
-    sleep 30; tick=$(( tick + 1 ))
-    [ $(( tick % 20 )) -eq 0 ] || continue
+    sleep 60
+    [ $(( $(date +%s) - last_merge )) -ge 180 ] || continue
     now_stores=$(python3 -c 'import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute("SELECT COUNT(DISTINCT store) FROM products").fetchone()[0])' "$WORK/fresh.db" 2>/dev/null || echo 0)
     [ "$now_stores" -gt "$merged_stores" ] || continue
     python3 -c 'import sqlite3,sys; s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close()' "$WORK/fresh.db" "$WORK/fresh_part.db" 2>/dev/null || continue
     if flock -w 600 8; then
       image=$(live_image) && apply_merge fresh_part.db "new stores so far: $now_stores finished" && merged_stores=$now_stores
+      last_merge=$(date +%s)
       flock -u 8
     fi
     rm -f "$WORK/fresh_part.db"
@@ -586,14 +687,31 @@ PY
 }
 
 publish_pending() {
-  python3 - "$STATE/pending.json" > "$PUB/status/pending.json.tmp" <<'PY' && mv "$PUB/status/pending.json.tmp" "$PUB/status/pending.json"
+  python3 - "$STATE/pending.json" "$PUB/status/queue.txt" "$STATE/fresh_running" > "$PUB/status/pending.json.tmp" <<'PY' && mv "$PUB/status/pending.json.tmp" "$PUB/status/pending.json"
 import json, sys, time
 try:
     p = json.load(open(sys.argv[1]))
 except Exception:
     p = {}
 fmt = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)) if t else None
-print(json.dumps({k: {"since": fmt(v.get("since")), "why": v.get("why"), "last_try": fmt(v.get("last_try")),
+try:
+    running = {l.strip() for l in open(sys.argv[3]) if l.strip()}
+except OSError:
+    running = set()
+# The queue in one line: stores never tried yet, the one waiting longest, how many per vertical.
+untried = {k: v for k, v in p.items() if not v.get("last_try")}
+per = {}
+for v in untried.values():
+    per[v.get("vertical", "?")] = per.get(v.get("vertical", "?"), 0) + 1
+line = "%d not yet crawled (%d of them being crawled now), %d tried and gave nothing" % (
+    len(untried), len(running & set(untried)), len(p) - len(untried))
+if untried:
+    k = min(untried, key=lambda k: untried[k].get("since") or 0)
+    line += "; waiting longest: %s, %.1f hours; by vertical: %s" % (
+        k, (time.time() - (untried[k].get("since") or time.time())) / 3600,
+        ", ".join("%s %d" % kv for kv in sorted(per.items())))
+open(sys.argv[2], "w").write(line + "\n")
+print(json.dumps({k: {"since": fmt(v.get("since")), "why": v.get("why"), "vertical": v.get("vertical"), "last_try": fmt(v.get("last_try")),
                       "result": v.get("result"), "from_this_server": v.get("from_this_server")}
                   for k, v in sorted(p.items())}, ensure_ascii=False, indent=1))
 PY
@@ -630,5 +748,6 @@ case "$JOB" in
   sample)  sample; [ $(( 10#$(date +%M) % 5 )) -eq 0 ] && status ;;   # the status page is never older than 5 minutes
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
+  grocery) grocery; status ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac

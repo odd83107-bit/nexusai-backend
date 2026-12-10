@@ -93,7 +93,13 @@ async def main(vertical: str, only: list[str]) -> int:
         except (OSError, ValueError):
             times = {}
     unknown = max(times.values(), default=0) + 1
-    modules.sort(key=lambda m: -times.get(m.KEY, unknown))
+    if times or not only:
+        modules.sort(key=lambda m: -times.get(m.KEY, unknown))
+    else:
+        # No timings and an explicit list (the new-store lane): keep the caller's order, which alternates verticals.
+        seen: set[str] = set()
+        modules = [m for m in modules if not (m.KEY in seen or seen.add(m.KEY))]
+        modules.sort(key=lambda m: only.index(m.KEY))
     gate = asyncio.Semaphore(PARALLEL_STORES)
     konimbo_gate = asyncio.Semaphore(KONIMBO_PARALLEL)
     running: set[str] = set()
