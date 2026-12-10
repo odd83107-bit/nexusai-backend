@@ -19,3 +19,32 @@ laline
 premierdeadsea
 lavido
 thebeauty
+
+# general (home, garden, pets), Shopify, batch 1
+gardencenter
+zer4u
+mashtelaonline
+petparadise
+tupperware
+bark
+
+# music, Shopify
+djzone
+coral
+
+# --- fashion and sports, batch 3 (WooCommerce) ---
+trekomania
+tzz
+funkiershop
+trekmarket
+newstar
+purpleilat
+annnafashion
+tik4u
+uvsunway
+biktataor
+stor75
+leaderkids
+kbfashion
+assafpelleg
+alter
