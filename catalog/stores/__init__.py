@@ -10,8 +10,9 @@ import glob
 import json
 import os
 
-from . import (ace, brimag, bug_full, camera, citydeal, dynamica, electricshop, hye, ivory, konimbo, lastprice, midea,
-               nespresso, officedepot, onepc, p1000, partner, petcom, samsung, ucp, woocommerce, xiaomi_il)
+from . import (ace, aldo, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, gali,
+               golf, hye, intima, ivory, konimbo, lastprice, midea, nespresso, newbalance, nike, officedepot, onepc,
+               p1000, partner, petcom, rikushet, samsung, ucp, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -20,8 +21,9 @@ _FILE_VERTICAL = {"discovered.json": "electronics", "discovered-fashion.json": "
 STORES_BY_VERTICAL: dict[str, list] = {
     "electronics": [*woocommerce.STORES, *ucp.STORES, bug_full, lastprice, citydeal, brimag, dynamica, electricshop,
                     ivory, camera, officedepot, onepc, xiaomi_il, ace, hye, samsung, midea, partner, petcom, nespresso, p1000],
-    # nike, newbalance, rikushet, castro, golf, aldo, carters, intima: crawler files are committed but NOT registered
-    # until their `attrs` are filled (the fashion search reads only attrs) - held 2026-12-10.
+    # Crawled and stored, closed to the public until server.LIVE_VERTICALS says so; attrs filled (checked 2026-12-10).
+    "fashion": [castro, golf, aldo, carters, intima, gali, delta],
+    "sports": [nike, newbalance, rikushet],
 }
 
 
