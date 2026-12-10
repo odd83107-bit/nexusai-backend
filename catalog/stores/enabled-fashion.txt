@@ -48,3 +48,17 @@ leaderkids
 kbfashion
 assafpelleg
 alter
+
+# baby (entry in discovered-fashion.json): captured price is the regular price, the club price is shown separately and is not captured
+shilav
+
+# games, Shopify, batch 1
+brickland
+animemarket
+toishop
+legoisrael
+modino
+popimon
+choopy
+hapopionerit
+shoppingzol
