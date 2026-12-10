@@ -26,3 +26,24 @@ albatross
 mendele
 salonet
 # books held: ybz (tours and events listed as products), tchelet (page price is drawn by script, not confirmed), sifreiorhachaim (robots.txt asks 10 s between requests; its entry has no "delay")
+# furniture batch 3 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button, card payment stated on the site
+ktl
+tzemer
+dreamhome
+chaircoil
+cohencenter
+shorpitronot
+visionsee
+nammal
+chancehome
+homepluss
+rahitli
+sirshome
+arista
+aronharel
+razco
+simplywood
+design2easy
+tamirkids
+waxman
+viva
