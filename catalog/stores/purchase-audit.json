@@ -196,13 +196,13 @@
     "name": "חשמל הקרן",
     "url": "https://www.kerenby.co.il",
     "source": "ucp.py",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed",
-      "price_is_lowest_variant"
+      "price_is_lowest_variant",
+      "product_page_not_seen"
     ],
-    "evidence": "ב-19 מ-20 מוצרים יש מחירים שונים בין וריאנטים והסורק לוקח את הזול ביותר - לבדוק מה הווריאנטים. | Shopify UCP (https://www.kerenby.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.kerenby.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | ב-19 מ-20 מוצרים יש מחירים שונים בין וריאנטים והסורק לוקח את הזול ביותר - לבדוק מה הווריאנטים. | Shopify UCP (https://www.kerenby.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "shazar",
@@ -232,12 +232,12 @@
     "name": "הום סנטר",
     "url": "https://www.homecenter.co.il",
     "source": "ucp.py",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.homecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.homecenter.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.homecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "officedist",
@@ -802,10 +802,12 @@
     "name": "Mobi Cell",
     "url": "https://mobicell.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
-    "flags": [],
-    "evidence": "Store API (https://mobicell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://mobicell.co.il/cart/); דף מוצר https://mobicell.co.il/product/%d7%90%d7%99%d7%99%d7%a8%d7%a4%d7%95%d7%93%d7%a1-5-airpods-with-wireless-chargi: מחיר ה-API מופיע בדף."
+    "verdict": "display_only",
+    "action": "remove",
+    "flags": [
+      "no_online_sale"
+    ],
+    "evidence": "בכותרת של כל דף באתר (דף הבית ודף מוצר) כתוב: 'שימו לב! אין מכירת מוצרים באתר, רק בסניפים', ובדף המוצר טופס 'השאר פרטים'. ה-API מציג מחיר ו'הוספה לסל' אבל אין מכירה. | Store API (https://mobicell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://mobicell.co.il/cart/); דף מוצר https://mobicell.co.il/product/%d7%90%d7%99%d7%99%d7%a8%d7%a4%d7%95%d7%93%d7%a1-5-airpods-with-wireless-chargi: מחיר ה-API מופיע בדף."
   },
   {
     "key": "orsale",
@@ -958,10 +960,10 @@
     "verdict": "price_misleading",
     "action": "fix_price",
     "flags": [
-      "eilat_vat_free_probable"
+      "eilat_store_price_basis_unclear"
     ],
-    "evidence": "מחסני הסלולר אילת: חנות באילת; אותו מוצר (Petbot Premium) ב-1,650 כאן מול 1,700 באוריפון שמצהירה 'ללא מע\"מ' - כנראה מחירי אילת. בדף המוצר עצמו לא כתוב במפורש. | Store API (https://www.m-cell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.m-cell.co.il/cart/); דף מוצר https://www.m-cell.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7: מחיר ה-API מופיע בדף.",
-    "price_any_shopper_pays": "כנראה מחיר ה-API × 1.18; לאמת מול החנות."
+    "evidence": "עדכון: התקנון של החנות (m-cell.co.il/תקנון) אומר 'המחירים באתר כוללים מע\"מ כחוק', בניגוד להסקה שלי. מנגד זו חנות באילת, ואותו מוצר (Petbot Premium) עולה כאן 1,650 מול 1,700 באוריפון שמצהירה 'ללא מע\"מ' - אם 1,650 כולל מע\"מ זה זול ב-18% מהמתחרה. לא הוכרע; צריך לשאול את החנות. | Store API (https://www.m-cell.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 20 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://www.m-cell.co.il/cart/); דף מוצר https://www.m-cell.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7: מחיר ה-API מופיע בדף.",
+    "price_any_shopper_pays": "לא ידוע - התקנון אומר שהמחיר כולל מע\"מ, ההשוואה למתחרה מרמזת שלא."
   },
   {
     "key": "ylevcomputers",
@@ -1168,7 +1170,7 @@
     "flags": [
       "eilat_vat_free"
     ],
-    "evidence": "חנות באילת; בדף המוצר: 'באילת ללא מע\"מ'. המחיר המוצג (ב-API ובדף) הוא מחיר אילת ללא מע\"מ. | Store API (https://bestphone477.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 9 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://bestphone477.com/cart/); דף מוצר https://bestphone477.com/product/apple-watch-ultra-4-49mm-eilat/: מחיר ה-API מופיע בדף.",
+    "evidence": "תקנון (bestphone477.com/תקנון) סעיף 14.1: 'המחירים באתר מוצגים ללא מע\"מ', וסעיף 15.1: אספקה באיסוף עצמי בלבד מהחנות באילת בהצגת תעודת זהות. אין מחיר כולל מע\"מ באתר ואין משלוח. | חנות באילת; בדף המוצר: 'באילת ללא מע\"מ'. המחיר המוצג (ב-API ובדף) הוא מחיר אילת ללא מע\"מ. | Store API (https://bestphone477.com/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 9 במלאי, כפתור: הוספה לסל / בחר אפשרויות / מידע נוסף; /wc/store/cart עונה 200; /checkout/ → 200 (https://bestphone477.com/cart/); דף מוצר https://bestphone477.com/product/apple-watch-ultra-4-49mm-eilat/: מחיר ה-API מופיע בדף.",
     "price_any_shopper_pays": "אין באתר מחיר כולל מע\"מ; מי שאינו קונה באילת משלם מחיר ה-API × 1.18 (לאמת מול החנות אם בכלל שולחים מחוץ לאילת)."
   },
   {
@@ -1308,7 +1310,7 @@
     "flags": [
       "eilat_vat_free"
     ],
-    "evidence": "חנות באילת; כותרת דף המוצר: 'באילת מחיר ללא מע״מ'. המחיר ב-API הוא מחיר ללא מע\"מ. | Store API (https://oriphone.co.il/wp-json/wc/store/products): 19/20 עם מחיר, 19 is_purchasable, 16 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://oriphone.co.il/cart/); דף מוצר https://oriphone.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7%9: מחיר ה-API מופיע בדף.",
+    "evidence": "תקנון: 'מחיר המוצר באתר של סניף אילת הוא ללא המע\"מ'. אין מחיר כולל מע\"מ כנתון בדף. | חנות באילת; כותרת דף המוצר: 'באילת מחיר ללא מע״מ'. המחיר ב-API הוא מחיר ללא מע\"מ. | Store API (https://oriphone.co.il/wp-json/wc/store/products): 19/20 עם מחיר, 19 is_purchasable, 16 במלאי, כפתור: הוספה לסל / בחר אפשרויות; /wc/store/cart עונה 200; /checkout/ → 200 (https://oriphone.co.il/cart/); דף מוצר https://oriphone.co.il/product/%d7%a8%d7%95%d7%91%d7%95%d7%98-%d7%97%d7%99%d7%99%d7%aa-%d7%9e%d7%97%d7%9e%d7%9: מחיר ה-API מופיע בדף.",
     "price_any_shopper_pays": "כנ\"ל: מחיר ה-API × 1.18 למי שאינו באילת."
   },
   {
@@ -1316,10 +1318,13 @@
     "name": "אלקטרה מיזוג אוויר",
     "url": "https://www.electra-air.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
-    "flags": [],
-    "evidence": "Store API (https://www.electra-air.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 12 במלאי, כפתור: Details / הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 404 (https://www.electra-air.co.il/checkout/); דף מוצר https://www.electra-air.co.il/product/%d7%9e%d7%96%d7%92%d7%9f-electra-emd-a-sq-inv-47t-r32/: מחיר ה-API מופיע בדף."
+    "verdict": "partly",
+    "action": "keep_priced_only",
+    "flags": [
+      "lead_form_on_big_units"
+    ],
+    "evidence": "Store API (https://www.electra-air.co.il/wp-json/wc/store/products): 20/20 עם מחיר, 20 is_purchasable, 12 במלאי, כפתור: Details / הוספה לסל; /wc/store/cart עונה 200; /checkout/ → 404 (https://www.electra-air.co.il/checkout/); דף מוצר https://www.electra-air.co.il/product/%d7%9e%d7%96%d7%92%d7%9f-electra-emd-a-sq-inv-47t-r32/: מחיר ה-API מופיע בדף.",
+    "buyable_departments": "מזגנים קטנים עם 'הוספה לסל'. במזגנים הגדולים/מיני-מרכזי בדף המוצר 'צרו קשר לרכישה' והצעת מחיר דרך מתקינים; /checkout/ עונה 404 (הקופה בכתובת /checkout-page)."
   },
   {
     "key": "ggadget",
@@ -1366,72 +1371,72 @@
     "name": "איידיגיטל iDigital",
     "url": "https://www.idigital.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.idigital.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.idigital.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.idigital.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "icell",
     "name": "iCell",
     "url": "https://www.i-cell.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.i-cell.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.i-cell.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.i-cell.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "footlocker",
     "name": "פוט לוקר",
     "url": "https://footlocker.co.il",
     "source": "discovered-sports.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://footlocker.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://footlocker.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://footlocker.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "megasport",
     "name": "מגה ספורט",
     "url": "https://www.megasport.co.il",
     "source": "discovered-sports.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.megasport.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.megasport.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.megasport.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "weshoes",
     "name": "WeShoes",
     "url": "https://weshoes.co.il",
     "source": "discovered-sports.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://weshoes.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://weshoes.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://weshoes.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "skechers",
     "name": "סקצ'רס",
     "url": "https://www.skechers.co.il",
     "source": "discovered-sports.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.skechers.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 18/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.skechers.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.skechers.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 18/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "akolaudio",
@@ -1458,168 +1463,168 @@
     "name": "פוקס",
     "url": "https://fox.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://fox.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://fox.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://fox.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "renuar",
     "name": "רנואר",
     "url": "https://renuar.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://renuar.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://renuar.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://renuar.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "underarmour",
     "name": "אנדר ארמור",
     "url": "https://underarmour.co.il",
     "source": "discovered-sports.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://underarmour.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 17/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://underarmour.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://underarmour.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 17/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "factory54",
     "name": "פקטורי 54",
     "url": "https://factory54.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://factory54.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://factory54.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://factory54.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "stevemadden",
     "name": "סטיב מאדן",
     "url": "https://stevemadden.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://stevemadden.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://stevemadden.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://stevemadden.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "familyac",
     "name": "מזגני פמילי Family",
     "url": "https://familygroup.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://familygroup.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://familygroup.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://familygroup.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "crocs",
     "name": "קרוקס",
     "url": "https://crocs.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://crocs.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://crocs.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://crocs.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "365mashbir",
     "name": "המשביר 365",
     "url": "https://365mashbir.co.il",
     "source": "discovered-fashion.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://365mashbir.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://365mashbir.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://365mashbir.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "homecinema",
     "name": "הום סינמה Home Cinema",
     "url": "https://homecinema.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://homecinema.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://homecinema.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://homecinema.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "bambit",
     "name": "במביט",
     "url": "https://www.bambit.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.bambit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.bambit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.bambit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "dugit",
     "name": "דוגית",
     "url": "https://www.dugit.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.dugit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 8/13 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.dugit.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.dugit.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 8/13 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "maiz",
     "name": "MAIZ",
     "url": "https://maiz.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://maiz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://maiz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://maiz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "gamedrive",
     "name": "GameDrive",
     "url": "https://gamedrive.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://gamedrive.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 15/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://gamedrive.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://gamedrive.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 15/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "benkeepcs",
     "name": "BenKeePcs",
     "url": "https://www.benkeepcs.com",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.benkeepcs.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.benkeepcs.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.benkeepcs.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "mobilecenter",
@@ -1628,154 +1633,152 @@
     "source": "discovered.json",
     "verdict": "buyable",
     "action": "keep",
-    "flags": [
-      "product_page_429_not_viewed"
-    ],
-    "evidence": "Shopify UCP (https://mobilecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "flags": [],
+    "evidence": "נצפה דף מוצר https://mobilecenter.co.il/products/%D7%90%D7%95%D7%96%D7%A0%D7%99%D7%95%D7%AA-%D7%92%D7%99%D7%99%D7%9E%D7%99%: מחיר, כפתורים הוספה לסל, קנה עכשיו, add to cart, לתשלום, סימני תשלום ביט, paypal, payme; בדף הבית אין ניסוח 'אין מכירה'. בדף הבית יש 'הצעת מחיר ב-WhatsApp' לרכישה בכמות לעסקים, לצד חנות רגילה. | Shopify UCP (https://mobilecenter.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "mobeess",
     "name": "Mobeess",
     "url": "https://mobeess.com",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://mobeess.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://mobeess.com): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://mobeess.com/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "echut",
     "name": "רשת מחסני איכות",
     "url": "https://echut.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://echut.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://echut.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://echut.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "powercon",
     "name": "Powercon",
     "url": "https://powercon.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://powercon.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://powercon.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. אתר IT לעסקים (שרתים, תחנות עבודה): בדף הבית כפתור 'בקשת הצעת מחיר' ו'הצעות מחיר מהירות' - סביר שחלק גדול מהמכירה הוא בהצעת מחיר ולא בקנייה ישירה. | Shopify UCP (https://powercon.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 19/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "creama",
     "name": "Creama+",
     "url": "https://creama.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://creama.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://creama.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://creama.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "misradia",
     "name": "משרדיה",
     "url": "https://www.misradia.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.misradia.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.misradia.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.misradia.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "selmor",
     "name": "סלמור",
     "url": "https://selmor.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://selmor.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://selmor.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://selmor.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "shaoulian",
     "name": "שאוליאן",
     "url": "https://shaoulian.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://shaoulian.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://shaoulian.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש 'נקודות מכירה' (רשימת משווקים) אך גם 'עגלת קניות' ו'פרטי המשלוח בקופה'. | Shopify UCP (https://shaoulian.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "sodastream",
     "name": "סודהסטרים ישראל",
     "url": "https://sodastream.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://sodastream.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://sodastream.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://sodastream.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "kravitz",
     "name": "קרביץ",
     "url": "https://www.kravitz.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.kravitz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.kravitz.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק. בדף הבית יש גם קישור 'הצעת מחיר' (לעסקים) לצד חנות רגילה. | Shopify UCP (https://www.kravitz.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "sterns",
     "name": "שטרנ'ס קפה",
     "url": "https://www.sterns.co.il",
     "source": "discovered-2.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.sterns.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.sterns.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. לא נמצא קישור למוצר בדף הבית, ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.sterns.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "metav",
     "name": "מיטב ציוד משרדי",
     "url": "https://www.metav.co.il",
     "source": "discovered.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.metav.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.metav.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.metav.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "tripley",
     "name": "Triple Y",
     "url": "https://www.tripley.co.il",
     "source": "discovered-2.json",
-    "verdict": "buyable",
-    "action": "keep",
+    "verdict": "blocked_could_not_check",
+    "action": "unverified",
     "flags": [
-      "product_page_429_not_viewed"
+      "product_page_not_seen"
     ],
-    "evidence": "Shopify UCP (https://www.tripley.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
+    "evidence": "נקרא דף הבית (https://www.tripley.co.il): 200, אין ניסוח 'אין מכירה' / 'רק בסניפים' / 'לעסקים בלבד'. דף מוצר ענה 429 (הגבלת קצב של Shopify), ולכן הקנייה לא נראתה בעין - לא נבדק.  | Shopify UCP (https://www.tripley.co.il/.well-known/ucp): יכולת checkout קיימת; search_catalog: 20/20 מוצרים עם וריאנט זמין ומחיר; דף המוצר ענה 429 לבקשה אוטומטית ולא נצפה."
   },
   {
     "key": "petcom",
