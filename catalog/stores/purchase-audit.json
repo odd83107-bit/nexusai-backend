@@ -2377,5 +2377,70 @@
     "evidence": "5 דפי מוצר נפתחו: המחירים זהים ל-API (mindx 4 מתוך 5, דף אחד לא נטען), כפתור הוספה לסל; מחיר מדף רגיל.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "betili",
+    "name": "ביתילי",
+    "url": "https://www.betili-shop.com",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "5/5 מחירים זהים לדף, 'הוספה לסל'; בתקנון: רכישה בכרטיס אשראי, PCI, סליקה.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "shw",
+    "name": "שמרת הזורע",
+    "url": "https://www.shw.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "4/5 מחירים זהים (החמישי מוצר שאזל ומפנה לקטגוריה), הוספה לסל; בתקנון: רכישה באתר בכרטיס אשראי, PCI DSS.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "drgav",
+    "name": "ד\"ר גב",
+    "url": "https://www.dr-gav.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "5/5 מחירים זהים, הוספה לסל; בתקנון: כרטיס אשראי, סליקה, עד 18 תשלומים.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "lightingil",
+    "name": "תאורה lighting.co.il",
+    "url": "https://www.lighting.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "5/5 מחירים זהים, הוספה לסל; בתקנון: כרטיס אשראי, סליקה, עד 10 תשלומים.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "vardinon",
+    "name": "ורדינון",
+    "url": "https://www.vardinon.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "5/5 מחירים זהים, הוספה לסל; בתקנון: כרטיס אשראי, PayPal, תשלומים.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]

@@ -10,9 +10,10 @@ import glob
 import json
 import os
 
-from . import (ace, aldo, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, extras, gali,
-               golf, hye, intima, ivory, konimbo, lastprice, midea, nespresso, newbalance, nike, officedepot, onepc,
-               p1000, partner, petcom, rikushet, samsung, ucp, woocommerce, xiaomi_il)
+from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, drgav,
+               dynamica, electricshop, extras, gali, golf, hye, intima, ivory, konimbo, lastprice, lightingil, midea,
+               nespresso, newbalance, nike, officedepot, onepc, p1000, partner, petcom, rikushet, samsung, shw, ucp,
+               vardinon, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -26,6 +27,8 @@ STORES_BY_VERTICAL: dict[str, list] = {
     # Crawled and stored, closed to the public until server.LIVE_VERTICALS says so; attrs filled (checked 2026-12-10).
     "fashion": [castro, golf, aldo, carters, intima, gali, delta],
     "sports": [nike, newbalance, rikushet],
+    # Hand-written furniture chains: crawled, not public. Each states card payment on its site (checked 2026-12-10).
+    "furniture": [betili, shw, drgav, lightingil, vardinon],
 }
 
 
