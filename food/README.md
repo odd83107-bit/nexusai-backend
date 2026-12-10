@@ -20,6 +20,23 @@ The index is filled only from city pages already read for shoppers' searches —
 
 Mishloha robots.txt (same file on www.mishloha.co.il, order.plweb.online, order.burgerking.co.il): `Allow: /`, `Disallow: *?changes=*`, `Disallow: /mobile/`, `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
 
+## Price, photo, and where a price comes from
+
+- **Price:** a stored menu costs no request; missing ones are read at search time, up to 30, five at a time, within 10 seconds. If Mishloha's catalogue server gives no menu, the price is read from the restaurant's own ordering page (`order.plweb.online/wl/{id}` — every Mishloha restaurant has one; the row then says "אתר המסעדה" and links there). A restaurant still without a price gets `price_missing: true` and is always sorted after every priced result.
+- **Photo:** `image` is the dish photo where the source publishes one, else the restaurant's photo or logo. Only the URL is kept; the file is never copied. Mishloha's empty placeholder is treated as no photo.
+- Measured on 2026-12-10, first search in each city with nothing stored (burger Haifa, pizza Jerusalem, sushi Tel Aviv, schnitzel Petah Tikva, shawarma Be'er Sheva): 122 results, 120 with a price (98%), 121 with a photo (99%; 115 a dish photo), 3–8 seconds each.
+
+## Delivery fee, minimum and time: where they come from
+
+The marketplace listing card is not reliable for the fee (it showed "משלוח חינם" for a restaurant whose own page says ₪18 and a ₪75 minimum). So:
+
+- Fee, minimum and time are read from the restaurant's own ordering page (`order.plweb.online/wl/{id}`): "₪18 משלוח", "₪12-18 משלוח", "₪70-140 מינימום", "30-55 דקות למשלוח".
+- A range is shown as a range (`fee_text` "משלוח 12–18 ₪"); the total uses the lower end and carries `total_from: true` ("מ-"). Zero is shown only when that page itself says free or prints a range that starts at 0.
+- Listing fee only (page not read yet): a lower bound, "משלוח מ-10 ₪". Listing "free" only: fee unknown, `total` null, row sorted after every full total.
+- These pages are slow (1–4 MB), so by default (`FOOD_TERMS_MODE=later`) a search prices dishes from the fast catalogue server and the own pages are read right after it in the background, one every 2 seconds, and kept (cache; `food.db` when stored). The daily ingest reads them directly. `FOOD_TERMS_MODE=now` reads them inside the search (20–50 s).
+- A restaurant whose own city is far from the searched city is dropped even if the listing shows it (`dishes.NEIGHBOURS`).
+- Dish choice (`search.pick_dish`): type must match; a stated size must be in the title, otherwise the restaurant is not a result; deal lines ("… ב 24.1 ₪", "1+1") and sides are out; a dish named after the type beats one only filed in its category; anything under half the restaurant's usual price for that dish is treated as a side or a single piece.
+
 ## Manners toward live sources
 
 One hard cap for all shoppers together, 60 requests a minute (`FOOD_LIVE_PER_MINUTE`); a 15-minute in-memory cache of answers (at most 300, dropped on expiry); 8 s timeout; a 401 / 403 / 429 / challenge is "refused" and never retried around; off switches `FOOD_LIVE_MISHLOHA=0`, `FOOD_LIVE_WHITELABEL=0`, `FOOD_INGEST_CLICKEAT=0`.
@@ -32,7 +49,7 @@ One hard cap for all shoppers together, 60 requests a minute (`FOOD_LIVE_PER_MIN
 - `query.py`, `dishes.py` — rules: dish type, size, cuisine, city, street, kosher, budget, delivery / pickup. No model call.
 - `search.py` — merges stored and live rows into one list, one dish per restaurant, sorted by dish + delivery.
 - `router.py` — `POST /food/search {"q": "...", "limit": 20}`, `GET /food/health`.
-- `tests/` — 33 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
+- `tests/` — 47 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
 - `smoke.py` — manual check against the real sources: `python -m food.smoke "שניצל בפתח תקווה"`
 
 Wire-up (integrator): `from food.router import router as food_router; app.include_router(food_router)`. Cron on the server: both ingest commands once a day.
@@ -44,14 +61,16 @@ Wire-up (integrator): `from food.router import router as food_router; app.includ
 - Oshi Oshi is stored as one restaurant with its delivery cities; prices are the base menu prices (the site also has per-branch overrides for add-ons, not read).
 - If Mishloha cannot be reached, the index still lists known restaurants with links, without prices, and says so.
 - **Address:** no open source takes a street from outside. Fee and minimum are per city; the answer says so and says the street was not sent.
-- **Stored menus cost no request; up to 15 more are read live per search.** Restaurants beyond that are listed after them with fee and link but no dish price, and a note says how many. A second search for the same city and dish within 15 minutes costs nothing.
+- **Stored menus cost no request; up to 30 more are read live per search.** Restaurants beyond that are listed after them with fee and link but no dish price, and a note says how many. A second search for the same city and dish within 15 minutes costs nothing.
 - The cap of 60 requests a minute is our own choice (the terms forbid only "unreasonable load"); about four fresh searches a minute are fully priced.
+- **The cheapest row is sometimes a side dish** filed under the main category (a garlic bread under "pizzas"). The rules drop the common ones; it is not solved.
+- **No new ordering vendor was connected in this round.** Checked on 2026-12-10: Pizza Hut and Sushi Bar (WooCommerce) do not expose the store API (404); McDonald's ordering site and Domino's load their menus inside the app only; Tabit Order, Beecomm and Atmos likewise; Foodbox refuses (403).
 - **Same dish** = dish type + size word in the title. Delivery time is rarely on the card. Add-ons and deals are not priced.
 - The chain branch fee and minimum are the ones printed on the branch page.
 
 ## Environment
 
-`FOOD_DB`, `FOOD_LIVE_MISHLOHA`, `FOOD_LIVE_WHITELABEL`, `FOOD_INGEST_CLICKEAT` (`0` = off), `FOOD_LIVE_PER_MINUTE` (60), `FOOD_LIVE_CACHE_SECONDS` (900), `FOOD_LIVE_MENUS_PER_SEARCH` (15), `FOOD_LIVE_TIMEOUT` (8), `FOOD_INGEST_PAUSE` (5), `FOOD_USER_AGENT` (generic, no contact detail).
+`FOOD_DB`, `FOOD_LIVE_MISHLOHA`, `FOOD_LIVE_WHITELABEL`, `FOOD_INGEST_CLICKEAT` (`0` = off), `FOOD_LIVE_PER_MINUTE` (60), `FOOD_LIVE_CACHE_SECONDS` (900), `FOOD_LIVE_MENUS_PER_SEARCH` (30), `FOOD_PARALLEL_READS` (5), `FOOD_SEARCH_SECONDS` (10), `FOOD_LIVE_TIMEOUT` (8), `FOOD_INGEST_PAUSE` (5), `FOOD_USER_AGENT` (generic, no contact detail).
 
 ## Server (t3.small)
 

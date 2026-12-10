@@ -33,12 +33,13 @@ QUERY_ALIASES = {"פיצות": "פיצה", "בורגר": "המבורגר", "המ
 # categories that are never the dish itself
 SIDE_CATEGORIES = ["שתי", "רטב", "תוספ", "קינוח", "משקאות", "בקבוק", "מתנה", "gift", "אביזר", "נלוו"]
 # words in a title that mean it is an add-on, not the dish
-SIDE_WORDS = ["רוטב", "תוספת ל", "תוספת:", "שובר", "גיפט", "הטבת", "לחמניות", "ילדים", "בהרכבה"]
+SIDE_WORDS = ["רוטב", "תוספת ל", "תוספת על", "תוספת:", "שובר", "גיפט", "הטבת", "לחמניות", "ילדים", "בהרכבה",
+              "לחם שום", "קרואסון", "ספרינג", "אגרול", "סמבוסק", "1 יח", "2 יח", "יחידה אחת"]
 
 SIZES = {
-    "משפחתית": ["משפחתית", "משפחתי", " L", "XL", "ענקית", "גדולה"],
-    "אישית": ["אישית", "אישי", "קטנה", " S"],
-    "זוגית": ["זוגית", "זוגי", "בינונית", " M"],
+    "משפחתית": ["משפחתית", "משפחתי", " L ", "XL", "ענקית", "גדולה"],
+    "אישית": ["אישית", "אישי", "קטנה", " S ", "משולש"],
+    "זוגית": ["זוגית", "זוגי", "בינונית", " M "],
 }
 
 CUISINES = {"איטלקי": "איטלקי", "איטלקית": "איטלקי", "אסייתי": "אסייתי", "אסייתית": "אסייתי", "יפני": "אסייתי",
@@ -92,25 +93,59 @@ def _has(text, word):
     return word.strip() in text
 
 
-def dish_type(name, category=""):
+PROMO = re.compile(r"\d\s*₪|₪\s*\d|\d\s*(?:ש\"ח|שח|שקל)|(?<![א-ת])ב\s?-?\s?\d|מבצע|הטבה|הטבת|1\s*\+\s*1|2\s*\+\s*1|קופון|בקני|ברכיש|מתנה|חינם|%")
+
+
+def is_promo(name):
+    """A deal or promotion line ("פיצה מרגריטה משפחתית ב 24.1 ₪"), not a dish with a menu price."""
+    return PROMO.search(norm(name)) is not None
+
+
+def dish_match(name, category=""):
+    """-> (dish type or None, matched by the dish's own name?)"""
     n = " " + norm(name) + " "
     c = norm(category)
-    if any(w in c for w in SIDE_CATEGORIES) or any(w in n for w in SIDE_WORDS):
-        return None
+    if any(w in c for w in SIDE_CATEGORIES) or any(w in n for w in SIDE_WORDS) or is_promo(name):
+        return None, False
     for t, words in DISH_TYPES:
         if any(_has(n, w) for w in words):
-            return t
+            return t, True
     for t, words in DISH_TYPES:          # fall back on the category ("פיצות" -> a margherita is a pizza)
         if any(_has(" " + c + " ", w) for w in words):
-            return t
-    return None
+            return t, False
+    return None, False
+
+
+def dish_type(name, category=""):
+    return dish_match(name, category)[0]
+
+
+# cities a restaurant may reasonably deliver to from its own city
+NEIGHBOURS = {
+    "תל אביב": ["רמת גן", "גבעתיים", "בני ברק", "חולון", "בת ים", "רמת השרון", "הרצליה"],
+    "פתח תקווה": ["בני ברק", "רמת גן", "גבעת שמואל", "קריית אונו", "ראש העין", "יהוד", "גני תקווה", "הוד השרון"],
+    "ירושלים": ["מבשרת ציון", "מעלה אדומים"],
+    "חיפה": ["נשר", "טירת הכרמל", "קריית אתא", "קריית מוצקין", "קריית ים", "קריית ביאליק"],
+    "באר שבע": [],
+    "ראשון לציון": ["חולון", "בת ים", "נס ציונה", "רחובות"],
+    "רמת גן": ["תל אביב", "גבעתיים", "בני ברק", "פתח תקווה", "קריית אונו"],
+}
+
+
+def serves(rest_city, city):
+    """True / False when the restaurant's own city is known, None when it is not."""
+    if not rest_city:
+        return None
+    rest_city = canon_city(rest_city)
+    return rest_city == city or rest_city in NEIGHBOURS.get(city, []) or city in NEIGHBOURS.get(rest_city, [])
 
 
 def size_of(name):
     n = " " + norm(name) + " "
-    for size, words in SIZES.items():
-        if any(w in n for w in words):
-            return size
+    for hebrew in (True, False):         # a written word ("בינונית") decides before a letter code ("L")
+        for size, words in SIZES.items():
+            if any(w in n for w in words if bool(re.search(r"[א-ת]", w)) == hebrew):
+                return size
     return None
 
 

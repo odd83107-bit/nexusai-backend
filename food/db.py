@@ -51,6 +51,11 @@ def connect(path=None):
     con = sqlite3.connect(path or config.DB_PATH, timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    for table, col in (("restaurants", "image"), ("dishes", "image"), ("restaurants", "terms")):
+        # image: the URL only, the file is never copied. terms: json of the restaurant page's own
+        # delivery terms (fee_low, fee_high, free, min_order, time_text, city, address, hours)
+        if col not in [r[1] for r in con.execute("PRAGMA table_info(%s)" % table)]:
+            con.execute("ALTER TABLE %s ADD COLUMN %s TEXT" % (table, col))
     return con
 
 
@@ -58,7 +63,8 @@ def save_catalogue(con, rest, zones, dishes, replace_zones=True):
     """Store one restaurant of a stored source. Rewrites dishes only when the menu changed. -> changed?"""
     if rest["source"] not in stored_sources():
         raise ValueError("source %s may not be stored" % rest["source"])
-    key = sorted((d["name"], d["price"], d.get("category") or "", bool(d.get("in_stock", True))) for d in dishes)
+    key = sorted((d["name"], d["price"], d.get("category") or "", bool(d.get("in_stock", True)), d.get("image") or "")
+                 for d in dishes)
     h = hashlib.sha1(json.dumps([key, sorted((z["city"], z.get("fee"), z.get("min_order")) for z in zones)],
                                 ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
     if not replace_zones:                # zones arrive one city at a time: keep the others, hash the menu alone
@@ -67,33 +73,36 @@ def save_catalogue(con, rest, zones, dishes, replace_zones=True):
                         [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
     row = con.execute("SELECT menu_hash FROM restaurants WHERE id=?", (rest["id"],)).fetchone()
     now = time.time()
+    terms = json.dumps(rest["terms"], ensure_ascii=False) if rest.get("terms") else None
     if row and row["menu_hash"] == h:
-        con.execute("UPDATE restaurants SET updated_at=? WHERE id=?", (now, rest["id"]))
+        con.execute("UPDATE restaurants SET updated_at=?, terms=COALESCE(?, terms) WHERE id=?", (now, terms, rest["id"]))
         return False
-    con.execute("INSERT OR REPLACE INTO restaurants VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+    con.execute("INSERT OR REPLACE INTO restaurants (id, source, name, chain, city, cuisines, kosher, kosher_label, "
+                "order_url, menu_hash, updated_at, image, terms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (rest["id"], rest["source"], rest["name"], rest.get("chain"), rest.get("city"),
                  json.dumps(rest.get("cuisines") or [], ensure_ascii=False), rest.get("kosher"),
-                 rest.get("kosher_label"), rest.get("order_url"), h, now))
+                 rest.get("kosher_label"), rest.get("order_url"), h, now, rest.get("image"), terms))
     if replace_zones:
         con.execute("DELETE FROM zones WHERE restaurant_id=?", (rest["id"],))
     con.execute("DELETE FROM dishes WHERE restaurant_id=?", (rest["id"],))
     con.executemany("INSERT OR REPLACE INTO zones VALUES (?,?,?,?)",
                     [(rest["id"], z["city"], z.get("fee"), z.get("min_order")) for z in zones])
-    con.executemany("INSERT INTO dishes VALUES (?,?,?,?,?,?)",
+    con.executemany("INSERT INTO dishes (restaurant_id, name, description, price, category, in_stock, image) VALUES (?,?,?,?,?,?,?)",
                     [(rest["id"], d["name"].strip(), (d.get("description") or "")[:400], float(d["price"]),
-                      d.get("category") or "", 1 if d.get("in_stock", True) else 0)
+                      d.get("category") or "", 1 if d.get("in_stock", True) else 0, d.get("image"))
                      for d in dishes if d.get("price") is not None])
     return True
 
 
 def stored_menu(con, restaurant_id, max_age_hours=None):
-    """-> (updated_at, [dish dicts]) when a stored menu exists and is young enough, else None."""
-    row = con.execute("SELECT updated_at FROM restaurants WHERE id=?", (restaurant_id,)).fetchone()
+    """-> (updated_at, [dish dicts], terms dict) when a stored menu exists and is young enough, else None."""
+    row = con.execute("SELECT updated_at, terms FROM restaurants WHERE id=?", (restaurant_id,)).fetchone()
     if not row or not row["updated_at"]:
         return None
     if max_age_hours is not None and time.time() - row["updated_at"] > max_age_hours * 3600:
         return None
-    return row["updated_at"], [dict(x) for x in con.execute("SELECT * FROM dishes WHERE restaurant_id=?", (restaurant_id,))]
+    return (row["updated_at"], [dict(x) for x in con.execute("SELECT * FROM dishes WHERE restaurant_id=?", (restaurant_id,))],
+            json.loads(row["terms"]) if row["terms"] else {})
 
 
 def catalogue_for_city(con, city):

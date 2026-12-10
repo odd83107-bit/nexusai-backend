@@ -7,6 +7,7 @@
 import sys
 
 from . import config, db, http
+from .search import read_restaurant
 from .sources import clickeat, mishloha
 
 
@@ -64,7 +65,7 @@ def run_mishloha(con, cities, categories, max_menus=100, pause=None, fetch=None,
                 if stats["menus_read"] >= max_menus:
                     continue
                 try:
-                    _rest, dishes = menu_loader(c["source_id"])
+                    got = read_restaurant(c["source_id"], fetch, menu_loader)
                 except http.Refused:
                     stats["refused"] += 1
                     con.commit()
@@ -73,11 +74,12 @@ def run_mishloha(con, cities, categories, max_menus=100, pause=None, fetch=None,
                     time.sleep(pause)
                     continue
                 stats["menus_read"] += 1
-                if dishes:
+                if got and got["dishes"]:
                     stats["changed"] += int(db.save_catalogue(con, {
                         "id": rid, "source": "mishloha", "name": c["name"], "cuisines": [cat], "kosher": c["kosher"],
-                        "kosher_label": c["kosher_label"], "order_url": mishloha.order_url(c["source_id"], c["slug"])},
-                        zone, dishes, replace_zones=False))
+                        "kosher_label": c["kosher_label"], "order_url": mishloha.order_url(c["source_id"], c["slug"]),
+                        "image": c.get("image"), "terms": got["terms"]},
+                        zone, got["dishes"], replace_zones=False))
                 con.commit()
                 time.sleep(pause)
             con.commit()

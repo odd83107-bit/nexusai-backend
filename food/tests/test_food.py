@@ -13,6 +13,8 @@ from food.query import parse
 from food.search import search
 from food.sources import clickeat, mishloha, whitelabel
 
+config.TERMS_MODE = "now"            # most tests read the restaurant page inside the search
+
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 
 
@@ -39,6 +41,8 @@ class Vocabulary(unittest.TestCase):
     def test_size_and_kosher(self):
         self.assertEqual(size_of("פיצה משפחתית"), "משפחתית")
         self.assertEqual(size_of("מרגריטה XL"), "משפחתית")
+        self.assertEqual(size_of("פיצה בינונית L"), "זוגית")            # inspector: a medium is not a family pizza
+        self.assertEqual(size_of("מגש פיצה משפחתי L"), "משפחתית")
         self.assertEqual(kosher_level("כשר מהדרין"), 2)
         self.assertEqual(kosher_level("כשר בד״ץ"), 2)
         self.assertEqual(kosher_level("כשר רבנות"), 1)
@@ -79,6 +83,18 @@ class Parsers(unittest.TestCase):
         self.assertEqual(len(dishes), 4)
         self.assertFalse(more)
 
+    def test_images_are_urls_from_the_source(self):
+        payload = {"restaurant": {}, "items": [
+            {"itemId": 1, "name": "א", "price": 10, "imageUrl": "https://files.mishloha.co.il/files/menu_food_pic/thumbnail/F1.webp?v=2"},
+            {"itemId": 2, "name": "ב", "price": 10, "imageUrl": "https://files.mishloha.co.il/files/menu_food_pic/mish_empty.jpg?v=2"}]}
+        dishes = mishloha.parse_menu(payload)[1]
+        self.assertTrue(dishes[0]["image"].startswith("https://files.mishloha.co.il/"))
+        self.assertIsNone(dishes[1]["image"])                              # the empty placeholder is not a photo
+        seg = 'x /_next/image?url=https%3A%2F%2Ffiles.mishloha.co.il%2Ffiles%2Frest_header%2FMNRH_706_1.png&amp;w=3840 y'
+        self.assertEqual(mishloha.card_image(seg), "https://files.mishloha.co.il/files/rest_header/MNRH_706_1.png")
+        rest, _ = whitelabel.parse_branch(fixture("whitelabel_branch.html"), "https://order.burgerking.co.il/wl/2086")
+        self.assertTrue(rest["image"].startswith("https://"))
+
     def test_mcp_error_is_none(self):
         self.assertIsNone(mishloha.parse_mcp('data: {"result":{"content":[{"type":"text","text":"Error: x"}],"isError":true}}'))
 
@@ -89,7 +105,15 @@ class Parsers(unittest.TestCase):
         self.assertIn("Su 11:00-21:00", rest["hours"])
         self.assertIn("utm_source=actolyx", rest["order_url"])
         self.assertTrue(dishes and dishes[0]["price"] > 0)
-        self.assertEqual(whitelabel.parse_fees(fixture("whitelabel_branch.html")), (15.0, 55.0))
+        fees = whitelabel.parse_fees(fixture("whitelabel_branch.html"))
+        self.assertEqual((fees["fee_low"], fees["fee_high"], fees["min_order"], fees["free"]), (15.0, 15.0, 55.0, False))
+
+    def test_page_terms_ranges(self):
+        t = whitelabel.parse_fees('<li class="x">₪70-140 מינימום</li><li>₪0-22 משלוח</li><li>60-80 דקות למשלוח</li>')
+        self.assertEqual((t["fee_low"], t["fee_high"], t["min_order"], t["time_text"], t["free"]), (0.0, 22.0, 70.0, "60-80 דק'", False))
+        t = whitelabel.parse_fees('<li>₪75 מינימום</li><li class="b">₪18 משלוח</li>')
+        self.assertEqual((t["fee_low"], t["fee_high"], t["min_order"]), (18.0, 18.0, 75.0))
+        self.assertIsNone(whitelabel.parse_fees("<p>אין כאן תנאים</p>")["fee_low"])
 
     def test_whitelabel_branches(self):
         branches = whitelabel.parse_branches(fixture("whitelabel_branches.html"))
@@ -100,65 +124,181 @@ class Parsers(unittest.TestCase):
         self.assertEqual(whitelabel.find_chain("בורגר קינג באשדוד")[0], "ברגר קינג")
 
 
-MENUS = {
-    "1": ({"address": "הרצל 1"}, [{"name": "פיצה משפחתית", "price": 60.0, "category": "פיצות"},
-                                   {"name": "פיצה אישית", "price": 30.0, "category": "פיצות"},
-                                   {"name": "קולה", "price": 8.0, "category": "שתייה"}]),
-    "2": ({"address": "הרצל 2"}, [{"name": "פיצה משפחתית מרגריטה", "price": 68.0, "category": "פיצות"}]),
-    "3": ({"address": "הרצל 3"}, [{"name": "מגש פיצה משפחתית", "price": 50.0, "category": "פיצות"}]),
-    "4": ({"address": "הרצל 4"}, [{"name": "סלט יווני", "price": 40.0, "category": "סלטים"}]),
-}
-CITY = ('<a href="/r/1/פיצה-א">x</a><p>פיצה א</p><p>כשר רבנות</p><p>₪80 מינ\'</p><p>₪12 משלוח</p><a class="g"></a>'
-        '<a href="/r/2/פיצה-ב">x</a><p>פיצה ב</p><p>משלוח חינם</p><a class="g"></a>'
-        '<a href="/r/3/פיצה-ג">x</a><p>פיצה ג</p><p>כשר מהדרין</p><a class="g"></a>'
-        '<a href="/r/4/סלטים-ד">x</a><p>סלטים ד</p><p>₪5 משלוח</p><a class="g"></a>')
+def own_page(name, city, dishes, fee=None, minimum=None, minutes=None, free=False):
+    """A restaurant's own ordering page, the way the white-label system renders it."""
+    block = {"@type": "Restaurant", "name": name, "url": "https://order.plweb.online/wl/x",
+             "address": {"streetAddress": "הרצל 1", "addressLocality": city},
+             "openingHours": ["Su 10:00-22:00"], "image": "https://files.example/rest.jpg",
+             "hasMenu": {"hasMenuSection": [{"name": cat, "hasMenuItem": [
+                 {"name": n, "image": "https://files.example/%d.jpg" % i,
+                  "offers": {"price": str(p), "availability": "https://schema.org/InStock"}}
+                 for i, (n, p) in enumerate(items)]} for cat, items in dishes.items()]}}
+    terms = ""
+    if fee:
+        terms += "<span>₪%s משלוח</span>" % fee
+    if free:
+        terms += "<span>משלוח חינם</span>"
+    if minimum:
+        terms += "<span>₪%s מינימום</span>" % minimum
+    if minutes:
+        terms += "<span>%s דקות למשלוח</span>" % minutes
+    return '<script type="application/ld+json">%s</script>%s' % (json.dumps(block, ensure_ascii=False), terms)
+
+
+def card(rid, name, *lines):
+    return '<a href="/r/%s/%s">x</a><p>%s</p>%s<a class="g"></a>' % (
+        rid, name.replace(" ", "-"), name, "".join("<p>%s</p>" % l for l in lines))
+
+
+class World(object):
+    """A fake provider: one listing page and each restaurant's own page. No network."""
+
+    def __init__(self, cards, pages, menus=None):
+        self.cards, self.pages, self.menus = cards, pages, menus or {}
+        self.urls, self.menu_calls = [], []
+
+    def fetch(self, url):
+        self.urls.append(url)
+        if "/wl/" in url:
+            rid = url.rstrip("/").split("/")[-1]
+            if rid not in self.pages:
+                raise IOError("no page")
+            return self.pages[rid]
+        return "".join(self.cards)
+
+    def menu(self, rid):
+        self.menu_calls.append(rid)
+        return self.menus.get(rid)
+
+    def own_reads(self):
+        return [u for u in self.urls if "/wl/" in u]
+
+
+PIZZA = World(
+    [card(1, "פיצה א פתח תקווה", "כשר רבנות", "₪80 מינ'", "משלוח חינם"),
+     card(2, "פיצה ב פתח תקווה", "₪10 משלוח"),
+     card(3, "פיצה ג פתח תקווה", "כשר מהדרין"),
+     card(4, "סלטים ד פתח תקווה", "₪5 משלוח")],
+    {"1": own_page("פיצה א פתח תקווה", "פתח תקווה", {"פיצות": [("פיצה משפחתית", 60), ("פיצה אישית", 30)], "שתייה": [("קולה", 8)]},
+                   fee="18", minimum="75", minutes="30-55"),
+     "2": own_page("פיצה ב פתח תקווה", "פתח תקווה", {"פיצות": [("פיצה משפחתית מרגריטה", 68)]}, fee="12-18"),
+     "3": own_page("פיצה ג פתח תקווה", "פתח תקווה", {"פיצות": [("מגש פיצה משפחתית", 50)]}),
+     "4": own_page("סלטים ד פתח תקווה", "פתח תקווה", {"סלטים": [("סלט יווני", 40)]}, fee="5")})
 
 
 class LiveSearch(unittest.TestCase):
     def setUp(self):
-        live.reset(per_minute=20)
-        self.pages, self.menus = [], []
+        live.reset(per_minute=60)
         self.con = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
-
-    def tearDown(self):
-        self.con.close()
-
-    def fetch(self, url):
-        self.pages.append(url)
-        return CITY
-
-    def menu(self, rid):
-        self.menus.append(rid)
-        return MENUS[rid]
+        self.w = World(PIZZA.cards, PIZZA.pages)
+        os.environ["FOOD_STORE_MISHLOHA"] = "0"
+        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
+        self.addCleanup(self.con.close)
 
     def run_search(self, text, **kw):
-        return search(text, fetch=self.fetch, menu_loader=self.menu, con=self.con, **kw)
+        return search(text, fetch=self.w.fetch, menu_loader=self.w.menu, con=self.con, **kw)
 
-    def test_sorted_by_total_with_delivery(self):
+    def test_total_uses_the_restaurant_pages_own_fee(self):
         out = self.run_search("פיצה משפחתית בפתח תקווה")
-        self.assertEqual([r["restaurant"] for r in out["results"]], ["פיצה ב", "פיצה א", "פיצה ג"])   # no pizza at ד
-        self.assertEqual([r["total"] for r in out["results"]], [68.0, 72.0, None])
-        self.assertTrue(out["results"][1]["below_minimum"])
-        self.assertEqual(out["results"][0]["checked_minutes_ago"], 0)
+        got = [(r["restaurant"][:6], r["dish_price"], r["delivery_fee"], r["total"]) for r in out["results"]]
+        self.assertEqual(got, [("פיצה א", 60.0, 18.0, 78.0), ("פיצה ב", 68.0, 12.0, 80.0), ("פיצה ג", 50.0, None, None)])
+        self.assertFalse(any(r["price_missing"] for r in out["results"]))
         self.assertIn("utm_source=actolyx", out["results"][0]["order_url"])
-        self.assertTrue(any("לפי העיר" in n for n in out["notes"]))
-        self.assertEqual((out["live"], len(self.pages), len(self.menus)), ("live", 1, 4))
+        self.assertEqual(out["results"][0]["time"], "30-55 דק'")
+        self.assertEqual(out["results"][0]["freshness"], "נבדק עכשיו")
+
+    # inspector case 1: the listing said "free", the restaurant page says 18 / minimum 75
+    def test_listing_free_delivery_is_never_shown_as_zero(self):
+        a = self.run_search("פיצה משפחתית בפתח תקווה")["results"][0]
+        self.assertEqual((a["delivery_fee"], a["fee_text"], a["min_order"]), (18.0, "משלוח 18 ₪", 75.0))
+        w = World([card(1, "פיצה א פתח תקווה", "משלוח חינם")], {}, {"1": ({}, [{"name": "פיצה משפחתית", "price": 60.0, "category": "פיצות"}])})
+        live.reset(per_minute=60)
+        r = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["delivery_fee"], r["total"], r["fee_text"]), (None, None, "דמי משלוח: באתר ההזמנה"))
+
+    def test_zero_only_when_the_page_itself_says_free(self):
+        w = World([card(1, "פיצה א פתח תקווה")], {"1": own_page("פיצה א פתח תקווה", "פתח תקווה", {"פיצות": [("פיצה משפחתית", 60)]}, free=True)})
+        r = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["delivery_fee"], r["fee_text"], r["total"], r["total_from"]), (0.0, "משלוח חינם", 60.0, False))
+
+    def test_fee_range_is_shown_and_total_is_marked_from(self):
+        out = self.run_search("פיצה משפחתית בפתח תקווה")
+        b = out["results"][1]
+        self.assertEqual((b["fee_text"], b["delivery_fee"], b["delivery_fee_max"], b["total"], b["total_from"]),
+                         ("משלוח 12–18 ₪", 12.0, 18.0, 80.0, True))
+        self.assertTrue(any("מ-" in n for n in out["notes"]))
+
+    def test_listing_fee_alone_is_a_lower_bound(self):
+        w = World([card(2, "פיצה ב פתח תקווה", "₪10 משלוח")], {}, {"2": ({}, [{"name": "פיצה משפחתית", "price": 68.0, "category": "פיצות"}])})
+        r = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["delivery_fee"], r["total"], r["total_from"], r["fee_text"]), (10.0, 78.0, True, "משלוח מ-10 ₪"))
+
+    # inspector case 2
+    def test_promotion_line_is_not_a_dish(self):
+        w = World([card(1, "פיצה א פתח תקווה")], {"1": own_page("פיצה א פתח תקווה", "פתח תקווה", {"פיצות": [
+            ("פיצה מרגריטה משפחתית ב 24.1 ₪", 24.1), ("פיצה משפחתית 1+1", 30), ("פיצה מרגריטה משפחתית", 62)]}, fee="10")})
+        r = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["dish"], r["dish_price"]), ("פיצה מרגריטה משפחתית", 62.0))
+
+    # inspector case 3
+    def test_restaurant_of_a_distant_city_is_dropped(self):
+        w = World([card(1, "שווארמה א ראש העין"), card(2, "שווארמה ב באר שבע"), card(3, "שווארמה הכוכב")],
+                  {"1": own_page("שווארמה א ראש העין", "ראש העין", {"שווארמה": [("שווארמה בפיתה", 40)]}, fee="10"),
+                   "2": own_page("שווארמה ב באר שבע", "באר שבע", {"שווארמה": [("שווארמה בפיתה", 45)]}, fee="10"),
+                   "3": own_page("שווארמה הכוכב", "ראש העין", {"שווארמה": [("שווארמה בפיתה", 30)]}, fee="10")})
+        out = search("שווארמה בבאר שבע", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([r["restaurant"] for r in out["results"]], ["שווארמה ב באר שבע"])
+        self.assertNotIn("https://order.plweb.online/wl/1", w.own_reads())      # dropped by its name, never read
+
+    def test_neighbouring_city_is_kept(self):
+        w = World([card(1, "פיצה א בני ברק")], {"1": own_page("פיצה א בני ברק", "בני ברק", {"פיצות": [("פיצה משפחתית", 55)]}, fee="15")})
+        self.assertEqual(search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["count"], 1)
+
+    # inspector case 4
+    def test_stated_size_must_match(self):
+        w = World([card(1, "פיצה א פתח תקווה"), card(2, "פיצה ב פתח תקווה")],
+                  {"1": own_page("פיצה א פתח תקווה", "פתח תקווה", {"פיצות": [("פיצה בינונית M", 45), ("פיצה אישית", 30), ("לחם שום", 18), ("סמבוסק", 20)]}, fee="10"),
+                   "2": own_page("פיצה ב פתח תקווה", "פתח תקווה", {"פיצות": [("פיצה אישית", 28), ("מגש פיצה משפחתי L", 59), ("לחם שום", 15)]}, fee="10")})
+        out = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([(r["restaurant"], r["dish"]) for r in out["results"]], [("פיצה ב פתח תקווה", "מגש פיצה משפחתי L")])
+
+    def test_main_dish_is_preferred_over_sides_and_single_pieces(self):
+        w = World([card(1, "סושי א תל אביב"), card(2, "פיצה ב תל אביב")],
+                  {"1": own_page("סושי א תל אביב", "תל אביב", {"סושי": [("ניגירי סלמון 2 יח'", 14), ("ספרינג רול", 12), ("רול סלמון אבוקדו", 36), ("רול טונה", 38), ("קומבינציה 24 יח'", 98)]}, fee="10"),
+                   "2": own_page("פיצה ב תל אביב", "תל אביב", {"פיצות": [("לחם שום", 15), ("סמבוסק גבינה", 18), ("פיצה מרגריטה", 52), ("פיצה פטריות", 58)]}, fee="10")})
+        out = search("סושי בתל אביב", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual((out["results"][0]["dish"], out["count"]), ("רול סלמון אבוקדו", 1))
+        live.reset(per_minute=60)
+        out = search("פיצה בתל אביב", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual(out["results"][0]["dish"], "פיצה מרגריטה")
+
+    # inspector case 5
+    def test_minimum_comes_from_the_page_and_is_said_on_the_card(self):
+        w = World([card(1, "המחתרת פתח תקווה", "₪10 משלוח")],
+                  {"1": own_page("המחתרת פתח תקווה", "פתח תקווה", {"שניצלים": [("שניצל בבגט", 35)]}, fee="10", minimum="50")})
+        os.environ["FOOD_STORE_MISHLOHA"] = "1"
+        first = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        live.reset(per_minute=60)                                     # only food.db can answer now
+        stored = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=no_network, con=self.con)["results"][0]
+        for r in (first, stored):
+            self.assertEqual((r["min_order"], r["below_minimum"], r["min_note"]), (50.0, True, "מינימום הזמנה 50 ₪"))
+        self.assertTrue(stored["freshness"].startswith("עודכן ב-"))
+        self.assertEqual(len(w.own_reads()), 1)                       # the second search cost no page read
 
     def test_second_search_is_served_from_cache(self):
         self.run_search("פיצה משפחתית בפתח תקווה")
         out = self.run_search("פיצה משפחתית בפתח תקווה")
-        self.assertEqual((len(self.pages), len(self.menus), out["count"]), (1, 4, 3))
-        self.assertEqual(live.stats["asked"], 5)
+        self.assertEqual((len(self.w.urls), out["count"]), (5, 3))    # 1 listing + 4 restaurant pages, once
 
     def test_cache_expires(self):
         self.run_search("פיצה בפתח תקווה", now=1000.0)
         self.run_search("פיצה בפתח תקווה", now=1000.0 + config.LIVE_CACHE_SECONDS + 1)
-        self.assertEqual(len(self.pages), 2)
-        self.assertLessEqual(len(live._cache), 5)                 # expired answers are dropped, not kept
+        self.assertEqual(len(self.w.urls), 10)
+        self.assertLessEqual(len(live._cache), 5)                     # expired answers are dropped, not kept
 
     def test_kosher_and_budget(self):
-        out = self.run_search("פיצה משפחתית כשרה בפתח תקווה עד 75 שקל")
-        self.assertEqual([r["restaurant"] for r in out["results"]], ["פיצה א", "פיצה ג"])
+        out = self.run_search("פיצה משפחתית כשרה בפתח תקווה עד 79 שקל")
+        self.assertEqual([r["restaurant"][:6] for r in out["results"]], ["פיצה א", "פיצה ג"])
 
     def test_no_city_asks_nobody(self):
         out = search("פיצה משפחתית", fetch=no_network, menu_loader=no_network, con=self.con)
@@ -168,23 +308,26 @@ class LiveSearch(unittest.TestCase):
     def test_street_is_not_sent(self):
         out = self.run_search("פיצה משפחתית לרחוב הרצל 5 בפתח תקווה")
         self.assertTrue(any("לא נשלח" in n for n in out["notes"]))
-        self.assertFalse(any("הרצל" in u.replace("%", "") for u in self.pages))
+        self.assertFalse(any("הרצל" in u.replace("%", "") for u in self.w.urls))
 
-    def test_hard_cap_degrades_honestly(self):
-        live.reset(per_minute=2)                                  # city page + one menu, then the cap
+    def test_hard_cap_unpriced_go_last_and_are_marked(self):
+        live.reset(per_minute=2)                                      # listing + one restaurant, then the cap
         out = self.run_search("פיצה משפחתית בפתח תקווה")
-        self.assertEqual((len(self.pages), len(self.menus)), (1, 1))
         self.assertEqual(out["live"], "limited")
-        self.assertEqual(out["results"][0]["restaurant"], "פיצה ב")
-        self.assertTrue(all(r["dish_price"] is None for r in out["results"][1:]))
-        self.assertTrue(any("לא נבדק כרגע" in n for n in out["notes"]))
+        priced = [r["price_missing"] for r in out["results"]]
+        self.assertEqual(priced, sorted(priced))                      # every priced row before every unpriced one
+        self.assertEqual(priced.count(False), 1)
+        self.assertTrue(any("בלי מחיר" in n for n in out["notes"]))
+
+    def test_catalogue_server_is_the_fallback_for_the_menu(self):
+        w = World([card(1, "פיצה א פתח תקווה", "₪10 משלוח")], {}, {"1": ({"address": "הרצל 1"}, [{"name": "פיצה משפחתית", "price": 60.0, "category": "פיצות"}])})
+        r = search("פיצה משפחתית בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["dish_price"], w.menu_calls, r["source_label"]), (60.0, ["1"], "משלוחה"))
 
     def test_off_switch(self):
         os.environ["FOOD_LIVE_MISHLOHA"] = "0"
-        try:
-            out = search("פיצה בפתח תקווה", fetch=no_network, menu_loader=no_network, con=self.con)
-        finally:
-            del os.environ["FOOD_LIVE_MISHLOHA"]
+        self.addCleanup(os.environ.pop, "FOOD_LIVE_MISHLOHA", None)
+        out = search("פיצה בפתח תקווה", fetch=no_network, menu_loader=no_network, con=self.con)
         self.assertEqual((out["live"], out["count"]), ("off", 0))
 
     def test_refusal_is_not_retried_around(self):
@@ -201,11 +344,108 @@ class LiveSearch(unittest.TestCase):
             return fixture("whitelabel_branches.html") if "branchespage" in url else fixture("whitelabel_branch.html")
         out = search("המבורגר בברגר קינג אשדוד", fetch=fetch, menu_loader=no_network, con=self.con)
         self.assertEqual(len(urls), 2)
-        self.assertTrue(urls[1].startswith("https://order.burgerking.co.il/wl/"))
-        self.assertTrue(out["count"] >= 1)
         r = out["results"][0]
-        self.assertEqual((r["source"], r["delivery_fee"], r["min_order"]), ("whitelabel", 15.0, 55.0))
-        self.assertEqual(r["total"], r["dish_price"] + 15.0)
+        self.assertEqual((r["source"], r["delivery_fee"], r["min_order"], r["total"]), ("whitelabel", 15.0, 55.0, r["dish_price"] + 15.0))
+
+    def test_later_mode_prices_fast_then_learns_the_real_terms(self):
+        from food import search as S
+        config.TERMS_MODE = "later"
+        self.addCleanup(setattr, config, "TERMS_MODE", "now")
+        del S._pending[:]
+        os.environ["FOOD_STORE_MISHLOHA"] = "1"
+        w = World([card(1, "פאפא גונס חיפה", "₪70 מינ'", "משלוח חינם")],
+                  {"1": own_page("פאפא גונס חיפה", "חיפה", {"פיצות": [("פיצה משפחתית", 70)]}, fee="18", minimum="75", minutes="30-55")},
+                  {"1": ({}, [{"name": "פיצה משפחתית", "price": 70.0, "category": "פיצות"}])})
+        first = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((first["dish_price"], first["delivery_fee"], first["total"]), (70.0, None, None))   # priced, never a false 0
+        self.assertEqual(w.own_reads(), [])                              # the slow page was not read inside the search
+        self.assertEqual(S.drain(w.fetch, self.con), 1)                  # ... it is read afterwards
+        second = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((second["delivery_fee"], second["min_order"], second["total"], second["time"]), (18.0, 75.0, 88.0, "30-55 דק'"))
+        live.reset(per_minute=60)                                        # and it is kept in food.db
+        third = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=no_network, con=self.con)["results"][0]
+        self.assertEqual((third["delivery_fee"], third["min_order"]), (18.0, 75.0))
+
+    def test_photo_and_own_site_link(self):
+        r = self.run_search("פיצה משפחתית בפתח תקווה")["results"][0]
+        self.assertTrue(r["image"].startswith("https://files.example/"))
+        self.assertEqual(r["source_label"], "אתר המסעדה")
+        self.assertIn("order.plweb.online/wl/1", r["order_url"])
+        self.assertEqual(r["hours"], ["Su 10:00-22:00"])
+
+
+CLICKEAT_PAGE = u'''<script>
+var all_cities = [{"id":1,"name":"אשדוד","min_order":null,"delivery_fee":25,"is_active":1},{"id":2,"name":"פתח תקוה","min_order":100,"delivery_fee":15,"is_active":1}];
+var categories = [{"id":31,"name":"סושי","is_active":1}];
+var products = [{"id":10,"name":"רול סלמון אבוקדו","price":38,"category_id":31,"description":"<p>8 יח'</p>","is_active":1,"gift_card_amount":0,"image":"uploads/a.png"},
+ {"id":11,"name":"גיפט קארד 350","price":350,"category_id":31,"description":"","is_active":1,"gift_card_amount":350}];
+</script>'''
+
+
+class StoredAndIndex(unittest.TestCase):
+    def setUp(self):
+        live.reset(per_minute=60)
+        self.con = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
+        self.addCleanup(self.con.close)
+        self.w = World(PIZZA.cards, PIZZA.pages)
+
+    def test_clickeat_parse(self):
+        data = clickeat.parse_menu_page(CLICKEAT_PAGE)
+        self.assertEqual([p["name"] for p in data["products"]], ["רול סלמון אבוקדו"])
+        self.assertEqual(data["cities"][1], {"city": "פתח תקווה", "fee": 15, "min_order": 100})
+
+    def test_ingest_stores_and_rewrites_only_on_change(self):
+        first = ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
+        again = ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
+        self.assertEqual((first["changed"], again["changed"]), (1, 0))
+        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM dishes").fetchone()[0], 1)
+        self.assertTrue(self.con.execute("SELECT image FROM dishes").fetchone()[0].startswith("https://delivery.oshioshi.co.il/uploads/"))
+
+    def test_only_allowed_sources_can_be_stored(self):
+        with self.assertRaises(ValueError):
+            db.save_catalogue(self.con, {"id": "wolt:1", "source": "wolt", "name": "x"}, [], [])
+
+    def test_one_catalogue_stored_chain_and_live_together(self):
+        ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
+        w = World([card(9, "סושי ט פתח תקווה")], {"9": own_page("סושי ט פתח תקווה", "פתח תקווה", {"סושי": [("רול טונה", 30)]}, fee="10")})
+        out = search("סושי בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט פתח תקווה", 40.0), ("אושי אושי", 53.0)])
+        chain = out["results"][1]
+        self.assertTrue(chain["freshness"].startswith("עודכן ב-"))
+        self.assertEqual((chain["min_order"], chain["min_note"], chain["source_label"]), (100.0, "מינימום הזמנה 100 ₪", "אתר הרשת"))
+
+    def test_mishloha_menus_are_kept_and_reused_without_a_request(self):
+        search("פיצה בפתח תקווה", fetch=self.w.fetch, menu_loader=self.w.menu, con=self.con)
+        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM restaurants WHERE source='mishloha'").fetchone()[0], 4)
+        live.reset(per_minute=60)
+        before = len(self.w.own_reads())
+        out = search("פיצה משפחתית בפתח תקווה", fetch=self.w.fetch, menu_loader=no_network, con=self.con)
+        self.assertEqual(len(self.w.own_reads()), before)
+        self.assertEqual([(r["restaurant"][:6], r["total"]) for r in out["results"]], [("פיצה א", 78.0), ("פיצה ב", 80.0), ("פיצה ג", None)])
+
+    def test_mishloha_ingest_is_gentle(self):
+        a = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=self.w.fetch, menu_loader=self.w.menu)
+        b = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=self.w.fetch, menu_loader=self.w.menu)
+        self.assertEqual((a["menus_read"], b["menus_read"], b["fresh"]), (3, 1, 3))      # batch cap, then only the missing one
+
+        def refused(u):
+            raise http.Refused("403")
+        c = ingest.run_mishloha(self.con, ["תל אביב", "חיפה"], ["פיצה"], pause=0, fetch=refused, menu_loader=no_network)
+        self.assertEqual((c["refused"], c["city_pages"]), (1, 0))
+
+    def test_index_mode_holds_no_prices_and_answers_with_links(self):
+        os.environ["FOOD_STORE_MISHLOHA"] = "0"
+        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
+        search("פיצה בפתח תקווה", fetch=self.w.fetch, menu_loader=self.w.menu, con=self.con, now=1000.0)
+        cols = [r[1] for r in self.con.execute("PRAGMA table_info(directory)")]
+        self.assertEqual(cols, ["source", "source_id", "city", "cuisine", "name", "kosher", "kosher_label", "link", "seen_at"])
+        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM dishes").fetchone()[0], 0)
+
+        def down(url):
+            raise IOError("down")
+        out = search("פיצה בפתח תקווה", fetch=down, menu_loader=no_network, con=self.con, now=1000.0 + 3600)
+        self.assertEqual(out["count"], 4)
+        self.assertTrue(all(r["price_missing"] and r["delivery_fee"] is None and r["order_url"] for r in out["results"]))
 
 
 class Limits(unittest.TestCase):
@@ -220,100 +460,6 @@ class Limits(unittest.TestCase):
     def test_client_name_is_generic(self):
         self.assertNotIn("@", config.USER_AGENT)
 
-
-
-CLICKEAT_PAGE = u'''<script>
-var all_cities = [{"id":1,"name":"אשדוד","min_order":null,"delivery_fee":25,"is_active":1},{"id":2,"name":"פתח תקוה","min_order":100,"delivery_fee":15,"is_active":1}];
-var categories = [{"id":31,"name":"סושי","is_active":1}];
-var products = [{"id":10,"name":"רול סלמון אבוקדו","price":38,"category_id":31,"description":"<p>8 יח'</p>","is_active":1,"gift_card_amount":0},
- {"id":11,"name":"גיפט קארד 350","price":350,"category_id":31,"description":"","is_active":1,"gift_card_amount":350}];
-</script>'''
-
-
-class StoredAndIndex(unittest.TestCase):
-    def setUp(self):
-        live.reset(per_minute=20)
-        self.con = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
-
-    def tearDown(self):
-        self.con.close()
-
-    def test_clickeat_parse(self):
-        data = clickeat.parse_menu_page(CLICKEAT_PAGE)
-        self.assertEqual([p["name"] for p in data["products"]], ["רול סלמון אבוקדו"])
-        self.assertEqual(data["cities"][1], {"city": "פתח תקווה", "fee": 15, "min_order": 100})
-
-    def test_ingest_stores_and_rewrites_only_on_change(self):
-        first = ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
-        again = ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
-        self.assertEqual((first["changed"], again["changed"]), (1, 0))
-        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM dishes").fetchone()[0], 1)
-
-    def test_only_allowed_sources_can_be_stored(self):
-        with self.assertRaises(ValueError):
-            db.save_catalogue(self.con, {"id": "wolt:1", "source": "wolt", "name": "x"}, [], [])
-
-    def test_one_catalogue_stored_and_live_together(self):
-        ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
-        city = '<a href="/r/9/סושי-ט">x</a><p>סושי ט</p><p>₪10 משלוח</p><a class="g"></a>'
-        out = search("סושי בפתח תקווה", fetch=lambda u: city, con=self.con, now=2000000000.0,
-                     menu_loader=lambda rid: ({}, [{"name": "רול טונה", "price": 30.0, "category": "סושי"}]))
-        self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט", 40.0), ("אושי אושי", 53.0)])
-        self.assertEqual(out["results"][0]["freshness"], "נבדק עכשיו")
-        self.assertEqual(out["results"][1]["source_label"], "אתר הרשת")
-        self.assertTrue(out["results"][1]["freshness"].startswith("עודכן ב-"))
-        self.assertTrue(out["results"][1]["below_minimum"])
-
-    def test_mishloha_index_holds_no_prices_and_no_dishes(self):
-        os.environ["FOOD_STORE_MISHLOHA"] = "0"
-        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
-        search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=lambda rid: MENUS[rid], con=self.con)
-        cols = [r[1] for r in self.con.execute("PRAGMA table_info(directory)")]
-        self.assertEqual(cols, ["source", "source_id", "city", "cuisine", "name", "kosher", "kosher_label", "link", "seen_at"])
-        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM directory").fetchone()[0], 4)
-        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM dishes").fetchone()[0], 0)
-        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0], 0)
-
-    def test_mishloha_menus_are_kept_and_reused_without_a_request(self):
-        menus = []
-
-        def menu(rid):
-            menus.append(rid)
-            return MENUS[rid]
-        search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=menu, con=self.con, now=1000.0)
-        self.assertEqual(self.con.execute("SELECT COUNT(*) FROM restaurants WHERE source='mishloha'").fetchone()[0], 4)
-        live.reset(per_minute=20)                                  # the short cache is gone: only food.db can answer
-        out = search("פיצה משפחתית בפתח תקווה", fetch=lambda u: CITY, menu_loader=no_network, con=self.con)
-        self.assertEqual(len(menus), 4)
-        self.assertEqual([r["restaurant"] for r in out["results"]], ["פיצה ב", "פיצה א", "פיצה ג"])
-        self.assertTrue(out["results"][0]["freshness"].startswith("עודכן ב-"))
-
-    def test_mishloha_ingest_is_gentle(self):
-        calls = []
-
-        def menu(rid):
-            calls.append(rid)
-            return MENUS[rid]
-        a = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=lambda u: CITY, menu_loader=menu)
-        b = ingest.run_mishloha(self.con, ["פתח תקווה"], ["פיצה"], max_menus=3, pause=0, fetch=lambda u: CITY, menu_loader=menu)
-        self.assertEqual((a["menus_read"], b["menus_read"], b["fresh"]), (3, 1, 3))      # batch cap, then only the missing one
-
-        def refused(u):
-            raise http.Refused("403")
-        c = ingest.run_mishloha(self.con, ["תל אביב", "חיפה"], ["פיצה"], pause=0, fetch=refused, menu_loader=no_network)
-        self.assertEqual((c["refused"], c["city_pages"]), (1, 0))
-
-    def test_index_answers_with_links_when_provider_is_unreachable(self):
-        os.environ["FOOD_STORE_MISHLOHA"] = "0"
-        self.addCleanup(os.environ.pop, "FOOD_STORE_MISHLOHA", None)
-        search("פיצה בפתח תקווה", fetch=lambda u: CITY, menu_loader=lambda rid: MENUS[rid], con=self.con, now=1000.0)
-
-        def down(url):
-            raise IOError("down")
-        out = search("פיצה בפתח תקווה", fetch=down, menu_loader=no_network, con=self.con, now=1000.0 + 3600)
-        self.assertEqual(out["count"], 4)
-        self.assertTrue(all(r["dish_price"] is None and r["delivery_fee"] is None and r["order_url"] for r in out["results"]))
-        self.assertTrue(any("קישור בלבד" in n for n in out["notes"]))
 
 
 class RecordedSmoke(unittest.TestCase):

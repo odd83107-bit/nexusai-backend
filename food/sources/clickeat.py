@@ -33,7 +33,7 @@ def parse_menu_page(page):
     cats = dict((c["id"], c["name"]) for c in page_var(page, "categories") or [] if c.get("is_active", 1))
     products = [{"id": p["id"], "name": p["name"], "description": strip_tags(p.get("description")),
                  "price": p.get("price"), "category": cats.get(p.get("category_id"), ""),
-                 "in_stock": bool(p.get("is_active", 1))}
+                 "in_stock": bool(p.get("is_active", 1)), "image": p.get("image") or None}
                 for p in page_var(page, "products") or [] if p.get("name") and not p.get("gift_card_amount")]
     cities = [{"city": canon_city(c["name"]), "fee": c.get("delivery_fee"), "min_order": c.get("min_order")}
               for c in page_var(page, "all_cities") or [] if c.get("is_active", 1) and c.get("name")]
@@ -59,6 +59,9 @@ def fetch_chain(chain, max_categories=None, pause=None, fetch=None):
         if p["id"] not in seen:
             seen.add(p["id"])
             uniq.append(p)
+    for p in uniq:                                   # relative upload path -> full URL
+        if p.get("image") and not p["image"].startswith("http"):
+            p["image"] = "%s/%s" % (site["base"], p["image"].lstrip("/"))
     rest = {"id": "clickeat:%s" % chain, "source": "clickeat", "name": chain, "chain": chain,
             "cuisines": site["cuisines"], "kosher": site["kosher"], "order_url": config.with_utm(site["base"] + "/")}
     return rest, first["cities"], uniq

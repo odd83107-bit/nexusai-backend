@@ -68,7 +68,8 @@ def parse_branch(page, url):
     rest = {"source_id": str(block.get("branchCode") or url.rstrip("/").split("/")[-1]), "name": block.get("name"),
             "chain": chain, "address": addr.get("streetAddress"), "city": addr.get("addressLocality"),
             "kosher_label": label, "kosher": kosher_level(label) if label else None,
-            "hours": block.get("openingHours") or None, "order_url": config.with_utm(block.get("url") or url)}
+            "hours": block.get("openingHours") or None, "order_url": config.with_utm(block.get("url") or url),
+            "image": block.get("image") or block.get("logo")}
     dishes = []
     for sec in (block.get("hasMenu") or {}).get("hasMenuSection") or []:
         for it in sec.get("hasMenuItem") or []:
@@ -78,13 +79,28 @@ def parse_branch(page, url):
             except (TypeError, ValueError):
                 continue
             dishes.append({"name": it.get("name") or "", "description": it.get("description"), "price": price,
-                           "category": sec.get("name"), "in_stock": "OutOfStock" not in (offer.get("availability") or "")})
+                           "category": sec.get("name"), "in_stock": "OutOfStock" not in (offer.get("availability") or ""),
+                           "image": it.get("image") if it.get("image") and "mish_empty" not in it.get("image") else None})
     return rest, dishes
 
 
+def own_page_url(mishloha_rest_id):
+    """Every Mishloha restaurant also has its own ordering page on the white-label system."""
+    return "https://order.plweb.online/wl/%s" % mishloha_rest_id
+
+
 def parse_fees(page):
-    """Delivery fee and minimum printed on the branch page, when present (base terms, not per address)."""
-    fee = re.search(r"₪\s*([\d.]+)\s*משלוח|משלוח\s*₪\s*([\d.]+)", page)
-    mn = re.search(r"₪\s*([\d.]+)\s*מינ|מינימום\s*₪\s*([\d.]+)", page)
-    return (float(next(g for g in fee.groups() if g)) if fee else None,
-            float(next(g for g in mn.groups() if g)) if mn else None)
+    """The restaurant page's own delivery terms: {'fee_low', 'fee_high', 'free', 'min_order', 'time_text'}.
+
+    "₪18 משלוח", "₪12-18 משלוח", "משלוח חינם", "₪75 מינימום", "30-55 דקות למשלוח". Missing parts stay None."""
+    fee = re.search(r"₪\s*([\d.]+)(?:\s*[-–]\s*([\d.]+))?\s*משלוח", page)
+    mn = re.search(r"₪\s*([\d.]+)(?:\s*[-–]\s*[\d.]+)?\s*מינ", page)      # "₪70-140 מינימום": the lower one
+    tm = re.search(r"(\d+\s*[-–]\s*\d+)\s*דקות למשלוח", page)
+    out = {"fee_low": None, "fee_high": None, "free": False, "min_order": float(mn.group(1)) if mn else None,
+           "time_text": (tm.group(1).replace(" ", "") + " דק'") if tm else None}
+    if fee:
+        out["fee_low"] = float(fee.group(1))
+        out["fee_high"] = float(fee.group(2)) if fee.group(2) else out["fee_low"]
+    elif re.search(r">\s*משלוח חינם\s*<", page):
+        out.update(fee_low=0.0, fee_high=0.0, free=True)
+    return out

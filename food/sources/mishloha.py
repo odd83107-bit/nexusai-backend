@@ -38,6 +38,16 @@ def parse_mcp(body):
         return None
 
 
+def real_image(url):
+    """A published photo URL, or None for the provider's empty placeholder."""
+    return url if url and url.startswith("https://") and "mish_empty" not in url else None
+
+
+def card_image(segment):
+    m = re.search(r"files\.mishloha\.co\.il(?:%2F|/)files(?:%2F|/)(?:rest_header|rest_logo)(?:%2F|/)[^&\"\s?]+", segment)
+    return real_image("https://" + urllib.parse.unquote(m.group(0))) if m else None
+
+
 def city_url(category, city):
     return "%s/%s" % (SITE, urllib.parse.quote("%s/משלוחים/%s" % (category, city.replace(" ", "-"))))
 
@@ -62,7 +72,8 @@ def parse_city_page(page):
         text = htmllib.unescape(re.sub(r"<[^>]+>", "|", seg[:cut] if cut > 0 else seg))
         parts = [p.strip() for p in text.split("|") if p.strip() and p.strip() != ">"]
         card = {"source_id": rid, "slug": htmllib.unescape(m.group(2)), "name": None, "kosher_label": None,
-                "fee": None, "min_order": None, "status": None, "time_text": None}
+                "fee": None, "min_order": None, "status": None, "time_text": None,
+                "image": card_image(page[m.start():end])}
         for p in parts:
             fee = re.match(r"₪\s*([\d.]+)\s*משלוח", p)
             mn = re.match(r"₪\s*([\d.]+)\s*מינ", p)
@@ -94,7 +105,8 @@ def parse_menu(payload):
     """get_restaurant_menu result -> (restaurant dict, dishes list, has_more)."""
     r = payload.get("restaurant") or {}
     dishes = [{"id": it.get("itemId"), "name": it.get("name") or "", "description": it.get("description"),
-               "price": it.get("price"), "category": it.get("category"), "in_stock": it.get("inStock", True)}
+               "price": it.get("price"), "category": it.get("category"), "in_stock": it.get("inStock", True),
+               "image": real_image(it.get("imageUrl"))}
               for it in payload.get("items") or [] if it.get("name")]
     rest = {"name": r.get("title"), "address": r.get("address"),
             "kosher": None if r.get("isKosher") is None else (1 if r.get("isKosher") else 0),

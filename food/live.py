@@ -48,6 +48,19 @@ def ask(key, loader, now=None):
     return value, "live", now
 
 
+def peek(key, now=None):
+    """A cached answer, without asking anybody."""
+    now = time.time() if now is None else now
+    with _lock:
+        hit = _cache.get(key)
+    return hit[1] if hit and now - hit[0] < config.LIVE_CACHE_SECONDS else None
+
+
+def put(key, value, now=None):
+    with _lock:
+        _cache[key] = (time.time() if now is None else now, value)
+
+
 def reset(per_minute=None):
     _cache.clear()
     _limit.calls = []

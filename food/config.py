@@ -15,7 +15,12 @@ LIVE_TIMEOUT = float(os.environ.get("FOOD_LIVE_TIMEOUT", "8"))
 LIVE_CACHE_SECONDS = int(os.environ.get("FOOD_LIVE_CACHE_SECONDS", "900"))
 LIVE_PER_MINUTE = int(os.environ.get("FOOD_LIVE_PER_MINUTE", "60"))
 
-MENUS_PER_SEARCH = int(os.environ.get("FOOD_LIVE_MENUS_PER_SEARCH", "15"))   # menus read for one search
+MENUS_PER_SEARCH = int(os.environ.get("FOOD_LIVE_MENUS_PER_SEARCH", "30"))   # menus read for one search
+SEARCH_SECONDS = float(os.environ.get("FOOD_SEARCH_SECONDS", "10"))         # time a search may spend reading menus
+PARALLEL_READS = int(os.environ.get("FOOD_PARALLEL_READS", "5"))             # menus read at the same time
+# "later": a search reads menus from the fast catalogue server and the restaurants' own pages (exact delivery
+# terms) are read afterwards in the background; "now": the own page is read inside the search (slow).
+TERMS_MODE = os.environ.get("FOOD_TERMS_MODE", "later")
 CACHE_MAX_ENTRIES = 300
 
 UTM = "utm_source=actolyx"
