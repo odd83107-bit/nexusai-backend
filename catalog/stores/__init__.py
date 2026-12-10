@@ -11,10 +11,10 @@ import json
 import os
 
 from . import (ace, aldo, betili, bezeqstore, brimag, bug_full, camera, carolinalemke, carters, castro, citydeal,
-               crazyline, delta, drgav, dynamica, electricshop, extras, fix, gali, golbary, golf, hye, intima, ivory,
-               keter, konimbo, lastprice, leecooper, lightingil, midea, minene, nautica, nespresso, newbalance, nike,
-               ninewest, officedepot, onepc, p1000, partner, petcom, rikushet, sacara, samsung, shw, steimatzky,
-               stepin, superpharm_care, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
+               crazyline, delta, drgav, dynamica, electricshop, extras, fix, gali, golbary, golf, hye, intima,
+               italsofa, ivory, keter, konimbo, lastprice, leecooper, lightingil, midea, minene, nautica, nespresso,
+               newbalance, nike, ninewest, officedepot, onepc, p1000, partner, petcom, rikushet, sacara, samsung,
+               shw, steimatzky, stepin, superpharm_care, tzomet, ucp, vardinon, woocommerce, xiaomi_il)
 
 _HERE = os.path.dirname(__file__)
 # file name -> vertical of the stores listed in it (an entry may override with its own "vertical")
@@ -31,7 +31,7 @@ STORES_BY_VERTICAL: dict[str, list] = {
                 nautica, carolinalemke, ninewest, leecooper, golbary, fix, crazyline, stepin],
     "sports": [nike, newbalance, rikushet],
     # Hand-written furniture chains: crawled, not public. Each states card payment on its site (checked 2026-12-10).
-    "furniture": [betili, shw, drgav, lightingil, vardinon, keter],
+    "furniture": [betili, shw, drgav, lightingil, vardinon, keter, italsofa],
     "baby": [minene],
     # Book chains: crawled, not public. The regular site price is stored, never the club price.
     "books": [tzomet, steimatzky],
@@ -85,7 +85,7 @@ def _load_discovered() -> None:
                 store = konimbo.KonimboStore(key, e["name"], base, vertical)
             else:
                 continue
-            if vertical not in extras.CORE:          # barcode in attrs, "from" prices out; pharma: regulation class
+            if vertical not in extras.CORE or key in extras.CATEGORY_MAP:    # barcode, "from" prices out, category map; pharma: regulation class
                 store = extras.Extra(store)
             taken.add(key)
             STORES_BY_VERTICAL.setdefault(vertical, []).append(store)

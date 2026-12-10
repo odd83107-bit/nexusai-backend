@@ -9,6 +9,8 @@
   price is a "from" price, not what the shopper pays for the size they want.
 - placeholder prices are left out: a row priced 1 ILS or less, and a "nines" price (99,999, 59,999.9, 9,999) that is more
   than ten times the usual price of its category in that store.
+- a store that sells several kinds of things is split by its own categories: `category_map.json` maps a text in the
+  store's category path to our vertical (and type) per product, see `placed()`.
 - pharma only: `attrs.reg`, the regulation class from `pharma_rules.classify` ("ok", "supplement", "otc", "device",
   "infant_formula", "treatment"). Owner's decision of 2026-12-10: prescription medicines and medical cannabis are
   left out (and adult products, which were never in scope); every other class is kept and marked, so a class can be
@@ -17,6 +19,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from typing import AsyncIterator
 
@@ -76,6 +79,64 @@ def not_a_product(title: str) -> str:
     return ""
 
 
+def _load_map() -> dict:
+    """`category_map.json`: {store key: [[text in the store's category path, our vertical or "-", type (optional)], ...]}.
+
+    A store that sells several kinds of things is split by its own categories: the first rule whose text is found in
+    the product's category path decides the product's vertical ("-" leaves the product out) and, when given, its
+    type; a product no rule matches keeps the store's vertical. "_public_ok" lists the stores whose products may be
+    mapped into a vertical the public searches although the store itself is registered elsewhere.
+    """
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "category_map.json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+CATEGORY_MAP = _load_map()
+PUBLIC = ("electronics",)       # mapping a product into these needs the store in "_public_ok" (it becomes searchable at once)
+
+
+def placed(key: str, home: str, category: str):
+    """(vertical, type) of a product of store `key` by its category path; vertical None = leave the product out."""
+    path = (category or "").lower()
+    for rule in CATEGORY_MAP.get(key) or []:
+        if len(rule) >= 2 and rule[0] and rule[0].lower() in path:
+            target = rule[1]
+            if target == "-":
+                return None, ""
+            if target in PUBLIC and target != home and key not in (CATEGORY_MAP.get("_public_ok") or []):
+                return home, ""
+            return target, (rule[2] if len(rule) > 2 else "")
+    return home, ""
+
+
+def place_rows(key: str, rows: list) -> list:
+    """The same split for rows already crawled (dicts with "vertical", "category", "attrs"), for the merge step:
+    hand-written crawlers do not pass through `Extra`. Rows a rule leaves out are dropped; the rest are returned
+    with their vertical (and `attrs.type`) set. A store without a map entry gets its rows back untouched."""
+    if key not in CATEGORY_MAP:
+        return rows
+    kept = []
+    for row in rows:
+        vertical, kind = placed(key, row.get("vertical") or "", row.get("category") or "")
+        if vertical is None:
+            continue
+        row["vertical"] = vertical
+        if kind:
+            try:
+                facts = json.loads(row.get("attrs") or "{}")
+            except ValueError:
+                facts = {}
+            if isinstance(facts, dict) and not facts.get("type"):
+                facts["type"] = kind
+                row["attrs"] = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
+        kept.append(row)
+    return kept
+
+
 class Extra:
     def __init__(self, store) -> None:
         self.inner = store
@@ -113,7 +174,13 @@ class Extra:
             code = next((g for g in map(gtin, [facts.get("sku"), *(facts.get("skus") or [])]) if g), "")
             if code:
                 facts["barcode"] = code
-            if self.vertical == "pharma":
+            vertical, kind_of_product = placed(self.KEY, self.vertical, product.category)
+            if vertical is None:
+                continue
+            product.vertical = vertical
+            if kind_of_product and not facts.get("type"):
+                facts["type"] = kind_of_product
+            if vertical == "pharma":
                 kind = classify(product.title, product.category)
                 if kind in LEFT_OUT:
                     continue

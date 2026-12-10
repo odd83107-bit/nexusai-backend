@@ -9,11 +9,16 @@ Purchase check (2026-12-10, page text of /501499.html): "הוסף לסל" presen
 phone only / quote" phrases. Delivery is charged per item and shown on the product page (sofa: 400 ILS, assembly
 included, 30 business days; mattress: 190 ILS, 21 business days) — it is not part of the price stored here.
 
+Placeholder prices are left out: a known dummy value (all nines, e.g. 99,999) and a price 15 times its category's
+median and above 20,000 ILS; the catalogue is therefore held to the end of the crawl before it is yielded.
+attrs: sku, and dimensions / material / colour where the title or short description states them.
+
 `MagentoGraphql` is the whole crawler; another open Magento store needs only its constants (see shw.py).
 """
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from dataclasses import dataclass
 from typing import AsyncIterator
@@ -21,6 +26,7 @@ from typing import AsyncIterator
 import httpx
 
 from ..models import Product, clean_text
+from .extras import Extra
 
 PAGE_SIZE = 48
 MAX_PAGES = 400
@@ -34,6 +40,9 @@ total_count page_info{total_pages}
 items{sku name url_key url_suffix stock_status short_description{html} small_image{url}
 categories{name url_path level}
 price_range{minimum_price{final_price{value currency}}}}}}"""
+
+
+from .sitemap_ld import drop_outliers, dummy_price, furniture_facts      # noqa: E402  (placeholder prices, attrs)
 
 
 class Blocked(Exception):
@@ -72,17 +81,19 @@ class MagentoGraphql:
             final = (((it.get("price_range") or {}).get("minimum_price") or {}).get("final_price") or {})
             price = final.get("value")
             if (not sku or not title or not it.get("url_key") or not price or float(price) < MIN_PRICE
-                    or final.get("currency") not in (None, "ILS")):
+                    or final.get("currency") not in (None, "ILS") or dummy_price(float(price))):
                 continue
             image = (it.get("small_image") or {}).get("url") or ""
+            category = _category(it.get("categories"))
             text = re.sub(r"<[^>]+>", " | ", (it.get("short_description") or {}).get("html") or "")
             specs = re.sub(r"(?:\s*\|\s*)+", " | ", clean_text(text)).strip(" |")
             out.append(Product(
                 store=self.KEY, store_name=self.NAME, sku=sku, title=title, price=float(price),
                 url=f"{self.base}/{it['url_key']}{it.get('url_suffix') or ''}",
                 image=image if image.startswith("http") and "placeholder" not in image else None,
-                brand="", category=_category(it.get("categories")), vertical=self.vertical,
+                brand="", category=category, vertical=self.vertical,
                 in_stock=it.get("stock_status") != "OUT_OF_STOCK", specs=specs[:SPECS_LENGTH],
+                attrs=json.dumps(furniture_facts(title, specs.replace(" | ", chr(10)), sku, category), ensure_ascii=False, separators=(",", ":")),
             ))
         return out, pages
 
@@ -97,6 +108,7 @@ class MagentoGraphql:
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         seen: set[str] = set()
+        held: list[Product] = []
         errors = 0
         number, pages = 1, 1
         while number <= min(pages, MAX_PAGES):
@@ -112,8 +124,10 @@ class MagentoGraphql:
             for p in products:
                 if p.sku not in seen:
                     seen.add(p.sku)
-                    yield p
+                    held.append(p)
             number += 1
+        for p in drop_outliers(held):      # the whole catalogue is in hand: a price far above its category is a placeholder
+            yield p
 
 
 KEY = "betili"
@@ -123,5 +137,5 @@ _STORE = MagentoGraphql(KEY, NAME, BASE)
 
 
 async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
-    async for p in _STORE.crawl(client):
+    async for p in Extra(_STORE).crawl(client):      # attrs.barcode when the SKU is a valid GTIN
         yield p

@@ -12,6 +12,7 @@ import httpx
 
 from ..models import Product
 from .betili import MagentoGraphql
+from .extras import Extra
 
 KEY = "shw"
 NAME = "שמרת הזורע"
@@ -20,5 +21,5 @@ _STORE = MagentoGraphql(KEY, NAME, BASE)
 
 
 async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
-    async for p in _STORE.crawl(client):
+    async for p in Extra(_STORE).crawl(client):
         yield p

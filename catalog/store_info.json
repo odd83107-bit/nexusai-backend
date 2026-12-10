@@ -1,0 +1,1006 @@
+{
+ "ace": {
+  "addresses": [
+   "רחוב משה לוי 11, ראשון לציון"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "aceservice@ace.co.il",
+   "ashdodonline@ace.co.il"
+  ],
+  "name": "אייס",
+  "phone": [
+   "086225221",
+   "088567151",
+   "086384896",
+   "086224100"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.ace.co.il",
+   "https://www.ace.co.il/stores"
+  ]
+ },
+ "beautyshopmotagim": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "ביוטישופ מותגים",
+  "phone": [
+   "0522994854"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.beautyshopmotagim.co.il",
+   "https://www.beautyshopmotagim.co.il/אודותינו/תקנון-אתר"
+  ]
+ },
+ "belshop": {
+  "addresses": [
+   "שדרות הר-ציון 17 תל אביב"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "בלשופ",
+  "phone": [
+   "035377022"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.belshop.co.il",
+   "https://www.belshop.co.il/contact",
+   "https://www.belshop.co.il/about"
+  ]
+ },
+ "bestec": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "info@bestec.co.il"
+  ],
+  "name": "בסטק Bestec",
+  "phone": [
+   "0532221317"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://bestec.co.il",
+   "https://bestec.co.il/contact-us/",
+   "https://bestec.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%91%d7%a1%d7%98%d7%a7-bestec/"
+  ]
+ },
+ "betili": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "cs@betili-shop.com"
+  ],
+  "name": "ביתילי",
+  "phone": [
+   "*2176",
+   "039536536"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.betili-shop.com",
+   "https://www.betili-shop.com/contact-us",
+   "https://www.betili-shop.com/store-locator/"
+  ]
+ },
+ "bug": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "באג",
+  "phone": [
+   "046889220",
+   "*6974",
+   "046889222",
+   "089180000"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.bug.co.il",
+   "https://www.bug.co.il/contact/",
+   "https://www.bug.co.il/about-us/"
+  ]
+ },
+ "camera": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "קמרה",
+  "phone": [
+   "1700701080",
+   "089515511",
+   "086237752",
+   "097429797"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://camera.co.il/heb/",
+   "https://camera.co.il/heb/?go=contacts&source=top_menu",
+   "https://camera.co.il/heb/?go=contacts&source=popup_menu"
+  ]
+ },
+ "campus1": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "campus4office@gmail.com"
+  ],
+  "name": "קמפוס ציוד משרדי",
+  "phone": [
+   "046651111"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://campus1.co.il",
+   "https://campus1.co.il/contact/",
+   "https://campus1.co.il/about/"
+  ]
+ },
+ "castro": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "info@castro.co.il"
+  ],
+  "name": "קסטרו",
+  "phone": [
+   "0776051889"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.castro.com",
+   "https://www.castro.com/customer-care/contact-us",
+   "https://www.castro.com/stores"
+  ]
+ },
+ "citydeal": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "סיטי דיל",
+  "phone": [
+   "1599500717"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.citydeal.co.il",
+   "https://www.citydeal.co.il/about"
+  ]
+ },
+ "com4tech": {
+  "addresses": [
+   "הבישוף חג׳אר 3, חיפה"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "Com4Tech",
+  "phone": [
+   "0543133582"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.com4tech.co.il",
+   "https://www.com4tech.co.il/contact",
+   "https://www.com4tech.co.il/contact/"
+  ]
+ },
+ "cosmeticclub": {
+  "addresses": [
+   "הסדנה 3, רעננה"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "קוסמטיק קלאב",
+  "phone": [
+   "0525332244"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.cosmetic-club.co.il",
+   "https://www.cosmetic-club.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.cosmetic-club.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "dragonelectric": {
+  "addresses": [
+   "השדות 8 אבו גוש"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "main@dragon-electric.co.il"
+  ],
+  "name": "דרגון אלקטריק",
+  "phone": [
+   "0545505292"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.dragon-electric.co.il",
+   "https://www.dragon-electric.co.il/contact",
+   "https://www.dragon-electric.co.il/about"
+  ]
+ },
+ "electrobuy": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "sales@electro-buy.co.il"
+  ],
+  "name": "אלקטרו ביי",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.electro-buy.co.il",
+   "https://www.electro-buy.co.il/contact",
+   "https://www.electro-buy.co.il/about"
+  ]
+ },
+ "electroclick": {
+  "addresses": [
+   "אבא אחימאיר 25, תל אביב"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "אלקטרו קליק",
+  "phone": [
+   "036789555"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://electroclick.co.il",
+   "https://electroclick.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+   "https://electroclick.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "electrocohen": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "electrocohen@gmail.com"
+  ],
+  "name": "אלקטרו כהן",
+  "phone": [
+   "035503363"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.electrocohen.co.il",
+   "https://www.electrocohen.co.il/contact",
+   "https://www.electrocohen.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94"
+  ]
+ },
+ "ezone": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "Ezone מוצרי חשמל",
+  "phone": [
+   "0778066400"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.e-zone.co.il",
+   "https://www.e-zone.co.il/contact/",
+   "https://www.e-zone.co.il/page/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "firstprice": {
+  "addresses": [
+   "זאב וינהויז 23, יהוד-מונוסון"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "פירסט פרייס",
+  "phone": [
+   "0778013130"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מהחנות בתיאום מראש"
+  ],
+  "source_url": [
+   "https://firstprice.co.il/",
+   "https://firstprice.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://firstprice.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "gadgetteam": {
+  "addresses": [
+   "שדרות משה דיין 3, קניון סביונים, יהוד"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "service@gadget-team.co.il"
+  ],
+  "name": "גאדג'ט טים",
+  "phone": [
+   "035036070"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://gadget-team.co.il"
+  ]
+ },
+ "hashmal100": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "100-100 מבית 100% חשמל",
+  "phone": [
+   "089110666",
+   "0549120035"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://100-100.co.il",
+   "https://100-100.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+   "https://100-100.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "homecenter": {
+  "addresses": [
+   "ביאליק 76 , קומה 1-, רמת גן",
+   "דיזינגוף 50, תל אביב",
+   "שד' ירושלים 31, תל אביב-יפו",
+   "החשמונאים 117, תל אביב",
+   "שחם 17 מרכז יכין סנטר, פתח תקווה",
+   "מבצע קדש 68, בני ברק"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "bestservice@homecenter.co.il",
+   "qiryat-gat@homecenter.co.il",
+   "yarka@homecenter.co.il"
+  ],
+  "name": "הום סנטר",
+  "phone": [
+   "0732746295"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.homecenter.co.il/",
+   "https://www.homecenter.co.il/pages/contact",
+   "https://www.homecenter.co.il/pages/branches"
+  ]
+ },
+ "itechstore": {
+  "addresses": [
+   "רח' שבזי 24, יהוד"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "הייטקסטור iTechStore",
+  "phone": [
+   "0747038787"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.itech-store.co.il",
+   "https://www.itech-store.co.il/contact/",
+   "https://www.itech-store.co.il/product-category/official-brand-stores/official-xiaomi-brand-store/official-xiaomi-brand-store-smartphone/"
+  ]
+ },
+ "ivory": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "sales@ivory.co.il",
+   "business-b2b@ivory.co.il",
+   "service@ivory.co.il"
+  ],
+  "name": "אייבורי",
+  "phone": [
+   "*8280"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.ivory.co.il",
+   "https://www.ivory.co.il/contact.php",
+   "https://www.ivory.co.il/contact.php?l=eng"
+  ]
+ },
+ "katom": {
+  "addresses": [
+   "דרך הדרום 9/14 קרית-גת",
+   "שדרות לכיש 181 קרית-גת"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "כתום",
+  "phone": [
+   "0799799979",
+   "089111911"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://katom.shop",
+   "https://katom.shop/צור-קשר/",
+   "https://katom.shop/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
+ "kolboyehuda": {
+  "addresses": [
+   "בילו 2, קניון עופר, רחובות"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "כלבו יהודה",
+  "phone": [
+   "0528884118"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://kolboyehuda.co.il",
+   "https://kolboyehuda.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://kolboyehuda.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "lashantel": {
+  "addresses": [
+   "שדרות בנימין 10, נתניה"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "ls036237097@gmail.com"
+  ],
+  "name": "לה שנטל",
+  "phone": [
+   "098323532"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.lashantel.co.il",
+   "https://www.lashantel.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.lashantel.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "lolaray": {
+  "addresses": [
+   "האצ\"ל 2, ראשון לציון"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "support@lolaray.co.il"
+  ],
+  "name": "לולה ריי",
+  "phone": [
+   "0544011212"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מהסניף שלנו בראשון לציון, האצ״ל 2"
+  ],
+  "source_url": [
+   "https://lolaray.co.il",
+   "https://lolaray.co.il/contact/",
+   "https://lolaray.co.il/about/"
+  ]
+ },
+ "misradia": {
+  "addresses": [
+   "שדרות הרכס 43, מודיעין"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "sales@misradia.co.il"
+  ],
+  "name": "משרדיה",
+  "phone": [
+   "0722506550"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.misradia.co.il",
+   "https://www.misradia.co.il/pages/about-us",
+   "https://www.misradia.co.il/pages/customer-service"
+  ]
+ },
+ "nike": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "נייקי",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.nike.com/il/"
+  ]
+ },
+ "officedist": {
+  "addresses": [
+   "ברוך הירש 18, בני ברק"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "פריוריטי מחשבים",
+  "phone": [
+   "035536500"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://officedist.co.il",
+   "https://officedist.co.il/contact/",
+   "https://officedist.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "onepc": {
+  "addresses": [
+   "4B HaTzoran Street, Netanya"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "info@1pc.co.il"
+  ],
+  "name": "א&א מחשבים",
+  "phone": [
+   "0732101200"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://1pc.co.il",
+   "https://1pc.co.il/web/contact"
+  ]
+ },
+ "osher4u": {
+  "addresses": [
+   "דרך יצחק רבין 19, בית שמש"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "oshri6385977@gmail.com"
+  ],
+  "name": "אושר מחשבים וסלולר",
+  "phone": [
+   "029910450"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://osher4u.co.il",
+   "https://osher4u.co.il/contact/",
+   "https://osher4u.co.il/about/"
+  ]
+ },
+ "p1000": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "P1000",
+  "phone": [
+   "039545370"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.p1000.co.il",
+   "https://www.p1000.co.il/site/AboutUs.aspx",
+   "https://www.p1000.co.il/site/WriteUs.aspx"
+  ]
+ },
+ "pcone": {
+  "addresses": [
+   "פנחס לבון 18, נתניה"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "PCone",
+  "phone": [
+   "098345676"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://pcone.co.il",
+   "https://pcone.co.il/contact-us/",
+   "https://pcone.co.il/about/"
+  ]
+ },
+ "perelado": {
+  "addresses": [
+   "הרקון 13, מתחם הבורסה רמת גן"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "פרלדו",
+  "phone": [
+   "0584221195",
+   "0584449076",
+   "0502221195"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://perelado.co.il",
+   "https://perelado.co.il/צור-קשר/",
+   "https://perelado.co.il/הסיפור-שלנו/"
+  ]
+ },
+ "petcom": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "sales@petcom.co.il"
+  ],
+  "name": "פטקום",
+  "phone": [
+   "0545258942",
+   "0777378877"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.petcom.co.il",
+   "https://www.petcom.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8-2/",
+   "https://www.petcom.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "powercon": {
+  "addresses": [
+   "המנופים 15, הרצליה"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "Powercon",
+  "phone": [
+   "0584222222"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://powercon.co.il",
+   "https://powercon.co.il/pages/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8",
+   "https://powercon.co.il/pages/צור-קשר"
+  ]
+ },
+ "printerdeal": {
+  "addresses": [
+   "הסדנא 1, חולון"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "פרינטר דיל",
+  "phone": [
+   "035541570"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.printerdeal.co.il",
+   "https://www.printerdeal.co.il/contact/",
+   "https://www.printerdeal.co.il/about/"
+  ]
+ },
+ "shazar": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "error": "HTTP 403",
+  "name": "שזר",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": []
+ },
+ "shipi": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "שיפי",
+  "phone": [
+   "036494884"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://shipi.co.il",
+   "https://shipi.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8",
+   "https://shipi.co.il/about-us"
+  ]
+ },
+ "shopelectrons": {
+  "addresses": [
+   "ההסתדרות 13"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "info@shopelectrons.co.il"
+  ],
+  "name": "ShopElectrons",
+  "phone": [
+   "039030308"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.shopelectrons.co.il",
+   "https://www.shopelectrons.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
+ "sitonai": {
+  "addresses": [
+   "רח’ ההגנה 6 אור יהודה – אבי סופר"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "sales@sitonai.co.il"
+  ],
+  "name": "הסיטונאי",
+  "phone": [
+   "0502224768"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://sitonai.co.il",
+   "https://sitonai.co.il/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8/",
+   "https://sitonai.co.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/"
+  ]
+ },
+ "soferavi": {
+  "addresses": [
+   "אלנבי 113 תל אביב"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "אבי סופר",
+  "phone": [
+   "035603000",
+   "035587000",
+   "035337000",
+   "0778010120"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.soferavi.co.il",
+   "https://www.soferavi.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+   "https://www.soferavi.co.il/branches/"
+  ]
+ },
+ "steimatzky": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "intship@steimatzky.co.il"
+  ],
+  "name": "סטימצקי",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.steimatzky.co.il",
+   "https://www.steimatzky.co.il/customer-service/contact-us",
+   "https://www.steimatzky.co.il/about"
+  ]
+ },
+ "superpharm_care": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "סופר-פארם",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://shop.super-pharm.co.il",
+   "https://shop.super-pharm.co.il/contactus",
+   "https://shop.super-pharm.co.il/optics/contact-lenses/c/65120000"
+  ]
+ },
+ "touchstore": {
+  "addresses": [
+   "קניון הנגב, צומת אלי כהן, באר שבע",
+   "ילדי טהרן 3, סינמה סיטי, ראשון לציון",
+   "הנחשול 22, מתחם קרסו הירוקה, יבנה",
+   "הכלנית 13 (מאחורי הקניון), קרית אונו",
+   "קניון אושילנד, עתיר ידע 2, כפר סבא"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "טאצ' סטור Touch Store",
+  "phone": [
+   "*3671",
+   "097429099",
+   "035344554",
+   "089554088"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.touchstore.co.il",
+   "https://www.touchstore.co.il/%d7%a1%d7%a0%d7%99%d7%a4%d7%99%d7%9d/",
+   "https://www.touchstore.co.il/סניפים/"
+  ]
+ },
+ "tronic": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "טרוניק Tronic",
+  "phone": [
+   "0722826575"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://tronic.co.il",
+   "https://tronic.co.il/contact-us",
+   "https://tronic.co.il/contact-us/"
+  ]
+ },
+ "tzomet": {
+  "addresses": [],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "צומת ספרים",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.booknet.co.il"
+  ]
+ },
+ "vitamins4all": {
+  "addresses": [
+   "הגביש 3 כפר סבא"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [
+   "info@vitamins4all.co.il"
+  ],
+  "name": "ויטמינס פור אול",
+  "phone": [
+   "0526857766"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://vitamins4all.co.il",
+   "https://vitamins4all.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://vitamins4all.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "vitaminsninja": {
+  "addresses": [
+   "הרצל 1, חיפה",
+   "9 Towers Business Park, Wembley, Wembley"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "ויטמין נינג'ה",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://vitamins-ninja.com",
+   "https://vitamins-ninja.com/pages/contact-us/",
+   "https://vitamins-ninja.com/pages/about/"
+  ]
+ },
+ "yaridbeitar": {
+  "addresses": [
+   "הר״ן 14, ביתר עילית",
+   "אליעזר המודעי 7, ביתר עילית",
+   "הרב רובין 23, ירושלים"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "יריד ביתר",
+  "phone": [
+   "025808282",
+   "025807887",
+   "025807870"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מסניף רמות בתיאום מראש"
+  ],
+  "source_url": [
+   "https://yarid-b.co.il",
+   "https://yarid-b.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+   "https://yarid-b.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "ybrands": {
+  "addresses": [
+   "אל מסעודי 3, ירושלים"
+  ],
+  "checked_on": "2026-12-10",
+  "delivery_only": false,
+  "email": [],
+  "name": "YBrands",
+  "phone": [
+   "0535953618"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://ybrands.co.il",
+   "https://ybrands.co.il/צור-קשר/"
+  ]
+ }
+}

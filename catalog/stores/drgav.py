@@ -10,14 +10,15 @@ from typing import AsyncIterator
 import httpx
 
 from ..models import Product
+from .extras import Extra
 from .sitemap_ld import SitemapLdStore
 
 KEY = "drgav"
 NAME = 'ד"ר גב'
 BASE = "https://www.dr-gav.co.il"
-_STORE = SitemapLdStore(KEY, NAME, BASE, sitemap="/sitemap.xml", only=r"/[^/]+/[0-9a-f]{8,}$")
+_STORE = SitemapLdStore(KEY, NAME, BASE, sitemap="/sitemap.xml", only=r"/[^/]+/[0-9a-f]{8,}$", url_category=True)
 
 
 async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
-    async for p in _STORE.crawl(client):
+    async for p in Extra(_STORE).crawl(client):      # attrs.barcode; rows with a price range are left out
         yield p
