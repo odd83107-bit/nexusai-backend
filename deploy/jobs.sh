@@ -165,7 +165,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 ExecStart=$self fx
-TimeoutStartSec=120
+TimeoutStartSec=900
 EOF
   cat > /etc/systemd/system/nexus-fx.timer <<'EOF'
 [Unit]
@@ -239,6 +239,7 @@ EOF
   systemctl daemon-reload
   systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer nexus-grocery.timer nexus-fx.timer >/dev/null 2>&1
   grep -q '^TRAVEL_FX_USD_ILS=' "$STATE/runtime.env" 2>/dev/null || fx
+  [ -s "$PUB/public/category_report.txt" ] || systemctl start --no-block nexus-fx.service
   # The very first load does not wait for the night.
   [ -s "$GROCERY_DIR/grocery.db" ] || systemctl start --no-block nexus-grocery.service
   log "timers installed"
@@ -405,6 +406,27 @@ out = {
 }
 print(json.dumps(out, ensure_ascii=False, indent=1))
 PY
+}
+
+# Once a day (with the exchange rates): every store's verticals, row count and first-level categories, from the
+# full merged catalogue, at https://<server>/data/public/category_report.txt (no key). Replaced only when changed.
+catreport() {
+  local image
+  image=$(live_image) || return 0
+  [ -s "$WORK/catalog.db" ] || return 0
+  mkdir -p "$PUB/public"
+  if docker run --rm --network none --cpu-shares 128 --memory 600m --memory-swap 600m -v "$WORK":/data:ro \
+       -e CATALOG_DB=/data/catalog.db -e PYTHONIOENCODING=utf-8 "$image" python -m catalog.category_report 200 \
+       > "$PUB/public/category_report.txt.tmp" 2>/dev/null && [ -s "$PUB/public/category_report.txt.tmp" ]; then
+    if cmp -s "$PUB/public/category_report.txt.tmp" "$PUB/public/category_report.txt"; then
+      rm -f "$PUB/public/category_report.txt.tmp"
+    else
+      mv -f "$PUB/public/category_report.txt.tmp" "$PUB/public/category_report.txt"
+      log "category report refreshed: $(wc -l < "$PUB/public/category_report.txt") lines"
+    fi
+  else
+    rm -f "$PUB/public/category_report.txt.tmp"; log "category report not produced"
+  fi
 }
 
 # The Bank of Israel's representative rates (public API, no key) for showing foreign flight prices in shekels:
@@ -897,6 +919,6 @@ case "$JOB" in
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
   grocery) grocery; status ;;
-  fx) fx ;;
+  fx) fx; catreport ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
