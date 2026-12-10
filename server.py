@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v35-condition-field"
+BUILD_TAG = "2026-12-10-v36-travel-phase0"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -412,6 +412,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Autonomous Shopping Agent", version="0.1.0", lifespan=lifespan)
+
+# Flights and stays, phase 0: understands the request and returns providers' booking links. No prices, no outgoing
+# calls. Mounted defensively: a fault in that package must never stop the product search from starting.
+try:
+    from travel.router import router as _travel_router
+    app.include_router(_travel_router)
+except Exception as _travel_exc:
+    print(f"[Travel] not mounted: {type(_travel_exc).__name__}: {_travel_exc}", flush=True)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

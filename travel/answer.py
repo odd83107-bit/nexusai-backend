@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""Response schema of POST /travel/search.
+
+{
+  "type": "travel",
+  "is_travel": bool,                 # false -> frontend runs the normal product search
+  "status": "ready" | "needs_clarification" | "not_travel",
+  "intent": "flight" | "stay" | "unknown",
+  "understood": "טיסה | ...",         # one Hebrew line, what we understood
+  "slots": {...},                    # public slots (dates ISO, places as {code,name_he,...})
+  "defaults_used": ["adults", ...],  # what we assumed (show it, let the shopper correct)
+  "question": str | null,            # at most ONE short Hebrew question
+  "context": {...},                  # send back unchanged as `context` with the next message
+  "providers": [card], "other": [card],     # fixed order, see links.py
+  "price_note": "המחיר נבדק באתר הספק",
+  "disclosure": "קישורי שותפים: אנחנו עשויים לקבל עמלה, והסדר הקבוע אינו תלוי בה"
+}
+card = {"id","name","url","good_for","price_note","affiliate","kind"}
+"""
+from __future__ import annotations
+
+import datetime as _dt
+from typing import Any, Dict, Optional
+
+from .links import PRICE_NOTE, build_cards
+from .parser import parse
+
+DISCLOSURE = "קישורי שותפים: אנחנו עשויים לקבל עמלה, והסדר הקבוע אינו תלוי בה"
+
+
+def _place(p: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not p:
+        return None
+    return {"kind": p["kind"], "code": p["code"], "name_he": p["name_he"], "name_en": p["name_en"],
+            "country_he": p["country_he"]}
+
+
+def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
+    iso = lambda d: d.isoformat() if d else None
+    out = {
+        "intent": s["intent"], "also_stay": s["also_stay"], "origin": _place(s.get("origin")),
+        "destination": _place(s.get("destination")), "anywhere": bool(s.get("anywhere")),
+        "depart": iso(s.get("depart")), "return": iso(s.get("ret")), "nights": s.get("nights"),
+        "month": s.get("month"), "approx_dates": bool(s.get("approx")), "one_way": s["one_way"],
+        "adults": s["adults"], "children": s["children"], "infants": s["infants"], "child_ages": s["child_ages"],
+        "rooms": s["rooms"], "flexible": s["flexible"], "direct_only": s.get("direct_only"),
+        "cheapest": True, "budget": s.get("budget"), "cabin": s.get("cabin"),
+    }
+    if s.get("origin_note"):
+        out["origin_note"] = s["origin_note"]
+    return out
+
+
+def _fd(d: Optional[str]) -> str:
+    return "%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if d else ""
+
+
+def summary(sl: Dict[str, Any]) -> str:
+    parts = []
+    dest = sl["destination"]["name_he"] if sl["destination"] else "?"
+    if sl["intent"] == "flight":
+        parts.append("טיסה: %s ← %s" % (sl["origin"]["name_he"] if sl["origin"] else "?", dest))
+    else:
+        parts.append("לינה: %s" % dest)
+    if sl["depart"]:
+        parts.append(("יציאה " if sl["intent"] == "flight" else "כניסה ") + _fd(sl["depart"]))
+    if sl["return"]:
+        parts.append(("חזרה " if sl["intent"] == "flight" else "יציאה ") + _fd(sl["return"]))
+    if sl["intent"] == "stay" and sl["nights"]:
+        parts.append("%d לילות" % sl["nights"])
+    if sl["one_way"]:
+        parts.append("כיוון אחד")
+    pax = "%d מבוגרים" % sl["adults"] if sl["adults"] != 1 else "מבוגר 1"
+    if sl["children"]:
+        pax += ", %d ילדים" % sl["children"]
+    if sl["infants"]:
+        pax += ", %d תינוקות" % sl["infants"]
+    parts.append(pax)
+    if sl["intent"] == "stay" and sl["rooms"] > 1:
+        parts.append("%d חדרים" % sl["rooms"])
+    if sl["direct_only"] is True:
+        parts.append("ישיר בלבד")
+    if sl["budget"]:
+        parts.append("תקציב %s %s" % (sl["budget"]["amount"], sl["budget"]["currency"]))
+    return " | ".join(parts)
+
+
+def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[_dt.date] = None) -> Dict[str, Any]:
+    r = parse(query, context, today)
+    if not r["is_travel"]:
+        return {"type": "travel", "is_travel": False, "status": "not_travel", "intent": "unknown", "understood": "",
+                "slots": {}, "defaults_used": [], "question": None, "context": {}, "providers": [], "other": [],
+                "price_note": PRICE_NOTE, "disclosure": DISCLOSURE}
+    s = r["slots"]
+    sl = public_slots(s)
+    cards = {"providers": [], "other": []}
+    if s.get("destination") and r["intent"] in ("flight", "stay") and not (
+            r["intent"] == "flight" and s["destination"]["kind"] == "region"):
+        cards = build_cards(s)
+    return {"type": "travel", "is_travel": True,
+            "status": "needs_clarification" if r["question"] else "ready",
+            "intent": r["intent"], "understood": summary(sl) if r["intent"] != "unknown" else "",
+            "slots": sl, "defaults_used": r["defaults_used"], "question": r["question"], "context": r["context"],
+            "providers": cards["providers"], "other": cards["other"], "price_note": PRICE_NOTE,
+            "disclosure": DISCLOSURE}

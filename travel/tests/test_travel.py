@@ -1,0 +1,221 @@
+# -*- coding: utf-8 -*-
+"""Run:  C:\\Users\\User\\AppData\\Local\\Python\\bin\\python.exe -m travel.tests.test_travel   (from the repo root)
+Also collectable by pytest.  Python 3.9, no network."""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import sys
+from urllib.parse import parse_qs, urlparse
+
+from travel.answer import answer
+from travel.parser import parse
+from travel.tests.cases import CASES, MULTI
+
+TODAY = dt.date(2026, 12, 10)
+
+
+def view(r):
+    s, ctx = r["slots"], r["context"]
+    iso = lambda d: d.isoformat() if d else None
+    v = {"travel": r["is_travel"], "intent": r["intent"], "aw": r["awaiting"]}
+    if r["is_travel"]:
+        d, o = s.get("destination"), s.get("origin")
+        v.update(dest=d["ref"] if d else None, origin=o["ref"] if o else None, dep=iso(s.get("depart")),
+                 ret=iso(s.get("ret")), nights=s.get("nights"), adults=s["adults"], kids=s["children"],
+                 inf=s["infants"], ages=s["child_ages"], rooms=s["rooms"], direct=s.get("direct_only"),
+                 oneway=s["one_way"], month=s.get("month"), flex=s["flexible"], approx=bool(s.get("approx")),
+                 also=s["also_stay"], cabin=s.get("cabin"))
+        b = s.get("budget")
+        v.update(budget=b["amount"] if b else None, cur=b["currency"] if b else None, per=b["per"] if b else None)
+    return v
+
+
+def check(exp, r):
+    got = view(r)
+    bad = {k: (e, got.get(k)) for k, e in exp.items() if got.get(k) != e}
+    return bad
+
+
+def run_cases():
+    fails = []
+    for q, exp in CASES:
+        bad = check(exp, parse(q, None, TODAY))
+        if bad:
+            fails.append((q, bad))
+    return fails
+
+
+def run_multi():
+    fails = []
+    for msgs, exp in MULTI:
+        ctx = None
+        r = None
+        for m in msgs:
+            r = parse(m, ctx, TODAY)
+            ctx = r["context"]
+        bad = check(exp, r)
+        if bad:
+            fails.append((msgs, bad))
+    return fails
+
+
+def test_cases():
+    assert len(CASES) >= 150
+    f = run_cases()
+    assert not f, "\n".join("%r -> %r" % x for x in f)
+
+
+def test_multi_turn():
+    f = run_multi()
+    assert not f, "\n".join("%r -> %r" % x for x in f)
+
+
+def test_one_question_only():
+    for q, _ in CASES:
+        r = parse(q, None, TODAY)
+        assert r["question"] is None or (r["question"].count("?") <= 1 and "\n" not in r["question"]), q
+
+
+def _links_for(env):
+    old = {k: os.environ.get(k) for k in env}
+    for k, v in env.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+    try:
+        out = []
+        for q, exp in CASES:
+            a = answer(q, None, TODAY)
+            for c in a["providers"] + a["other"]:
+                out.append((q, a, c))
+        return out
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def test_links_wellformed_and_params():
+    env = {"TRAVELPAYOUTS_MARKER": None, "BOOKING_AID": None, "AGODA_CID": None, "EXPEDIA_CAMREF": None, "TRAVEL_ENABLE_UNVERIFIED": None}
+    rows = _links_for(env)
+    assert len(rows) > 200
+    for q, a, c in rows:
+        u = urlparse(c["url"])
+        assert u.scheme == "https" and u.netloc and " " not in c["url"], c["url"]
+        qs = parse_qs(u.query)
+        assert qs["utm_source"] == ["actolyx"], c["url"]
+        assert c["affiliate"] is False and c["price_note"] == "המחיר נבדק באתר הספק"
+        sl = a["slots"]
+        if c["id"] == "booking":
+            assert u.netloc == "www.booking.com" and u.path == "/searchresults.html"
+            assert qs["selected_currency"] == ["ILS"] and qs["ss"][0] and "aid" not in qs
+            assert qs["group_adults"] == [str(sl["adults"])] and qs["no_rooms"] == [str(sl["rooms"])]
+            if sl["depart"] and sl["return"]:
+                assert qs["checkin"] == [sl["depart"]] and qs["checkout"] == [sl["return"]]
+                dt.date.fromisoformat(qs["checkin"][0])
+            kids = sl["children"] + sl["infants"]
+            assert int(qs.get("group_children", ["0"])[0]) == kids and len(qs.get("age", [])) == kids
+        elif c["id"] == "expedia":
+            assert u.netloc == "www.expedia.com" and qs["currency"] == ["ILS"] and "camref" not in qs
+            assert qs["adults"] == [str(sl["adults"])]
+        elif c["id"] == "aviasales":
+            assert u.netloc == "www.aviasales.com" and u.path.startswith("/search/") and "marker" not in qs
+            p = u.path[len("/search/"):]
+            assert p.startswith(sl["origin"]["code"]) and sl["destination"]["code"] is not None
+            if sl["depart"]:
+                assert p[3:7] == sl["depart"][8:10] + sl["depart"][5:7]
+        elif c["id"] == "agoda":
+            raise AssertionError("agoda must be off by default")
+        elif c["id"] in ("elal", "israir", "arkia", "google_flights", "google_hotels"):
+            assert c["kind"] == "other"
+
+
+def test_partner_ids_from_env():
+    env = {"TRAVELPAYOUTS_MARKER": "m123", "BOOKING_AID": "a456", "AGODA_CID": "c789", "EXPEDIA_CAMREF": "x1",
+           "TRAVEL_ENABLE_UNVERIFIED": "1", "BOOKING_LABEL": None}
+    seen = set()
+    for q, a, c in _links_for(env):
+        qs = parse_qs(urlparse(c["url"]).query)
+        want = {"aviasales": ("marker", "m123"), "booking": ("aid", "a456"), "agoda": ("cid", "c789"),
+                "expedia": ("camref", "x1")}.get(c["id"])
+        if want:
+            seen.add(c["id"])
+            assert qs[want[0]] == [want[1]] and c["affiliate"] is True and qs["utm_source"] == ["actolyx"], c["url"]
+    assert seen == {"aviasales", "booking", "agoda", "expedia"}
+
+
+def test_card_order_is_fixed_and_not_commission_based():
+    a = answer("מלון בסופיה 3 לילות מ-15 בינואר", None, TODAY)
+    assert [c["id"] for c in a["providers"]] == sorted(c["id"] for c in a["providers"])
+    f = answer("טיסה לסופיה ב-15 בינואר", None, TODAY)
+    assert [c["id"] for c in f["other"]] == sorted(c["id"] for c in f["other"])
+    assert f["disclosure"].startswith("קישורי שותפים")
+
+
+def test_response_schema():
+    a = answer("טיסה לבולגריה ב-15 בינואר, חזרה אחרי שבוע", None, TODAY)
+    for k in ("type", "is_travel", "status", "intent", "understood", "slots", "defaults_used", "question", "context",
+              "providers", "other", "price_note", "disclosure"):
+        assert k in a, k
+    assert a["status"] == "ready" and a["slots"]["destination"]["name_he"] == "בולגריה"
+    n = answer("מקרר סמסונג", None, TODAY)
+    assert n["is_travel"] is False and n["status"] == "not_travel" and n["providers"] == []
+    import json
+    json.dumps(a, ensure_ascii=False)
+
+
+def test_context_is_json_safe_and_hostile_input_ok():
+    import json
+    r = parse("מלון בסופיה", None, TODAY)
+    ctx = json.loads(json.dumps(r["context"]))
+    r2 = parse("15 בינואר", ctx, TODAY)
+    assert r2["slots"]["depart"] == dt.date(2027, 1, 15) and r2["awaiting"] == "nights"
+    parse("x", {"destination": {"evil": 1}, "depart": "not-a-date", "adults": "9" * 50, "child_ages": "x"}, TODAY)
+    parse("טיסה " * 200, None, TODAY)
+
+
+def test_router_has_no_network_import():
+    src = open(os.path.join(os.path.dirname(__file__), "..", "router.py"), encoding="utf-8").read()
+    for bad in ("requests", "httpx", "urllib.request", "aiohttp", "socket", "http.client"):
+        assert bad not in src, bad
+    for fn in ("answer.py", "links.py", "parser.py", "places.py"):
+        s = open(os.path.join(os.path.dirname(__file__), "..", fn), encoding="utf-8").read()
+        for bad in ("import requests", "import httpx", "urllib.request", "aiohttp", "import socket", "http.client"):
+            assert bad not in s, (fn, bad)
+
+
+def test_router_endpoints():
+    try:
+        from fastapi.testclient import TestClient
+        from fastapi import FastAPI
+    except Exception:       # TestClient needs httpx; skip if absent
+        return
+    from travel.router import router
+    app = FastAPI()
+    app.include_router(router)
+    c = TestClient(app)
+    assert c.get("/travel/health").json()["ok"] is True
+    r = c.post("/travel/search", json={"query": "מלון בסופיה 3 לילות 2 מבוגרים"}).json()
+    assert r["intent"] == "stay" and r["question"]
+    r2 = c.post("/travel/search", json={"query": "15 בינואר", "context": r["context"]}).json()
+    assert r2["status"] == "ready" and r2["slots"]["depart"] == "2027-01-15"
+
+
+if __name__ == "__main__":
+    n = 0
+    bad = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            n += 1
+            try:
+                fn()
+                print("PASS", name)
+            except AssertionError as e:
+                bad += 1
+                print("FAIL", name, "\n", str(e)[:6000])
+    print("cases:", len(CASES), "multi-turn:", len(MULTI), "| tests:", n, "failed:", bad)
+    sys.exit(1 if bad else 0)
