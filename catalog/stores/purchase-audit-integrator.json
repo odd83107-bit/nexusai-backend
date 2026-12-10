@@ -1,0 +1,74 @@
+[
+ {
+  "key": "ace",
+  "name": "אייס",
+  "url": "https://www.ace.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר נפתחו: מחיר וכפתור הוספה לסל (addtocart) ונתיב קופה, 'כולל מע\"מ'; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות.",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "hye",
+  "name": "קבוצת ח.י",
+  "url": "https://www.hye.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר נפתחו: 'הוספה לסל' ונתיב קופה; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות. הערה: מסך אחד מוצג באתר עצמו ב-₪2 (אזל).",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "samsung",
+  "name": "סמסונג ישראל",
+  "url": "https://www.samsung.com/il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר נפתחו: addtocart / 'לרכישה', 'כולל מע\"מ'; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות.",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "midea",
+  "name": "מידאה ישראל",
+  "url": "https://www.midea.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק; בשלושה מהם 'הוסף לסל' (שני האחרים אזלו מהמלאי).",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "partner",
+  "name": "פרטנר",
+  "url": "https://partnerplus.partner.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים; כפתור 'לרכישה' בשלושה (הדף נטען ב-JavaScript).",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ },
+ {
+  "key": "petcom",
+  "name": "פטקום",
+  "url": "https://www.petcom.co.il",
+  "source": "סורק ייעודי",
+  "verdict": "buyable",
+  "action": "keep",
+  "flags": [],
+  "evidence": "המחיר שנשמר הוא 'מחיר רגיל' (כולל מע\"מ, לכל הארץ) מדף המוצר, מאומת מול נתוני האנליטיקס; JBL Tune 520BT = ₪125 (מחיר אילת ₪106 נשמר רק כהערה).",
+  "checked_by": "integrator",
+  "checked_on": "2026-12-10"
+ }
+]
