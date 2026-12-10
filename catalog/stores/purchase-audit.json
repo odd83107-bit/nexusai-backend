@@ -3807,5 +3807,18 @@
     "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים (מחיר מלא), כפתור קנייה בכולם.",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "italsofa",
+    "name": "איטלסופה",
+    "url": "https://www.italsofa.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "furniture",
+    "evidence": "5 מתוך 5 מחירים זהים לדף, 'הוספה לסל'; בתקנון: כרטיס אשראי, סליקה, PCI. שורה אחת לכל שם מוצר (תצורת הבסיס).",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
   }
 ]
