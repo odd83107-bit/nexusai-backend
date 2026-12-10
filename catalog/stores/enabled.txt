@@ -193,3 +193,39 @@ vitaminless4u
 joy365
 newpharm
 # pharma held: hlavin, goodpharm, mypharm (page price not confirmed by the check), beautycare, prohair, beautystore_il (professional supplies, prices under 1 ILS), laessence (API price differs from the page), drfischer, altman (ask for 10 s between requests)
+# games batch 1 (2026-12-10): crawled, not public. 5/5 prices vs product pages, buy button
+amigo
+popstop
+tevatnoah
+hobbytech
+mediland
+alltech
+mindx
+playmobil
+toyworld
+# games held: kindertoys (club-member price text on every page), lahitoys (wholesale items), puzzleland, misterhelium, yonigames (page price not confirmed)
+# furniture batch 1 (2026-12-10): crawled, not public. Products with a price range ('from' prices) are skipped by extras.py
+kare
+lilachrahitim
+homedecor
+bananashops
+soltam
+barchairs
+boxstyle
+# furniture held: shtihimonline, carpetim (65-87% 'from' prices by size), adamshome (made to order), greenisrael, design4you (monthly-payment text, price not confirmed), basisoren (503, price not confirmed), kesi (server dropped the connection)
+# fashion / sports rollout, batch 2 (2026-12-10)
+alpinestyle
+sandisrael
+gant
+erroca
+mastersport
+rudi
+francobane
+ricco
+celio
+orangeclub
+diesel
+sportsokolov
+thenorthface
+kiwikids
+posh
