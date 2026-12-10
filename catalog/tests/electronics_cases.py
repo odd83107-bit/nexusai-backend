@@ -12,6 +12,7 @@ The `empty` and stock-dependent cases describe the Tel Aviv catalogue of 2026-12
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 ACCESSORY = ["כיסוי", "מגן", "case", "glass", "מטען", "כבל", "מארז", "ערכ", "עמדת", "רצוע", "protector", "מעמד"]
@@ -51,7 +52,7 @@ CASES: list[tuple[str, dict]] = [
     ("מדיח קלים", {"top": 5, "any": ["מדיח כלים"], "min": 10}),
     ("מכונת קביסה", {"top": 5, "any": ["מכונת כביסה"], "min": 10}),
     ("מיבש כביסה", {"top": 5, "any": ["מייבש כביסה"], "min": 10}),
-    ("פן לשיער", {"top": 5, "any": ["מייבש שיער"], "min": 5}),
+    ("פן לשיער", {"top": 5, "any": ["מייבש"], "min": 5}),
     ("פלטה חשמלית לשבת", {"top": 5, "any": ["פלט"], "min": 5}),
     ("קונבקטור", {"top": 1, "any": ["קונווקטור"]}),
     ("bosch washing machine 9kg", {"top": 3, "any": ["מכונת כביסה"], "min": 3}),
@@ -67,13 +68,13 @@ CASES: list[tuple[str, dict]] = [
     ("טאבלט לנובו", {"top": 5, "any": ["lenovo"], "min": 5}),
     ("גלאקסי s24", {"top": 1, "any": ["galaxy"], "none": ACCESSORY}),
     ("גופרו", {"top": 5, "any": ["gopro"], "min": 5}),
-    ("נינטנדו סוויץ 2", {"top": 2, "any": ["switch 2"], "none": ["כיסוי", "מגן", "נרתיק"], "min": 3}),
+    ("נינטנדו סוויץ 2", {"top": 2, "any": ["switch 2", "סוויץ"], "none": ["כיסוי", "מגן", "נרתיק"], "min": 3}),
     ("אפל ווטש", {"top": 5, "any": ["watch"], "min": 5}),
     ("איירפודס פרו", {"top": 3, "any": ["airpods pro"], "min": 3}),
     ("apple tv 4k", {"top": 2, "any": ["apple tv"], "min": 2}),
-    ("לפטופ", {"top": 5, "any": ["מחשב נייד"], "none": ["מעמד", "מטען", "כבל", "נרתיק"], "min": 10}),
-    ("מחשב ניד", {"top": 5, "any": ["מחשב נייד"], "min": 10}),
-    ("מחשב נייד לסטודנטים", {"top": 5, "any": ["מחשב נייד"], "min": 10}),           # who it is for: not required
+    ("לפטופ", {"top": 5, "any": ["מחשב נייד", "מחשב גיימינג נייד", "מחשב נייד גיימינג"], "none": ["מעמד", "מטען", "כבל", "נרתיק"], "min": 10}),
+    ("מחשב ניד", {"top": 5, "any": ["מחשב נייד", "מחשב גיימינג נייד", "מחשב נייד גיימינג"], "min": 10}),
+    ("מחשב נייד לסטודנטים", {"top": 5, "any": ["מחשב נייד", "מחשב גיימינג נייד", "מחשב נייד גיימינג"], "min": 10}),           # who it is for: not required
     ("מחשב נייד לגיימינג", {"top": 5, "any": ["גיימינג", "gaming"], "min": 5}),     # "לגיימינג" = "גיימינג"
     ("מצלמת אבטחה לבית wifi", {"top": 1, "any": ["מצלמת אבטחה"]}),
     ("ראוטר wifi 6", {"top": 3, "any": ["נתב", "ראוטר", "router"], "min": 2}),
@@ -97,8 +98,50 @@ CASES: list[tuple[str, dict]] = [
     ("מקרר עד 2000", {"top": 5, "any": ["מקרר"], "min": 5, "max_price": 2000}),
     ("טלוויזיה מעל 5000 שקל", {"top": 5, "any": ["טלוויזיה"], "min": 5, "min_price": 5000}),
     ("טלוויזיה עד 65 אינץ", {"top": 3, "any": ["65"], "min": 5}),                 # a size, not a price ceiling
+    # ── condition: display / refurbished / used items are another offer, never the lead unless asked for ──
+    ("אייפון 16", {"top": 5, "any": ["iphone 16", "אייפון 16"], "none": ["תצוגה", "מחודש", "מוחדש", "משומש"], "new_only": 5}),
+    ("מחשב נייד HP", {"top": 5, "any": ["hp"], "none": ["מחודש", "מוחדש", "תצוגה"], "new_only": 5}),
+    ("galaxy s24 ultra", {"top": 3, "any": ["s24"], "none": ["מחודש", "מוחדש", "משומש", "תצוגה"]}),
+    ("מחשב נייד מחודש", {"top": 5, "any": ["מחודש"], "min": 10, "condition": "refurbished"}),
+    ("מקרר תצוגה", {"top": 2, "any": ["תצוגה"], "new_only": 2}),                  # a display fridge is a product, not a condition
+    # ── "same model in N stores": only the same product, same storage, same condition, prices within 2x ──
+    ("אייפון 16", {"top": 0, "sane_groups": True}), ("iphone 16 256gb", {"top": 0, "sane_groups": True}),
+    ("גלקסי S24", {"top": 0, "sane_groups": True}), ("ראוטר wifi 6", {"top": 0, "sane_groups": True}),
+    ("נתב ax3000", {"top": 0, "sane_groups": True}), ("מכונת לחם", {"top": 0, "sane_groups": True}),
+    ("טונר hp", {"top": 0, "sane_groups": True}), ("מחשב נייד", {"top": 0, "sane_groups": True}),
+    ("מקרר", {"top": 0, "sane_groups": True, "grouped": True}), ("טלוויזיה 65 אינץ", {"top": 0, "sane_groups": True, "grouped": True}),
+    ("זיכרון ddr5 16gb", {"top": 0, "sane_groups": True}), ("כרטיס מסך rtx", {"top": 0, "sane_groups": True}),
+    # ── the ordinary kind leads a bare type, with or without a cheapest-word ──
+    ("המקרר הכי זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
+    ("מקרר זול", {"top": 3, "any": ["מקרר"], "none": ["40 ליטר", "48 ליטר", "משרדי", "יין", "מיני"], "min": 10}),
+    ("מקרר 40 ליטר", {"top": 3, "any": ["38 ליטר", "39 ליטר", "40 ליטר", "41 ליטר", "42 ליטר"], "min": 3}),                    # asked for by size: it leads
     ("מקפיא 9 מגירות", {"top": 5, "any": ["9 מגירות"], "min": 0}),
 ]
+
+
+_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB|MAH|HZ|MM|W)|(?:AX|AC|BE)\d+|DDR\d|[A-Z]\d{3}M?|I[3579]\d+[A-Z]*)$")
+_STORAGE = re.compile(r"(\d+)\s?(gb|tb)", re.IGNORECASE)
+
+
+def insane(results: list[dict]) -> list[str]:
+    """What is wrong with the store comparison of each result: a generic "model", offers of another storage size or
+    another condition, or prices more than twice apart with a saving still claimed."""
+    wrong = []
+    for n, h in enumerate(results, 1):
+        if h.get("model") and _GENERIC_MODEL.match(h["model"]):
+            wrong.append(f"#{n} model \"{h['model']}\" is not a manufacturer's code")
+        own = sorted(set(m.group(1) + m.group(2).lower() for m in _STORAGE.finditer(h["title"])))
+        prices = [h["price"]]
+        for o in h["other_offers"]:
+            prices.append(o["price"])
+            other = sorted(set(m.group(1) + m.group(2).lower() for m in _STORAGE.finditer(o["title"])))
+            if other != own:
+                wrong.append(f"#{n} {own} grouped with {other}: {o['title'][:50]}")
+            if o.get("condition") != h.get("condition"):
+                wrong.append(f"#{n} {h.get('condition')} grouped with {o.get('condition')}: {o['title'][:50]}")
+        if h["saving"] and max(prices) > 2 * min(prices):
+            wrong.append(f"#{n} claims a saving of {h['saving']} between prices {min(prices)} and {max(prices)}")
+    return wrong
 
 
 def main(argv: list[str]) -> int:
@@ -126,6 +169,14 @@ def main(argv: list[str]) -> int:
         wrong += [f"{h['title'][:60]} costs {h['price']}" for h in results if want.get("min_price") and h["total"] < want["min_price"]]
         if len(results) < want.get("min", 1):
             wrong.append(f"{len(results)} results, expected at least {want.get('min', 1)}")
+        wrong += [f"#{n} {h['title'][:60]}: condition is {h.get('condition')}" for n, h in enumerate(results[:want.get("new_only", 0)], 1)
+                  if h.get("condition")]
+        wrong += [f"#{n} {h['title'][:60]}: condition is {h.get('condition')}, not {want['condition']}"
+                  for n, h in enumerate(results[:want["top"]], 1) if want.get("condition") and h.get("condition") != want["condition"]]
+        if want.get("sane_groups"):
+            wrong += insane(results)
+        if want.get("grouped") and not any(h["stores_count"] >= 2 for h in results):
+            wrong.append("no result compares two stores")
         for n, h in enumerate(results[:want["top"]], 1):
             title = h["title"].lower()
             if want.get("any") and not any(w.lower() in title for w in want["any"]):

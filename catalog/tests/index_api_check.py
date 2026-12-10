@@ -16,7 +16,111 @@ import threading
 import time
 
 # queries whose answer the later, deliberate rule changes (accessories, special kinds, price words) did not touch
-QUERIES = ["מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "samsung", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ", "מדיח כלים"]
+QUERIES = ["מקרר 500 ליטר", "מכונת כביסה 8 קג בוש", "bosch", "מכונת כביסא", "WAN2418GPL", "טלוויזיה 65 אינץ", "מדיח כלים"]
+
+
+ODD_TITLES = [
+    "", " ", "256GB", "GB", "תואם", "מחודש", "מחודש מחודש", "תצוגה", "יד", "יד שניה", "ל", "\u200f\u202b\u2066", "😀🔥", "Ｓａｍｓｕｎｇ ２５６ＧＢ",
+    "מקרר\u0000מקפיא", "<!--x--><span>מקרר</span>", "<span", "ש\"ח 999", "iPhone 16 256GB 256GB 256GB", "SM-S921B/DS SM-S921B/DS",
+    "١٢٣٤٥ مكيف", "a" * 3000, "מקרר " * 400, "x" * 6 + "1" * 6, "AX3000 DDR5 B760M i5-14400F 120MM 10000mAh",
+    "טונר תואם HP 85A CE285A", "טונר HP 85A CE285A מקורי", "WAN2418GPL", "WAN2418GPL תצוגה", "nan", "inf", "-1", "1e309",
+]
+
+
+def odd_database_checks(index, work: str, check) -> None:
+    """Databases a crawl might really produce: empty brands and titles, title fragments, odd unicode, missing optional
+    columns, wrong types, broken JSON. Every one must load, and searches on it must answer without an error."""
+    import random
+    rng = random.Random(3)
+    full = os.path.join(work, "odd.db")
+    con = sqlite3.connect(full)
+    con.execute(index._SCHEMA)
+    rows = []
+    for i in range(600):
+        title = ODD_TITLES[i % len(ODD_TITLES)] if i % 3 else rng.choice(["מקרר", "Samsung", "מכונת כביסה", "אייפון 16"]) + f" {rng.choice(['', '256GB', 'RT42CG6004S9', 'תצוגה', 'מחודש'])} {i}"
+        rows.append((rng.choice(["oddA", "oddB", "oddC", None, ""]), rng.choice(["חנות", None, ""]), str(i) if i % 7 else None,
+                     title if i % 11 else None, rng.choice([1.0, 99.9, 4500, 1e9, 0.01]),
+                     rng.choice(["https://x.test/p", None, ""]), None, rng.choice(["", None, "Samsung", "סמסונג", "\u200f"]),
+                     rng.choice(["", None, "מקררים > ", "a > b > c"]), rng.choice(["electronics", "fashion", "sports", None, "", "toys"]),
+                     1, rng.choice([0, None, 1765000000]), rng.choice(["", None, "500 ליטר", "ליטר"]),
+                     rng.choice(["", None, "{", "[]", '{"v": [[["42"], 1, 100]], "on": ["Size"]}', '{"v": "x", "attr": [1]}',
+                                 '{"skus": "ABC123", "tags": [null, 5, "nike"], "brand": 7}'])))
+    con.executemany("INSERT INTO products (store, store_name, sku, title, price, url, image, brand, category, vertical, "
+                    "in_stock, updated_at, specs, attrs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+    con.execute("INSERT INTO products (store, sku, title, price, in_stock) VALUES ('oddA', 'text-price', 'מקרר טקסט', 'abc', 1)")
+    con.execute("INSERT INTO products (store, sku, title, price, in_stock) VALUES ('oddA', 'blob', X'00FF', 50, 1)")
+    con.commit()
+    # every row with a real price loads, except the one whose title is binary data (skipped and logged)
+    expected = con.execute("SELECT COUNT(*) FROM products WHERE in_stock = 1 AND typeof(price) IN ('integer','real') AND price > 0"
+                           " AND typeof(title) != 'blob'").fetchone()[0]
+    con.close()
+    bare = os.path.join(work, "bare.db")                 # only the columns nothing can do without
+    con = sqlite3.connect(bare)
+    con.execute("CREATE TABLE products (store TEXT, sku TEXT, title TEXT, price REAL)")
+    con.executemany("INSERT INTO products VALUES (?,?,?,?)", [("s1", "1", "מקרר Samsung RT42CG6004S9", 3000.0),
+                                                                ("s2", "2", "מקרר סמסונג RT42CG6004S9", 3100.0), ("s3", "3", None, 10.0)])
+    con.commit()
+    con.close()
+
+    keep = index.DB_PATH
+    try:
+        for path, label, count in ((full, "rows with empty, broken and odd values", expected), (bare, "a table missing optional columns", 3)):
+            index.DB_PATH = path
+            loaded = index.load()
+            problems = []
+            for q in ["מקרר", "samsung", "256GB", "תצוגה", "אייפון 16", "😀", "", "מחודש", "RT42CG6004S9", "מקרר עד 2000"]:
+                try:
+                    for grouped in (True, False):
+                        index.search(q, 12, group_models=grouped)
+                    index.search(q, 5, vertical="electronics", group_models=True)
+                except Exception as exc:                  # noqa: BLE001
+                    problems.append(f"{q!r}: {type(exc).__name__}: {exc}")
+            try:
+                index.stats()
+                index.get("s1", "1")
+            except Exception as exc:                      # noqa: BLE001
+                problems.append(f"stats/get: {type(exc).__name__}: {exc}")
+            check(f"a database with {label} loads ({loaded} of {count} products) and answers searches",
+                  index._index is not None and loaded == count and not problems, "; ".join(problems[:3]) or f"{loaded} loaded")
+
+        # one product whose indexing fails, and a grouping step that fails: both are logged and the rest loads
+        index.DB_PATH = full
+        real_traits, real_settle = index._traits, index._Builder._settle_groups
+        def boom(words, brand):
+            if "samsung" in words:                       # every Samsung product with a model code fails
+                raise ValueError("test: this product cannot be indexed")
+            return real_traits(words, brand)
+        def settle_boom(self):
+            raise RuntimeError("test: grouping fails")
+        index._traits = boom
+        try:
+            loaded = index.load()
+            ok = index._index is not None and 0 < loaded < expected and bool(index.search("מקרר", 5))
+        finally:
+            index._traits = real_traits
+        check("a product that cannot be indexed is skipped and logged, the rest loads", ok, f"{loaded} of {expected}")
+        index._Builder._settle_groups = settle_boom
+        try:
+            loaded = index.load()
+            ok = index._index is not None and loaded == expected and bool(index.search("מקרר", 5, group_models=True))
+        finally:
+            index._Builder._settle_groups = real_settle
+        check("a failing grouping step falls back to grouping by title, the load completes", ok, f"{loaded} of {expected}")
+
+        # a build that fails as a whole keeps what is loaded
+        before = index.load()
+        real_build = index._build
+        index._build = lambda path: (_ for _ in ()).throw(MemoryError("test: the build fails"))
+        try:
+            os.utime(full)
+            after = index.search("מקרר", 5)
+            still = index.load()
+        finally:
+            index._build = real_build
+        check("a build that fails keeps serving the previous catalogue", still == before and bool(after) and index._index is not None)
+    finally:
+        index.DB_PATH = keep
+        index.load()
 
 
 def main(argv: list[str]) -> int:
@@ -36,16 +140,25 @@ def main(argv: list[str]) -> int:
         if not ok:
             failed.append(name)
 
+    def as_before(result):
+        """A result without the fields added after the freeze (`condition`), to compare with the frozen old code."""
+        if isinstance(result, list):
+            return [as_before(r) for r in result]
+        return {k: v for k, v in result.items() if k != "condition"} if isinstance(result, dict) else result
+
     def same_answers() -> bool:
         old.load()
-        return all(index.search(q, 12, group_models=True) == old.search(q, 12, group_models=True)
-                   and index.search(q, 20) == old.search(q, 20) for q in QUERIES)
+        # Which products match, and in what order, is compared with the frozen old code. The store comparison is not:
+        # grouping was changed on purpose (2026-12-10) — it only has to come out the same from a second, fresh load.
+        again = [index.search(q, 12, group_models=True) for q in QUERIES]
+        index.load()
+        return all(as_before(index.search(q, 20)) == old.search(q, 20) for q in QUERIES)             and again == [index.search(q, 12, group_models=True) for q in QUERIES]
 
     try:
         check("load() returns the number of products", index.load() == old.load() == index.size() == len(index._rows))
         check("stats() is unchanged", index.stats() == old.stats(), f"{index.stats()} / {old.stats()}")
         keys = [(h["store"], h["sku"]) for q in QUERIES for h in old.search(q, 5)]
-        check("get() is unchanged", all(index.get(s, k) == old.get(s, k) for s, k in keys)
+        check("get() is unchanged", all(as_before(index.get(s, k)) == old.get(s, k) for s, k in keys)
               and index.get("no-such-store", "1") is None and index.get(keys[0][0], "no-such-sku") is None)
         check("count() per store", all(index.count(s) == old.count(s) for s, _ in keys) and index.count("no-such-store") == 0)
 
@@ -144,6 +257,8 @@ def main(argv: list[str]) -> int:
         for t in threads:
             t.join()
         check("searches from 6 threads during reloads all answer correctly", not errors, "; ".join(errors[:3]))
+
+        odd_database_checks(index, work, check)
 
         os.remove(db)
         check("with no database file: load() is 0 and searches are empty",

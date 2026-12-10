@@ -39,7 +39,8 @@ for _vertical in _T.get("verticals", []):
         for _type in _group.get("types", []):
             first_words = {norm(w).split(" ")[0] for w in _type.get("accessory_words", []) if norm(w)}
             TYPES[_type["id"]] = {"vertical": _vertical.get("id", ""), "name_he": _type.get("name_he", ""),
-                                  "accessory": frozenset(first_words), "parent": _type.get("parent")}
+                                  "accessory": frozenset(first_words), "parent": _type.get("parent"),
+                                  "nearest": frozenset(_type.get("nearest", []))}
             for _name in list(_type.get("names", [])) + list(_type.get("misspellings", [])):
                 NAME_TO_TYPE.setdefault(norm(_name), _type["id"])
 for _word in _T.get("ambiguous_words", []):             # a word several types share answers as its default type
@@ -66,6 +67,15 @@ for _brand in _B.get("brands", []):
                       "verticals": tuple(_brand.get("verticals", []))}
         for form in forms:
             FORM_TO_LINE.setdefault(form, key)
+
+
+def same_kind(a: str, b: str) -> bool:
+    """Two type ids that may name one product: the same type, parent and child, or types the map lists as each
+    other's nearest ("תנור" and "תנור משולב", "מכונת כביסה" and "מכונת כביסה ומייבש")."""
+    if a == b:
+        return True
+    ta, tb = TYPES.get(a, {}), TYPES.get(b, {})
+    return ta.get("parent") == b or tb.get("parent") == a or b in ta.get("nearest", ()) or a in tb.get("nearest", ())
 
 
 BRAND_WORDS = frozenset(n for names in BRAND_NAMES.values() for n in names if " " not in n and len(n) >= 4)

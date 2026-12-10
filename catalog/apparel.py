@@ -359,6 +359,8 @@ def code_candidates(attrs: str) -> list[str]:
         a = json.loads(attrs) if attrs else {}
     except ValueError:
         return []
+    if not isinstance(a, dict):
+        return []
     skus = [str(a["sku"])] if a.get("sku") else [str(x) for x in a.get("skus") or []]
     out = []
     for brand, rules in _CODE_RULES.items():
