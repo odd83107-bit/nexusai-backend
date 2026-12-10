@@ -204,6 +204,8 @@ status() {
     echo; du -sm /var/lib/docker "$STATE" 2>/dev/null
     echo; systemctl list-timers --no-pager 2>/dev/null | grep -E 'NEXT|nexus|ilcrawl'
     echo "crawl parallel next round: $(cat "$STATE/crawl.parallel" 2>/dev/null); crawl unit: $(systemctl show ilcrawl.service -p ExecStart --value 2>/dev/null | grep -o 'path=[^ ;]*' | head -1)"
+    echo "crawl timer: $(systemctl cat ilcrawl.timer 2>/dev/null | grep -E '^On|^Persistent' | tr '
+' ' ')"
     echo; echo "== crawl rounds"; tail -8 "$PUB/status/rounds.log" 2>/dev/null
     echo; echo "== jobs log"; tail -40 "$LOG" 2>/dev/null
     echo; echo "== deploy log"; grep -E '^20[0-9-]+T' /var/log/nexus-deploy.log 2>/dev/null | tail -15

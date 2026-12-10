@@ -110,4 +110,7 @@ async def run_forever() -> None:
         except Exception as exc:
             STATE["status"] = f"error: {type(exc).__name__}: {exc}"
         print(f"[Catalog] refresh: {STATE['status']}", flush=True)
-        await asyncio.sleep(CHECK_EVERY_SECONDS)
+        # Reading the file from this same machine costs nothing when it has not changed (HTTP 304), so the
+        # Tel Aviv backend looks every two minutes; backends that download over the internet keep 15 minutes.
+        local = (STATE.get("source") or DATA_URL).startswith(("http://127.0.0.1", "http://localhost"))
+        await asyncio.sleep(120 if local else CHECK_EVERY_SECONDS)
