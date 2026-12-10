@@ -23,6 +23,10 @@ elif [ "$TOTAL_MB" -ge 3500 ]; then DEFAULT_MEMORY=1200m; KEEP_WARM=""
 else                                DEFAULT_MEMORY=700m;  KEEP_WARM=""; fi
 MEMORY=${NEXUS_MEMORY:-$DEFAULT_MEMORY}
 DRAIN_SECONDS=90
+# Per-address limit for search-like calls (guard.py); other calls get ten times as many.
+RATE_LIMIT_PER_MIN=120
+# bcrypt of the admin key (the key itself is not in the repository). Guards everything under /data/ except the catalogue.
+ADMIN_HASH='$2b$12$XAqN6Xirr36uOxUfkql9R.ZmfCzJP1U6g58TIY//y1EEzSbbkiGK.'
 MIN_FREE_MB=700   # a code-only build adds ~100 MB of layers (Chromium and pip layers are reused, see the Dockerfile)
 
 mkdir -p "$STATE" "$CADDY_DIR" "$STATE/caddy-data"
@@ -70,16 +74,40 @@ write_caddy() {
 			fail_duration 10s"
   fi
   cat > "$CADDY_DIR/Caddyfile.new" <<EOF
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 60s
+			idle 2m
+		}
+	}
+}
 $1 {
 	encode zstd gzip
+	# The largest thing a visitor sends is a photo for image search.
+	request_body {
+		max_size 12MB
+	}
+	header -Server
 	handle /deploy/version {
 		header Access-Control-Allow-Origin *
 		header Cache-Control no-store
 		respond "$4 $5"
 	}
-	# Files this server publishes itself: the merged catalogue, the shopper's report, a status page.
-	handle_path /data/* {
+	# Files this server publishes itself. The merged catalogue is public (other backends load it);
+	# the status page, the shopper's report and the rest need the admin key (user "admin").
+	handle /data/catalog/* {
 		header Access-Control-Allow-Origin *
+		uri strip_prefix /data
+		reverse_proxy 127.0.0.1:8200
+	}
+	handle /data/* {
+		basic_auth {
+			admin $ADMIN_HASH
+		}
+		header Cache-Control no-store
+		uri strip_prefix /data
 		reverse_proxy 127.0.0.1:8200
 	}$status_block
 	handle {
@@ -141,7 +169,8 @@ run_backend() { # <colour> <sha>
   docker rm -f "nexus-$1" >/dev/null 2>&1
   docker run -d --name "nexus-$1" --restart unless-stopped --network host --init \
     --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
-    --env-file "$ENV_FILE" -e PORT="$port" "nexus-backend:$2" \
+    --cap-drop ALL --security-opt no-new-privileges \
+    --env-file "$ENV_FILE" -e PORT="$port" -e RATE_LIMIT_PER_MIN="$RATE_LIMIT_PER_MIN" "nexus-backend:$2" \
     python -m uvicorn server:app --host 127.0.0.1 --port "$port" >/dev/null
 }
 
