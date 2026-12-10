@@ -815,6 +815,9 @@ class _Builder:
         self._t, self._r = 0, 2
         self.names: list = []                                   # per row with a code: its Latin name words, else None
         self.barcoded: set[int] = set()                         # groups keyed by a barcode
+        self.category_words: dict[str, set] = {}                # a category path -> its facet words
+        self.store_facet: dict[str, str] = {}                   # store -> the facet of its whole name
+        self.store_words: dict[str, list] = {}                  # store -> the words of its name that find its products
         self.second: dict[tuple, set] = {}                      # (a second code, product type) -> the main codes seen with it
         self.problems = 0
 
@@ -907,6 +910,53 @@ class _Builder:
                 kind = _LINE_TYPE.get(line)
                 if kind in _TYPE_WORDS and _names_its_type(words, kind):
                     facts.add(_FACET + "e:" + kind)
+        # A brand that only the brand field names (KARE, Djeco, ד"ר גב) is searched like a title word. The store's
+        # category is kept apart, as facets: it helps only a query that the titles alone do not answer. The whole
+        # store name is one facet: "שמרת הזורע" finds that shop's products.
+        if brand:
+            try:
+                for w in _words(brand)[:6]:
+                    if w not in seen:
+                        facts.add(w)
+            except Exception:                            # noqa: BLE001
+                pass
+        if category and isinstance(category, str) and vertical not in (None, "electronics"):   # used only there: _find_wider
+            forms = self.category_words.get(category)
+            if forms is None:
+                forms = set()
+                try:
+                    for w in _words(category)[:24]:
+                        if len(w) >= 2 and not w.isdigit():
+                            forms.add(_FACET + "y:" + w)
+                            if len(w) > 4 and w.endswith(_PLURALS):
+                                forms.add(_FACET + "y:" + w[:-2])
+                            elif len(w) > 3 and w.endswith("י"):       # "משחקי קופסא": "משחק"
+                                forms.add(_FACET + "y:" + w[:-1])
+                except Exception:                        # noqa: BLE001
+                    forms = set()
+                if len(self.category_words) < 50000:
+                    self.category_words[category] = forms
+            facts.update(forms)
+        if store_name and isinstance(store_name, str):
+            shop = self.store_facet.get(store)
+            if shop is None:
+                try:
+                    shop = self.store_facet[store] = _FACET + "S:" + " ".join(_words(store_name))
+                except Exception:                        # noqa: BLE001
+                    shop = self.store_facet[store] = ""
+            if shop:
+                facts.add(shop)
+            # A shop that is a brand (KARE, ד"ר גב, Djeco's importer): its name's own words find its products, as a
+            # brand word in the title would. Not in electronics, where shop names are made of product words ("מחסני חשמל").
+            if vertical not in (None, "electronics"):
+                named = self.store_words.get(store)
+                if named is None:
+                    try:
+                        named = [w for w in _words(store_name) if w not in _SHOP_NAME_FILLERS and len(w) >= 2]
+                    except Exception:                    # noqa: BLE001
+                        named = []
+                    named = self.store_words[store] = named if len(named) <= 3 else []
+                facts.update(named)
         for w in facts:
             _add(words_p, w, n)
         numbers, units = _read_sizes(words, specs or "")
@@ -1508,12 +1558,28 @@ def _main_words(ix: _Index, head: str | None, aliases: dict = _ALIASES) -> set[i
     return out
 
 
+_SHOP_NAME_FILLERS = frozenset("ישראל israel אונליין online חנות החנות store shop סטור רשת בעמ the il co קניות אתר האתר הרשמי רשמי official".split())
+
+
+def _category_spans(ix: _Index, w: str) -> list[tuple[array, int, int]]:
+    """Rows whose store category has the word ("קופסא" in "משחקי קופסא"), also read without a plural ending or a prefix."""
+    forms = {w}
+    if len(w) > 4 and w.endswith(_PLURALS):
+        forms.add(w[:-2])
+    if len(w) > 3 and w[0] in "להב":
+        forms.add(w[1:])
+    return [sp for sp in (ix.words.span(_FACET + "y:" + f) for f in forms) if sp]
+
+
 def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-           vertical: str | None, wide: bool, cap: tuple | None = None, also: dict | None = None) -> list[int]:
-    """Rows that satisfy the whole query, ordered as results: the product itself before accessories, then by price."""
+           vertical: str | None, wide: bool, cap: tuple | None = None, also: dict | None = None, loose: bool = False) -> list[int]:
+    """Rows that satisfy the whole query, ordered as results: the product itself before accessories, then by price.
+    `loose`: a word may also be satisfied by the store's category of the product instead of its title."""
     needs: list[list[tuple[array, int, int]]] = []       # each entry: row lists of which a product must be in one
     for w in words:
         spans = _word_spans(ix, w)
+        if loose:
+            spans = spans + _category_spans(ix, w)
         for other in (also or {}).get(w, ()):             # the same word written another way
             spans = spans + _word_spans(ix, other)
         needs.append(spans)
@@ -1808,6 +1874,8 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     mean = meaning.resolve(words)                        # "תנור" is a cooking oven; "אייפון" a phone; "סמסונג" a brand
     if mean is not None and (plain_numbers or measures):
         mean = None                                      # with a number or a measure the query is a filter, read as typed
+    if mean is not None and vertical not in (None, "electronics"):
+        mean = None                                      # the dictionary of default meanings is the electronics one
     asks = bool(words or plain_numbers or measures)
     clothes = cat.apparel
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
@@ -1976,7 +2044,10 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
             joined.extra = frozenset(more)
             hits = joined
     if mean is not None and hits:
+        relaxed = getattr(hits, "relaxed", None)
         hits = _rank(ix, hits, mean)
+        if relaxed:
+            hits.relaxed = relaxed
     return hits, words
 
 
@@ -2106,7 +2177,40 @@ def _find_text(ix: _Index, words: list[str], plain_numbers: list[float], measure
             found, used = _find_strict(ix, kept, numbers, measures, vertical, cap)
             if found:
                 return found, used
-    return hits, words
+    return _find_wider(ix, words, plain_numbers, measures, vertical, cap) or hits, words
+
+
+def _find_wider(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
+                vertical: str | None, cap: tuple | None):
+    """The last steps, when the titles answer nothing. In every vertical: the query is a shop's whole name. Outside
+    electronics (toys, pharmacy, furniture — titles there are short and the shopper adds plain words): a word may be
+    met by the store's category ("קטאן משחק קופסא"); then the plain Hebrew words at the end are left out one by one
+    ("בימבה לגיל שנה" -> "בימבה") and the answer says which (`relaxed`). Never a number, a Latin word or the first word."""
+    if words and not plain_numbers and not measures:
+        span = ix.words.span(_FACET + "S:" + " ".join(words))
+        if span:
+            rows = _rows_in_all(ix, [[span]], vertical)
+            if cap is not None:
+                rows = [r for r in rows if cap[0] <= ix.total[r] <= cap[1]]
+            if rows:
+                rows.sort(key=ix.price.__getitem__)
+                found = _Hits(rows)
+                found.main = set(rows)
+                return found
+    if vertical in (None, "electronics") or not words:
+        return None
+    found = _match(ix, words, plain_numbers, measures, vertical, False, cap, None, True)
+    if found:
+        return found
+    for keep in range(len(words) - 1, 0, -1):
+        left = words[keep:]
+        if not all("א" <= w[0] <= "ת" and not any(c.isdigit() for c in w) for w in left):
+            break
+        found = _match(ix, words[:keep], plain_numbers, measures, vertical, False, cap, None, True)
+        if found:
+            found.relaxed = list(left)
+            return found
+    return None
 
 
 def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
