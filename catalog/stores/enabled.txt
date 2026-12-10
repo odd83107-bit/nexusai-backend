@@ -181,3 +181,15 @@ eshetach
 pakalhagor
 prorunner
 zipnet
+# pharma batch 1 (2026-12-10): crawled, not public. Checked: 5/5 prices vs product pages, buy button, regular shelf price
+perelado
+kolboyehuda
+lolaray
+beautyshopmotagim
+vitamins4all
+lashantel
+hilabateva
+vitaminless4u
+joy365
+newpharm
+# pharma held: hlavin, goodpharm, mypharm (page price not confirmed by the check), beautycare, prohair, beautystore_il (professional supplies, prices under 1 ILS), laessence (API price differs from the page), drfischer, altman (ask for 10 s between requests)

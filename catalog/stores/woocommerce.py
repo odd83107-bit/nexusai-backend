@@ -8,7 +8,7 @@ from urllib.parse import unquote
 
 import httpx
 
-from ..models import APPAREL_VERTICALS, Product, apparel_attrs, clean_text
+from ..models import Product, apparel_attrs, clean_text
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,7 @@ class WooStore:
                 images = it.get("images") or []
                 brands = it.get("brands") or []
                 extra = {}
-                if self.vertical in APPAREL_VERTICALS:      # electronics rows stay exactly as they were
+                if self.vertical != "electronics":           # electronics rows stay exactly as they were
                     extra["attrs"] = _apparel(it, prices, price)
                 yield Product(
                     store=self.KEY, store_name=self.NAME, sku=str(it["id"]), title=title, price=price,

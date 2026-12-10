@@ -10,7 +10,7 @@ import glob
 import json
 import os
 
-from . import (ace, aldo, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, gali,
+from . import (ace, aldo, bezeqstore, brimag, bug_full, camera, carters, castro, citydeal, delta, dynamica, electricshop, extras, gali,
                golf, hye, intima, ivory, konimbo, lastprice, midea, nespresso, newbalance, nike, officedepot, onepc,
                p1000, partner, petcom, rikushet, samsung, ucp, woocommerce, xiaomi_il)
 
@@ -60,6 +60,8 @@ def _load_discovered() -> None:
                 store = konimbo.KonimboStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
             else:
                 continue
+            if vertical in extras.VERTICALS:         # barcode in attrs; pharma: regulation class, prescription items left out
+                store = extras.Extra(store)
             taken.add(key)
             STORES_BY_VERTICAL.setdefault(vertical, []).append(store)
 
