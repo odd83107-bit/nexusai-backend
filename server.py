@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v33-comparison-wording"
+BUILD_TAG = "2026-12-10-v34-drive-size-keys"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -568,7 +568,7 @@ LIVE_VERTICALS = ["electronics"]
 
 
 # Stop-gap until the index groups models strictly: a comparison is only shown when the group is believable.
-_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB|MB|MAH|HZ|MM|CM|W|V|BTU|MP|K|L)|(?:AX|AC|BE|DDR)\d+|\d+X\d+|I\d{4,}[A-Z]*|[BHXZ]\d{3}M?)$", re.I)
+_GENERIC_MODEL = re.compile(r"^(?:\d+(?:GB|TB)?(?:NVME|SSD|HDD|EMMC)|\d+(?:GB|TB|MB|MAH|HZ|MM|CM|W|V|BTU|MP|K|L)|(?:AX|AC|BE|DDR)\d+|\d+X\d+|I\d{4,}[A-Z]*|[BHXZ]\d{3}M?)$", re.I)
 _CONDITION_WORD = re.compile(r"תצוגה|מחודש|מוחדש|מציאון|יד שני|משומש|עודפים|תואם|refurbished|renewed|open box", re.I)
 _MAX_OFFER_RATIO = 1.5
 
