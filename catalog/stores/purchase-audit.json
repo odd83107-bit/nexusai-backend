@@ -1792,5 +1792,239 @@
     ],
     "evidence": "ה-Store API מחזיר את מחיר אילת ללא מע\"מ: JBL Tune 520BT price=106, ובדף המוצר 'מחיר רגיל ₪125' ו'מחיר באילת ₪106'. אפשר לקנות באתר (is_purchasable, 'הוסף לסל').",
     "price_any_shopper_pays": "'מחיר רגיל' בדף המוצר = מחיר ה-API × 1.18 מעוגל (106 → 125). השדה אינו קיים ב-Store API; בדף הוא מופיע גם ב-ld+json כ-price שני."
+  },
+  {
+    "key": "ace",
+    "name": "אייס",
+    "url": "https://www.ace.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: מחיר וכפתור הוספה לסל (addtocart) ונתיב קופה, 'כולל מע\"מ'; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "hye",
+    "name": "קבוצת ח.י",
+    "url": "https://www.hye.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 'הוספה לסל' ונתיב קופה; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות. הערה: מסך אחד מוצג באתר עצמו ב-₪2 (אזל).",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "samsung",
+    "name": "סמסונג ישראל",
+    "url": "https://www.samsung.com/il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: addtocart / 'לרכישה', 'כולל מע\"מ'; 5 מתוך 5 מחירים זהים לסורק; אין מחיר מאחורי התחברות.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "midea",
+    "name": "מידאה ישראל",
+    "url": "https://www.midea.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק; בשלושה מהם 'הוסף לסל' (שני האחרים אזלו מהמלאי).",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "partner",
+    "name": "פרטנר",
+    "url": "https://partnerplus.partner.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים; כפתור 'לרכישה' בשלושה (הדף נטען ב-JavaScript).",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "nespresso",
+    "name": "נספרסו",
+    "url": "https://www.nespresso.com/il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר: 5 מתוך 5 מחירים זהים, 'הוספה לסל' ונתיב קופה; מכונות ואביזרים בלבד, בלי קפסולות.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "p1000",
+    "name": "P1000",
+    "url": "https://www.p1000.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "evidence": "5 דפי מוצר: 5 מתוך 5 מחירים זהים, 'הוסף לסל'/'קנה עכשיו'; מחיר 'תן הצעה' אינו בשימוש - נקרא מחיר הקנייה הקבוע.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10"
+  },
+  {
+    "key": "nike",
+    "name": "נייקי",
+    "url": "https://www.nike.com/il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "sports"
+  },
+  {
+    "key": "newbalance",
+    "name": "ניו באלאנס",
+    "url": "https://www.newbalance.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "sports"
+  },
+  {
+    "key": "castro",
+    "name": "קסטרו",
+    "url": "https://www.castro.com",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "golf",
+    "name": "גולף",
+    "url": "https://www.golf-il.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "aldo",
+    "name": "אלדו",
+    "url": "https://www.aldoshoes.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "carters",
+    "name": "קרטר'ס",
+    "url": "https://www.cartersoshkosh.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "intima",
+    "name": "אינטימה",
+    "url": "https://www.intima-il.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "rikushet",
+    "name": "ריקושט",
+    "url": "https://www.rikushet.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "sports"
+  },
+  {
+    "key": "gali",
+    "name": "גלי",
+    "url": "https://www.gali.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
+  },
+  {
+    "key": "delta",
+    "name": "דלתא",
+    "url": "https://www.delta.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [
+      "price_before_coupons"
+    ],
+    "evidence": "5 דפי מוצר נפתחו: 5 מתוך 5 מחירים זהים לסורק, כפתור הוספה לסל; המחיר הוא מחיר המדף לפני קופונים ומבצעי סל, לא מחיר מועדון.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-10",
+    "vertical": "fashion"
   }
 ]
