@@ -25,6 +25,9 @@ class Engine:
         ends = np.r_[starts[1:], len(groups)] if len(groups) else starts
         self._members: Dict[int, np.ndarray] = {int(groups[a]): order[a:b] for a, b in zip(starts, ends) if groups[a] >= 0 and b - a > 1}
 
+    def products_of_group(self, group: int) -> List[int]:
+        return [int(p) for p in np.flatnonzero(self.f.p_group == group)]
+
     def members(self, product: int) -> List[int]:
         """Every product with the same style / model code, the product itself included."""
         group = int(self.f.p_group[product])

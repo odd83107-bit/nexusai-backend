@@ -17,14 +17,17 @@ ENGINE_OF_VERTICAL = {"fashion": "fashion", "sports": "fashion"}
 # engine -> model key of image_search.common.MODELS. An engine that is not listed uses DEFAULT_MODEL.
 ENGINE_MODEL = {"fashion": "fashion-siglip"}
 DEFAULT_MODEL = "fashion-siglip"
-INGEST_ENGINES = ("fashion",)               # what the scheduled job fingerprints; an engine is added once its model is decided
+INGEST_ENGINES = ()                         # what the scheduled job fingerprints; empty = every vertical of the catalogue
 MODEL_REVISION = "v1"                      # bump to re-fingerprint everything with a new export of a model
 
+LABEL_FOUND = "מצאנו את המוצר"
 LABEL_HIGH = "התאמה גבוהה"
 LABEL_SIMILAR = "דומה"
-# "התאמה גבוהה" is shown only for these kinds of these engines, from this score up. Everything else is "דומה".
-# The scores are of the stored 128-dimension fingerprints and were read off the end-to-end run (see README.md).
-HIGH = {"fashion": {"kinds": ("shoes",), "score": 0.93}}
+LABELS = {"found": LABEL_FOUND, "high": LABEL_HIGH, "similar": LABEL_SIMILAR}
+# Which label a category may carry is measured, not set here: image_search/labels.py writes labels.json with a score
+# threshold per engine and kind. These kinds never say more than "דומה" whatever the numbers (clothing: 66.7% first
+# hit on 51 test products in the pilot).
+SIMILAR_ONLY = {"fashion": ("clothing", "other")}
 MAX_RESULTS = 4
 EXTRA_IMAGES = 3                            # more images per product, where the store's own JSON lists them
 EXTRA_FOR = {"fashion": ("clothing",)}     # engine -> kinds that get them (measured: clothing 66.7% -> 88.2%)

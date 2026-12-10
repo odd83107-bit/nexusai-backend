@@ -207,7 +207,6 @@ def merge(argv: List[str]) -> int:
             manifest = json.load(fh)
     by_engine = catalogue.read(db, engines)
     raws = {engine: _read_raw(raw_dir, engine) for engine in by_engine}
-    bases: Dict[str, dict] = {}
     summary: dict = {}
     for engine, items in sorted(by_engine.items()):
         version = config.model_version(config.model_of(engine))
@@ -215,23 +214,17 @@ def merge(argv: List[str]) -> int:
         raw = raws[engine]
         if prev is None and not len(raw["keys"]):
             continue
-        if version not in bases:
-            path = os.path.join(previous, f"basis-{version}.npz")
-            if prev is not None:
-                bases[version] = prev.basis
-            elif os.path.exists(path):
-                bases[version] = basis_mod.load(path)
-            else:                                          # the first run of this model: fit on what all its engines brought
-                pool = [raws[e]["vec"] for e in by_engine if config.model_version(config.model_of(e)) == version and len(raws[e]["keys"])]
-                sample = np.concatenate(pool).astype(np.float32)
-                if len(sample) < config.DIM * 4:
-                    raise SystemExit(f"{version}: {len(sample)} fingerprints are too few to fit the {config.DIM}-dimension basis")
-                if len(sample) > 120_000:
-                    sample = sample[np.random.default_rng(1).choice(len(sample), 120_000, replace=False)]
-                bases[version] = basis_mod.fit(sample, config.DIM)
-                print(f"{version}: basis fitted on {len(sample)} fingerprints", flush=True)
-            basis_mod.save(os.path.join(out, f"basis-{version}.npz"), bases[version])
-        basis = bases[version]
+        if prev is not None:
+            basis = prev.basis
+        else:                                              # the engine's first run: fit on its own images, then never again
+            sample = raw["vec"].astype(np.float32)
+            if len(sample) < max(config.DIM * 40, 5000):
+                raise SystemExit(f"{engine}: {len(sample)} fingerprints are too few to fit the basis that is then frozen; "
+                                 "run the first ingest of an engine without --limit")
+            if len(sample) > 120_000:
+                sample = sample[np.random.default_rng(1).choice(len(sample), 120_000, replace=False)]
+            basis = basis_mod.fit(sample, config.DIM)
+            print(f"{engine}: basis fitted on {len(sample)} fingerprints", flush=True)
 
         catalogue.describe(engine, items)
         current = {product_key(it.store, it.sku): (url_hash(it.image), it) for it in items}

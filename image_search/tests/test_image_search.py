@@ -43,7 +43,7 @@ def fixture() -> VectorFile:
     f = VectorFile()
     f.basis = basis_mod.fit(v, SMALL)
     f.stores, f.kinds = STORES, ["clothing", "shoes"]
-    f.groups = [f"code-{p}" for p in range(0, 40, 2)]
+    f.groups = [f"acme:CODE-{p:02d}" for p in range(0, 40, 2)]
     f.p_store = np.array([p % 2 if p < 40 else 2 for p in range(N)], np.uint16)
     f.p_sku = [f"sku{p}" for p in range(N)]
     f.p_kind = np.array([1 if p < 150 else 0 for p in range(N)], np.uint16)
@@ -94,11 +94,13 @@ def service(folder: str, **kw) -> Service:
     store.save(os.path.join(folder, "vectors-fashion.npz"), fixture())
     with open(os.path.join(folder, "model-fake-v1.json"), "w") as fh:
         json.dump({"dim": RAW, "size": 8, "mean": [0.5] * 3, "std": [0.5] * 3}, fh)
+    with open(os.path.join(folder, "labels.json"), "w") as fh:
+        json.dump(kw.get("labels", {"fashion": {"shoes": {"high": 0.93}}}), fh)
     with open(os.path.join(folder, "manifest.json"), "w") as fh:
-        json.dump({"files": {"vectors-fashion.npz": {"engine": "fashion", "model": "fake-v1",
+        json.dump({"labels": {"file": "labels.json"}, "files": {"vectors-fashion.npz": {"engine": "fashion", "model": "fake-v1",
                                                      "sha256": store.sha256(os.path.join(folder, "vectors-fashion.npz"))}},
                    "models": {"fake-v1": {"onnx": "model-fake-v1.onnx", "card": "model-fake-v1.json"}}}, fh)
-    s = Service(folder, lookup=kw.get("lookup") or lookup(), encoder_factory=lambda path, card, n: FakeEncoder())
+    s = Service(folder, lookup=kw.get("lookup") or lookup(), encoder_factory=lambda path, card, n: FakeEncoder(), read_text=kw.get("read_text"))
     s.load()
     return s
 
@@ -191,6 +193,23 @@ class Answers(unittest.TestCase):
             self.assertEqual(hinted[0]["brand"], "Acme")
             self.assertEqual(s.search(picture(100), hint="no-such-word")["results"][0]["nexus_id"], plain[0])
 
+    def test_found_only_where_the_category_earned_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = service(d, labels={"fashion": {"shoes": {"found": 0.9, "high": 0.8}, "clothing": {"found": 0.5}}}).search(picture(6))
+            self.assertEqual((out["results"][0]["label"], out["mode"]), (config.LABEL_FOUND, "found"))
+        with tempfile.TemporaryDirectory() as d:
+            out = service(d, labels={"fashion": {"shoes": {"found": 0.9}, "clothing": {"found": 0.5}}}).search(picture(200))
+            self.assertEqual({c["label"] for c in out["results"]}, {config.LABEL_SIMILAR})       # clothing never says more
+
+    def test_code_read_in_the_photo_leads(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = service(d, labels={}, read_text=lambda image: ["Model: CODE-12", "made in"])
+            out = s.search(picture(100))
+            first = out["results"][0]
+            self.assertEqual({first["nexus_id"]} | {o["nexus_id"] for o in first["other_offers"]}, {"catalog_alpha_sku12", "catalog_beta_sku13"})
+            self.assertEqual((first["label_key"], first["code_seen_in_photo"]), ("high", True))
+            self.assertEqual(s.search(picture(100))["results"][1]["nexus_id"], "catalog_gamma_sku100")
+
     def test_box_reaches_the_model(self):
         with tempfile.TemporaryDirectory() as d:
             s = service(d)
@@ -265,17 +284,17 @@ class Ingest(unittest.TestCase):
 
     def test_only_new_and_changed_images_are_planned(self):
         with tempfile.TemporaryDirectory() as d:
-            rows = [("s%d" % (n % 3), "k%d" % n, "https://img/%d.jpg" % n) for n in range(600)]
+            rows = [("s%d" % (n % 3), "k%d" % n, "https://img/%d.jpg" % n) for n in range(6000)]
             db, prev, out = os.path.join(d, "c.db"), os.path.join(d, "prev"), os.path.join(d, "out")
             os.makedirs(prev)
             self.catalogue(db, rows)
-            ingest.plan([db, prev, os.path.join(d, "plan1"), "--per-shard", "250"])
+            ingest.plan([db, prev, os.path.join(d, "plan1"), "--per-shard", "2500"])
             plan = read_json(os.path.join(d, "plan1", "plan.json"))
-            self.assertEqual((plan["images"], plan["shards"], sorted(plan["per_shard"])), (600, 3, [200, 200, 200]))
+            self.assertEqual((plan["images"], plan["shards"], sorted(plan["per_shard"])), (6000, 3, [2000, 2000, 2000]))
             self.raw(os.path.join(d, "raw1"), rows)
             ingest.merge([db, prev, os.path.join(d, "raw1"), out])
             f = store.load(os.path.join(out, "vectors-electronics.npz"))
-            self.assertEqual((f.products, f.rows, f.r_vec.shape[1], f.meta["added"]), (600, 600, config.DIM, 600))
+            self.assertEqual((f.products, f.rows, f.r_vec.shape[1], f.meta["added"]), (6000, 6000, config.DIM, 6000))
             self.assertEqual(len(f.groups), 1)                # every title carries the model code P2422H
             manifest = read_json(os.path.join(out, "manifest.json"))
             self.assertEqual(manifest["files"]["vectors-electronics.npz"]["sha256"], store.sha256(os.path.join(out, "vectors-electronics.npz")))
@@ -293,7 +312,7 @@ class Ingest(unittest.TestCase):
             out2 = os.path.join(d, "out2")
             ingest.merge([db2, out, os.path.join(d, "raw2"), out2])
             g = store.load(os.path.join(out2, "vectors-electronics.npz"))
-            self.assertEqual((g.products, g.meta["kept"], g.meta["added"]), (600, 598, 2))
+            self.assertEqual((g.products, g.meta["kept"], g.meta["added"]), (6000, 5998, 2))
             self.assertNotIn("k5", g.p_sku)
             self.assertTrue(np.array_equal(g.basis["axes"], f.basis["axes"]))       # the basis is frozen after the first run
             same = f.p_sku.index("k7"), g.p_sku.index("k7")
@@ -302,3 +321,27 @@ class Ingest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Labels(unittest.TestCase):
+    def test_a_category_earns_a_label_only_when_both_halves_agree(self):
+        from image_search import labels
+        rng = np.random.default_rng(2)
+        good = [{"score": 0.99, "first": True, "elsewhere": True, "half": n % 2} for n in range(200)]
+        noise = [{"score": float(rng.uniform(0.7, 0.9)), "first": bool(n % 3 == 0), "elsewhere": bool(n % 3 == 0), "half": n % 2} for n in range(300)]
+        rule = labels.threshold(good + noise, 0.95, 0.90)
+        self.assertIsNotNone(rule)
+        self.assertGreater(rule["score"], 0.85)
+        self.assertGreaterEqual(rule["right_share"], 0.95)
+        self.assertIsNone(labels.threshold(noise, 0.95, 0.90))
+        self.assertIsNone(labels.threshold(good[:40], 0.95, 0.90))          # too few answers to trust
+
+    def test_writes_labels_and_accuracy(self):
+        from image_search import labels
+        with tempfile.TemporaryDirectory() as d:
+            service(d)
+            labels.main([d])
+            accuracy = read_json(os.path.join(d, "accuracy.json"))["fashion"]["kinds"]
+            self.assertEqual((accuracy["shoes"]["in_two_stores"], accuracy["shoes"]["first"]), (40, 1.0))
+            self.assertIsNone(accuracy["*"]["found"])                    # the whole engine never earns a label, only a category
+            self.assertEqual(read_json(os.path.join(d, "manifest.json"))["labels"]["file"], "labels.json")

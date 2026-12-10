@@ -1,16 +1,15 @@
 """End-to-end measurements of the built service, on a GitHub runner.
 
-    python -m image_search.e2e accuracy <data dir> <out.json>
-        From the stored fingerprints alone: a product's own main image as the query, its own store's listings of the
-        same style code hidden, the other store's listing is the right answer. First / within the four cards, per
-        kind, and what share of first results is right from each score up (the basis of the "התאמה גבוהה" label).
     python -m image_search.e2e memory <data dir> <photo files...>
         A process with the model and the vectors only: memory after loading and after searches.
-    python -m image_search.e2e photos <catalogue.db> <pilot results.json> <out dir>
-        Fetch the pilot's sixty shopper-like photos (store photos on a foot, on a model, a sole) once, politely.
+    python -m image_search.e2e photos <catalogue.db> <data dir> <out dir> <pilot results.json>
+        Fetch shopper-like photos once, politely: the pilot's sixty for fashion (on a foot, on a model, a sole) and,
+        for every other engine, a second image of products that are sold in two stores.
     python -m image_search.e2e http <base url> <photos dir> <data dir> <out.json>
         Post each photo to the running service; latency as the client sees it and whether the right product is on
         one of the cards.
+    python -m image_search.e2e read-codes <photos dir> <data dir> <out.json>
+        What reading printed codes in the photo would add, and what it costs in time.
     uvicorn --factory image_search.e2e:make_app      # the router alone, as server.py mounts it
 """
 from __future__ import annotations
@@ -24,9 +23,8 @@ from typing import Dict, List
 
 import numpy as np
 
-from . import basis as basis_mod
-from . import config, store
-from .engine import Engine, collapse, recognised_kind
+from . import store
+from .engine import Engine
 
 
 def make_app():
@@ -45,78 +43,8 @@ def _engines(data: str) -> Dict[str, Engine]:
 
 
 def _wilson(k: int, n: int) -> List[float]:
-    if not n:
-        return [0.0, 0.0]
-    z, p = 1.96, k / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
-    return [round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3)]
-
-
-def accuracy(argv: List[str]) -> int:
-    data, out_path = argv[0], argv[1]
-    out: dict = {}
-    for name, engine in sorted(_engines(data).items()):
-        f = engine.f
-        first_row = np.full(f.products, -1, np.int64)
-        for row in range(f.rows - 1, -1, -1):
-            first_row[f.r_prod[row]] = row
-        stores_of: Dict[int, set] = {}
-        for p in np.flatnonzero(f.p_group >= 0):
-            stores_of.setdefault(int(f.p_group[p]), set()).add(int(f.p_store[p]))
-        shared = [int(p) for p in np.flatnonzero(f.p_group >= 0) if len(stores_of[int(f.p_group[p])]) > 1]
-        single = [int(p) for p in np.flatnonzero(f.p_group >= 0) if len(stores_of[int(f.p_group[p])]) == 1]
-        rng = np.random.default_rng(7)
-        if len(shared) > 4000:
-            shared = sorted(rng.choice(shared, 4000, replace=False).tolist())
-        if len(single) > 3000:
-            single = sorted(rng.choice(single, 3000, replace=False).tolist())
-        per_kind: Dict[str, dict] = {}
-        tops = []                                           # (kind, score of the first result, right?, product exists elsewhere?)
-        for positive, queries in ((True, shared), (False, single)):
-            for p in queries:
-                group = f.p_group[p]
-                skip = (f.p_group == group) & (f.p_store == f.p_store[p])
-                skip[p] = True
-                reduced = basis_mod.normalise(f.r_vec[first_row[p]].astype(np.float32))
-                hits = engine.search_reduced(reduced, top=40, skip=skip)
-                kind = engine.kind(p)
-                right_first = bool(hits) and f.p_group[hits[0][0]] == group
-                tops.append((kind, hits[0][1] if hits else 0.0, right_first, positive))
-                if not positive:
-                    continue
-                seen = recognised_kind(engine, hits)
-                shown = [h for h in hits if engine.kind(h[0]) == seen] if seen else hits
-                cards = collapse(engine, shown)[: config.MAX_RESULTS]
-                k = per_kind.setdefault(kind, {"n": 0, "first": 0, "in_cards": 0, "kind_recognised": 0})
-                k["n"] += 1
-                k["first"] += right_first
-                k["in_cards"] += any(f.p_group[m[0]] == group for m, _ in cards)
-                k["kind_recognised"] += seen == kind
-        for k in per_kind.values():
-            k["first_share"], k["first_ci"] = round(k["first"] / k["n"], 4), _wilson(k["first"], k["n"])
-            k["in_cards_share"] = round(k["in_cards"] / k["n"], 4)
-        labels: Dict[str, list] = {}
-        for kind in sorted({t[0] for t in tops}):
-            mine = [t for t in tops if t[0] == kind]
-            positives = sum(1 for t in mine if t[3])
-            rows = []
-            for threshold in [x / 100 for x in range(70, 100)]:
-                accepted = [t for t in mine if t[1] >= threshold]
-                right = sum(1 for t in accepted if t[2])
-                if len(accepted) >= 15:
-                    rows.append({"score_from": threshold, "accepted": len(accepted), "right": right, "right_share": round(right / len(accepted), 4),
-                                 "right_ci": _wilson(right, len(accepted)), "share_of_findable": round(right / positives, 4) if positives else None})
-            labels[kind] = rows
-        out[name] = {"products": f.products, "images": f.rows, "queries_in_two_stores": len(shared), "queries_in_one_store": len(single),
-                     "per_kind": per_kind, "first_result_right_from_score": labels}
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, ensure_ascii=False, indent=1)
-    print(json.dumps({n: {k: v for k, v in e.items() if k != "first_result_right_from_score"} for n, e in out.items()}, ensure_ascii=False, indent=1))
-    for n, e in out.items():
-        for kind, rows in e["first_result_right_from_score"].items():
-            print(n, kind, [(r["score_from"], r["accepted"], r["right_share"], r["share_of_findable"]) for r in rows][::3])
-    return 0
+    from .labels import wilson
+    return wilson(k, n)
 
 
 def memory(argv: List[str]) -> int:
@@ -142,44 +70,93 @@ def memory(argv: List[str]) -> int:
 
 
 def photos(argv: List[str]) -> int:
+    """Photos that are not the listing's main image, each of a product whose style / model code is in two stores.
+    Fashion: the pilot's sixty. Any other engine: for up to `PER_ENGINE` such products of stores whose own product
+    JSON is public (Shopify, WooCommerce), the second image the store shows."""
     import httpx
 
     from .common import HEADERS
     from .download import tidy_url
-    db, results, out = argv[0], argv[1], argv[2]
+    from .fetch import _same_picture, platforms
+    db, data, out, results = argv[0], argv[1], argv[2], argv[3]
     os.makedirs(out, exist_ok=True)
-    with open(results, encoding="utf-8") as fh:
-        items = next(iter(json.load(fh)["shopper"].values()))["sixty"]["items"]
     con = sqlite3.connect(db)
-    by_url = {str(url).split("?")[0].rstrip("/"): (s, k) for s, k, url in con.execute("SELECT store, sku, url FROM products WHERE vertical IN ('fashion', 'sports')")}
+    rows = con.execute("SELECT store, sku, url, image, vertical FROM products").fetchall()
     con.close()
-    listed = []
+    by_url = {str(url).split("?")[0].rstrip("/"): (s, k) for s, k, url, _, v in rows if v in ("fashion", "sports")}
+    by_key = {(s, str(k)): (url, image) for s, k, url, image, _ in rows}
+    listed: List[dict] = []
+    known = platforms()
     with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=25) as client:
-        for item in items:
-            key = by_url.get(item["product"].split("?")[0].rstrip("/"))
-            if not key:
-                continue
-            r = client.get(tidy_url(item["image"]))
+        def keep(engine: str, key, kind: str, url: str) -> bool:
+            try:
+                r = client.get(tidy_url(url))
+            except httpx.HTTPError:
+                return False
             time.sleep(0.4)
-            if r.status_code == 200:
-                name = f"{len(listed):02d}.img"
-                with open(os.path.join(out, name), "wb") as fh:
-                    fh.write(r.content)
-                listed.append({"file": name, "store": key[0], "sku": key[1], "kind": item["kind"], "bytes": len(r.content)})
+            if r.status_code != 200 or len(r.content) < 2000:
+                return False
+            name = f"{len(listed):03d}.img"
+            with open(os.path.join(out, name), "wb") as fh:
+                fh.write(r.content)
+            listed.append({"file": name, "engine": engine, "store": key[0], "sku": key[1], "kind": kind})
+            return True
+
+        with open(results, encoding="utf-8") as fh:
+            for item in next(iter(json.load(fh)["shopper"].values()))["sixty"]["items"]:
+                key = by_url.get(item["product"].split("?")[0].rstrip("/"))
+                if key:
+                    keep("fashion", key, item["kind"], item["image"])
+        for name, engine in sorted(_engines(data).items()):
+            if name == "fashion":
+                continue
+            f = engine.f
+            rng = np.random.default_rng(3)
+            per_store: Dict[str, int] = {}
+            got = 0
+            for p in rng.permutation(f.products):
+                if got >= PER_ENGINE:
+                    break
+                p = int(p)
+                store_key, sku = f.key(p)
+                entry = known.get(store_key) or {}
+                page, main = by_key.get((store_key, sku), ("", ""))
+                if len(engine.members(p)) < 2 or per_store.get(store_key, 0) >= 8 or not page:
+                    continue
+                if entry.get("platform") == "woocommerce" and entry.get("base_url"):
+                    address = f"{entry['base_url'].rstrip('/')}/wp-json/wc/store/products/{sku}"
+                elif "/products/" in page:
+                    address = page.split("?")[0].rstrip("/") + ".js"
+                else:
+                    continue
+                per_store[store_key] = per_store.get(store_key, 0) + 1
+                try:
+                    r = client.get(address)
+                    time.sleep(0.4)
+                    images = r.json().get("images") or [] if r.status_code == 200 else []
+                except (httpx.HTTPError, ValueError):
+                    continue
+                urls = [u if isinstance(u, str) else (u or {}).get("src") for u in images]
+                urls = [u for u in urls if u and not _same_picture(u, main)]
+                if urls and keep(name, (store_key, sku), engine.kind(p), urls[0]):
+                    got += 1
     with open(os.path.join(out, "photos.json"), "w", encoding="utf-8") as fh:
         json.dump(listed, fh, ensure_ascii=False, indent=1)
-    print(f"{len(listed)} of {len(items)} photos fetched and matched to a catalogue product")
+    print({e: sum(1 for x in listed if x["engine"] == e) for e in sorted({x["engine"] for x in listed})})
     return 0
 
 
+PER_ENGINE = 150
+
+
 def http(argv: List[str]) -> int:
+    """Each photo is posted as the site will post it: no vertical, no hint."""
     import httpx
     base, folder, data, out_path = argv[0].rstrip("/"), argv[1], argv[2], argv[3]
     with open(os.path.join(folder, "photos.json"), encoding="utf-8") as fh:
         listed = json.load(fh)
-    engine = _engines(data)["fashion"]
-    f = engine.f
-    index = {f.key(p): p for p in range(f.products)}
+    engines = _engines(data)
+    index = {name: {e.f.key(p): p for p in range(e.f.products)} for name, e in engines.items()}
     client = httpx.Client(timeout=120)
     for _ in range(120):                                    # the service loads the model and the catalogue in the background
         health = client.get(f"{base}/image/health").json()
@@ -193,29 +170,38 @@ def http(argv: List[str]) -> int:
         with open(os.path.join(folder, photo["file"]), "rb") as fh:
             raw = fh.read()
         t = time.perf_counter()
-        r = client.post(f"{base}/image/search", files={"image": ("photo.jpg", raw, "image/jpeg")}, data={"vertical": "fashion"})
+        r = client.post(f"{base}/image/search", files={"image": ("photo.jpg", raw, "image/jpeg")})
         elapsed = 1000 * (time.perf_counter() - t)
         answer = r.json()
         if n >= 3:                                          # the first calls warm up
             took.append(elapsed)
             server_ms.append(answer.get("took_ms", {}))
-        p = index.get((photo["store"], photo["sku"]))
-        same = set(engine.members(p)) if p is not None else set()
+        engine = engines[photo["engine"]]
+        f = engine.f
+        p = index[photo["engine"]].get((photo["store"], photo["sku"]))
+        right = {f"catalog_{f.key(m)[0]}_{f.key(m)[1]}" for m in (engine.members(p) if p is not None else [])}
         cards = answer.get("results", [])
         ids = [[c["nexus_id"]] + [o["nexus_id"] for o in c.get("other_offers") or []] for c in cards]
-        right = {f"catalog_{f.key(m)[0]}_{f.key(m)[1]}" for m in same}
-        rows.append({"kind": photo["kind"], "in_gallery": p is not None, "status": r.status_code, "cards": len(cards),
-                     "first": bool(ids) and bool(right & set(ids[0])), "in_cards": any(right & set(i) for i in ids),
-                     "labels": [c["label_key"] for c in cards], "ms": round(elapsed)})
-    summary: dict = {"photos": len(rows), "health_after": client.get(f"{base}/image/health").json()}
-    for kind in ("all", "shoes", "clothing"):
-        mine = [r for r in rows if r["in_gallery"] and (kind == "all" or r["kind"] == kind)]
-        if mine:
-            summary[kind] = {"n": len(mine), "first": sum(r["first"] for r in mine), "in_cards": sum(r["in_cards"] for r in mine),
-                             "first_ci": _wilson(sum(r["first"] for r in mine), len(mine)),
-                             "in_cards_ci": _wilson(sum(r["in_cards"] for r in mine), len(mine)),
-                             "high_labels_right": sum(1 for r in mine if r["labels"][:1] == ["high"] and r["first"]),
-                             "high_labels": sum(1 for r in mine if r["labels"][:1] == ["high"])}
+        rows.append({"engine": photo["engine"], "kind": photo["kind"], "in_gallery": p is not None, "status": r.status_code,
+                     "vertical_right": answer.get("vertical") == photo["engine"], "kind_right": answer.get("kind") == photo["kind"],
+                     "first": bool(ids) and bool(right & set(ids[0])), "top3": any(right & set(i) for i in ids[:3]),
+                     "in_cards": any(right & set(i) for i in ids), "label": cards[0]["label_key"] if cards else None, "ms": round(elapsed)})
+    summary: dict = {"photos": len(rows), "health_after": client.get(f"{base}/image/health").json(), "groups": {}}
+    names = [("fashion", "shoes"), ("fashion", "clothing")] + [(e, None) for e in sorted(engines) if e != "fashion"]
+    for engine_name, kind in names:
+        mine = [r for r in rows if r["in_gallery"] and r["engine"] == engine_name and (kind is None or r["kind"] == kind)]
+        if not mine:
+            continue
+        block = {"n": len(mine)}
+        for key in ("first", "top3", "in_cards", "vertical_right", "kind_right"):
+            k = sum(1 for r in mine if r[key])
+            block[key] = k
+            block[key + "_ci"] = _wilson(k, len(mine))
+        for label in ("found", "high"):
+            said = [r for r in mine if r["label"] == label]
+            block[f"said_{label}"] = len(said)
+            block[f"said_{label}_right"] = sum(1 for r in said if r["first"])
+        summary["groups"][engine_name + ("/" + kind if kind else "")] = block
     if took:
         summary["latency_ms"] = {"n": len(took), "median": round(float(np.median(took))), "p95": round(float(np.quantile(took, 0.95))),
                                  "max": round(max(took)),
@@ -227,5 +213,40 @@ def http(argv: List[str]) -> int:
     return 0
 
 
+def read_codes(argv: List[str]) -> int:
+    """What reading text in the photo would add: how long it takes on these photos and how often a code read in the
+    photo is the catalogue code of the very product photographed."""
+    from . import ocr
+    from .encoder import open_image
+    folder, data, out_path = argv[0], argv[1], argv[2]
+    with open(os.path.join(folder, "photos.json"), encoding="utf-8") as fh:
+        listed = json.load(fh)
+    engines = _engines(data)
+    tables = {n: ocr.code_table(e.f.groups) for n, e in engines.items()}
+    index = {n: {e.f.key(p): p for p in range(e.f.products)} for n, e in engines.items()}
+    out: dict = {}
+    for name in sorted(engines):
+        took, any_text, any_code, right = [], 0, 0, 0
+        mine = [x for x in listed if x["engine"] == name]
+        for photo in mine:
+            with open(os.path.join(folder, photo["file"]), "rb") as fh:
+                image = open_image(fh.read())
+            t = time.perf_counter()
+            lines = ocr.read(image)
+            took.append(1000 * (time.perf_counter() - t))
+            groups = ocr.codes_in(lines, tables[name])
+            p = index[name].get((photo["store"], photo["sku"]))
+            any_text += bool(lines)
+            any_code += bool(groups)
+            right += p is not None and int(engines[name].f.p_group[p]) in groups
+        if mine:
+            out[name] = {"photos": len(mine), "with_any_text": any_text, "with_a_catalogue_code": any_code, "code_is_the_product": right,
+                         "ms_median": round(float(np.median(took[2:] or took))), "ms_p95": round(float(np.quantile(took[2:] or took, 0.95)))}
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1)
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit({"accuracy": accuracy, "memory": memory, "photos": photos, "http": http}[sys.argv[1]](sys.argv[2:]))
+    sys.exit({"memory": memory, "photos": photos, "http": http, "read-codes": read_codes}[sys.argv[1]](sys.argv[2:]))

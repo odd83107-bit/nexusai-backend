@@ -19,7 +19,7 @@ from typing import Callable, Dict, List, Optional
 
 import numpy as np
 
-from . import config, store
+from . import config, ocr, store
 from .encoder import Encoder, load_card, open_image
 from .engine import Engine, collapse, recognised_kind
 
@@ -55,7 +55,7 @@ def _rss_mb() -> Optional[int]:
 class Service:
     def __init__(self, source: str = "", cache: str = "", threads: int = 2,
                  lookup: Optional[Callable[[str, str], Optional[dict]]] = None,
-                 encoder_factory: Optional[Callable[[str, dict, int], object]] = None):
+                 encoder_factory: Optional[Callable[[str, dict, int], object]] = None, read_text: Optional[Callable] = None):
         self.source = (source or config.RELEASE_URL).rstrip("/")
         self.cache = cache or os.path.join(tempfile.gettempdir(), "image_search")
         self.threads = threads
@@ -64,6 +64,9 @@ class Service:
         self.engines: Dict[str, Engine] = {}
         self.encoders: Dict[str, object] = {}
         self._hashes: Dict[str, str] = {}
+        self.labels: Dict[str, dict] = {}
+        self._read_text = read_text                        # None: no text is read from the photo
+        self._codes: Dict[str, dict] = {}
         self.status = "off"
         self.error: Optional[str] = None
         self.loaded_at: Optional[str] = None
@@ -115,6 +118,10 @@ class Service:
                     if self._hashes.get(name) != entry["sha256"]:
                         engines[entry["engine"]] = Engine(entry["engine"], store.load(self._local(name, entry["sha256"])))
                         self._hashes[name] = entry["sha256"]
+                if manifest.get("labels"):
+                    with open(self._local(manifest["labels"]["file"], manifest["labels"].get("sha256")), encoding="utf-8") as fh:
+                        self.labels = json.load(fh)
+                self._codes = {n: ocr.code_table(e.f.groups) for n, e in engines.items()} if self._read_text else {}
                 self.engines = engines
                 self.status = "ready" if engines else "empty"
                 self.error = None
@@ -139,7 +146,9 @@ class Service:
                 "source": self.source, "threads": self.threads, "searches": self.searches, "memory_mb": _rss_mb(),
                 "engines": {n: {"products": e.f.products, "images": e.f.rows, "model": e.f.meta.get("model"),
                                 "written": e.f.meta.get("written")} for n, e in sorted(self.engines.items())},
-                "labels": {"high": config.LABEL_HIGH, "similar": config.LABEL_SIMILAR}}
+                "reads_text": self._read_text is not None, "labels": config.LABELS,
+                "categories_with_found": {n: sorted(k for k, v in kinds.items() if "found" in v) for n, kinds in self.labels.items()},
+                "categories_with_high": {n: sorted(k for k, v in kinds.items() if "high" in v and "found" not in v) for n, kinds in self.labels.items()}}
 
     # ── search ────────────────────────────────────────────────────────────────────────────────────────────────
     def lookup(self, store_key: str, sku: str) -> Optional[dict]:
@@ -182,7 +191,6 @@ class Service:
             hits = engine.search(vectors[version], top=40)
             if hits and (best is None or hits[0][1] > best[1][0][1]):
                 best = (engine, hits)
-        del image
         encoded = time.perf_counter()
         if best is None:
             return self._answer(names[0], "", [], started, decoded, encoded, encoded)
@@ -190,11 +198,31 @@ class Service:
         kind = recognised_kind(engine, hits)
         if kind:
             hits = [h for h in hits if engine.kind(h[0]) == kind]
-        cards = self._cards(engine, hits, hint)
+        coded: List[int] = []
+        if self._read_text is not None:                    # a code printed on the item or its box, when one is visible
+            try:
+                groups = ocr.codes_in(self._read_text(image), self._codes.get(engine.name, {}))
+                coded = [p for g in groups[:3] for p in engine.products_of_group(g) if not kind or engine.kind(p) == kind]
+            except Exception:                              # noqa: BLE001 — reading text is a bonus, never a failure
+                coded = []
+        del image
+        cards = self._cards(engine, hits, hint, coded)
         return self._answer(engine.name, kind, cards, started, decoded, encoded, time.perf_counter())
 
-    def _cards(self, engine: Engine, hits, hint: str) -> List[dict]:
-        high = config.HIGH.get(engine.name) or {}
+    def label_of(self, engine: Engine, product: int, score: float) -> str:
+        kind = engine.kind(product)
+        if kind in config.SIMILAR_ONLY.get(engine.name, ()):
+            return "similar"
+        rules = (self.labels.get(engine.name) or {}).get(kind) or {}
+        if "found" in rules and score >= rules["found"]:
+            return "found"
+        return "high" if "high" in rules and score >= rules["high"] else "similar"
+
+    def _cards(self, engine: Engine, hits, hint: str, coded: Optional[List[int]] = None) -> List[dict]:
+        coded_set = set(coded or [])
+        if coded_set:                                      # the product whose code was read in the photo leads, whatever its picture scored
+            scores = dict(hits)
+            hits = [(p, scores.get(p, 0.0)) for p in coded or []] + [h for h in hits if h[0] not in coded_set]
         words = [w.lower() for w in _WORD.findall(hint or "")][:6]
         built: List[dict] = []
         for members, score in collapse(engine, hits)[: 24 if words else 12]:
@@ -211,11 +239,13 @@ class Service:
                 offers = [o for o in offers if 0.5 <= o["price"] / seen["price"] <= 2.0]
             offers.sort(key=lambda o: (o.get("condition") is not None, o["price"]))
             top = offers[0]
-            is_high = bool(high) and engine.kind(members[0]) in high.get("kinds", ()) and score >= high.get("score", 2.0)
+            label = self.label_of(engine, members[0], score)
+            if coded_set & set(members) and label == "similar" and engine.kind(members[0]) not in config.SIMILAR_ONLY.get(engine.name, ()):
+                label = "high"
             text = " ".join(str(o.get(k) or "") for o in offers for k in ("title", "brand")).lower()
             others = [self._offer(o) for o in offers[1:MAX_OFFERS]]
             built.append({
-                "label": config.LABEL_HIGH if is_high else config.LABEL_SIMILAR, "label_key": "high" if is_high else "similar",
+                "label": config.LABELS[label], "label_key": label, "code_seen_in_photo": bool(coded_set & set(members)) or None,
                 **self._offer(top), "image": top.get("image"), "brand": top.get("brand") or None,
                 "condition_text": top.get("condition_label"),
                 "stores_count": len(offers) if len(offers) > 1 else None, "other_offers": others or None,
@@ -234,10 +264,11 @@ class Service:
 
     def _answer(self, engine: str, kind: str, cards: List[dict], started, decoded, encoded, done) -> dict:
         self.searches += 1
-        candidates = any(c["label_key"] == "high" for c in cards)
-        return {"status": "ok", "vertical": engine, "kind": kind or None,
-                "mode": "candidates" if candidates else "similar",
-                "heading": "אלה המועמדים הקרובים ביותר לתמונה" if candidates else "פריטים דומים לתמונה",
+        keys = [c["label_key"] for c in cards]
+        mode = "found" if keys[:1] == ["found"] else "candidates" if "high" in keys or "found" in keys else "similar"
+        return {"status": "ok", "vertical": engine, "kind": kind or None, "mode": mode,
+                "heading": {"found": "מצאנו את המוצר שבתמונה", "candidates": "אלה המועמדים הקרובים ביותר לתמונה",
+                            "similar": "פריטים דומים לתמונה"}[mode],
                 "message": None if cards else "לא מצאנו בקטלוג פריט שדומה לתמונה. נסו לצלם את המוצר לבדו, על רקע פשוט.",
                 "results": cards,
                 "took_ms": {"decode": round(1000 * (decoded - started)), "fingerprint_and_search": round(1000 * (encoded - decoded)),

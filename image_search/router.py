@@ -112,6 +112,9 @@ def make_router(service: Optional[Service], enabled: bool = True) -> APIRouter:
 ENABLED = config.env("IMAGE_SEARCH").lower() in ("1", "on", "true", "yes")
 service: Optional[Service] = None
 if ENABLED:
-    service = Service(config.env("IMAGE_SEARCH_DATA"), config.env("IMAGE_SEARCH_CACHE"), int(config.env("IMAGE_SEARCH_THREADS", "2") or 2))
+    from . import ocr as _ocr
+    _reads = _ocr.read if config.env("IMAGE_SEARCH_OCR").lower() in ("1", "on", "true", "yes") and _ocr.available() else None
+    service = Service(config.env("IMAGE_SEARCH_DATA"), config.env("IMAGE_SEARCH_CACHE"), int(config.env("IMAGE_SEARCH_THREADS", "2") or 2),
+                      read_text=_reads)
     service.start()
 router = make_router(service, ENABLED)

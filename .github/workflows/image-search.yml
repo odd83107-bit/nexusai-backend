@@ -133,7 +133,7 @@ jobs:
           curl -fsS --retry 3 -o plan/catalogue.db.gz "$url"
           gunzip -k plan/catalogue.db.gz
           if [ "${{ inputs.fresh }}" != "yes" ]; then
-            gh release download "$TAG" -p "vectors-*.npz" -p "basis-*.npz" -p "manifest.json" -D prev || true
+            gh release download "$TAG" -p "vectors-*.npz" -p "manifest.json" -D prev || true
           fi
           ls -la prev
       - name: What is new or changed
@@ -141,7 +141,7 @@ jobs:
         run: |
           engines="${{ inputs.engines }}"
           [ -n "$engines" ] || engines=$(python -c "from image_search import config; print(','.join(config.INGEST_ENGINES))")
-          python -m image_search.ingest plan plan/catalogue.db prev plan --engines "$engines" --limit "${{ inputs.limit || '0' }}"
+          python -m image_search.ingest plan plan/catalogue.db prev plan --max-shards 19 --engines "$engines" --limit "${{ inputs.limit || '0' }}"
           rm plan/catalogue.db
           python - <<'EOF2' >> "$GITHUB_OUTPUT"
           import json
@@ -209,7 +209,7 @@ jobs:
         run: |
           mkdir -p prev
           if [ "${{ inputs.fresh }}" != "yes" ]; then
-            gh release download "$TAG" -p "vectors-*.npz" -p "basis-*.npz" -p "manifest.json" -D prev || true
+            gh release download "$TAG" -p "vectors-*.npz" -p "manifest.json" -D prev || true
           else
             gh release download "$TAG" -p "manifest.json" -D prev || true
           fi
@@ -223,10 +223,14 @@ jobs:
                   print(path, json.dumps(r, ensure_ascii=False))
           print("```")
           EOF2
+      - name: Which label each category may carry, measured on the new files
+        run: |
+          for f in prev/vectors-*.npz; do [ -e "$f" ] && [ ! -e "out/$(basename "$f")" ] && grep -q "$(basename "$f")" out/manifest.json && cp "$f" out/; done
+          python -m image_search.labels out
       - name: Publish (the manifest last, so the server never reads a manifest whose files are not there yet)
         run: |
           ls -la out
-          for f in out/basis-*.npz out/vectors-*.npz; do [ -e "$f" ] && gh release upload "$TAG" "$f" --clobber; done
+          gh release upload "$TAG" out/vectors-*.npz out/labels.json out/accuracy.json --clobber
           gh release upload "$TAG" out/manifest.json --clobber
       - uses: actions/upload-artifact@v4
         with:
@@ -234,6 +238,8 @@ jobs:
           path: |
             out/merge.json
             out/manifest.json
+            out/labels.json
+            out/accuracy.json
             raw/embed-*.json
             plan/plan.json
           retention-days: 30
@@ -259,13 +265,11 @@ jobs:
           gunzip -k plan/catalogue.db.gz
           ls -la data
           grep -m1 "model name" /proc/cpuinfo; nproc; free -m
-      - name: Accuracy from the stored fingerprints
-        run: python -m image_search.e2e accuracy data out-accuracy.json
-      - name: Sixty shopper-like photos (the pilot's set), fetched once
+      - name: Shopper-like photos (the pilot's sixty, and second images of products of the other verticals), fetched once
         run: |
           git fetch -q --depth 1 origin image-pilot-data
           git show FETCH_HEAD:image_search/results/results.json > pilot-results.json
-          python -m image_search.e2e photos plan/catalogue.db pilot-results.json photos
+          python -m image_search.e2e photos plan/catalogue.db data photos pilot-results.json
       - name: Memory of the model and the vectors alone (2 CPUs)
         run: taskset -c 0,1 python -m image_search.e2e memory data photos/*.img | tee out-memory.json
       - name: The service over HTTP on 2 CPUs, with the real catalogue behind the cards
@@ -278,12 +282,18 @@ jobs:
           taskset -c 0,1 python -m uvicorn --factory image_search.e2e:make_app --host 127.0.0.1 --port 8765 > server.log 2>&1 &
           taskset -c 2,3 python -m image_search.e2e http http://127.0.0.1:8765 photos data out-http.json || { tail -50 server.log; exit 1; }
           tail -5 server.log
+      - name: What reading printed codes in the photo would add (measured apart; it is off in the service)
+        continue-on-error: true
+        run: |
+          pip install rapidocr-onnxruntime
+          pip freeze | grep -i -E "rapidocr|opencv|onnxruntime"
+          taskset -c 0,1 python -m image_search.e2e read-codes photos data out-read-codes.json
       - name: Publish the numbers to the data branch
         run: |
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
           mkdir -p /tmp/data/image_search/service
-          cp out-accuracy.json out-memory.json out-http.json data/manifest.json /tmp/data/image_search/service/
+          cp out-*.json data/manifest.json data/labels.json data/accuracy.json /tmp/data/image_search/service/
           cd /tmp/data
           git config user.name "image-pilot-bot"
           git config user.email "image-pilot-bot@users.noreply.github.com"
