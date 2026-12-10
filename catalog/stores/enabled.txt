@@ -156,7 +156,12 @@ carmelpc
 dragonelectric
 belshop
 madpasotplus
-# azuri  -- held 2026-12-10: sells display/surplus units ("מציאון - עודפים/תצוגות") beside new ones
+azuri
 futureav
 video
 allmobile
+# batch 5: Konimbo shops that mark display / refurbished / surplus units in the title (index condition words checked 2026-12-10)
+kilombo
+lyvent
+itoutlet
+# held: hdtoner, cameracity, laserline (no clear condition words in a title sample), xistore ('אריזה פגומה' is not a condition word the index detects)
