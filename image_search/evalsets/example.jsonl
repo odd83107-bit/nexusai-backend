@@ -1,0 +1,3 @@
+# Example only (two lines). Copy the shape, not the content. Lines that start with # are ignored.
+{"id": "shoe-0001", "image_url": "https://example.com/photos/shoe-on-foot.jpg", "vertical": "fashion", "source": "shopper", "same_item": [["megasport", "SK232450BLK"]], "type": "shoes", "brand": "skechers"}
+{"id": "table-0001", "file": "photos/table-0001.jpg", "vertical": "furniture", "source": "shop", "hide": [["somestore", "12345"]], "type": "שולחן אוכל", "style": [["רגל מרכזית", "pedestal"], ["עגול"]], "note": "round pedestal dining table"}

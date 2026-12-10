@@ -1,0 +1,58 @@
+name: Image search - score an evaluation set
+
+# Scores image_search/evalsets/<name>.jsonl against the published index (release `image-search-data`) and puts the
+# numbers on the data branch `image-pilot-data`, under image_search/eval/<name>.json. The model runs here, never on
+# anyone's computer. The format of an evaluation set is in image_search/README.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Evaluation set: the file name in image_search/evalsets without .jsonl (for example furniture)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: image-search-eval-${{ inputs.name }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: image-search-data
+  NAME: ${{ inputs.name }}
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt
+      - name: The catalogue and the published index
+        run: |
+          case "$NAME" in *[!a-z0-9_-]*) echo "bad name"; exit 1;; esac
+          url=$(python -c "from image_search import config; print(config.CATALOGUE_URL)")
+          curl -sSf --retry 3 -o catalogue.db.gz "$url" && gunzip catalogue.db.gz
+          gh release download "$TAG" -D data
+          ls -la data
+      - name: Check the file, then score it
+        run: |
+          python -m image_search.score --validate "image_search/evalsets/$NAME.jsonl" catalogue.db
+          python -m image_search.score "image_search/evalsets/$NAME.jsonl" data catalogue.db "$NAME.json"
+      - name: Publish the numbers to the data branch
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
+          mkdir -p /tmp/data/image_search/eval
+          cp "$NAME.json" /tmp/data/image_search/eval/
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search: evaluation set ${NAME}, run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:image-pilot-data
