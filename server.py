@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v34-drive-size-keys"
+BUILD_TAG = "2026-12-10-v35-condition-field"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -359,6 +359,8 @@ class ProductResponse(BaseModel):
     instalments_text: str | None = None
     pickup_text: str | None = None
     delivery_text: str | None = None
+    condition: str | None = None          # None = new; refurbished / display / used / open_box / surplus / compatible
+    condition_text: str | None = None
 
 
 class SearchResponse(BaseModel):
@@ -594,6 +596,9 @@ def _believable_comparison(hit: dict) -> dict:
     return {**hit, "other_offers": kept, "stores_count": len(kept) + 1, "saving": saving if saving > 0 else None}
 
 
+_CONDITION_HE = {"refurbished": "מחודש", "display": "מוצר תצוגה", "used": "משומש", "open_box": "אריזה פתוחה", "surplus": "עודפים", "compatible": "תואם (לא מקורי)"}
+
+
 def _catalog_search(query: str) -> list[ProductResponse]:
     """Answer from our own crawled catalogue when it covers the query; otherwise fall through to live search."""
     try:
@@ -636,6 +641,7 @@ def _catalog_search(query: str) -> list[ProductResponse]:
             saving=h.get("saving") or None, comparison_text=text, other_offers=others or None,
             pick=h.get("pick"), pick_label=h.get("pick_label"),
             shipping_text=h.get("shipping_text") or None,
+            condition=h.get("condition"), condition_text=_CONDITION_HE.get(h.get("condition") or ""),
             total_text=f"סה\"כ כולל משלוח {h['total_text']}" if fee else None,
             instalments_text=instalments_text,
             delivery_text=f"אספקה: {h['delivery_days']}" if h.get("delivery_days") else None,

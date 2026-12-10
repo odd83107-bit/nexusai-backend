@@ -65,7 +65,7 @@ giladiphone
 trp
 adaclub
 crazyedi
-mobicell
+# mobicell  -- off 2026-12-10 (QA round 5): site says no online sales, branches only
 securegroup
 sirius
 markshop
