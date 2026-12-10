@@ -226,7 +226,7 @@ jobs:
       - name: Which label each category may carry, measured on the new files
         run: |
           for f in prev/vectors-*.npz; do [ -e "$f" ] && [ ! -e "out/$(basename "$f")" ] && grep -q "$(basename "$f")" out/manifest.json && cp "$f" out/; done
-          python -m image_search.labels out
+          python -m image_search.labels out --catalogue plan/catalogue.db
       - name: Publish (the manifest last, so the server never reads a manifest whose files are not there yet)
         run: |
           ls -la out
@@ -282,6 +282,8 @@ jobs:
           taskset -c 0,1 python -m uvicorn --factory image_search.e2e:make_app --host 127.0.0.1 --port 8765 > server.log 2>&1 &
           taskset -c 2,3 python -m image_search.e2e http http://127.0.0.1:8765 photos data out-http.json || { tail -50 server.log; exit 1; }
           tail -5 server.log
+      - name: Per category - same item, same type and same brand among the first five
+        run: python -m image_search.labels data --catalogue plan/catalogue.db --report out-accuracy.json
       - name: What reading printed codes in the photo would add (measured apart; it is off in the service)
         continue-on-error: true
         run: |
