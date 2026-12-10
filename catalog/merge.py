@@ -36,17 +36,26 @@ def merge(source: str) -> int:
     src.row_factory = sqlite3.Row
     merged = 0
     active = {s.KEY for stores in STORES_BY_VERTICAL.values() for s in stores}
+    # A crawler may declare MARKER: a token it writes into `specs` of every row it saves. Rows of that store without
+    # the token come from an older crawler (Petcom's VAT-free Eilat prices) and must never be served.
+    markers = {s.KEY: s.MARKER for stores in STORES_BY_VERTICAL.values() for s in stores if getattr(s, "MARKER", None)}
     dst = sqlite3.connect(index.DB_PATH)       # a store taken off the list leaves the catalogue with the next merge
     with dst:
         for (store,) in dst.execute("SELECT DISTINCT store FROM products").fetchall():
             if store not in active:
                 dst.execute("DELETE FROM products WHERE store = ?", (store,))
                 print(f"[merge] {store}: REMOVED (no longer an active store)", flush=True)
+        for store, marker in markers.items():
+            gone = dst.execute("DELETE FROM products WHERE store = ? AND instr(coalesce(specs, ''), ?) = 0", (store, marker)).rowcount
+            if gone:
+                print(f"[merge] {store}: REMOVED {gone} rows written by an older crawler (no '{marker}' marker)", flush=True)
     dst.close()
     for (store,) in src.execute("SELECT DISTINCT store FROM products").fetchall():
         if store not in active:
             continue
         rows = [dict(r) for r in src.execute("SELECT * FROM products WHERE store = ?", (store,))]
+        if store in markers:
+            rows = [r for r in rows if markers[store] in (r.get("specs") or "")]
         if not rows:
             continue
         age_hours = (time.time() - max(r["updated_at"] for r in rows)) / 3600
