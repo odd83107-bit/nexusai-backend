@@ -198,5 +198,77 @@
     "site": "https://www.ahava.com",
     "vertical": "pharma",
     "why": "אתר צפון אמריקה במחירי דולר; החנות הישראלית היא ahava.co.il (ברשימה)."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "archsupport",
+    "name": "מכון אורטופדי מושקוביץ",
+    "site": "https://www.arch-support.co.il",
+    "vertical": "pharma",
+    "why": "66 מוצרים ב-Store API, לאף אחד אין מחיר."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "oranimpharm",
+    "name": "אורנים פארם",
+    "site": "https://oranim-pharm.co.il",
+    "vertical": "pharma",
+    "why": "463 מתוך 496 המוצרים הם קנאביס רפואי (נשאר בחוץ לפי החלטת הבעלים); השאר מעט מדי כדי לחבר."
+  },
+  {
+    "platform": "wordpress",
+    "key": "alfasport",
+    "name": "אלפא (תוספי ספורט)",
+    "site": "https://alfasport.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג; בדף הבית אין מחירים ואין סל, ואין Store API."
+  },
+  {
+    "platform": "custom",
+    "key": "sensodyne",
+    "name": "סנסודיין ישראל",
+    "site": "https://www.sensodyne.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג (Haleon); 'היכן לקנות' - אין סל ואין תשלום באתר. דף מוצר לא נבדק לעומק."
+  },
+  {
+    "platform": "custom",
+    "key": "tepe",
+    "name": "TePe",
+    "site": "https://www.tepe.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג בינלאומי; אין מכירה בשקלים."
+  },
+  {
+    "platform": "custom",
+    "key": "listerine",
+    "name": "ליסטרין ישראל",
+    "site": "https://www.listerine.co.il",
+    "vertical": "pharma",
+    "why": "אתר מותג; אין מחירים ואין סל."
+  },
+  {
+    "platform": "wordpress",
+    "key": "lensesinfo",
+    "name": "lenses.co.il",
+    "site": "https://www.lenses.co.il",
+    "vertical": "pharma",
+    "why": "אתר מידע על עדשות מגע; אין סל."
+  },
+  {
+    "platform": "custom",
+    "key": "myproteinil",
+    "name": "Myprotein",
+    "site": "https://www.myprotein.co.il",
+    "vertical": "pharma",
+    "why": "מפנה לאתר האירופי; לא חנות ישראלית."
+  },
+  {
+    "platform": "wordpress",
+    "key": "barzelay",
+    "name": "מכון אורטופדי ברזילי-להב",
+    "site": "https://barzelay.co.il",
+    "vertical": "pharma",
+    "why": "קטלוג אביזרים; לא נמצאה הזמנה מקוונת (אין Store API, אין כפתור סל בדף מוצר שנבדק)."
   }
 ]

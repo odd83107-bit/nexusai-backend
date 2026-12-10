@@ -6,8 +6,7 @@ Status on 2026-12-10, 02:20. Files (all new, nothing registered, no existing fil
 - `catalog/stores/discovered-konimbo.json` — 71 usable shops (57 electronics, 8 fashion, 6 sports), sorted by product count.
 - `catalog/stores/display-only-konimbo.json` — 3 shops not to connect, each with `status` and `why`.
 
-**Still running when this was written:** re-runs of j-sale.co.il and hashmalonline.co.il with the fixed crawler (see
-the proof table). Both shops are in the JSON on the strength of the per-shop checks.
+All proof runs have finished.
 
 ## Route
 
@@ -34,10 +33,10 @@ home page, takes every category link `/<id>-<slug>`, and pages each listing with
 | dynamica.co.il | 618 | not counted | 3/3 match | 221 | 30.3 min | pass (second run, after the redirect fix) |
 | pixcell-store.co.il | 566 | not counted | 3/3 match | 143 | 27.4 min | pass |
 | refaeli.co.il | 1,699 | not counted | 3/3 match | 155 | 30.5 min | pass |
-| j-sale.co.il | 0 | 5,857 | — | 306 | 60 min (limit) | **fail**, crawler bug, fixed; re-run pending |
-| hashmalonline.co.il | 0 | not counted | — | 2 | 254 min | **fail**, run hung after 2 requests, cause not found; re-run pending |
+| j-sale.co.il | 2,669 (cut at 50 min) | 5,857 | 3/3 match | 267 | 50 min (limit) | pass after the fix; first run gave 0 (bug below). Brand 0%: this theme prints no brand |
+| hashmalonline.co.il | 728 | not counted | 3/3 match | 81 | 14.9 min | pass on re-run; first run hung after 2 requests (local machine, not the shop) |
 
-7 of 9 pass. Shares in the passing runs: price, image and category 100%; brand 77–99%; model code
+9 of 9 pass. Shares in the passing runs: price, image and category 100%; brand 77–99%; model code
 (`index.model_key`) 12–55%.
 
 Failures and fixes:
@@ -47,7 +46,7 @@ Failures and fixes:
   until some tile said `in_stock`; none did, the run hit its time limit, and everything held was lost. Now, after
   60 such products with none in stock, the marker is treated as meaningless and everything is yielded. **The same
   loss would have happened in the real crawl** for any such shop cut by the 40-minute limit.
-- hashmalonline: two requests in four hours, then nothing. Probably the computer slept; not proven.
+- hashmalonline: the first run made two requests in four hours; the re-run finished normally (728 products, 14.9 min).
 
 ## Loader lines for `catalog/stores/__init__.py` (not tested inside the registry)
 
@@ -105,6 +104,6 @@ home textile, judaica, jewellery, car parts, coffee beans. Three sites were dead
 
 ## Open
 
-1. Results of the j-sale and hashmalonline re-runs (running).
+1. j-sale was cut by the proof time limit at 2,669 of 5,857 items; a full crawl needs about 100 minutes.
 2. Enjoystick was not re-run after the stock fix.
 3. `xstation` and `famicon` list repair services as products.

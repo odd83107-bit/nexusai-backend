@@ -30,30 +30,43 @@ STORES_BY_VERTICAL: dict[str, list] = {
 
 
 def _enabled() -> set[str]:
-    try:
-        with open(os.path.join(_HERE, "enabled.txt"), encoding="utf-8") as fh:
-            return {line.strip() for line in fh if line.strip() and not line.startswith("#")}
-    except OSError:
-        return set()
+    """Keys listed in any `enabled*.txt` (one file per integrator, same format; a key may be in several)."""
+    keys: set[str] = set()
+    for path in sorted(glob.glob(os.path.join(_HERE, "enabled*.txt"))):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                keys.update(line.strip() for line in fh if line.strip() and not line.startswith("#"))
+        except OSError:
+            continue
+    return keys
 
 
 def _load_discovered() -> None:
     enabled = _enabled()
     taken = {s.KEY for stores in STORES_BY_VERTICAL.values() for s in stores}
+    files = []
     for path in sorted(glob.glob(os.path.join(_HERE, "discovered*.json"))):
-        default_vertical = _FILE_VERTICAL.get(os.path.basename(path), "electronics")
         try:
             with open(path, encoding="utf-8") as fh:
-                entries = json.load(fh)
+                files.append((path, json.load(fh)))
         except (OSError, ValueError):
             continue
+    seen: dict[str, int] = {}
+    for _, entries in files:
+        for key in {e.get("key") for e in entries}:
+            seen[key] = seen.get(key, 0) + 1
+    for path, entries in files:
+        default_vertical = _FILE_VERTICAL.get(os.path.basename(path), "electronics")
         for e in entries:
             key = e.get("key")
             if not key or key not in enabled or key in taken:
                 continue
+            if seen.get(key, 0) > 1:        # listed in two files: which vertical it belongs to must be decided first
+                print(f"[stores] {key}: in more than one discovered file, not loaded", flush=True)
+                continue
             vertical = e.get("vertical") or default_vertical
             if e.get("platform") == "woocommerce" and e.get("base_url"):
-                store = woocommerce.WooStore(key, e["name"], e["base_url"].rstrip("/"), vertical)
+                store = woocommerce.WooStore(key, e["name"], e["base_url"].rstrip("/"), vertical, float(e.get("delay") or 0.3))
             elif e.get("platform") == "ucp" and e.get("endpoint"):
                 store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
             elif e.get("platform") == "konimbo" and e.get("base_url"):

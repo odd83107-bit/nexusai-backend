@@ -17,6 +17,7 @@ class WooStore:
     NAME: str
     base: str
     vertical: str = "electronics"
+    delay: float = 0.3      # seconds between pages; a store whose robots.txt asks for more gets it from "delay" in its entry
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         page = 1
@@ -62,7 +63,7 @@ class WooStore:
             if page >= int(r.headers.get("x-wp-totalpages", page)):
                 break
             page += 1
-            await asyncio.sleep(0.3)
+            await asyncio.sleep(self.delay)
 
 
 def _apparel(it: dict, prices: dict, price: float) -> str:

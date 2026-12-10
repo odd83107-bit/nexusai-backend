@@ -26,7 +26,40 @@
       "טסטר – פיור מאסק בלאנק אינטנס אדפ לאישה 100 מל – נרסיסו רודריגז",
       "פלומה פיקאסו – א.ד.פ 100 מ”ל"
     ],
-    "notes": "רק 50% במלאי; טסטרים מסומנים בכותרת ('טסטר')."
+    "notes": "רק 50% במלאי; טסטרים מסומנים בכותרת ('טסטר').",
+    "barcode": "sku = ברקוד ב-100% מהמוצרים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "cosmeticclub",
+    "name": "קוסמטיק קלאב",
+    "base_url": "https://www.cosmetic-club.co.il",
+    "site": "https://www.cosmetic-club.co.il",
+    "vertical": "pharma",
+    "products": 13034,
+    "priced_share": 1.0,
+    "in_stock_share": 0.48,
+    "what_it_sells": "בשמים (כולל טסטרים ונישה), טיפוח ואיפור",
+    "categories": [
+      "perfume",
+      "skin_care",
+      "makeup"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular; sale price when marked",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 13034 מוצרים; 3 מחירים הושוו לדף המוצר: 110↔110, 24↔24, 240↔240; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "לנקום טיינט אידול אול אובר קונסילר גוון 038 – Lancôme Teint Idole Ultra Wear All Over Concealer Shade 038",
+      "אלין קוד קרם גוף 400 מל – Alin Mens Body Lotion Code 400ml",
+      "הוגו בוס בוטלד לגבר 100 מל אדט – Hugo Boss Bottled for Men 100ml EDT"
+    ],
+    "notes": "48% במלאי. 1,936 טסטרים בקטגוריה נפרדת.",
+    "barcode": "sku = ברקוד ב-91% מהמוצרים",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -54,7 +87,40 @@
       "שמפו K18 Damage Shield Shampoo 930ml - לטיפולי לטיהור וניקוי",
       "פרו הייר שמפו ארגן מרוקאי - Pro Hair Moroccan Argan Shampoo"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-48 מתוך 50 שנדגמו"
+  },
+  {
+    "platform": "ucp",
+    "key": "vitaminzol",
+    "name": "ויטמין זול",
+    "endpoint": "https://vitaminzol1.myshopify.com/api/ucp/mcp",
+    "site": "https://vitaminzol.co.il",
+    "vertical": "pharma",
+    "products": 12000,
+    "priced_share": 1.0,
+    "what_it_sells": "חנות טבע: תוספי תזונה, טיפוח",
+    "categories": [
+      "hair_care",
+      "skin_care"
+    ],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "sale price מול list_price",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: 12000. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "אינטנסיב שמפו 400 עם שמן אובליפיחה",
+      "שמפו ארגן לשיער יבש ופגום 400 מ\"ל | סי אוף ספא Sea Of Spa",
+      "שמפו לחות מוגברת לשיער יבש ופגום | מכיל 800 מ\"ל | אוליב -OLI"
+    ],
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-50 מתוך 50 שנדגמו",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -85,7 +151,8 @@
       "סרינה קיי שמפו אנטי סקפטי נגד נשירה 500 מ״ל – Saryna Key Anti Skeptic Shampoo 500ml",
       "פווי פודינג לשפתיים וללחיים מטשטש קמטי שפתיים 5 גרם – Fwee Lip & Cheek Blurry Pudding Pot – Lip Line Blurring 5g"
     ],
-    "notes": "מק\"ט = ברקוד ב-95% מהמוצרים. 72% במלאי."
+    "notes": "מק\"ט = ברקוד ב-95% מהמוצרים. 72% במלאי.",
+    "barcode": "sku = ברקוד ב-91% מהמוצרים"
   },
   {
     "platform": "ucp",
@@ -116,7 +183,38 @@
       "שמפו לשיער צבוע או פגום 500 מ\"ל | אולייר פריז",
       "שמפו לשיער רגיל על יבש 500 מ\"ל | אולייר פריז"
     ],
-    "notes": "האתר כבר רשום ב-discovered-furniture.json כ-mashbir. למחלקות הטיפוח צריך רשומה עם vertical pharma וזרעי חיפוש של טיפוח."
+    "notes": "האתר כבר רשום ב-discovered-furniture.json כ-mashbir. למחלקות הטיפוח צריך רשומה עם vertical pharma וזרעי חיפוש של טיפוח.",
+    "barcode": "variant.sku נראה כברקוד ב-1 מתוך 50 שנדגמו"
+  },
+  {
+    "platform": "ucp",
+    "key": "mist",
+    "name": "MIST",
+    "endpoint": "https://fb7a60-53.myshopify.com/api/ucp/mcp",
+    "site": "https://mist.co.il",
+    "vertical": "pharma",
+    "products": 8000,
+    "priced_share": 1.0,
+    "what_it_sells": "בשמים, טסטרים, טיפוח שיער",
+    "categories": [
+      "perfume",
+      "hair_care"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: 8000. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "שמפו לניקוי עמוק לשיער שומני 500 מ\"ל - סרינה קיי",
+      "שמפו הגנה לשיקום והזנת השיער 930 מ\"ל - קיי 18",
+      "שמפו לניקוי עמוק של השיער מספר 4C 250 מ\"ל - אולפלקס"
+    ],
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-50 מתוך 50 שנדגמו",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -146,7 +244,8 @@
       "שמפו קלנדולה 400 מל",
       "שמפו אל דמע לתינוק TOGO"
     ],
-    "notes": "כבר רשום ב-discovered-furniture.json כ-shilav. לוודא שמחיר ה-UCP הוא מחיר המדף ולא מחיר מועדון - דף מוצר לא נפתח (429)."
+    "notes": "כבר רשום ב-discovered-furniture.json כ-shilav. לוודא שמחיר ה-UCP הוא מחיר המדף ולא מחיר מועדון - דף מוצר לא נפתח (429).",
+    "barcode": "variant.sku נראה כברקוד ב-6 מתוך 36 שנדגמו"
   },
   {
     "platform": "ucp",
@@ -176,7 +275,8 @@
       "שמפו ללא מלחים קרטין טהור ושמן ארגן לשיער עבה ויבש 750 מ\"ל -",
       "שמפו מטהר ומעניק נפח לשיער דק 'בן ווליום' מסדרת ווליומיפיקיו"
     ],
-    "notes": "מחיר UCP 109.90 = מחיר הדף 109.9."
+    "notes": "מחיר UCP 109.90 = מחיר הדף 109.9.",
+    "barcode": "variant.sku נראה כברקוד ב-50 מתוך 50 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -204,7 +304,8 @@
       "אינוויקטוס ויקטורי אליקסיר פרפיום אינטנס לגבר 100 מ\"ל – פאקו רבן",
       "קאדלג פאנדג אנגל דאסט אדפ 100 מל Khadlaj Panache Angel Dust EDP 100 ml"
     ],
-    "notes": "640 טסטרים בקטגוריה נפרדת ובכותרת."
+    "notes": "640 טסטרים בקטגוריה נפרדת ובכותרת.",
+    "barcode": "sku = ברקוד ב-100% מהמוצרים"
   },
   {
     "platform": "ucp",
@@ -234,7 +335,8 @@
       "פינוק שמפו כחול רגיל 700 מ\"ל",
       "יודיבה שמפו ללא מלחים 1 ליטר +מסיכה מקצועית לשיער 500 מ\"ל+סר"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-5 מתוך 50 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -264,7 +366,8 @@
       "טונר מחייה 300 מ”ל מסדרת אנסטרס – כריסטינה Christina",
       "מסכת טיפול ממוקד (שלב 6) 250 מ”ל מסדרת קומודקס – כריסטינה Christina"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "sku = ברקוד ב-21% מהמוצרים"
   },
   {
     "platform": "woocommerce",
@@ -288,7 +391,7 @@
     "kind": "independent",
     "price_basis": "regular",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 4324 מוצרים; 3 מחירים הושוו לדף המוצר: 189.9↔189.90, 69.9↔69.90, 69.9↔69.90; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -296,7 +399,38 @@
       "וישי דאודורנט ספריי לאישה קליניקל קונטרול ל-96 שעות | VICHY",
       "דאודורנט ספריי לגבר קליניקל קונטרול ל-96 שעות | VICHY"
     ],
-    "notes": "רוב הקטלוג תוספים ו'בית מרקחת' (265). רק הקוסמטיקה (וישי, לה רוש פוזה, חלל הפה) מותרת בלי חוות דעת. robots: Crawl-delay 2."
+    "notes": "רוב הקטלוג תוספים ו'בית מרקחת' (265). רק הקוסמטיקה (וישי, לה רוש פוזה, חלל הפה) מותרת בלי חוות דעת. robots: Crawl-delay 2. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "sku = ברקוד ב-94% מהמוצרים",
+    "delay": 2
+  },
+  {
+    "platform": "ucp",
+    "key": "perfumebar",
+    "name": "Perfume Bar",
+    "endpoint": "https://gk9d9g-i1.myshopify.com/api/ucp/mcp",
+    "site": "https://www.perfumebar.co.il",
+    "vertical": "pharma",
+    "products": 4218,
+    "priced_share": 1.0,
+    "what_it_sells": "דיקנטים ודוגמיות של בשמי נישה",
+    "categories": [
+      "perfume"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: 4218. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "PHLUR Heavy Cream Eau de Parfum",
+      "THEODOROS KALOTINIS Creme Brulee Extrait de Parfum",
+      "THEODOROS KALOTINIS Matcha Ice Cream Extrait De Parfum"
+    ],
+    "notes": "רוב המוצרים דוגמיות / דיקנטים (2-10 מ\"ל) - לא להשוות לבקבוק מלא.",
+    "barcode": "variant.sku נראה כברקוד ב-1 מתוך 50 שנדגמו",
+    "round": 2
   },
   {
     "platform": "konimbo",
@@ -322,7 +456,9 @@
     "sample_titles": [
       "בושם לשיער WELLNESS וולנס 100 מ\"ל ב-5 ניחוחות --> --> עגלת"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
   },
   {
     "platform": "konimbo",
@@ -348,7 +484,73 @@
     "sample_titles": [
       "מגבת רחצה עם קשירה לצוואר אפור בהיר מיננה MINENE - Minene -"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "xmed",
+    "name": "Xmed ציוד רפואי",
+    "base_url": "https://xmed.co.il",
+    "site": "https://xmed.co.il",
+    "vertical": "pharma",
+    "products": 3683,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "ציוד רפואי לבית ולמרפאה: אבחון, היגיינה, עיסוי",
+    "categories": [
+      "hygiene"
+    ],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "4-7 ימי עסקים",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 3683 מוצרים; 3 מחירים הושוו לדף המוצר: 473↔473.00, 460↔460.00, 1300↔1300.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "מבחנות NaCl 0.85% מוכנות לשימוש Axon Lab – 2 מ\"ל, 100 יחידות",
+      "מבחנות NaCl מוכנות לשימוש Axon Lab – תמיסה 0.45%, 3 מ\"ל, 100 יחידות",
+      "אלקטרודות אק״ג Red Dot 2330 בחיבור Tab שטוח | 3M / Solventum (1,000 יח׳)"
+    ],
+    "notes": "חלק גדול מהקטלוג ציוד מקצועי למרפאות ומעבדות. robots: Crawl-delay 10.",
+    "barcode": "sku = ברקוד ב-0% מהמוצרים",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "medimarket",
+    "name": "Medi Market",
+    "base_url": "https://www.medi-market.co.il",
+    "site": "https://www.medi-market.co.il",
+    "vertical": "pharma",
+    "products": 3472,
+    "priced_share": 0.65,
+    "in_stock_share": 1.0,
+    "what_it_sells": "תרופות, הכנות בית מרקחת, ציוד רפואי ומתכלה (גם וטרינרי)",
+    "categories": [],
+    "regulated_categories": [
+      "otc",
+      "medical_devices"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "hold_rx",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 3472 מוצרים; 3 מחירים הושוו לדף המוצר: 24↔?, 12↔?, 280↔?; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "Skin Thera Medic F14,50 ml",
+      "שומני.Minoxidil 5% & Finasteride 1% 50ml Sol",
+      "מגירה לעגלת תרופות 8 ס\"מ"
+    ],
+    "notes": "בקטלוג תרופות מרשם והכנות רוקחיות (למשל מינוקסידיל + פינסטריד); רק 65% עם מחיר. לא לחבר בלי סינון ידני.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -377,7 +579,8 @@
       "אמפולת קו קו KOO KOO עוצמתית לשיקום שיער | מון פלטין",
       "3 אמפולות קו קו KOO KOO עוצמתיות לשיקום שיער | מון פלטין"
     ],
-    "notes": "45% מהמוצרים במבצע (מחיר מבצע גלוי לכולם). כולל מכשירי חשמל לשיער."
+    "notes": "45% מהמוצרים במבצע (מחיר מבצע גלוי לכולם). כולל מכשירי חשמל לשיער.",
+    "barcode": "sku = ברקוד ב-21% מהמוצרים"
   },
   {
     "platform": "konimbo",
@@ -399,13 +602,15 @@
     "kind": "independent",
     "price_basis": "regular",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "שרת Konimbo; 3103 מוצרים ב-sitemap; דף מוצר https://www.almondo.co.il/items/3572933-%D7%9E%D7%A9%D7%A7%D7%94-%D7%90%D7%95%D7%A8%D7%96-: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 29.9, בלי ביטויי 'אין מכירה/רק בסניפים'. robots: Crawl-delay 10.",
     "sample_titles": [
       "משקה אורז שקדים אורגני 1 ליטר - The Bridge פתח תפריט ניווט"
     ],
-    "notes": "רוב הקטלוג מזון ותוספים."
+    "notes": "רוב הקטלוג מזון ותוספים. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
   },
   {
     "platform": "woocommerce",
@@ -425,7 +630,7 @@
     "kind": "independent",
     "price_basis": "sale price (89% במבצע קבוע)",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 3068 מוצרים; 3 מחירים הושוו לדף המוצר: 381↔381, 181↔181, 62↔62; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -433,7 +638,41 @@
       "שלישיית אבץ ליפוזומלי | Supherb Liposomal Zinc x3 | סופהרב | 3 × 60 כמוסות",
       "אבץ ליפוזומלי | Supherb Liposomal Zinc | סופהרב | 60 כמוסות"
     ],
-    "notes": "כמעט כולו תוספים."
+    "notes": "כמעט כולו תוספים. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "לא נמדד"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "vitaminsninja",
+    "name": "ויטמין נינג'ה",
+    "base_url": "https://vitamins-ninja.com",
+    "site": "https://vitamins-ninja.com",
+    "vertical": "pharma",
+    "products": 2915,
+    "priced_share": 0.99,
+    "in_stock_share": 1.0,
+    "what_it_sells": "תוספי ספורט, K-Beauty, איפור וטיפוח",
+    "categories": [
+      "skin_care",
+      "makeup"
+    ],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "חינם מעל 279 ₪",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 2915 מוצרים; 3 מחירים הושוו לדף המוצר: 269↔269, 179↔179, 129↔129; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "CHANEL Les Beiges Healthy Glow Highlighting Fluid Sunkissed 30ml",
+      "Medicube Zero Pore Duo: Zero Pore Pad 2.0 + Zero Pore Blackhead Mud Mask",
+      "Beauty of Joseon Sun & Eye Duo: Relief Sun Aqua-Fresh SPF50+ + Revive Eye Serum"
+    ],
+    "notes": "אין ברקוד ב-sku.",
+    "barcode": "sku = ברקוד ב-0% מהמוצרים",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -464,7 +703,68 @@
       "PIN 25 – מחטים סטריליות חד פעמיות למכשיר SKINTRIX TIP",
       "PIN 9 – מחטים סטריליות חד פעמיות למכשיר SKINTRIX TIP"
     ],
-    "notes": "חלק מהקטלוג ציוד מקצועי (מחטים למכשירי מיקרונידלינג) - לסנן לפי pharma_rules."
+    "notes": "חלק מהקטלוג ציוד מקצועי (מחטים למכשירי מיקרונידלינג) - לסנן לפי pharma_rules.",
+    "barcode": "sku = ברקוד ב-8% מהמוצרים"
+  },
+  {
+    "platform": "konimbo",
+    "key": "baitbari",
+    "name": "בית בריא",
+    "base_url": "https://www.baitbari.co.il",
+    "site": "https://www.baitbari.co.il",
+    "vertical": "pharma",
+    "products": 2755,
+    "priced_share": null,
+    "what_it_sells": "חנות טבע: תוספי תזונה, מזון טבעי, קוסמטיקה טבעית",
+    "categories": [
+      "skin_care"
+    ],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 2755 מוצרים ב-sitemap; דף מוצר https://www.baitbari.co.il/items/3354703-solgar-collagen-hyaluronic-ac: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 19.9, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "קולגן וחומצה היאלורונית סולגאר 30 טבליות | Solgar - בית ברי"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ybrands",
+    "name": "YBrands",
+    "base_url": "https://ybrands.co.il",
+    "site": "https://ybrands.co.il",
+    "vertical": "pharma",
+    "products": 2613,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "בשמים (מעצבים, דובאי, אאוטלט)",
+    "categories": [
+      "perfume"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 2613 מוצרים; 3 מחירים הושוו לדף המוצר: 106.9↔106.90, 265.9↔265.90, 123.9↔123.90; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "RAYHAAN Pharaoh – בושם יוניסקס – 100 מ\"ל EDP (מקורי)",
+      "אל חרמיין Amber Oud Aqua Dubai M De – AL HARAMAIN Amber Oud Aqua Dubai M De – בושם לגבר – 200 מ\"ל Parfum (מקורי)",
+      "רסאסי Hawas Gold Digger – RASASI Hawas Gold Digger – בושם לגבר – 100 מ\"ל EDP (מקורי)"
+    ],
+    "notes": "",
+    "barcode": "sku = ברקוד ב-100% מהמוצרים",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -494,7 +794,9 @@
       "תאודורוס קלוטיניס טבק מניאק אקסטרייט דה פרפיום בושם יוניסקס 50 מ״ל – Theodoros Kalotinis Tobacco Maniac Extrait de Parfum 50ml",
       "קריד אוד זאריאן בושם בושם יוניסקס או דה פרפיום 100 מ״ל – Creed Oud Zarian Eau de Parfum 100ml"
     ],
-    "notes": "המחיר ב-Store API גבוה מהמחיר שהקונה רואה בדף (הנחה אוטומטית שאינה ב-API). לא לחבר עד שקוראים את מחיר הדף. מק\"ט = ברקוד ב-72%."
+    "notes": "המחיר ב-Store API גבוה מהמחיר שהקונה רואה בדף (הנחה אוטומטית שאינה ב-API). לא לחבר עד שקוראים את מחיר הדף. מק\"ט = ברקוד ב-72%.",
+    "barcode": "sku = ברקוד ב-76% מהמוצרים",
+    "hand_check": "נבדק ידנית 10.12: ב-6 מוצרי טיפוח מחיר ה-API = הדף (119, 139); בבשמים שנבדקו קודם הדף מציג מחיר נמוך ב-12% (299 -> 263.12, 699 -> 615.12) והמחיר המובנה בדף (schema.org) הוא המחיר המוזל. הסורק צריך לקרוא את המחיר המובנה מדף המוצר (בקשה לכל מוצר), או שהחנות נשארת מוחזקת."
   },
   {
     "platform": "woocommerce",
@@ -523,7 +825,104 @@
       "טופ ללא נטרול בובה TOP05 | בובה Buba",
       "טופ ללא נטרול בובה TOP04 | בובה Buba"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "sku = ברקוד ב-0% מהמוצרים"
+  },
+  {
+    "platform": "konimbo",
+    "key": "yourpharm",
+    "name": "יורפארם",
+    "base_url": "https://yourpharm.co.il",
+    "site": "https://yourpharm.co.il",
+    "vertical": "pharma",
+    "products": 2323,
+    "priced_share": null,
+    "what_it_sells": "פארם: קוסמטיקה, איפור, תינוקות (כולל תמ\"ל), טיפוח",
+    "categories": [
+      "makeup",
+      "skin_care",
+      "baby_care",
+      "hygiene"
+    ],
+    "regulated_categories": [
+      "infant_formula",
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 2323 מוצרים ב-sitemap; דף מוצר https://www.yourpharm.co.il/items/9527880-%D7%9C%D7%A0%D7%A7%D7%95%D7%: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 129.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "יורפארם חנות אונליין לנקום עפרון דו צדדי לעיצוב הגבות 03 חו"
+    ],
+    "notes": "",
+    "barcode": "ביורפארם המק\"ט בדף המוצר הוא ברקוד (3614272313552)",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "konimbo",
+    "key": "perfumeil",
+    "name": "PerfumeIL",
+    "base_url": "https://www.perfumeil.co.il",
+    "site": "https://www.perfumeil.co.il",
+    "vertical": "pharma",
+    "products": 2213,
+    "priced_share": null,
+    "what_it_sells": "בשמים וטסטרים",
+    "categories": [
+      "perfume"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 2213 מוצרים ב-sitemap; דף מוצר https://www.perfumeil.co.il/items/3536050-CREED-AVENTUS-100-ML-E-D-P-T: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 908.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "CREED AVENTUS 100 ML E.D.P TESTER פתח תפריט ניווט קטגוריות"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "beautypoint",
+    "name": "ביוטי פוינט",
+    "base_url": "https://www.beautyp.co.il",
+    "site": "https://www.beautyp.co.il",
+    "vertical": "pharma",
+    "products": 2198,
+    "priced_share": 1.0,
+    "in_stock_share": 0.96,
+    "what_it_sells": "טיפוח, שיער, איפור - הרבה מותגים ישראליים",
+    "categories": [
+      "hair_care",
+      "skin_care",
+      "makeup",
+      "body_care"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "חינם מעל 199 ₪",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 2198 מוצרים; 3 מחירים הושוו לדף המוצר: 82↔82.00, 59↔59.00, 164↔164.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "קרם פנינים לעיצוב 250 מ\"ל | אוקטן פרל Octan Pearl",
+      "ווקס סיבים 120 מ\"ל | אוקטן פרל Octan Pearl",
+      "אבקת הבהרה וויטפלקס | אוקטן פרל Octan Pearl"
+    ],
+    "notes": "robots: Crawl-delay 10.",
+    "barcode": "sku = ברקוד ב-42% מהמוצרים",
+    "round": 2,
+    "delay": 10
   },
   {
     "platform": "konimbo",
@@ -551,7 +950,9 @@
     "sample_titles": [
       "BRONZER-ME ברונזר מי פטנט לשיזוף עצמי שרונ'ס (שמן בושם מתנה"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
   },
   {
     "platform": "woocommerce",
@@ -573,7 +974,7 @@
     "kind": "independent",
     "price_basis": "regular",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 1773 מוצרים; 3 מחירים הושוו לדף המוצר: 411↔411.00, 258↔258.00, 277↔277.00; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -581,7 +982,68 @@
       "ערכת הבית החם – ויטמין C ליפוזומלי וויטמינים – אקוסאפ ונאוה",
       "ערכת ימי הגשם – ויטמין C, D3 ומספר 9 – אקוסאפ ושלוס"
     ],
-    "notes": "305 מוצרי קוסמטיקה טבעית מתוך 1,773."
+    "notes": "305 מוצרי קוסמטיקה טבעית מתוך 1,773. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "sku = ברקוד ב-81% מהמוצרים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "erroca_lenses",
+    "name": "אירוקה (עדשות מגע)",
+    "base_url": "https://www.erroca.co.il",
+    "site": "https://www.erroca.co.il",
+    "vertical": "pharma",
+    "products": 1322,
+    "priced_share": 1.0,
+    "in_stock_share": 0.86,
+    "what_it_sells": "משקפי שמש, משקפי ראייה ועדשות מגע",
+    "categories": [],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "chain",
+    "price_basis": "sale price (92% במבצע מול מחיר מחוק)",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 1322 מוצרים; 3 מחירים הושוו לדף המוצר: 1199↔1199.00, 1139↔1139.00, 779↔779.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "משקפי שמש Prada PRS D10S 29J80W 24",
+      "משקפי שמש Miu Miu MUS C51S ZVN70O 54",
+      "משקפי שמש RAY-BAN RBS 3686 186/3R 57"
+    ],
+    "notes": "בעיקר משקפי שמש (אופנה). לעולם הפארם רלוונטיות עדשות המגע בלבד. האתר כבר רשום במקום אחר כ-erroca.",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bodymania",
+    "name": "Bodymania",
+    "base_url": "https://bodymania.co.il",
+    "site": "https://bodymania.co.il",
+    "vertical": "pharma",
+    "products": 1294,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "ביגוד ספורט ותוספי תזונה לספורטאים",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 1294 מוצרים; 3 מחירים הושוו לדף המוצר: 192↔192.00, 76↔76.00, 106↔106.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "חולצה שרוול ארוך שחור/אפור Gorilla Wear Hayden Compression",
+      "מכנס ורוד Gorilla Wear Jersy",
+      "מכנס אפור Gorilla Wear BRIDGEPORT"
+    ],
+    "notes": "רוב הקטלוג ביגוד (מחוץ לעולם הפארם) - לקחת רק את קטגוריות התוספים.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -610,7 +1072,8 @@
       "שמפו עץ התה לניקוי עמוק בניחוח פריחת דובדבן",
       "שמפו לטיפול בקשקשים ועור קרקפת יבש"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-34 מתוך 34 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -641,7 +1104,8 @@
       "זוג תיקי רחצה ואיפור בגדלים שונים C",
       "זוג תיקי רחצה ואיפור בגדלים שונים B"
     ],
-    "notes": "כולל 'דרמה רולר' (מחטים) - לסנן."
+    "notes": "כולל 'דרמה רולר' (מחטים) - לסנן.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "ucp",
@@ -671,7 +1135,8 @@
       "AirWash Dry Shampoo 118ml",
       "Damage Shield pH Protective Shampoo 250ml"
     ],
-    "notes": "מחיר UCP 119 = מחיר הדף 119."
+    "notes": "מחיר UCP 119 = מחיר הדף 119.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 50 שנדגמו"
   },
   {
     "platform": "ucp",
@@ -698,7 +1163,8 @@
       "INSATIABLE LIQUID BLUSH ORGSM CRUSH",
       "TALC FREE BLUSH Orgasm"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 50 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -728,7 +1194,9 @@
       "קרם דאודורנט מינרלי לנשים חלאבילין",
       "קרם דאודורנט מינרלי לגברים חלאבילין"
     ],
-    "notes": "hlavin.co.il ו-chic.co.il מפנים לכאן."
+    "notes": "hlavin.co.il ו-chic.co.il מפנים לכאן.",
+    "barcode": "לא נמדד",
+    "hand_check": "נבדק ידנית 10.12: 3 מוצרים, מחיר ה-API (29.90, 24.90, 29.90) = המחיר בדף. אפשר לחבר כמו שהוא."
   },
   {
     "platform": "ucp",
@@ -755,7 +1223,8 @@
       "BC קולור פריז שמפו לשיער צבוע שווארצקופף",
       "ביוטופ 911 שמפו קינואה לשיער"
     ],
-    "notes": "חנות באשקלון."
+    "notes": "חנות באשקלון.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 50 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -788,7 +1257,134 @@
       "שמפו קראטין לצביעת שיער 420 מ\"ל – צבע חום",
       "שמפו קראטין לצביעת שיער 420 מ\"ל – צבע שחור"
     ],
-    "notes": "68% במבצע. יש מוצרים עם טענת טיפול ('לטיפול בפטרת') - מסוננים."
+    "notes": "68% במבצע. יש מוצרים עם טענת טיפול ('לטיפול בפטרת') - מסוננים.",
+    "barcode": "sku = ברקוד ב-3% מהמוצרים"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "championshop",
+    "name": "צ'מפיון ספורט",
+    "base_url": "https://championshop.co.il",
+    "site": "https://championshop.co.il",
+    "vertical": "pharma",
+    "products": 656,
+    "priced_share": 1.0,
+    "in_stock_share": 0.41,
+    "what_it_sells": "תוספי ספורט, אבקות חלבון, ציוד כושר",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "chain",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 656 מוצרים; 3 מחירים הושוו לדף המוצר: 239.9↔239.90, 79.9↔5990, 339.9↔339.90; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "אבקת חלבון תנובה גו וואי 2 ק״ג | TNUVA GO WHEY",
+      "חטיפי חלבון תנובה גו | Tnuva GO Protein Bar 60g",
+      "אבקת חלבון איזולט | Espartanos ISOX Protein 1.8kg"
+    ],
+    "notes": "רק 41% במלאי. robots: Crawl-delay 10.",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "danel4u",
+    "name": "דנאל אונליין",
+    "base_url": "https://danel4u.co.il",
+    "site": "https://danel4u.co.il",
+    "vertical": "pharma",
+    "products": 610,
+    "priced_share": 1.0,
+    "in_stock_share": 0.95,
+    "what_it_sells": "מוצרים לגיל השלישי: ספיגה, אורתופדיה, ציוד שיקום, מזון רפואי",
+    "categories": [
+      "hygiene"
+    ],
+    "regulated_categories": [
+      "medical_devices",
+      "supplements"
+    ],
+    "kind": "chain",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 610 מוצרים; 3 מחירים הושוו לדף המוצר: 90↔90.00, 130↔130.00, 80↔80.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "מחזיק מקל הליכה לרולטור TOPRO טרויה",
+      "מגש לרולטור TOPRO טרויה | מותקן על המושב",
+      "מחזיק בקבוק מים לרולטור TOPRO טרויה"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "probody",
+    "name": "ProBody",
+    "base_url": "https://pro-body.co.il",
+    "site": "https://pro-body.co.il",
+    "vertical": "pharma",
+    "products": 602,
+    "priced_share": 0.98,
+    "in_stock_share": 0.66,
+    "what_it_sells": "תוספי תזונה לספורטאים",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "sale price (99% מהמוצרים במחיר מבצע קבוע מול מחיר מחוק)",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 602 מוצרים; 3 מחירים הושוו לדף המוצר: 149↔149.00, 95↔95.00, 130↔130.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "תוסף DHEA 25 מ\"ג לייף אקסטנשן (100 כמוסות) | Life Extension DHEA 25mg – לאיזון הורמונלי",
+      "ל-תיאנין קליפורניה גולד 100 מ\"ג | California Gold Nutrition AlphaWave L-Theanine (30 כמוסות)",
+      "מארז 12 חטיפי חלבון TODAY קריספי בננה שוקולד צ'יפס (ללא גלוטן)"
+    ],
+    "notes": "66% במלאי. robots: Crawl-delay 10.",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "konimbo",
+    "key": "levinteva",
+    "name": "מיכל לוין - מוצרים מן הטבע",
+    "base_url": "https://www.levinteva.co.il",
+    "site": "https://www.levinteva.co.il",
+    "vertical": "pharma",
+    "products": 599,
+    "priced_share": null,
+    "what_it_sells": "קוסמטיקה טבעית",
+    "categories": [
+      "skin_care",
+      "body_care"
+    ],
+    "regulated_categories": [
+      "treatment"
+    ],
+    "kind": "brand",
+    "price_basis": "לא ברור - המחיר המובנה בדף שנבדק 0",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "שרת Konimbo; 599 מוצרים ב-sitemap; דף מוצר https://www.levinteva.co.il/items/732702-%D7%9E%D7%A9%D7%97%D7%94-%D7%: כפתורי הוסף לסל/הוספה לסל/הוסף לעגלה, מחיר מובנה 0.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "משחת קלנדולה טבעית - הזמינו אונליין קלנדולה משחה - מיכל לוי"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
   },
   {
     "platform": "ucp",
@@ -819,7 +1415,37 @@
       "שמפו לחיזוק השיער",
       "שמפו נגד קשקשים"
     ],
-    "notes": "דף הבית ודף המוצר ענו 429 בבדיקה החוזרת. לוודא שאין מחיר מועדון ב-UCP."
+    "notes": "דף הבית ודף המוצר ענו 429 בבדיקה החוזרת. לוודא שאין מחיר מועדון ב-UCP.",
+    "barcode": "variant.sku נראה כברקוד ב-6 מתוך 50 שנדגמו"
+  },
+  {
+    "platform": "konimbo",
+    "key": "divamakeup",
+    "name": "DIVA makeup",
+    "base_url": "https://www.divamakeup.co.il",
+    "site": "https://www.divamakeup.co.il",
+    "vertical": "pharma",
+    "products": 543,
+    "priced_share": null,
+    "what_it_sells": "איפור ומותגי ביוטי",
+    "categories": [
+      "makeup",
+      "skin_care"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 543 מוצרים ב-sitemap; דף מוצר https://www.divamakeup.co.il/items/2964011-Malu-Wilz-Camouflage-cream-: כפתורי הוסף לסל/הוספה לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 139.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "קרם קמופלאז' מלו ווילז Malu Wilz Camouflage Cream פתח תפריט"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
   },
   {
     "platform": "woocommerce",
@@ -852,7 +1478,10 @@
       "מגבת רחצה עם קפוצ’ון בעיצוב פנדה",
       "שמיכת צילום בעיצוב חדר משחקים"
     ],
-    "notes": "89% עם מחיר. robots: Crawl-delay 10."
+    "notes": "89% עם מחיר. robots: Crawl-delay 10.",
+    "barcode": "לא נמדד",
+    "delay": 10,
+    "hand_check": "נבדק 10.12: 3 מחירים מה-API = המחיר המובנה בדף (69.90). robots.txt מבקש Crawl-delay 10 - הסורק חייב לחכות 10 שניות בין בקשות (שדה delay)."
   },
   {
     "platform": "woocommerce",
@@ -881,7 +1510,8 @@
       "פסנתר וכדורים קופצים",
       "משטח החתלה מתכוונן"
     ],
-    "notes": "בעיקר ציוד, לא טיפוח."
+    "notes": "בעיקר ציוד, לא טיפוח.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "konimbo",
@@ -907,7 +1537,65 @@
     "sample_titles": [
       "מזרון צבע כחול/כחול נקודות לעגלת האטום סטייל סט Atom Style"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
+  },
+  {
+    "platform": "konimbo",
+    "key": "perfumex",
+    "name": "Perfumex",
+    "base_url": "https://www.perfumex.co.il",
+    "site": "https://www.perfumex.co.il",
+    "vertical": "pharma",
+    "products": 485,
+    "priced_share": null,
+    "what_it_sells": "בשמים וטסטרים",
+    "categories": [
+      "perfume"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 485 מוצרים ב-sitemap; דף מוצר https://www.perfumex.co.il/items/4084883-%D7%91%D7%95%D7%A9%D7%9D-%D7%: כפתורי הוסף לסל/הוספה לסל/קנה עכשיו, מחיר מובנה 0.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "Perfumex - Christian Dior Dolce Vita E.D.T 100ml - בושם לאי"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
+  },
+  {
+    "platform": "konimbo",
+    "key": "myperfume",
+    "name": "MyPerfume",
+    "base_url": "https://www.myperfume.co.il",
+    "site": "https://www.myperfume.co.il",
+    "vertical": "pharma",
+    "products": 448,
+    "priced_share": null,
+    "what_it_sells": "בשמים",
+    "categories": [
+      "perfume"
+    ],
+    "regulated_categories": [],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 448 מוצרים ב-sitemap; דף מוצר https://www.myperfume.co.il/items/2680175--%D7%91%D7%95%D7%A9%D7%9D-%D: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 25.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "בושם לגבר וואן מיליון א.ד.ט One Million e.d.t --> פתח תפריט"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
   },
   {
     "platform": "woocommerce",
@@ -936,7 +1624,8 @@
       "שמיכת טטרה 4 שכבות במתנה",
       "סינר ארגונומי – דגם קיווי"
     ],
-    "notes": "שני פריטי 'מתנה' ב-29 ₪ - לבדוק."
+    "notes": "שני פריטי 'מתנה' ב-29 ₪ - לבדוק.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "woocommerce",
@@ -970,7 +1659,9 @@
       "The Vita-A Retinal Shot Tightening Booster – בוסטר רטינל למיצוק העור",
       "Retinol Flat Iron Eye Roller – רולר עיניים עם רטינול להחלקת קמטוטים"
     ],
-    "notes": "רק כ-400 מוצרים באתר (הרשת מוכרת בעיקר בסניפים); 82% עם מחיר. מק\"ט = ברקוד. קטגוריית 'פארא רפואי וטבע' (66) נשארת בחוץ."
+    "notes": "רק כ-400 מוצרים באתר (הרשת מוכרת בעיקר בסניפים); 82% עם מחיר. מק\"ט = ברקוד. קטגוריית 'פארא רפואי וטבע' (66) נשארת בחוץ.",
+    "barcode": "sku = ברקוד ב-98% מהמוצרים",
+    "hand_check": "נבדק ידנית 10.12: 3 מוצרים, מחיר ה-API 14.90 = '₪ 14.90' בדף, יש כפתור הוספה לסל, אין מחיר מועדון. אפשר לחבר כמו שהוא."
   },
   {
     "platform": "woocommerce",
@@ -993,7 +1684,7 @@
     "kind": "independent",
     "price_basis": "regular",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 392 מוצרים; 3 מחירים הושוו לדף המוצר: 800↔?, 285↔?, 149↔?; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -1001,7 +1692,38 @@
       "מארז מבצע! ספר דיאטת KETO ישראלי + ספר קסם השוקולד לפי דיאטת קטו KETO",
       "ספר KETO קסם השוקולד"
     ],
-    "notes": "240 מתוך 392 בקטגוריית הגיל השלישי / כאבים - אביזרים רפואיים."
+    "notes": "240 מתוך 392 בקטגוריית הגיל השלישי / כאבים - אביזרים רפואיים. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "לא נמדד",
+    "hand_check": "נבדק ידנית 10.12: 3 מוצרים, מחיר ה-API (680, 450, 175) = המחיר הנוכחי בדף (מחיר מבצע מול מחיר מחוק 850, 580). אפשר לחבר כמו שהוא."
+  },
+  {
+    "platform": "konimbo",
+    "key": "shilatbio",
+    "name": "שילת קוסמטיקה",
+    "base_url": "https://www.shilatbio.com",
+    "site": "https://www.shilatbio.com",
+    "vertical": "pharma",
+    "products": 373,
+    "priced_share": null,
+    "what_it_sells": "מוצרי שיער וקוסמטיקה אורגנית",
+    "categories": [
+      "hair_care",
+      "skin_care"
+    ],
+    "regulated_categories": [],
+    "kind": "brand",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "שרת Konimbo; 373 מוצרים ב-sitemap; דף מוצר https://www.shilatbio.com/items/4043281-%D7%9E%D7%A1%D7%99%D7%9B%D7%AA: כפתורי הוסף לסל/הוסף לעגלה/קנה עכשיו, מחיר מובנה 199.0, בלי ביטויי 'אין מכירה/רק בסניפים'.",
+    "sample_titles": [
+      "מסיכת JOLIE שמן קוקוס וחומצה הילורונית פתח תפריט ניווט קטגו"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2,
+    "delay": 10
   },
   {
     "platform": "woocommerce",
@@ -1029,7 +1751,8 @@
       "Giorgio Armani – Prive Rouge Malachite EDP Unisex 100ML",
       "Giorgio Armani – Prive Pivoine Suzhou EDT Unisex 100ML"
     ],
-    "notes": "334 בשמים. 3 מחירים הושוו לדף. דף הבית החזיר פעם אחת דף 'בדיקת דפדפן' - לבדוק משרת תל אביב."
+    "notes": "334 בשמים. 3 מחירים הושוו לדף. דף הבית החזיר פעם אחת דף 'בדיקת דפדפן' - לבדוק משרת תל אביב.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "konimbo",
@@ -1054,7 +1777,39 @@
     "sample_titles": [
       "בימבה מרצדס לבנה קופה עם מוט דחיפה להורה 3 ב 1 עם קולות בעב"
     ],
-    "notes": "בדף המוצר שנבדק המחיר המובנה 0; בעיקר צעצועים וציוד - לא עולם הפארם."
+    "notes": "בדף המוצר שנבדק המחיר המובנה 0; בעיקר צעצועים וציוד - לא עולם הפארם.",
+    "barcode": "לא נמדד (ב-Konimbo המק\"ט בדף המוצר / data-item-code)",
+    "delay": 10
+  },
+  {
+    "platform": "woocommerce",
+    "key": "protisupp",
+    "name": "Proti-Supp",
+    "base_url": "https://proti-supp.co.il",
+    "site": "https://proti-supp.co.il",
+    "vertical": "pharma",
+    "products": 300,
+    "priced_share": 0.98,
+    "in_stock_share": 0.87,
+    "what_it_sells": "תוספי תזונה לספורטאים",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular; sale price when marked",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 300 מוצרים; 3 מחירים הושוו לדף המוצר: 339.9↔339.90, 219.9↔219.90, 159.9↔159.90; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "אבקת חלבון יו .אס.אין 2 ק”ג| USN Hardcore Whey GH 2kg",
+      "ביוטק איזו וואי זירו אבקת איזולאט מובחרת 908 גרם / BioTech Iso Whey Zero",
+      "חומצות אמינו מבקר של חברת רדרקס \\ RedRex Big Ramy Labs Beef Aminos 300 Tablets"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -1076,9 +1831,9 @@
       "medical_devices"
     ],
     "kind": "brand",
-    "price_basis": "regular",
+    "price_basis": "ה-API מחזיר מחיר מחירון; בחלק מהמוצרים הדף מציג מחיר מוזל (299.90 -> 209.93)",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "price_check",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 284 מוצרים; 3 מחירים הושוו לדף המוצר: 259.9↔259.90, 5↔5.00, 130↔130.00; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -1086,7 +1841,10 @@
       "נרתיק ורוד",
       "אינוזיטול Plus"
     ],
-    "notes": "robots: Crawl-delay 10."
+    "notes": "robots: Crawl-delay 10. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "לא נמדד",
+    "delay": 10,
+    "hand_check": "נבדק ידנית 10.12: ב-7 מתוך 9 מוצרים מחיר ה-API = הדף; בשניים הדף מציג מחיר מוזל שאינו ב-API (299.90 -> 209.93, 79.90 -> 55.93). ה-API אף פעם לא נמוך מהדף. הסורק צריך לקרוא את מחיר הדף למוצרים האלה, או שהחנות נשארת מוחזקת. robots.txt: Crawl-delay 10 (שדה delay)."
   },
   {
     "platform": "ucp",
@@ -1114,7 +1872,8 @@
       "סבון גוף וידיים – ניחוח מבושם קלאסי",
       "מארז ארבעה סבונים טבעיים וסבוניה"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 50 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -1142,7 +1901,41 @@
       "Giorgio Armani – Stronger With You Parfum For Men 100ML",
       "Giorgio Armani – Acqua Di Gio Elixir EDP For Men 50ML"
     ],
-    "notes": "רק 23% במלאי; יש 'test product' ב-1 ₪ - לסנן מחיר < 5."
+    "notes": "רק 23% במלאי; יש 'test product' ב-1 ₪ - לסנן מחיר < 5.",
+    "barcode": "לא נמדד"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "lavendercosmetics",
+    "name": "לבנדר קוסמטיקה טבעית",
+    "base_url": "https://www.lavender.co.il",
+    "site": "https://www.lavender.co.il",
+    "vertical": "pharma",
+    "products": 227,
+    "priced_share": 0.99,
+    "in_stock_share": 0.89,
+    "what_it_sells": "קוסמטיקה טבעית, שמנים אתריים",
+    "categories": [
+      "skin_care",
+      "body_care"
+    ],
+    "regulated_categories": [
+      "treatment"
+    ],
+    "kind": "brand",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 227 מוצרים; 3 מחירים הושוו לדף המוצר: 643↔643.00, 312↔312.00, 237↔237.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "מארז לטיפול טבעי בפיגמנטציה",
+      "מתנת גיוס לחיילת",
+      "מתנה טבעית למתגייס"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -1163,7 +1956,7 @@
     "kind": "independent",
     "price_basis": "regular",
     "delivery": "חינם מעל 299 ₪",
-    "status": "hold_regulated",
+    "status": "not_checked",
     "purchase_check": "not_checked",
     "evidence": "UCP (/.well-known/ucp) עונה; search_catalog החזיר מוצרים עם מחיר; sitemap מוצרים: 213. דף מוצר ענה 429 (הגבלת קצב של Shopify) בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
     "sample_titles": [
@@ -1171,7 +1964,38 @@
       "שמפו עץ התה - אבלון אורגניקס",
       "ויטמין D3 בכמוסות רכות 1000 יחב\"ל"
     ],
-    "notes": "כמעט כולו תוספים."
+    "notes": "כמעט כולו תוספים. החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 11 שנדגמו"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "bealion",
+    "name": "Be A Lion",
+    "base_url": "https://bealion.co.il",
+    "site": "https://bealion.co.il",
+    "vertical": "pharma",
+    "products": 212,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "תוספי ספורט וציוד אימון",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "independent",
+    "price_basis": "regular; sale price when marked",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 212 מוצרים; 3 מחירים הושוו לדף המוצר: 199↔199, 89↔89, 89↔89; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "אבקת חלבון אול אין (תשלובת חלבונים) – Allin Hybrid",
+      "בקבוק גורילה 2 ליטר לאימון",
+      "בקבוק לאימון גורילה"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -1200,7 +2024,8 @@
       "Shine Kiss Me More Lip Tattoo 013 Flormar Pink",
       "Shine Kiss Me More Lip Tattoo 012 Party Night"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "woocommerce",
@@ -1229,7 +2054,8 @@
       "אפטרשייב Wood & Spice reuzel מל 200",
       "מהדורה מוגבלת Orange Extreme Hold Matte Pomade – 3.38oz/95g"
     ],
-    "notes": "גם חנויות בת\"א ובראשל\"צ."
+    "notes": "גם חנויות בת\"א ובראשל\"צ.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "ucp",
@@ -1258,7 +2084,8 @@
       "שמפו מינרלי - 40 מ\"ל",
       "ג'ל רחצה מינרלי - 40 מ\"ל"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-26 מתוך 26 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -1290,7 +2117,8 @@
       "מגבות פנים חד פעמיות",
       "מארז טיפוח מלא לעור בוגר"
     ],
-    "notes": "86% עם מחיר."
+    "notes": "86% עם מחיר.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "woocommerce",
@@ -1320,7 +2148,8 @@
       "סבון מלח מינרלי",
       "קרם ידיים קולגן"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "woocommerce",
@@ -1351,7 +2180,38 @@
       "אינטנסיב שמפו לשיער עם תמצית קמומיל ומינרלים מים המלח 400 מ״ל | לניקוי עדין, רכות וברק | לכל סוגי השיער",
       "פילינג גוף לבנדר וניל 400 גרם | מלח ים המלח ושמנים טבעיים | הסרת תאים מתים וריכוך העור | ניחוח לבנדר וניל מפנק | לעור חלק, רך וזוהר"
     ],
-    "notes": ""
+    "notes": "",
+    "barcode": "לא נמדד"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "tapuach",
+    "name": "תפוח קוסמטיקה טבעית",
+    "base_url": "https://tapuach.co.il",
+    "site": "https://tapuach.co.il",
+    "vertical": "pharma",
+    "products": 142,
+    "priced_share": 0.99,
+    "in_stock_share": 0.91,
+    "what_it_sells": "קוסמטיקה טבעית מקצועית",
+    "categories": [
+      "skin_care"
+    ],
+    "regulated_categories": [],
+    "kind": "brand",
+    "price_basis": "sale price (96% במבצע קבוע)",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 142 מוצרים; 3 מחירים הושוו לדף המוצר: 400↔400, 450↔450, 433↔433; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "ג'ל פילינג מקצועי עמוק מבית תפוח: הסוד לעור פנים חלק, זוהר ונקי במיוחד",
+      "טיפול פנים ועיסוי לימפטי – תפוח טכנולוגיות פתח תקווה",
+      "פתרון טבעי לבחילות בהריון | הקלה על צרבות ובחילות | גרבידול"
+    ],
+    "notes": "יש גם 'מוצרים' שהם טיפולים בקליניקה - לסנן.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -1384,7 +2244,8 @@
       "שמן הריון טיפולי לעיסוי סימני מתיחה",
       "אורה שמן אמבט טיפולי"
     ],
-    "notes": "40 מתוך 134 הם תוספי תזונה - מסוננים; 'הסדרה הטיפולית' - שאלה לעו\"ד."
+    "notes": "40 מתוך 134 הם תוספי תזונה - מסוננים; 'הסדרה הטיפולית' - שאלה לעו\"ד.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "ucp",
@@ -1411,7 +2272,103 @@
       "אריזת מילוי פילינג אורז",
       "סקין סמוטינג קרם"
     ],
-    "notes": "דף מוצר נראה בבדיקה הראשונה (הוספה לסל)."
+    "notes": "דף מוצר נראה בבדיקה הראשונה (הוספה לסל).",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 27 שנדגמו"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "drhauschka",
+    "name": "ד\"ר האושקה ישראל",
+    "base_url": "https://www.drhauschka.co.il",
+    "site": "https://www.drhauschka.co.il",
+    "vertical": "pharma",
+    "products": 113,
+    "priced_share": 0.96,
+    "in_stock_share": 0.76,
+    "what_it_sells": "קוסמטיקה טבעית ואיפור",
+    "categories": [
+      "skin_care",
+      "makeup",
+      "body_care"
+    ],
+    "regulated_categories": [],
+    "kind": "importer",
+    "price_basis": "regular; sale price when marked",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 113 מוצרים; 3 מחירים הושוו לדף המוצר: 209↔209, 349↔349, 268↔268; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "ערכת מתנה pure",
+      "ערכת מתנה bloom",
+      "ערכת מתנה fresh"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ecosupp",
+    "name": "אקוסאפ",
+    "base_url": "https://www.ecosupp.co.il",
+    "site": "https://www.ecosupp.co.il",
+    "vertical": "pharma",
+    "products": 105,
+    "priced_share": 0.9,
+    "in_stock_share": 0.92,
+    "what_it_sells": "ויטמינים ותוספי תזונה",
+    "categories": [],
+    "regulated_categories": [
+      "supplements"
+    ],
+    "kind": "brand",
+    "price_basis": "regular; sale price when marked",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 105 מוצרים; 3 מחירים הושוו לדף המוצר: 330.8↔330.80, 269.8↔269.80, 40↔?; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "Daily Wellness",
+      "Hair Essensials",
+      "יום השתלמות אונליין (בזום)"
+    ],
+    "notes": "",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "levana",
+    "name": "לבנה קוסמטיקה טבעית",
+    "base_url": "https://www.levanabynature.co.il",
+    "site": "https://www.levanabynature.co.il",
+    "vertical": "pharma",
+    "products": 100,
+    "priced_share": 1.0,
+    "in_stock_share": 0.96,
+    "what_it_sells": "קוסמטיקה טבעית, מוצרים לאם ולתינוק",
+    "categories": [
+      "skin_care",
+      "baby_care"
+    ],
+    "regulated_categories": [
+      "treatment"
+    ],
+    "kind": "brand",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 100 מוצרים; 3 מחירים הושוו לדף המוצר: 50↔50.00, 480↔480.00, 320↔320.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "הידרוסול \"פלוס\" – גרניום לימוני אורגני ותמצית צמח כוכב בית לחם",
+      "ערכת 3 תערובות ומוסקולר",
+      "מוסקולר – שמן עיסוי. מתאים לעיסוי הגוף ולהרפיה והקלה בכאבי שרירים – 250 מ\"ל"
+    ],
+    "notes": "קטגוריה 'אטופיק דרמטיטיס' - טענת טיפול.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -1431,7 +2388,7 @@
     "kind": "brand",
     "price_basis": "sale price (97% במבצע קבוע)",
     "delivery": "",
-    "status": "hold_regulated",
+    "status": "usable",
     "purchase_check": "buyable",
     "evidence": "Store API פתוח; 96 מוצרים; 3 מחירים הושוו לדף המוצר: 440.1↔440.10, 287.1↔287.10, 58.5↔58.50; בדף הבית ובדף מוצר לא נמצאו 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
     "sample_titles": [
@@ -1439,7 +2396,37 @@
       "תמיסת מתיל B קומפלקס",
       "ביו-אצידופילוס 7 כמוסות"
     ],
-    "notes": ""
+    "notes": "החלטת הבעלים 10.12.2026: קטגוריות מוסדרות נכנסות, מתויגות reg:<class>.",
+    "barcode": "לא נמדד"
+  },
+  {
+    "platform": "ucp",
+    "key": "feet",
+    "name": "FEET מכון אורטופדי",
+    "endpoint": "https://feet-il.myshopify.com/api/ucp/mcp",
+    "site": "https://www.feet.co.il",
+    "vertical": "pharma",
+    "products": 96,
+    "priced_share": 1.0,
+    "what_it_sells": "אביזרים אורטופדיים לכף הרגל",
+    "categories": [],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "chain",
+    "price_basis": "sale price מול list_price",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: 96. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "מייצב קרסול קשיח עם שרוכים",
+      "ריפוד סיליקון לכריות כף הרגל",
+      "מגן קרסול עם סיליקון פעיל ורצועת שמינייה"
+    ],
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 20 שנדגמו",
+    "round": 2
   },
   {
     "platform": "woocommerce",
@@ -1469,7 +2456,70 @@
       "סרום לשיקום מחסום העור",
       "Azelaic Cream 20%"
     ],
-    "notes": "יש מוצרים עם אחוזי חומר פעיל (Azelaic 20%) - שאלה לעו\"ד."
+    "notes": "יש מוצרים עם אחוזי חומר פעיל (Azelaic 20%) - שאלה לעו\"ד.",
+    "barcode": "לא נמדד"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "medela",
+    "name": "מדלה ישראל",
+    "base_url": "https://www.medela.co.il",
+    "site": "https://www.medela.co.il",
+    "vertical": "pharma",
+    "products": 77,
+    "priced_share": 0.99,
+    "in_stock_share": 0.77,
+    "what_it_sells": "משאבות חלב, חלקי חילוף, האכלה",
+    "categories": [
+      "baby_care"
+    ],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "importer",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 77 מוצרים; 3 מחירים הושוו לדף המוצר: 99↔?, 150↔?, 199.9↔?; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "צינורית מותאמת פאמפ אין סטייל",
+      "ערכת כוס איסוף חלב אם כוללת מגן שד וממברנה (יחידה 1) – medela",
+      "צינורית סוינג מקסי"
+    ],
+    "notes": "מחיר לא הושווה אוטומטית לדף (אין מחיר מובנה בדף).",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ardell",
+    "name": "ARDELL ישראל",
+    "base_url": "https://www.ardell.co.il",
+    "site": "https://www.ardell.co.il",
+    "vertical": "pharma",
+    "products": 64,
+    "priced_share": 1.0,
+    "in_stock_share": 0.55,
+    "what_it_sells": "ריסים מלאכותיים ודבקים",
+    "categories": [
+      "makeup"
+    ],
+    "regulated_categories": [],
+    "kind": "importer",
+    "price_basis": "ה-API מחזיר מחיר לפני מע\"מ (75) והדף מציג 88",
+    "delivery": "",
+    "status": "price_check",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 64 מוצרים; 3 מחירים הושוו לדף המוצר: 75↔88, 75↔88, 140↔164; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "ריסים בודדים פלר מדיום",
+      "ריסים בודדים פלר שורט",
+      "ריסים בודדים פלר שורט – מארז 112 יח'"
+    ],
+    "notes": "לא לחבר לפני תיקון: מחיר ה-API × 1.18 = מחיר הדף.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -1499,7 +2549,100 @@
       "מסקרה שלא נמרחת שחורה",
       "מסקרה שלא נמרחת בגוון חום אמיתי"
     ],
-    "notes": "מחיר UCP 59 = מחיר הדף 59."
+    "notes": "מחיר UCP 59 = מחיר הדף 59.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 26 שנדגמו"
+  },
+  {
+    "platform": "ucp",
+    "key": "kamedis",
+    "name": "קמדיס",
+    "endpoint": "https://kamedis-store.myshopify.com/api/ucp/mcp",
+    "site": "https://www.kamedis.co.il",
+    "vertical": "pharma",
+    "products": 55,
+    "priced_share": 1.0,
+    "what_it_sells": "דרמו-קוסמטיקה",
+    "categories": [
+      "skin_care",
+      "hair_care"
+    ],
+    "regulated_categories": [
+      "treatment"
+    ],
+    "kind": "brand",
+    "price_basis": "regular",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: 55. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "שמפו טיפולי נגד קשקשים והרגעת קרקפת רגישה | SCALP CONTROL",
+      "שמפו טיפולי לקשקשים והרגעת קרקפת רגישה - 5 יחידות | SCALP CO",
+      "שמפו טיפולי לקשקשים והרגעת קרקפת רגישה - 3 יחידות | SCALP CO"
+    ],
+    "notes": "",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 33 שנדגמו",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "beitadashot",
+    "name": "בית העדשות",
+    "base_url": "https://beitadashot.co.il",
+    "site": "https://beitadashot.co.il",
+    "vertical": "pharma",
+    "products": 54,
+    "priced_share": 1.0,
+    "in_stock_share": 1.0,
+    "what_it_sells": "עדשות מגע",
+    "categories": [],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "independent",
+    "price_basis": "regular (מחיר לאריזה; יש מחיר נמוך יותר ב'עסקה שנתית' של 8 אריזות - לא נקרא)",
+    "delivery": "משלוח חינם",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 54 מוצרים; 3 מחירים הושוו לדף המוצר: 375↔?, 120↔?, 119↔?; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "Biofinity Multifocal עדשות מגע חודשיות מולטיפוקל ביופיניטי",
+      "עדשות מגע דו שבועיות אוויירה ויטליטי Avaira Vitality 6pck",
+      "זוג תמיסות לעדשות מגע אאוספט Aosept"
+    ],
+    "notes": "מחיר לא הושווה אוטומטית לדף. עדשות דורשות מרשם אופטומטריסט.",
+    "barcode": "לא נמדד",
+    "round": 2
+  },
+  {
+    "platform": "woocommerce",
+    "key": "ygal",
+    "name": "יגאל מכון אורטופדי",
+    "base_url": "https://www.ygal.co.il",
+    "site": "https://www.ygal.co.il",
+    "vertical": "pharma",
+    "products": 48,
+    "priced_share": 1.0,
+    "in_stock_share": 0.94,
+    "what_it_sells": "אביזרים אורטופדיים",
+    "categories": [],
+    "regulated_categories": [
+      "medical_devices"
+    ],
+    "kind": "independent",
+    "price_basis": "regular",
+    "delivery": "משלוח לכל הארץ",
+    "status": "usable",
+    "purchase_check": "buyable",
+    "evidence": "Store API פתוח; 48 מוצרים; 3 מחירים הושוו לדף המוצר: 250↔250.00, 85↔85.00, 80↔80.00; בדף הבית ובדף מוצר לא נמצאו ביטויי 'אין מכירה / רק בסניפים / טלפונית בלבד / לעסקים בלבד / מועדון בלבד'; כפתור הוספה לסל בדף המוצר.",
+    "sample_titles": [
+      "מקבע מפרק כתף",
+      "רולר עיסוי לכף הרגל",
+      "רולר למסאג'"
+    ],
+    "notes": "48 מוצרים.",
+    "barcode": "לא נמדד",
+    "round": 2
   },
   {
     "platform": "ucp",
@@ -1527,7 +2670,8 @@
       "סבון נוזלי טבעי ללא ריח",
       "סבון נוזלי בריח עשב לימון"
     ],
-    "notes": "44 מוצרים."
+    "notes": "44 מוצרים.",
+    "barcode": "variant.sku נראה כברקוד ב-12 מתוך 20 שנדגמו"
   },
   {
     "platform": "woocommerce",
@@ -1555,7 +2699,8 @@
       "חימר לעיצוב חזק במראה מט",
       "מוס לעיצוב גמיש"
     ],
-    "notes": "43 מוצרים, 72% עם מחיר."
+    "notes": "43 מוצרים, 72% עם מחיר.",
+    "barcode": "לא נמדד"
   },
   {
     "platform": "ucp",
@@ -1585,7 +2730,8 @@
       "Mustela | שמפו קצף לתינוקות רכים",
       "Mustela | סטלאטופיה | שמפו קצף טיפולי לעור יבש במיוחד"
     ],
-    "notes": "31 מוצרים. 'סטלאטופיה' - קו לעור אטופי, שאלה לעו\"ד."
+    "notes": "31 מוצרים. 'סטלאטופיה' - קו לעור אטופי, שאלה לעו\"ד.",
+    "barcode": "variant.sku נראה כברקוד ב-18 מתוך 26 שנדגמו"
   },
   {
     "platform": "ucp",
@@ -1614,7 +2760,8 @@
       "שמפו גרניום 300 מ\"ל",
       "שמפו+גל רחצה מר ללין 500 מ\"ל"
     ],
-    "notes": "מחיר UCP 99.90 = מחיר הדף 99.90. מספר המוצרים לא נספר (אין sitemap מוצרים)."
+    "notes": "מחיר UCP 99.90 = מחיר הדף 99.90. מספר המוצרים לא נספר (אין sitemap מוצרים).",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 50 שנדגמו"
   },
   {
     "platform": "ucp",
@@ -1643,6 +2790,38 @@
       "שמפו בוץ מעודן מינרל טו גו",
       "חמאת גוף למון גראס ומנדרין"
     ],
-    "notes": "מספר המוצרים לא נספר."
+    "notes": "מספר המוצרים לא נספר.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 26 שנדגמו"
+  },
+  {
+    "platform": "ucp",
+    "key": "lavido",
+    "name": "לבידו",
+    "endpoint": "https://il-lavido.myshopify.com/api/ucp/mcp",
+    "site": "https://www.lavido.co.il",
+    "vertical": "pharma",
+    "products": null,
+    "priced_share": 1.0,
+    "what_it_sells": "קוסמטיקה טבעית",
+    "categories": [
+      "skin_care",
+      "body_care",
+      "hair_care"
+    ],
+    "regulated_categories": [],
+    "kind": "brand",
+    "price_basis": "sale price מול list_price",
+    "delivery": "",
+    "status": "not_checked",
+    "purchase_check": "not_checked",
+    "evidence": "UCP עונה ומחזיר מוצרים ומחירים; sitemap מוצרים: לא נספר. דף מוצר ענה 429 בשני ניסיונות - בדיקת הרכישה לא הושלמה.",
+    "sample_titles": [
+      "שמפו סרפד ™GreenAid | לשיער רגיל / יבש",
+      "שמפו רוזמרין ™GreenAid | לשיער רגיל /שמן",
+      "סבון גוף ארומתרפי | לבנדר בולגרי"
+    ],
+    "notes": "מספר המוצרים לא נספר.",
+    "barcode": "variant.sku נראה כברקוד ב-0 מתוך 43 שנדגמו",
+    "round": 2
   }
 ]

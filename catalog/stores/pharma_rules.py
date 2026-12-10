@@ -1,19 +1,25 @@
-"""Regulation classes for the pharma vertical (pharmacy, cosmetics, perfume, personal care, baby care).
+"""Regulation classes for the pharma vertical (pharmacy, cosmetics, perfume, personal care, baby care, health).
 
-RESEARCH, NOT LEGAL ADVICE. The classes follow `pharma-discovery.md` (section "regulation"). A crawler calls
-`classify(title, category)`; only "ok" products enter the catalogue. Everything else is left out until the owner
-has a lawyer's opinion (supplement / otc / device / infant_formula / treatment) or for good (rx / adult / cannabis).
+RESEARCH, NOT LEGAL ADVICE. `classify(title, category)` names the regulation class of a product; `allowed(cls)` says
+whether that class enters the catalogue. The owner decided on 2026-12-10 (actolyx does not sell, it links to licensed
+stores): supplements, non-prescription medicines, infant formula, medical devices and equipment, and dermo-cosmetics /
+treatment-claim products are INCLUDED; prescription medicines and medical cannabis stay OUT.
+
+ONE PLACE TO SWITCH A CLASS ON OR OFF: the `ENABLED` table below. Every crawler writes the class of a regulated
+product into `Product.specs` as `reg:<class>`, so the index can also hide or review a class without a re-crawl.
 
 Classes
   ok              cosmetics, perfume, hair / skin / oral / body care, hygiene, deodorant, sun protection,
-                  baby wash and diapers, make-up, nail care, shaving (not medical)
-  supplement      vitamins, minerals, omega, probiotics, herbal capsules, "תוסף תזונה"      -> needs a lawyer's opinion
-  otc             non-prescription medicines and their forms (drops, syrups, lozenges)     -> needs a lawyer's opinion
-  device          thermometers, blood-pressure / glucose meters, tests, plasters, lenses   -> needs a lawyer's opinion
-  infant_formula  breast-milk substitutes (Israeli law restricts their marketing)           -> needs a lawyer's opinion
-  treatment       the title promises treatment of a disease ("לטיפול ב..." + a disease)    -> needs a lawyer's opinion
-  rx              prescription medicine (never sold by a shop's open catalogue)             -> stays out
-  adult           condoms, sex toys                                                         -> out of scope
+                  baby wash and diapers, make-up, nail care, shaving
+  supplement      vitamins, minerals, omega, probiotics, herbal capsules, "תוסף תזונה"
+  otc             non-prescription medicines and their forms (drops, syrups, lozenges)
+  device          thermometers, blood-pressure / glucose meters, tests, plasters, lenses, orthopaedics
+  infant_formula  breast-milk substitutes (marketing rules apply, see pharma-discovery.md)
+  treatment       the title promises treatment of a disease ("לטיפול ב..." + a disease)
+  biocide         mosquito repellents, disinfectants (not decided by the owner: off)
+  rx              prescription medicine                                    -> always out
+  cannabis        medical cannabis, CBD                                    -> always out
+  adult           condoms, sex toys (not part of the task)                 -> off
 """
 from __future__ import annotations
 
@@ -41,6 +47,32 @@ _TREAT = re.compile(
     r"נגד יבלות|נגד הרפס|חיטוי פצעים|מחטא פצעים|ציטרוסיל|בטאדין|סטרואיד")
 _ADULT = re.compile(r"קונדום|קונדומים|ויברטור|דילדו|מסאג'? ארוטי|חומר סיכה|לוביקנט|צעצוע מין")
 _CANNABIS = re.compile(r"קנאביס|קנביס|CBD|THC")
+_BIOCIDE = re.compile(r"דוחה? יתושים|נגד יתושים|דוחה? חרקים|קוטל חרקים|חומר חיטוי|ספריי חיטוי")
+
+# The switchboard. True = the class enters the catalogue (tagged `reg:<class>`); False = left out.
+ENABLED = {
+    "ok": True,
+    "supplement": True,        # owner's decision 2026-12-10
+    "otc": True,               # owner's decision 2026-12-10
+    "device": True,            # owner's decision 2026-12-10
+    "infant_formula": True,    # owner's decision 2026-12-10
+    "treatment": True,         # dermo-cosmetics and treatment-claim products, owner's decision 2026-12-10
+    "biocide": False,          # not decided
+    "adult": False,            # not part of the task
+    "rx": False,               # never
+    "cannabis": False,         # never
+}
+REGULATED = ("supplement", "otc", "device", "infant_formula", "treatment", "biocide")
+
+
+def allowed(cls: str) -> bool:
+    return bool(ENABLED.get(cls, False))
+
+
+def tag(cls: str) -> str:
+    """The note a crawler adds to `specs` for a regulated product ("" for ordinary products)."""
+    return "reg:" + cls if cls in REGULATED else ""
+
 
 # category path words (store's own category text) that put a whole category outside "ok"
 CATEGORY_OUT = (
@@ -49,6 +81,9 @@ CATEGORY_OUT = (
     ("measuring-and-testing", "device"), ("first-aid", "device"), ("orthopedics", "device"), ("respiratory", "device"),
     ("incontinence", "device"), ("contact-lenses", "device"), ("lice", "treatment"), ("cannabis", "cannabis"),
     ("sexual-wellness", "adult"), ("medication-accessories", "otc"), ("para-medical", "device"),
+    ("mosquitoes-repellent", "biocide"), ("דוחי יתושים", "biocide"), ("optics", "device"), ("אופטיקה", "device"),
+    ("אורטופדיה", "device"), ("מכשור רפואי", "device"), ("ויטמינים", "supplement"), ("מוצרי בית מרקחת", "otc"),
+    ("מזון תינוקות", "ok"),
 )
 
 
@@ -56,15 +91,19 @@ def classify(title: str, category: str = "") -> str:
     """Return "ok" or the regulation class that keeps the product out of the catalogue (see the module text)."""
     text = f"{title or ''} {category or ''}"
     low = (category or "").lower()
-    for part, cls in CATEGORY_OUT:
-        if part in low:
-            return cls
     if _RX.search(text):
         return "rx"
-    if _CANNABIS.search(text):
+    if _CANNABIS.search(text) or "cannabis" in low:
         return "cannabis"
     if _ADULT.search(text):
         return "adult"
+    if _FORMULA.search(title or ""):
+        return "infant_formula"
+    for part, cls in CATEGORY_OUT:
+        if part in low and cls != "ok":
+            return cls
+    if _BIOCIDE.search(text):
+        return "biocide"
     if _FORMULA.search(text):
         return "infant_formula"
     if _TREAT.search(text):

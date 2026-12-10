@@ -1,0 +1,1 @@
+# Keys enabled by the fashion integrator. Same format as enabled.txt; the loader reads every enabled*.txt.
