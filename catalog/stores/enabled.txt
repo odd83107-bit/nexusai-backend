@@ -1,5 +1,5 @@
 # Keys from discovered*.json that are crawled. One per line. The rest wait until the index works from disk.
-liorelectric
+# liorelectric  -- off 2026-12-10: the Tel Aviv server gets nothing from it (0 found in 0 s, every round) although the API answers from other addresses; retry if the store lifts the block
 # petcom  -- off 2026-12-09: lists the Eilat price without VAT, which most shoppers cannot get
 yaridbeitar
 iplace
@@ -45,7 +45,7 @@ simphone
 guycomputers
 cfix
 # asec  -- off 2026-12-09 (purchase audit): display only
-hashmalprice
+# hashmalprice  -- off 2026-12-10: ConnectTimeout from the Tel Aviv server every round (the API answers elsewhere)
 # tiamor  -- off 2026-12-09 (purchase audit): display only
 techzone
 tnage
