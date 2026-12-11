@@ -378,16 +378,22 @@ def load(p):
         return {}
 fmt = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)) if t else None
 def classify(msg):
-    m = re.match(r"saved (\d+) in (\d+)s", msg)
+    took = re.search(r" in (\d+)s\s*$", msg)
+    secs = int(took.group(1)) if took else None
+    m = re.match(r"saved (\d+)( \(partial)?", msg)
     if m:
-        return {"ok": True, "products": int(m.group(1)), "seconds": int(m.group(2))}
+        c = {"ok": True, "products": int(m.group(1)), "seconds": secs}
+        if m.group(2):
+            c["partial"] = True          # stopped by the per-store time limit: what it found is saved
+        return c
     if msg.startswith("skipped"):
         return None
     err = re.search(r"stored, ([A-Za-z_.]+)", msg)
     code = re.search(r"HTTP (\d{3})", msg)
     kind = "blocked" if ("Blocked" in msg or "bot gate" in msg or "Just a moment" in msg or (code and code.group(1) in ("403", "429"))) \
         else (err.group(1) if err else ("found nothing" if "0 found" in msg else "partial" if "partial" in msg else "not saved"))
-    return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None}
+    return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None, "seconds": secs,
+            "kept_old": msg.startswith("KEPT OLD")}
 stores = {}
 for source, body in (("round", text(il_log, 600000)), ("new-store lane", text(fresh_out))):
     for key, msg in re.findall(r"^\[crawl\] ([a-z0-9_\-]+): (.*)$", body, re.M):
@@ -416,6 +422,9 @@ out = {
         "tried_and_gave_nothing": sorted(k for k, v in pending.items() if v.get("last_try")),
     },
     "grocery_last_load": text(groc).strip() or None,
+    "heaviest": [{"store": k, "minutes": round(v["seconds"] / 60), "partial": bool(v.get("partial")), "saved": v.get("products"),
+                  "lane": "slow" if v["seconds"] >= 2700 else "fast"}
+                 for k, v in sorted(stores.items(), key=lambda kv: -(kv[1].get("seconds") or 0))[:30] if v.get("seconds")],
     "stores": dict(sorted(stores.items())),
 }
 print(json.dumps(out, ensure_ascii=False, indent=1))
@@ -511,19 +520,20 @@ round_step() {
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
 # Up (6 -> 10 -> 16 -> 24) while memory and the site stayed comfortable; down when either did not.
 tune() {
-  local end start p k ends starts dur report next nextk
+  local end start p k ends starts dur report next nextk kind
   end=$(grep -a '^\[round\] end ' "$IL_LOG" 2>/dev/null | tail -1) || return 0
   [ -n "$end" ] && [ "$end" != "$(cat "$STATE/round.last" 2>/dev/null)" ] || return 0
   echo "$end" > "$STATE/round.last"
   start=$(grep -a '^\[round\] start ' "$IL_LOG" | tail -1)
   p=$(sed -n 's/.*parallel=\([0-9]*\).*/\1/p' <<< "$start")
   k=$(sed -n 's/.*konimbo=\([0-9]*\).*/\1/p' <<< "$start"); [ -n "$k" ] || k=8
+  kind=$(sed -n 's/.* kind=\([a-z]*\).*/\1/p' <<< "$start"); [ -n "$kind" ] || kind=full
   starts=$(date -d "$(cut -d' ' -f3 <<< "$start")" +%s 2>/dev/null) || return 0
   ends=$(date -d "$(cut -d' ' -f3 <<< "$end")" +%s 2>/dev/null) || return 0
   dur=$(( ends - starts ))
-  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json "$k" <<'PY'
+  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json "$k" "$kind" <<'PY'
 import json, sys
-path, a, b, p, dur, times, k = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7])
+path, a, b, p, dur, times, k, kind = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7]), sys.argv[8]
 rows = [l.split() for l in open(path) if l.strip()]
 rows = [r for r in rows if len(r) >= 8 and a <= int(r[0]) <= b]
 avail = min((int(r[3]) for r in rows), default=-1)
@@ -547,6 +557,8 @@ elif avail >= 350 and 0 <= p90 <= 1000 and fails == 0 and load < 4:
     nxt, nk = ladder[min(i + 1, len(ladder) - 1)], kl[min(j + 1, len(kl) - 1)]
 else:
     nxt, nk = p, k
+if kind == "full" and nxt > p:
+    nxt, nk = p, k      # the limits go up only on the fast rounds, the common case
 try:
     t = json.load(open(times))
 except Exception:
@@ -555,8 +567,8 @@ longest = sorted(t.items(), key=lambda x: -x[1])[:8]
 work = "%d stores, %.1f store-hours of crawling" % (len(t), sum(t.values()) / 3600)
 print(nxt)
 print(nk)
-print("round parallel=%d konimbo=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | %s | longest: %s | next parallel=%d konimbo=%d" % (
-    p, k, dur / 3600, len(rows), avail, used, load, p90, fails, low, work, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
+print("round parallel=%d konimbo=%d kind=%s took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | %s | longest: %s | next parallel=%d konimbo=%d" % (
+    p, k, kind, dur / 3600, len(rows), avail, used, load, p90, fails, low, work, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
 PY
 ) || return 0
   next=$(sed -n 1p <<< "$report"); nextk=$(sed -n 2p <<< "$report")

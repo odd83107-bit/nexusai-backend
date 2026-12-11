@@ -33,6 +33,10 @@ KONIMBO_PARALLEL = int(os.environ.get("CRAWL_KONIMBO_PARALLEL", "8"))
 # than slots, the second wave starts hours late and the round takes twice as long. 0 = no separate lane.
 SLOW_PARALLEL = int(os.environ.get("CRAWL_SLOW_PARALLEL", "0"))
 SLOW_SECONDS = 45 * 60
+# Slow stores (last crawl 45 minutes or more) are crawled only in every SLOW_EVERY-th round (ROUND_NO counts rounds);
+# the rounds in between are fast and finish in about half the time. 0 or 1 = every round. A skipped store keeps its rows.
+SLOW_EVERY = int(os.environ.get("CRAWL_SLOW_EVERY", "0"))
+ROUND_NO = int(os.environ.get("CRAWL_ROUND_NO", "0"))
 # Seconds each store took last time (JSON {key: seconds}). The longest stores start first, so a round is not
 # left waiting on one long store that happened to start last; a store never seen before counts as long.
 TIMES_FILE = os.environ.get("CRAWL_TIMES", "")
@@ -118,6 +122,9 @@ async def main(vertical: str, only: list[str]) -> int:
     running: set[str] = set()
 
     async def limited(module) -> tuple[str, int, str]:
+        if SLOW_EVERY > 1 and ROUND_NO % SLOW_EVERY != 0 and times.get(module.KEY, 0) >= SLOW_SECONDS:
+            print(f"[crawl] {module.KEY}: skipped, slow store (crawled every {SLOW_EVERY}th round)", flush=True)
+            return module.KEY, 0, "skipped"
         async with lane(module):
             if SKIP_FILE and module.KEY in _read_keys(SKIP_FILE):
                 print(f"[crawl] {module.KEY}: skipped, being crawled separately right now", flush=True)
