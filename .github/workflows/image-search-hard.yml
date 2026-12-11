@@ -11,6 +11,10 @@ on:
         description: "Products per kind (shoes, clothing)"
         required: false
         default: "150"
+      parser:
+        description: "clothes = SegFormer (evaluation only, not for shoppers); owl = OWL-ViT (Apache-2.0)"
+        required: false
+        default: "owl"
 
 permissions:
   contents: write
@@ -37,15 +41,19 @@ jobs:
         run: |
           gh release download "$TAG" -p "vectors-fashion.npz" -p "model-*" -p "parse-clothes.*" -p "manifest.json" -D data
           ls -la data
-      - name: Export the clothes-parsing model once (torch in this step only)
+      - name: Export the parsing model once (torch in this step only)
+        env:
+          P: ${{ inputs.parser }}
         run: |
-          if [ ! -e data/parse-clothes.onnx ]; then
+          case "$P" in clothes|owl) ;; *) echo "parser is clothes or owl"; exit 1;; esac
+          gh release download "$TAG" -p "parse-$P.*" -D data || true
+          if [ ! -e "data/parse-$P.onnx" ]; then
             pip install torch --index-url https://download.pytorch.org/whl/cpu
             pip install transformers huggingface_hub onnx onnxscript
-            python -m image_search.parse --export data
-            gh release upload "$TAG" data/parse-clothes.onnx data/parse-clothes.json --clobber
+            if [ "$P" = owl ]; then python -m image_search.parse --export-owl data; else python -m image_search.parse --export data; fi
+            gh release upload "$TAG" "data/parse-$P.onnx" "data/parse-$P.json" --clobber
           fi
-          cat data/parse-clothes.json | head -20
+          grep -v '"labels"' "data/parse-$P.json" | head -12
       - name: The catalogue
         run: |
           url=$(python -c "from image_search import config; print(config.CATALOGUE_URL)")
@@ -53,13 +61,13 @@ jobs:
       - name: Collect the products and their two photos (politely)
         run: python -m image_search.hard collect catalogue.db data photos "${{ inputs.per_kind }}"
       - name: Search every hard photo three ways, on 2 CPUs
-        run: taskset -c 0,1 python -m image_search.hard run data photos data/parse-clothes.onnx data/parse-clothes.json hard.json
+        run: taskset -c 0,1 python -m image_search.hard run data photos "data/parse-${{ inputs.parser }}.onnx" "data/parse-${{ inputs.parser }}.json" "hard-${{ inputs.parser }}.json"
       - name: Publish the numbers to the data branch
         run: |
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
           mkdir -p /tmp/data/image_search/hard
-          cp hard.json data/parse-clothes.json /tmp/data/image_search/hard/
+          cp "hard-${{ inputs.parser }}.json" "data/parse-${{ inputs.parser }}.json" /tmp/data/image_search/hard/
           cd /tmp/data
           git config user.name "image-pilot-bot"
           git config user.email "image-pilot-bot@users.noreply.github.com"

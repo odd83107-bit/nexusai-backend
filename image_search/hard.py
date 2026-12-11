@@ -194,13 +194,13 @@ def variants(main: Image.Image, second: Image.Image, others: List[Image.Image], 
 
 
 def run(argv: List[str]) -> int:
-    from .parse import Parser, pick
+    from .parse import load_parser, pick
     data, folder, parse_onnx, parse_card, out_path = argv[:5]
     engine = _engine(data)
     f = engine.f
     version = f.meta["model"]
     encoder = Encoder(os.path.join(data, f"model-{version}.onnx"), load_card(os.path.join(data, f"model-{version}.json")), 2)
-    parser = Parser(parse_onnx, parse_card, 2)
+    parser = load_parser(parse_onnx, parse_card, 2)
     with open(os.path.join(folder, "hard.json"), encoding="utf-8") as fh:
         listed = json.load(fh)
     index = {f.key(p): p for p in range(f.products)}

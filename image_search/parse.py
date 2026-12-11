@@ -151,9 +151,122 @@ def export(folder: str) -> None:
     print(json.dumps(card, ensure_ascii=False, indent=1))
 
 
+# ── Open-vocabulary detector with a licence for shoppers: OWL-ViT (google/owlvit-base-patch32, Apache-2.0) ──────────
+# The text side is fixed at export (the queries below), so the ONNX file takes a photo only.
+OWL_REPO = "google/owlvit-base-patch32"
+OWL_SIZE = 768
+OWL_MEAN = [0.48145466, 0.4578275, 0.40821073]
+OWL_STD = [0.26862954, 0.26130258, 0.27577711]
+OWL_QUERIES = [("a photo of a shirt", "top"), ("a photo of a t-shirt", "top"), ("a photo of a jacket", "top"),
+               ("a photo of a sweater", "top"), ("a photo of trousers", "trousers"), ("a photo of jeans", "trousers"),
+               ("a photo of shorts", "trousers"), ("a photo of a skirt", "skirt"), ("a photo of a dress", "dress"),
+               ("a photo of a shoe", "shoes"), ("a photo of a sneaker", "shoes"), ("a photo of a boot", "shoes"),
+               ("a photo of a sandal", "shoes"), ("a photo of a bag", "bag"), ("a photo of a hat", "hat")]
+OWL_MIN_SCORE = 0.10
+
+
+class OwlParser:
+    def __init__(self, model_path: str, card_path: str, threads: int = 2):
+        import onnxruntime as ort
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = threads
+        options.inter_op_num_threads = 1
+        self.session = ort.InferenceSession(model_path, options, providers=["CPUExecutionProvider"])
+        with open(card_path, encoding="utf-8") as fh:
+            self.card = json.load(fh)
+        self.items_of_query = [item for _, item in OWL_QUERIES]
+
+    def items(self, image: Image.Image) -> List[dict]:
+        image = image.convert("RGB")
+        w, h = image.size
+        side = max(w, h)                                    # OWL-ViT boxes are relative to the padded square
+        canvas = Image.new("RGB", (side, side), (128, 128, 128))
+        canvas.paste(image, (0, 0))
+        pixels = np.asarray(canvas.resize((OWL_SIZE, OWL_SIZE), Image.BICUBIC), np.float32) / 255.0
+        pixels = ((pixels - np.array(OWL_MEAN, np.float32)) / np.array(OWL_STD, np.float32)).transpose(2, 0, 1)[None]
+        logits, boxes = self.session.run(None, {"pixels": pixels})
+        scores = 1 / (1 + np.exp(-logits[0]))               # patches x queries
+        best: Dict[str, Tuple[float, np.ndarray]] = {}
+        for q, item in enumerate(self.items_of_query):
+            k = int(scores[:, q].argmax())
+            if scores[k, q] >= OWL_MIN_SCORE and (item not in best or scores[k, q] > best[item][0]):
+                best[item] = (float(scores[k, q]), boxes[0][k])
+        out = []
+        for item, (score, (cx, cy, bw, bh)) in best.items():
+            sx, sy = side / w, side / h                     # back to shares of the original photo
+            x0, x1 = (cx - bw / 2) * sx, (cx + bw / 2) * sx
+            y0, y1 = (cy - bh / 2) * sy, (cy + bh / 2) * sy
+            dx, dy = (x1 - x0) * MARGIN, (y1 - y0) * MARGIN
+            box = [round(float(v), 4) for v in (max(0, x0 - dx), max(0, y0 - dy), min(1, x1 + dx), min(1, y1 + dy))]
+            area = (box[2] - box[0]) * (box[3] - box[1])
+            if area < MIN_SHARE:
+                continue
+            out.append({"item": item, "kind": KIND_OF_ITEM[item], "name": HEBREW[item], "share": round(area, 4),
+                        "score": round(score, 3), "box": box})
+        out.sort(key=lambda e: -e["share"])
+        return out
+
+
+def load_parser(model_path: str, card_path: str, threads: int = 2):
+    with open(card_path, encoding="utf-8") as fh:
+        source = json.load(fh).get("source")
+    return OwlParser(model_path, card_path, threads) if source == OWL_REPO else Parser(model_path, card_path, threads)
+
+
+def export_owl(folder: str) -> None:
+    """Runner only. Writes parse-owl.onnx and parse-owl.json."""
+    import hashlib
+    import os
+
+    import onnxruntime as ort
+    import torch
+    from transformers import OwlViTForObjectDetection, OwlViTProcessor
+
+    from .encoder import check_images
+    os.makedirs(folder, exist_ok=True)
+    processor = OwlViTProcessor.from_pretrained(OWL_REPO)
+    model = OwlViTForObjectDetection.from_pretrained(OWL_REPO).eval()
+    text = processor(text=[q for q, _ in OWL_QUERIES], return_tensors="pt", padding=True)
+
+    class Wrap(torch.nn.Module):
+        def __init__(self, inner, ids, mask):
+            super().__init__()
+            self.inner = inner
+            self.register_buffer("ids", ids)
+            self.register_buffer("mask", mask)
+
+        def forward(self, pixels):
+            out = self.inner(input_ids=self.ids, attention_mask=self.mask, pixel_values=pixels)
+            return out.logits, out.pred_boxes
+
+    wrap = Wrap(model, text["input_ids"], text["attention_mask"]).eval()
+    path = os.path.join(folder, "parse-owl.onnx")
+    torch.onnx.export(wrap, (torch.zeros(1, 3, OWL_SIZE, OWL_SIZE),), path, input_names=["pixels"],
+                      output_names=["logits", "boxes"], opset_version=17, dynamo=False)
+    session = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+    worst, agree = 0.0, []
+    for image in check_images():
+        pixels = np.asarray(image.convert("RGB").resize((OWL_SIZE, OWL_SIZE), Image.BICUBIC), np.float32) / 255.0
+        pixels = ((pixels - np.array(OWL_MEAN, np.float32)) / np.array(OWL_STD, np.float32)).transpose(2, 0, 1)[None]
+        with torch.no_grad():
+            want = [t.numpy() for t in wrap(torch.from_numpy(pixels))]
+        got = session.run(None, {"pixels": pixels})
+        worst = max(worst, float(np.abs(want[0] - got[0]).max()), float(np.abs(want[1] - got[1]).max()))
+        agree.append(float((want[0][0].argmax(0) == got[0][0].argmax(0)).mean()))
+    with open(path, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    card = {"source": OWL_REPO, "licence": "apache-2.0", "size": OWL_SIZE, "queries": OWL_QUERIES,
+            "max_abs_difference": worst, "best_patch_agreement_min": min(agree), "sha256": sha, "bytes": os.path.getsize(path)}
+    with open(os.path.join(folder, "parse-owl.json"), "w", encoding="utf-8") as fh:
+        json.dump(card, fh, ensure_ascii=False, indent=1)
+    print(json.dumps(card, ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "--export":
         export(sys.argv[2])
+    elif sys.argv[1] == "--export-owl":
+        export_owl(sys.argv[2])
     else:
         from .encoder import open_image
         parser = Parser(sys.argv[1], sys.argv[2])
