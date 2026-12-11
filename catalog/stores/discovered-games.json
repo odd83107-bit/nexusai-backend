@@ -3,6 +3,7 @@
     "platform": "ucp",
     "key": "toysrus",
     "name": "טויס אר אס ישראל",
+    "endpoint": "https://toysrus-israel.myshopify.com/api/ucp/mcp",
     "base_url": "https://toysrus.co.il",
     "site": "https://toysrus.co.il",
     "vertical": "games",
@@ -29,7 +30,8 @@
       "where": "Shopify: sku פנימי (למשל 200-60463 - הסיומת היא מספר סט הלגו); ברקוד רק בדף המוצר (\"barcode\" ב-JSON של הדף) - 197 מתוך 200 שנבדקו. חלק מהברקודים פנימיים (מתחילים ב-16/17) ואינם EAN אמיתי",
       "share_with_barcode_or_item_number": 0.98
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -65,42 +67,6 @@
       "share_with_barcode_or_item_number": 0.35
     },
     "ready_to_enable": true
-  },
-  {
-    "platform": "woocommerce",
-    "key": "partyconcept",
-    "name": "Party Concept",
-    "base_url": "https://partyconcept.co.il",
-    "site": "https://partyconcept.co.il",
-    "vertical": "games",
-    "products": 8690,
-    "priced_share": null,
-    "what_it_sells": "ציוד מסיבות; 811 משחקים ופנאי, מתנות יומולדת",
-    "categories": [
-      "party",
-      "toys"
-    ],
-    "sample_titles": [
-      "אוזניות בלוטוס P-9 לבן",
-      "אוזניות בלוטוס P-9 שחור",
-      "צבע גוף ופנים קלאסי דגם פול מון זוהר באולטרה מארז 12 יח"
-    ],
-    "evidence": {
-      "home_no_sale_phrase": null,
-      "product_page_no_sale_phrase": null,
-      "add_to_cart_on_product_page": false,
-      "vat_excluded_marker": null,
-      "currency": "ILS",
-      "product_page": "https://partyconcept.co.il/product/%d7%90%d7%95%d7%96%d7%a0%d7%99%d7%95%d7%aa-%d7%91%d7%9c%d7%95%d7%98%d7%95%d7%a1-p-9-%d7%9c%d7%91%d7%9f/"
-    },
-    "identifiers": {
-      "where": "sku פנימי ב-100%",
-      "share_with_barcode_or_item_number": 0
-    },
-    "live_in_catalogue": false,
-    "round2": true,
-    "ready_to_enable": false,
-    "notes": "חנות מסיבות - רק חלק צעצועים. בדף המוצר שנבדק לא זוהה כפתור סל - לאמת לפני הפעלה."
   },
   {
     "platform": "woocommerce",
@@ -210,42 +176,6 @@
   },
   {
     "platform": "woocommerce",
-    "key": "shikshuk",
-    "name": "שיקשוק",
-    "base_url": "https://shikshuk.com",
-    "site": "https://shikshuk.com",
-    "vertical": "games",
-    "products": 4014,
-    "priced_share": null,
-    "what_it_sells": "אביזרי מסיבות וצעצועים (978)",
-    "categories": [
-      "party",
-      "toys"
-    ],
-    "sample_titles": [
-      "מיני בשמים לשבת גדול",
-      "קשת אורות כתר פרנזים",
-      "קשת אורות שפנפנות פרנזים"
-    ],
-    "evidence": {
-      "home_no_sale_phrase": null,
-      "product_page_no_sale_phrase": null,
-      "add_to_cart_on_product_page": true,
-      "vat_excluded_marker": null,
-      "currency": "ILS",
-      "product_page": "https://shikshuk.com/product/%d7%9e%d7%99%d7%a0%d7%99-%d7%91%d7%a9%d7%9e%d7%99%d7%9d-%d7%9c%d7%a9%d7%91%d7%aa-%d7%92%d7%93%d7%95%d7%9c/"
-    },
-    "identifiers": {
-      "where": "sku פנימי",
-      "share_with_barcode_or_item_number": 0
-    },
-    "live_in_catalogue": false,
-    "round2": true,
-    "ready_to_enable": false,
-    "notes": "מציג את עצמו כ\"סיטונאות\" - לבדוק שהמחיר כולל מע\"מ ושאין מינימום הזמנה לפני הפעלה."
-  },
-  {
-    "platform": "woocommerce",
     "key": "hiphip",
     "name": "HIPHIP",
     "base_url": "https://hiphip.co.il",
@@ -283,6 +213,7 @@
     "platform": "ucp",
     "key": "brickland",
     "name": "Brickland",
+    "endpoint": "https://bricklandtoys.myshopify.com/api/ucp/mcp",
     "base_url": "https://brickland.co.il",
     "site": "https://brickland.co.il",
     "vertical": "games",
@@ -308,7 +239,8 @@
       "where": "sku = מק\"ט יצרן (מספר סט לגו / Clementoni) ב-99%, 85% מספר גם בכותרת, תגית מק\"ט_NNNN; EAN בדף המוצר (gtin13/mpn) - 31 מ-32 זהים לטויס אר אס",
       "share_with_barcode_or_item_number": 0.99
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -625,9 +557,80 @@
     "ready_to_enable": true
   },
   {
+    "platform": "woocommerce",
+    "key": "inbartoy",
+    "name": "צעצועי ענבר",
+    "base_url": "https://inbartoy.com",
+    "site": "https://inbartoy.com",
+    "vertical": "games",
+    "products": 2006,
+    "priced_share": null,
+    "what_it_sells": "יבואן: דגמי Tamiya להרכבה (625), דמויות, הובי, פאזלים תלת-ממד",
+    "categories": [
+      "hobby",
+      "toys",
+      "puzzles"
+    ],
+    "sample_titles": [
+      "פאזל תלת־ממד CARTONIC – חד קרן UNICORN",
+      "פאזל תלת־ממד CARTONIC – מצלמה CAMERA",
+      "פאזל תלת־ממד CARTONIC – ארנב ארטי ARTY BUNNY"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://www.inbartoy.com/product/%d7%a4%d7%90%d7%96%d7%9c-%d7%aa%d7%9c%d7%aa%d6%be%d7%9e%d7%9e%d7%93-cartonic-%d7%97%d7%93-%d7%a7%d7%a8%d7%9f-unicorn/"
+    },
+    "identifiers": {
+      "where": "sku = מק\"ט יצרן/יבואן ב-93% (6 ספרות); 23% מספר דגם בכותרת (Tamiya 60792)",
+      "share_with_barcode_or_item_number": 0.93
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "40/40 מתומחרים וניתנים לרכישה, טופס סל בדף המוצר."
+  },
+  {
+    "platform": "ucp",
+    "key": "puzzleworld",
+    "name": "עולם הפאזלים",
+    "endpoint": "https://woo-importer-shimi.myshopify.com/api/ucp/mcp",
+    "base_url": "https://puzzleworld.co.il",
+    "site": "https://puzzleworld.co.il",
+    "vertical": "games",
+    "products": 2000,
+    "priced_share": null,
+    "what_it_sells": "פאזלים: Educa, Clementoni, Ravensburger",
+    "categories": [
+      "puzzles"
+    ],
+    "sample_titles": [],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": null
+    },
+    "identifiers": {
+      "where": "sku = קידומת יצרן + מק\"ט יצרן ב-100% (CL27178 = Clementoni 27178, e-2-0265); 52% מספר בכותרת; ברקוד בדף המוצר",
+      "share_with_barcode_or_item_number": 1
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "Shopify/UCP; נדגמו 2,000 (רצפה - ייתכן יותר).",
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 2 מוצרים עם מחיר"
+  },
+  {
     "platform": "ucp",
     "key": "animemarket",
     "name": "Anime Market",
+    "endpoint": "https://0beaf2.myshopify.com/api/ucp/mcp",
     "base_url": "https://animemarket.co.il",
     "site": "https://animemarket.co.il",
     "vertical": "games",
@@ -653,7 +656,8 @@
       "where": "sku ב-46% (LEGO-76424, מספר Funko); ברקוד בדף המוצר",
       "share_with_barcode_or_item_number": 0.46
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -717,18 +721,19 @@
       "product_page": "https://arcadia.co.il/product/ps5-hela-harmony-edition/"
     },
     "identifiers": {
-      "where": "אין sku; פלטפורמה כקידומת בכותרת",
+      "where": "אין sku ואין ברקוד; מפתח = פלטפורמה (קידומת הכותרת) + שם + מהדורה",
       "share_with_barcode_or_item_number": 0
     },
     "live_in_catalogue": false,
     "round2": true,
     "ready_to_enable": true,
-    "notes": "משחקי וידאו בעיקר; פלטפורמה בתחילת הכותרת (\"PS5 ...\", \"PC ...\"); כולל \"הזמנה מוקדמת\" ומשחקי PS3 ישנים - לבדוק אם יש משומשים."
+    "notes": "רשת גיימינג (דיזנגוף סנטר). נבדק שוב: 40/40 מתומחרים וניתנים לרכישה, טופס סל בדף המוצר. מוכרת גם משחקים יד שנייה: 50 מוצרים בקטגוריות \"משחקים יד שניה <פלטפורמה>\" (48 מהם גם בכותרת) - לסמן condition=used לפי קטגוריה/כותרת. 27+ מוצרים בקטגוריות \"הזמנה מוקדמת\". וריאנט \"גרסא: PAL - מלא\" במשחקי רטרו (PS2/PS3). פלטפורמה = קידומת הכותרת."
   },
   {
     "platform": "ucp",
     "key": "toishop",
     "name": "toi.shop",
+    "endpoint": "https://toi-shop-4348.myshopify.com/api/ucp/mcp",
     "base_url": "https://toishop.co.il",
     "site": "https://toishop.co.il",
     "vertical": "games",
@@ -754,12 +759,14 @@
       "where": "sku = EAN תקין ב-97%",
       "share_with_barcode_or_item_number": 0.97
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "ucp",
     "key": "legoisrael",
     "name": "LEGO Store Israel",
+    "endpoint": "https://legoisrael.myshopify.com/api/ucp/mcp",
     "base_url": "https://lego.certifiedstore.co.il",
     "site": "https://lego.certifiedstore.co.il",
     "vertical": "games",
@@ -785,7 +792,8 @@
       "where": "sku = מספר סט לגו ב-100%, 89% גם בכותרת; EAN בדף המוצר (gtin13) - 31 מ-32 זהים לטויס אר אס",
       "share_with_barcode_or_item_number": 1
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -885,8 +893,8 @@
       "product_page": "https://www.isratoys.co.il/product/%d7%90%d7%96%d7%95%d7%9c-azul/"
     },
     "identifiers": {
-      "where": "sku ב-99%: מק\"ט ספק או UPC (826956660101 = Azul)",
-      "share_with_barcode_or_item_number": 0.1
+      "where": "sku בצורה NNNN-TTTTTTT (מק\"ט ספק + 7 ספרות אחרונות של ה-EAN). EAN = \"729010\"+TTTTTTT כשהזנב מתחיל ב-6, \"729011\"+TTTTTTT כשמתחיל ב-7; לאמת ספרת ביקורת. אומת ב-56 מוצרים מול מדילנד/קינדר טויס",
+      "share_with_barcode_or_item_number": 0.8
     },
     "live_in_catalogue": false,
     "round2": true,
@@ -1034,6 +1042,7 @@
     "platform": "ucp",
     "key": "modino",
     "name": "מודינו",
+    "endpoint": "https://6f8ca0-2.myshopify.com/api/ucp/mcp",
     "base_url": "https://modino.co.il",
     "site": "https://modino.co.il",
     "vertical": "games",
@@ -1058,7 +1067,8 @@
       "where": "sku ב-56% (מק\"ט ספק); ברקוד בדף המוצר (gtin13)",
       "share_with_barcode_or_item_number": 0.56
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -1087,7 +1097,7 @@
       "product_page": "https://uzi-toys.com/product/suitcase-accessories-dolls/"
     },
     "identifiers": {
-      "where": "sku כולל EAN ב-97% בצורה \"4006592095895 (13-679)\"",
+      "where": "sku מכיל EAN ומק\"ט יבואן בשני סדרים: \"4006592095895 (13-679)\" או \"37-019 (4062013240152)\". כלל: לקחת את הרצף היחיד של 12-13 ספרות עם ספרת ביקורת תקינה; NN-NNN הוא מק\"ט היבואן",
       "share_with_barcode_or_item_number": 0.97
     },
     "live_in_catalogue": false,
@@ -1096,44 +1106,10 @@
     "notes": "."
   },
   {
-    "platform": "woocommerce",
-    "key": "foxmind",
-    "name": "פוקסמיינד",
-    "base_url": "https://foxmind.co.il",
-    "site": "https://foxmind.co.il",
-    "vertical": "games",
-    "products": 459,
-    "priced_share": null,
-    "what_it_sells": "משחקי חשיבה וקופסא - אתר היצרן",
-    "categories": [
-      "board_games"
-    ],
-    "sample_titles": [
-      "הזחל הרעב",
-      "הכי איתן",
-      "בול בצבע"
-    ],
-    "evidence": {
-      "home_no_sale_phrase": null,
-      "product_page_no_sale_phrase": null,
-      "add_to_cart_on_product_page": false,
-      "vat_excluded_marker": null,
-      "currency": "ILS",
-      "product_page": "https://foxmind.co.il/product/vhc_snackmatch/"
-    },
-    "identifiers": {
-      "where": "sku = מק\"ט פוקסמיינד ב-98% (4 ספרות - אותו מק\"ט כמו באמיגו)",
-      "share_with_barcode_or_item_number": 0.98
-    },
-    "live_in_catalogue": false,
-    "round2": true,
-    "ready_to_enable": false,
-    "notes": "לאמת: מוצר לדוגמה במחיר 0 ובדף המוצר לא נמצא כפתור סל; 68 ב\"ארכיון מוצרים ישנים\". לא להפעיל לפני בדיקה ידנית."
-  },
-  {
     "platform": "ucp",
     "key": "popimon",
     "name": "Popimon",
+    "endpoint": "https://b8c1d9-km.myshopify.com/api/ucp/mcp",
     "base_url": "https://popimon.co.il",
     "site": "https://popimon.co.il",
     "vertical": "games",
@@ -1159,7 +1135,8 @@
       "where": "אין sku; מספר Funko (#1422) בכותרת ב-48%",
       "share_with_barcode_or_item_number": 0.48
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -1200,6 +1177,7 @@
     "platform": "ucp",
     "key": "choopy",
     "name": "Choopy",
+    "endpoint": "https://choopy-toys.myshopify.com/api/ucp/mcp",
     "base_url": "https://choopy.co.il",
     "site": "https://choopy.co.il",
     "vertical": "games",
@@ -1225,7 +1203,8 @@
     "live_in_catalogue": false,
     "round2": true,
     "ready_to_enable": true,
-    "notes": "Shopify."
+    "notes": "Shopify.",
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
   },
   {
     "platform": "woocommerce",
@@ -1261,6 +1240,42 @@
     "round2": true,
     "ready_to_enable": true,
     "notes": "."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "kitos",
+    "name": "קיטוס",
+    "base_url": "https://kitos.co.il",
+    "site": "https://kitos.co.il",
+    "vertical": "games",
+    "products": 387,
+    "priced_share": null,
+    "what_it_sells": "ערכות מדע 4M, דגמי Tamiya, רובוטיקה לילדים",
+    "categories": [
+      "hobby",
+      "toys"
+    ],
+    "sample_titles": [
+      "מטוס להרכבה Tamiya F-35A Lightning II בקנה מידה 1:72 דגם 60792",
+      "מטוס להרכבה Tamiya F-35B Lightning II בקנה מידה 1:72 דגם 60793",
+      "ערכת יצירה מוזאיקה כרית בד גור כלבים חום ORB PlushCraft"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://kitos.co.il/product/tamiya-f-35a-lightning-ii-1-72-60792/"
+    },
+    "identifiers": {
+      "where": "sku = מותג + מק\"ט יצרן ב-98% (\"TAMIYA 60792\", \"4M6211\")",
+      "share_with_barcode_or_item_number": 0.98
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "40/40 ניתנים לרכישה, טופס סל; 27/40 במלאי."
   },
   {
     "platform": "woocommerce",
@@ -1332,6 +1347,41 @@
   },
   {
     "platform": "woocommerce",
+    "key": "playetz",
+    "name": "משחק העץ",
+    "base_url": "https://playetz.co.il",
+    "site": "https://playetz.co.il",
+    "vertical": "games",
+    "products": 353,
+    "priced_share": null,
+    "what_it_sells": "צעצועי עץ, מטבחי עץ לילדים, שולחנות משחק",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "שולחן סנוקר ביליארד מתקפל לילדים 140X69X79 סמ",
+      "שולחן סנוקר מתקפל לילדים 5.5 פיט 159X80X79 ס״מ",
+      "שולחן טניס שולחן מתקפל 60 אינץ עם רגלי מתכת"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://playetz.co.il/product/zv13974/"
+    },
+    "identifiers": {
+      "where": "sku = מק\"ט יצרן ב-97% (W10B406), 24% גם בכותרת",
+      "share_with_barcode_or_item_number": 0.97
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "טופס סל בדף המוצר; רק 96 מ-353 במלאי."
+  },
+  {
+    "platform": "woocommerce",
     "key": "gltcg",
     "name": "GL TCG",
     "base_url": "https://gltcg.co.il",
@@ -1368,6 +1418,7 @@
     "platform": "ucp",
     "key": "hapopionerit",
     "name": "הפופיונרית",
+    "endpoint": "https://iuhmxy-p1.myshopify.com/api/ucp/mcp",
     "base_url": "https://hapopionerit.co.il",
     "site": "https://hapopionerit.co.il",
     "vertical": "games",
@@ -1393,7 +1444,43 @@
       "where": "sku כולל מספר Funko (SKU-funko-sabo-2108) ב-97%; \"outlet\" בסיומת = קופסה פגומה",
       "share_with_barcode_or_item_number": 0.97
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "yanshoofi",
+    "name": "ינשופי",
+    "base_url": "https://yanshoofi.co.il",
+    "site": "https://yanshoofi.co.il",
+    "vertical": "games",
+    "products": 209,
+    "priced_share": null,
+    "what_it_sells": "צעצועי התפתחות מונטסורי",
+    "categories": [
+      "toys"
+    ],
+    "sample_titles": [
+      "תשלום חוזר",
+      "משחק קוף האיזון- ללימוד חשבון בקלות",
+      "מגפיים מחממות לתינוקות COZY"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://yanshoofi.co.il/product/%d7%aa%d7%a9%d7%9c%d7%95%d7%9d-%d7%97%d7%95%d7%96%d7%a8-2/"
+    },
+    "identifiers": {
+      "where": "sku פנימי ynNNN",
+      "share_with_barcode_or_item_number": 0
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "לסנן את המוצר \"תשלום חוזר\" (לא מוצר)."
   },
   {
     "platform": "woocommerce",
@@ -1531,6 +1618,7 @@
     "platform": "ucp",
     "key": "japan2il",
     "name": "Japan2il",
+    "endpoint": "https://pokemon-collectibles-4779.myshopify.com/api/ucp/mcp",
     "base_url": "https://japan2il.com",
     "site": "https://japan2il.com",
     "vertical": "games",
@@ -1555,7 +1643,43 @@
       "where": "כמעט אין sku",
       "share_with_barcode_or_item_number": 0
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 5 מוצרים עם מחיר"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "pollitos",
+    "name": "פוליטוס",
+    "base_url": "https://pollitos.co.il",
+    "site": "https://pollitos.co.il",
+    "vertical": "games",
+    "products": 43,
+    "priced_share": null,
+    "what_it_sells": "מתקני חצר: מגלשות, נדנדות, מתחמי פעילות",
+    "categories": [
+      "outdoor"
+    ],
+    "sample_titles": [
+      "מתקן נדנדה מגלשה וסל ורוד SORPRESA",
+      "מתקן שעשועים ענק PARKO",
+      "מגלשה נגישה דגם UNICORNIO"
+    ],
+    "evidence": {
+      "home_no_sale_phrase": null,
+      "product_page_no_sale_phrase": null,
+      "add_to_cart_on_product_page": true,
+      "vat_excluded_marker": null,
+      "currency": "ILS",
+      "product_page": "https://pollitos.co.il/product/%d7%9e%d7%aa%d7%a7%d7%9f-%d7%a0%d7%93%d7%a0%d7%93%d7%94-%d7%9e%d7%92%d7%9c%d7%a9%d7%94-%d7%95%d7%a1%d7%9c-sorpresa/"
+    },
+    "identifiers": {
+      "where": "אין sku",
+      "share_with_barcode_or_item_number": 0
+    },
+    "live_in_catalogue": false,
+    "round3": true,
+    "ready_to_enable": true,
+    "notes": "קטן; מחירים 1,000+ ₪."
   },
   {
     "platform": "konimbo",
@@ -1622,6 +1746,7 @@
     "platform": "ucp",
     "key": "shoppingzol",
     "name": "שופינג זול",
+    "endpoint": "https://shopping-zol.myshopify.com/api/ucp/mcp",
     "base_url": "https://shoppingzol.co.il",
     "site": "https://shoppingzol.co.il",
     "vertical": "games",
@@ -1647,6 +1772,7 @@
     "live_in_catalogue": false,
     "round2": true,
     "ready_to_enable": true,
-    "notes": "Shopify; נדגמו 500, המספר המלא לא נספר."
+    "notes": "Shopify; נדגמו 500, המספר המלא לא נספר.",
+    "endpoint_checked": "2026-12-10: search_catalog החזיר 3 מוצרים עם מחיר"
   }
 ]

@@ -172,3 +172,76 @@
 2. האם לפנות ל-ToyHouse / דומינטור / GoodGame בבקשת פיד, כי האתרים חוסמים בוטים.
 3. חנויות מסיבות (Party Concept, HIPHIP, שיקשוק) — בפנים או בחוץ.
 
+# סבב 3 (2026-12-10)
+
+נבדקו עוד 173 דומיינים (26 מחיפושי רשת + 147 ניחושי כתובת; 50 נענו). סה"כ בשלושת הסבבים 586 דומיינים, 240 אתרים חיים. ב-`discovered-games.json` עכשיו 52 חנויות (106,827 מוצרים), 47 מוכנות להפעלה; ב-`display-only-games.json` 80.
+
+## החנויות שהוחזקו — הכרעה
+- **שיקשוק — הוסר.** בדף המוצר: "המחירים המוצגים באתר הם מחירי סיטונאות והמחיר המוצג הוא מחיר לפני מע"מ".
+- **פוקסמיינד — הוסר.** אתר יצרן לתצוגה: 40 מ-40 מוצרים במחיר 0, לא ניתנים לרכישה, כפתור "מידע נוסף" בלבד.
+- **Party Concept — הוסר מהמשחקים.** ציוד מסיבות; בדף המוצר לא נמצא טופס סל ("לא נבדק").
+- **Arcadia — מוכן להפעלה** בתנאי: 50 מוצרים יד שנייה מזוהים לפי הקטגוריה "משחקים יד שניה …" (48 גם בכותרת) — לסמן כמשומש; הזמנות מוקדמות לפי קטגוריה.
+- עדיין מוחזקות: HIPHIP, מובייל, GL TCG, Myst, פוקיזון.
+
+## חדשות בסבב 3 (כולן מוכנות להפעלה)
+- **צעצועי ענבר** (inbartoy.com, woocommerce, 2006): יבואן: דגמי Tamiya להרכבה (625), דמויות, הובי, פאזלים תלת-ממד
+- **עולם הפאזלים** (puzzleworld.co.il, ucp, 2000): פאזלים: Educa, Clementoni, Ravensburger
+- **קיטוס** (kitos.co.il, woocommerce, 387): ערכות מדע 4M, דגמי Tamiya, רובוטיקה לילדים
+- **משחק העץ** (playetz.co.il, woocommerce, 353): צעצועי עץ, מטבחי עץ לילדים, שולחנות משחק
+- **ינשופי** (yanshoofi.co.il, woocommerce, 209): צעצועי התפתחות מונטסורי
+- **פוליטוס** (pollitos.co.il, woocommerce, 43): מתקני חצר: מגלשות, נדנדות, מתחמי פעילות
+
+## רשימת "מוכן להפעלה" המעודכנת — 47 חנויות (מחליפה את רשימת סבב 2)
+| חנות | key | אתר | פלטפורמה | מוצרים | ברקוד / מספר פריט |
+|---|---|---|---|---|---|
+| טויס אר אס ישראל | toysrus | toysrus.co.il | ucp | 30735 | 98% |
+| אמיגו | amigo | amigo.co.il | woocommerce | 8791 | 35% |
+| PopStop | popstop | popstop.co.il | woocommerce | 6112 | 100% |
+| צעצועי מורן | mtoys | mtoys.co.il | woocommerce | 5022 | 5% |
+| תיבת נח | tevatnoah | tevatnoah.com | woocommerce | 4406 | 13% |
+| Brickland | brickland | brickland.co.il | ucp | 3519 | 99% |
+| הוביטק | hobbytech | hobbytech.co.il | woocommerce | 3503 | 100% |
+| קינדר טויס | kindertoys | kindertoys.co.il | woocommerce | 2860 | 16% |
+| Adinut עדינות | adinut | adinut.co.il | woocommerce | 2830 | 32% |
+| טיסני דור | dorhm | dorhm.co.il | woocommerce | 2646 | 45% |
+| מדילנד | mediland | mediland.co.il | woocommerce | 2549 | 96% |
+| להיט צעצועים | lahitoys | lahitoys.co.il | woocommerce | 2166 | 0% |
+| פאזלנד | puzzleland | puzzleland.co.il | woocommerce | 2109 | 44% |
+| מיסטר הליום | misterhelium | mister-helium.co.il | woocommerce | 2061 | 0% |
+| אולטק | alltech | alltech.co.il | woocommerce | 2056 | 0% |
+| צעצועי ענבר | inbartoy | inbartoy.com | woocommerce | 2006 | 93% |
+| עולם הפאזלים | puzzleworld | puzzleworld.co.il | ucp | 2000 | 100% |
+| Anime Market | animemarket | animemarket.co.il | ucp | 1666 | 46% |
+| צעצועי דובי | dubitoys | dubitoys.co.il | woocommerce | 1511 | 0% |
+| Arcadia | arcadia | arcadia.co.il | woocommerce | 1237 | 0% |
+| toi.shop | toishop | toishop.co.il | ucp | 1230 | 97% |
+| LEGO Store Israel | legoisrael | lego.certifiedstore.co.il | ucp | 1142 | 100% |
+| מיינדקס | mindx | mindx.co.il | woocommerce | 1125 | 0% |
+| YoniGames | yonigames | yonigames.com | woocommerce | 1040 | 0% |
+| ישראטויס | isratoys | isratoys.co.il | woocommerce | 784 | 80% |
+| פליימוביל ישראל | playmobil | playmobil.co.il | woocommerce | 736 | 100% |
+| עולם הצעצוע | toyworld | toy-world.co.il | woocommerce | 637 | 0% |
+| Avora | avora | avora.co.il | woocommerce | 586 | 0% |
+| מודינו | modino | modino.co.il | ucp | 497 | 56% |
+| צעצועי עוזי | uzitoys | uzi-toys.com | woocommerce | 483 | 97% |
+| Popimon | popimon | popimon.co.il | ucp | 451 | 48% |
+| שלט רחוק | shalatrc | shalat-rc.co.il | woocommerce | 437 | 90% |
+| Choopy | choopy | choopy.co.il | ucp | 435 | 0% |
+| מג'יקידס | magikids | magikids.co.il | woocommerce | 434 | 0% |
+| קיטוס | kitos | kitos.co.il | woocommerce | 387 | 98% |
+| JEDCARDS | jedcards | jedcards.com | woocommerce | 372 | 0% |
+| סופר טוי | supertoy | supertoy.co.il | woocommerce | 361 | 79% |
+| משחק העץ | playetz | playetz.co.il | woocommerce | 353 | 97% |
+| הפופיונרית | hapopionerit | hapopionerit.co.il | ucp | 279 | 97% |
+| ינשופי | yanshoofi | yanshoofi.co.il | woocommerce | 209 | 0% |
+| Toystore | toystore | toystore.co.il | woocommerce | 172 | 0% |
+| טוילנד | toyland | toyland.co.il | konimbo | 131 | ? |
+| Pokebliss | pokebliss | pokebliss.co.il | woocommerce | 108 | 0% |
+| גירודים | girudim | girudim.co.il | woocommerce | 102 | 0% |
+| Japan2il | japan2il | japan2il.com | ucp | 48 | 0% |
+| פוליטוס | pollitos | pollitos.co.il | woocommerce | 43 | 0% |
+| שופינג זול | shoppingzol | shoppingzol.co.il | ucp | לא נספר | 32% |
+
+## קראולרים ייעודיים — מועמדים שנמצאו בסבב 3 (לא נכתבו, לא נבדקו עד הסוף)
+במבינו (mybambino.co.il, ~9,000 כתובות), ברלה צעצועים (~2,100), מגן צעצועים (Magento), Green Queen (פאזלים), Player1 וצומת ספרים מסבב 2. רשת הפנינג (33 סניפים) — אין מכירה אונליין.
+
