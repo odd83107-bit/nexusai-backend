@@ -314,7 +314,7 @@ _BOARDS = [(r"הכל כלול|הכול כלול|אול אינקלוסיב|all[ -
 _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])", "SPA"),
               (r"(?<![א-ת])[בלו]?בריכה(?![א-ת])|(?<![a-z])pool(?![a-z])", "POOL"),
               (r"חדר כושר|(?<![a-z])gym(?![a-z])", "GYM"),
-              (r"קרוב לים|קרוב לחוף|ליד הים|על הים|על חוף הים|(?<![א-ת])[בלו]?חוף(?![א-ת])|(?<![a-z])(?:near the sea|beach(?:front)?)(?![a-z])", "BEACH")]
+              (r"קרוב לים|קרוב לחוף|ליד הים|ליד החוף|על הים|על חוף הים|(?<![א-ת])[בלו]?חוף(?![א-ת])|(?<![a-z])(?:near the sea|beach(?:front)?)(?![a-z])", "BEACH")]
 
 # Optional hook set by the server: PRODUCT_PROBE(query) -> True when the catalogue has exact matches for the whole
 # query. A place name that is also part of a product name ("Pocket", "Milano") is then NOT travel unless the
@@ -324,7 +324,7 @@ PRODUCT_PROBE = None
 _REQUESTS = [
     ("pets", r"(?<![א-ת])(?:עם\s+|ו)?(?:ה)?(?:כלבים|כלבה|כלב|חתולים|חתולה|חתול|חיות מחמד|חיית מחמד|בעלי חיים|בעל חיים)(?![א-ת])(?:\s+שלי)?|(?<![a-z])(?:with (?:a |my )?)?(?:dogs?|cats?|pets?)(?![a-z])|pet[- ]friendly|dog[- ]friendly"),
     ("access", r"(?<![א-ת])(?:(?:נגיש|נגישה|נגישות)(?:\s+[לב]?כ(?:יסא|סא) גלגלים)?|[לב]?כ(?:יסא|סא) גלגלים|נכה|נכים|מוגבל בניידות)(?![א-ת])|wheelchair|accessible"),
-    ("parking", r"(?<![א-ת])[בל]?(?:חניה|חנייה)(?![א-ת])|(?<![a-z])parking(?![a-z])"),
+    ("parking", r"(?<![א-ת])[בלו]?(?:חניה|חנייה)(?![א-ת])|(?<![a-z])parking(?![a-z])"),
     ("kosher", r"(?<![א-ת])(?:כשר|כשרה|כשרות)(?![א-ת])|(?<![a-z])kosher(?![a-z])"),
     ("jacuzzi", r"(?<![א-ת])[בלו]?גקוזי(?![א-ת])|(?<![a-z])(?:jacuzzi|hot tub)(?![a-z])"),
     ("cot", r"(?<![א-ת])(?:עריסה|מיטת תינוק|מיטת תינוקות)(?![א-ת])|(?<![a-z])(?:crib|baby cot)(?![a-z])"),
@@ -803,6 +803,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["adults"] = 2
         elif re.search(r"(?<![א-ת])(?:לבד|solo|alone|עבורי)(?![א-ת])|just me|for me|only me", w):
             out["adults"] = 1
+        elif (out["children"] or out["infants"]) and re.search(r"(?<![א-ת])אני\s*ו[\s-]*(?![א-ת])", w):
+            out["adults"] = 1                                   # "אני ו-3 ילדים"
         elif re.search(r"(?<![א-ת])(?:אמא ואבא|אבא ואמא|הורים|סבא וסבתא|סבתא וסבא)(?![א-ת])", w):
             out["adults"] = 2
         elif re.search(r"(?<![א-ת])(?:אמא|אימא|אבא)(?![א-ת])", w):

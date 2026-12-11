@@ -514,6 +514,29 @@ def test_spoken_hebrew_phrasings():
     assert len(PH) >= 50 and not bad, bad[:10]
 
 
+def test_spoken_hebrew_hotels():
+    from travel.tests.phrasings5 import CASES as PH
+    keys = {"am": "amenities", "rq": "requests", "bd": "boards"}
+    bad = []
+    for q, dest, ex in PH:
+        r = parse(q, None, TODAY)
+        s = r["slots"]
+        if not r["is_travel"] or r["intent"] != "stay":
+            bad.append((q, "intent")); continue
+        if (s.get("destination") or {}).get("name_he") != dest:
+            bad.append((q, "dest %s" % (s.get("destination") or {}).get("name_he")))
+        for k, v in ex.items():
+            if k == "dm":
+                if not str(s.get("depart") or "").startswith(v):
+                    bad.append((q, "date"))
+            elif k in keys:
+                if sorted(s.get(keys[k]) or []) != sorted(v):
+                    bad.append((q, "%s=%s" % (k, s.get(keys[k]))))
+            elif s.get(k) != v:
+                bad.append((q, "%s=%s" % (k, s.get(k))))
+    assert len(PH) >= 40 and not bad, bad[:10]
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
