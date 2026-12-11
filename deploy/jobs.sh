@@ -28,11 +28,14 @@ LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
 # Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=4; FRESH_BATCH=120
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=2; FRESH_BATCH=24
 elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3; FRESH_KONIMBO=4; FRESH_BATCH=40
 else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; FRESH_KONIMBO=2; FRESH_BATCH=40; fi
 GROCERY_DIR=$STATE/grocery   # mounted read-only into the backend as /grocery (GROCERY_DB=/grocery/grocery.db)
 GROCERY_MEMORY=1200m
+# FRESH_BATCH: the new-store lane takes only what it can finish in its 30-minute run. Every store of a batch is also
+# skipped by the regular round while the run lasts; with 120 a batch, most were never started before the run was
+# cut, so neither the lane nor the round crawled them (11 Dec).
 MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
 
 log() { echo "$(date -u +%FT%TZ) [$JOB] $*" >> "$LOG"; }
@@ -165,7 +168,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 ExecStart=$self fx
-TimeoutStartSec=120
+TimeoutStartSec=900
 EOF
   cat > /etc/systemd/system/nexus-fx.timer <<'EOF'
 [Unit]
@@ -234,11 +237,26 @@ EOF
   else
     rm -f /opt/nexus/crawl.sh.new
   fi
+  # The owner's tool for putting a secret on the server by hand (see deploy/OWNER_SECRETS.md).
+  if image=$(live_image) && docker run --rm --network none "$image" cat /app/deploy/nexus-secret 2>/dev/null | tr -d '\r' > /usr/local/bin/nexus-secret.new \
+     && [ -s /usr/local/bin/nexus-secret.new ] && bash -n /usr/local/bin/nexus-secret.new; then
+    chmod 755 /usr/local/bin/nexus-secret.new && mv -f /usr/local/bin/nexus-secret.new /usr/local/bin/nexus-secret
+  else
+    rm -f /usr/local/bin/nexus-secret.new
+  fi
+  # The updater looks for a new commit 75 seconds after its last run ended (was 3 minutes).
+  mkdir -p /etc/systemd/system/nexus-update.timer.d
+  printf "[Timer]
+OnUnitInactiveSec=
+OnBootSec=45
+OnUnitInactiveSec=75
+" > /etc/systemd/system/nexus-update.timer.d/nexus.conf
   # Housekeeping that is always safe: package-manager cache and old systemd journal.
   dnf clean all >/dev/null 2>&1; journalctl --vacuum-size=40M >/dev/null 2>&1
   systemctl daemon-reload
   systemctl enable --now nexus-merge.timer nexus-monitor.timer nexus-sample.timer nexus-fresh.timer nexus-secupdate.timer nexus-grocery.timer nexus-fx.timer >/dev/null 2>&1
   grep -q '^TRAVEL_FX_USD_ILS=' "$STATE/runtime.env" 2>/dev/null || fx
+  [ -s "$PUB/public/category_report.txt" ] || systemctl start --no-block nexus-fx.service
   # The very first load does not wait for the night.
   [ -s "$GROCERY_DIR/grocery.db" ] || systemctl start --no-block nexus-grocery.service
   log "timers installed"
@@ -359,9 +377,9 @@ public_summary() {
   mkdir -p "$PUB/public"
   python3 - "$PUB/status/rounds.log" "$STATE/pending.json" "$IL_LOG" "$WORK/fresh.out" "$STATE/fresh_running" \
             "$STATE/crawl.parallel" "$STATE/crawl.konimbo" "$STATE/grocery.done" "$FRESH_PARALLEL" "$FRESH_KONIMBO" \
-            > "$PUB/public/summary.json.tmp" 2>/dev/null <<'PY' && mv "$PUB/public/summary.json.tmp" "$PUB/public/summary.json"
-import json, re, sys, time
-rounds, pend_path, il_log, fresh_out, running_path, par, kon, groc, fpar, fkon = sys.argv[1:11]
+            "$STATE/store_seen.json" > "$PUB/public/summary.json.tmp" 2>/dev/null <<'PY' && mv "$PUB/public/summary.json.tmp" "$PUB/public/summary.json"
+import json, os, re, sys, time
+rounds, pend_path, il_log, fresh_out, running_path, par, kon, groc, fpar, fkon, seen_path = sys.argv[1:12]
 def text(p, tail=0):
     try:
         t = open(p, encoding="utf-8", errors="replace").read()
@@ -375,23 +393,72 @@ def load(p):
         return {}
 fmt = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)) if t else None
 def classify(msg):
-    m = re.match(r"saved (\d+) in (\d+)s", msg)
+    took = re.search(r" in (\d+)s\s*$", msg)
+    secs = int(took.group(1)) if took else None
+    m = re.match(r"saved (\d+)( \(partial)?", msg)
     if m:
-        return {"ok": True, "products": int(m.group(1)), "seconds": int(m.group(2))}
+        c = {"ok": True, "products": int(m.group(1)), "seconds": secs}
+        if m.group(2):
+            c["partial"] = True          # stopped by the per-store time limit: what it found is saved
+        return c
     if msg.startswith("skipped"):
         return None
     err = re.search(r"stored, ([A-Za-z_.]+)", msg)
     code = re.search(r"HTTP (\d{3})", msg)
     kind = "blocked" if ("Blocked" in msg or "bot gate" in msg or "Just a moment" in msg or (code and code.group(1) in ("403", "429"))) \
         else (err.group(1) if err else ("found nothing" if "0 found" in msg else "partial" if "partial" in msg else "not saved"))
-    return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None}
+    return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None, "seconds": secs,
+            "kept_old": msg.startswith("KEPT OLD"),
+            "message": re.sub(r" in \d+s\s*$", "", msg)[:200]}   # reason + HTTP + start of the body: challenge vs our bug
 stores = {}
-for source, body in (("round", text(il_log, 600000)), ("new-store lane", text(fresh_out))):
+# When each store was last crawled and last saved: the logs carry no time per store, so an outcome is stamped when
+# this summary first sees it (it runs every minute). A new outcome = a new log line, or the same line in a new
+# round / new-store run. Kept in $STATE/store_seen.json across rounds.
+seen = load(seen_path)
+il_body = text(il_log, 600000)
+starts = re.findall(r"^\[round\] start (\S+)", il_body, re.M)
+fresh_run = ""   # fresh.out grows during a run (its time changes): a repeat of the exact line, seconds included, is rare
+now = time.time()
+for source, body, run in (("round", il_body, starts[-1] if starts else ""), ("new-store lane", text(fresh_out), fresh_run)):
     for key, msg in re.findall(r"^\[crawl\] ([a-z0-9_\-]+): (.*)$", body, re.M):
         c = classify(msg)
         if c:
             c["from"] = source
             stores[key] = c
+            sig = "%s|%s|%s" % (source, run, msg)
+            e = seen.setdefault(key, {})
+            if e.get("sig") != sig:
+                e["sig"] = sig
+                e["crawled"] = now
+                if c.get("ok"):
+                    e["saved"] = now
+                    e["prev"], e["count"] = e.get("count"), c["products"]
+                    e["count_at"] = now
+# Drops: a save that kept 30% fewer rows (or 500 fewer) than the store's previous save, and KEPT OLD lines (the new
+# crawl found much less than is stored, so the old rows stay). Last 24 hours only.
+drops = []
+for key, c in stores.items():
+    e = seen.get(key, {})
+    if c.get("ok") and e.get("prev") and now - e.get("count_at", 0) < 86400:
+        b, a = e["prev"], e["count"]
+        if a < b * 0.7 or b - a >= 500:
+            drops.append({"store": key, "before": b, "after": a, "kept_old": False, "partial": bool(c.get("partial")),
+                          "at": fmt(e["count_at"])})
+    elif c.get("kept_old") and now - e.get("crawled", 0) < 86400:
+        m = re.search(r"(\d+) found vs (\d+) stored", c.get("message", ""))
+        if m and int(m.group(2)) > 0:
+            drops.append({"store": key, "before": int(m.group(2)), "after": int(m.group(1)), "kept_old": True,
+                          "at": fmt(e.get("crawled"))})
+drops.sort(key=lambda d: d["after"] - d["before"])
+for key, c in stores.items():
+    e = seen.get(key, {})
+    c["last_crawled_at"] = fmt(e.get("crawled"))
+    c["last_saved_at"] = fmt(e.get("saved"))
+try:
+    json.dump(seen, open(seen_path + ".tmp", "w"))
+    os.replace(seen_path + ".tmp", seen_path)
+except OSError:
+    pass
 pending = load(pend_path)
 untried = {k: v for k, v in pending.items() if not v.get("last_try")}
 per = {}
@@ -413,10 +480,35 @@ out = {
         "tried_and_gave_nothing": sorted(k for k, v in pending.items() if v.get("last_try")),
     },
     "grocery_last_load": text(groc).strip() or None,
+    "heaviest": [{"store": k, "minutes": round(v["seconds"] / 60), "partial": bool(v.get("partial")), "saved": v.get("products"),
+                  "lane": "slow" if v["seconds"] >= 2700 else "fast"}
+                 for k, v in sorted(stores.items(), key=lambda kv: -(kv[1].get("seconds") or 0))[:30] if v.get("seconds")],
+    "drops": drops,
     "stores": dict(sorted(stores.items())),
 }
 print(json.dumps(out, ensure_ascii=False, indent=1))
 PY
+}
+
+# Once a day (with the exchange rates): every store's verticals, row count and first-level categories, from the
+# full merged catalogue, at https://<server>/data/public/category_report.txt (no key). Replaced only when changed.
+catreport() {
+  local image
+  image=$(live_image) || return 0
+  [ -s "$WORK/catalog.db" ] || return 0
+  mkdir -p "$PUB/public"
+  if docker run --rm --network none --cpu-shares 128 --memory 600m --memory-swap 600m -v "$WORK":/data:ro \
+       -e CATALOG_DB=/data/catalog.db -e PYTHONIOENCODING=utf-8 "$image" python -m catalog.category_report 200 \
+       > "$PUB/public/category_report.txt.tmp" 2>/dev/null && [ -s "$PUB/public/category_report.txt.tmp" ]; then
+    if cmp -s "$PUB/public/category_report.txt.tmp" "$PUB/public/category_report.txt"; then
+      rm -f "$PUB/public/category_report.txt.tmp"
+    else
+      mv -f "$PUB/public/category_report.txt.tmp" "$PUB/public/category_report.txt"
+      log "category report refreshed: $(wc -l < "$PUB/public/category_report.txt") lines"
+    fi
+  else
+    rm -f "$PUB/public/category_report.txt.tmp"; log "category report not produced"
+  fi
 }
 
 # The Bank of Israel's representative rates (public API, no key) for showing foreign flight prices in shekels:
@@ -450,12 +542,101 @@ sample() {
   tune
   close_scraper_port
   round_step
+  fresh_cap
+  probe
+}
+
+# What a store's site answers to THIS server (not to an office PC): for each key in deploy/probe_stores.txt, the
+# robots.txt and home page with the crawler's browser headers, over IPv4 and over IPv6. Runs when the list changes
+# and otherwise once an hour; one request per URL, 2 seconds apart. Read-only; nothing is retried or worked around.
+probe() {
+  local image list sum
+  image=$(live_image) || return 0
+  list=$(docker run --rm --network none "$image" cat /app/deploy/probe_stores.txt 2>/dev/null | tr -d '\r' | grep -v '^#' | grep .) || return 0
+  sum=$(md5sum <<< "$list" | cut -d' ' -f1)
+  if [ "$sum" = "$(cat "$STATE/probe.sum" 2>/dev/null)" ] && [ -n "$(find "$PUB/public/probe.txt" -mmin -60 2>/dev/null)" ]; then return 0; fi
+  [ "${1:-}" = run ] || {
+    # The minute sampler is a short systemd job that kills what it leaves behind: the probe runs as its own unit.
+    systemctl is-active --quiet nexus-probe.service || systemd-run --quiet --no-block --collect --unit=nexus-probe /opt/nexus/jobs.sh probe
+    return 0
+  }
+  mkdir -p "$PUB/public"
+  ( exec 7>/run/nexus-probe.lock; flock -n 7 || exit 0
+    docker run --rm --network none "$image" python -c '
+import sys
+from catalog.stores import STORES_BY_VERTICAL
+want = sys.argv[1:]
+seen = {}
+for stores in STORES_BY_VERTICAL.values():
+    for s in stores:
+        inner = getattr(s, "inner", s)
+        base = getattr(inner, "base", "") or getattr(inner, "BASE", "") or getattr(type(inner), "BASE", "")
+        if not base:
+            import importlib
+            try:
+                base = getattr(importlib.import_module(type(inner).__module__), "BASE", "")
+            except Exception:
+                base = ""
+        seen.setdefault(s.KEY, base)
+for k in want:
+    print(k, seen.get(k) or "-")
+' $list > "$STATE/probe.targets" 2>/dev/null
+    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    {
+      echo "# written $(date -u +%FT%TZ) from this server; columns: key, family, path, http code, bytes, seconds, remote address, notes"
+      while read -r key base; do
+        [ "$base" = "-" ] && { echo "$key  (not in the registry of the live version)"; continue; }
+        base=${base%/}
+        for fam in 4 6; do
+          for path in /robots.txt /; do
+            out=$(curl -s -$fam -m 25 -o "$STATE/probe.body" -D "$STATE/probe.head" -w '%{http_code} %{size_download} %{time_total} %{remote_ip}' \
+                  -A "$UA" -H 'Accept: text/html,application/json,*/*' -H 'Accept-Language: he-IL,he;q=0.9,en;q=0.8' \
+                  "$base$path" 2>&1 | tail -1)
+            note=$(python3 - "$STATE/probe.body" "$STATE/probe.head" <<'PY' 2>/dev/null
+import re, sys
+b = open(sys.argv[1], "rb").read()[:400000].decode("utf-8", "replace")
+h = open(sys.argv[2], "rb").read().decode("latin-1", "replace").lower()
+n = []
+t = re.search(r"<title[^>]*>(.*?)</title>", b, re.S | re.I)
+if t: n.append("title=" + re.sub(r"\s+", " ", t.group(1)).strip()[:60])
+for word, test in (("cloudflare", "cf-ray" in h or "cloudflare" in h), ("challenge", "just a moment" in b.lower() or "cf-chl" in b or "captcha" in b.lower()),
+                   ("konimbo-items", 'id="item_id_' in b), ("redirect=" + (re.search(r"^location: *(\S+)", h, re.M).group(1)[:80] if re.search(r"^location: *(\S+)", h, re.M) else ""), "location:" in h)):
+    if test: n.append(word)
+print(" ".join(n))
+PY
+)
+            echo "$key  v$fam  $path  $out  $note"
+            sleep 2
+          done
+        done
+      done < "$STATE/probe.targets"
+    } > "$PUB/public/probe.txt.tmp" 2>&1 && mv -f "$PUB/public/probe.txt.tmp" "$PUB/public/probe.txt"
+    rm -f "$STATE/probe.body" "$STATE/probe.head"
+    echo "$sum" > "$STATE/probe.sum"
+  )
+}
+
+# A run of the new-store lane is stopped after 30 minutes: what finished is merged, and the queue is read again,
+# so stores registered meanwhile (a whole new vertical, say) never wait hours behind a few slow shops. A store
+# that was cut off is crawled by the regular round, which has the long time limit.
+fresh_cap() {
+  local pid age
+  pid=$(pgrep -f 'CATALOG_DB=/data/fresh.db' | head -1)
+  [ -n "$pid" ] || return 0
+  age=$(ps -o etimes= -p "$pid" 2>/dev/null | tr -d ' ')
+  [ "${age:-0}" -gt 1800 ] || return 0
+  # The crawl is the only container whose command is "catalog.crawl all ..." (the regular round runs on the host).
+  # It is killed by container id: a signal to the docker client is not enough, Python as process 1 ignores it.
+  local ids
+  ids=$(docker ps --no-trunc --format '{{.ID}} {{.Command}}' 2>/dev/null | grep 'catalog.crawl all' | cut -d' ' -f1)
+  [ -n "$ids" ] || return 0
+  docker kill $ids >/dev/null 2>&1 && log "new-store run stopped after $(( age / 60 )) minutes; the queue is read again"
 }
 
 # A one-time step in the regular round's parallelism, decided by hand after a measured round. When ROUND_STEP
 # changes, the two limits are set to its values for the next round; a round that is running finishes on the limits
 # it started with. After that the tuner moves the general limit as before.
-ROUND_STEP="2026-12-10c 20 8"
+ROUND_STEP="2026-12-11a 20 4"
 round_step() {
   [ "$TOTAL_MB" -ge 7000 ] || return 0
   [ "$(cat "$STATE/round.step" 2>/dev/null)" = "$ROUND_STEP" ] && return 0
@@ -469,19 +650,20 @@ round_step() {
 # After a crawl round ends: report it and choose the next round's parallelism, one step at a time.
 # Up (6 -> 10 -> 16 -> 24) while memory and the site stayed comfortable; down when either did not.
 tune() {
-  local end start p k ends starts dur report next nextk
+  local end start p k ends starts dur report next nextk kind
   end=$(grep -a '^\[round\] end ' "$IL_LOG" 2>/dev/null | tail -1) || return 0
   [ -n "$end" ] && [ "$end" != "$(cat "$STATE/round.last" 2>/dev/null)" ] || return 0
   echo "$end" > "$STATE/round.last"
   start=$(grep -a '^\[round\] start ' "$IL_LOG" | tail -1)
   p=$(sed -n 's/.*parallel=\([0-9]*\).*/\1/p' <<< "$start")
   k=$(sed -n 's/.*konimbo=\([0-9]*\).*/\1/p' <<< "$start"); [ -n "$k" ] || k=8
+  kind=$(sed -n 's/.* kind=\([a-z]*\).*/\1/p' <<< "$start"); [ -n "$kind" ] || kind=full
   starts=$(date -d "$(cut -d' ' -f3 <<< "$start")" +%s 2>/dev/null) || return 0
   ends=$(date -d "$(cut -d' ' -f3 <<< "$end")" +%s 2>/dev/null) || return 0
   dur=$(( ends - starts ))
-  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json "$k" <<'PY'
+  report=$(python3 - "$PUB/status/metrics.log" "$starts" "$ends" "$p" "$dur" /home/ec2-user/il_crawl_times.json "$k" "$kind" <<'PY'
 import json, sys
-path, a, b, p, dur, times, k = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7])
+path, a, b, p, dur, times, k, kind = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6], int(sys.argv[7]), sys.argv[8]
 rows = [l.split() for l in open(path) if l.strip()]
 rows = [r for r in rows if len(r) >= 8 and a <= int(r[0]) <= b]
 avail = min((int(r[3]) for r in rows), default=-1)
@@ -495,7 +677,9 @@ ladder = [6, 10, 16, 20, 24, 32]
 i = max([k for k, v in enumerate(ladder) if v <= p] or [0])
 # Konimbo shops share one platform: with 16 at once (plus the new-store lane) it answered 403/captcha to five
 # shops in the round of 10 Dec. That is the stores' limit, not ours, so this lane stays at 8 and is not tuned up.
-kl = [8]
+# 11 Dec: from this server Konimbo answers a 1,648-byte "go to the requested page" page (200 or 403) to 25 shops it serves
+# normally elsewhere: a block on our address. The lane goes to 4 (new-store lane 2) and is never tuned up.
+kl = [4]
 j = max([n for n, v in enumerate(kl) if v <= k] or [0])
 # The machine has two cores: a load that stays near 4 is the ceiling, above 6 the site starts to feel it.
 if avail >= 0 and (avail < 200 or p90 > 1500 or fails > 2 or load > 6):
@@ -505,6 +689,8 @@ elif avail >= 350 and 0 <= p90 <= 1000 and fails == 0 and load < 4:
     nxt, nk = ladder[min(i + 1, len(ladder) - 1)], kl[min(j + 1, len(kl) - 1)]
 else:
     nxt, nk = p, k
+if kind == "full" and nxt > p:
+    nxt, nk = p, k      # the limits go up only on the fast rounds, the common case
 try:
     t = json.load(open(times))
 except Exception:
@@ -513,8 +699,8 @@ longest = sorted(t.items(), key=lambda x: -x[1])[:8]
 work = "%d stores, %.1f store-hours of crawling" % (len(t), sum(t.values()) / 3600)
 print(nxt)
 print(nk)
-print("round parallel=%d konimbo=%d took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | %s | longest: %s | next parallel=%d konimbo=%d" % (
-    p, k, dur / 3600, len(rows), avail, used, load, p90, fails, low, work, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
+print("round parallel=%d konimbo=%d kind=%s took %.1fh | samples %d | min available %d MB, max used %d MB, max load %.1f | search p90 %d ms, failed %d | fewest products %d | %s | longest: %s | next parallel=%d konimbo=%d" % (
+    p, k, kind, dur / 3600, len(rows), avail, used, load, p90, fails, low, work, ", ".join("%s %.1fh" % (n, v / 3600) for n, v in longest), nxt, nk))
 PY
 ) || return 0
   next=$(sed -n 1p <<< "$report"); nextk=$(sed -n 2p <<< "$report")
@@ -581,6 +767,9 @@ PY
 # The caller holds the merge lock and has set $image.
 apply_merge() {
   local before after started=$(date +%s)
+  # Never during a deploy: a merge, and the catalogue reload it causes in the running slots, compete with the new
+  # slot's catalogue load for the two cores; on 11 Dec three deploys missed their load limit that way. Wait for it.
+  ( flock -w 1200 9 || true ) 9>/run/nexus-update.lock
   before=$(count "$WORK/catalog.db")
   cp "$WORK/catalog.db" "$WORK/next.db"
   if ! docker run --rm --network none --cpu-shares 256 --memory "$MERGE_MEMORY" --memory-swap "$MERGE_MEMORY" -v "$WORK":/data -e CATALOG_DB=/data/next.db \
@@ -711,20 +900,29 @@ for vertical, stores in STORES_BY_VERTICAL.items():
                           "woo": type(s).__name__ == "WooStore"}))
 ' > "$STATE/registry.jsonl" 2>/dev/null || { log "could not read the store registry"; return 1; }
   keys=$(python3 - "$STATE/registry.jsonl" "$WORK/catalog.db" "$STATE/pending.json" "$STATE/store_hashes.json" \
-           /home/ec2-user/il_crawl_running "$FRESH_BATCH" <<'PY'
+           /home/ec2-user/il_crawl_running "$FRESH_BATCH" /home/ec2-user/il_crawl_times.json <<'PY'
 import json, os, sqlite3, sys, time
 reg_path, cat, pend_path, hash_path, running_path = sys.argv[1:6]
 batch = int(sys.argv[6])
+times_path = sys.argv[7]
 reg = [json.loads(l) for l in open(reg_path) if l.strip()]
 have = {}
-if os.path.exists(cat):
-    have = dict(sqlite3.connect(cat).execute("SELECT store, COUNT(*) FROM products GROUP BY store").fetchall())
+try:
+    # Read-only, and wait if a merge is writing: on 11 Dec a read during a merge came back empty, every live store
+    # then looked new, and about 250 long-live stores were crawled again in the new-store lane.
+    con = sqlite3.connect("file:%s?mode=ro" % cat, uri=True, timeout=120)
+    have = dict(con.execute("SELECT store, COUNT(*) FROM products GROUP BY store").fetchall())
+    con.close()
+except Exception:
+    have = {}
+if len(have) < 50:
+    sys.exit(0)          # the catalogue could not be read properly: decide nothing this time
 def load(p):
     try:
         return json.load(open(p))
     except Exception:
         return {}
-pending, hashes = load(pend_path), load(hash_path)
+pending, hashes, times = load(pend_path), load(hash_path), load(times_path)
 try:
     running = {l.strip() for l in open(running_path) if l.strip()}
 except OSError:
@@ -742,6 +940,13 @@ for r in reg:
     else:
         pending.setdefault(k, {"since": now, "why": "no products yet"})
     hashes[k] = r["hash"]
+    # A live store whose last crawl took 45 minutes or more belongs to the regular full round: under this lane's
+    # 28-minute limit it saved fewer rows than it had (gardencenter, sipurpashut, ybook on 11 Dec, -11k products).
+    # A live store whose crawler changed waits for the regular round too: a changed crawler may now take longer
+    # (michlol moving to per-product price pages, about 70 minutes) and this lane would save it short.
+    if have.get(k) and (changed or times.get(k, 0) >= 45 * 60):
+        pending.pop(k, None)
+        continue
     p = pending.get(k)
     if not p or k in running:
         continue
@@ -783,7 +988,7 @@ PY
   rm -f "$WORK/fresh.db"
   printf '%s\n' $keys > "$STATE/fresh_running"; chmod 644 "$STATE/fresh_running"
   docker run --rm --network host --cpu-shares 128 --memory "$FRESH_MEMORY" --memory-swap "$FRESH_MEMORY" -v "$WORK":/data \
-    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=180 \
+    -e CATALOG_DB=/data/fresh.db -e CRAWL_PARALLEL="$FRESH_PARALLEL" -e CRAWL_KONIMBO_PARALLEL="$FRESH_KONIMBO" -e CRAWL_STORE_MINUTES=28 \
     -e CRAWL_SKIP_FILE=/regular/il_crawl_running -e PYTHONIOENCODING=utf-8 \
     -v /home/ec2-user:/regular:ro \
     "$image" python -m catalog.crawl all $keys > "$WORK/fresh.out" 2>&1 &
@@ -896,6 +1101,7 @@ case "$JOB" in
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
   grocery) grocery; status ;;
-  fx) fx ;;
+  probe) probe run ;;
+  fx) fx; catreport ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
