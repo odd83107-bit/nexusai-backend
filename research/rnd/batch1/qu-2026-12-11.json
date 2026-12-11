@@ -5864,13 +5864,13 @@
 }
 },
 "מחפש מתנה לבן 10 שאוהב משחקים": {
-"rewrite": "משחק לילדים",
+"rewrite": "משחק לגיל 10",
 "vertical": "games",
 "typed_vertical": "electronics",
 "budget_max": null,
 "gate": {
-"before": 0.0,
-"after": 1.0
+"before": 0.33,
+"after": 0.67
 }
 },
 "מצלמה לצילום ילדים בתנועה": {
@@ -5924,14 +5924,17 @@
 }
 },
 "מה ההבדל בין איירפודס פרו ל-4": {
-"rewrite": "AirPods Pro",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.33,
-"after": 1.0
+"split": [
+{
+"rewrite": "Apple AirPods Pro",
+"vertical": "electronics"
+},
+{
+"rewrite": "Apple AirPods 4",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "מייבש שיער שלא שורף": {
 "rewrite": "מייבש שיער",
@@ -6554,24 +6557,30 @@
 }
 },
 "jbl flip 6 vs flip 7": {
-"rewrite": "JBL Flip",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"split": [
+{
+"rewrite": "JBL Flip 6",
+"vertical": "electronics"
+},
+{
+"rewrite": "JBL Flip 7",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "airpods 4 או airpods pro 2": {
-"rewrite": "AirPods",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"split": [
+{
+"rewrite": "Apple AirPods 4",
+"vertical": "electronics"
+},
+{
+"rewrite": "Apple AirPods Pro 2",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "sony xm5 מול bose qc45": {
 "rewrite": "אוזניות Sony WH-1000XM5",
@@ -6584,54 +6593,69 @@
 }
 },
 "מה יותר טוב דייסון או שארק": {
+"split": [
+{
 "rewrite": "שואב אבק Dyson",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"vertical": "electronics"
+},
+{
+"rewrite": "שואב אבק Shark",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "apple watch se או series 10": {
-"rewrite": "Apple Watch",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"split": [
+{
+"rewrite": "Apple Watch SE",
+"vertical": "electronics"
+},
+{
+"rewrite": "Apple Watch Series 10",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "galaxy watch 7 מול apple watch": {
-"rewrite": "שעון חכם",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"split": [
+{
+"rewrite": "Samsung Galaxy Watch 7",
+"vertical": "electronics"
+},
+{
+"rewrite": "Apple Watch",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "נספרסו או דלונגי": {
-"rewrite": "מכונת קפה",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.67,
-"after": 1.0
+"split": [
+{
+"rewrite": "מכונת קפה Nespresso",
+"vertical": "electronics"
+},
+{
+"rewrite": "מכונת קפה DeLonghi",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "רובורוק או אקווקס": {
-"rewrite": "שואב אבק רובוטי",
-"vertical": "electronics",
-"typed_vertical": "electronics",
-"budget_max": null,
-"gate": {
-"before": 0.0,
-"after": 1.0
+"split": [
+{
+"rewrite": "Roborock",
+"vertical": "electronics"
+},
+{
+"rewrite": "Ecovacs",
+"vertical": "electronics"
 }
+],
+"typed_vertical": "electronics"
 },
 "kindle או kobo": {
 "rewrite": "Kindle",
@@ -7004,7 +7028,7 @@
 }
 },
 "מתנה לאמא טכנולוגית": {
-"rewrite": "מתנה",
+"rewrite": "שעון חכם",
 "vertical": "electronics",
 "typed_vertical": "electronics",
 "budget_max": null,
@@ -7614,8 +7638,8 @@
 }
 },
 "ספר מתנה לאישה": {
-"rewrite": "מתנה",
-"vertical": "books",
+"rewrite": "רב מכר",
+"vertical": "furniture",
 "typed_vertical": "books",
 "budget_max": null,
 "gate": {
@@ -8414,8 +8438,8 @@
 }
 },
 "ספר מתנה לחיילת": {
-"rewrite": "מתנה",
-"vertical": "books",
+"rewrite": "רב מכר",
+"vertical": "furniture",
 "typed_vertical": "books",
 "budget_max": null,
 "gate": {
@@ -12654,7 +12678,7 @@
 }
 },
 "מתנה לחתונה מכשיר חשמלי": {
-"rewrite": "מתנה",
+"rewrite": "מכונת קפה",
 "vertical": "electronics",
 "typed_vertical": "electronics",
 "budget_max": null,
@@ -15241,6 +15265,372 @@
 "gate": {
 "before": 0.0,
 "after": 0.33
+}
+},
+"מקרר סמסונג או lg": {
+"split": [
+{
+"rewrite": "מקרר Samsung",
+"vertical": "electronics"
+},
+{
+"rewrite": "מקרר LG",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מכונת כביסה בוש או סימנס": {
+"split": [
+{
+"rewrite": "מכונת כביסה Bosch",
+"vertical": "electronics"
+},
+{
+"rewrite": "מכונת כביסה Siemens",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מזגן תדיראן או אלקטרה": {
+"split": [
+{
+"rewrite": "מזגן תדיראן",
+"vertical": "electronics"
+},
+{
+"rewrite": "מזגן אלקטרה",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"טלוויזיה סמסונג או lg": {
+"split": [
+{
+"rewrite": "טלוויזיה Samsung",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלוויזיה LG",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מזגן או מאוורר": {
+"split": [
+{
+"rewrite": "מזגן",
+"vertical": "electronics"
+},
+{
+"rewrite": "מאוורר",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"אוזניות סוני או jbl": {
+"split": [
+{
+"rewrite": "אוזניות Sony",
+"vertical": "electronics"
+},
+{
+"rewrite": "אוזניות JBL",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"שואב אבק רובוטי או אלחוטי": {
+"split": [
+{
+"rewrite": "שואב אבק רובוטי",
+"vertical": "electronics"
+},
+{
+"rewrite": "שואב אבק אלחוטי",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"תנור בוש או סימנס": {
+"split": [
+{
+"rewrite": "תנור Bosch",
+"vertical": "electronics"
+},
+{
+"rewrite": "תנור Siemens",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מדיח כלים בוש או בקו": {
+"split": [
+{
+"rewrite": "מדיח כלים Bosch",
+"vertical": "electronics"
+},
+{
+"rewrite": "מדיח כלים Beko",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מייבש כביסה או מכונת כביסה עם מייבש": {
+"split": [
+{
+"rewrite": "מייבש כביסה",
+"vertical": "electronics"
+},
+{
+"rewrite": "מכונת כביסה משולבת מייבש",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"קומקום או מכונת קפה": {
+"split": [
+{
+"rewrite": "קומקום חשמלי",
+"vertical": "electronics"
+},
+{
+"rewrite": "מכונת קפה",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"טלפון סמסונג או שיאומי": {
+"split": [
+{
+"rewrite": "טלפון סלולרי Samsung",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלפון סלולרי Xiaomi",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מקרר 2 דלתות או 4 דלתות": {
+"split": [
+{
+"rewrite": "מקרר 2 דלתות",
+"vertical": "electronics"
+},
+{
+"rewrite": "מקרר 4 דלתות",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מזגן עילי או נייד": {
+"split": [
+{
+"rewrite": "מזגן עילי",
+"vertical": "electronics"
+},
+{
+"rewrite": "מזגן נייד",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"טלוויזיה oled או qled": {
+"split": [
+{
+"rewrite": "טלוויזיה OLED",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלוויזיה QLED",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מדפסת לייזר או הזרקת דיו": {
+"split": [
+{
+"rewrite": "מדפסת לייזר",
+"vertical": "electronics"
+},
+{
+"rewrite": "מדפסת הזרקת דיו",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה ההבדל בין oled ל-qled": {
+"split": [
+{
+"rewrite": "טלוויזיה OLED",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלוויזיה QLED",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה ההבדל בין מקרר מקפיא עליון לתחתון": {
+"split": [
+{
+"rewrite": "מקרר מקפיא עליון",
+"vertical": "electronics"
+},
+{
+"rewrite": "מקרר מקפיא תחתון",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה ההבדל בין אייפון 15 ל-16": {
+"split": [
+{
+"rewrite": "Apple iPhone 15",
+"vertical": "electronics"
+},
+{
+"rewrite": "Apple iPhone 16",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה ההבדל בין שואב אבק רובוטי לשואב רגיל": {
+"split": [
+{
+"rewrite": "שואב אבק רובוטי",
+"vertical": "electronics"
+},
+{
+"rewrite": "שואב אבק",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה ההבדל בין מיקרוגל רגיל למיקרוגל עם גריל": {
+"split": [
+{
+"rewrite": "מיקרוגל",
+"vertical": "electronics"
+},
+{
+"rewrite": "מיקרוגל גריל",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מה עדיף איר פרייר או תנור?": {
+"split": [
+{
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics"
+},
+{
+"rewrite": "תנור",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מתנה לבת 12 טאבלט": {
+"rewrite": "טאבלט לילדים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מתנה לילד בן 5": {
+"rewrite": "משחק לגיל 5",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 1.0
+}
+},
+"מתנה לילדה בת 7": {
+"rewrite": "משחק לגיל 7",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"אני מחפש מתנה לבן 10": {
+"rewrite": "משחק לגיל 10",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"מתנה לבת 5": {
+"rewrite": "משחק לגיל 5",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר מתנה לגבר": {
+"rewrite": "רב מכר",
+"vertical": "furniture",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר מתנה לסבתא": {
+"rewrite": "רב מכר",
+"vertical": "furniture",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר מתנה לחבר": {
+"rewrite": "רב מכר",
+"vertical": "furniture",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
 }
 }
 },
