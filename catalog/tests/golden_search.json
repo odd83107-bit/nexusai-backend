@@ -35,10 +35,10 @@
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -144,7 +144,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -1838,17 +1838,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5719",
-5336.0,
-5336.0,
+"firstprice",
+"10563",
+5290.0,
+5290.0,
 "premium",
-3,
-1064.0,
-[
-"citydeal",
-"firstprice"
-]
+1,
+0,
+[]
 ],
 [
 "lastprice",
@@ -1947,7 +1944,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "24af193695091d07e3c722364619e8b855136905",
+"grouped_sha": "0174c7cb7cd352f80a0de576968555c67810de42",
 "flat": [
 [
 "homecenter",
@@ -2045,15 +2042,16 @@ null,
 []
 ],
 [
-"shukhashmal",
-"77287",
-2690.0,
-2690.0,
+"bestelectric",
+"5719",
+5336.0,
+5336.0,
 "popular",
-2,
-400.0,
+3,
+1554.0,
 [
-"firstprice"
+"citydeal",
+"electricshop"
 ]
 ],
 [
@@ -2157,7 +2155,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "48a37ed5db27064a277b6aca8ec0129bc8ef4d66",
+"grouped_sha": "466bfa8e27e7097074d1d7da585ef8268efb083e",
 "flat": [
 [
 "electricshop",
@@ -5193,16 +5191,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5106",
+"shukhashmal",
+"84691",
 7000.0,
 7000.0,
 "premium",
-2,
-690.0,
-[
-"electricshop"
-]
+1,
+0,
+[]
 ],
 [
 "firstprice",
@@ -5300,7 +5296,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "72ec3fdb9c1b3182d444ee096bc142f2f3b2150d",
+"grouped_sha": "a6d7772cd972e751000c489734d58460fc52b895",
 "flat": [
 [
 "firstprice",
@@ -6511,9 +6507,9 @@ null,
 ],
 [
 "citydeal",
-"45031",
-4949.0,
-4949.0,
+"44989",
+4985.0,
+4985.0,
 "premium",
 1,
 0,
@@ -6622,7 +6618,7 @@ null,
 ]
 ]
 ],
-"grouped_sha": "2bddae83f497489c5ad94e67f052942f8501b66e",
+"grouped_sha": "fa20ab04c891f0cfcbca069255cc9025fc8e15a0",
 "flat": [
 [
 "citydeal",
@@ -14780,31 +14776,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -14901,7 +14900,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "14564f6d893907ecfb2fa0bde5f4e0d31ef90194",
+"grouped_sha": "acad733631e8afb44fcf160accaad0def0730218",
 "flat": [
 [
 "firstprice",
@@ -17095,17 +17094,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5719",
-5336.0,
-5336.0,
+"firstprice",
+"10563",
+5290.0,
+5290.0,
 "premium",
-3,
-1064.0,
-[
-"citydeal",
-"firstprice"
-]
+1,
+0,
+[]
 ],
 [
 "lastprice",
@@ -17204,7 +17200,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "24af193695091d07e3c722364619e8b855136905",
+"grouped_sha": "0174c7cb7cd352f80a0de576968555c67810de42",
 "flat": [
 [
 "homecenter",
@@ -19287,31 +19283,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -19408,7 +19407,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "d5a5af8ddf4e0c1a00e041fb4a1e7853e88fea4f",
+"grouped_sha": "ae1f6375a699dee220a8e5e49d86cd256546e35b",
 "flat": [
 [
 "firstprice",
@@ -20981,16 +20980,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5106",
+"shukhashmal",
+"84691",
 7000.0,
 7000.0,
 "premium",
-2,
-690.0,
-[
-"electricshop"
-]
+1,
+0,
+[]
 ],
 [
 "firstprice",
@@ -21088,7 +21085,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "32ebbbde0f673146c09a2d2cf0f611c181229db2",
+"grouped_sha": "c5ff8a5a0c9e73883291cb5164f7b203a1e8c1b3",
 "flat": [
 [
 "firstprice",
@@ -21914,11 +21911,29 @@ null,
 ]
 ],
 [
+"electricshop",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
+"citydeal",
+"bug",
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
+]
+],
+[
 "kerenby",
 "8679801847961",
 7500.0,
 7500.0,
-"popular",
+"premium",
 8,
 2490.0,
 [
@@ -21929,20 +21944,6 @@ null,
 "shukhashmal",
 "bug",
 "brimag"
-]
-],
-[
-"citydeal",
-"56483",
-10690.0,
-10690.0,
-"premium",
-4,
-3890.0,
-[
-"shukhashmal",
-"firstprice",
-"bestelectric"
 ]
 ],
 [
@@ -22056,7 +22057,7 @@ null,
 ]
 ]
 ],
-"grouped_sha": "57eeb33a5f3e97f1a7c767a41dd75b74e760835e",
+"grouped_sha": "a0e965a9de83469291c48b6f4097e72eb3474b61",
 "flat": [
 [
 "electricshop",
@@ -22173,17 +22174,13 @@ null,
 ],
 [
 "bug",
-"92649",
+"92650",
 7990.0,
 7990.0,
 "premium",
-4,
-0.0,
-[
-"lastprice",
-"electricshop",
-"citydeal"
-]
+1,
+0,
+[]
 ],
 [
 "citydeal",
@@ -22282,7 +22279,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "e76782af7bf68872fe9894bc7326801a50a2b334",
+"grouped_sha": "88d81dfdfb3f768d1169669274ddac04be14c8ac",
 "flat": [
 [
 "lastprice",
@@ -24340,31 +24337,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -24461,7 +24461,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "042a38d05d0ea71fc05d2423f7b2c489a5552b6c",
+"grouped_sha": "fe5eaa2880d76601159433321cc7b7d3f2f3272c",
 "flat": [
 [
 "firstprice",
@@ -24809,10 +24809,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -24918,7 +24918,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -27062,31 +27062,23 @@ null,
 ]
 ],
 [
+"citydeal",
+"58314",
+344.0,
+344.0,
+"popular",
+2,
+5.0,
+[
+"lastprice"
+]
+],
+[
 "lastprice",
 "17473122",
 890.0,
 890.0,
 "premium",
-1,
-0,
-[]
-],
-[
-"citydeal",
-"58314",
-344.0,
-344.0,
-null,
-1,
-0,
-[]
-],
-[
-"lastprice",
-"24857308",
-349.0,
-349.0,
-null,
 1,
 0,
 []
@@ -27154,7 +27146,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "a1934b55394a3177425de2c452aa9a151c562c5d",
+"grouped_sha": "ccf1332acb2c4b3e471e87d8be47063d28bd96f2",
 "flat": [
 [
 "lastprice",
@@ -30561,31 +30553,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -30682,7 +30677,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "042a38d05d0ea71fc05d2423f7b2c489a5552b6c",
+"grouped_sha": "fe5eaa2880d76601159433321cc7b7d3f2f3272c",
 "flat": [
 [
 "firstprice",
@@ -40779,31 +40774,23 @@ null,
 ]
 ],
 [
+"citydeal",
+"58314",
+344.0,
+344.0,
+"popular",
+2,
+5.0,
+[
+"lastprice"
+]
+],
+[
 "lastprice",
 "17473122",
 890.0,
 890.0,
 "premium",
-1,
-0,
-[]
-],
-[
-"citydeal",
-"58314",
-344.0,
-344.0,
-null,
-1,
-0,
-[]
-],
-[
-"lastprice",
-"24857308",
-349.0,
-349.0,
-null,
 1,
 0,
 []
@@ -40871,7 +40858,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "a1934b55394a3177425de2c452aa9a151c562c5d",
+"grouped_sha": "ccf1332acb2c4b3e471e87d8be47063d28bd96f2",
 "flat": [
 [
 "lastprice",
@@ -40937,31 +40924,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -41058,7 +41048,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "042a38d05d0ea71fc05d2423f7b2c489a5552b6c",
+"grouped_sha": "fe5eaa2880d76601159433321cc7b7d3f2f3272c",
 "flat": [
 [
 "firstprice",
@@ -41596,10 +41586,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -41705,7 +41695,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -48828,10 +48818,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -48937,7 +48927,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -49053,10 +49043,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -49162,7 +49152,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -51288,9 +51278,12 @@ null,
 4808.0,
 4808.0,
 "cheapest",
-1,
-0,
-[]
+3,
+1682.0,
+[
+"citydeal",
+"firstprice"
+]
 ],
 [
 "citydeal",
@@ -51312,16 +51305,6 @@ null,
 16429.0,
 16429.0,
 "premium",
-1,
-0,
-[]
-],
-[
-"citydeal",
-"48607",
-5100.0,
-5100.0,
-null,
 1,
 0,
 []
@@ -51391,16 +51374,6 @@ null,
 []
 ],
 [
-"firstprice",
-"35699",
-6490.0,
-6490.0,
-null,
-1,
-0,
-[]
-],
-[
 "electricshop",
 "8396",
 6490.0,
@@ -51409,9 +51382,31 @@ null,
 1,
 0,
 []
+],
+[
+"citydeal",
+"58674",
+6792.0,
+6792.0,
+null,
+2,
+608.0,
+[
+"firstprice"
 ]
 ],
-"grouped_sha": "53270030aeec0a1b6adb7a7501a6a857d3607cfe",
+[
+"citydeal",
+"309907",
+7490.0,
+7490.0,
+null,
+1,
+0,
+[]
+]
+],
+"grouped_sha": "9f9fa608364e6442392f69c7b919d252655c835f",
 "flat": [
 [
 "shukhashmal",
@@ -54857,17 +54852,13 @@ null,
 ],
 [
 "bug",
-"92649",
+"92650",
 7990.0,
 7990.0,
 "premium",
-4,
-0.0,
-[
-"lastprice",
-"electricshop",
-"citydeal"
-]
+1,
+0,
+[]
 ],
 [
 "citydeal",
@@ -54966,7 +54957,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "e76782af7bf68872fe9894bc7326801a50a2b334",
+"grouped_sha": "88d81dfdfb3f768d1169669274ddac04be14c8ac",
 "flat": [
 [
 "lastprice",
@@ -55066,11 +55057,29 @@ null,
 ]
 ],
 [
+"electricshop",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
+"citydeal",
+"bug",
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
+]
+],
+[
 "kerenby",
 "8679801847961",
 7500.0,
 7500.0,
-"popular",
+"premium",
 8,
 2490.0,
 [
@@ -55081,20 +55090,6 @@ null,
 "shukhashmal",
 "bug",
 "brimag"
-]
-],
-[
-"citydeal",
-"56483",
-10690.0,
-10690.0,
-"premium",
-4,
-3890.0,
-[
-"shukhashmal",
-"firstprice",
-"bestelectric"
 ]
 ],
 [
@@ -55208,7 +55203,7 @@ null,
 ]
 ]
 ],
-"grouped_sha": "57eeb33a5f3e97f1a7c767a41dd75b74e760835e",
+"grouped_sha": "a0e965a9de83469291c48b6f4097e72eb3474b61",
 "flat": [
 [
 "electricshop",
@@ -55308,11 +55303,29 @@ null,
 ]
 ],
 [
+"electricshop",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
+"citydeal",
+"bug",
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
+]
+],
+[
 "kerenby",
 "8679801847961",
 7500.0,
 7500.0,
-"popular",
+"premium",
 8,
 2490.0,
 [
@@ -55323,20 +55336,6 @@ null,
 "shukhashmal",
 "bug",
 "brimag"
-]
-],
-[
-"citydeal",
-"56483",
-10690.0,
-10690.0,
-"premium",
-4,
-3890.0,
-[
-"shukhashmal",
-"firstprice",
-"bestelectric"
 ]
 ],
 [
@@ -55450,7 +55449,7 @@ null,
 ]
 ]
 ],
-"grouped_sha": "57eeb33a5f3e97f1a7c767a41dd75b74e760835e",
+"grouped_sha": "a0e965a9de83469291c48b6f4097e72eb3474b61",
 "flat": [
 [
 "electricshop",
@@ -55550,11 +55549,29 @@ null,
 ]
 ],
 [
+"electricshop",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
+"citydeal",
+"bug",
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
+]
+],
+[
 "kerenby",
 "8679801847961",
 7500.0,
 7500.0,
-"popular",
+"premium",
 8,
 2490.0,
 [
@@ -55565,20 +55582,6 @@ null,
 "shukhashmal",
 "bug",
 "brimag"
-]
-],
-[
-"citydeal",
-"56483",
-10690.0,
-10690.0,
-"premium",
-4,
-3890.0,
-[
-"shukhashmal",
-"firstprice",
-"bestelectric"
 ]
 ],
 [
@@ -55692,7 +55695,7 @@ null,
 ]
 ]
 ],
-"grouped_sha": "57eeb33a5f3e97f1a7c767a41dd75b74e760835e",
+"grouped_sha": "a0e965a9de83469291c48b6f4097e72eb3474b61",
 "flat": [
 [
 "electricshop",
@@ -70372,10 +70375,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -70481,7 +70484,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "8c5996f7035bf7208625f2fd149fdc5263a12c82",
+"grouped_sha": "67f0d42510f5c5c971af7ab2eb3f157dbe1386e4",
 "flat": [
 [
 "topdeal",
@@ -73454,10 +73457,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -73563,7 +73566,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -74227,10 +74230,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"44715",
-3685.0,
-3685.0,
+"bestelectric",
+"2199",
+3597.0,
+3597.0,
 "premium",
 1,
 0,
@@ -74336,7 +74339,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "f4a8f6524faba6096540dbaf885a9a2cf6f2d183",
+"grouped_sha": "e34b9d4098683f15e70cec6a2d8658466e7555a7",
 "flat": [
 [
 "firstprice",
@@ -74449,17 +74452,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5719",
-5336.0,
-5336.0,
+"firstprice",
+"10563",
+5290.0,
+5290.0,
 "premium",
-3,
-1064.0,
-[
-"citydeal",
-"firstprice"
-]
+1,
+0,
+[]
 ],
 [
 "lastprice",
@@ -74558,7 +74558,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "24af193695091d07e3c722364619e8b855136905",
+"grouped_sha": "0174c7cb7cd352f80a0de576968555c67810de42",
 "flat": [
 [
 "homecenter",
@@ -74656,33 +74656,32 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
 "bestelectric",
-"5561",
-3555.0,
-3555.0,
+"4316",
+3510.0,
+3510.0,
 "premium",
-2,
-455.0,
-[
-"shukhashmal"
-]
+1,
+0,
+[]
 ],
 [
 "firstprice",
@@ -74779,7 +74778,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "34effa3eed59f7669b1af4ec5f633c56ad9a6481",
+"grouped_sha": "2ba314b7af45cbb94b56b42bb48990dbcbeec2ca",
 "flat": [
 [
 "firstprice",
@@ -74971,33 +74970,33 @@ null,
 ]
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"citydeal",
-"44577",
-3000.0,
-3000.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-3,
-869.0,
+2,
+562.0,
 [
-"shukhashmal",
-"electricshop"
+"firstprice"
 ]
 ],
 [
@@ -75100,7 +75099,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "e667504e70b0bd5c0272396b30a7e85c43567bb7",
+"grouped_sha": "98bd66e67c4cc4c663dd5f728726172befbc570a",
 "flat": [
 [
 "bug",
@@ -75198,15 +75197,16 @@ null,
 []
 ],
 [
-"shukhashmal",
-"77287",
-2690.0,
-2690.0,
+"bestelectric",
+"5719",
+5336.0,
+5336.0,
 "popular",
-2,
-400.0,
+3,
+1554.0,
 [
-"firstprice"
+"citydeal",
+"electricshop"
 ]
 ],
 [
@@ -75310,7 +75310,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "48a37ed5db27064a277b6aca8ec0129bc8ef4d66",
+"grouped_sha": "466bfa8e27e7097074d1d7da585ef8268efb083e",
 "flat": [
 [
 "electricshop",
@@ -76785,17 +76785,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5719",
-5336.0,
-5336.0,
+"firstprice",
+"10563",
+5290.0,
+5290.0,
 "premium",
-3,
-1064.0,
-[
-"citydeal",
-"firstprice"
-]
+1,
+0,
+[]
 ],
 [
 "lastprice",
@@ -76894,7 +76891,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "24af193695091d07e3c722364619e8b855136905",
+"grouped_sha": "0174c7cb7cd352f80a0de576968555c67810de42",
 "flat": [
 [
 "homecenter",
@@ -79217,13 +79214,20 @@ null,
 ],
 [
 "shukhashmal",
-"82900",
-7700.0,
-7700.0,
+"72037",
+7724.0,
+7724.0,
 "premium",
-1,
-0,
-[]
+7,
+2966.0,
+[
+"bestelectric",
+"citydeal",
+"electricshop",
+"bug",
+"lastprice",
+"firstprice"
+]
 ],
 [
 "electricshop",
@@ -79323,7 +79327,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "b5b83e86bef6ae20711534132d9218b8a58b189c",
+"grouped_sha": "85ee46959b148b6f03d4609f4c20fff087a9995e",
 "flat": [
 [
 "bug",
@@ -80123,10 +80127,10 @@ null,
 ]
 ],
 [
-"shukhashmal",
-"89007",
-2500.0,
-2500.0,
+"firstprice",
+"11168",
+2590.0,
+2590.0,
 "premium",
 1,
 0,
@@ -80227,7 +80231,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "78a8f6af0e266ecb36ffcabf3dda0748dee19641",
+"grouped_sha": "e7e69327e2fe8c2f2300f137e7f05e9e70245626",
 "flat": [
 [
 "lastprice",
@@ -81222,16 +81226,14 @@ null,
 ]
 ],
 [
-"bestelectric",
-"5106",
+"shukhashmal",
+"84691",
 7000.0,
 7000.0,
 "premium",
-2,
-690.0,
-[
-"electricshop"
-]
+1,
+0,
+[]
 ],
 [
 "firstprice",
@@ -81329,7 +81331,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "273e607cb9f37303f8c696313bee33be3c9a5086",
+"grouped_sha": "69d20bb4ea0fb507c8369f2c029a76c75a80685d",
 "flat": [
 [
 "firstprice",
@@ -81440,10 +81442,10 @@ null,
 ]
 ],
 [
-"firstprice",
-"12723",
-6125.0,
-6125.0,
+"citydeal",
+"57409",
+5478.0,
+5478.0,
 "premium",
 1,
 0,
@@ -81543,7 +81545,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "5e8fcdf090e2ad17900cab2596ce8906cc6a6736",
+"grouped_sha": "099a21fe23e9335c064167fa66d90b39a76fd3a5",
 "flat": [
 [
 "homecenter",
@@ -86341,15 +86343,15 @@ null,
 ]
 ],
 [
-"bug",
-"84182",
-7769.0,
-7769.0,
+"citydeal",
+"43950",
+7789.0,
+7789.0,
 "premium",
 2,
-1221.0,
+1711.0,
 [
-"electricshop"
+"firstprice"
 ]
 ],
 [
@@ -86452,7 +86454,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "a3867816114bab9df0747ae6a06b5e0ab15a7e50",
+"grouped_sha": "d5e9238b195da501d060a648f040ffd5dcb4b9e3",
 "flat": [
 [
 "topdeal",
@@ -86878,10 +86880,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -86987,7 +86989,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -87806,18 +87808,18 @@ null,
 ]
 ],
 [
-"kerenby",
-"8679801290905",
+"citydeal",
+"40680",
 7039.0,
 7039.0,
 "premium",
 5,
-1560.0,
+2351.0,
 [
-"citydeal",
+"bestelectric",
 "shukhashmal",
-"firstprice",
-"bestelectric"
+"electricshop",
+"firstprice"
 ]
 ],
 [
@@ -87918,7 +87920,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "a86e935ac657a4b99c69f9438197f490ce13a281",
+"grouped_sha": "7c8175fd3f40ed042c7ac2e680e4f7bb30c4d898",
 "flat": [
 [
 "homecenter",
@@ -89058,31 +89060,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -89179,7 +89184,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "042a38d05d0ea71fc05d2423f7b2c489a5552b6c",
+"grouped_sha": "fe5eaa2880d76601159433321cc7b7d3f2f3272c",
 "flat": [
 [
 "firstprice",
@@ -89295,10 +89300,10 @@ null,
 ]
 ],
 [
-"bug",
-"84250",
-7769.0,
-7769.0,
+"citydeal",
+"49012",
+7789.0,
+7789.0,
 "premium",
 1,
 0,
@@ -89404,7 +89409,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "378112271d086e01a2c3541412605b76ca726f57",
+"grouped_sha": "235c5ab2f9df8182f0a09b0df50a8aed96a68af2",
 "flat": [
 [
 "topdeal",
@@ -92358,31 +92363,34 @@ null,
 []
 ],
 [
-"kerenby",
-"8977198842009",
-1250.0,
-1250.0,
-"popular",
-7,
-340.0,
-[
-"firstprice",
 "electricshop",
-"bestelectric",
+"6840",
+3411.0,
+3411.0,
+"popular",
+8,
+1579.0,
+[
 "citydeal",
 "bug",
-"lastprice"
+"lastprice",
+"firstprice",
+"shukhashmal",
+"kerenby",
+"brimag"
 ]
 ],
 [
-"firstprice",
-"9969",
-3237.0,
-3237.0,
+"electricshop",
+"5226",
+4688.0,
+4688.0,
 "premium",
-1,
-0,
-[]
+2,
+562.0,
+[
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -92479,7 +92487,7 @@ null,
 []
 ]
 ],
-"grouped_sha": "042a38d05d0ea71fc05d2423f7b2c489a5552b6c",
+"grouped_sha": "fe5eaa2880d76601159433321cc7b7d3f2f3272c",
 "flat": [
 [
 "firstprice",
@@ -92791,9 +92799,12 @@ null,
 5000.0,
 5000.0,
 "cheapest",
-1,
-0,
-[]
+3,
+1490.0,
+[
+"citydeal",
+"firstprice"
+]
 ],
 [
 "firstprice",
@@ -92906,17 +92917,17 @@ null,
 []
 ],
 [
-"citydeal",
-"48607",
-5100.0,
-5100.0,
+"firstprice",
+"11040",
+5112.0,
+5112.0,
 null,
 1,
 0,
 []
 ]
 ],
-"grouped_sha": "7f8a18e7e9619edcc75fe924f459e89026b9eb40",
+"grouped_sha": "b45a1218180c209e6ed35162307b1751c930fdb8",
 "flat": [
 [
 "electricshop",
@@ -93488,7 +93499,7 @@ null,
 },
 "vertical=electronics|מקרר": {
 "flat_sha": "2e255a7dc48b15efa76b3b1414452b21262ee1f6",
-"grouped_sha": "a371d181643f7a03aa8ae9726f5535ad42a99269"
+"grouped_sha": "e4e326a4c6937791ef0ee5ed4ec7ed3ddeea5641"
 },
 "vertical=none|מקרר": {
 "flat_sha": "97d170e1550eee4afc0af065b78cda302a97674c"
@@ -93544,14 +93555,14 @@ null,
 },
 "vertical=electronics|מקפיא": {
 "flat_sha": "94fb683eeeec6336cfefc2faf0c20fb02f5903fe",
-"grouped_sha": "5aaf2f8c13b665e9c53347d03ccf23ca15ad7879"
+"grouped_sha": "48181ca4348ecfa2c20287dbbf9341167fbfa4b7"
 },
 "vertical=none|מקפיא": {
 "flat_sha": "97d170e1550eee4afc0af065b78cda302a97674c"
 },
 "vertical=electronics|מקפיא 7 מגירות": {
 "flat_sha": "321e0fc68b15143f9cdfb0194a5cf1597a74d223",
-"grouped_sha": "e1843563af05ca4d4573c4378cb088d8193d136d"
+"grouped_sha": "dd79d98ccf07e3c52ed4cbef37b945fdc1239488"
 },
 "vertical=none|מקפיא 7 מגירות": {
 "flat_sha": "97d170e1550eee4afc0af065b78cda302a97674c"

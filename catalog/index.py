@@ -248,13 +248,16 @@ _MODEL_CANON = {"פרו": "pro", "מקס": "max", "פלוס": "plus", "אולט�
 _MODEL_VARIANTS = frozenset("pro max plus ultra fe lite mini air se edge fold flip slim digital oled series x s t e a switch".split())
 _MODEL_CODE = re.compile(r"^[a-z]{0,2}\d{1,3}[a-z]{0,2}$")
 _MODEL_UNIT = re.compile(r"^\d+(?:gb|tb|g|t|mah|hz|mm|cm|kg|w|v|ml|l|inch|mp|ghz)$")
+_MODEL_UNIT_WORDS = frozenset("gb tb g t mah hz w v mm cm kg ml l inch mp ghz גיגה ג'יגה גב טרה ליטר אינץ וואט".split())
 _STORAGE_NUMBERS = frozenset(("32", "64", "128", "256", "512", "1024", "2048", "1000"))
 
 
 def _model_run(words: list[str], start: int) -> tuple[str, ...]:
     run: list[str] = []
-    for w in words[start:start + 6]:
+    for i, w in enumerate(words[start:start + 6], start):
         w = _MODEL_CANON.get(w, w)
+        if w.isdigit() and i + 1 < len(words) and words[i + 1] in _MODEL_UNIT_WORDS:
+            break                                        # "1 tb", "128 gb": a size split from its unit ends the run
         if _MODEL_UNIT.match(w) or (w in _STORAGE_NUMBERS and run is not None and (run or w in _STORAGE_NUMBERS)):
             break
         if w in _MODEL_VARIANTS and (w not in ("x", "s", "t", "e", "a") or (run and (run[-1] == "series" if w in ("x", "s") else run[-1][-1:].isdigit()))):
@@ -367,6 +370,9 @@ def _is_part_number(code: str) -> bool:
     """A full part number (21QC003BIV, RF60C7012SL): ten characters or more, letters and digits both thrice or more."""
     letters = sum(c.isalpha() for c in code)
     return len(code) >= 10 and letters >= 3 and len(code) - letters >= 3
+
+
+_SPEC_MODEL = re.compile(r"(?:^|[|;,\s])(?:mpn|model|דגם|part|pn|מק\"ט יצרן)\s*[:=]\s*([A-Za-z0-9][A-Za-z0-9\-/.]{3,29})", re.IGNORECASE)
 
 
 def _codes(title: str) -> list[str]:
@@ -910,7 +916,7 @@ class _Builder:
         self.names: list = []                                   # per row with a code: its Latin name words, else None
         self.barcoded: set[int] = set()                         # groups keyed by a barcode
         self.category_words: dict[str, set] = {}                # a category path -> its facet words
-        self.store_facet: dict[str, str] = {}                   # store -> the facet of its whole name
+        self.store_facet: dict[str, tuple] = {}                 # store -> the facets of its name ("הום סינמה", "homecinema" …)
         self.store_words: dict[str, list] = {}                  # store -> the words of its name that find its products
         self.second: dict[tuple, set] = {}                      # (a second code, product type) -> the main codes seen with it
         self.problems = 0
@@ -1040,11 +1046,15 @@ class _Builder:
             shop = self.store_facet.get(store)
             if shop is None:
                 try:
-                    shop = self.store_facet[store] = _FACET + "S:" + " ".join(_words(store_name))
+                    named = _words(store_name)
+                    forms_of = {" ".join(named), " ".join(_words(store or "")), " ".join(w for w in named if "א" <= w[0] <= "ת"),
+                                " ".join(w for w in named if w.isascii()), "".join(w for w in named if w.isascii())}
+                    shop = self.store_facet[store] = tuple(_FACET + "S:" + f for f in forms_of if f and len(f) >= 3)
                 except Exception:                        # noqa: BLE001
-                    shop = self.store_facet[store] = ""
-            if shop:
-                facts.add(shop)
+                    shop = self.store_facet[store] = ()
+            facts.update(shop)
+            if words and set(words) <= set(_words(store_name) + _words(store or "")):
+                facts.add(_FACET + "J:")                 # the title is the shop's name ("אושר מחשבים וסלולר"): no product named
             # A shop that is a brand (KARE, ד"ר גב, Djeco's importer): its name's own words find its products, as a
             # brand word in the title would. Not in electronics, where shop names are made of product words ("מחסני חשמל").
             if vertical not in (None, "electronics"):
@@ -1074,6 +1084,10 @@ class _Builder:
             _add(words_p, _FACET + "k:", n)
         own = "title:" + _NOT_KEY.sub("", title.lower()) + "|" + (state or "")
         codes = _codes(title)
+        if not codes and isinstance(specs, str) and specs:
+            told = _SPEC_MODEL.search(specs)
+            spec = told.group(1) if told else (specs.strip() if " " not in specs.strip() and len(specs.strip()) <= 30 else "")
+            codes = _codes(spec) if spec else []
         code = codes[0] if codes else None
         barcode = None
         try:
@@ -1232,10 +1246,16 @@ class _Builder:
             apart = {g for g in low if stores[g] == -1
                      and high[g] > low[g] * (_MAX_PART_PRICE_RATIO if g in exact else _MAX_PRICE_RATIO)}
             if apart:
-                # A part-number group loses only the offers far from its middle price (one ₪8,190 offer among
-                # ₪4,900 ones); the stores that agree stay compared. Any other group far apart is not one product.
+                # A group whose offers lie far apart loses only the offers far from its middle price (one ₪3,850 offer
+                # of QE85Q60D among ₪7,699–9,990 ones, 2026-12-11: the whole group used to fall apart into seven cards);
+                # the stores that agree stay compared. A part number keeps a tighter range than a model code. A group
+                # with two offers has no middle: it falls apart as before.
                 middle: dict[int, float] = {}
-                trimmed = apart & exact
+                counted: dict[int, int] = {}
+                for g in group:
+                    if g in apart:
+                        counted[g] = counted.get(g, 0) + 1
+                trimmed = {g for g in apart if g in exact or (by_code and counted.get(g, 0) >= 3)}
                 if trimmed:
                     seen: dict[int, list[float]] = {}
                     for n, g in enumerate(group):
@@ -1246,7 +1266,8 @@ class _Builder:
                         middle[g] = ps[len(ps) // 2]
                 for n, g in enumerate(group):
                     if g in apart:                       # back to its own title; if that too is shared and far apart, alone
-                        if g in middle and middle[g] <= price[n] * _MAX_PART_PRICE_RATIO and price[n] <= middle[g] * _MAX_PART_PRICE_RATIO:
+                        ratio = _MAX_PART_PRICE_RATIO if g in exact else _MAX_PRICE_RATIO
+                        if g in middle and middle[g] <= price[n] * ratio and price[n] <= middle[g] * ratio:
                             continue
                         group[n] = own[n] if by_code and own[n] != g else -(n + 1)
         self._split_contradicting_names(coded)
@@ -1901,7 +1922,11 @@ _SPELLING_CUTOFF = 0.74
 # Every way a shopper states a price: (kind, pattern, must the currency be written). A number followed by a unit is a
 # size, not a price ("עד 65 אינץ"); without a currency word it must be 100 or more (10 when clothes are asked).
 _CUR = r"(שקלים|שקל|ש\"ח|ש״ח|שח|₪|nis|ils)"
-_PRICE_FORMS = (
+_PRICE_FORMS_EXTRA = (
+    ("max", re.compile(r"(?<!\S)(?:ב|עד)?\s*-?\s*(\d[\d,]*)\s*" + _CUR + r"?\s*(?:או\s+פחות|ומטה|לכל\s+היותר)", re.IGNORECASE), False),
+    ("min", re.compile(r"(?<!\S)(\d[\d,]*)\s*" + _CUR + r"?\s*(?:ומעלה|או\s+יותר)", re.IGNORECASE), False),
+)
+_PRICE_FORMS = _PRICE_FORMS_EXTRA + (
     ("range", re.compile(r"(?<!\S)(?:מ|בין)\s*-?\s*(\d[\d,]*)\s*(?:עד|ועד|ל|ו|[-–])\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
     ("range", re.compile(r"(?<![\w.])(\d[\d,]*)\s*[-–]\s*(\d[\d,]*)\s*" + _CUR, re.IGNORECASE), True),
     ("around", re.compile(r"(?:בסביבות|בסביבה של|בערך|סביב)\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
@@ -1909,6 +1934,7 @@ _PRICE_FORMS = (
                        r"\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
     ("max", re.compile(r"(?<!\S)ב\s*-?\s*(\d[\d,]*)\s*" + _CUR, re.IGNORECASE), True),
     ("min", re.compile(r"(?:מעל|יותר מ|החל מ|מינימום|over|above|more than)\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
+    ("min", re.compile(r"(?<!\S)מ\s*-?\s*(\d[\d,]*)\s*" + _CUR + r"?(?!\s*(?:עד|ועד|ל|[-–]))", re.IGNORECASE), False),
 )
 
 
@@ -1999,6 +2025,19 @@ def search(query: str, limit: int = 20, vertical: str | None = None, group_model
             vocab = cat.electronics.vocab
             if not any(w in vocab for w in _words(query)) and all(w in vocab or w in _ALIASES for w in _words(other)):
                 query = other
+            else:                                        # word by word: "ykpui xnxubd S25" -> "טלפון סמסונג S25"
+                parts, changed = [], False
+                for token in (query or "").split():
+                    plain = token.lower()
+                    if plain.isascii() and plain.isalpha() and len(plain) >= 3 and plain not in vocab:
+                        swapped = forms.keyboard(plain) or _other_layout(plain)
+                        if swapped and all(w in vocab for w in _words(swapped)):
+                            parts.append(swapped)
+                            changed = True
+                            continue
+                    parts.append(token)
+                if changed:
+                    query = " ".join(parts)
         found = _search(cat, query, limit, vertical, group_models)
         if not found:
             for alt in _other_readings(cat, query, other):
@@ -2013,6 +2052,9 @@ def search(query: str, limit: int = 20, vertical: str | None = None, group_model
         if _index is None:
             return []
         return _search(_index, query, limit, vertical, group_models)
+
+
+_CAMEL = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=\d)(?=[A-Z][a-z])")      # never inside a model code: "KDF3240IX" stays
 
 
 def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[str]:
@@ -2047,6 +2089,14 @@ def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[s
                 new.append(w)
         if changed:
             out.append(" ".join(new))
+    # a brand glued to its model in Latin letters, or a model in CamelCase: "kingKDF3240IX", "אייפון16ProMax"
+    glued = _CAMEL.sub(" ", text)
+    if glued != text:
+        out.append(glued)
+    # the model number alone, when it names products and the words around it do not ("קמרר KDF3240IX")
+    codes = _codes(text)
+    if codes and len(words) > 1:
+        out.append(codes[0])
     out += forms.latin_forms(text)[:3]
     out += forms.spacing_forms(text)[:3]
     if keyboard and all(w in vocab or w in _ALIASES for w in _words(keyboard)):
@@ -2184,7 +2234,63 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     return []
 
 
+def _load_rewrites() -> dict:
+    """research/rnd/batch*/qu-*.json: offline rewrites of queries the engine answered weakly, each kept only when it
+    measured better (R&D, 2026-12-11). Missing or broken files: no rewrites."""
+    out: dict = {}
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research", "rnd")
+    try:
+        import glob
+        import json as _json
+        for path in sorted(glob.glob(os.path.join(base, "batch*", "qu-*.json"))):
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    for key, row in (_json.load(fh).get("queries") or {}).items():
+                        if isinstance(row, dict) and isinstance(row.get("rewrite"), str) and row["rewrite"].strip():
+                            out[" ".join(re.sub(r"[\s,]+", " ", key.lower()).split())] = row
+            except (OSError, ValueError, AttributeError):
+                continue
+    except Exception:                                    # noqa: BLE001
+        return {}
+    return out
+
+
+_REWRITES = _load_rewrites()
+
+
+def _weak(results: list[dict], query: str) -> bool:
+    """Fewer than five results, or a word of the query that none of the first five titles carries."""
+    if len(results) < 5:
+        return True
+    titles = [set(_words(r.get("title", "") + " " + (r.get("brand") or ""))) for r in results[:5]]
+    for w in _words(query):
+        if len(w) >= 3 and not w.isdigit() and not any(w in t or any(x.startswith(w) for x in t) for t in titles):
+            return True
+    return False
+
+
 def search_live(query: str, limit: int = 20, live=("electronics",), group_models: bool = False) -> dict:
+    """search_live_core, then: a query the R&D table knows, answered weakly, is answered by its rewrite instead
+    ("הצגנו תוצאות עבור: …", `read_as`); a vertical with fewer than three results gives way to an open vertical with more."""
+    out = _search_live_core(query, limit, live, group_models)
+    try:
+        key = " ".join(re.sub(r"[\s,]+", " ", (query or "").lower()).split())
+        row = _REWRITES.get(key)
+        if row and _weak(out.get("results") or [], query):
+            where = tuple(v for v in (row.get("vertical"),) if v in tuple(live)) or tuple(live)
+            again = _search_live_core(row["rewrite"], limit, where, group_models)
+            if len(again.get("results") or []) > len(out.get("results") or []) or \
+                    (again.get("results") and not _weak(again["results"], row["rewrite"])):
+                for d in again["results"]:
+                    d["read_as"] = row["rewrite"]
+                again["read_as"] = row["rewrite"]
+                out = again
+    except Exception:                                    # noqa: BLE001 — the table is advice
+        pass
+    return out
+
+
+def _search_live_core(query: str, limit: int = 20, live=("electronics",), group_models: bool = False) -> dict:
     """One answer for the site when more than one vertical is open (taxonomy/VERTICALS_SPEC.md, section 1):
 
         {"vertical": the vertical that answers or None, "results": [...], "also_in": [{"vertical", "name_he"}, ...],
@@ -2242,6 +2348,13 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         return out
     if way.vertical:
         results = search(query, limit, way.vertical, group_models)
+        if 0 < len(results) < 3 and len(live) > 1:
+            # a thin answer in the routed vertical: an open vertical that has more of it answers ("נייקי אייר פורס 1")
+            best = max((v for v in live if v != way.vertical), key=lambda v: len(search(query, 3, v)), default=None)
+            if best and len(search(query, 3, best)) >= 3:
+                results = []
+                way = routing.Route(best, (way.vertical,), way.word, way.rule)
+                results = search(query, limit, best, group_models)
         if results:
             others = [v for v in way.also if v != way.vertical and search(query, 1, v)]
             out.update(vertical=way.vertical, results=results, also_in=named(others), relaxed=results[0].get("relaxed") or [],
@@ -2386,11 +2499,21 @@ def _exact_model_first(ix: _Index, hits, model: dict):
             device = {r for r in exact if role[r] in (0, 5) and not (typ[r] and ids[typ[r] - 1] in covers)}
             if device:
                 exact = device
+            kind = _LINE_TYPE.get(line)                  # "Xbox Series X": the console, not headphones "for Xbox Series X"
+            if kind and meaning.ENABLED and kind in meaning.TYPER.number:
+                same = {r for r in exact if typ[r] == meaning.TYPER.number[kind]}
+                if same:
+                    exact = same
+            if kind in _TYPES_NAMED_IN_TITLE:            # a game titled "… Xbox Series X" is typed a console too: the console names itself
+                span = ix.words.span(_FACET + "e:" + kind)
+                named = (_rows_of([span]) & exact) if span else set()
+                if named:
+                    exact = named
         near = [r for r in hits if r in main and r not in exact]
         if near and any(r in exact for r in hits):
             hits.special = frozenset(set(getattr(hits, "special", ()) or ()) | set(near))
-            if not getattr(hits, "main", None):
-                hits.main = set(exact) & set(hits)
+            # the exact model is the product asked for, wherever its title puts the line's name ("Xbox Series X")
+            hits.main = (set(getattr(hits, "main", ()) or ()) | set(exact)) & set(hits)
         break
     return hits
 
@@ -2417,6 +2540,17 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
     if mean is not None and mean.kind == "brand":
         return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean, words), words
     original = list(words)
+    if words and not plain_numbers and not measures:     # the query is a shop's name ("הום סינמה", "homecinema"): its products
+        span = ix.words.span(_FACET + "S:" + " ".join(words))
+        if span and span[2] - span[1] >= 5:
+            rows = _rows_in_all(ix, [[span]], vertical)
+            if cap is not None:
+                rows = [r for r in rows if cap[0] <= ix.total[r] <= cap[1]]
+            if len(rows) >= 5:
+                rows.sort(key=ix.price.__getitem__)
+                shop = _Hits(rows)
+                shop.main = set(rows)
+                return shop, words
     hits, words = _find_text(ix, words, plain_numbers, measures, vertical, cap, tail)
     if hits and not model and len(original) <= 2:
         model = _model_alone(ix, original)
@@ -2470,6 +2604,16 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
         carried = {k: getattr(hits, k) for k in ("relaxed", "corrected") if getattr(hits, k, None)}
         hits = _rank(ix, hits, mean, words)
         said = {**carried, **said}
+    junk = ix.words.span(_FACET + "J:")
+    if hits and junk:
+        bare = _rows_of([junk])
+        kept = [r for r in hits if r not in bare]
+        if kept and len(kept) < len(hits):
+            clean = _Hits(kept)
+            for name in ("main", "last", "special", "line", "missing", "tiers", "spread", "spread_per", "spread_top", "extra", "cheap"):
+                if hasattr(hits, name):
+                    setattr(clean, name, getattr(hits, name))
+            hits = clean
     if hits and not _asks_accessory(original):
         hits = _without_accessories(ix, hits)
     if hits and mean is None and original:
