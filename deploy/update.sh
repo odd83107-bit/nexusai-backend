@@ -24,7 +24,7 @@ else                                DEFAULT_MEMORY=700m;  KEEP_WARM=""; fi
 MEMORY=${NEXUS_MEMORY:-$DEFAULT_MEMORY}
 DRAIN_SECONDS=45
 # Per-address limit for search-like calls (guard.py); other calls get ten times as many.
-RATE_LIMIT_PER_MIN=120
+RATE_LIMIT_PER_MIN=300
 # bcrypt of the admin key (the key itself is not in the repository). Guards everything under /data/ except the catalogue.
 ADMIN_HASH='$2b$12$XAqN6Xirr36uOxUfkql9R.ZmfCzJP1U6g58TIY//y1EEzSbbkiGK.'
 MIN_FREE_MB=700   # a code-only build adds ~100 MB of layers (Chromium and pip layers are reused, see the Dockerfile)
