@@ -1109,6 +1109,7 @@
   {
     "platform": "ucp",
     "key": "popimon",
+    "quality_note": "אין מק\"ט במוצרים (בדיקת שדות 11.12.2026); מספר סט הלגו רק בכותרת",
     "name": "Popimon",
     "endpoint": "https://b8c1d9-km.myshopify.com/api/ucp/mcp",
     "base_url": "https://popimon.co.il",

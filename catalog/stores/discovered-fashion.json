@@ -470,6 +470,7 @@
   {
     "platform": "woocommerce",
     "key": "bianconero",
+    "quality_note": "הכותרות הן קודי דגם (\"A-BELLS-top-gold\", \"A-DALAS\"), קשה לחיפוש (בדיקת שדות 11.12.2026)",
     "name": "ביאנקונרו",
     "base_url": "https://bianconero.co.il",
     "site": "https://bianconero.co.il",

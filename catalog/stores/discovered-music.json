@@ -2404,6 +2404,7 @@
   {
     "platform": "ucp",
     "key": "djzone",
+    "quality_note": "אין מק\"ט במוצרים (בדיקת שדות 11.12.2026)",
     "name": "DJzone",
     "base_url": "https://djzone.co.il",
     "site": "https://djzone.co.il",
