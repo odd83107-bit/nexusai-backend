@@ -134,6 +134,7 @@ class WooStore:
                     price = int(prices.get("price") or 0) / (10 ** int(prices.get("currency_minor_unit", 2)))
                 except (TypeError, ValueError):
                     continue
+                price = _rounding_gap(prices, price)
                 title = clean_text(it.get("name"))
                 if not title or price <= 0 or price >= PRICE_CEILING or not it.get("permalink"):
                     continue                     # a price of a million or more is a store's placeholder, not a price
@@ -177,6 +178,20 @@ _PRICE_P = re.compile(r'<p class="price[^"]*">([\s\S]{0,2000}?)</p>')
 # a product tile of a WooCommerce listing: its link, then its price block
 _TILE = re.compile(r'woocommerce-loop-product__title[^>]*>\s*<a href="([^"]+)"[\s\S]{0,1500}?<span class="price">([\s\S]*?)</span>\s*(?:<style|<div|</div|<a |</li)')
 _AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")
+
+
+def _rounding_gap(prices: dict, price: float) -> float:
+    """A store that keeps prices in whole shekels can report `price` one agora-rounding below the price it shows and
+    charges (zol4u: price 2447, sale_price = regular_price 2448, page 2,448). When the sale price (or, without one, the
+    regular price) is above `price` by one shekel or less, that is a rounding gap, not a discount: take it."""
+    try:
+        unit = 10 ** int(prices.get("currency_minor_unit", 2))
+        sale = int(prices.get("sale_price") or 0) / unit
+        regular = int(prices.get("regular_price") or 0) / unit
+    except (TypeError, ValueError):
+        return price
+    shown = sale or regular
+    return shown if price < shown <= price + 1 else price
 
 
 def _same_page(link: str) -> str:
