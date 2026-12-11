@@ -851,6 +851,11 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     f = any(_is_word(x, _FLIGHT_W) for x in eff)
     s = any(_is_word(x, _STAY_W) for x in eff)
     tw = any(_is_word(x, _TRAVEL_W) for x in eff)
+    honey = bool(re.search(r"ירח דבש|הנימון|הונימון|honeymoon", t))      # a honeymoon: a trip for two, flight / stay not said
+    if honey:
+        tw = True
+        if out["adults"] is None:
+            out["adults"] = 2
     tr = next((x for x in eff if _is_word(x, _TRANSPORT)), None)
     out["_transport"] = _TRANSPORT_KEY.get(tr) if tr else None
     prod = any(_is_word(x, _PRODUCT_W) for x in toks)        # words already explained as a request ("כיסא גלגלים") do not count

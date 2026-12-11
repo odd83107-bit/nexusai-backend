@@ -612,6 +612,13 @@ CASES = [
     ("טיסה לפריז בחורף לשבוע", dict(intent=F, dep="2026-12-10", ret="2026-12-17")),
     ("מלון בתל אביב 3 לילות מ-5 בינואר", dict(intent=S, dest=TLV, dep="2027-01-05", nights=3)),
     ("טיסה לתל אביב מאילת בשבת", dict(intent=F, origin=ETM, dest=TLV, dep="2026-12-12")),
+    # ---- honeymoon
+    ("הונימון ביוון בקיץ לשבועיים", dict(intent="unknown", travel=True, adults=2, aw="intent")),
+    ("ירח דבש באיטליה", dict(intent="unknown", travel=True, adults=2, aw="intent")),
+    ("honeymoon in bali in march", dict(intent="unknown", travel=True, adults=2, aw="intent")),
+    ("הנימון בפריז לזוג", dict(intent="unknown", travel=True, adults=2)),
+    ("חבילת ירח דבש לפריז ב-3 במרץ", dict(travel=True, adults=2)),
+    ("ספר ירח דבש", dict(travel=False)),
     # ---- weak words without a travel signal are product searches
     ('כרטיס זיכרון 128', dict(travel=False)),
     ('כרטיס זיכרון', dict(travel=False)),

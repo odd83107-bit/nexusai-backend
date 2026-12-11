@@ -710,6 +710,19 @@ def test_cabin_class_goes_to_israir_only_and_is_stated():
         assert d["live_status"]["flights"]["cabin_note"] == "ביקשתם מחלקה ראשונה. אין לנו מקור שמסנן לפי מחלקה זו — בדקו באתרי החברות."
 
 
+def test_shabbat_explanation_when_nothing_is_found():
+    with env():
+        # Saturday 12.12.2026, nothing answers -> the note explains Shabbat and offers Friday and Sunday
+        a = add_live(answer("טיסה לאילת ב-12 בדצמבר כיוון אחד", None, TODAY), svc(FakeHttp({})))
+        note = a["live_status"]["flights"]["note"]
+        assert "ביקשתם יציאה בשבת (12.12). אל על וישראייר בדרך כלל לא טסות בשבת" in note
+        assert "יום שישי (11.12) או מוצאי שבת (שבת בערב, או יום ראשון 13.12)" in note
+        b = add_live(answer("טיסה לאילת ב-13 בדצמבר כיוון אחד", None, TODAY), svc(FakeHttp({})))
+        assert "שבת" not in (b["live_status"]["flights"]["note"] or "")
+        c = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-23 בינואר", None, TODAY), svc(FakeHttp({})))   # 23.1.2027 is a Saturday
+        assert "ביקשתם חזרה בשבת (23.1)" in c["live_status"]["flights"]["note"]
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

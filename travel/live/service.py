@@ -359,6 +359,17 @@ def apply_time(items: List[Dict[str, Any]], pref: Optional[Dict[str, Any]], leg:
         "לא מצאנו %s (%s); הכי קרוב יוצא ב-%s, %s %s." % (kind_he + " בשעה הזאת" if False else "טיסה בשעה הזאת", pref["label"], hhmm, hebrew_minutes(g), side))
 
 
+def shabbat_note(q: FareQuery) -> Optional[str]:
+    """Israeli airlines (El Al, Israir) do not usually fly on Shabbat: say so and offer the days around it."""
+    parts = []
+    for label, d in (("יציאה", q.depart), ("חזרה", q.return_date)):
+        if d is not None and d.weekday() == 5:
+            fri, sun = d - _dt.timedelta(days=1), d + _dt.timedelta(days=1)
+            parts.append("ביקשתם %s בשבת (%d.%d)" % (label, d.day, d.month) + ". אל על וישראייר בדרך כלל לא טסות בשבת, ולכן אולי לא נמצאו טיסות; "
+                         "אפשר לנסות יום שישי (%d.%d) או מוצאי שבת (שבת בערב, או יום ראשון %d.%d)." % (fri.day, fri.month, sun.day, sun.month))
+    return " ".join(parts) or None
+
+
 def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     """One honest Hebrew line for the page when a live list is empty or partial."""
     asked = [x for x in status if x["state"] in ("answered", "empty", "failed", "busy", "timeout")]
@@ -439,6 +450,10 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                     block["note"] = NO_SOURCE_NOTE[kind]
                 else:
                     block["note"] = _note(kind, block["sources"], len(ans[field]))
+                    if kind == "flights" and not ans[field]:
+                        sn = shabbat_note(q)
+                        if sn:
+                            block["note"] = ((block["note"] + " ") if block["note"] else "") + sn
                 if any(x["state"] in ("busy", "timeout") for x in block["sources"]):
                     block["retry_after_sec"] = RETRY_AFTER_SEC      # the answer is on its way into the cache
         except Exception:
