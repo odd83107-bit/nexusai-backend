@@ -64,3 +64,39 @@ popimon
 choopy
 hapopionerit
 shoppingzol
+
+# --- fashion and sports, batch 4 (WooCommerce, probed: 5/5 prices equal the page) ---
+# held: intersurf, shiloronen (page price lower than the feed price); vans (club price shown next to items), lamorin (answered 429 after 297 of 815 products)
+# was: vans (club price shown next to items), lamorin (answered 429 after 297 of 815 products)
+sportyil
+bianconero
+selabike
+nitichic
+idosport
+nappa
+wind
+brook36
+menzone
+kalgav
+saharashop
+giliskateshop
+readyonline
+
+# furniture, Shopify, batch 1 (price confirmed against <product url>.js and the page)
+hootam
+babystar
+finelab
+vastu
+homestyle
+shviro
+naturefurniture
+kore
+soho
+renby
+foodappeal
+ambatya
+urbanhome
+zvz
+vidadesign
+terminal
+modu
