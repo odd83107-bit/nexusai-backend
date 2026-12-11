@@ -247,6 +247,11 @@ _HMONTHS = {"תשרי": "tishrei", "חשוון": "cheshvan", "חשון": "cheshv
             "אדר": "adar2", "ניסן": "nisan", "אייר": "iyar", "איר": "iyar", "סיוון": "sivan", "סיון": "sivan",
             "תמוז": "tammuz", "מנחם אב": "av", "באב": "av", "לאב": "av", "אלול": "elul"}
 _HM = _alt(_HMONTHS)
+# named days of the Hebrew calendar (Israel): key -> (month, day). Independence Day is not moved for Fri/Sat here.
+_SPECIAL = {"לג בעומר": ("iyar", 18), "שמחת תורה": ("tishrei", 22), "ערב פסח": ("nisan", 14),
+            "ערב ראש השנה": ("elul", 29), "ערב יום כיפור": ("tishrei", 9), "ערב סוכות": ("tishrei", 14),
+            "ערב שבועות": ("sivan", 5), "שושן פורים": ("adar2", 15), "יום ירושלים": ("iyar", 28),
+            "יום העצמאות": ("iyar", 5), "הושענא רבה": ("tishrei", 21), "יום השואה": ("nisan", 27)}
 _GEM = r"(ל|טו|טז|[יכ]?[א-ט]|\d{1,2})"
 
 
@@ -374,6 +379,10 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         approx = approx or evening
         return heb_item(("מוצאי " if evening else "") + "תשעה באב", d)
     eat(r"(?<![א-ת])(?:מוצאי\s+)?[בל]?(?:תשעה|ט)\s+(באב)(?![א-ת])", tisha_beav)
+    def special(g):
+        key, day = _SPECIAL[g.group(1)]
+        return heb_item(g.group(1) if g.group(1) != "לג בעומר" else "ל״ג בעומר", _hdate(key, day, today))
+    eat(r"(?<![א-ת])[בל]?(" + _alt(_SPECIAL) + r")(?![א-ת])", special)
     eat(r"(?<![א-ת])(?:מוצאי\s+)?(?:ה\s*|[בל])?" + _GEM + r"\s+[בל]?" + _HM + r"(?![א-ת])", hday)
     eat(r"(?<![א-ת])(?:ר ?ח|ראש חודש)\s+[בל]?" + _HM + r"(?![א-ת])",
         lambda g: heb_item("ר״ח " + HEBREW_MONTH_HE[_HMONTHS[g.group(1)]], _hdate(_HMONTHS[g.group(1)], 1, today)))
@@ -539,7 +548,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         if depart is None:
             hd = holiday_dates(out["holiday"], today)
             if hd:
-                depart = max(hd[0] - _dt.timedelta(days=1), today)       # the eve of the holiday
+                depart = max(hd[0], today)                               # the first day of the holiday
                 out["holiday_range"] = [hd[0].isoformat(), hd[1].isoformat()]
                 approx = True
     if ret is None:                                   # "חזרה ב-25", "עד ה-25": a day without a month
@@ -1055,6 +1064,13 @@ def _finish(e: Dict[str, Any], intent: str) -> Tuple[Dict[str, Any], List[str]]:
     s["one_way"] = bool(e.get("one_way"))
     s.setdefault("direct_only", None)
     dep, ret, nights = e.get("depart"), e.get("ret"), e.get("nights")
+    hr = e.get("holiday_range")
+    if (hr and not e.get("window") and not e.get("holiday_label") and dep and not ret and not nights
+            and not e.get("one_way") and dep == max(_dt.date.fromisoformat(hr[0]), dep if dep < _dt.date.fromisoformat(hr[0]) else dep)):
+        h0, h1 = _dt.date.fromisoformat(hr[0]), _dt.date.fromisoformat(hr[1])
+        if (h1 - h0).days >= 1 and dep >= h0:           # a multi-day holiday: stay / fly back by its last day
+            ret = h1 + _dt.timedelta(days=1 if intent == "stay" else 0)
+            s["holiday_dates_used"] = True
     if e.get("window") and not dep and nights:         # inside a window: start at its beginning, for N nights
         dep = _dt.date.fromisoformat(e["window"][0])
         s["window_start_used"] = True
