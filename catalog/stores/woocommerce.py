@@ -128,6 +128,13 @@ class WooStore:
                 break
             if not items:
                 break
+            pages = {}
+            if read_page:                         # product pages two at a time (PRODUCT_PAGES_AT_ONCE), each still delayed
+                gate = asyncio.Semaphore(PRODUCT_PAGES_AT_ONCE)
+                async def fetch(url):
+                    async with gate:
+                        pages[url] = await self.product_page(client, url)
+                await asyncio.gather(*(fetch(it["permalink"]) for it in items if it.get("permalink")))
             for it in items:
                 prices = it.get("prices") or {}
                 try:
@@ -139,7 +146,7 @@ class WooStore:
                 if not title or price <= 0 or price >= PRICE_CEILING or not it.get("permalink"):
                     continue                     # a price of a million or more is a store's placeholder, not a price
                 on_page = shown.get(_same_page(it["permalink"]))
-                text = await self.product_page(client, it["permalink"]) if read_page else ""
+                text = pages.get(it["permalink"], "")
                 if self.price_from_page == "product":
                     on_page = _offer_price(text)
                 if on_page and on_page < price:     # only ever lower: the page shows a sale the API does not
@@ -167,6 +174,7 @@ class WooStore:
 
 
 PAGE_PRICE_MAX_PAGES = 700
+PRODUCT_PAGES_AT_ONCE = 2   # product-page reads in flight per store; more would load the store
 PRICE_CEILING = 1_000_000
 LISTING_AT_ONCE = 2
 # themes that wrap the tile in its link and print the title as plain text (amigo)
