@@ -768,6 +768,27 @@ def test_party_children_and_quick_mode():
         assert a["live_status"]["flights"]["reason"] == "live_not_requested"
 
 
+def test_same_search_at_once_makes_one_call():
+    import threading
+    import time as _t
+
+    class Slow(FakeHttp):
+        def __call__(self, *a, **k):
+            _t.sleep(0.4)
+            return super().__call__(*a, **k)
+    with env():
+        http = Slow({ELAL_URL: ALL[ELAL_URL]})
+        sv = LiveService(http=http, now=lambda: dt.datetime.now(dt.timezone.utc), queue_wait_sec=5)
+        out = []
+        ts = [threading.Thread(target=lambda: out.append(sv.search(Q_ATH, only=["elal"]))) for _ in range(3)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        assert len(http.to("elal.bazak.ai")) == 1, len(http.to("elal.bazak.ai"))      # one call for three shoppers
+        assert len(out) == 3 and all(o for o in out)
+
+
 if __name__ == "__main__":
     n = bad = 0
     for name, fn in sorted(globals().items()):

@@ -12,6 +12,7 @@ Guarantees:
 from __future__ import annotations
 
 import concurrent.futures as _cf
+import threading as _th
 import time as _time
 import datetime as _dt
 from typing import Any, Callable, Dict, List, Optional
@@ -47,6 +48,8 @@ class LiveService:
         self.counters = Counters()
         self._pool: Optional[_cf.ThreadPoolExecutor] = None
         self._status_of: Dict[int, List[Dict[str, Any]]] = {}
+        self._key_locks: Dict[Any, Any] = {}
+        self._key_locks_guard = _th.Lock()
 
     def _http_fn(self) -> Callable[..., Any]:
         if self._http is None:
@@ -73,6 +76,26 @@ class LiveService:
         if self.breakers[a.name].open():
             st.update(state="failed", reason="paused_after_error")
             return []
+        with self._key_locks_guard:
+            klock = self._key_locks.setdefault(key, _th.Lock())
+            if len(self._key_locks) > 2000:             # keep the table small: drop the idle locks
+                for k in [k for k, l in self._key_locks.items() if not l.locked() and k != key]:
+                    self._key_locks.pop(k, None)
+        # single flight: the same search asked by two shoppers at once makes ONE call; the second waits for the first
+        # (up to the usual wait) and is then answered from the cache, so the source is asked once, not twice.
+        if not klock.acquire(timeout=self._overall):
+            st.update(state="busy")
+            return []
+        try:
+            return self._fetch_locked(a, q, st, key, done)
+        finally:
+            klock.release()
+
+    def _fetch_locked(self, a: FareAdapter, q: Any, st: Dict[str, Any], key: Any, done: Callable[..., Any]) -> List[Any]:
+        hit = self.cache.get(key)
+        if hit is not None:
+            self.counters.add(a.name, "cache_hits")
+            return done(hit, True)
         if not self.limits[a.name].acquire(self._wait):
             self.counters.add(a.name, "rate_limited")
             st.update(state="busy")
@@ -121,7 +144,8 @@ class LiveService:
         futs = [self._pool.submit(self._timed, a, q, st, t0) for a, st in active]
         items: List[Any] = []
         try:
-            for f in _cf.as_completed(futs, timeout=self._overall):
+            # a request for ONE source (the page's own slow-source call, e.g. El Al) may wait longer: it blocks nothing else
+            for f in _cf.as_completed(futs, timeout=self._overall * 1.6 if len(futs) == 1 else self._overall):
                 try:
                     items += f.result()
                 except Exception:
