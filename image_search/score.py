@@ -102,13 +102,20 @@ def score(argv: List[str]) -> int:
     from .service import Service
     path, data, db, out_path = argv[:4]
     rows = read(path)
-    bad = problems(rows, db)
+    bad = problems(rows)
     if bad:
         print("\n".join(bad))
         return 2
+    print("\n".join(problems(rows, db)))                   # products that left the catalogue since the set was built
+    con = sqlite3.connect(db)
+    known = {(s, k) for s, k in con.execute("SELECT store, sku FROM products")}
+    for r in rows:
+        if r.get("same_item"):
+            r["same_item"] = [k for k in r["same_item"] if tuple(k) in known]
+            r["item_left"] = not r["same_item"]
     service = Service(source=data, cache=data, threads=2, lookup=lambda s, k: None)
     service.load()
-    con = sqlite3.connect(db)
+    indexed = {name: {e.f.key(p) for p in range(e.f.products)} for name, e in service.engines.items()}
     last: Dict[str, float] = {}
     results, skipped = [], []
     for r in rows:
@@ -139,7 +146,11 @@ def score(argv: List[str]) -> int:
         info = {k: con.execute("SELECT title, brand, category, attrs FROM products WHERE store=? AND sku=?", k).fetchone() for k in keys}
         entry = {"id": r["id"], "vertical": r["vertical"], "source": r["source"], "score": round(best_score if best_name == wanted else (mine[0][1] if mine else 0.0), 4),
                  "vertical_detected": best_name == wanted, "kind_detected": kind, "first_five": [list(k) for k in keys]}
-        if same:
+        if r.get("item_left"):
+            entry["item_left_catalogue"] = True
+        elif same and not (same & indexed[wanted]):
+            entry["item_not_indexed"] = True               # in the catalogue, but its image has no fingerprint
+        elif same:
             entry["item_first"] = bool(keys) and keys[0] in same
             entry["item_in_five"] = any(k in same for k in keys)
         if r.get("type") and keys:
@@ -159,7 +170,8 @@ def score(argv: List[str]) -> int:
             part = [e for e in results if e["vertical"] == vertical and source in (e["source"], "all")]
             if not part:
                 continue
-            s = {"photos": len(part)}
+            s = {"photos": len(part), "item_not_indexed": sum(1 for e in part if e.get("item_not_indexed")),
+                 "item_left_catalogue": sum(1 for e in part if e.get("item_left_catalogue"))}
             for key in ("vertical_detected", "item_first", "item_in_five", "type_first", "style_first"):
                 have = [e[key] for e in part if key in e]
                 if have:
