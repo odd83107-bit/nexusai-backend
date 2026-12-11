@@ -9,3 +9,7 @@ requests>=2.31.0
 urllib3>=2.0.0
 cachetools>=5.3.0
 duckduckgo_search>=6.3.7
+# search by photo (image_search/requirements-serve.txt); loaded only when IMAGE_SEARCH=1
+onnxruntime==1.32.0
+numpy==2.5.5
+pillow==13.0.0

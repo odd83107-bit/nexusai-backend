@@ -471,6 +471,14 @@ async def add_private_network_headers(request, call_next):
 # Private pages need the admin key; one address cannot flood the search (see guard.py). Added last = runs first.
 app.middleware("http")(guard.protect)
 
+# Search by photo (image_search/router.py): /image/search and /image/health. Off until IMAGE_SEARCH=1, so mounting
+# it loads nothing. A missing package must never take the product search down with it.
+try:
+    from image_search.router import router as image_router
+    app.include_router(image_router)
+except Exception as exc:  # noqa: BLE001
+    print(f"[image_search] not mounted: {type(exc).__name__}: {exc}", flush=True)
+
 
 @app.get("/health")
 async def health() -> dict[str, str]:
