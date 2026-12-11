@@ -1835,10 +1835,13 @@
   ],
   "pickup": null,
   "pickup_from": [],
+  "shipping_free_over": 1200,
+  "shipping_free_over_text": "משלוח חינם בקניה מעל 1200 ₪",
   "source_url": [
    "https://katom.shop",
    "https://katom.shop/צור-קשר/",
-   "https://katom.shop/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+   "https://katom.shop/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://katom.shop/"
   ]
  },
  "kbfashion": {
@@ -4277,6 +4280,23 @@
    "https://tronic.co.il",
    "https://tronic.co.il/contact-us",
    "https://tronic.co.il/contact-us/"
+  ]
+ },
+ "trp": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "shipping_free_over": 400,
+  "shipping_free_over_text": "משלוח חינם בהזמנות מעל ₪400.",
+  "source_url": [
+   "https://trp-elc.co.il/"
   ]
  },
  "tupperware": {
