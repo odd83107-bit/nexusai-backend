@@ -4168,6 +4168,7 @@
     "name": "מוצצים",
     "endpoint": "https://motsesim.myshopify.com/api/ucp/mcp",
     "site": "https://motsesim.co.il",
+    "club_sale": true,
     "products": null,
     "priced_share": 1.0,
     "what_it_sells": "ביגוד ומוצרי תינוקות",
