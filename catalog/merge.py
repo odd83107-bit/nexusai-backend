@@ -67,6 +67,9 @@ def merge(source: str) -> int:
         # a repair or installation service ("החלפת סוללה …") and a row whose title is a shop slogan ("משלוח מהיר") are not products
         try:
             from .stores.extras import not_a_product
+            from .stores.extras import main_title
+            for r in rows:                      # "Galaxy Watch 7 | תומך Wi-Fi ו-Bluetooth" -> the product name only
+                r["title"] = main_title(r["title"] or "") or r["title"]
             rows = [r for r in rows if not not_a_product(r["title"] or "")]
             # a store that sells several kinds of things: each product goes to the vertical its own category says
             from .stores.extras import place_rows
