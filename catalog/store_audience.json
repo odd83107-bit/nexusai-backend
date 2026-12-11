@@ -1,0 +1,8 @@
+{
+  "_note": "Default audience per store, for ordering results only (never filtering). man / woman / kids / baby; \"\" = checked and mixed. Set only when 90%+ of the tagged products of the store's first API page (research/rnd/agetag/audience.py) or its home page menu point one way. 2026-12-11.",
+  "golbary": "woman", "menzone": "man",
+  "annnafashion": "woman", "biktataor": "woman", "blueheart": "woman", "lfyt": "woman", "nappa": "woman", "posh": "woman", "stevemadden": "woman",
+  "shilav": "baby", "motsesim": "baby",
+  "mommyshop": "kids", "kiwikids": "kids", "leaderkids": "kids", "kalgav": "kids", "sandisrael": "kids",
+  "fox": "", "365mashbir": "", "saharashop": "", "mallshoes": ""
+}
