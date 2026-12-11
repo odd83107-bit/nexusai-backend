@@ -21,7 +21,11 @@ for line in open(sys.argv[2], encoding="utf-8"):
                  {"role": "assistant", "content": json.dumps(a, ensure_ascii=False)}]
     msgs.append({"role": "user", "content": json.dumps({"query": r["q"], "typed_in": r["vertical"]}, ensure_ascii=False)})
     t = time.time()
-    res = llm.create_chat_completion(messages=msgs, temperature=0, max_tokens=160, response_format={"type": "json_object"})
+    try:
+        res = llm.create_chat_completion(messages=msgs, temperature=0, max_tokens=160, response_format={"type": "json_object"})
+    except ValueError:   # chat templates without a system role (Mistral / DictaLM): fold it into the first user turn
+        m2 = [dict(m) for m in msgs[1:]]; m2[0]["content"] = SYS + chr(10) * 2 + m2[0]["content"]
+        res = llm.create_chat_completion(messages=m2, temperature=0, max_tokens=160, response_format={"type": "json_object"})
     txt = res["choices"][0]["message"]["content"]
     try: parse = json.loads(txt)
     except Exception: parse = {"raw": txt}
