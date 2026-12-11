@@ -469,7 +469,15 @@ for key, c in stores.items():
             drops.append({"store": key, "before": int(m.group(2)), "after": int(m.group(1)), "kept_old": True,
                           "at": fmt(e.get("crawled"))})
 drops.sort(key=lambda d: d["after"] - d["before"])
+# The platform's own notes per store in this round, e.g. "[woocommerce] amigo: listing prices for 8911 products":
+# shows whether the page-price mode ran. Last note per store, up to 160 characters.
+notes = {}
+for body in (il_body, text(fresh_out)):
+    for plat, key, msg in re.findall(r"^\[(woocommerce|shopify|konimbo|cashcow|ucp)\] ([a-z0-9_\-]+): (.*)$", body, re.M):
+        notes[key] = ("[%s] %s" % (plat, msg))[:160]
 for key, c in stores.items():
+    if key in notes:
+        c["note"] = notes[key]
     e = seen.get(key, {})
     c["last_crawled_at"] = fmt(e.get("crawled"))
     c["last_saved_at"] = fmt(e.get("saved"))
