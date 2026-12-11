@@ -19,6 +19,13 @@ Every other vertical (pharma, games, furniture, and any vertical not known here)
   `discovered*.json`) is asked only the vertical's seeds, and products whose Shopify category belongs to another
   vertical are left out; the empty query and the title words would bring the whole store.
 - Pacing: 1.5 s between calls; a 429 waits for `Retry-After` (at most 90 s) and is retried three times.
+
+Two switches in a store's `discovered*.json` entry (any vertical); a store without them behaves as before:
+- `"fetch_type": true` - category = the store's own product type, brand = its vendor, read from the store's
+  storefront files after the crawl (see `_with_type`). For stores that sell several kinds of things under one
+  endpoint, so `category_map.json` can place each product, and for a brand on UCP rows.
+- `"club_sale": true` - the store's sale prices are for club members only (motsesim: "כל המבצעים הם לחברי מועדון
+  בלבד"): a variant whose list price is higher than its price is priced at the list price.
 """
 from __future__ import annotations
 
@@ -28,6 +35,7 @@ import functools
 import glob
 import html
 import json
+import logging
 import os
 import re
 from dataclasses import dataclass
@@ -173,7 +181,38 @@ class UcpStore:
                 return {}
         return {}
 
+    def _flag(self, name: str) -> bool:
+        """A switch from the store's entry in `discovered*.json` (`fetch_type`, `club_sale`); off when absent."""
+        return bool(_store_flags().get((self.KEY, self.endpoint), {}).get(name))
+
+    def _prepared(self, it: dict) -> dict:
+        """`club_sale`: the store's sale prices are for club members only, so a variant whose list price is higher
+        than its price is priced at the list price (what any shopper pays). Other stores: unchanged."""
+        if not isinstance(it, dict) or not self._flag("club_sale"):
+            return it
+        variants = []
+        for v in it.get("variants") or []:
+            listed = (v.get("list_price") or {}).get("amount") if isinstance(v, dict) else None
+            price = (v.get("price") or {}).get("amount") if isinstance(v, dict) else None
+            if listed and price and listed > price:
+                v = dict(v, price=dict(v["price"], amount=listed))
+                v.pop("list_price", None)
+            variants.append(v)
+        return dict(it, variants=variants)
+
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
+        if not self._flag("fetch_type"):
+            async for product in self._crawl(client):
+                yield product
+            return
+        # The store's own type / vendor are read first: right after a crawl the store's storefront answers 429
+        # (Shilav, measured), so the file is asked while the store is fresh, and joined to the rows at the end.
+        known, state = await _read_types(client, self.KEY, self.endpoint)
+        rows = [product async for product in self._crawl(client)]
+        for product in await _join_types(client, self.KEY, rows, known, state):
+            yield product
+
+    async def _crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         if self.vertical not in OLD_VERTICALS:
             async for product in self._walk(client):
                 yield product
@@ -184,6 +223,7 @@ class UcpStore:
             for _ in range(MAX_PAGES_PER_SEED):
                 data = await self._search(client, seed, cursor)
                 for it in data.get("products") or []:
+                    it = self._prepared(it)
                     pid = str(it.get("id", "")).rsplit("/", 1)[-1]
                     variants = it.get("variants") or []
                     available = [v for v in variants if (v.get("availability") or {}).get("available")]
@@ -258,7 +298,7 @@ class UcpStore:
                     state["handles"].add(str(it["handle"]))
                 if state["mixed"] and not _taxonomy_ok(it, self.vertical):
                     continue          # another department of a store that sells several verticals
-                product = self._product(it)
+                product = self._product(self._prepared(it))
                 if product:
                     out.append(product)
             page = data.get("pagination") or {}
@@ -451,6 +491,150 @@ def _shared_endpoints() -> frozenset:
             if isinstance(e, dict) and e.get("platform") == "ucp" and e.get("endpoint"):
                 verticals[e["endpoint"]].add(e.get("vertical") or file_vertical)
     return frozenset(ep for ep, found in verticals.items() if len(found) > 1)
+
+
+@functools.lru_cache(maxsize=1)
+def _store_flags() -> dict:
+    """(store key, endpoint) -> its entry's switches (`fetch_type`, `club_sale`, `site`), from every `discovered*.json`."""
+    flags: dict = {}
+    for path in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "discovered*.json")):
+        try:
+            with open(path, encoding="utf-8") as f:
+                entries = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for e in entries if isinstance(entries, list) else []:
+            if isinstance(e, dict) and e.get("platform") == "ucp" and e.get("key") and e.get("endpoint"):
+                found = {k: e[k] for k in ("fetch_type", "club_sale", "site") if e.get(k)}
+                if found:
+                    flags.setdefault((e["key"], e["endpoint"]), {}).update(found)
+    return flags
+
+
+# ── `fetch_type`: the store's own product type and vendor ─────────────────────────────────────────────────────────
+# The agent API gives neither, so a store whose products must be split by type (Shilav: strollers, toys, clothes and
+# bedding under one endpoint) or that needs a brand reads them from Shopify's public storefront files and joins
+# them by handle: `<site>/products.json?limit=250&page=N` first (250 products a request); only when that file is
+# unavailable (404 / 401 / not JSON) `<product url>.js` per product, cached by product id across runs so only new
+# products are asked. A 429 that states `Retry-After` is waited out, as the store asks (Shilav: 60 s after two
+# pages); a refusal - 403, a challenge, a 429 that persists - is logged and left alone for this run: no further
+# retry and no switch to the other file. The file is read before the crawl: the store's storefront and its agent
+# API share one allowance.
+TYPE_PAGES = 200                                    # 50,000 products
+TYPE_JS_PER_RUN = 1500
+TYPE_CACHE_DIR = os.environ.get("UCP_TYPE_CACHE", os.path.join(os.path.expanduser("~"), ".cache", "actolyx-ucp"))
+_log = logging.getLogger(__name__)
+
+
+def _refused(r: httpx.Response) -> bool:
+    return r.status_code in (403, 429, 430) or "cf-mitigated" in r.headers or (
+        r.status_code == 503 and "challenge" in r.text[:2000].lower())
+
+
+async def _paced_get(client: httpx.AsyncClient, url: str, **kwargs) -> httpx.Response:
+    """GET that does what a 429 asks: waits its `Retry-After` (at most 120 s) and asks again, three times at most.
+    Anything else - a 403, a challenge, a 429 that persists - is returned as it is, for the caller to stop on."""
+    r = await client.get(url, follow_redirects=True, timeout=60, **kwargs)
+    for _ in range(3):
+        if r.status_code != 429 or "cf-mitigated" in r.headers:
+            break
+        try:
+            wait = int(r.headers.get("retry-after", ""))
+        except ValueError:
+            break                                    # no stated wait: a refusal
+        if not 0 < wait <= 120:
+            break
+        await asyncio.sleep(wait + 1)
+        r = await client.get(url, follow_redirects=True, timeout=60, **kwargs)
+    return r
+
+
+def _handle_of(url: str) -> str:
+    return unquote(url.split("?", 1)[0].rstrip("/").rsplit("/", 1)[-1])
+
+
+async def _read_types(client: httpx.AsyncClient, key: str, endpoint: str) -> tuple:
+    """(handle -> (type, vendor), state) from `products.json`; state is "ok", "refused", "failed" or "unavailable"."""
+    site = str(_store_flags().get((key, endpoint), {}).get("site") or "https://" + endpoint.split("/")[2]).rstrip("/")
+    known: dict = {}                                 # handle -> (type, vendor)
+    state = "ok"
+    for page in range(1, TYPE_PAGES + 1):
+        try:
+            r = await _paced_get(client, site + "/products.json", params={"limit": 250, "page": page})
+        except httpx.HTTPError as exc:
+            _log.warning("%s: products.json page %d failed (%s); type / vendor left as they are", key, page, exc)
+            state = "failed"
+            break
+        await asyncio.sleep(WALK_DELAY)
+        if _refused(r):
+            _log.warning("%s: products.json refused (HTTP %d, retry-after %s) at page %d; type / vendor not read this run",
+                         key, r.status_code, r.headers.get("retry-after"), page)
+            state = "refused"
+            known = {}                               # a partial file would place only some products
+            break
+        try:
+            products = r.json().get("products") if r.status_code == 200 else None
+        except ValueError:
+            products = None
+        if products is None:
+            state = "unavailable" if page == 1 else state
+            break
+        for p in products:
+            if isinstance(p, dict) and p.get("handle"):
+                known[unquote(str(p["handle"]))] = (clean_text(p.get("product_type")), clean_text(p.get("vendor")))
+        if len(products) < 250:
+            break
+    return known, state
+
+
+async def _join_types(client: httpx.AsyncClient, key: str, rows: list, known: dict, state: str) -> list:
+    """`rows` with `category` = the store's product type and `brand` = its vendor, where the store gives them."""
+    if state == "unavailable":
+        known = dict(known)
+        known.update(await _types_from_js(client, key, rows))
+    for product in rows:
+        kind, vendor = known.get(_handle_of(product.url), ("", ""))
+        if kind:
+            product.category = kind
+        if vendor:
+            product.brand = vendor
+    return rows
+
+
+async def _types_from_js(client: httpx.AsyncClient, key: str, rows: list) -> dict:
+    """handle -> (type, vendor) from `<product url>.js`, one product at a time, cached by product id."""
+    path = os.path.join(TYPE_CACHE_DIR, "%s.json" % re.sub(r"[^\w-]", "_", key))
+    try:
+        with open(path, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        cache = {}
+    asked = 0
+    for product in rows:
+        if product.sku in cache or asked >= TYPE_JS_PER_RUN:
+            continue
+        try:
+            r = await _paced_get(client, product.url.split("?", 1)[0] + ".js")
+        except httpx.HTTPError:
+            break
+        asked += 1
+        await asyncio.sleep(WALK_DELAY)
+        if _refused(r):
+            _log.warning("%s: product .js refused (HTTP %d) after %d products; the rest wait for the next run",
+                         key, r.status_code, asked - 1)
+            break
+        try:
+            data = r.json() if r.status_code == 200 else {}
+        except ValueError:
+            data = {}
+        cache[product.sku] = [clean_text(data.get("type")), clean_text(data.get("vendor"))]
+    try:
+        os.makedirs(TYPE_CACHE_DIR, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False)
+    except OSError:
+        pass
+    return {_handle_of(p.url): tuple(cache[p.sku]) for p in rows if p.sku in cache}
 
 
 async def _sitemap_titles(client: httpx.AsyncClient, endpoint: str) -> dict:
