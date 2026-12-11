@@ -482,7 +482,7 @@ except Exception as exc:  # noqa: BLE001
 
 @app.get("/health")
 async def health() -> dict[str, str]:
-    return {"status": "ok", "build": BUILD_TAG, "shopping_graph_il": str("shopping_graph_il" in PROVIDER_NAMES)}
+    return {"status": "ok", "build": BUILD_TAG, "commit": os.getenv("GIT_SHA", "")[:7],"shopping_graph_il": str("shopping_graph_il" in PROVIDER_NAMES)}
 
 
 

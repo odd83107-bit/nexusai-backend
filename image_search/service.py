@@ -109,7 +109,10 @@ class Service:
                 with open(self._local("manifest.json"), encoding="utf-8") as fh:
                     manifest = json.load(fh)
                 engines = dict(self.engines)
+                only = {e.strip() for e in os.environ.get("IMAGE_SEARCH_ENGINES", "").split(",") if e.strip()}
                 for name, entry in sorted(manifest.get("files", {}).items()):
+                    if only and entry.get("engine") not in only:
+                        continue        # IMAGE_SEARCH_ENGINES=fashion: load that index only (less memory)
                     version = entry["model"]
                     if version not in self.encoders:
                         model = manifest["models"][version]

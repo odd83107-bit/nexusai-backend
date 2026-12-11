@@ -18,7 +18,7 @@ LOG=/var/log/nexus-deploy.log
 SRC=/opt/nexus/src
 # Limits follow the machine: they rise by themselves when the instance is resized (t3.small 2 GB -> t3.large 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then DEFAULT_MEMORY=2500m; KEEP_WARM=1
+if   [ "$TOTAL_MB" -ge 7000 ]; then DEFAULT_MEMORY=3200m; KEEP_WARM=""   # search by photo (fashion model) needs ~0.6 GB more; no second warm copy of it
 elif [ "$TOTAL_MB" -ge 3500 ]; then DEFAULT_MEMORY=1200m; KEEP_WARM=""
 else                                DEFAULT_MEMORY=700m;  KEEP_WARM=""; fi
 MEMORY=${NEXUS_MEMORY:-$DEFAULT_MEMORY}
@@ -179,11 +179,13 @@ run_backend() { # <colour> <sha>
   docker run --rm --network none "nexus-backend:$2" cat /app/deploy/public.env 2>/dev/null | tr -d '\r' \
     | grep -E '^[A-Z][A-Z0-9_]*=' > "$STATE/public.env.new"; mv -f "$STATE/public.env.new" "$STATE/public.env"
   [ -f "$STATE/runtime.env" ] || : > "$STATE/runtime.env"
+  mkdir -p "$STATE/image_cache"   # the photo model (372 MB) is downloaded once, not at every deploy
   docker rm -f "nexus-$1" >/dev/null 2>&1
   docker run -d --name "nexus-$1" --restart unless-stopped --network host --init \
     --cpu-shares 4096 --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
     --cap-drop ALL --security-opt no-new-privileges \
     -v "$STATE/grocery":/grocery:ro -e GROCERY_DB=/grocery/grocery.db \
+    -v "$STATE/image_cache":/image_cache -e IMAGE_SEARCH_CACHE=/image_cache -e GIT_SHA="$2" \
     --env-file "$STATE/public.env" --env-file "$STATE/runtime.env" --env-file "$ENV_FILE" -e PORT="$port" -e RATE_LIMIT_PER_MIN="$RATE_LIMIT_PER_MIN" "nexus-backend:$2" \
     python -m uvicorn server:app --host 127.0.0.1 --port "$port" >/dev/null
 }
