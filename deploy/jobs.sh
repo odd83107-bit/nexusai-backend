@@ -886,7 +886,9 @@ for r in reg:
     hashes[k] = r["hash"]
     # A live store whose last crawl took 45 minutes or more belongs to the regular full round: under this lane's
     # 28-minute limit it saved fewer rows than it had (gardencenter, sipurpashut, ybook on 11 Dec, -11k products).
-    if have.get(k) and times.get(k, 0) >= 45 * 60:
+    # A live store whose crawler changed waits for the regular round too: a changed crawler may now take longer
+    # (michlol moving to per-product price pages, about 70 minutes) and this lane would save it short.
+    if have.get(k) and (changed or times.get(k, 0) >= 45 * 60):
         pending.pop(k, None)
         continue
     p = pending.get(k)
