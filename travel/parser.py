@@ -310,7 +310,7 @@ _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])",
 # query carries a travel word or a date.
 PRODUCT_PROBE = None
 
-_EMPTY = ["window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -673,7 +673,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["direct_only"] = False
     elif re.search(r"(?<![א-ת])(?:ישיר|ישירה|ישירות)(?![א-ת])|(?<![a-z])(?:direct|non-?stop)(?![a-z])|(?:בלי|ללא|אין)\s+(?:קונקשן|עצירות|עצירה)|no stops?", w):
         out["direct_only"] = True
-    if re.search(r"כיוון אחד|הלוך בלבד|רק הלוך|חד כיווני|one[ -]?way", w):
+    if re.search(r"כיוון אחד|הלוך בלבד|רק הלוך|חד כיווני|one[ -]?way|(?:בלי|ללא|אין צורך ב|לא צריך|לא רוצה|לא מעוניין ב)\s*(?:לחזור|חזרה|טיסת חזרה)|לא חוזר|לא חוזרים|בלי הלוך חזור|no return|without (?:a )?return", w):
         out["one_way"] = True
     elif re.search(r"הלוך וחזור|הלוך חזור|round[ -]?trip|return ticket", w):
         out["one_way"] = False
@@ -771,7 +771,19 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
                            and not any(_is_word(x, v) for v in known)])
     out["_strong"] = any(_is_word(x, v) for x in eff for v in (_FLIGHT_W, _STAY_W, _TRAVEL_W)) or (
         has_ctx and any(x in ("שניהם", "both") for x in allw))
-    out["_origin"], out["_dest"] = origin, dest
+    # more than one place: we search ONE destination per request; the first one named, and we say so
+    cand = [p for p in places if p["entry"] is not origin]
+    multi = re.search(r"ומשם|ואז|ואחר כך|אחר כך|ולאחר מכן|ואחריה|ואחריו|\band then\b|\bthen\b|\bvia\b|דרך|(?<![א-ת])או(?![א-ת])|\bor\b", t)
+    if multi and len(cand) >= 2:
+        cand.sort(key=lambda h: h["i"])
+        dest = cand[0]["entry"]
+    seen_refs = {dest["ref"]} if dest else set()
+    others = []
+    for p in sorted(cand, key=lambda h: h["i"]):
+        if p["entry"]["ref"] not in seen_refs:
+            seen_refs.add(p["entry"]["ref"])
+            others.append(p["entry"]["ref"])
+    out["_origin"], out["_dest"], out["_others"] = origin, dest, others or None
     out["_flags"] = (f, s, b, tw, prod)
     return out
 
@@ -850,6 +862,8 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
                 out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
             except (TypeError, ValueError):
                 pass
+        elif k == "extra_places" and isinstance(v, list):
+            out[k] = [x for x in v if x in BY_REF][:4]
         elif k == "holiday_label":
             if isinstance(v, str):
                 out[k] = v[:30]
@@ -926,6 +940,7 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
             ctx.pop("hmonth", None)
     x = _extract(text, today, bool(ctx))
     org_e, dst_e = x.pop("_origin"), x.pop("_dest")
+    others_refs = x.pop("_others")
     f, s, b, tw, prod = x.pop("_flags")
     only_place = x.pop("_bare")
     unknown, strong_word = x.pop("_unknown"), x.pop("_strong")
@@ -958,6 +973,7 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
         new["origin"] = org_e
     if dst_e:
         new["destination"] = dst_e
+        new["extra_places"] = others_refs
     bare = _bare_answer(text, awaiting)
     if bare:
         new.update(bare)
@@ -1061,6 +1077,8 @@ def _finish(e: Dict[str, Any], intent: str) -> Tuple[Dict[str, Any], List[str]]:
         d.append("rooms")
     s["flexible"] = bool(e.get("flexible"))
     s["cheapest"] = True            # the order is always "cheapest honest total", never by commission
+    s["cheapest_said"] = bool(e.get("cheapest"))
+    s["extra_places"] = [BY_REF[r]["name_he"] for r in (e.get("extra_places") or []) if r in BY_REF]
     s["one_way"] = bool(e.get("one_way"))
     s.setdefault("direct_only", None)
     dep, ret, nights = e.get("depart"), e.get("ret"), e.get("nights")

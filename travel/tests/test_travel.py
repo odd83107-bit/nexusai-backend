@@ -252,6 +252,16 @@ def test_common_words_are_never_places():
     assert answer("בארצלונה", None, TODAY)["is_travel"] is False
 
 
+def test_notes_and_cheapest_are_shown():
+    a = answer("טיסה לאמסטרדם ומשם לפריז", None, TODAY)
+    assert a["slots"]["destination"]["name_he"] == "אמסטרדם" and a["slots"]["extra_places"] == ["פריז"]
+    assert a["notes"] == ["ביקשתם כמה יעדים. בשלב זה אנחנו מחפשים יעד אחד בכל חיפוש — חיפשנו את אמסטרדם; את פריז אפשר לחפש בנפרד."]
+    assert answer("טיסה לאמסטרדם ב-3 במרץ", None, TODAY)["notes"] == []
+    assert answer("מלון באילת זול ל-2 לילות מחר", None, TODAY)["understood"].count("הכי זול (ממוין לפי מחיר)") == 1
+    assert "הכי זול" not in answer("מלון באילת ל-2 לילות מחר", None, TODAY)["understood"]
+    assert answer("מקרר", None, TODAY)["notes"] == []
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

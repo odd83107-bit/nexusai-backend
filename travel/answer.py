@@ -46,7 +46,8 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "month": s.get("month"), "approx_dates": bool(s.get("approx")), "one_way": s["one_way"],
         "adults": s["adults"], "children": s["children"], "infants": s["infants"], "child_ages": s["child_ages"],
         "rooms": s["rooms"], "flexible": s["flexible"], "direct_only": s.get("direct_only"),
-        "cheapest": True, "budget": s.get("budget"), "cabin": s.get("cabin"),
+        "cheapest": True, "cheapest_said": bool(s.get("cheapest_said")), "budget": s.get("budget"),
+        "cabin": s.get("cabin"), "extra_places": s.get("extra_places") or [],
         "boards": s.get("boards") or [], "amenities": s.get("amenities") or [],
     }
     if s.get("holiday"):
@@ -100,6 +101,8 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append("%d חדרים" % sl["rooms"])
     if sl["direct_only"] is True:
         parts.append("ישיר בלבד")
+    if sl.get("cheapest_said"):
+        parts.append("הכי זול (ממוין לפי מחיר)")
     from .places import AMENITY_HE, BOARD_HE
     for b in sl.get("boards") or []:
         parts.append(BOARD_HE[b])
@@ -115,7 +118,7 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if not r["is_travel"]:
         return {"type": "travel", "is_travel": False, "status": "not_travel", "intent": "unknown", "understood": "",
                 "slots": {}, "defaults_used": [], "question": None, "context": {}, "providers": [], "other": [],
-                "extras": [],
+                "extras": [], "notes": [],
                 "price_note": PRICE_NOTE, "disclosure": DISCLOSURE}
     s = r["slots"]
     sl = public_slots(s)
@@ -124,7 +127,11 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if s.get("destination") and r["intent"] in ("flight", "stay") and not (
             r["intent"] == "flight" and s["destination"]["kind"] in ("region", "town")):
         cards = build_cards(s)
-    return {"type": "travel", "is_travel": True,
+    notes = []
+    if sl.get("extra_places"):
+        notes.append("ביקשתם כמה יעדים. בשלב זה אנחנו מחפשים יעד אחד בכל חיפוש — חיפשנו את %s; את %s אפשר לחפש בנפרד."
+                     % (sl["destination"]["name_he"] if sl["destination"] else "הראשון", " ו".join(sl["extra_places"])))
+    return {"type": "travel", "is_travel": True, "notes": notes,
             "status": "needs_clarification" if r["question"] else "ready",
             "intent": r["intent"], "understood": summary(sl) if r["intent"] != "unknown" else "",
             "slots": sl, "defaults_used": r["defaults_used"], "question": r["question"], "context": r["context"],

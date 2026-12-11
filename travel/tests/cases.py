@@ -467,6 +467,17 @@ CASES = [
     ("מלון באילת בערב ראש השנה 3 לילות", dict(intent=S, dep="2027-10-01", nights=3, ret="2027-10-04")),
     ('טיסה לרומא ביום העצמאות', dict(intent=F, dep="2027-05-12")),
     ("טיסה לרומא בערב פסח", dict(intent=F, dep="2027-04-21")),
+    # ---- tester round 11
+    ("טיסה לאתונה ב-31 בינואר בלי חזרה", dict(intent=F, dep="2027-01-31", oneway=True, aw=None)),
+    ("טיסה לאתונה ב-31 בינואר ללא חזרה", dict(intent=F, oneway=True, aw=None)),
+    ("טיסה לאתונה ב-31 בינואר לא צריך חזרה", dict(intent=F, oneway=True, aw=None)),
+    ("טיסה לאתונה ב-31 בינואר לא חוזר", dict(intent=F, oneway=True, aw=None)),
+    ("טיסה לאתונה ב-31 בינואר בלי לחזור", dict(intent=F, oneway=True, aw=None)),
+    ("flight to athens jan 31 no return", dict(intent=F, oneway=True)),
+    ("טיסה לאמסטרדם ומשם לפריז", dict(intent=F, dest="city:AMS", aw="depart")),
+    ("טיסה לברצלונה או מדריד ב-3 במרץ", dict(intent=F, dest="city:BCN", dep="2027-03-03")),
+    ("טיסה לרומא ואז לפריז", dict(intent=F, dest="city:FCO")),
+    ("מלון זול בנהריה", dict(intent=S, dest="town:nahariya", aw="depart")),
     # ---- weak words without a travel signal are product searches
     ('כרטיס זיכרון 128', dict(travel=False)),
     ('כרטיס זיכרון', dict(travel=False)),
