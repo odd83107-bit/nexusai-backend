@@ -180,6 +180,7 @@ _FILLER = {"אני", "אנחנו", "רוצה", "רוצים", "צריך", "צרי
            "one", "way", "round", "roundtrip", "cheap", "cheapest", "flexible", "business", "economy", "class", "night",
            "nights", "day", "days", "week", "weeks", "adult", "adults", "kid", "kids", "child", "children", "infant",
            "people", "persons", "of", "us", "me", "next", "this", "budget", "under", "max", "per", "aged", "age", "ages"}
+NO_AIRPORT = {"TIB", "DSE", "JRS"}            # Israeli places that are cities in our list but have no airport of their own
 _COMMON = set(_COMMON_HE.split()) | set(_COMMON_EN) | _FILLER | _NOT_PLACE
 _PREFIX = "בלמוהש"
 
@@ -1113,7 +1114,7 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
         return "יש אזור או מדינה שמעניינים אתכם? אפשר לכתוב גם כמה יעדים.", "destination"
     if dest is None:
         return ("לאן טסים? (עיר או מדינה)" if intent == "flight" else "באיזו עיר, אזור או מדינה?"), "destination"
-    if intent == "flight" and dest["kind"] in ("region", "town"):
+    if intent == "flight" and (dest["kind"] in ("region", "town") or dest.get("code") in NO_AIRPORT):
         return "לאיזו עיר טסים? (למשל אילת)", "destination"
     if intent == "flight" and s["origin"]["code"] == dest["gateway"] and e.get("origin") is None:
         return "מאיזה שדה תעופה יוצאים?", "origin"
