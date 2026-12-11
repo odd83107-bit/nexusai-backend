@@ -295,6 +295,7 @@ class KonimboStore:
             pass
         delay = min(max(robots.delay, MIN_DELAY), MAX_DELAY)
         errors = 0
+        last_answer = {"status": None, "head": "", "size": 0}    # what the shop last sent, to say why a crawl found nothing
 
         async def fetch(path: str) -> Optional[str]:
             """Body of a page of this shop, None when it is unavailable; raises Blocked on repeated refusals."""
@@ -310,6 +311,8 @@ class KonimboStore:
                     r = await client.get(base + path)
                 except httpx.HTTPError:
                     return None
+            last_answer.update(status=r.status_code, size=len(r.text),
+                               head=" ".join(r.text[:300].split())[:160])
             refused = r.status_code in (403, 429) or (
                 'id="item_id_' not in r.text and len(r.text) < 60000 and bool(_CAPTCHA.search(r.text)))
             if refused:
@@ -320,14 +323,22 @@ class KonimboStore:
             errors = 0
             return r.text if r.status_code == 200 else None
 
+        def why(what: str) -> str:
+            return (f"{self.KEY}: {what}; last answer HTTP {last_answer['status']}, {last_answer['size']} bytes, "
+                    f"starts {last_answer['head']!r}")
+
+        if not robots.allowed("/"):
+            raise RuntimeError(f"{self.KEY}: robots.txt disallows the home page")
         home = await fetch("/")
-        if home is None:
-            return
+        if home is None:            # an empty crawl must say why, never look like a shop without products
+            raise RuntimeError(why("home page unavailable"))
         seen: set[str] = set()
         held: list[Product] = []                 # products marked out_of_stock, until the marker proves meaningful
         tracked = False
         trusted: Optional[bool] = None           # False once the out_of_stock marker proved meaningless
         queue = category_links(home, base)
+        if not queue:               # a challenge or holding page answers 200 but links no category
+            raise RuntimeError(why("home page links no category"))
         known = {path[1:].split("-", 1)[0] for path in queue}
         position = 0
         covered: set[str] = set()                # sub-categories of a category that was walked to its last page
