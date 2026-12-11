@@ -2913,6 +2913,7 @@
   {
     "platform": "woocommerce",
     "key": "dreamhome",
+    "price_from_page": "product",
     "name": "Dream Home",
     "base_url": "https://dreamhomeil.com",
     "site": "https://dreamhomeil.com",
@@ -3443,6 +3444,7 @@
   {
     "platform": "woocommerce",
     "key": "aradtextile",
+    "price_from_page": "product",
     "name": "ערד טקסטיל",
     "base_url": "https://www.aradtextile.com",
     "site": "https://www.aradtextile.com",

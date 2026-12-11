@@ -282,6 +282,7 @@
   {
     "platform": "woocommerce",
     "key": "selasfarim",
+    "price_from_page": "product",
     "name": "סלע ספרים",
     "site": "https://sela-sfarim.co.il",
     "products": 108,

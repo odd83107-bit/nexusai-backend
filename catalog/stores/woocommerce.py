@@ -59,7 +59,8 @@ class WooStore:
         return found
 
     async def product_page_price(self, client: httpx.AsyncClient, url: str) -> float:
-        """The product page's own schema.org offer price (one request, at least half a second apart); 0 when unreadable."""
+        """The lower of the product page's schema.org offer and its drawn price paragraph (one request, at least half a
+        second apart); 0 when neither is readable."""
         await asyncio.sleep(max(self.delay, 0.5))
         try:
             r = await client.get(url)
@@ -69,9 +70,12 @@ class WooStore:
             return 0.0
         found = _OFFER.search(r.text)
         try:
-            return float(found.group(1).replace(",", "")) if found else 0.0
+            offer = float(found.group(1).replace(",", "")) if found else 0.0
         except ValueError:
-            return 0.0
+            offer = 0.0
+        # some sale plugins change only the drawn price paragraph and leave the schema.org offer at the full price
+        shown = [v for v in (offer, _paragraph_price(r.text)) if v > 0]
+        return min(shown) if shown else 0.0
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         shown = await self.page_prices(client) if self.price_from_page.startswith("listing") else {}
@@ -130,7 +134,10 @@ PAGE_PRICE_MAX_PAGES = 700
 LISTING_AT_ONCE = 2
 # themes that wrap the tile in its link and print the title as plain text (amigo)
 _TILE_LINKED = re.compile(r'<a href="([^"]+/product/[^"]+)"[^>]*woocommerce-LoopProduct-link[\s\S]{0,8000}?<span class="price">([\s\S]*?)</span>\s*(?:<div|<style|</a|<a |</li)')
-_OFFER = re.compile(r'"offers"\s*:\s*\{\s*"@type"\s*:\s*"Offer"[^{}]*?"price"\s*:\s*"?([\d,]+(?:\.\d+)?)')
+# the page's schema.org offer: a single object or a list, the price either on the offer or in its priceSpecification
+_OFFER = re.compile(r'"offers"\s*:\s*\[?\s*\{\s*"@type"\s*:\s*"Offer"[^{}]*?(?:"priceSpecification"\s*:\s*\{[^{}]*?)?"price"\s*:\s*"?([\d,]+(?:\.\d+)?)')
+# the product page's own price paragraph (WooCommerce `<p class="price">`), for pages without a schema.org offer
+_PRICE_P = re.compile(r'<p class="price[^"]*">([\s\S]{0,2000}?)</p>')
 # a product tile of a WooCommerce listing: its link, then its price block
 _TILE = re.compile(r'woocommerce-loop-product__title[^>]*>\s*<a href="([^"]+)"[\s\S]{0,1500}?<span class="price">([\s\S]*?)</span>\s*(?:<style|<div|</div|<a |</li)')
 _AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")
@@ -138,6 +145,25 @@ _AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")
 
 def _same_page(link: str) -> str:
     return unquote(link).split("?")[0].rstrip("/").lower()
+
+
+def _paragraph_price(page: str) -> float:
+    """The price the product page's `<p class="price">` shows now: the amount of its last `<ins>` (a sale drawn after the
+    struck-out price, also when the struck-out part holds an `<ins>` of its own); with no `<ins>`, a single amount; else 0."""
+    para = _PRICE_P.search(page)
+    if not para:
+        return 0.0
+    block = html.unescape(para.group(1))
+    last = None
+    for last in re.finditer(r"<ins[^>]*>([\s\S]*?)</ins>", block):
+        pass
+    amounts = _AMOUNT.findall(last.group(1) if last else block)
+    if not amounts or (not last and len(set(amounts)) > 1):
+        return 0.0
+    try:
+        return float(amounts[0].replace(",", ""))
+    except ValueError:
+        return 0.0
 
 
 def _page_price(block: str) -> float:
