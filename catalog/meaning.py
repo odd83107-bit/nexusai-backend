@@ -371,7 +371,8 @@ def resolve(words: list[str]) -> Meaning | None:
 
 # Words that make a title the entry's other reading, until the dictionary's own clarify lists have them (reported to
 # the query-meaning session on 2026-12-10): "מקרר מעבד" is a CPU cooler, not a refrigerator.
-_OTHER_READING = {"w_מקרר": ("מעבד", "מעבדים", "cpu", "מעבדי", "מארז", "corsair", "noctua", "antec", "jonsbo", "deepcool", "nzxt",
+_OTHER_READING = {"w_מסך": ("pin", "30pin", "40pin", "edp", "lvds", "פאנל", "מפירוק", "להחלפה", "החלפה", "חלופי", "lcd+מגע", "מכלול"),
+                  "w_מקרר": ("מעבד", "מעבדים", "cpu", "מעבדי", "מארז", "corsair", "noctua", "antec", "jonsbo", "deepcool", "nzxt",
                              "argb", "rgb", "lga1700", "lga1200", "am4", "am5", "socket", "radiator", "אינסולין")}
 
 

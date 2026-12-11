@@ -1,7 +1,8 @@
 """Who searches a device gets the device: python -m catalog.tests.device_words <catalog.db> [--show 20]
 
 The owner's rule (2026-12-11): for a common device word ("מצלמה", "מחשב", "מקרר", "אופניים" …) the first five results
-are the device itself — no lens for a camera, no case for a computer, no filter for a fridge. Each word is searched the
+are the device itself — no lens for a camera, no case for a computer, no filter for a fridge — and of the kind the bare
+word means (standard_subtypes.json: "מחשב" is no irrigation computer, "טלפון" no office desk phone). Each word is searched the
 way the site asks (limit 12, grouped; electronics unless the word belongs to another vertical), and the first five
 titles are read by the taxonomy's classifier (meaning.TYPER): a result fails when the classifier calls it an accessory
 or a part, or types it as a kind that exists to serve another device. Exit code 0 when every word passes.
@@ -36,7 +37,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     os.environ["CATALOG_DB"] = os.path.abspath(a.db)
     sys.path.insert(0, ROOT)
-    from catalog import index, meaning
+    from catalog import forms, index, meaning
     if not meaning.ENABLED:
         print("the taxonomy classifier is not available")
         return 1
@@ -48,10 +49,13 @@ def main(argv: list[str]) -> int:
         faults = []
         if not results:
             faults.append("no results")
+        marks = [m for m in forms.standard_marks(word) if " " not in m] if forms.ENABLED else []
         for h in results[:5]:
             tid, role = typer.classify(h["title"], h.get("price") or 0.0)
             if role in ("accessory", "part") or (tid in typer.accessory_like and role != "product"):
                 faults.append("%s (%s/%s)" % (h["title"][:50], tid, role))
+            elif marks and set(index._words(h["title"])) & set(marks):     # "מחשב השקיה" is not what "מחשב" means
+                faults.append("%s (not the standard kind)" % h["title"][:50])
         if faults:
             bad.append((word, faults))
     ok = len(WORDS) - len(bad)

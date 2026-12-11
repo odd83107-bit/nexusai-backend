@@ -6194,13 +6194,13 @@
 }
 },
 "insta360": {
-"rewrite": "מצלמת Insta360",
+"rewrite": "באנדל מצלמת INSTA360",
 "vertical": "electronics",
 "typed_vertical": "electronics",
 "budget_max": null,
 "gate": {
-"before": 0.67,
-"after": 1.0
+"before": 0.56,
+"after": 0.89
 }
 },
 "עמדת טעינה לשלט ps5": {
@@ -14721,6 +14721,526 @@
 "gate": {
 "before": 0.0,
 "after": 1.0
+}
+},
+"קמרר selmor bc50": {
+"rewrite": "מקרר מקפיא BC50",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"מדח galanz 13dws-j-wh": {
+"rewrite": "מדיח כלים 13DWS-J-WH",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"דמיח galanz 13dws-m-bl": {
+"rewrite": "מדיח כלים 13DWS-M-BL",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"מדח galanz 13dws-m-ss": {
+"rewrite": "מדיח כלים 13DWS-M-SS",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"dw6t": {
+"rewrite": "מדיח כלים DW6T",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"סימנס iq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"זימנס iq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"siemens iq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"שימנס iq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"סימנסiq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"סימנס - iq700": {
+"rewrite": "תנור בנוי IQ700",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"קרעון crbim70s": {
+"rewrite": "תנור בנוי CRBIM70S",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"טלוויזה פרימייר 24p200": {
+"rewrite": "טלוויזיה אינץ 24P200",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.78
+}
+},
+"שאומי c81": {
+"rewrite": "טלפון סלולרי C81",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"njac sk pv15250": {
+"rewrite": "מחשב נייד PV15250",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 1.0
+}
+},
+"חמשב לנובו v15": {
+"rewrite": "מחשב נייד V15",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.11,
+"after": 1.0
+}
+},
+"אזניות doqo q10": {
+"rewrite": "שואב רובוטי Q10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"tuzbhu doqo q10": {
+"rewrite": "שואב רובוטי Q10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ואזניות baseus s30": {
+"rewrite": "מסך מחשב S30",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"tuzbhu baseus s30": {
+"rewrite": "מסך מחשב S30",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אקו וואקס t50": {
+"rewrite": "טאבלט \" T50",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ושאב אקובקס t50": {
+"rewrite": "טאבלט \" T50",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שאומי s10": {
+"rewrite": "טלפון סלולרי S10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שואב שאומי s10": {
+"rewrite": "טלפון סלולרי S10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אקו וואקס n20e": {
+"rewrite": "שואב שוטף N20E",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"n20e": {
+"rewrite": "שואב שוטף N20E",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שואב אקובקקס n20e": {
+"rewrite": "שואב שוטף N20E",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 1.0
+}
+},
+"שאומי e10": {
+"rewrite": "מדיח כלים E10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"e10": {
+"rewrite": "מדיח כלים E10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.56,
+"after": 1.0
+}
+},
+"nfub caso c12": {
+"rewrite": "מכונת קפה C12",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מוכנת נספרסו en85": {
+"rewrite": "מכונת קפה EN85",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nfub bxprxu en85": {
+"rewrite": "מכונת קפה EN85",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מאורר קורסייר ml140": {
+"rewrite": "מאוורר בצבע ML140",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יסר dreame pt60": {
+"rewrite": "סיר טיגון PT60",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סר יונדאי harc05md1": {
+"rewrite": "סיר לאידוי HARC05MD1",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"פיליפ gc1744": {
+"rewrite": "מגהץ אדים GC1744",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"פיליפ gc1742": {
+"rewrite": "מגהץ אדים GC1742",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"ndv. yptk fv1941": {
+"rewrite": "מגהץ אדים FV1941",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מייבש ורלה valera power4ever": {
+"rewrite": "מייבש שיער POWER4EVER",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"פיליפ hp8108": {
+"rewrite": "מייבש שיער HP8108",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"פיליפ bhc010": {
+"rewrite": "מייבש שיער BHC010",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"פיליפ x9002": {
+"rewrite": "מכונת גילוח X9002",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nfub phkhpx x9002": {
+"rewrite": "מכונת גילוח X9002",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פיליפ s1103": {
+"rewrite": "מכונת גילוח S1103",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nfub phkhpx s1103": {
+"rewrite": "מכונת גילוח S1103",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקדלת דל kb216": {
+"rewrite": "מקלדת חוטית KB216",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"עבר endgame gear xm1": {
+"rewrite": "עכבר מחשב XM1",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"כעבר miracase mm10": {
+"rewrite": "עכבר חוטי MM10",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עכר אסוס mu101c": {
+"rewrite": "עכבר חוטי MU101C",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"רכטיס אסוס gt730": {
+"rewrite": "כרטיס מסך GT730",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שאומי c302": {
+"rewrite": "מצלמת אבטחה C302",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"וקנסולה creative gc7": {
+"rewrite": "כרטיס קול GC7",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
 }
 }
 },

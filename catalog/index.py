@@ -86,6 +86,7 @@ _QUERY_REWRITES = [
 ]
 # Words that mean the same thing: a brand in Hebrew and Latin letters, or two names for one product.
 _ALIAS_GROUPS = [
+    ("lg", "לג", "אלג'י", "אלגי"), ("air", "אייר", "איר", "אאיר"),
     ("lg", "אלגי"), ("samsung", "סמסונג"), ("bosch", "בוש"), ("siemens", "סימנס"), ("dyson", "דייסון", "דיסון"),
     ("delonghi", "דלונגי", "דהלונגי"), ("electrolux", "אלקטרולוקס"), ("sharp", "שארפ"), ("haier", "האייר"),
     ("hisense", "הייסנס"), ("midea", "מידאה"), ("beko", "בקו"), ("miele", "מילה"), ("philips", "פיליפס"),
@@ -384,12 +385,14 @@ def _codes(title: str) -> list[str]:
             letters = len(code.translate(_DIGITS))
             if letters >= 2 and len(code) - letters >= 2 and not _NOT_A_MODEL.match(code.upper()) \
                     and code.rstrip("0123456789").lower() not in _NAME_WITH_NUMBER:
-                found.append(_TV_REGION.sub("", code.upper()))
+                found.append(_TV_SUFFIX.sub(lambda m: m.group(1), _TV_REGION.sub("", code.upper())))
     return sorted(dict.fromkeys(found), key=len, reverse=True)       # stable: the first of the longest, as model_key()
 
 
 # A television's region letters are not part of its model: "UE65U8000F" (one store) is "65U8000F" (another, Azuri).
 _TV_REGION = re.compile(r"^(?:UE|QE|UA|UN|QA|QN)(?=\d{2}[A-Z])")
+# ... and its market letters at the end: "QE85Q60DAUXSQ" (one store) is "QE85Q60D" (the others)
+_TV_SUFFIX = re.compile(r"^(\d{2}[A-Z]{1,2}\d{1,4}[A-Z]?)(?:A?UX[A-Z]{2}|A?TX[A-Z]{2}|BXX[A-Z]|AXX[A-Z])$")
 
 
 _TIER_AFTER_CODE = re.compile(r"^[\s\-–]*(pro|plus|max|ultra|lite|fe|mini|פרו|פלוס|מקס|אולטרה|אולטרא|לייט|מיני)(?![a-zא-ת0-9])", re.IGNORECASE)
@@ -553,7 +556,7 @@ def item_key(title: str, sku=None, specs=None, attrs=None, vertical: str | None 
         barcode = _barcode(sku, specs, attrs, first == "barcode", vertical in _BARCODE_INSIDE_SKU)
         if barcode and first != "barcode" and code:
             barcode = None
-        toy = _toy_set(words) if vertical == "games" and not barcode else None
+        toy = _toy_set(words) if vertical == "games" else None
         if toy:
             return "set:" + toy
         if barcode:
@@ -915,6 +918,7 @@ class _Builder:
         self._t, self._r = 0, 2
         self.names: list = []                                   # per row with a code: its Latin name words, else None
         self.barcoded: set[int] = set()                         # groups keyed by a barcode
+        self.set_of_barcode: dict[str, str] = {}                # "barcode|condition" -> the toy set key a store gave it
         self.category_words: dict[str, set] = {}                # a category path -> its facet words
         self.store_facet: dict[str, tuple] = {}                 # store -> the facets of its name ("הום סינמה", "homecinema" …)
         self.store_words: dict[str, list] = {}                  # store -> the words of its name that find its products
@@ -1082,6 +1086,7 @@ class _Builder:
             url and any(m in url.lower() for m in _URL_MARKS)) or (specs and "תואם" in specs) else None
         if state:                                        # never one store's offer of the new model
             _add(words_p, _FACET + "k:", n)
+            _add(words_p, _FACET + "k:" + state, n)
         own = "title:" + _NOT_KEY.sub("", title.lower()) + "|" + (state or "")
         codes = _codes(title)
         if not codes and isinstance(specs, str) and specs:
@@ -1101,11 +1106,13 @@ class _Builder:
             _add(words_p, barcode.lstrip("0"), n)        # typed or scanned, it finds the product
             if ITEM_KEYS.get(vertical, _DEFAULT_ITEM_KEYS)[0] != "barcode" and code:
                 barcode = None                           # this vertical trusts the model code first
-        toy_set = _toy_set(words) if vertical == "games" and not barcode else None
+        toy_set = _toy_set(words) if vertical == "games" else None     # the set number before a barcode: some stores carry one, some not
         if toy_set:                                      # "לגו 10281" in every store: one item, the set number names it
             code = None
             self.names.append(None)
             key = "set:" + toy_set + "|" + (state or "")
+            if barcode:                                  # its barcode leads a store that names no set number to the same card
+                self.set_of_barcode.setdefault(barcode + "|" + (state or ""), key)
         elif barcode:                                    # one barcode is one item in every store; condition and bundles apart
             code = None
             self.names.append(None)
@@ -1179,6 +1186,19 @@ class _Builder:
         none of them joins the one the others name). A group whose prices across stores differ by more than
         `_MAX_PRICE_RATIO` is not one product: its rows go back to standing by their own titles."""
         group, ids = self.group, self.group_ids
+        if self.set_of_barcode:                          # a toy's barcode group and its set-number group are one card
+            joins = {}
+            for key, gid in ids.items():
+                if key.startswith("ean:"):
+                    head = key[4:].rsplit("|", 1)[0]     # "barcode|condition", the bundle mark left out
+                    target = self.set_of_barcode.get(head)
+                    if target in ids and not key.endswith(("|pack", "|refill")):
+                        joins[gid] = ids[target]
+            if joins:
+                for n, g in enumerate(group):
+                    if g in joins:
+                        group[n] = joins[g]
+        self.set_of_barcode = {}
         if not self.coded:
             return
         # "M110W" alone joins "7MD66F" when titles of the same product type carry both, and only one main code
@@ -1200,19 +1220,28 @@ class _Builder:
                         del traits[t]
         self.second = None
         merge: dict[int, int] = {}
-        for traits in self.coded.values():
+        for entry, traits in self.coded.items():
             if len(traits) < 2:
                 continue
             stated = [{t[i] for t in traits if t[i]} for i in range(3)]
             kinds = sorted(stated[1])                    # two names of one kind of product do not contradict
-            near = {k: next(o for o in kinds if taxo.same_kind(k, o)) for k in kinds}
+            if len(entry[0]) >= 8:                       # a long model code names one product whoever calls it a "מסך" or a TV
+                near = {k: kinds[0] for k in kinds}
+            else:
+                near = {k: next(o for o in kinds if taxo.same_kind(k, o)) for k in kinds}
             stated[1] = set(near.values())
+            colours = sorted(stated[2])                  # "black/grey" and "grey": one colour named more fully
+            if len(colours) > 1 and set.intersection(*(set(c.split("/")) for c in colours)):
+                shade = {c: colours[0] for c in colours}
+                stated[2] = {colours[0]}
+            else:
+                shade = {c: c for c in colours}
             only = [next(iter(x)) if len(x) == 1 else "" for x in stated]
             first: dict[tuple, int] = {}
             for t, key in traits.items():
                 if key not in ids:                       # its row failed before it was registered
                     continue
-                t = (t[0], near.get(t[1], ""), t[2])
+                t = (t[0], near.get(t[1], ""), shade.get(t[2], t[2]))
                 target = first.setdefault(tuple(t[i] or only[i] for i in range(3)), ids[key])
                 if target != ids[key]:
                     merge[ids[key]] = target
@@ -1959,6 +1988,14 @@ _POLITE = re.compile(
     r")(?![a-zא-ת0-9])", re.IGNORECASE)
 
 
+# The condition a shopper asks for. "תצוגה" alone is a product word ("מקרר תצוגה"): only "מתצוגה", "מוצר תצוגה", "דגם תצוגה".
+_CONDITION_ASKED = {"refurbished": ("מחודש", "מוחדש", "refurbished", "renewed"), "used": ("יד שני", "משומש", "used", "second hand"),
+                    "display": ("תצוגה",), "open_box": ("אריזה פתוחה", "open box", "נארז מחדש")}
+_ASKED_CONDITION = re.compile(r"(?<![a-zא-ת0-9])(?:מחודש(?:ת|ים|ות)?|מוחדש(?:ת)?|refurbished|renewed|יד\s+שני(?:יה|ה)|משומש(?:ת|ים)?|used|"
+                              r"second\s+hand|(?:מ|מוצר\s+|דגם\s+)תצוגה|אריזה\s+פתוחה|open\s+box|נארז\s+מחדש)(?![a-zא-ת0-9])", re.IGNORECASE)
+_BOOK_FRAME = re.compile(r"^\s*(?:ה?ספרים|ה?ספר)(?:\s+(?:על|בנושא|של|אודות))?(?![a-zא-ת0-9])", re.IGNORECASE)
+
+
 def _price_limits(query: str, small_ok: bool = False) -> tuple[str, tuple[float, float] | None]:
     """("the query without its price words", (lowest, highest) or None). "עד 1000 שקל", "מעל 500 ₪", "בתקציב של 8000",
     "בתקציב 1500", "מ-2000 עד 4000", "בין 2000 ל-4000", "2000-4000 ש״ח", "בסביבות 3000", "ב-100 שקל", "לא יותר מ-4000"."""
@@ -2063,6 +2100,8 @@ def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[s
     text = (query or "").strip()
     ix = cat.electronics
     words = _words(text)
+    if len(words) == 1 and _codes(text):                 # "HD9270": a model we do not stock is not another product
+        return [keyboard] if keyboard else []
     vocab = ix.vocab if ix is not None else set()
     out: list[str] = []
     if words:
@@ -2142,9 +2181,18 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         bare = taxo.IGNORED_PHRASES.sub(" ", _norm(query))
         if re.search(r"[a-zא-ת0-9]", bare):
             query = bare
+    asked_state = None
+    told = _ASKED_CONDITION.search(query or "")
+    if told:                                             # "airpods מחודש", "ps5 יד שניה": the condition filters, it is no title word
+        asked_state = next(state for state, words in _CONDITION_ASKED.items() if any(w in told.group(0) for w in words))
+        query = (query[:told.start()] + " " + query[told.end():]).strip() or query
+    if vertical == "books":                              # "ספר על שוק ההון": the subject is the query
+        query = _BOOK_FRAME.sub(" ", query).strip() or query
     query = _POLITE.sub(" ", query)
     query = _SHOP_TALK.sub(" ", query)
     query = re.sub(r"[?!]+", " ", query)
+    query = _LINE_GLUED.sub(lambda m: m.group(1) + " " + m.group(2), query)
+    query = _LETTER_SPACED.sub(lambda m: m.group(1) + m.group(2), query)
     rewritten = query
     for phrase, short in _QUERY_REWRITES:
         rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
@@ -2178,6 +2226,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             return []
         hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail, mean, model)
         hits = _exact_numbers(cat.electronics, hits, query)
+        hits = _in_condition(cat.electronics, hits, asked_state)
         hits = _vitamin_letter(cat.electronics, hits, query)
         return _present(cat.electronics, hits, getattr(hits, "main", ()), limit, group_models)
 
@@ -2220,6 +2269,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail, mean, model)
             if hits:
                 hits = _exact_numbers(cat.electronics, hits, query)
+                hits = _in_condition(cat.electronics, hits, asked_state)
                 hits = _vitamin_letter(cat.electronics, hits, query)
                 if hits:
                     return _present(cat.electronics, hits, getattr(hits, "main", ()), limit, group_models)
@@ -2258,6 +2308,17 @@ def _load_rewrites() -> dict:
 _REWRITES = _load_rewrites()
 
 
+def _says(card: dict, text: str) -> bool:
+    """The card's title carries every word of the text (a prefix or a plural counts): "מקרן קול JBL" in "מקרן קול JBL SB120"."""
+    title = set(_words(card.get("title", "") + " " + (card.get("brand") or "")))
+    for w in _words(text):
+        if len(w) < 2 or w.isdigit():
+            continue
+        if not any(t == w or t.startswith(w) or (len(t) > 3 and w.startswith(t)) or t[1:] == w for t in title):
+            return False
+    return True
+
+
 def _weak(results: list[dict], query: str) -> bool:
     """Fewer than five results, or a word of the query that none of the first five titles carries."""
     if len(results) < 5:
@@ -2279,8 +2340,8 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         if row and _weak(out.get("results") or [], query):
             where = tuple(v for v in (row.get("vertical"),) if v in tuple(live)) or tuple(live)
             again = _search_live_core(row["rewrite"], limit, where, group_models)
-            if len(again.get("results") or []) > len(out.get("results") or []) or \
-                    (again.get("results") and not _weak(again["results"], row["rewrite"])):
+            if again.get("results") and _says(again["results"][0], row["rewrite"]) and \
+                    (len(again["results"]) > len(out.get("results") or []) or not _weak(again["results"], row["rewrite"])):
                 for d in again["results"]:
                     d["read_as"] = row["rewrite"]
                 again["read_as"] = row["rewrite"]
@@ -2633,6 +2694,33 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
 _VITAMIN = re.compile(r"(?:ויטמין|vitamin)\s*-?\s*([a-k])(?![a-zא-ת0-9])", re.IGNORECASE)
 
 
+_LINE_GLUED = re.compile(r"(?<![a-zא-ת])(iphone|ipad|galaxy|pixel|redmi|אייפון|אייפד|גלקסי|פיקסל)(\d{1,3})(?!\d)", re.IGNORECASE)
+_LETTER_SPACED = re.compile(r"(?<=\s)([a-z])\s+(\d{1,3})(?![\d.,])", re.IGNORECASE)    # "galaxy s 25" -> "galaxy s25"
+_CONDITION_HE = {"refurbished": "מחודש", "used": "יד שנייה", "display": "תצוגה", "open_box": "אריזה פתוחה"}
+
+
+def _in_condition(ix: _Index, hits, state: str | None):
+    """The shopper asked for a condition: only products in it answer. None in stock: the new ones answer, and the
+    answer says so (`condition_missing`: "אין כרגע מחודש, הנה חדש")."""
+    if not state or not hits:
+        return hits
+    span = ix.words.span(_FACET + "k:" + state)
+    rows = _rows_of([span]) if span else set()
+    keep = [r for r in hits if r in rows]
+    if not keep:
+        hits.condition_missing = [_CONDITION_HE.get(state, state)]
+        return hits
+    out = _Hits(keep)
+    for name in ("main", "last", "special", "line", "missing", "tiers", "spread", "spread_per", "spread_top", "extra", "cheap", "relaxed", "corrected"):
+        if hasattr(hits, name):
+            setattr(out, name, getattr(hits, name))
+    out.main = set(keep)
+    out.special = frozenset()
+    if getattr(out, "tiers", None):                      # a refurbished product is a sure one when refurbished was asked for
+        out.cheap = set(getattr(out, "cheap", ()) or ()) - set(keep)
+    return out
+
+
 def _vitamin_letter(ix: _Index, hits, text: str):
     """"ויטמין E" asks for vitamin E, not for the vitamin D that most titles name: only products carrying the letter
     (E, E400, B12 for B) answer; none, and the answer is honestly empty."""
@@ -2935,6 +3023,8 @@ def _find_wider(ix: _Index, words: list[str], plain_numbers: list[float], measur
     found = _match(ix, words, plain_numbers, measures, vertical, False, cap, None, True)
     if found:
         return found
+    if words and words[0] in _TOY_BRANDS:
+        return None                                      # "לגו פיצה": no set of that theme; another set is not the answer
     for keep in range(len(words) - 1, 0, -1):
         left = words[keep:]
         if not all("א" <= w[0] <= "ת" and not any(c.isdigit() for c in w) for w in left):
@@ -2985,7 +3075,7 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
 
 def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
     out = _present_rows(ix, hits, mains, limit, group_models, asked)
-    for key in ("relaxed", "corrected", "number_unmatched"):
+    for key in ("relaxed", "corrected", "number_unmatched", "condition_missing"):
         said = getattr(hits, key, None)
         if said:                                         # "לא מצאנו 'קלאב', מציגים ריבוק"; "קראנו 'איימס' כ'אייס'"
             for d in out:
