@@ -844,10 +844,11 @@ for vertical, stores in STORES_BY_VERTICAL.items():
                           "woo": type(s).__name__ == "WooStore"}))
 ' > "$STATE/registry.jsonl" 2>/dev/null || { log "could not read the store registry"; return 1; }
   keys=$(python3 - "$STATE/registry.jsonl" "$WORK/catalog.db" "$STATE/pending.json" "$STATE/store_hashes.json" \
-           /home/ec2-user/il_crawl_running "$FRESH_BATCH" <<'PY'
+           /home/ec2-user/il_crawl_running "$FRESH_BATCH" /home/ec2-user/il_crawl_times.json <<'PY'
 import json, os, sqlite3, sys, time
 reg_path, cat, pend_path, hash_path, running_path = sys.argv[1:6]
 batch = int(sys.argv[6])
+times_path = sys.argv[7]
 reg = [json.loads(l) for l in open(reg_path) if l.strip()]
 have = {}
 try:
@@ -865,7 +866,7 @@ def load(p):
         return json.load(open(p))
     except Exception:
         return {}
-pending, hashes = load(pend_path), load(hash_path)
+pending, hashes, times = load(pend_path), load(hash_path), load(times_path)
 try:
     running = {l.strip() for l in open(running_path) if l.strip()}
 except OSError:
@@ -883,6 +884,11 @@ for r in reg:
     else:
         pending.setdefault(k, {"since": now, "why": "no products yet"})
     hashes[k] = r["hash"]
+    # A live store whose last crawl took 45 minutes or more belongs to the regular full round: under this lane's
+    # 28-minute limit it saved fewer rows than it had (gardencenter, sipurpashut, ybook on 11 Dec, -11k products).
+    if have.get(k) and times.get(k, 0) >= 45 * 60:
+        pending.pop(k, None)
+        continue
     p = pending.get(k)
     if not p or k in running:
         continue
