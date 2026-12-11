@@ -246,24 +246,33 @@ def parse(page: str) -> list[Product]:
     return out
 
 
+def _why(state: dict, what: str, answer: dict = None) -> str:
+    """Says why a crawl found nothing: what the shop last sent (HTTP status, size, first bytes), for the sync summary."""
+    a = answer or state.get("last") or {"status": None, "size": 0, "head": ""}
+    return f"{KEY}: {what}; HTTP {a['status']}, {a['size']} bytes, starts {a['head']!r}"
+
+
 async def _get(client: httpx.AsyncClient, url: str, state: dict) -> str:
-    """Body of a page, "" when it is missing; raises Blocked after repeated 403/429."""
+    """Body of a page, "" when it is missing; raises Blocked after repeated 403/429. What the shop sent is kept in
+    `state["last"]` (HTTP status, size, first ~160 characters) so that an empty crawl can say why."""
     try:
         r = await client.get(url, timeout=60)
     except httpx.TransportError:
         await asyncio.sleep(30)
         try:
             r = await client.get(url, timeout=60)
-        except httpx.TransportError:
+        except httpx.TransportError as exc:
+            state["last"] = {"status": None, "size": 0, "head": f"{type(exc).__name__}: {exc}"[:160]}
             state["errors"] += 1          # the page is skipped; three failures in a row end the crawl
             if state["errors"] >= MAX_ERRORS:
                 raise
             return ""
     await asyncio.sleep(DELAY)
+    state["last"] = {"status": r.status_code, "size": len(r.text), "head": " ".join(r.text[:300].split())[:160]}
     if r.status_code in (403, 429):
         state["errors"] += 1
         if state["errors"] >= MAX_ERRORS:
-            raise Blocked(f"{KEY}: repeated HTTP {r.status_code}, stopping")
+            raise Blocked(_why(state, f"repeated HTTP {r.status_code}, stopping"))
         return ""
     state["errors"] = 0
     return r.text if r.status_code == 200 else ""
@@ -297,8 +306,9 @@ def menu_paths(home: str) -> list[str]:
 
 
 async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
-    state = {"errors": 0}
+    state = {"errors": 0, "last": None, "first": None}
     paths = menu_paths(await _get(client, BASE + "/", state))
+    state["home"] = state["last"]
     if len(paths) < 5:                     # no usable menu: fall back to the sitemap's category entries
         xml = await _get(client, BASE + "/sitemap.xml", state)
         parts = [x for x in re.findall(r"<loc>([^<]+)</loc>", xml) if "<sitemapindex" in xml]
@@ -308,6 +318,8 @@ async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
     known = list(dict.fromkeys(paths))
     # sub-categories first (they give the precise category name), then the departments for whatever is left
     queue = [p for p in known if p.count("/") == 1] + [p for p in known if p.count("/") == 0]
+    if not queue:                          # a challenge or holding page answers 200 but links no category
+        raise RuntimeError(_why(state, "home page links no category", state["home"]))
     parents = {p.split("/")[0] for p in known if "/" in p}
     seen: set[str] = set()
     under: dict[str, set[str]] = {}        # department -> skus met in its sub-categories
@@ -321,6 +333,8 @@ async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
         url = f"{BASE}/{quote(path)}"
         for number in range(1, MAX_PAGES + 1):
             page = await _get(client, url, state)
+            if state["first"] is None:
+                state["first"] = state["last"]          # the first listing page, for the message below
             products = parse(page) if page else []
             if not products:
                 if number == 1 and page and path.count("/") == 1 and not total_items(page):
@@ -339,3 +353,5 @@ async def crawl(client: httpx.AsyncClient) -> AsyncIterator[Product]:
                 break             # the department's sub-categories already gave every product it lists
             if number == 1 and not fresh and (path.count("/") >= 1 or path not in parents):
                 break             # a collection that repeats products already read
+    if not seen:                           # an empty crawl must say why, never look like a shop without products
+        raise RuntimeError(_why(state, "no product tiles on the first listing page", state["first"]))

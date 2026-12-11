@@ -19,7 +19,7 @@ _PATTERNS: list[tuple[str, str]] = [
     ("basketball_shoes", r"נעלי כדורסל|basketball shoes?"),
     ("tennis_shoes", r"נעלי טניס|נעלי פאדל|tennis shoe"),
     ("running_shoes", r"נעלי ריצה|נעלי ריצה|running shoes?|ריצה[^ ]* נעל|נעל ריצה|נעלי ראנינג"),
-    ("hiking_shoes", r"נעלי טיולים|נעלי טרקים|נעלי שטח|נעלי טרק|hiking shoe|trail shoe"),
+    ("hiking_shoes", r"נעלי [^|]{0,30}(?:טיולים|טיול|הרים|טרק)|מגפי הליכה|hiking (?:shoes?|boots?)|נעלי טיולים|נעלי טרקים|נעלי שטח|נעלי טרק|hiking shoe|trail shoe"),
     ("training_shoes", r"נעלי אימון|נעלי כושר|training shoe"),
     ("boots", r"מגפ|boots?\b|chelsea|צ'לסי"),
     ("heels", r"נעלי עקב|עקב\b|פלטפורמה|heel|pumps?\b|נעלי ערב"),
@@ -48,7 +48,7 @@ _PATTERNS: list[tuple[str, str]] = [
     ("hoodie", r"פוטר|hoodies|hoodies|קפוצ|סווטשירט|סווטשרט|סוויטשירט|סווצ|hoodie|hoody|sweatshirt|crewneck|crew neck|פליז\b|fleece|סווטשרט"),
     ("sweater", r"\bsweter\b|סוודר|סווטר|\bsweter\b|סריג|קרדיגן|sweater|cardigan|\bknit|ז'קט סרוג|פולובר|פוליבר|פולו נים"),
     ("polo", r"פולו\b|polo\b|חולצת פולו"),
-    ("tshirt", r"טי שירט|טי-שירט|טישירט|טישרט|טי שרט|t-shirt|tshirt|t shirt|\btee\b|חולצת טי|חולצות טי|חולצת אימון|חולצת ריצה|חולצת כדורגל|גופיית ריצה|גופיית אימון"),
+    ("tshirt", r"טי שירט|טי-שירט|טישירט|טישרט|טי שרט|t-shirt|tshirt|t shirt|\btee\b|חולצת טי|חולצות טי|חולצת אימון|חולצת ריצה|חולצת כדורגל"),
     ("top", r"גופיה|גופייה|גופיית|גופיות|טופ\b|טופים|tank\b|crop|קרופ|בטן|אוברסייז טופ|ליבה\b|בוסטייה|bustier|בגד גוף ספורט|ברא ספורט|sports bra"),
     ("shirt", r"חולצה|חולצת|חולצות|shirt|בלוזה|טוניקה|tunic|blouse|מכופתר|כותונת|בדי חולצות"),
     ("backpack", r"תיק גב|תרמיל|ילקוט|backpack|rucksack|תיק ספורט גב|daypack"),
@@ -68,7 +68,7 @@ _PATTERNS: list[tuple[str, str]] = [
 _ACCESSORY = re.compile(
     r"צ'ארמס|charms\b|^\s*(?:סט |זוג )?שרוכ|^\s*(?:shoe )?laces?\b|מדרס|insole|jibbitz|ג'יביט|ג'יביץ|ג׳יביט|bag charm|shoe charm|מחזיק מפתחות|keychain|key ?ring|מגן שוקיים|shin guard|"
     r"מברשת|sneaker care|sneaker cleaner|ניקוי נעל|כרטיס מתנה|gift ?card|בושם|perfume|שייקר|בקבוק|מגבת|towel|\bstuds?\b|סטאדס|"
-    r"שקית אחסון|שקית לנעל|מארז טיפוח|מגבונים|ספות|כלוב|אופני|מחבט|\bracket\b|משחק|פאזל"
+    r"שקית אחסון|שקית לנעל|מארז טיפוח|מגבונים|ספות|כלוב|אופני כושר|מחבט|\bracket\b|משחק|פאזל"
 )
 # an accessory-looking word that is in fact the garment ("מארז 3 גרביים" is socks; "ארנק" is a wallet): do not call these accessories
 _ACC_BUT_PRODUCT = re.compile(r"NEVERMATCH")
@@ -130,14 +130,14 @@ SPORT_SHOES = {"sneakers", "running_shoes", "training_shoes", "football_shoes", 
 FAMILY: dict[str, tuple[set, set]] = {
     "shoes": (CLOSED_SHOES, {"sandals", "flipflops", "slippers", "clog"}),
     "sneakers": ({"sneakers", "running_shoes", "training_shoes", "basketball_shoes", "tennis_shoes", "shoes"}, {"football_shoes", "hiking_shoes", "loafers"}),
-    "running_shoes": ({"running_shoes"}, {"sneakers", "training_shoes"}),
-    "football_shoes": ({"football_shoes"}, set()),
-    "basketball_shoes": ({"basketball_shoes"}, {"sneakers"}),
-    "tennis_shoes": ({"tennis_shoes"}, {"sneakers"}),
+    "running_shoes": ({"running_shoes"}, {"sneakers", "training_shoes", "shoes"}),
+    "football_shoes": ({"football_shoes"}, {"shoes", "sneakers"}),
+    "basketball_shoes": ({"basketball_shoes"}, {"sneakers", "shoes"}),
+    "tennis_shoes": ({"tennis_shoes"}, {"sneakers", "shoes"}),
     "hiking_shoes": ({"hiking_shoes"}, {"boots", "sneakers", "running_shoes", "shoes"}),
     "training_shoes": ({"training_shoes", "sneakers", "running_shoes"}, {"shoes"}),
     "boots": ({"boots"}, {"hiking_shoes"}),
-    "heels": ({"heels"}, {"sandals", "flats"}),
+    "heels": ({"heels"}, {"sandals", "flats", "shoes"}),
     "flats": ({"flats"}, {"loafers", "sandals"}),
     "loafers": ({"loafers"}, {"flats"}),
     "sandals": ({"sandals"}, {"flipflops"}),

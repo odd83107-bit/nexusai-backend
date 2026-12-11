@@ -2,7 +2,7 @@
 """Shopper text -> structured food query. Rules only, no model call."""
 import re
 
-from .dishes import CUISINES, DISH_TYPES, QUERY_ALIASES, SIZES, find_city, norm
+from .dishes import CUISINE_WORDS, CUISINES, DISH_TYPES, QUERY_ALIASES, SIZES, find_city, norm
 
 STOP = {"אוכל", "מסעדה", "מסעדות", "משהו", "מנה", "משלוח", "למשלוח", "משלוחים", "הזמנה", "להזמין", "רוצה", "אני", "של", "עם", "את", "הכי", "זול", "זולה",
         "בזול", "טוב", "טובה", "עד", "שקל", "שקלים", "ש\"ח", "שח", "₪", "ל", "ב", "באזור", "ליד", "כשר", "כשרה",
@@ -65,9 +65,16 @@ def parse(text):
             q["size"] = size
             rest = rest.replace(hit, " ")
             break
+    q["cuisine_words"] = None
     for word, cuisine in CUISINES.items():
         if re.search(r"(?<![א-ת])%s(?![א-ת])" % word, padded):
             q["cuisine"] = cuisine
+            rest = rest.replace(word, " ")
+            break
+    for word, marks in CUISINE_WORDS.items():            # "אוכל סיני": the dishes themselves must look Chinese
+        if re.search(r"(?<![א-ת])%s(?![א-ת])" % word, padded):
+            q["cuisine"] = q["cuisine"] or "אסייתי"
+            q["cuisine_words"] = marks
             rest = rest.replace(word, " ")
             break
 

@@ -37,6 +37,9 @@ BRANDS: dict[str, tuple[str, ...]] = {
     "converse": ("converse", "קונברס"),
     "vans": ("vans", "ואנס", "וואנס"),
     "kenneth cole": ("kenneth cole", "קנת קול"),
+    "ray ban": ("ray ban", "rayban", "ray-ban", "ריי באן", "רייבאן", "רייבן", "ריבאן"),
+    "gucci": ("gucci", "גוצי", "גוטשי"),
+    "outdoor revolution": ("outdoor revolution",),
     # chains whose own label is the brand: "פוקס" must find Fox, not a video game
     "fox": ("fox", "פוקס"), "renuar": ("renuar", "רנואר"), "castro": ("castro", "קסטרו"), "delta": ("delta", "דלתא"),
     "honigman": ("honigman", "הוניגמן"), "carters": ("carters", "carter s", "קרטרס"),
@@ -92,7 +95,7 @@ BRANDS: dict[str, tuple[str, ...]] = {
     "ecco": ("ecco", "אקו"),
     "geox": ("geox", "גיאוקס"),
     "clarks": ("clarks", "קלארקס"),
-    "steve madden": ("steve madden", "סטיב מאדן"),
+    "steve madden": ("steve madden", "סטיב מאדן", "סטיב מדן"),
     "altra": ("altra", "אלטרה"),
     "carhartt": ("carhartt", "קארהארט"),
     "superdry": ("superdry", "סופרדריי"),
@@ -153,13 +156,15 @@ TYPES: dict[str, tuple[str, ...]] = {
     "flats": ("ballerina", "ballerinas", "flats", "בלרינה", "בלרינות", "נעלי בובה", "נעליים שטוחות"),
     "loafers": ("loafers", "loafer", "moccasin", "moccasins", "מוקסין", "מוקסינים", "לואפר", "לואפרים"),
     "clog": ("clog", "clogs", "קלוג", "קלוגים"),
-    "running": ("running", "ריצה"),
+    "running": ("running", "ריצה", "ריצת", "run"),
     "walking": ("walking", "הליכה"),
     "training": ("training", "אימון", "אימונים", "gym", "כושר"),
     "football": ("football", "soccer", "כדורגל", "קטרגל"),
     "basketball": ("basketball", "כדורסל"),
     "tennis": ("tennis", "טניס"),
-    "hiking": ("hiking", "trekking", "טיולים", "טיול", "הרים", "טרקים"),
+    "hiking": ("hiking", "trekking", "hike", "טיולים", "טיול", "הרים", "טרקים", "טרק", "הייקינג"),
+    "trail": ("trail", "שטח"),
+    "work": ("safety", "עבודה", "בטיחות"),
     "jeans": ("jeans", "jean", "denim", "גינס", "גינסים", "דנים", "מכנסי גינס", "מכנס גינס"),
     "pants": ("pants", "trousers", "מכנס", "מכנסי", "מכנסיים", "מכנסים"),
     "shorts": ("shorts", "שורט", "שורטס", "שורטים", "מכנסיים קצרים", "מכנס קצר", "ברמודה"),
@@ -173,7 +178,7 @@ TYPES: dict[str, tuple[str, ...]] = {
     "hoodie": ("hoodie", "hoodies", "hoody", "sweatshirt", "קפוצון", "קפוצונים", "סווטשירט", "סווטשרט", "סוויטשירט", "סווצר"),
     "sweater": ("sweater", "knit", "cardigan", "סוודר", "סוודרים", "סריג", "קרדיגן"),
     "jacket": ("jacket", "זקט", "גקט", "גקטים", "זקטים", "בלייזר", "blazer"),
-    "coat": ("coat", "parka", "מעיל", "מעילי", "מעילים", "פארקה", "מעיל פוך"),
+    "coat": ("coat", "parka", "מעיל", "מעילי", "מעילים", "פארקה"),
     "vest": ("vest", "וסט", "ווסט", "אפודה"),
     "jumpsuit": ("jumpsuit", "overall", "אוברול", "אוברולים", "סרבל", "סרבלים"),
     "bodysuit": ("bodysuit", "בגד גוף", "בגדי גוף"),
@@ -200,7 +205,7 @@ TYPES: dict[str, tuple[str, ...]] = {
 IMPLIES = {"sneakers": "shoes", "boots": "shoes", "sandals": "shoes", "tshirt": "shirt", "polo": "shirt", "jeans": "pants",
            "heels": "shoes", "flats": "shoes", "loafers": "shoes", "backpack": "bag"}
 # types that say nothing about which catalogue a query belongs to (electronics sells them too)
-NEUTRAL_TYPES = {"watch", "bag", "training", "walking", "ball", "top"}
+NEUTRAL_TYPES = {"watch", "bag", "training", "walking", "ball", "top", "work", "trail"}
 
 # words meaning the same thing in a model name: how shoppers type it in Hebrew -> how titles write it
 WORD_ALIASES = [
@@ -217,7 +222,8 @@ WORD_ALIASES = [
     ("superfly", "סופרפליי"), ("mercurial", "מרקוריאל"), ("predator", "פרדטור"), ("phantom", "פנטום"),
     ("rebound", "ריבאונד"), ("terrex", "טרקס", "טרקס"), ("arizona", "ארזונה"), ("alphabounce", "אלפאבאונס", "אלפאבונס"), ("walk", "ווק"), ("go", "גו"),
     ("lites", "לייטס", "דילייטס"), ("dlites", "דלייטס", "דילייטס"), ("suede", "סווייד", "סודה"), ("panda", "פנדה"), ("fresh", "פרש"), ("foam", "פום"),
-    ("gel", "גל"), ("all", "אול"), ("star", "סטאר"), ("ride", "רייד", "ריד"), ("carina", "קארינה"), ("cali", "קאלי"), ("essentials", "אסנשלס"),
+    ("gel", "גל"), ("ערב", "evening"), ("פוך", "puffer"), ("speedcross", "ספידקרוס"), ("aviator", "אביאטור"), ("wayfarer", "וויפרר", "ויפרר"),
+    ("dri", "דריי", "דרי"), ("fit", "פיט"), ("all", "אול"), ("star", "סטאר"), ("ride", "רייד", "ריד"), ("carina", "קארינה"), ("cali", "קאלי"), ("essentials", "אסנשלס"),
 ]
 
 _PREFIXES = "לבהומש"
@@ -445,17 +451,25 @@ class Facts:
 
 
 _HEBREW = re.compile("[א-ת]")
-_USE_TYPES = frozenset(("running", "walking", "training", "football", "basketball", "tennis", "hiking"))     # what it is for, not what it is
+_WHOLE_PHRASES = {(w,) for spellings in TYPES.values() for s in spellings for w in [s] if " " not in s}
+_USE_TYPES = frozenset(("running", "walking", "training", "football", "basketball", "tennis", "hiking", "trail", "work"))     # what it is for, not what it is
 _WHOLE_TYPES = ("pajamas", "swimwear")       # "חולצת פיג'מה", "חצאית בגד ים": the garment belongs to this kind whatever its noun
 # brands a shopper types meaning their shoes: a brand-only query shows shoes before socks and bags
-SHOE_FIRST_BRANDS = frozenset(("nike", "jordan", "adidas", "puma", "new balance", "asics", "reebok", "skechers", "converse", "vans", "hoka", "saucony",
+SHOE_FIRST_BRANDS = frozenset(("nike", "jordan", "adidas", "puma", "new balance", "asics", "reebok", "skechers", "the north face", "under armour", "converse", "vans", "hoka", "saucony",
                                "on", "brooks", "mizuno", "salomon", "merrell", "crocs", "birkenstock", "dr martens", "timberland", "ugg", "fila",
                                "steve madden", "blundstone", "palladium", "teva", "havaianas", "altra", "diadora", "hey dude"))
 _SHOE_TYPES = frozenset(("shoes", "sneakers", "boots", "sandals", "flipflops", "slippers", "heels", "flats", "loafers", "clog"))
+_GARMENT_TYPES = frozenset(("tshirt", "shirt", "polo", "hoodie", "sweater", "jacket", "coat", "pants", "jeans", "dress", "shorts", "skirt",
+                            "tights", "top", "tracksuit", "suit", "jumpsuit", "swimwear")) | _SHOE_TYPES
+_SMALL_TYPES = frozenset(("socks", "hat", "belt", "gloves", "scarf", "wallet", "bag", "backpack", "underwear", "ball", "watch", "sunglasses"))
+BRAND_ALSO = {"the north face": frozenset(("jacket", "coat", "hoodie")), "under armour": frozenset(("tshirt", "hoodie", "pants", "shorts")),
+              "ray ban": frozenset(("sunglasses",)), "oakley": frozenset(("sunglasses",)), "samsonite": frozenset(("suitcase", "backpack", "bag")),
+              "american tourister": frozenset(("suitcase",)), "delsey": frozenset(("suitcase",)), "sprayground": frozenset(("backpack", "bag")),
+              "new era": frozenset(("hat",)), "speedo": frozenset(("swimwear",)), "sloggi": frozenset(("underwear", "bra"))}
 _WITH_WORDS = frozenset(("עם", "with", "בשילוב", "בעיצוב", "לצד", "ועם"))
 # spare parts and add-ons that look like what they decorate ("Crocs Jibbitz", "שרוכים לנעלי ספורט"): never a product of the type
 ACCESSORY_TITLE = re.compile(
-    r"ג'יביט|ג׳יביט|jibbitz|charms?\b|צ'ארמס|צ'ארם|^\s*(?:סט |זוג )?שרוכ|^\s*(?:shoe )?laces?\b|מדרס|insole|מחזיק מפתחות|keychain|מגן שוקיים|shin guard|"
+    r"ג'יביט|ג׳יביט|jibbitz|charms?\b|צ'ארמס|צ'ארם|^\s*(?:סט |זוג )?שרוכ|^\s*(?:shoe )?laces?\b|מדרס|insole|lego|לגו|מדבקת|מדבקה|sticker|ניקוי נעל|לניקוי|אבן סוויד|כף נעליים|shoe horn|קישוט ל|shoe care|ווקס|משחת נעליים|תרסיס|מחזיק מפתחות|keychain|מגן שוקיים|shin guard|"
     r"sneaker (?:care|cleaner)|מברשת|כרטיס מתנה|gift ?card|שקית אחסון|שקית לנעל|מגבונים|מארז טיפוח|בושם|בקבוק|שייקר")
 
 
@@ -496,6 +510,8 @@ def describe(title: str, brand: str, category: str, attrs: str, default_brand: s
                 break
     if not f.brand:
         f.brand = next((canon for kind, canon, _, _ in title_tags if kind == "brand"), None)
+    if not f.brand and default_brand:                    # a brand's own shop: "Aviator Zip Sweatshirt" at GANT is Gant's, whatever line the word recalls
+        f.brand = default_brand
     if not f.brand:                                      # the model line names its maker: "Air Force 1", "Samba", "Clifton"
         line = taxo.line_in(taxo.norm(title).split(" "))
         if line and set(taxo.LINES[line]["verticals"]) & set(taxo.APPAREL_VERTICALS):
@@ -545,7 +561,8 @@ def describe(title: str, brand: str, category: str, attrs: str, default_brand: s
 
     # type: the title says what the product is; category and tags add what the title leaves out
     head = next((i for i, w in enumerate(title_words) if w in _WITH_WORDS), len(title_words))     # "שמלת מיני עם חגורה" is a dress
-    head_types = [(canon, a_) for kind, canon, a_, _ in title_tags if kind == "type" and a_ < head]
+    head_types = [(canon, a_) for kind, canon, a_, _ in title_tags if kind == "type" and a_ < head
+                  and not (title_words[a_][:1] == "ל" and (title_words[a_],) not in _WHOLE_PHRASES and canon not in _USE_TYPES and a_ > 0)]
     types = {canon for canon, _ in head_types} or {canon for kind, canon, _, _ in title_tags if kind == "type"}
     if "פוטר" in title_words[:head]:               # Fox: "פוטר ממותג" is a sweatshirt, "טייץ פוטר" is tights in that fabric
         at = title_words.index("פוטר")
@@ -554,16 +571,23 @@ def describe(title: str, brand: str, category: str, attrs: str, default_brand: s
             types.add("hoodie")
     if "underwear" in types and "swimwear" in types and any(w in ("תחתוני", "תחתון", "תחתונים") for w in title_words):
         types.discard("swimwear")                                              # "תחתוני ביקיני" are briefs
-    f.accessory = bool(ACCESSORY_TITLE.search(title.lower()))
+    for_only = not head_types and any(kind == "type" and canon not in _USE_TYPES and a_ > 0 and title_words[a_][:1] == "ל"
+                                      and (title_words[a_],) not in _WHOLE_PHRASES for kind, canon, a_, _ in title_tags)
+    f.accessory = bool(ACCESSORY_TITLE.search(title.lower())) or for_only        # "תרסיס לנעליים" is for shoes, not a shoe
     ordered = [canon for canon, _ in sorted(head_types, key=lambda e: e[1]) if canon not in _USE_TYPES]
-    if ordered and not _HEBREW.search(title):       # an English title puts the noun last: "Brasilia Shoe Bag", "Sneaker Patch T-Shirt"
+    hebrew_first = [canon for canon, a_ in sorted(head_types, key=lambda e: e[1]) if canon not in _USE_TYPES and _HEBREW.search(title_words[a_])]
+    if hebrew_first:                                # "Shoe Bag תיק נעליים": the Hebrew noun is the store's own word for the thing
+        ordered = hebrew_first + [t for t in ordered if t not in hebrew_first]
+    elif ordered and not _HEBREW.search(title):       # an English title puts the noun last: "Brasilia Shoe Bag", "Sneaker Patch T-Shirt"
         ordered.reverse()
     f.head_type = next((t for t in _WHOLE_TYPES if t in types), None) or (ordered[0] if ordered else None)
     f.kids = "kids" in genders
     f.title_types = types | {IMPLIES[t] for t in types if t in IMPLIES}
     types = set(types)
-    for text in [category] + store_tags:
-        types.update(canon for kind, canon, _, _ in read(text) if kind == "type")
+    own_noun = any(t not in _USE_TYPES for t in types)
+    for text in [category] + store_tags:           # the store's filing adds the noun a bare model name lacks, and the use;
+        types.update(canon for kind, canon, _, _ in read(text)          # never a second noun ("וסט ריצה" filed under shoes)
+                     if kind == "type" and (canon in _USE_TYPES or not own_noun))
     for t in list(types):
         if t in IMPLIES:
             types.add(IMPLIES[t])
@@ -634,19 +658,20 @@ for _phrases in _PHRASES.values():
 FILLER_WORDS = frozenset("""
 תביא תביאו הביא תביאי לי לנו בבקשה בבקשת אני אנחנו מחפש מחפשת מחפשים מחפשות רוצה רוצים רוצות לקנות לקנת אפשר איפה למצוא מצא תמצא מישהו מכיר מכירים
 חפשו חפש חפשי תראה תראו הראה תציג צריך צריכה צריכים צריכות מעוניין מעוניינת ממליץ תמליץ מומלץ מומלצת מומלצים מומלצות הכי טוב טובה טובים טובות יפה יפים יפות
-נחמד נחמדה נעים שווה שווים אחלה מגניב מגניבה חדש חדשה חדשים חדשות אולי כזה כזאת של עם בלי או גם את אתם אתן יש האם מה
+נחמד נחמדה נעים שווה שווים אחלה מגניב מגניבה חדש חדשה חדשים חדשות אולי כזה כזאת של עם בלי או גם את אתם אתן יש האם מה ציוד לכם לך
 זול זולה זולים זולות בזול זולים הנחה בהנחה מבצע במבצע מבצעים סייל sale cheap cheapest discount deal מחיר מחירים אונליין
 i want need looking for please show me a an the some to buy get find best good nice new cool any have do you where can
 """.split())
 # Words about use / season / occasion that a title rarely states: they never exclude a product, so they are not required.
 SOFT_WORDS = frozenset("""
-ערב חורף קיץ אביב סתיו חתונה אירוע אירועים יומיומי יומיומיות יומיום יום חם חמה קר קרה נוח נוחה נוחים נוחות אלגנטי אלגנטית אלגנטיים אלגנטיות
-לכביש כביש לשטח שטח לחורף לקיץ לחתונה לאירוע לערב לעבודה עבודה לבית לים לבריכה לטיול לטיולים לנסיעה לחדר לקאז'ואל קז'ואל קאז'ואל קזואל קאזואל
-לשחייה שחייה לשחיה שחיה לים ריפוד מרופד מרופדת רחב רחבה רחבות רחבים צר צרה
+חורף קיץ אביב סתיו חתונה אירוע אירועים יומיומי יומיומיות יומיום יום חם חמה קר קרה נוח נוחה נוחים נוחות אלגנטי אלגנטית אלגנטיים אלגנטיות
+לכביש כביש לחורף לקיץ לחתונה לאירוע לבית קטן קטנה קטנים קטנות גדול גדולה גדולים גדולות לטיסה טיסה ספר לים לבריכה לטיול לטיולים לנסיעה לחדר לקאז'ואל קז'ואל קאז'ואל קזואל קאזואל
+לשחייה שחייה לשחיה שחיה לים קל קלה קלות קלים למתחילים מתחילים כיסים כיס בהדפס הדפס מתחת לברך ברך סטילטו גבוה גבוהה נמוך נמוכה עבה דק דקה דו חלקי ריפוד מרופד מרופדת רחב רחבה רחבות רחבים צר צרה
 """.split())
 # a shopper's slip -> what the catalogue writes (words; a phrase is tried first)
 QUERY_FIXES: dict[tuple[str, ...], tuple[str, ...]] = {
-    ("נעלי", "רצה"): ("נעלי", "ריצה"), ("נעלי", "ריצא"): ("נעלי", "ריצה"), ("נעלי", "רצא"): ("נעלי", "ריצה"), ("נעליי", "ספורט"): ("נעלי", "ספורט"),
+    ("נעלי", "רצה"): ("נעלי", "ריצה"), ("נעלי", "ריצא"): ("נעלי", "ריצה"), ("נעלי", "רצא"): ("נעלי", "ריצה"), ("נעליי", "ספורט"): ("נעלי", "ספורט"), ("מגרש", "סינתטי"): ("קטרגל",), ("אולטרה", "בוסט"): ("אולטרהבוסט",), ("שטיח", "יוגה"): ("מזרן", "יוגה"),
+    ("גרביי",): ("גרבי",), ("פדל",): ("פאדל",), ("מרקיוריאל",): ("מרקוריאל",), ("נייקי", "רן"): ("נייקי", "run"), ("נייק", "רן"): ("נייקי", "run"),
     ("נעלי", "יום", "יום"): ("סניקרס",), ("נעלי", "יומיום"): ("סניקרס",), ("נעלי", "יומיומיות"): ("סניקרס",), ("נעלי", "הליכה"): ("נעלי", "הליכה"),
     ("טי", "שרט"): ("טישירט",), ("טי", "שירט"): ("טישירט",), ("טי", "שירת"): ("טישירט",), ("טישרת"): ("טישירט",), ("בגד", "ים"): ("בגד", "ים"),
     ("אולסטאר",): ("אול", "סטאר"), ("אול", "סטר"): ("אול", "סטאר"), ("allstar",): ("all", "star"), ("ניו", "בלנס"): ("ניו", "באלאנס"), ("ניו", "בלאנס"): ("ניו", "באלאנס"),
@@ -659,10 +684,14 @@ QUERY_FIXES: dict[tuple[str, ...], tuple[str, ...]] = {
     ("כפכפין",): ("כפכפים",), ("כפכפם",): ("כפכפים",), ("כפכפיים",): ("כפכפים",), ("שמלא",): ("שמלה",), ("שמלאות",): ("שמלות",), ("חולצא",): ("חולצה",),
     ("גנס",): ("גינס",), ("גקט",): ("ג'קט",), ("סנדאלים",): ("סנדלים",), ("סנדלם",): ("סנדלים",), ("סנדאל",): ("סנדל",), ("מגפים",): ("מגפיים",), ("נעלים",): ("נעליים",),
     ("סוטשירט",): ("סווטשירט",), ("סווטשרט",): ("סווטשירט",), ("חגורא",): ("חגורה",), ("גאב",): ("גב",), ("טייצ",): ("טייץ",), ("מכנסים",): ("מכנסיים",),
+    ("דרייפיט",): ("dri", "fit"), ("דריפיט",): ("dri", "fit"), ("drifit",): ("dri", "fit"),
     ("sneekers",): ("sneakers",), ("sneakrs",): ("sneakers",), ("sneeker",): ("sneaker",), ("hoddie",): ("hoodie",), ("hodie",): ("hoodie",), ("jeens",): ("jeans",),
     ("sandles",): ("sandals",), ("sandels",): ("sandals",), ("runing",): ("running",), ("dres",): ("dress",), ("adiddas",): ("adidas",), ("adidass",): ("adidas",),
     ("addidas",): ("adidas",), ("nikee",): ("nike",), ("nikey",): ("nike",), ("pumma",): ("puma",), ("forse",): ("force",), ("sambba",): ("samba",),
 }
+_UNIT_WORDS = frozenset(("ליטר", "ליטרים", "l", "liter", "litre", "סמ", "cm", "אינץ", "inch", "מל", "ml", "קג", "kg", "ממ", "mm"))
+_SOFT_UNITS = frozenset(("סמ", "cm", "ממ", "mm"))          # a heel height or a length: titles seldom state it
+_UNSIZED_TYPES = frozenset(("bag", "backpack", "suitcase", "ball", "wallet", "watch"))
 _FIX_BY_FIRST: dict[str, list[tuple[tuple[str, ...], tuple[str, ...]]]] = {}
 for _k, _v in QUERY_FIXES.items():
     _k = _k if isinstance(_k, tuple) else (_k,)
@@ -711,11 +740,22 @@ def understand(query: str, is_model_number=lambda before, number: False, known=N
         if canon not in target:
             target.append(canon)
     previous = ""
+    measured = {i for i, w in enumerate(words) if w.replace(".", "", 1).isdigit() and i + 1 < len(words) and words[i + 1] in _UNIT_WORDS}
+    unsized = bool(set(q.types) & _UNSIZED_TYPES) or any(w.startswith(("אופני", "אופניים", "bike")) for w in words)
     for i, w in enumerate(words):
         if i in taken:
             previous = w
             continue
         if w in FILLER_WORDS and len(words) > 1:
+            continue
+        if i in measured or (i - 1) in measured:          # "50 ליטר", "7 ס"מ": the number must be in the title; the unit is dropped
+            if i in measured and words[i + 1] not in _SOFT_UNITS:
+                q.numbers.append(w)
+            previous = w
+            continue
+        if unsized and w.replace(".", "", 1).isdigit():      # "אופני הרים 29", "תרמיל 50": a number of the name, never a clothes size
+            q.numbers.append(w)
+            previous = w
             continue
         if w in ("מידה", "size", "מידות") or len(w) == 1 and not w.isdigit() and not (previous in ("מידה", "size") and w in _LETTER_SIZES):
             previous = w
@@ -731,6 +771,9 @@ def understand(query: str, is_model_number=lambda before, number: False, known=N
         previous = w
     if (q.brands or q.types or q.genders or q.colours):
         q.words = [w for w in q.words if w not in SOFT_WORDS]
+    if "work" in q.types and not set(q.types) & _SHOE_TYPES:        # "מעיל גשם לעבודה": only footwear is filed by "עבודה"
+        q.types = [t for t in q.types if t != "work"]
+    q.words = [w for w in q.words if not any(w in s for t in q.types for s in TYPES.get(t, ()) if " " in s)]   # "נעלי עקב עקב גבוה"
     if "jordan" in q.brands and "nike" in q.brands:      # "נייקי ג'ורדן": Jordan is Nike's line, the products say either
         q.brands = [b for b in q.brands if b != "nike"]
     q.cue = bool(q.brands or q.genders or [t for t in q.types if t not in NEUTRAL_TYPES])
@@ -747,7 +790,12 @@ def rank_key(asked: Asked, f: Facts, price: float, size_confirmed: bool = True) 
     kids_asked = "kids" in asked.genders
     wanted = [t for t in asked.types if t not in _USE_TYPES] or list(asked.types)
     if not wanted:
-        kind = 0 if not (asked.brands and set(asked.brands) & SHOE_FIRST_BRANDS and not asked.words) or f.types & _SHOE_TYPES else 1
+        if asked.brands:                 # a brand, or a brand and a model ("נייקי דאנק"): the thing itself before its wallet
+            main = _SHOE_TYPES if set(asked.brands) & SHOE_FIRST_BRANDS else _GARMENT_TYPES
+            lead = main | (BRAND_ALSO.get(asked.brands[0]) or frozenset())
+            kind = 0 if (f.head_type in lead or (f.head_type is None and f.types & lead)) else 2 if f.head_type in _SMALL_TYPES else 1
+        else:
+            kind = 0
     elif f.head_type in wanted or (f.head_type in _WHOLE_TYPES and f.head_type in asked.types):
         kind = 0
     elif IMPLIES.get(f.head_type or "") in wanted:
@@ -759,7 +807,9 @@ def rank_key(asked: Asked, f: Facts, price: float, size_confirmed: bool = True) 
     else:
         kind = 5                 # its own noun is another thing ("וסט ריצה" for "נעלי ריצה"): after everything else
     use = [t for t in asked.types if t in _USE_TYPES]
-    if use and wanted != use and not all(t in f.title_types for t in use):
+    if use and wanted == use:                    # "כדורגל" alone: the ball, then the shoes, then the clothes
+        kind = 0 if f.head_type == "ball" else 1 if f.types & _SHOE_TYPES and f.head_type in _SHOE_TYPES | {None} else 2 if f.head_type not in _SMALL_TYPES else 3
+    elif use and not all(t in f.title_types for t in use):
         kind += 1
     return (1 if f.accessory else 0,
             1 if f.kids and not kids_asked else 0,
@@ -772,6 +822,7 @@ def rank_key(asked: Asked, f: Facts, price: float, size_confirmed: bool = True) 
 TYPE_NAMES_HE = {
     "shoes": "נעליים", "sneakers": "סניקרס", "boots": "מגפיים", "sandals": "סנדלים", "flipflops": "כפכפים", "slippers": "נעלי בית",
     "heels": "נעלי עקב", "flats": "בלרינות", "loafers": "מוקסינים", "clog": "קלוגים", "running": "נעלי ריצה", "walking": "נעלי הליכה",
+    "trail": "נעלי שטח", "work": "נעלי עבודה",
     "training": "בגדי אימון", "football": "ציוד כדורגל", "basketball": "ציוד כדורסל", "tennis": "ציוד טניס", "hiking": "נעלי טיולים",
     "jeans": "ג'ינס", "pants": "מכנסיים", "shorts": "מכנסיים קצרים", "tights": "טייץ", "dress": "שמלות", "skirt": "חצאיות",
     "tshirt": "חולצות טי", "shirt": "חולצות", "polo": "חולצות פולו", "top": "גופיות", "hoodie": "קפוצ'ונים", "sweater": "סוודרים",

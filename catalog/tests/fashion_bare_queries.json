@@ -4168,7 +4168,9 @@
    "q": "מכנסי ריצה",
    "group": "sport",
    "types": [
-    "shorts"
+    "shorts",
+    "pants",
+    "tights"
    ],
    "stock": 9047
   },

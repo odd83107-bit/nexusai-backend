@@ -42,6 +42,14 @@ SIZES = {
     "זוגית": ["זוגית", "זוגי", "בינונית", " M "],
 }
 
+# a named cuisine -> words that mark its dishes or restaurants (the marketplace has no page for these)
+CUISINE_WORDS = {
+    "סיני": ["סיני", "סין", "ווק", "וונטון", "דים סאם", "צ'או", "מוקפץ", "נודלס", "אטריות", "קונג פאו", "שזוואן", "חמוצה חריפה", "פו יונג", "שנגחאי", "דרקון", "פנדה", "צ'יינה"],
+    "יפני": ["יפני", "סושי", "מאקי", "ניגירי", "סשימי", "רמן", "טמפורה", "אודון", "יאקיטורי", "טריאקי"],
+    "תאילנדי": ["תאילנדי", "פאד תאי", "טום יאם", "טום קא", "קארי ירוק", "קארי אדום", "סאטה"],
+    "הודי": ["הודי", "טיקה", "מסאלה", "נאן", "בירייני", "תנדורי", "קארי", "סמוסה"],
+    "מקסיקני": ["מקסיקני", "בוריטו", "טאקו", "נאצ'וס", "קסדיה", "גואקמולי", "פחיטה"],
+}
 CUISINES = {"איטלקי": "איטלקי", "איטלקית": "איטלקי", "אסייתי": "אסייתי", "אסייתית": "אסייתי", "יפני": "אסייתי",
             "סיני": "אסייתי", "תאילנדי": "אסייתי", "מזרחי": "מזרחי", "בשרים": "בשרים", "בשרי": "בשרים",
             "חלבי": "חלבי", "דגים": "דגים", "טבעוני": "טבעוני", "בריא": "בריא", "מקסיקני": "מקסיקני", "הודי": "הודי"}
@@ -148,13 +156,49 @@ def serves(rest_city, city):
     return rest_city == city or rest_city in NEIGHBOURS.get(city, []) or city in NEIGHBOURS.get(rest_city, [])
 
 
-LESSER = ["חצי ", "מיני ", "קטן ", "קטנה ", "ניגירי", "טעימה", "נשנוש", "ביס ", "יח' ", "יחידות", "לילד"]
+LESSER = ["אוניגירי", "חצי ", "מיני ", "קטן ", "קטנה ", "ניגירי", "טעימה", "נשנוש", "ביס ", "יח' ", "יחידות", "לילד"]
 
 
 def is_lesser(name):
     """A half portion, a small one or single pieces: a real dish, but not what "a shawarma" means."""
     n = " " + norm(name) + " "
     return any(w in n for w in LESSER)
+
+
+_DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+
+
+def local_now(now):
+    """(weekday 0=Monday, minutes since midnight) in Israel."""
+    import time as _t
+    try:
+        from zoneinfo import ZoneInfo
+        import datetime as _d
+        d = _d.datetime.fromtimestamp(now, ZoneInfo("Asia/Jerusalem"))
+        return d.weekday(), d.hour * 60 + d.minute
+    except Exception:
+        t = _t.gmtime(now + 2 * 3600)                    # no tz database: winter time
+        return t.tm_wday, t.tm_hour * 60 + t.tm_min
+
+
+def open_now(hours, now):
+    """True / False from a list like ["Su 11:00-21:00", ...]; None when the hours are unknown."""
+    if not hours:
+        return None
+    wd, mins = local_now(now)
+    for h in hours:
+        m = re.match(r"^(\w\w)\s+(\d{1,2}):(\d\d)-(\d{1,2}):(\d\d)$", h.strip())
+        if not m or m.group(1) not in _DAYS:
+            continue
+        day = _DAYS.index(m.group(1))
+        start, end = int(m.group(2)) * 60 + int(m.group(3)), int(m.group(4)) * 60 + int(m.group(5))
+        if end <= start:
+            end += 24 * 60                               # past midnight ("08:30-00:00")
+        if day == wd and start <= mins < end:
+            return True
+        if (day + 1) % 7 == wd and mins + 24 * 60 < end:  # yesterday's late hours
+            return True
+    return False
 
 
 def size_of(name):

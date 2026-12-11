@@ -186,7 +186,7 @@ for q in ["חליפת חתן", "חליפת רכיבה", "אפודת הצלה", "
 # ── 10. sport-specific ────────────────────────────────────────────────────────────────────────────────────────────
 for q, t, kw in [("נעלי ריצה לשטח", "running_shoes", {}), ("נעלי ריצה לכביש", "running_shoes", {}), ("נעלי הליכה לנשים", "sneakers", {"gender": "women"}), ("נעלי כושר", "training_shoes", {}),
                  ("נעלי קטרגל", "football_shoes", {}), ("נעלי כדורגל נייקי", "football_shoes", {"brand": "nike"}), ("נעלי כדורגל אדידס", "football_shoes", {"brand": "adidas"}), ("נעלי כדורסל נייקי", "basketball_shoes", {"brand": "nike"}),
-                 ("חולצת ריצה", "tshirt", {}), ("חולצת אימון", "tshirt", {}), ("מכנסי ריצה", "shorts", {}),  ("מכנסי אימון", "pants", {}), ("טייץ ריצה", "tights", {}),
+                 ("חולצת ריצה", "tshirt", {}), ("חולצת אימון", "tshirt", {}),   ("מכנסי אימון", "pants", {}), ("טייץ ריצה", "tights", {}),
                  ("גופיית ריצה", "top", {}), ("חזיית ספורט", "bra", {}), ("בגד ים לשחייה", "swimwear", {}), ("גרבי ריצה", "socks", {}), ("גרבי כדורגל", "socks", {}), 
                   ("נעלי טיול", "hiking_shoes", {}), ("נעלי הרים", "hiking_shoes", {}), ("מעיל גשם", "coat", {}), ("מעיל רוח", "jacket", {}), ("תיק אימונים", "bag", {}),
                  ("חולצת כדורגל", "tshirt", {}), ("גופיית כדורסל", "top", {}), ("נעלי יום יום", "sneakers", {}), ("נעלי עבודה", "shoes", {}),
@@ -195,6 +195,7 @@ for q, t, kw in [("נעלי ריצה לשטח", "running_shoes", {}), ("נעלי
 for q, ts in [("כדורגל", ["ball", "football_shoes"]), ("כדורסל", ["ball", "basketball_shoes"])]:
     add(q, "sport", types=ts)
 add("מכנסי כדורגל", "sport", types=["shorts", "pants"])
+add("מכנסי ריצה", "sport", types=["shorts", "pants", "tights"])
 
 # ── brand + type combinations (what people actually type most) ───────────────────────────────────────────────────────
 for b_he, b, items in [("נייקי", "nike", [("נעלי ריצה", "running_shoes"), ("סניקרס", "sneakers"), ("חולצה", "shirt"), ("מכנסיים", "pants"), ("קפוצ'ון", "hoodie"), ("תיק גב", "backpack"), ("כפכפים", "flipflops")]),

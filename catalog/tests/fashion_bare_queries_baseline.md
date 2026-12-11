@@ -1,3 +1,92 @@
+# Round 4 — two sets, server's file of 10 December 11:43, engine as on disk
+
+| set | pass | rate |
+|---|---|---|
+| the tester's 200 (`fashion_tester_queries.py`) | 142 / 200 | 71.0 % (deployed: 53 % by the tester's eye, 59 % by this runner) |
+| the 567 (`fashion_bare_queries.py`) | 529 / 567 | 93.3 % (was 93.8 %: three queries moved with this round's ranking) |
+
+Tester set, causes of the 58 failures: not merged 41, nothing found 13, attribute ignored 2, wrong type 2.
+`fashion_search.py` 148 / 153. `load_full` exit 0 (313.7 s, peak 447 MB). Electronics bare queries answered from fashion / sports:
+the same five as before ("שעונים", "משקפת", "garmin", "גרמין", "אל גי").
+
+---
+
+# Fashion queries — third measurement (round 3: sport and the shopper tests)
+
+Catalogue: the Tel Aviv server's file of 10 December 11:43 — 489,279 products loaded, 105,389 fashion and sports. Engine: index.py
+as on disk (after 265ccc7). 567 queries; `stock` in the JSON was NOT recounted on this file (one "nobody stocks it" query,
+"מגפי עבודה", is now stocked and fails for that reason only).
+
+| run | pass | rate | sport |
+|---|---|---|---|
+| on arrival | 499 / 567 | 88.0 % | 18 / 34 (52.9 %) |
+| new apparel.py, judge and expectations as they were | 500 / 567 | 88.2 % | 21 / 34 (61.8 %) |
+| new apparel.py + judge corrections + one expectation ("מכנסי ריצה" may be shorts, tights or long) | 532 / 567 | **93.8 %** | 32 / 34 (**94.1 %**) |
+
+Read the second row honestly: most of this round's rise comes from the judge, not from the search. The judge was failing right
+answers: a bare model name ("Nike Tiempo Streetgato") in a football-shoe query, "גופיית ריצה" read as a T-shirt, trail-and-hiking
+shoes not recognised as hiking shoes, "גרביים לאופניים וריצה" called a spare part. What apparel.py itself changed is listed in
+FASHION_ENGINE_SPEC.md (round 3) and shows in the older suite: `fashion_search.py` 143 -> 149 of 153.
+
+`load_full`: exit 0, 311.7 s, peak 446 MB. Electronics bare queries with no vertical (709): none changed vertical.
+
+By group:
+
+```
+  unstocked        11 / 13    84.6%
+  brand_model      59 / 67    88.1%
+  gender_age       63 / 70    90.0%
+  brand_type       22 / 24    91.7%
+  brand            56 / 60    93.3%
+  sport            32 / 34    94.1%
+  bare_type        91 / 96    94.8%
+  filler           30 / 31    96.8%
+  typo             65 / 67    97.0%
+  colour_size      76 / 78    97.4%
+  price            27 / 27   100.0%
+```
+
+## all failures
+
+- אדידס אלפאבונס (brand_model): אין התאמה מלאה, והראשונות שגויות: ילדים בשאילתה כללית — shoes
+- אלסה (brand): אין תוצאות (במלאי: 2) — 
+- אנדר ארמור צ'ארג'ד (brand_model): אין תוצאות (במלאי: 12) — 
+- המשביר (brand): הראשונה: -! חנות — -!
+- מגפי עבודה (unstocked): יש תוצאות לסוג שאין: נעלי עבודה סטיל בלו Steel blue PARKES ZI — 
+- נעלי גולף (unstocked): יש תוצאות לסוג שאין: נעלי עור מחודדות עם עקב — 
+- סקצרס די לייטס (brand_model): הראשונה: sneakers! דגם — sneakers! sneakers! sneakers! sneakers! sneakers!
+- קרוקס ג'יביטס (brand_model): אין התאמה מלאה, והראשונות שגויות: אביזר — -* -* -* -* -* -*
+- nike white 40 (colour_size): 2 פסולות מתוך 8: ילדים בשאילתה כללית — sneakers sneakers? shoes? sneakers sneakers running_shoes?
+- נעלי כדורגל נייקי (sport): פסולה במקום 3: סוג running_shoes — football_shoes shoes~ running_shoes! shoes~ football_shoes football_shoes
+- קרוקס סלייד (brand_model): פסולה במקום 2: דגם — flipflops flipflops! flipflops! flipflops flipflops flipflops
+- נעלי ריצה לגברים (gender_age): הראשונה: shoes~  — shoes~ running_shoes running_shoes running_shoes sneakers~ shoes~
+- גופיית כדורסל (sport): פסולה במקום 2: אביזר — top top*! top top top!
+- בוקסר (bare_type): 5 פסולות מתוך 8: סוג swimwear — underwear underwear underwear swimwear! swimwear! swimwear!
+- טימברלנד (brand): 5 פסולות מתוך 8: ילדים בשאילתה כללית — sneakers boots shoes sandals! sandals! sandals!
+- תחתונים (bare_type): 5 פסולות מתוך 8: סוג swimwear — underwear underwear underwear swimwear! swimwear! swimwear!
+- כפכפים נייקי (brand_type): הראשונה: slippers~  — slippers~ flipflops flipflops flipflops slippers~ flipflops
+- אסיקס קיאנו (typo): הראשונה: jeans! דגם — jeans! running_shoes shoes shoes shoes shoes
+- בירקנשטוק (brand): הראשונה: flipflops! ילדים בשאילתה כללית — flipflops! slippers flipflops flipflops shoes flipflops
+- בירקנשטוק ארזונה (brand_model): הראשונה: flipflops! ילדים בשאילתה כללית — flipflops! slippers flipflops flipflops flipflops flipflops
+- ג'קט לנשים (gender_age): פסולה במקום 2: סוג suit — jacket suit! jacket jacket jacket jacket
+- חולצה לילדים (gender_age): פסולה במקום 3: לא לילדים — shirt shirt tshirt! shirt shirt shirt
+- חפשו לי סנדלים לנשים (filler): פסולה במקום 3: מגדר kids — sandals sandals sandals! sandals sandals sandals
+- כפכפים לילדים (gender_age): הראשונה: flipflops! לא לילדים — flipflops! flipflops flipflops flipflops flipflops flipflops
+- מגפונים (bare_type): פסולה במקום 3: סוג football_shoes — boots boots football_shoes! boots boots boots
+- מגפיים (bare_type): פסולה במקום 3: סוג football_shoes — boots boots football_shoes! boots boots boots
+- מגפים (typo): פסולה במקום 3: סוג football_shoes — boots boots football_shoes! boots boots boots
+- נעלי ריצה אדידס (brand_type): הראשונה: sneakers~  — sneakers~ running_shoes running_shoes running_shoes running_shoes running_shoes
+- סנדלים לנשים (gender_age): פסולה במקום 3: מגדר kids — sandals sandals sandals! sandals sandals sandals
+- פולו (bare_type): פסולה במקום 2: סוג hoodie — polo hoodie! polo polo polo polo
+- תחתונים לנשים (gender_age): הראשונה: swimwear! סוג swimwear — swimwear! underwear underwear underwear underwear underwear
+- תיק גב כחול (colour_size): הראשונה: bag~  — bag~ backpack backpack backpack backpack backpack
+- אדידס ילדים (gender_age): 2 פסולות מתוך 8: לא לילדים — flipflops sneakers football_shoes flipflops flipflops socks!
+- סאקוני ריד (brand_model): 2 פסולות מתוך 8: ילדים בשאילתה כללית — shoes shoes shoes shoes running_shoes running_shoes
+- פומה פלרמו (brand_model): 2 פסולות מתוך 8: ילדים בשאילתה כללית — sneakers shoes sneakers sneakers sneakers tshirt
+
+
+---
+
 # Fashion queries — second measurement, 2026-12-10 evening (Tel Aviv server's catalogue)
 
 Catalogue: `https://51-17-133-113.sslip.io/data/catalog/catalog.db.gz` — 390,420 products loaded, 104,593 of them fashion and

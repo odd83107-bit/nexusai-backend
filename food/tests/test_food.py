@@ -388,6 +388,56 @@ class LiveSearch(unittest.TestCase):
                   {"1": own_page("פיצה א ירושלים", "ירושלים", {"פיצות": [("בצק פיצה", 25), ("פיצה מרגריטה", 55)]})})
         self.assertEqual(search("פיצה בירושלים", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]["dish"], "פיצה מרגריטה")
 
+    # tester 3 round 8, case 1: a single onigiri (₪18, minimum ₪70) is not "the sushi"
+    def test_a_piece_far_under_the_minimum_is_not_the_dish(self):
+        w = World([card(1, "יפני גבירול תל אביב", "₪70 מינ'", "₪10 משלוח")],
+                  {"1": own_page("יפני גבירול תל אביב", "תל אביב", {"סושי": [("אוניגירי סלט טונה חריף", 18), ("רול סלמון", 36), ("מאקי טונה", 32)]})})
+        r = search("סושי בתל אביב עד 80 שקל", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["dish"], r["total"]), ("מאקי טונה", 42.0))
+
+    # tester 3 round 8, case 2: "Chinese food" is not sushi
+    def test_a_named_cuisine_needs_dishes_that_fit_it(self):
+        w = World([card(1, "אושי אושי נתניה", "₪15 משלוח"), card(2, "ווק הדרקון נתניה", "₪12 משלוח"), card(3, "הנודלס נתניה", "₪10 משלוח")],
+                  {"1": own_page("אושי אושי נתניה", "נתניה", {"סושי": [("מאקי ירק", 27), ("רול סלמון", 40)]}),
+                   "2": own_page("ווק הדרקון נתניה", "נתניה", {"עיקריות": [("עוף בשום", 52), ("אורז מוקפץ", 38)]}),
+                   "3": own_page("הנודלס נתניה", "נתניה", {"מנות": [("נודלס ירקות", 36), ("מרק", 20)]})})
+        out = search("אוכל סיני בנתניה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([(r["restaurant"], r["dish"]) for r in out["results"]], [("הנודלס נתניה", "נודלס ירקות"), ("ווק הדרקון נתניה", "אורז מוקפץ")])
+        self.assertEqual(parse("אוכל תאילנדי בחיפה")["cuisine_words"][0], "תאילנדי")
+
+    # tester 3 round 8, case 3: a closed restaurant goes after the open ones and is never "the cheapest"
+    def test_closed_restaurants_sort_after_open_and_never_get_the_label(self):
+        w = World([card(1, "סגורה ב פתח תקווה", "₪5 משלוח", "המסעדה סגורה ותפתח ב-10:00"), card(2, "פתוחה ג פתח תקווה", "₪12 משלוח")],
+                  {"1": own_page("סגורה ב פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 40)]}),
+                   "2": own_page("פתוחה ג פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 50)]})})
+        out = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([(r["restaurant"][:5], r["closed"], r["cheapest"]) for r in out["results"]], [("פתוחה", False, True), ("סגורה", True, False)])
+        live.reset(per_minute=60)
+        only = World(w.cards[:1], w.pages)
+        out = search("שניצל בפתח תקווה", fetch=only.fetch, menu_loader=only.menu, con=self.con)
+        self.assertEqual((out["results"][0]["cheapest"], any("לא ידוע על מסעדה פתוחה" in n for n in out["notes"])), (False, True))
+
+    def test_opening_hours_decide_when_the_listing_is_silent(self):
+        from food.dishes import open_now
+        tue_noon = 1798804800.0      # a Tuesday, 12:00 in Israel (winter time) -- see the assertions below
+        import datetime
+        wd, mins = __import__("food.dishes", fromlist=["x"]).local_now(tue_noon)
+        day = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"][wd]
+        self.assertTrue(open_now(["%s %02d:00-%02d:00" % (day, mins // 60 - 1, mins // 60 + 1)], tue_noon))
+        self.assertFalse(open_now(["%s %02d:00-%02d:00" % (day, (mins // 60 + 2) % 24, (mins // 60 + 3) % 24)], tue_noon))
+        self.assertIsNone(open_now(None, tue_noon))
+        self.assertTrue(open_now(["%s 00:00-23:59" % day], tue_noon))
+
+    # tester 3 round 8, case 4: a dish that exists for pickup only is not a delivery result
+    def test_a_pickup_only_dish_is_not_a_delivery_result(self):
+        w = World([card(1, "בית הפיצה חיפה", "₪9 משלוח")],
+                  {"1": own_page("בית הפיצה חיפה", "חיפה", {"פיצות": [("פיצה משפחתית באיסוף עצמי בלבד!", 58), ("פיצה משפחתית", 75)]})})
+        r = search("פיצה משפחתית בחיפה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual((r["dish"], r["total"]), ("פיצה משפחתית", 84.0))
+        live.reset(per_minute=60)
+        r = search("פיצה משפחתית בחיפה איסוף", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"][0]
+        self.assertEqual(r["dish"], "פיצה משפחתית באיסוף עצמי בלבד!")                   # in pickup mode it is exactly right
+
     # tester 3, case 2
     def test_minimum_range_is_shown_as_a_range(self):
         w = World([card(1, "שיפודי חן פתח תקווה", "₪16 משלוח")],
