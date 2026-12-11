@@ -182,7 +182,7 @@ run_backend() { # <colour> <sha>
   mkdir -p "$STATE/image_cache"   # the photo model (372 MB) is downloaded once, not at every deploy
   docker rm -f "nexus-$1" >/dev/null 2>&1
   docker run -d --name "nexus-$1" --restart unless-stopped --network host --init \
-    --cpu-shares 4096 --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
+    --cpu-shares "${3:-4096}" --memory "$MEMORY" --memory-swap "$MEMORY" --log-opt max-size=10m --log-opt max-file=2 \
     --cap-drop ALL --security-opt no-new-privileges \
     -v "$STATE/grocery":/grocery:ro -e GROCERY_DB=/grocery/grocery.db \
     -v "$STATE/image_cache":/image_cache -e IMAGE_SEARCH_CACHE=/image_cache -e GIT_SHA="$2" \
@@ -249,7 +249,9 @@ log "built in $(( $(date +%s) - STARTED ))s, $(free_mb) MB free"
 NEW_COLOUR=blue; [ "$LIVE_COLOUR" = blue ] && NEW_COLOUR=green
 rm -f "$STATE/warm"   # the spare slot, if any, is the one the new version is about to use
 NEW_PORT=$(port_of "$NEW_COLOUR")
-run_backend "$NEW_COLOUR" "$LATEST"
+# The new version loads its catalogue at a low CPU weight, so the live one keeps answering shoppers meanwhile
+# (11 Dec: searches of 25-58 s while a deploy, the crawl round and the grocery refresh shared two cores).
+run_backend "$NEW_COLOUR" "$LATEST" 512
 OK=""
 for _ in $(seq 1 60); do
   sleep 3
@@ -293,6 +295,7 @@ ensure_caddy
 echo "$NEW_COLOUR $LATEST $NOW" > "$STATE/live"
 echo "$ENV_SUM" > "$STATE/env.sum"
 log "LIVE: $LATEST on $NEW_COLOUR (port $NEW_PORT)"
+docker update --cpu-shares 4096 "nexus-$NEW_COLOUR" >/dev/null 2>&1 || log "could not raise the CPU weight of nexus-$NEW_COLOUR"
 
 if [ -n "$LIVE_COLOUR" ]; then
   sleep "$DRAIN_SECONDS"

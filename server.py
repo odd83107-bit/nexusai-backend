@@ -820,7 +820,8 @@ async def search_amazon(request: SearchRequest, http_request: Request) -> Search
     )
     task_id = uuid.uuid4().hex
     started = time.perf_counter()
-    catalog_results = _catalog_search(request.query)
+    # In a worker thread: a slow search must not stop every other request (status polls, health) meanwhile.
+    catalog_results = await asyncio.to_thread(_catalog_search, request.query)
     if catalog_results:
         _log_search(request.query, "catalog", started, len(catalog_results))
         print(f"[Search] method=Catalog query='{request.query}' results={len(catalog_results)}", flush=True)
