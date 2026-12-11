@@ -83,6 +83,22 @@ def _load():
 
 _WORDS, _KNOWN = _load()
 ENABLED = bool(_WORDS or _KNOWN)
+_BY_VERTICAL: dict[str, set] = {}
+for _name, _verts in _KNOWN.items():
+    for _v in _verts:
+        _BY_VERTICAL.setdefault(_v, set()).add(_name)
+
+
+def knows_name(word: str) -> bool:
+    """A word that is a product type, entry word or synonym of any vertical's dictionary ("כיסא", "שמפו"), also with a
+    one-letter Hebrew prefix. Such a word is what it is: it is not read as the sound of a foreign brand."""
+    k = taxo.norm(word)
+    return bool(k) and (k in _KNOWN or (len(k) > 3 and k[0] in "הלבומכש" and k[1:] in _KNOWN))
+
+
+def names_of(vertical: str) -> set:
+    """Every product-type name, entry word and synonym a vertical's dictionary knows (normalised)."""
+    return _BY_VERTICAL.get(vertical, set())
 
 
 def _live_of(vertical: str, live) -> str | None:
@@ -111,9 +127,11 @@ def _clarified(entry: dict, rest: list[str]) -> str | None:
     return best
 
 
-def route(text: str, live, elsewhere=None) -> Route:
-    """`elsewhere(text)` may name the verticals whose own engine knows the text (electronics dictionary, fashion types):
-    an iterable of vertical ids. It is asked only for rule 3."""
+def route(text: str, live, elsewhere=None, by_word=None) -> Route:
+    """`elsewhere(text)` may name the verticals whose own engine knows the text (electronics dictionary, fashion types,
+    a catalogue that matches it exactly): an iterable of vertical ids. It is asked only for rule 3. `by_word(word)` is
+    the same for one word by the dictionaries alone: when the whole text is known to no vertical, the words that are
+    known to exactly one vertical decide (rule 4: "כיסא איימס" is furniture, "גלקסי A56 256" electronics)."""
     live = tuple(live or ())
     words = taxo.norm(text or "").split()
     if not words:
@@ -160,4 +178,19 @@ def route(text: str, live, elsewhere=None) -> Route:
         if chosen:
             return Route(chosen, (), whole, 3)
         return Route(None, (), whole, 3, (only,))
+    if by_word is not None and len(words) > 1:
+        votes: set = set()
+        for w in words:
+            if len(w) < 3 or any(c.isdigit() for c in w):
+                continue
+            try:
+                votes |= set(_KNOWN.get(w, ())) | set(by_word(w) or ())
+            except Exception:                            # noqa: BLE001
+                continue
+        if len({min(_FAMILY.get(v, (v,))) for v in votes}) == 1:
+            only = next(iter(votes))
+            chosen = _live_of(only, live)
+            if chosen:
+                return Route(chosen, (), whole, 4)
+            return Route(None, (), whole, 4, (only,))
     return Route()

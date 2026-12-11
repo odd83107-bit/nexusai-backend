@@ -41,7 +41,10 @@
    "names": [
     "כורסה",
     "כורסא",
-    "כורסאות"
+    "כורסאות",
+    "כורסת ביצה",
+    "כורסה תלויה",
+    "egg chair"
    ]
   },
   {
@@ -60,7 +63,11 @@
    "names": [
     "פוף והדום",
     "פוף",
-    "הדום"
+    "הדום",
+    "פוף אגס",
+    "פוף כורסא",
+    "כורסת פוף",
+    "bean bag"
    ]
   },
   {
@@ -364,7 +371,14 @@
     "נברשת",
     "גוף תאורה",
     "מנורת תליה",
-    "צמוד תקרה"
+    "מנורת תלייה",
+    "צמוד תקרה",
+    "מנורת קיר",
+    "pendant lamp",
+    "pendant",
+    "hanging lamp",
+    "ceiling lamp",
+    "wall lamp"
    ]
   },
   {
@@ -372,7 +386,9 @@
    "name_he": "מנורת רצפה",
    "names": [
     "מנורת רצפה",
-    "מנורה עומדת"
+    "מנורה עומדת",
+    "מנורת עמידה",
+    "floor lamp"
    ]
   },
   {
@@ -381,7 +397,34 @@
    "names": [
     "מנורת שולחן",
     "מנורת לילה",
-    "אהיל"
+    "מנורת טאץ",
+    "אהיל",
+    "table lamp"
+   ]
+  },
+  {
+   "id": "wall_art",
+   "name_he": "תמונה לקיר",
+   "names": [
+    "תמונה לקיר",
+    "תמונה",
+    "תמונות",
+    "תמונה לסלון",
+    "תמונת קנבס",
+    "תמונה מעוצבת",
+    "framed picture",
+    "canvas picture",
+    "glass picture",
+    "picture"
+   ]
+  },
+  {
+   "id": "picture_frame",
+   "name_he": "מסגרת לתמונה",
+   "names": [
+    "מסגרת לתמונה",
+    "מסגרת תמונה",
+    "picture frame"
    ]
   },
   {
@@ -475,7 +518,12 @@
    "names": [
     "נדנדת גן",
     "נדנדה לגינה",
-    "ערסל"
+    "ערסל",
+    "נדנדת ערסל",
+    "ערסל לתליה",
+    "כיסא ערסל",
+    "ספסל נדנדה",
+    "hammock"
    ]
   },
   {
@@ -755,10 +803,30 @@
    }
   },
   {
+   "id": "w_כורסת_ביצה",
+   "q": "כורסת ביצה",
+   "aliases": [
+    "כורסא ביצה"
+   ],
+   "kind": "general",
+   "expect": [
+    "armchair"
+   ],
+   "also_ok": [],
+   "forbid_lead": [],
+   "clarify": [],
+   "reason": "אין בקטלוג אף כותרת עם 'ביצה' שהיא כורסה ('ספת רביצה' אינה): לומר שאין, ולהציע כורסאות.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
+    "discovered_stores": 134
+   }
+  },
+  {
    "id": "w_פוף",
    "q": "פוף",
    "aliases": [
-    "הדום"
+    "הדום",
+    "פוף אגס"
    ],
    "kind": "general",
    "expect": [
@@ -767,9 +835,42 @@
    "also_ok": [],
    "forbid_lead": [],
    "clarify": [],
-   "reason": "",
+   "reason": "פוף / הדום; 'פוף אגס' בקטלוג נקרא 'פוף כורסא' (19 כותרות פוף בסך הכול).",
    "evidence": {
     "discovered_stores_with_word": 4,
+    "discovered_stores": 134
+   }
+  },
+  {
+   "id": "w_תמונה",
+   "q": "תמונה",
+   "aliases": [
+    "תמונות",
+    "תמונה לסלון",
+    "תמונה לקיר"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "wall_art"
+   ],
+   "also_ok": [],
+   "forbid_lead": [
+    "picture_frame"
+   ],
+   "clarify": [
+    {
+     "phrase": "מסגרת לתמונה",
+     "words": [
+      "מסגרת"
+     ],
+     "expect": [
+      "picture_frame"
+     ]
+    }
+   ],
+   "reason": "תמונה = תמונה לקיר (Framed / Canvas / Glass Picture: 212 כותרות); מסגרת ריקה היא מוצר אחר (50).",
+   "evidence": {
+    "discovered_stores_with_word": 0,
     "discovered_stores": 134
    }
   },
@@ -1021,7 +1122,9 @@
    "aliases": [
     "כיסאות",
     "כסא",
-    "כסאות"
+    "כסאות",
+    "כיסה",
+    "כסה"
    ],
    "kind": "ambiguous",
    "expect": [
@@ -1277,23 +1380,24 @@
    "q": "מנורה",
    "aliases": [
     "מנורות",
-    "תאורה"
+    "תאורה",
+    "מנורת"
    ],
    "kind": "ambiguous",
    "expect": [
-    "ceiling_light"
+    "table_lamp",
+    "ceiling_light",
+    "floor_lamp"
    ],
-   "also_ok": [
-    "floor_lamp",
-    "table_lamp"
-   ],
+   "also_ok": [],
    "forbid_lead": [],
    "clarify": [
     {
      "phrase": "מנורת שולחן",
      "words": [
       "שולחן",
-      "לילה"
+      "לילה",
+      "שולחנית"
      ],
      "expect": [
       "table_lamp"
@@ -1303,14 +1407,27 @@
      "phrase": "מנורה עומדת",
      "words": [
       "עומדת",
-      "רצפה"
+      "רצפה",
+      "עמידה"
      ],
      "expect": [
       "floor_lamp"
      ]
+    },
+    {
+     "phrase": "מנורת תקרה",
+     "words": [
+      "תקרה",
+      "תליה",
+      "תלייה",
+      "קיר"
+     ],
+     "expect": [
+      "ceiling_light"
+     ]
     }
    ],
-   "reason": "מנורה = גוף תאורה לתקרה.",
+   "reason": "נמדד בקטלוג הרהיטים: מנורות שולחן 205 כותרות, תלייה / תקרה / קיר כ-185, רצפה 94 — שלוש קריאות. הכותרות אומרות 'מנורת …', 'גוף תאורה' או Table / Pendant / Floor Lamp ולא 'מנורה': לחפש לפי שמות הסוג.",
    "evidence": {
     "discovered_stores_with_word": 0,
     "discovered_stores": 134
@@ -1521,15 +1638,20 @@
   {
    "id": "w_ערסל",
    "q": "ערסל",
-   "aliases": [],
-   "kind": "general",
+   "aliases": [
+    "נדנדת ערסל",
+    "כיסא ערסל"
+   ],
+   "kind": "ambiguous",
    "expect": [
     "garden_swing"
    ],
    "also_ok": [],
-   "forbid_lead": [],
+   "forbid_lead": [
+    "recliner"
+   ],
    "clarify": [],
-   "reason": "",
+   "reason": "ערסל / נדנדת ערסל: 5 כותרות בלבד; כורסת טלוויזיה 'מתנדנדת' אינה ערסל.",
    "evidence": {
     "discovered_stores_with_word": 1,
     "discovered_stores": 134
@@ -1784,11 +1906,16 @@
   "ספה נפתחת": "sofa_bed",
   "ספת מיטה": "sofa_bed",
   "ספה נפתחת למיטה": "sofa_bed",
+  "כורסה תלויה": "armchair",
+  "egg chair": "armchair",
   "כורסת טלוויזיה": "recliner",
   "ריקליינר": "recliner",
   "כורסה נפתחת": "recliner",
   "כורסת עיסוי": "recliner",
   "פוף והדום": "pouf",
+  "פוף כורסא": "pouf",
+  "כורסת פוף": "pouf",
+  "bean bag": "pouf",
   "ספסל אחסון": "bench",
   "מיטה זוגית": "bed",
   "מיטה וחצי": "bed",
@@ -1859,11 +1986,31 @@
   "מנורת תקרה": "ceiling_light",
   "גוף תאורה": "ceiling_light",
   "מנורת תליה": "ceiling_light",
+  "מנורת תלייה": "ceiling_light",
   "צמוד תקרה": "ceiling_light",
+  "מנורת קיר": "ceiling_light",
+  "pendant lamp": "ceiling_light",
+  "pendant": "ceiling_light",
+  "hanging lamp": "ceiling_light",
+  "ceiling lamp": "ceiling_light",
+  "wall lamp": "ceiling_light",
   "מנורת רצפה": "floor_lamp",
   "מנורה עומדת": "floor_lamp",
+  "מנורת עמידה": "floor_lamp",
+  "floor lamp": "floor_lamp",
   "מנורת שולחן": "table_lamp",
   "מנורת לילה": "table_lamp",
+  "מנורת טאץ": "table_lamp",
+  "table lamp": "table_lamp",
+  "תמונת קנבס": "wall_art",
+  "תמונה מעוצבת": "wall_art",
+  "framed picture": "wall_art",
+  "canvas picture": "wall_art",
+  "glass picture": "wall_art",
+  "picture": "wall_art",
+  "מסגרת לתמונה": "picture_frame",
+  "מסגרת תמונה": "picture_frame",
+  "picture frame": "picture_frame",
   "סט מצעים": "bedding",
   "ציפית": "bedding",
   "שמיכת פוך": "duvet",
@@ -1886,6 +2033,9 @@
   "מיטת שיזוף": "garden_chair",
   "נדנדת גן": "garden_swing",
   "נדנדה לגינה": "garden_swing",
+  "ערסל לתליה": "garden_swing",
+  "ספסל נדנדה": "garden_swing",
+  "hammock": "garden_swing",
   "שמשיות": "parasol",
   "שמשיית צד": "parasol",
   "מחסן גינה": "garden_shed",

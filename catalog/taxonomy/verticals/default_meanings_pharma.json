@@ -216,7 +216,21 @@
    "names": [
     "ספריי גוף",
     "בודי מיסט",
-    "מי בושם"
+    "מי בושם",
+    "מבשם גוף"
+   ]
+  },
+  {
+   "id": "air_freshener",
+   "name_he": "מבשם אוויר",
+   "names": [
+    "מבשם אוויר",
+    "מבשם לבית",
+    "מבשם",
+    "מפיץ ריח",
+    "מטהר אוויר",
+    "ספריי מבשם",
+    "מבשם לרכב"
    ]
   },
   {
@@ -1143,11 +1157,72 @@
    "also_ok": [
     "body_mist"
    ],
-   "forbid_lead": [],
-   "clarify": [],
-   "reason": "בושם לאישה או לגבר — מגדר הוא סינון, לא סוג אחר.",
+   "forbid_lead": [
+    "air_freshener"
+   ],
+   "clarify": [
+    {
+     "phrase": "בושם ערבי",
+     "words": [
+      "ערבי",
+      "ערביים",
+      "מזרחי"
+     ],
+     "expect": [
+      "perfume"
+     ]
+    },
+    {
+     "phrase": "מבשם אוויר",
+     "words": [
+      "אוויר",
+      "לבית",
+      "לרכב",
+      "מפיץ"
+     ],
+     "expect": [
+      "air_freshener"
+     ]
+    }
+   ],
+   "reason": "בושם לאישה או לגבר — מגדר הוא סינון. מבשם אוויר / מפיץ ריח (334 כותרות) אינו בושם. 'בושם ערבי' = בושם של בתי הבושם הערביים (brand_aliases.json brand_groups).",
    "evidence": {
     "discovered_stores_with_word": 6,
+    "discovered_stores": 92
+   }
+  },
+  {
+   "id": "w_מבשם",
+   "q": "מבשם",
+   "aliases": [
+    "מבשם אוויר",
+    "מבשם לבית",
+    "מפיץ ריח"
+   ],
+   "kind": "ambiguous",
+   "expect": [
+    "air_freshener"
+   ],
+   "also_ok": [
+    "body_mist"
+   ],
+   "forbid_lead": [
+    "perfume"
+   ],
+   "clarify": [
+    {
+     "phrase": "מבשם גוף",
+     "words": [
+      "גוף"
+     ],
+     "expect": [
+      "body_mist"
+     ]
+    }
+   ],
+   "reason": "מבשם = מבשם אוויר לבית.",
+   "evidence": {
+    "discovered_stores_with_word": 0,
     "discovered_stores": 92
    }
   },
@@ -2464,6 +2539,10 @@
   "ספריי גוף": "body_mist",
   "בודי מיסט": "body_mist",
   "מי בושם": "body_mist",
+  "מבשם גוף": "body_mist",
+  "מטהר אוויר": "air_freshener",
+  "ספריי מבשם": "air_freshener",
+  "מבשם לרכב": "air_freshener",
   "bb cream": "foundation",
   "פודרה וסומק": "powder_blush",
   "ברונזר": "powder_blush",

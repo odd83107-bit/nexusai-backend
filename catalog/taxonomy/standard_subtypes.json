@@ -1,0 +1,889 @@
+{
+ "version": 1,
+ "generated": "2026-12-10",
+ "about": "פסיקת הבעלים: מילה כללית = המוצר היומיומי של הסוג. standard_subtype הוא הסוג; מוצר שכותרתו מכילה מילה מ-by_name_only_title_words, או ששייך לסוג מ-by_name_only_types, מוצג רק כשהקונה כותב את המילה הזו.",
+ "words": [
+  {
+   "word": "מקרר",
+   "standard_subtype": "refrigerator",
+   "by_name_only_types": [
+    "mini_fridge",
+    "wine_fridge",
+    "display_fridge",
+    "car_fridge"
+   ],
+   "by_name_only_title_words": [
+    "קוביה",
+    "קובייה",
+    "מיני",
+    "משרדי",
+    "בר",
+    "מיני בר",
+    "יין",
+    "ויטרינה",
+    "תצוגה",
+    "לרכב",
+    "נייד",
+    "קמפינג",
+    "קוסמטיקה",
+    "שולחני",
+    "מסחרי",
+    "תעשייתי"
+   ],
+   "note": "מקרר רגיל עם מקפיא (מעל 200 ליטר). קוביה / משרדי / יין / ויטרינה / לרכב — רק כשמבקשים בשם."
+  },
+  {
+   "word": "מזגן",
+   "standard_subtype": "air_conditioner",
+   "by_name_only_types": [
+    "air_cooler",
+    "fan",
+    "remote_control"
+   ],
+   "by_name_only_title_words": [
+    "נייד",
+    "חלון",
+    "מיני מרכזי",
+    "מרכזי",
+    "נסתר",
+    "מצנן",
+    "אישי",
+    "קסטה",
+    "מולטי"
+   ],
+   "note": "מזגן עילי (ספליט). נייד / מיני מרכזי / מצנן — רק בשם."
+  },
+  {
+   "word": "תנור",
+   "standard_subtype": "oven",
+   "by_name_only_types": [
+    "space_heater",
+    "toaster_oven",
+    "pizza_oven",
+    "fan_heater",
+    "radiator"
+   ],
+   "by_name_only_title_words": [
+    "חימום",
+    "טוסטר",
+    "אובן",
+    "פיצה",
+    "טאבון",
+    "אינפרא",
+    "הלוגן",
+    "קוורץ",
+    "ספירלות",
+    "אמבטיה",
+    "תליה",
+    "שולחני",
+    "מיני",
+    "קרבון",
+    "עמוד"
+   ],
+   "note": "תנור אפייה מלא (בנוי או משולב)."
+  },
+  {
+   "word": "תנור אפייה",
+   "standard_subtype": "oven",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "טוסטר",
+    "אובן",
+    "פיצה",
+    "שולחני",
+    "מיני"
+   ],
+   "note": "תנור אפייה מלא, 60 ס\"מ; טוסטר אובן רק בשם."
+  },
+  {
+   "word": "מצלמה",
+   "standard_subtype": "camera",
+   "by_name_only_types": [
+    "security_camera",
+    "webcam",
+    "dashcam",
+    "lens",
+    "tripod",
+    "gimbal",
+    "ring_light",
+    "drone"
+   ],
+   "by_name_only_title_words": [
+    "אבטחה",
+    "מעקב",
+    "רשת",
+    "אינטרנט",
+    "רכב",
+    "דרך",
+    "אקסטרים",
+    "אקשן",
+    "גוף",
+    "ip",
+    "ptz",
+    "כיפה",
+    "צינור",
+    "דמה",
+    "לילדים",
+    "תינוק",
+    "אנדוסקופ"
+   ],
+   "note": "מצלמת סטילס (DSLR / ללא מראה / קומפקטית). אבטחה / רשת / רכב / אקסטרים — רק בשם."
+  },
+  {
+   "word": "מסך",
+   "standard_subtype": "monitor",
+   "by_name_only_types": [
+    "projector_screen",
+    "monitor_arm",
+    "screen_protector",
+    "tv_mount"
+   ],
+   "by_name_only_title_words": [
+    "מגע",
+    "חלופי",
+    "הקרנה",
+    "ירוק",
+    "אינטרקום",
+    "לאייפון",
+    "לגלקסי",
+    "לטלפון",
+    "מגן",
+    "פאנל",
+    "lcd לנייד"
+   ],
+   "note": "מסך מחשב. מסך חלופי לטלפון / למחשב נייד הוא חלק חילוף; מסך הקרנה רק בשם."
+  },
+  {
+   "word": "מד חום",
+   "standard_subtype": "thermometer",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "בשר",
+    "מטבח",
+    "בישול",
+    "מזון",
+    "חדר",
+    "מקרר",
+    "אקווריום",
+    "תעשייתי",
+    "לייזר",
+    "בריכה",
+    "יין",
+    "חוץ"
+   ],
+   "note": "מדחום גוף (רפואי). מדחום בשר / חדר / תעשייתי — רק בשם."
+  },
+  {
+   "word": "מדחום",
+   "standard_subtype": "thermometer",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "בשר",
+    "מטבח",
+    "בישול",
+    "מזון",
+    "חדר",
+    "מקרר",
+    "אקווריום",
+    "תעשייתי",
+    "לייזר",
+    "בריכה",
+    "יין",
+    "חוץ"
+   ],
+   "note": "מדחום גוף."
+  },
+  {
+   "word": "טלפון",
+   "standard_subtype": "smartphone",
+   "by_name_only_types": [
+    "landline_phone"
+   ],
+   "by_name_only_title_words": [
+    "אלחוטי",
+    "שולחני",
+    "קווי",
+    "משרדי",
+    "ביתי",
+    "כשר",
+    "מקשים",
+    "למבוגרים",
+    "לווייני",
+    "ip"
+   ],
+   "note": "סמארטפון."
+  },
+  {
+   "word": "מחשב",
+   "standard_subtype": "laptop",
+   "by_name_only_types": [
+    "calculator",
+    "tablet",
+    "laptop_bag"
+   ],
+   "by_name_only_title_words": [
+    "כיס",
+    "מדעי",
+    "פיננסי",
+    "גרפי",
+    "לוח",
+    "ילדים",
+    "צעצוע",
+    "רכב"
+   ],
+   "note": "מחשב נייד או נייח; מחשבון / מחשב לילדים — רק בשם."
+  },
+  {
+   "word": "שואב",
+   "standard_subtype": "vacuum",
+   "by_name_only_types": [
+    "pressure_washer",
+    "vacuum_sealer",
+    "steam_cleaner"
+   ],
+   "by_name_only_title_words": [
+    "אוויר",
+    "לרכב",
+    "עלים",
+    "בריכה",
+    "ואקום",
+    "כתמים",
+    "אפר",
+    "תעשייתי",
+    "רטוב יבש"
+   ],
+   "note": "שואב אבק ביתי (נגרר / אלחוטי); רובוטי מותר אחריו."
+  },
+  {
+   "word": "מאוורר",
+   "standard_subtype": "fan",
+   "by_name_only_types": [
+    "pc_cooling",
+    "fan_heater",
+    "air_cooler",
+    "hair_dryer"
+   ],
+   "by_name_only_title_words": [
+    "מארז",
+    "מעבד",
+    "למחשב",
+    "תקרה",
+    "ידני",
+    "usb",
+    "צוואר",
+    "עגלה",
+    "אמבטיה",
+    "תעשייתי",
+    "מפזר חום"
+   ],
+   "note": "מאוורר עמוד / שולחני לבית."
+  },
+  {
+   "word": "מקפיא",
+   "standard_subtype": "freezer",
+   "by_name_only_types": [
+    "refrigerator",
+    "mini_fridge"
+   ],
+   "by_name_only_title_words": [
+    "לשטח",
+    "לרכב",
+    "קמפינג",
+    "גלידה",
+    "תעשייתי",
+    "ויטרינה",
+    "שולחני"
+   ],
+   "note": "מקפיא ביתי (מגירות או שוכב)."
+  },
+  {
+   "word": "מיקרוגל",
+   "standard_subtype": "microwave",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "בנוי",
+    "תעשייתי",
+    "מסחרי",
+    "מכסה",
+    "צלחת"
+   ],
+   "note": "מיקרוגל שולחני רגיל; בנוי — רק בשם."
+  },
+  {
+   "word": "כיריים",
+   "standard_subtype": "cooktop",
+   "by_name_only_types": [
+    "portable_cooktop",
+    "range_hood"
+   ],
+   "by_name_only_title_words": [
+    "ניידות",
+    "נייד",
+    "שולחניות",
+    "קמפינג",
+    "להבה אחת",
+    "חשמלית ניידת"
+   ],
+   "note": "כיריים בנויות (גז / אינדוקציה / קרמיות)."
+  },
+  {
+   "word": "מדיח",
+   "standard_subtype": "dishwasher",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "שולחני",
+    "קומפקטי",
+    "מיני",
+    "מסחרי"
+   ],
+   "note": "מדיח כלים רגיל (60 ס\"מ); שולחני — רק בשם."
+  },
+  {
+   "word": "מכונת כביסה",
+   "standard_subtype": "washing_machine",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "מיני",
+    "ניידת",
+    "קמפינג",
+    "תעשייתית",
+    "לנעליים",
+    "משולבת מייבש"
+   ],
+   "note": "מכונת כביסה ביתית."
+  },
+  {
+   "word": "טלוויזיה",
+   "standard_subtype": "tv",
+   "by_name_only_types": [
+    "tv_mount",
+    "remote_control",
+    "streamer",
+    "projector"
+   ],
+   "by_name_only_title_words": [
+    "לרכב",
+    "ניידת",
+    "מטבח",
+    "מראה",
+    "חוץ"
+   ],
+   "note": "טלוויזיה לסלון."
+  },
+  {
+   "word": "מקרן",
+   "standard_subtype": "projector",
+   "by_name_only_types": [
+    "soundbar",
+    "projector_screen"
+   ],
+   "by_name_only_title_words": [
+    "קול",
+    "כוכבים",
+    "לילדים",
+    "לייזר למסיבות",
+    "גלקסי",
+    "שעון"
+   ],
+   "note": "מקרן תמונה (ביתי / משרדי)."
+  },
+  {
+   "word": "רמקול",
+   "standard_subtype": "speaker",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "ללוח אם",
+    "למחשב נייד",
+    "תקרה",
+    "שקוע",
+    "לרכב",
+    "צופר",
+    "פנימי"
+   ],
+   "note": "רמקול בלוטוס / לבית."
+  },
+  {
+   "word": "אוזניות",
+   "standard_subtype": "headphones",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "תלייה",
+    "מגן",
+    "אטמי",
+    "רעש תעשייתי",
+    "שחייה"
+   ],
+   "note": "אוזניות להאזנה."
+  },
+  {
+   "word": "מדפסת",
+   "standard_subtype": "printer",
+   "by_name_only_types": [
+    "ink_toner",
+    "printer_3d",
+    "scanner"
+   ],
+   "by_name_only_title_words": [
+    "מדבקות",
+    "תוויות",
+    "תלת",
+    "3d",
+    "קבלות",
+    "ברקוד",
+    "תמונות",
+    "תרמית",
+    "כרטיסים"
+   ],
+   "note": "מדפסת ביתית / משרדית (הזרקת דיו או לייזר)."
+  },
+  {
+   "word": "קומקום",
+   "standard_subtype": "kettle",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "לגז",
+    "שורק",
+    "תה",
+    "חליטה",
+    "קמפינג",
+    "לרכב",
+    "מתקפל"
+   ],
+   "note": "קומקום חשמלי."
+  },
+  {
+   "word": "מגהץ",
+   "standard_subtype": "iron",
+   "by_name_only_types": [
+    "straightener"
+   ],
+   "by_name_only_title_words": [
+    "נסיעות",
+    "טיולים",
+    "מיני",
+    "אנכי",
+    "שיער"
+   ],
+   "note": "מגהץ קיטור ביתי."
+  },
+  {
+   "word": "שעון",
+   "standard_subtype": "smartwatch",
+   "by_name_only_types": [
+    "watch_band",
+    "radio"
+   ],
+   "by_name_only_title_words": [
+    "שבת",
+    "קיר",
+    "מעורר",
+    "חול",
+    "נוכחות",
+    "עצר",
+    "לילדים"
+   ],
+   "note": "שעון חכם (בחשמל)."
+  },
+  {
+   "word": "כבל",
+   "standard_subtype": "cable",
+   "by_name_only_types": [
+    "phone_case",
+    "charger"
+   ],
+   "by_name_only_title_words": [
+    "פנדל",
+    "פיקוד",
+    "פלדה",
+    "מאריך",
+    "חשמל",
+    "לפי מטר",
+    "קואקס",
+    "אנטנה"
+   ],
+   "note": "כבל טעינה / נתונים למכשירים."
+  },
+  {
+   "word": "מטען",
+   "standard_subtype": "charger",
+   "by_name_only_types": [
+    "cable",
+    "batteries",
+    "power_station"
+   ],
+   "by_name_only_title_words": [
+    "נייד",
+    "לרכב",
+    "למחשב נייד",
+    "מצברים",
+    "סוללות",
+    "אופניים",
+    "קורקינט"
+   ],
+   "note": "מטען קיר לטלפון."
+  },
+  {
+   "word": "משקל",
+   "standard_subtype": "bathroom_scale",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "מזוודות",
+    "תכשיטים",
+    "כיס",
+    "תעשייתי",
+    "תליה",
+    "דואר"
+   ],
+   "note": "משקל אדם או מטבח."
+  },
+  {
+   "word": "מיקסר",
+   "standard_subtype": "mixer",
+   "by_name_only_types": [
+    "food_processor",
+    "chopper"
+   ],
+   "by_name_only_title_words": [
+    "סאונד",
+    "אודיו",
+    "dj",
+    "בטון",
+    "צבע"
+   ],
+   "note": "מיקסר למטבח."
+  },
+  {
+   "word": "בלנדר",
+   "standard_subtype": "blender",
+   "by_name_only_types": [
+    "juicer",
+    "food_processor"
+   ],
+   "by_name_only_title_words": [
+    "תעשייתי",
+    "מסחרי",
+    "ואקום"
+   ],
+   "note": "בלנדר ביתי."
+  },
+  {
+   "word": "טאבלט",
+   "standard_subtype": "tablet",
+   "by_name_only_types": [
+    "stylus",
+    "screen_protector"
+   ],
+   "by_name_only_title_words": [
+    "ציור",
+    "כתיבה",
+    "גרפי",
+    "לילדים צעצוע",
+    "lcd"
+   ],
+   "note": "טאבלט אנדרואיד / אייפד."
+  },
+  {
+   "word": "עכבר",
+   "standard_subtype": "mouse",
+   "by_name_only_types": [
+    "mouse_pad"
+   ],
+   "by_name_only_title_words": [
+    "סט",
+    "מקלדת",
+    "משטח",
+    "פד"
+   ],
+   "note": "עכבר מחשב בודד."
+  },
+  {
+   "word": "מקלדת",
+   "standard_subtype": "keyboard",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "מוזיקלית",
+    "לטאבלט",
+    "למחשב נייד חלופית",
+    "מדבקות",
+    "כיסוי"
+   ],
+   "note": "מקלדת מחשב."
+  },
+  {
+   "word": "סוללה",
+   "standard_subtype": "batteries",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "למחשב נייד",
+    "לנייד",
+    "למצלמה",
+    "לשואב",
+    "מצבר",
+    "לאופניים",
+    "לאל פסק",
+    "חלופית"
+   ],
+   "note": "סוללות AA / AAA / כפתור."
+  },
+  {
+   "word": "רחפן",
+   "standard_subtype": "drone",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "לילדים",
+    "צעצוע",
+    "מיני צעצוע"
+   ],
+   "note": "רחפן צילום."
+  },
+  {
+   "word": "קורקינט",
+   "standard_subtype": "e_scooter",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "לילדים",
+    "3 גלגלים",
+    "פעלולים",
+    "רגלי"
+   ],
+   "note": "קורקינט חשמלי."
+  },
+  {
+   "word": "מזרן",
+   "standard_subtype": "mattress",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "יוגה",
+    "התעמלות",
+    "מתנפח",
+    "שטח",
+    "לתינוק",
+    "החתלה",
+    "לכלב",
+    "טופר"
+   ],
+   "note": "מזרן שינה למיטה (רהיטים)."
+  },
+  {
+   "word": "מיטה",
+   "standard_subtype": "bed",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "ילדים",
+    "נוער",
+    "תינוק",
+    "קומותיים",
+    "שיזוף",
+    "לכלב",
+    "מתקפלת",
+    "טיפולים"
+   ],
+   "note": "מיטה זוגית / וחצי (רהיטים)."
+  },
+  {
+   "word": "שולחן",
+   "standard_subtype": "dining_table",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "סלון",
+    "קפה",
+    "צד",
+    "כתיבה",
+    "מחשב",
+    "גיימינג",
+    "גיהוץ",
+    "פינג פונג",
+    "החתלה",
+    "איפור",
+    "מתקפל",
+    "קמפינג"
+   ],
+   "note": "שולחן אוכל (רהיטים)."
+  },
+  {
+   "word": "כיסא",
+   "standard_subtype": "dining_chair",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "בר",
+    "משרדי",
+    "גיימינג",
+    "תינוק",
+    "אוכל לתינוק",
+    "גלגלים",
+    "נוח",
+    "ים",
+    "רכב",
+    "בטיחות",
+    "מתקפל"
+   ],
+   "note": "כיסא לפינת אוכל (רהיטים)."
+  },
+  {
+   "word": "ארון",
+   "standard_subtype": "wardrobe",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "נעליים",
+    "אמבטיה",
+    "מטבח",
+    "שירות",
+    "תקשורת",
+    "כתר",
+    "תרופות",
+    "חשמל"
+   ],
+   "note": "ארון בגדים (רהיטים)."
+  },
+  {
+   "word": "קרם",
+   "standard_subtype": "face_cream",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "גוף",
+    "ידיים",
+    "רגליים",
+    "הגנה",
+    "החתלה",
+    "גילוח",
+    "שיער",
+    "הסרת"
+   ],
+   "note": "קרם פנים (פארם)."
+  },
+  {
+   "word": "בושם",
+   "standard_subtype": "perfume",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "אוויר",
+    "לבית",
+    "לרכב",
+    "מפיץ",
+    "גוף ספריי",
+    "כביסה"
+   ],
+   "note": "בושם לגוף (פארם)."
+  },
+  {
+   "word": "גיטרה",
+   "standard_subtype": "acoustic_guitar",
+   "by_name_only_types": [],
+   "by_name_only_title_words": [
+    "חשמלית",
+    "בס",
+    "צעצוע",
+    "לילדים",
+    "יוקללה"
+   ],
+   "note": "גיטרה אקוסטית / קלאסית (מוזיקה)."
+  },
+  {
+   "word": "מייבש",
+   "standard_subtype": "dryer",
+   "by_name_only_types": [
+    "hair_dryer",
+    "food_dehydrator",
+    "dehumidifier"
+   ],
+   "by_name_only_title_words": [],
+   "note": "מייבש כביסה 1,369 מוצרים ב-42 חנויות, ₪2,890; מייבש שיער 468, ₪308. מתלי ייבוש כלים אינם מכשיר חשמלי כלל."
+  },
+  {
+   "word": "פלטה",
+   "standard_subtype": "shabbat_plate",
+   "by_name_only_types": [
+    "cooktop"
+   ],
+   "by_name_only_title_words": [],
+   "note": "בישראל 'פלטה' = פלטה חשמלית לשבת (363 מוצרים ב-37 חנויות). פלטות צבע ופלטות איפור אינן מוצר חשמל."
+  },
+  {
+   "word": "מחולל",
+   "standard_subtype": "power_station",
+   "by_name_only_types": [
+    "power_bank",
+    "ups"
+   ],
+   "by_name_only_title_words": [],
+   "note": "מחולל/גנרטור = תחנת כוח ניידת (251 מוצרים, ₪3,490); מגבר חשמל קטן אינו מחולל."
+  },
+  {
+   "word": "מדחס",
+   "standard_subtype": "air_compressor",
+   "by_name_only_types": [
+    "pc_cooling",
+    "air_conditioner"
+   ],
+   "by_name_only_title_words": [],
+   "note": "מדחס אוויר לפנצ'ר/צבע; אין סוג במפה — נוסף ב-types_extra.json."
+  },
+  {
+   "word": "ספק",
+   "standard_subtype": "psu",
+   "by_name_only_types": [
+    "ups",
+    "charger",
+    "network_switch"
+   ],
+   "by_name_only_title_words": [],
+   "note": "ספק כוח למחשב 1,368 מוצרים ב-36 חנויות."
+  },
+  {
+   "word": "פן",
+   "standard_subtype": "hair_dryer",
+   "by_name_only_types": [
+    "fan_heater",
+    "radiator"
+   ],
+   "by_name_only_title_words": [],
+   "note": "פן = מייבש שיער (468 מוצרים, ₪308)."
+  },
+  {
+   "word": "סטרימר",
+   "standard_subtype": "streamer",
+   "by_name_only_types": [
+    "garment_steamer"
+   ],
+   "by_name_only_title_words": [],
+   "note": "סטרימר טלוויזיה 171 מוצרים."
+  },
+  {
+   "word": "שלט",
+   "standard_subtype": "remote_control",
+   "by_name_only_types": [
+    "presenter"
+   ],
+   "by_name_only_title_words": [],
+   "note": "שלט רחוק (958 מוצרים); מצביע מצגות הוא סוג אחר."
+  },
+  {
+   "word": "בקר",
+   "standard_subtype": "controller",
+   "by_name_only_types": [
+    "racing_wheel"
+   ],
+   "by_name_only_title_words": [],
+   "note": "בקר משחק 949 מוצרים."
+  },
+  {
+   "word": "קונסולה",
+   "standard_subtype": "console",
+   "by_name_only_types": [
+    "controller",
+    "video_game"
+   ],
+   "by_name_only_title_words": [],
+   "note": "קונסולה (176) לפני בקרים ומשחקים."
+  },
+  {
+   "word": "מקרר יין",
+   "standard_subtype": "wine_fridge",
+   "by_name_only_types": [
+    "refrigerator"
+   ],
+   "by_name_only_title_words": [],
+   "note": "מקרר יין 545 מוצרים (₪3,240)."
+  }
+ ]
+}

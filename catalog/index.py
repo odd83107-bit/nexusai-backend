@@ -22,7 +22,7 @@ from array import array
 from bisect import bisect_left
 from urllib.parse import quote, unquote
 
-from . import affiliates, apparel, meaning, routing, shipping, taxo
+from . import affiliates, apparel, forms, meaning, routing, shipping, taxo
 
 # ---- What this file takes from apparel.py (fashion and sports). The one place that lists it: change both together. ----
 #   apparel.tokens(text) -> list[str]                    the words of a title or a query, as the fashion index stores them
@@ -499,7 +499,12 @@ def _barcode(sku, specs, attrs, from_sku: bool = True, inside_sku: bool = False)
     return None
 
 
-_PICK_PRICE_SHARE = 0.2     # a top pick costs at least a fifth of the middle price of its kind: a ₪20 "plate" is a part
+# "הזול ביותר" (one definition, tested against a full scan by tests/cheapest_check.py): among the products of the
+# asked type that are sure — the classifier says product (not a part or accessory), the title does not open with
+# another noun, the condition is new — the one with the lowest price on its card, over the whole matching set. A
+# product under a tenth of the middle price of its kind is a part or a misread title and does not count. There is no
+# price floor per product type: a ₪848 refrigerator is a refrigerator.
+_PICK_PRICE_SHARE = 0.1
 _MAX_PART_PRICE_RATIO = 1.6  # a full part number names one exact configuration: its prices lie closer still
 _BRAND_OF: dict[str, str] = {}
 for _id, _names in taxo.BRAND_NAMES.items():
@@ -772,7 +777,7 @@ class _Index:
     dozen rows that end up in the answer.
     """
     __slots__ = ("n", "rowid", "guard", "price", "total", "group", "store", "stores", "first", "vertical", "verticals",
-                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped", "fee_known", "typ", "role", "brand_rows", "type_rows", "barcode_rows", "rank")
+                 "words", "stems", "numbers", "units", "vocab", "vocab_by_letter", "by_store", "last_crawl", "apparel", "sound", "heads", "skipped", "fee_known", "typ", "role", "brand_rows", "type_rows", "barcode_rows", "rank", "type_floor")
 
     def __len__(self) -> int:
         return self.n
@@ -1016,9 +1021,11 @@ class _Builder:
                 self._t, self._r = meaning.TYPER.number.get(tid, 0), (0 if role == "product" else 1 if role in ("accessory", "part") else 2)
                 if self._r == 0:                         # 3: a product, but its title opens with another noun; 4: "X ל-Y"
                     self._r = (0, 3, 4)[meaning.doubtful()]
+                if self._r == 0 and state:               # 5: a product in another condition (refurbished, used, display …)
+                    self._r = 5
                 for brand_id in meaning.brands_of(title, brand):
                     self.brand_rows.setdefault(brand_id, array("i")).append(n)
-                if self._t and self._r in (0, 3, 4):
+                if self._t and self._r in (0, 3, 4, 5):
                     self.type_rows.setdefault(self._t, array("i")).append(n)
             except Exception:                            # noqa: BLE001 — a title the classifier cannot read is just untyped
                 self._t, self._r = 0, 2
@@ -1195,6 +1202,11 @@ class _Builder:
         ix.skipped = len(self.dead)
         ix.fee_known = self.fee_known
         ix.typ, ix.role, ix.brand_rows, ix.type_rows = self.typ, self.role, self.brand_rows, self.type_rows
+        by_type: dict[int, list] = {}
+        for r in range(self.n):                          # the price of a "sure" product, per type: the floor of a real one
+            if self.role[r] == 0 and self.typ[r]:
+                by_type.setdefault(self.typ[r], []).append(self.price[r])
+        ix.type_floor = {t: sorted(v)[len(v) // 2] * _PICK_PRICE_SHARE for t, v in by_type.items() if len(v) >= 5}
         ix.apparel = self.apparel
         ix.n = self.n
         ix.rowid, ix.guard, ix.price, ix.total, ix.group = self.rowid, self.guard, self.price, self.total, self.group
@@ -1768,6 +1780,8 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
         return []
     if word in taxo.BRAND_WORDS:                         # a brand we do not stock is not a typo: "נייקי" is not "נייבי"
         return []
+    if any(b.get("how") == "alias" for b in forms.brand_of(word)):       # nor a brand of the spelling table: "אקמול" is not "אמול"
+        return []
     # Only words of a similar length can pass the 0.74 cutoff; difflib itself applies the same test first.
     pool = [w for size, bucket in ix.vocab_by_letter.get(word[0], {}).items()
             if 2.0 * min(size, len(word)) / (size + len(word)) >= _SPELLING_CUTOFF for w in bucket]
@@ -1783,24 +1797,91 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
 _SPELLING_CUTOFF = 0.74
 
 
+# Every way a shopper states a price: (kind, pattern, must the currency be written). A number followed by a unit is a
+# size, not a price ("עד 65 אינץ"); without a currency word it must be 100 or more (10 when clothes are asked).
+_CUR = r"(שקלים|שקל|ש\"ח|ש״ח|שח|₪|nis|ils)"
+_PRICE_FORMS = (
+    ("range", re.compile(r"(?<!\S)(?:מ|בין)\s*-?\s*(\d[\d,]*)\s*(?:עד|ועד|ל|ו|[-–])\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
+    ("range", re.compile(r"(?<![\w.])(\d[\d,]*)\s*[-–]\s*(\d[\d,]*)\s*" + _CUR, re.IGNORECASE), True),
+    ("around", re.compile(r"(?:בסביבות|בסביבה של|בערך|סביב)\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
+    ("max", re.compile(r"(?:בתקציב(?: של)?|תקציב(?: של)?|בפחות מ|עד ל?|מתחת ל|פחות מ|לא יותר מ|לא עולה יותר מ|מקסימום|under|below|less than|up to|max)"
+                       r"\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
+    ("max", re.compile(r"(?<!\S)ב\s*-?\s*(\d[\d,]*)\s*" + _CUR, re.IGNORECASE), True),
+    ("min", re.compile(r"(?:מעל|יותר מ|החל מ|מינימום|over|above|more than)\s*-?\s*(\d[\d,]*)\s*" + _CUR + "?", re.IGNORECASE), False),
+)
+
+
+# Politeness and question frames are not product words: "תביא לי בבקשה …", "יש לכם …?", "אני אשמח ל…", "מה הכי זול ב…".
+# A one-letter prefix glued to the next word after such a frame ("ל" in "אני אשמח למחשב") goes with the frame.
+# What shoppers add about the deal, not about the product: "חדש באריזה", "משלוח חינם", "במלאי", "במבצע".
+_SHOP_TALK = re.compile(
+    r"(?<![a-zא-ת0-9])(?:חדש\s+באריזה(?:\s+סגורה)?|באריזה\s+סגורה|משלוח\s+(?:חינם|מהיר|עד\s+הבית)|עם\s+משלוח|במלאי|זמין\s+במלאי|"
+    r"במבצע|מבצע|עם\s+אחריות|אחריות\s+מלאה|להזמנה|לקנות\s+עכשיו|כדאי\s+לקנות|בהנחה|הנחה)(?![a-zא-ת0-9])", re.IGNORECASE)
+
+_POLITE = re.compile(
+    # a frame with a glued ל ("אני אשמח למחשב"): the ל goes with the frame
+    r"(?<![a-zא-ת0-9])(?:אני\s+)?(?:אשמח|רוצה|צריך|צריכה|מעוניין|מעוניינת|מחפש|מחפשת|רוצים|צריכים)\s+ל-?(?!קנות|ראות|מצוא|השיג|קבל)(?=[א-ת]{3})"
+    r"|(?<![a-zא-ת0-9])(?:"
+    r"(?:תביא|תביאי|תביאו|תן|תני|תנו|תראה|תראי|תראו|הראה|הראי|הראו|תציג|תציגו|תמצא|תמצאי|תמצאו)(?:\s+לי)?"
+    r"|(?:אני\s+)?(?:אשמח|רוצה|צריך|צריכה|מעוניין|מעוניינת|מחפש|מחפשת|רוצים|צריכים)(?:\s+(?:לקנות|לראות|למצוא|להשיג))?"
+    r"|(?:האם\s+)?יש\s+(?:לכם|לך|לכן|אצלכם)"
+    r"|(?:מה|איזה|איזו|אילו|איזהו)\s+(?:ה)?(?:הכי\s+)?(?:זול|זולה|טוב|טובה|טובים|טובות|משתלם|משתלמת|איכותי|איכותית)(?:ות|ים)?"
+    r"|(?:מה|איזה|איזו|אילו|כמה|איפה|מתי|האם)(?=\s)"
+    r"|(?:אפשר|ניתן)(?:\s+(?:לקבל|למצוא|לקנות|לראות))?"
+    r"|בבקשה(?:\s+ממך)?|תודה|שלום|היי|הי|אם\s+אפשר|בכיף"
+    r")(?![a-zא-ת0-9])", re.IGNORECASE)
+
+
 def _price_limits(query: str, small_ok: bool = False) -> tuple[str, tuple[float, float] | None]:
-    """("the query without its price words", (lowest, highest) or None). "עד 1000 שקל", "מעל 500 ₪", "עד 2000".
-    A number followed by a unit is a size, not a price ("עד 65 אינץ"); without a currency word it must be 100 or more."""
+    """("the query without its price words", (lowest, highest) or None). "עד 1000 שקל", "מעל 500 ₪", "בתקציב של 8000",
+    "בתקציב 1500", "מ-2000 עד 4000", "בין 2000 ל-4000", "2000-4000 ש״ח", "בסביבות 3000", "ב-100 שקל", "לא יותר מ-4000"."""
     low, high = 0.0, float("inf")
-    for pattern, is_max in ((taxo.PRICE_MAX, True), (taxo.PRICE_MIN, False)):
-        m = pattern.search(query)
-        if not m:
-            continue
-        value = float(m.group(1).replace(",", ""))
-        after = _words(query[m.end():])[:1]
-        if (after and after[0] in _UNIT_ALIASES) or (not m.group(2) and value < (10 if small_ok else 100)):
-            continue
-        if is_max:
-            high = value
-        else:
-            low = value
-        query = (query[:m.start()] + " " + query[m.end():]).strip()
+    least = 10 if small_ok else 100
+    for kind, pattern, currency_required in _PRICE_FORMS:
+        for m in pattern.finditer(query):
+            groups = m.groups()
+            currency = groups[-1]
+            if currency_required and not currency:
+                continue
+            try:
+                values = [float(g.replace(",", "")) for g in groups[:-1] if g]
+            except ValueError:
+                continue
+            after = _words(query[m.end():])[:1]
+            if not values or (after and after[0] in _UNIT_ALIASES) or (not currency and min(values) < least):
+                continue
+            if kind == "range":
+                if len(values) != 2 or values[0] >= values[1]:
+                    continue
+                low, high = values
+            elif kind == "around":
+                low, high = values[0] * 0.8, values[0] * 1.2
+            elif kind == "max":
+                high = values[0]
+            else:
+                low = values[0]
+            query = (query[:m.start()] + " " + query[m.end():]).strip()
+            break
     return query, ((low, high) if (low, high) != (0.0, float("inf")) else None)
+
+
+_LAYOUT = dict(zip("qwertyuiopasdfghjkl;zxcvbnm,.", "/'קראטוןםפשדגכעיחלךףזסבהנמצתץ"))
+_LAYOUT_BACK = {v: k for k, v in _LAYOUT.items()}
+
+
+def _other_layout(text: str) -> str | None:
+    """The text as it would read had the keyboard been on the other language ("nerr" is "מקרר"); None when it is mixed."""
+    letters = [c for c in text if c.isalpha()]
+    if len(letters) < 3:
+        return None
+    if all(c.isascii() for c in letters):
+        table = _LAYOUT
+    elif all("א" <= c <= "ת" for c in letters):
+        table = _LAYOUT_BACK
+    else:
+        return None
+    out = "".join(table.get(c.lower(), c) if c.isalpha() or c in ";,." else c for c in text)
+    return out if out != text else None
 
 
 class _Stale(Exception):
@@ -1812,12 +1893,63 @@ def search(query: str, limit: int = 20, vertical: str | None = None, group_model
     if cat is None:
         return []
     try:
-        return _search(cat, query, limit, vertical, group_models)
+        other = forms.keyboard((query or "").strip()) or _other_layout((query or "").strip())
+        if other and cat.electronics is not None:        # "nerr" typed on the English keyboard is "מקרר"
+            vocab = cat.electronics.vocab
+            if not any(w in vocab for w in _words(query)) and all(w in vocab or w in _ALIASES for w in _words(other)):
+                query = other
+        found = _search(cat, query, limit, vertical, group_models)
+        if not found:
+            for alt in _other_readings(cat, query, other):
+                found = _search(cat, alt, limit, vertical, group_models)
+                if found:
+                    for d in found:                      # the page says what was searched instead
+                        d["read_as"] = alt
+                    break
+        return found
     except _Stale:
         load()
         if _index is None:
             return []
         return _search(_index, query, limit, vertical, group_models)
+
+
+def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[str]:
+    """When nothing answers: the text read another way (taxonomy/query_forms.py), best first — a plural or a synonym that
+    the catalogue writes otherwise, a brand written in Hebrew, a model said aloud, glued or spaced words, the keyboard."""
+    text = (query or "").strip()
+    ix = cat.electronics
+    words = _words(text)
+    vocab = ix.vocab if ix is not None else set()
+    out: list[str] = []
+    if words:
+        new, changed = [], False
+        for w in words:
+            if w in vocab or w in _ALIASES or w.isdigit():
+                new.append(w)
+                continue
+            alt = forms.singular(w)
+            if alt and alt in vocab:
+                new.append(alt)
+                changed = True
+                continue
+            alt = next((f for f in forms.synonym_forms(w) if f in vocab or f.replace(" ", "") in vocab), None)
+            if not alt and "א" <= w[:1] <= "ת" and len(w) >= 3:        # a brand written in Hebrew, sold in Latin
+                brands = [b for b in forms.brand_of(w) if b.get("how") == "alias"]
+                alt = brands[0]["latin"] if brands and brands[0].get("products") else None
+            if alt:
+                new.append(alt)
+                changed = True
+            else:
+                new.append(w)
+        if changed:
+            out.append(" ".join(new))
+    out += forms.latin_forms(text)[:3]
+    out += forms.spacing_forms(text)[:3]
+    if keyboard:
+        out.append(keyboard)
+    seen = {text}
+    return [a for a in out if a and not (a in seen or seen.add(a))]
 
 
 def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group_models: bool) -> list[dict]:
@@ -1849,10 +1981,17 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         except Exception:                                # noqa: BLE001
             small_ok = False
     query, cap = _price_limits(query, small_ok)
+    if cap is None and forms.ENABLED:                    # a wording of the dictionary session's price_words.json that the patterns miss
+        again, limits = forms.budget(query)
+        if limits:
+            query, cap = again, limits
     if taxo.IGNORED_PHRASES is not None:                 # "אני מחפש", "כמה עולה", "איפה קונים": not product words
         bare = taxo.IGNORED_PHRASES.sub(" ", _norm(query))
         if re.search(r"[a-zא-ת0-9]", bare):
             query = bare
+    query = _POLITE.sub(" ", query)
+    query = _SHOP_TALK.sub(" ", query)
+    query = re.sub(r"[?!]+", " ", query)
     rewritten = query
     for phrase, short in _QUERY_REWRITES:
         rewritten = re.sub(phrase, short, rewritten, flags=re.IGNORECASE)
@@ -1882,6 +2021,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         if not asks:
             return []
         hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail, mean)
+        hits = _exact_numbers(cat.electronics, hits, query)
         return _present(cat.electronics, hits, hits.main, limit, group_models)
 
     asked = _understand(clothes, query)
@@ -1922,6 +2062,7 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         if which == "electronics" and asks and not vertical:
             hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail, mean)
             if hits:
+                hits = _exact_numbers(cat.electronics, hits, query)
                 return _present(cat.electronics, hits, hits.main, limit, group_models)
         elif which == "apparel":
             hits, main, asked_now = _find_apparel(clothes, asked, vertical, reread)
@@ -1945,11 +2086,11 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
     word decides, every open vertical is asked and the one with the most matches answers. Results of two verticals
     are never mixed in one list: the others are named in `also_in` for a "גם ב: רהיטים" row."""
     live = tuple(v for v in (live or ()) if isinstance(v, str))
-    out = {"vertical": None, "results": [], "also_in": [], "not_stocked": None}
+    out = {"vertical": None, "results": [], "also_in": [], "not_stocked": None, "relaxed": [], "other_kinds": []}
     if not live:
         return out
 
-    def elsewhere(text: str):
+    def by_dictionary(text: str):
         known = set()
         mean = meaning.resolve(meaning.synonyms(_parse(text)[0]))
         if mean is not None:                             # a type, a line or a brand of the electronics dictionary
@@ -1957,11 +2098,18 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         wear = apparel.understand(text)
         if wear.types or wear.brands:                    # "שמלה", "נייקי"
             known.add("fashion")
+        return known
+
+    def elsewhere(text: str):
+        known = by_dictionary(text)
         # A catalogue also knows a text when it has products that match it exactly as typed: "Apple Watch SE" has
         # the fashion word "watch" and no dictionary entry, yet electronics sells it (2026-12-10: such queries were
         # answered "אין לנו כרגע" while fashion was closed).
         cat = _current()
-        if cat is not None and "electronics" not in known:
+        # not when a dictionary already places the text in one of the open verticals: "ספה" is furniture, whatever a
+        # gaming-chair title says; the exact matches decide only what the dictionaries do not know
+        placed = set(routing._KNOWN.get(taxo.norm(text), ())) & set(live)
+        if cat is not None and "electronics" not in known and not placed:
             words, numbers, measures = _parse(text)
             for v in live:
                 if v not in APPAREL_VERTICALS and (words or numbers or measures)                         and _match(cat.electronics, words, numbers, measures, v, False):
@@ -1969,7 +2117,7 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         return known
     text = _price_limits(query)[0]
     try:
-        way = routing.route(text, live, elsewhere)
+        way = routing.route(text, live, elsewhere, by_dictionary)
     except Exception:                                    # noqa: BLE001 — routing is advice; without it every vertical is asked
         way = routing.Route()
     if way.vertical is None and way.not_live and way.rule in (1, 3):
@@ -1984,15 +2132,35 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         results = search(query, limit, way.vertical, group_models)
         if results:
             others = [v for v in way.also if v != way.vertical and search(query, 1, v)]
-            out.update(vertical=way.vertical, results=results, also_in=named(others))
+            out.update(vertical=way.vertical, results=results, also_in=named(others), relaxed=results[0].get("relaxed") or [],
+                       other_kinds=_kinds_of(text, way.vertical))
             return out
     answers = {v: search(query, limit, v, group_models) for v in live if v != way.vertical}
     found = [v for v in live if answers.get(v)]
     if found:
-        best = max(found, key=lambda v: len(answers[v]))     # the first of the open verticals wins a tie
-        out.update(vertical=best, results=answers[best], also_in=named(v for v in found if v != best))
+        spoken = [w for w in _words(text) if w not in _FILLERS]
+
+        def fit(v: str) -> float:                        # how much of the query the first three cards of that vertical carry
+            cards = answers[v][:3]
+            if not spoken or not cards:
+                return 0.0
+            seen = [set(_words(c["title"] + " " + (c.get("brand") or ""))) for c in cards]
+            return sum(sum(1 for w in spoken if w in s or any(x.startswith(w) or w.startswith(x) and len(x) > 2 for x in s)) for s in seen) / (len(spoken) * len(cards))
+        counted: dict = {}
+
+        def size(v: str) -> int:                         # a tie on how much of the query the cards carry: the vertical with more products
+            if v not in counted:
+                counted[v] = len(search(query, 100, v, False))
+            return counted[v]
+        best = max(found, key=lambda v: (round(fit(v), 3), size(v)))    # the first of the open verticals wins a full tie
+        out.update(vertical=best, results=answers[best], also_in=named(v for v in found if v != best),
+                   relaxed=answers[best][0].get("relaxed") or [], other_kinds=_kinds_of(text, best))
         return out
     name = None
+    shop = [b for b in forms.brand_of(text) if b.get("how") == "alias"]
+    if shop and not any(b.get("products") for b in shop):    # a brand we know and do not stock: said, not repaired into another word
+        out["not_stocked"] = text.strip()
+        return out
     for v in live:
         name = known_type_not_stocked(query, v)
         if name:
@@ -2001,6 +2169,20 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         name = routing.NAMES_HE.get(way.not_live[0])
     out["not_stocked"] = name
     return out
+
+
+def _kinds_of(text: str, vertical: str | None) -> list[dict]:
+    cat = _current()
+    try:
+        if cat is None or vertical in APPAREL_VERTICALS or not meaning.ENABLED:
+            return []
+        words, numbers, measures = _parse(text)
+        mean = meaning.resolve(meaning.synonyms(words))
+        if mean is None or numbers or measures or not mean.whole or mean.kind in ("brand", "line"):
+            return []
+        return _other_kinds(cat.electronics, mean)
+    except Exception:                                    # noqa: BLE001 — a hint, never a reason for no answer
+        return []
 
 
 def known_type_not_stocked(query: str, vertical: str | None = None) -> str | None:
@@ -2037,8 +2219,32 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
     """Electronics: the text search of `_find_text`, then, when the query has a meaning in the dictionary of
     default meanings, the rows ordered by what they are (expected types first, accessories last)."""
     if mean is not None and mean.kind == "brand":
-        return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean), words
+        return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean, words), words
+    original = list(words)
     hits, words = _find_text(ix, words, plain_numbers, measures, vertical, cap, tail)
+    said: dict = {}
+    if hits:                                             # a word replaced by another, or left out, is never silent
+        if len(words) == len(original):
+            fixed = [a + "→" + b for a, b in zip(original, words) if a != b]
+            if fixed:
+                said["corrected"] = fixed
+        else:
+            dropped = [w for w in original if w not in words]
+            if dropped:
+                said["relaxed"] = dropped
+    colours = [w for w in words if w in _COLOUR_OF]
+    if colours and len(colours) < len(words) and not getattr(hits, "main", None):
+        # "אייפון 15 ורוד": the products do not say the colour in the title, only the cases do. The colour is left out of
+        # the search and reported, and the products are shown.
+        kept = [w for w in words if w not in _COLOUR_OF]
+        again, used = _find_text(ix, kept, plain_numbers, measures, vertical, cap, tail)
+        if again and getattr(again, "main", None):
+            said["relaxed"] = colours
+            hits, words = again, used
+    if mean is not None and not hits and mean.rest and mean.expect and not plain_numbers and not measures:
+        kept = _keep_the_type(ix, mean, vertical, cap)    # "מזגן שקט לחדר ילדים": the type stays, the unknown words are reported
+        if kept:
+            hits, said = kept, {"relaxed": list(kept.relaxed)}
     if mean is not None and mean.whole and not plain_numbers and not measures:
         # The whole query is one meaning ("מדפסות", "מצלמת אינטרנט", "שואב ואקום"): the products of the expected
         # types answer it whatever words their titles use. They follow the rows that carry the query's words.
@@ -2053,11 +2259,79 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
             joined.extra = frozenset(more)
             hits = joined
     if mean is not None and hits:
-        relaxed = getattr(hits, "relaxed", None)
-        hits = _rank(ix, hits, mean)
-        if relaxed:
-            hits.relaxed = relaxed
+        carried = {k: getattr(hits, k) for k in ("relaxed", "corrected") if getattr(hits, k, None)}
+        hits = _rank(ix, hits, mean, words)
+        said = {**carried, **said}
+    if hits and said:
+        for key, value in said.items():
+            setattr(hits, key, value)
     return hits, words
+
+
+def _exact_numbers(ix: _Index, hits, text: str):
+    """Ink, toner, a filter, a battery code: the model number is exact ("62" is "62XL", not "620"). Products that carry it
+    answer; when none does, the answer stays as found and says `number_unmatched` — never a silent near miss."""
+    if not hits or not forms.ENABLED:
+        return hits
+    try:
+        if not forms.numbers_must_match(text):
+            return hits
+        numbers = forms.model_numbers(text)
+        wanted = None
+        for n in numbers:
+            tokens = [t for t in ix.vocab if n in t and forms.number_ok(n, t)]
+            rows = _rows_of([sp for sp in (ix.words.span(t) for t in tokens) if sp])
+            wanted = rows if wanted is None else wanted & rows
+        if wanted is None:
+            return hits
+        keep = [r for r in hits if r in wanted]
+        if keep:
+            out = _Hits(keep)
+            for name in ("main", "last", "special", "line", "missing", "tiers", "spread", "spread_per", "spread_top", "extra", "cheap", "relaxed", "corrected"):
+                if hasattr(hits, name):
+                    setattr(out, name, getattr(hits, name))
+            return out
+        hits.number_unmatched = numbers
+    except Exception:                                    # noqa: BLE001 — a rule that fails must not empty the page
+        pass
+    return hits
+
+
+def _keep_the_type(ix: _Index, mean, vertical: str | None, cap):
+    """The query names a type and other words that no product of it carries together: show the type, narrowed by every
+    word that some of its products do carry, and report the words left over in `relaxed`. The type is never dropped."""
+    rows = _type_hits(ix, mean, vertical, cap)
+    if not rows:
+        return None
+    current = set(rows)
+    missing: list[str] = []
+    for w in mean.rest:
+        spans = _word_spans(ix, w)
+        narrowed = current & _rows_of(spans) if spans else set()
+        if narrowed:
+            current = narrowed
+        else:
+            missing.append(w)
+    found = _Hits(sorted(current, key=ix.price.__getitem__))
+    found.relaxed = missing
+    found.extra = frozenset(current)                     # none of the title words of the query was matched as a whole
+    return found
+
+
+def _other_kinds(ix: _Index, mean) -> list[dict]:
+    """Cheaper or neighbouring kinds of what was asked, as their own lines ("מקרר משרדי מ-₪490"): never mixed into the
+    answer of the main kind, never hidden."""
+    out: list[dict] = []
+    floors, rows_of_type = getattr(ix, "type_floor", None) or {}, getattr(ix, "type_rows", None) or {}
+    for tid in list(mean.also_ok) + list(mean.forbid):
+        if tid in meaning.TYPER.accessory_like:
+            continue
+        number = meaning.TYPER.number.get(tid, 0)
+        prices = [ix.price[r] for r in rows_of_type.get(number, ()) if ix.role[r] == 0 and ix.price[r] >= floors.get(number, 0) * 2.5]
+        if len(prices) >= 2:
+            out.append({"type": tid, "name_he": meaning.type_name(tid), "from_price": min(prices), "count": len(prices)})
+    out.sort(key=lambda d: d["from_price"])
+    return out[:3]
 
 
 def _type_hits(ix: _Index, mean, vertical: str | None, cap) -> list[int]:
@@ -2086,7 +2360,7 @@ def _brand_hits(ix: _Index, mean, vertical: str | None, cap) -> "_Hits":
     return _Hits(rows)
 
 
-def _rank(ix: _Index, hits: list[int], mean) -> "_Hits":
+def _rank(ix: _Index, hits: list[int], mean, words=()) -> "_Hits":
     """Order rows by tier (ENGINE_SPEC.md section 2): 0 the expected types, 1 the types that may follow, 2 anything else
     or untyped, 3 types that must not lead, 4 accessories and parts. Within a tier the order is the one given (cheapest
     first), except that a product priced under 40% of its type's usual floor goes to the end of its tier."""
@@ -2109,6 +2383,18 @@ def _rank(ix: _Index, hits: list[int], mean) -> "_Hits":
     doubt: set[int] = set()
     if mean.other_words:                                 # rows that say a word of the entry's other reading: read from the index
         doubt = _rows_of([sp for sp in (ix.words.span(w) for w in mean.other_words) if sp])
+    # "מקרר" means a standard refrigerator, "מזגן" a split unit, "תנור אפייה" a full oven: a title that names another kind
+    # (קוביה, נייד, טוסטר …) is that kind, found by asking for it by name. It stays in the answer, after the standard ones,
+    # and is never a pick. Unless the query itself says the word.
+    if words and mean.kind not in ("brand", "line"):
+        for w in words:
+            marks = forms.standard_marks(w) or (forms.standard_marks(w[1:]) if w[:1] == "ה" else [])
+            if marks:
+                said_words = {x for m in marks for x in taxo.norm(m).split()}
+                if not said_words & set(words):
+                    singles = [m for m in marks if " " not in taxo.norm(m)]
+                    doubt |= _rows_of([sp for m in singles for sp in _word_spans(ix, taxo.norm(m))])
+                break
     for r in hits:
         t = typ[r]
         tid = ids[t - 1] if t else None
@@ -2124,8 +2410,14 @@ def _rank(ix: _Index, hits: list[int], mean) -> "_Hits":
         if lined:
             tier = 4 if r in line_last else 2 if (tier == 0 and line_main is not None and r not in line_main) else tier
         tiers[r] = tier
-        if tier == 0 and (role[r] == 3 or r in doubt or r in beside or meaning.cheap_for_type(tid, price[r])):
+        if tier == 0 and (role[r] in (3, 5) or r in doubt or r in beside):
             cheap.add(r)                                 # of the type, but not what the first cards should show
+    floors = getattr(ix, "type_floor", None) or {}       # a tenth of the middle price of the sure products of each type
+    if floors:
+        for r in hits:
+            f = floors.get(typ[r])
+            if f and tiers[r] == 0 and r not in cheap and (price[r] < f or (role[r] == 4 and price[r] < f * 3)):
+                cheap.add(r)
     if not brand and not any(t <= 1 for t in tiers.values()):
         if not mean.whole:                               # other words lead elsewhere ("מעמד טלפון"): the text search stands
             return hits if isinstance(hits, _Hits) else _Hits(hits)
@@ -2228,7 +2520,7 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
     if not hits and words:                               # "לוגיטק", "גלאקסי", "גופרו": written in Hebrew, sold in Latin
         also = {}
         for w in words:
-            if "א" <= w[0] <= "ת" and len(w) >= 2:
+            if "א" <= w[0] <= "ת" and len(w) >= 2 and not routing.knows_name(w):
                 same = [x for x in ix.sound.get(_hebrew_key(w), ()) if _same_ending(w, x)]
                 if same:
                     also[w] = tuple(same)
@@ -2259,10 +2551,11 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
 
 def _present(ix: _Index, hits: list[int], mains, limit: int, group_models: bool, asked=None) -> list[dict]:
     out = _present_rows(ix, hits, mains, limit, group_models, asked)
-    relaxed = getattr(hits, "relaxed", None)
-    if relaxed:                                          # "לא מצאנו 'קלאב', מציגים ריבוק"
-        for d in out:
-            d["relaxed"] = list(relaxed)
+    for key in ("relaxed", "corrected", "number_unmatched"):
+        said = getattr(hits, key, None)
+        if said:                                         # "לא מצאנו 'קלאב', מציגים ריבוק"; "קראנו 'איימס' כ'אייס'"
+            for d in out:
+                d[key] = list(said)
     missing = getattr(hits, "missing", None)
     if missing:                                          # "ps5": games and accessories are shown, but the console is not here
         for d in out:
@@ -2512,10 +2805,12 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         # Measured against the dearer products, so that a majority of such cases cannot set the standard.
         floor = max(floor, main_prices[len(main_prices) * 3 // 4] * TYPICAL_PRICE_SHARE)
     ranked: tuple[list[int], ...] = ([], [], [], [], [], [])
+    is_line = bool(getattr(hits, "line", False))
     for k in range(count):
         if tiers is not None:                            # the query's meaning decides: tier 0, then 1, 2, 3, 4
             tier = tiers.get(g_lead[k], 2)
-            ranked[(1 if g_price[k] < floor or g_special[k] else 0) if tier == 0 else tier + 1].append(k)
+            # the query's meaning decides, and the price floor of the matching set was applied in _rank: no second one here
+            ranked[(1 if g_special[k] or (is_line and g_price[k] < floor) else 0) if tier == 0 else tier + 1].append(k)
         else:
             ranked[3 if g_last[k] else 2 if not g_main[k] else (1 if g_price[k] < floor or g_special[k] else 0)].append(k)
     by_price = g_price.__getitem__
@@ -2528,7 +2823,7 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
             bucket.sort(key=by_price)
     if tiers is not None:                                # a product far under its type's usual floor ends its bucket
         unsure = getattr(hits, "cheap", ())
-        cheap_lead = lambda k: g_lead[k] in unsure or meaning.cheap_for_type(ix.typ[g_lead[k]] and meaning.TYPER.ids[ix.typ[g_lead[k]] - 1], price[g_lead[k]])  # noqa: E731
+        cheap_lead = lambda k: g_lead[k] in unsure  # noqa: E731
         extra = getattr(hits, "extra", frozenset())      # rows of the type whose titles lack the query's words: after the others
         for bucket in ranked:
             bucket.sort(key=lambda k: (cheap_lead(k), g_lead[k] in extra, g_price[k]))
@@ -2539,6 +2834,8 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
 
     picks: list[tuple[str, str, int]] = []
     whole = main
+    # the row each model shows: its first offer (cheapest by the measure the comparison names)
+    ix_first = [rows[0] if rows.__class__ is list else rows for rows in g_rows]
     if standing and main:                                # the three picks come from the best-standing products only
         best = standing.get(g_lead[main[0]], (9,))
         main = sorted((k for k in main if standing.get(g_lead[k], (9,)) == best), key=by_price)
@@ -2547,11 +2844,13 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         # doubtful title, a product far under the type's price, nor (when titles with the query's word exist) a row
         # that joined by its type alone. Fewer such products means fewer picks.
         extra = getattr(hits, "extra", frozenset())
-        sure = [k for k in main if tiers.get(g_lead[k], 2) == 0 and ix.role[g_lead[k]] == 0 and not cheap_lead(k)]
+        def sure_model(k: int) -> bool:                  # every offer of the model is sure: stores may type one model differently
+            rows = g_rows[k] if g_rows[k].__class__ is list else [g_rows[k]]
+            return all(tiers.get(r, 2) == 0 and ix.role[r] == 0 and r not in unsure for r in rows) and not cheap_lead(k)
+        sure = [k for k in main if sure_model(k)]
         main = [k for k in sure if g_lead[k] not in extra] or sure
-        if len(main) >= 3:                               # nor a product priced far under the usual one of its kind
-            usual = sorted(g_price[k] for k in main)[len(main) // 2]
-            main = [k for k in main if g_price[k] >= usual * _PICK_PRICE_SHARE]
+        # the card's own price (the number the shopper reads), then the price with delivery
+        main.sort(key=lambda k: (price[ix_first[k]], g_price[k]))
     if len(main) >= 4 or (tiers is not None and main):
         picks.append(("cheapest", "הזול ביותר", main[0]))
         median = g_price[main[len(main) // 2]]

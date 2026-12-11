@@ -48,7 +48,7 @@ class Meaning:
     """The reading of one query. `expect` are shown first, `also_ok` after them, `forbid` last; `accessory_ok` types
     (OtterBox …) count their accessories as products."""
     __slots__ = ("kind", "entry", "expect", "also_ok", "forbid", "name_he", "brand", "main_types", "accessory_brand",
-                 "clarified", "whole", "other_words")
+                 "clarified", "whole", "other_words", "rest")
 
     def __init__(self, kind: str, expect=(), also_ok=(), forbid=(), name_he: str = "", entry: str = "", brand: str = "",
                  main_types=(), accessory_brand: bool = False, clarified: bool = False, whole: bool = False) -> None:
@@ -57,6 +57,7 @@ class Meaning:
         self.accessory_brand, self.clarified = accessory_brand, clarified
         self.whole = whole                               # the meaning accounts for every word of the query
         self.other_words: tuple = ()                     # words that would have switched the entry to another type
+        self.rest: tuple = ()                            # the query's words that the meaning does not account for
 
 
 class _Names:
@@ -356,15 +357,22 @@ def resolve(words: list[str]) -> Meaning | None:
         if expect:
             m = Meaning(entry.get("kind", "ambiguous"), expect=expect, also_ok=also, forbid=forbid,
                         name_he=type_name(expect[0]), entry=entry.get("id", ""), whole=not rest)
+            m.rest = tuple(rest)
             # "תנור" is a cooking oven: a title that says "הלוגן" or "חימום" is probably the other reading
             m.other_words = tuple(sorted({taxo.norm(w) for c in entry.get("clarify", []) if not set(c.get("expect", [])) & set(expect)
-                                          for w in c.get("words", []) if " " not in w}))
+                                          for w in c.get("words", []) if " " not in w} | set(_OTHER_READING.get(entry.get("id", ""), ()))))
             return m
         return None
     tid = d.type_names.get(text)                                          # a type's own name, as written
     if tid and tid in typer.types:
         return _type_meaning(tid)
     return None
+
+
+# Words that make a title the entry's other reading, until the dictionary's own clarify lists have them (reported to
+# the query-meaning session on 2026-12-10): "מקרר מעבד" is a CPU cooler, not a refrigerator.
+_OTHER_READING = {"w_מקרר": ("מעבד", "מעבדים", "cpu", "מעבדי", "מארז", "corsair", "noctua", "antec", "jonsbo", "deepcool", "nzxt",
+                             "argb", "rgb", "lga1700", "lga1200", "am4", "am5", "socket", "radiator", "אינסולין")}
 
 
 def _type_meaning(tid: str) -> Meaning:
