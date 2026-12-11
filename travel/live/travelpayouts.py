@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any, Callable, List
 from urllib.parse import urlencode
 
@@ -64,6 +65,11 @@ def _parse(text: str, q: FareQuery) -> List[Itinerary]:
     return out
 
 
+def _token() -> str:
+    """The token as pasted, minus anything a paste can add (direction marks, spaces, quotes): letters and digits only."""
+    return re.sub(r"[^A-Za-z0-9]", "", os.environ.get("TRAVELPAYOUTS_TOKEN") or "")
+
+
 class TravelpayoutsAdapter(FareAdapter):
     name = "travelpayouts"
     display_name = "Aviasales"
@@ -76,7 +82,7 @@ class TravelpayoutsAdapter(FareAdapter):
     timeout_sec = 5.0
 
     def enabled(self) -> bool:
-        return super().enabled() and bool((os.environ.get("TRAVELPAYOUTS_TOKEN") or "").strip())
+        return super().enabled() and bool(_token())
 
     def covers(self, q: FareQuery) -> bool:
         return len(q.origin) == 3 and len(q.destination) == 3
@@ -88,7 +94,7 @@ class TravelpayoutsAdapter(FareAdapter):
         p += [("one_way", "false" if q.return_date else "true"), ("direct", "true" if q.direct_only else "false"),
               ("currency", "ils"), ("sorting", "price"), ("unique", "false"), ("limit", "30")]
         status, _h, text = http("GET", ENDPOINT + "?" + urlencode(p),
-                                headers={"X-Access-Token": os.environ["TRAVELPAYOUTS_TOKEN"].strip()},
+                                headers={"X-Access-Token": _token()},
                                 timeout=self.timeout_sec)
         if status != 200:
             raise OSError("travelpayouts status %s" % status)
