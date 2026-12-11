@@ -478,6 +478,18 @@ CASES = [
     ("טיסה לברצלונה או מדריד ב-3 במרץ", dict(intent=F, dest="city:BCN", dep="2027-03-03")),
     ("טיסה לרומא ואז לפריז", dict(intent=F, dest="city:FCO")),
     ("מלון זול בנהריה", dict(intent=S, dest="town:nahariya", aw="depart")),
+    # ---- tester round 15
+    ("מלון בירושלים לחנוכה למשפחה", dict(intent=S, dest="city:JRS", dep="2026-12-10", aw="passengers")),
+    ("מלון בירושלים לחנוכה למשפחה של 4", dict(intent=S, adults=2, kids=2, aw="ages")),
+    ("טיסה לרומא ב-3 במרץ כיוון אחד למשפחה", dict(intent=F, aw="passengers")),
+    ("מלון באילת בסוף שבוע עם המשפחה", dict(intent=S, aw="passengers")),
+    ("טיסה לאילת באופן מיידי", dict(intent=F, dest=ETM, dep="2026-12-10", approx=True, aw="return")),
+    ("טיסה לאילת עכשיו כיוון אחד", dict(intent=F, dep="2026-12-10", oneway=True, aw=None)),
+    ("טיסה לאתונה בהקדם האפשרי כיוון אחד", dict(intent=F, dep="2026-12-10", oneway=True)),
+    ("טיסה לאתונה מיד כיוון אחד", dict(intent=F, dep="2026-12-10", oneway=True)),
+    ("flight to athens asap one way", dict(intent=F, dep="2026-12-10", oneway=True)),
+    ("flight to athens right now one way", dict(intent=F, dep="2026-12-10")),
+    ("מלון באילת דחוף ללילה אחד", dict(intent=S, dep="2026-12-10", nights=1)),
     # ---- weak words without a travel signal are product searches
     ('כרטיס זיכרון 128', dict(travel=False)),
     ('כרטיס זיכרון', dict(travel=False)),

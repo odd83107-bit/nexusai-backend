@@ -607,6 +607,27 @@ def test_only_asks_just_the_named_sources_two_stage():
         assert r.status_code == 200
 
 
+def test_budget_filters_and_explains():
+    from travel.live.service import apply_budget
+    items = [{"price_total": 1520}, {"price_total": 1800}, {"price_total": 1450}]
+    ok, note = apply_budget(items, {"amount": 1500, "currency": "ILS", "per": None}, "stays", 2, 2)
+    assert [i["price_total"] for i in ok] == [1450] and note == "הוצגו רק תוצאות עד התקציב (₪1,500); 2 תוצאות מעל התקציב הוסתרו."
+    ok, note = apply_budget(items[:2], {"amount": 1500, "currency": "ILS", "per": None}, "stays", 2, 2)
+    assert len(ok) == 2 and note == "אין תוצאה בתקציב של ₪1,500. הזולה ביותר היא ₪1,520, כלומר ₪20 מעל."
+    ok, note = apply_budget(items, {"amount": 750, "currency": "ILS", "per": "night"}, "stays", 2, 2)
+    assert [i["price_total"] for i in ok] == [1450] and "ללילה" in note
+    ok, note = apply_budget(items, {"amount": 100, "currency": "USD", "per": None}, "stays", 2, 2)
+    assert ok == items and "רק בשקלים" in note
+    assert apply_budget(items, None, "stays", 2, 2) == (items, None)
+    assert apply_budget([{"price_ils": None}], {"amount": 5, "currency": "ILS", "per": None}, "flights", 1, 1)[1] is None
+    # end to end: Fattal Eilat 19-21.1 has a hotel at 1752; a 1500 budget -> the explanation, hotel kept (none fits)
+    with env():
+        a = add_live(answer("מלון באילת 19-21 בינואר עד 1500 שקל", None, TODAY), svc(FakeHttp(ALL)))
+        assert len(a["stays"]) == 1 and a["live_status"]["stays"]["budget_note"] == "אין תוצאה בתקציב של ₪1,500. הזולה ביותר היא ₪1,752, כלומר ₪252 מעל."
+        b = add_live(answer("מלון באילת 19-21 בינואר עד 2000 שקל", None, TODAY), svc(FakeHttp(ALL)))
+        assert len(b["stays"]) == 1 and "budget_note" not in b["live_status"]["stays"]
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

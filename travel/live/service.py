@@ -256,6 +256,41 @@ def filters_note(s: Dict[str, Any]) -> Optional[str]:
             % ", ".join(asked))
 
 
+def apply_budget(items: List[Dict[str, Any]], budget: Optional[Dict[str, Any]], kind: str,
+                 nights: int, people: int):
+    """Keep what fits the shopper's budget and SAY what happened. Returns (items, note or None).
+    Only ILS amounts can be compared (an item without a price in shekels is kept and not judged).
+    per="night" compares the price per night, per="person" the price per person, otherwise the total."""
+    if not budget or not items:
+        return items, None
+    if (budget.get("currency") or "ILS").upper() != "ILS":
+        return items, "הוגדר תקציב ב-%s; סינון לפי תקציב נעשה כרגע רק בשקלים." % budget.get("currency")
+    limit, per = float(budget["amount"]), budget.get("per")
+
+    def value(it):
+        v = it.get("price_total") if kind == "stays" else it.get("price_ils")
+        if v is None:
+            return None
+        if per == "night":
+            return v / max(nights, 1)
+        if per == "person":
+            return v / max(people, 1)
+        return v
+    vals = [value(i) for i in items]
+    known = [v for v in vals if v is not None]
+    if not known:
+        return items, None
+    unit = " ללילה" if per == "night" else (" לאדם" if per == "person" else "")
+    ok = [i for i, v in zip(items, vals) if v is None or v <= limit]
+    if ok:
+        hidden = len(items) - len(ok)
+        return ok, ("הוצגו רק תוצאות עד התקציב (₪%s%s)%s." % (format(int(limit), ","), unit, "; %d תוצאות מעל התקציב הוסתרו" % hidden if hidden else "")
+                    ) if hidden else None
+    cheapest = min(known)
+    return items, "אין תוצאה בתקציב של ₪%s%s. הזולה ביותר היא ₪%s%s, כלומר ₪%s מעל." % (
+        format(int(limit), ","), unit, format(int(round(cheapest)), ","), unit, format(int(round(cheapest - limit)), ","))
+
+
 def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     """One honest Hebrew line for the page when a live list is empty or partial."""
     asked = [x for x in status if x["state"] in ("answered", "empty", "failed", "busy", "timeout")]
@@ -307,6 +342,10 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                     block["reason"] = "needs_details"
             else:
                 ans[field] = run(q)
+                nts = (q.check_out - q.check_in).days if kind == "stays" else ((q.return_date - q.depart).days if q.return_date else 1)
+                ans[field], bnote = apply_budget(ans[field], s.get("budget"), kind, nts, s.get("adults", 1) + s.get("children", 0))
+                if bnote:
+                    block["budget_note"] = bnote
                 block["sources"] = svc.take_status(q)
                 block["asked"] = any(x["state"] not in ("off", "not_covered") for x in block["sources"])
                 if not block["asked"]:

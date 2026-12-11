@@ -483,6 +483,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     rel(r"(?<![א-ת])מחרתיים(?![א-ת])", lambda g: today + _dt.timedelta(days=2))
     rel(r"(?<![א-ת])[בל]?מחר(?![א-ת])|(?<![a-z])tomorrow(?![a-z])", lambda g: today + _dt.timedelta(days=1))
     rel(r"(?<![א-ת])[בל]?היום(?![א-ת])|(?<![a-z])today(?![a-z])", lambda g: today)
+    rel(r"(?<![א-ת])(?:באופן מיידי|מיידי|מיידית|מיד|עכשיו|כרגע|בהקדם(?: האפשרי)?|דחוף|בדחיפות|כמה שיותר מהר|הכי מהר|בהקדם)(?![א-ת])"
+        r"|(?<![a-z])(?:asap|right now|immediately|urgent(?:ly)?|as soon as possible)(?![a-z])", lambda g: today, True)
 
     def in_n(g):
         nonlocal approx
@@ -646,7 +648,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["adults"] = 2 if n >= 3 else n
         if out["children"] is None and n >= 3:
             out["children"] = n - 2
-    elif re.search(r"(?<![א-ת])(משפחה|family)(?![א-תa-z])", w):
+    elif re.search(r"(?<![א-ת])[לבוה]?(משפחה|family)(?![א-תa-z])", w):
         out["family"] = True
 
     mm = re.search(r"(?:" + _NUM + r"\s*(?:חדרים|חדר|rooms?)|(?:חדר|room)\s+(?:אחד|one|1))(?![א-תa-z])", w)
