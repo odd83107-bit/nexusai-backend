@@ -27,7 +27,7 @@ crocs
 stevemadden
 365mashbir
 # batch 3: every verified technology / home-electrics store (car audio, musical instruments and bikes left out)
-shazar
+# shazar  -- off 2026-12-11: a browser check found our price below the page (kettle ATL-1901: 45 vs 47); the Store API says 45 and product pages answer 403 to us, so the page price cannot be read or checked. Back on when its price source is verified
 printerdeal
 sitonai
 hashmal100
