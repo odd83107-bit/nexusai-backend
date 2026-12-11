@@ -816,6 +816,28 @@
    "https://www.gardencenter.co.il/policies/shipping-policy"
   ]
  },
+ "gladiator": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "עלות ההובלה אינה כוללת מנוף במידת הצורך אזורים מרוחקים: בקעת הירדן, רמת הגולן, מעבר לקו הירוק, מצפה רמון, ים המלח, צפון מכרמיאל והגליל, דרום מירוחם, אזור אילת והערבה ישנה תוספת עלות הובלה: 299 ₪."
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "delivery_source": "shipping_collect (policy page)",
+  "email": [],
+  "name": "גלדיאטור",
+  "phone": [
+   "037212028"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://gladiator.org.il",
+   "https://gladiator.org.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://gladiator.org.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-2/"
+  ]
+ },
  "hashmal100": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1161,6 +1183,34 @@
    "https://lolaray.co.il",
    "https://lolaray.co.il/contact/",
    "https://lolaray.co.il/about/"
+  ]
+ },
+ "mall4all": {
+  "addresses": [
+   "רחוב בוסל 1, חולון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "עד 14 ימי עסקים וע”י חברת הובלות אשר מגיעה עד בית הלקוח ללא תוספת תשלום(לא כולל אזורים מרוחקים) מנוף- הזמנת מנוף באחריות הלקוח ועל חשבונו או בתיאום עם חברת המשלוחים מראש."
+  ],
+  "delivery_days": [
+   "תוך 1-2 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "delivery_source": "shipping_collect (policy page)",
+  "email": [],
+  "name": "מול פור אול",
+  "phone": [
+   "0723922322",
+   "0525772240"
+  ],
+  "pickup": true,
+  "pickup_from": [],
+  "source_url": [
+   "https://mall4all.co.il",
+   "https://mall4all.co.il/%d7%9c%d7%9e%d7%94-%d7%a7%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%a9%d7%91%d7%99%d7%9c-%d7%9b%d7%95%d7%9c%d7%9d/",
+   "https://mall4all.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%90%d7%99%d7%a1%d7%95%d7%a3-%d7%a2%d7%a6%d7%9e%d7%99/",
+   "https://mall4all.co.il/contcat/"
   ]
  },
  "mashtelaonline": {
@@ -1781,6 +1831,25 @@
    "https://sitonai.co.il",
    "https://sitonai.co.il/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8/",
    "https://sitonai.co.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/"
+  ]
+ },
+ "smartdeal": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "support@smart-deal.co.il"
+  ],
+  "name": "סמארט דיל",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.smart-deal.co.il",
+   "https://www.smart-deal.co.il/contact",
+   "https://www.smart-deal.co.il/about"
   ]
  },
  "soferavi": {

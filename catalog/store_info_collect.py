@@ -30,8 +30,11 @@ from .crawl import HEADERS
 
 PATH = os.path.join(os.path.dirname(__file__), "store_info.json")
 _PHONE = re.compile(r"^(?:\*\d{3,4}|0(?:[23489]|5\d|7\d)\d{7}|1[78]00\d{6}|1599\d{6})$")
-_CONTACT_LINK = re.compile(r"צור[ -]?קשר|צרו[ -]?קשר|יצירת[ -]?קשר|סניפים|חנויות|contact|branches|stores|about|אודות", re.I)
+_CONTACT_LINK = re.compile(r"צור[ -]?קשר|צרו[ -]?קשר|יצירת[ -]?קשר|סניפים|חנויות|משלוח|shipping|delivery|contact|branches|stores|about|אודות", re.I)
 _LABEL = re.compile(r"(?:כתובת(?: החנות| המשרד| העסק| למשלוח דואר)?|כתובתנו)\s*[:\-–]\s*([^|<>•\n]{8,70})")
+# sentences a store writes about where it delivers and how long it takes; kept verbatim, never summarised
+_AREA = re.compile(r"(?:משלוח(?:ים)?|הובל(?:ה|ות)|אספקה)[^.|<>\n]{0,40}?(?:לכל (?:רחבי )?הארץ|למעט[^.|<>\n]{3,80}|לא (?:מבצעים|מגיעים|נשלח)[^.|<>\n]{3,80}|אילת[^.|<>\n]{0,60}|יהודה ושומרון[^.|<>\n]{0,40}|מעבר לקו הירוק[^.|<>\n]{0,40})")
+_DAYS = re.compile(r"(?:זמן אספקה|זמני אספקה|אספקה תוך|יסופק תוך|משלוח תוך|תוך)\s*:?\s*(?:עד\s*)?\d{1,2}(?:\s*[-–]\s*\d{1,2})?\s*ימי(?:ם)?(?: עסקים)?")
 _PICKUP = re.compile(r"איסוף עצמי\s*(?:חינם\s*)?(?:מ|מה|מ-)(?:חנות|סניף|מחסן|מרכז ההפצה|משרדי|בית העסק)?[^.|<>\n]{4,70}")
 
 
@@ -83,6 +86,11 @@ def read_page(page: str, into: dict) -> None:
             found = m.group(1).strip(" ,.-")
             if re.search(r"\d", found) and re.search(r"[א-ת]{3}", found) and found not in into["addresses"]:
                 into["addresses"].append(found)
+    for rx, field in ((_AREA, "delivery_areas"), (_DAYS, "delivery_days")):
+        for m in rx.finditer(text):
+            found = re.sub(r"\s+", " ", m.group(0)).strip(" ,.-")
+            if found not in into.setdefault(field, []) and len(into[field]) < 3:
+                into[field].append(found)
     for m in _PICKUP.finditer(text):
         found = re.sub(r"\s+", " ", m.group(0)).strip(" ,.-")
         if found not in into["pickup_from"]:
@@ -106,7 +114,7 @@ def tidy(info: dict, site: str) -> dict:
 
 def collect(key: str, name: str, site: str, client: httpx.Client) -> dict:
     info = {"name": name, "addresses": [], "phone": [], "email": [], "pickup": shipping.pickup(key), "pickup_from": [],
-            "delivery_only": False, "source_url": [], "checked_on": datetime.date.today().isoformat()}
+            "delivery_only": False, "delivery_areas": [], "delivery_days": [], "source_url": [], "checked_on": datetime.date.today().isoformat()}
     try:
         home = client.get(site)
         if home.status_code != 200:
@@ -123,7 +131,7 @@ def collect(key: str, name: str, site: str, client: httpx.Client) -> dict:
             if url.startswith("http") and url.split("/")[2] == str(home.url).split("/")[2] and url not in links:
                 links.append(url)
     links.sort(key=lambda u: 0 if re.search(r"contact|קשר", unquote(u), re.I) else 1)
-    for url in links[:2]:
+    for url in links[:3]:
         time.sleep(1.5)
         try:
             page = client.get(url)
