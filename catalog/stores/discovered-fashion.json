@@ -1,7 +1,7 @@
 [
   {
     "platform": "woocommerce",
-    "key": "mommyshop",
+    "key": "mommyshop", "vertical": "pharma",
     "name": "הממלכה הקסומה MommyShop",
     "base_url": "https://www.mommyshop.co.il",
     "site": "https://www.mommyshop.co.il",
@@ -2237,7 +2237,7 @@
   },
   {
     "platform": "ucp",
-    "key": "shilav",
+    "key": "shilav", "vertical": "pharma",
     "name": "שילב",
     "endpoint": "https://shilav-prod.myshopify.com/api/ucp/mcp",
     "site": "https://www.shilav.co.il",
