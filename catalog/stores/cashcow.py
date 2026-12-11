@@ -12,7 +12,7 @@ Stock: schema.org `availability` (InStock), else the page's out-of-stock button.
 Category: the page's breadcrumb (schema.org ListItem names), without the home link.
 attrs: sku (the shop's own id), barcode (when that id is a valid GTIN), and the manufacturer's
 model when the title or page states one ("דגם X", or a Latin code with digits such as BES870/A).
-Three refusals in a row (403 / 429) stop the crawl with an error, so the old rows are kept.
+A refusal waits Retry-After (at most 120 s, else 10 s); three refusals in a row (403 / 429) stop the crawl with an error, so the old rows are kept.
 """
 from __future__ import annotations
 
@@ -98,7 +98,8 @@ class CashcowStore:
                 refusals += 1
                 if refusals >= MAX_REFUSALS:
                     raise RuntimeError(f"{self.KEY}: repeated refusals, stopping at {url}")
-                await asyncio.sleep(10)
+                wait = r.headers.get("retry-after", "")
+                await asyncio.sleep(min(float(wait), 120) if wait.isdigit() else 10)
                 continue
             refusals = 0
             if r.status_code != 200:
