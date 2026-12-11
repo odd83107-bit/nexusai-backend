@@ -3859,5 +3859,18 @@
     "evidence": "4/4 מחירים זהים לדף, טופס הזמנה של Konimbo.",
     "checked_by": "integrator",
     "checked_on": "2026-12-11"
+  },
+  {
+    "key": "time2buy",
+    "name": "טיים טו באי",
+    "url": "https://www.time2buy.co.il",
+    "source": "סורק ייעודי",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "5/5 מחירים זהים לדף המוצר (ProdPagePriceTop), 'הוסף לסל', 'כולל מע\"מ'; 100 מוצרים, דגם בכותרת ב-99%.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-11"
   }
 ]
