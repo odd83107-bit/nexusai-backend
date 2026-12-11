@@ -11,6 +11,7 @@ from urllib.parse import unquote
 import httpx
 
 from ..models import Product, apparel_attrs, clean_text
+from .extras import gtin
 
 
 @dataclass(frozen=True)
@@ -58,27 +59,56 @@ class WooStore:
         print(f"[woocommerce] {self.KEY}: listing prices for {len(found)} products", flush=True)
         return found
 
-    async def product_page_price(self, client: httpx.AsyncClient, url: str) -> float:
-        """The lower of the product page's schema.org offer and its drawn price paragraph (one request, at least half a
-        second apart); 0 when neither is readable."""
+    async def product_page(self, client: httpx.AsyncClient, url: str) -> str:
+        """A product page's HTML (one request, at least half a second after the previous one); "" when it fails."""
         await asyncio.sleep(max(self.delay, 0.5))
         try:
             r = await client.get(url)
         except httpx.HTTPError:
-            return 0.0
-        if r.status_code != 200:
-            return 0.0
-        found = _OFFER.search(r.text)
-        try:
-            offer = float(found.group(1).replace(",", "")) if found else 0.0
-        except ValueError:
-            offer = 0.0
-        # some sale plugins change only the drawn price paragraph and leave the schema.org offer at the full price
-        shown = [v for v in (offer, _paragraph_price(r.text)) if v > 0]
-        return min(shown) if shown else 0.0
+            return ""
+        return r.text if r.status_code == 200 else ""
+
+    async def product_page_price(self, client: httpx.AsyncClient, url: str) -> float:
+        """The lower of the product page's schema.org offer and its drawn price paragraph (one request, at least half a
+        second apart); 0 when neither is readable."""
+        return _offer_price(await self.product_page(client, url))
+
+    async def wp_brands(self, client: httpx.AsyncClient) -> dict:
+        """product id -> brand, from WordPress's own `product_brand` taxonomy, for stores whose Store API has no brands
+        field (about one request per 100 products). {} when the store does not publish it."""
+        names: dict = {}
+        page = 1
+        while page <= 50:
+            r = await client.get(f"{self.base}/wp-json/wp/v2/product_brand", params={"per_page": 100, "page": page, "_fields": "id,name"})
+            if r.status_code != 200 or not isinstance(r.json(), list) or not r.json():
+                break
+            names.update({b["id"]: clean_text(html.unescape(b.get("name") or "")) for b in r.json() if b.get("id")})
+            if page >= int(r.headers.get("x-wp-totalpages", page)):
+                break
+            page += 1
+            await asyncio.sleep(max(self.delay, 1.0))
+        found: dict = {}
+        page = 1
+        while names and page <= 600:
+            r = await client.get(f"{self.base}/wp-json/wp/v2/product", params={"per_page": 100, "page": page, "_fields": "id,product_brand"})
+            if r.status_code != 200 or not isinstance(r.json(), list) or not r.json():
+                break
+            for it in r.json():
+                ids = [i for i in it.get("product_brand") or [] if i in names]
+                if len(ids) == 1:
+                    found[it["id"]] = names[ids[0]]
+            if page >= int(r.headers.get("x-wp-totalpages", page)):
+                break
+            page += 1
+            await asyncio.sleep(max(self.delay, 1.0))
+        print(f"[woocommerce] {self.KEY}: brand for {len(found)} products from the store's brand list", flush=True)
+        return found
+
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
         shown = await self.page_prices(client) if self.price_from_page.startswith("listing") else {}
+        brand_of = await self.wp_brands(client) if self.KEY in BRAND_FROM_WP else {}
+        read_page = self.price_from_page == "product" or self.KEY in BARCODE_FROM_PAGE
         page = 1
         while True:
             r = await client.get(f"{self.base}/wp-json/wc/store/products", params={"per_page": 100, "page": page})
@@ -108,17 +138,18 @@ class WooStore:
                 if not title or price <= 0 or not it.get("permalink"):
                     continue
                 on_page = shown.get(_same_page(it["permalink"]))
+                text = await self.product_page(client, it["permalink"]) if read_page else ""
                 if self.price_from_page == "product":
-                    on_page = await self.product_page_price(client, it["permalink"])
+                    on_page = _offer_price(text)
                 if on_page and on_page < price:     # only ever lower: the page shows a sale the API does not
                     price = on_page
                 images = it.get("images") or []
                 brands = it.get("brands") or []
                 brand = clean_text(brands[0].get("name")) if brands else ""
                 extra = {}
-                brand = brand or _attribute_brand(it)
+                brand = brand or brand_of.get(it.get("id")) or _attribute_brand(it)
                 if self.vertical != "electronics":
-                    extra["attrs"] = _apparel(it, prices, price, brand)
+                    extra["attrs"] = _apparel(it, prices, price, brand, _page_barcode(text) if self.KEY in BARCODE_FROM_PAGE else "")
                 else:                                        # identifiers only, for matching the same item across stores
                     extra["attrs"] = _electronics_attrs(it)
                 yield Product(
@@ -149,6 +180,20 @@ _AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")
 
 def _same_page(link: str) -> str:
     return unquote(link).split("?")[0].rstrip("/").lower()
+
+
+def _offer_price(page: str) -> float:
+    """The lower of a product page's schema.org offer and its drawn price paragraph; 0 when neither is readable."""
+    if not page:
+        return 0.0
+    found = _OFFER.search(page)
+    try:
+        offer = float(found.group(1).replace(",", "")) if found else 0.0
+    except ValueError:
+        offer = 0.0
+    # some sale plugins change only the drawn price paragraph and leave the schema.org offer at the full price
+    shown = [v for v in (offer, _paragraph_price(page)) if v > 0]
+    return min(shown) if shown else 0.0
 
 
 def _paragraph_price(page: str) -> float:
@@ -219,7 +264,23 @@ def _electronics_attrs(it: dict) -> str:
     return json.dumps(facts, ensure_ascii=False, separators=(",", ":")) if facts else ""
 
 
-def _apparel(it: dict, prices: dict, price: float, brand: str = "") -> str:
+def _page_barcode(page: str) -> str:
+    """The GTIN a product page states in its schema.org data (gtin, gtin8/12/13/14, isbn), when the check digit holds."""
+    for m in _GTIN.finditer(page or ""):
+        code = gtin(m.group(1))
+        if code:
+            return code
+    return ""
+
+
+# stores that publish more on the product page or in WordPress than in the Store API (one extra request per product
+# for BARCODE_FROM_PAGE, about one per 100 products for BRAND_FROM_WP); checked 2026-12-11
+BARCODE_FROM_PAGE = frozenset(("kitchenware", "playetz"))   # nextpro too (25% barcodes) would add about 80 minutes
+BRAND_FROM_WP = frozenset(("diez",))
+_GTIN = re.compile(r'"(?:gtin(?:8|12|13|14)?|isbn)"\s*:\s*"?(\d{8,14})"?')
+
+
+def _apparel(it: dict, prices: dict, price: float, brand: str = "", barcode: str = "") -> str:
     """Sizes, colours, gender, SKU, tags and list price of a fashion / sports product, as the Store API lists them.
     The product list has no stock per size: the sizes are the ones the model comes in."""
     attributes = {}
@@ -238,6 +299,7 @@ def _apparel(it: dict, prices: dict, price: float, brand: str = "") -> str:
         sku=clean_text(it.get("sku"))[:60], handle=unquote(str(it.get("slug") or ""))[:120],
         brand=", ".join(clean_text(b.get("name")) for b in (it.get("brands") or [])[:3]) or brand,
         tags=[t for t in tags if 0 < len(t) <= 60][:40], list=regular if regular > price else None, attr=attributes,
+        barcode=barcode or None,
     )
 
 
