@@ -625,5 +625,32 @@
   "site": "https://www.directprice.co.il",
   "vertical": "general",
   "delay": 1
+ },
+ {
+  "platform": "woocommerce",
+  "key": "babyfun",
+  "name": "בייבי פאן",
+  "base_url": "https://www.babyfun.co.il",
+  "site": "https://www.babyfun.co.il",
+  "products": 182,
+  "priced_share": 0.98,
+  "in_stock_share": 0.79,
+  "what_it_sells": "שערי בטיחות ואביזרי בטיחות לבית (57), שקי שינה, בקבוקים, אביזרי האכלה והנקה, חיבוקיות ואביזרים לעגלה ולרכב, ציוד רפואי ביתי לתינוק",
+  "categories": [
+   "safety_gates",
+   "feeding",
+   "accessories"
+  ],
+  "price_basis": "regular",
+  "delivery": "לא נבדק",
+  "status": "usable",
+  "purchase_check": "buyable",
+  "evidence": "Store API פתוח; 182 מוצרים (2 מתוך 100 במחיר 0); 4 מתוך 4 מחירים תואמים לדף ול-JSON-LD (129, 420, 1790, 449); כפתור הוספה לסל; אין ביטויי 'אין מכירה'; robots.txt פתוח.",
+  "notes": "לדלג על מחיר 0. אין עגלות או סלקלים - רק שערים ואביזרים.",
+  "barcode": "sku הוא ברקוד (למשל 5350555046707) - 4 מתוך 4 בדגימה; לא נמדד על כל הקטלוג",
+  "vertical": "pharma",
+  "suggested_vertical": "baby",
+  "kind": "independent",
+  "delay": 1
  }
 ]

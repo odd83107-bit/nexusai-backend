@@ -128,3 +128,7 @@ beancafe
 mineralbar
 directprice
 # electrical held 2026-12-11: welovecoffee and electroeshed (403 to outside callers), eliashave (Konimbo script gate "limit_no_referer"; not bypassed)
+# baby stores (2026-12-11, deputy): babyfun (WooCommerce, pharma/baby; Nuvita and Baby Dan importer; price-0 items left out), mommyshop (WooCommerce, fashion entry, robots Crawl-delay 10 kept). 5/5 prices vs product pages, buy button
+babyfun
+mommyshop
+# baby held 2026-12-11: pitsponim (server drops the crawler's connection; not bypassed). babystar and shilav are already enabled in enabled-fashion.txt
