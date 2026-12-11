@@ -333,9 +333,14 @@ def resolve_line(cat, line, avail, drop_brand=False):
 # --------------------------------------------------------------------------
 # location
 # --------------------------------------------------------------------------
-def load_geo():
-    p = os.path.join(HERE, "data", "geo.json")
-    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+def load_geo(db_path=None):
+    d = os.path.dirname(os.path.abspath(db_path or os.environ.get("GROCERY_DB", ""))) if (db_path or os.environ.get("GROCERY_DB")) else None
+    geo = {}
+    for folder in (os.path.join(HERE, "data"), d):
+        p = os.path.join(folder, "geo.json") if folder else None
+        if p and os.path.exists(p):
+            geo.update(json.load(open(p, encoding="utf-8")))
+    return geo
 
 
 def haversine(a, b):
@@ -374,12 +379,12 @@ def region_branches(db, loc, radius_km, geo):
             raise ValueError("לא זיהינו את המיקום '%s'. נסו שם עיר או יישוב." % name)
         label = c
         center = tuple(geo[c]) if geo.get(c) else None
-    rows = db.execute("SELECT b.id,b.chain_id,c.name,c.online_url,b.name,b.address,b.city,b.prices_at,b.promos_at FROM branches b "
+    rows = db.execute("SELECT b.id,b.chain_id,c.name,c.online_url,b.name,b.address,b.city,b.prices_at,b.promos_at,b.lat,b.lon FROM branches b "
                       "JOIN chains c ON c.id=b.chain_id WHERE b.prices_at IS NOT NULL").fetchall()
     out = []
     for r in rows:
         d = None
-        g = geo.get(r[6]) if r[6] else None
+        g = (r[9], r[10]) if r[9] is not None else (geo.get(r[6]) if r[6] else None)
         if center and g:
             d = haversine(center, g)
         elif r[6] == label:
@@ -508,7 +513,7 @@ def fmt_time(ts):
     return datetime.fromtimestamp(ts).strftime("%d.%m.%Y %H:%M") if ts else None
 
 
-def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max_results=10):
+def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max_results=10, images=None):
     geo = geo if geo is not None else load_geo()
     if isinstance(items_text, (list, tuple)):
         raw_lines = []
@@ -558,6 +563,10 @@ def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max
                          if a_.get("found") and b_.get("found") and a_["name"] != b_["name"]]
                 variants["cheaper_equivalents"] = dict(total=r2["total"], saving=gain, swaps=swaps,
                                                        text="אותו סל, מותגים זולים יותר: חיסכון ₪%.0f" % gain)
+    if images:                       # {barcode: {url, thumb, credit, source_url}} from the Open Food Facts cache
+        for bo in out_b:
+            for it in bo["items"]:
+                it["image"] = images.get(it.get("barcode")) if it.get("found") else None
     qs = [r["question"] for r in resolved if r.get("question")][:2]
     lines_out = []
     for r in resolved:

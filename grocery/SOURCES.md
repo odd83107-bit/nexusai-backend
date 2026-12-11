@@ -36,8 +36,8 @@
 | פרשמרקט (פז) | publishedprices | `freshmarket`, בלי סיסמה | ✅ נקלט |
 | סטופ מרקט | `url.retail.publishedprices.co.il` | `Stop_Market` - **הדומיין לא נפתח** (קוד 000) | ⛔ |
 | סאלח דבאח, יילו (פז), סופר יודה (פז) | publishedprices | הדף מפרסם גם סיסמה | ⛔ **לא משתמשים**: נכנסים רק עם שם משתמש ציבורי בלי סיסמה |
-| ויקטורי, ח. כהן, מחסני השוק | https://laibcatalog.co.il/<chain>/index.html (ניביט) | פתוח, ASP.NET עם postback (בחירת רשת/סניף/סוג) | 🟡 נפתח 200; דורש מתאם postback |
-| קינג סטור, מעיין אלפיים, גוד פארם, זול ובגדול, סופר ספיר, שוק העיר, שפע ברכת השם, ברקת, סיטי מרקט קרית גת, KT (משנת יוסף) | `*.binaprojects.com/Main.aspx` | פתוח; AJAX: `Select_Store.aspx`, `MainIO_Hok.aspx` | 🟡 נפתח 200 (kingstore); דורש מתאם |
+| ויקטורי, ח. כהן, מחסני השוק | https://laibcatalog.co.il/<chain>/index.html (ניביט) | פתוח. הדף עצמו קורא ל-JSON ציבורי: `/webapi/api/getfiles?edi=<ChainID>`; הורדה `/webapi/<edi>/<file>` | ✅ נקלטו (3-5 סניפים כל אחת); `list_laib` |
+| קינג סטור, מעיין אלפיים, זול ובגדול, סופר ספיר, שוק העיר, שפע ברכת השם, ברקת, סיטי מרקט קרית גת, KT (משנת יוסף) | `*.binaprojects.com` | פתוח. הדף קורא ב-POST ל-`MainIO_Hok.aspx` (WFileType: 1 סניפים, 4 מחירים מלא, 5 מבצעים מלא) והורדה `/Download/<file>` | ✅ קינג סטור, שוק העיר, מעיין אלפיים נקלטו; השאר מוגדרים ב-`CHAINS` ולא נבדקו בנפרד (`list_bina`). גוד פארם (בית מרקחת) לא הוגדרה |
 | סיטי מרקט | https://www.citymarket-shops.co.il/ | נפתח 200 | 🟡 לא נבדק לעומק |
 | נתיב החסד / סופר חסד (כולל ברכל) | https://app.netiv-hesed.com/ | נפתח 200 | 🟡 לא נבדק לעומק |
 | סופר-פארם | https://prices.super-pharm.co.il/ | פתוח, `/Download/<name>?bucketName=...` | 🟡 בית מרקחת - לא סופרמרקט; שייך לשכבת הפארם |

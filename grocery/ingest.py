@@ -47,6 +47,20 @@ CHAINS = {
     "keshet": dict(id=None, name="קשת טעמים", home="https://url.publishedprices.co.il/", online=None, pp_user="Keshet"),
     "politzer": dict(id=None, name="פוליצר", home="https://url.publishedprices.co.il/", online=None, pp_user="politzer"),
     "freshmarket": dict(id=None, name="פרשמרקט", home="https://url.publishedprices.co.il/", online=None, pp_user="freshmarket"),
+    # laibcatalog.co.il (Nibit) - public JSON used by the portal pages themselves
+    "victory": dict(id="7290696200003", name="ויקטורי", home="https://laibcatalog.co.il/victory/index.html", online="https://www.victoryonline.co.il/", laib=True),
+    "hcohen": dict(id="7290455000004", name="ח. כהן", home="https://laibcatalog.co.il/hcohen/index.html", online=None, laib=True),
+    "mshuk": dict(id="7290661400001", name="מחסני השוק", home="https://laibcatalog.co.il/mshuk/index.html", online=None, laib=True),
+    # binaprojects.com portals (same software, one sub-domain per chain)
+    "kingstore": dict(id=None, name="קינג סטור", home="https://kingstore.binaprojects.com/Main.aspx", online=None, bina="kingstore"),
+    "maayan2000": dict(id=None, name="מעיין אלפיים", home="https://maayan2000.binaprojects.com/Main.aspx", online=None, bina="maayan2000"),
+    "zolvebegadol": dict(id=None, name="זול ובגדול", home="https://zolvebegadol.binaprojects.com/Main.aspx", online=None, bina="zolvebegadol"),
+    "supersapir": dict(id=None, name="סופר ספיר", home="https://supersapir.binaprojects.com/Main.aspx", online=None, bina="supersapir"),
+    "shukhayir": dict(id=None, name="שוק העיר", home="https://shuk-hayir.binaprojects.com/Main.aspx", online=None, bina="shuk-hayir"),
+    "bareket": dict(id=None, name="ברקת (עוף והודו)", home="https://superbareket.binaprojects.com/Main.aspx", online=None, bina="superbareket"),
+    "citymarketkg": dict(id=None, name="סיטי מרקט קרית גת", home="https://citymarketkiryatgat.binaprojects.com/Main.aspx", online=None, bina="citymarketkiryatgat"),
+    "ktshivuk": dict(id=None, name="משנת יוסף (KT)", home="https://ktshivuk.binaprojects.com/Main.aspx", online=None, bina="ktshivuk"),
+    "shefa": dict(id=None, name="שפע ברכת השם", home="https://shefabirkathashem.binaprojects.com/Main.aspx", online=None, bina="shefabirkathashem"),
     "hazihinam": dict(id="7290700100008", name="חצי חינם", home="https://shop.hazi-hinam.co.il/Prices", online="https://shop.hazi-hinam.co.il/"),
 }
 
@@ -190,6 +204,58 @@ class PublishedPrices:
         raise RuntimeError("download failed " + name)
 
 
+def http_post(url, data, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                out = r.read()
+            time.sleep(PAUSE)
+            return out
+        except Exception as e:  # noqa
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError("POST failed %s: %s" % (url, last))
+
+
+def list_laib(chain_key):
+    def lister(store_ids, kinds=("PriceFull", "PromoFull")):
+        c = CHAINS[chain_key]
+        files = json.loads(http_get("https://laibcatalog.co.il/webapi/api/getfiles?edi=" + c["id"], binary=False))
+        out = []
+        for f in files:
+            info = parse_name(f["fileName"])
+            if not info or info["chain"] != c["id"]:
+                continue
+            if info["kind"].startswith("stores") or (info["kind"] in [k.lower() for k in kinds] and info["store"] in store_ids):
+                out.append(dict(name=f["fileName"], url="https://laibcatalog.co.il/webapi/%s/%s" % (c["id"], urllib.parse.quote(f["fileName"])), **info))
+        return out
+    return lister
+
+
+def list_bina(chain_key):
+    def lister(store_ids, kinds=("PriceFull", "PromoFull")):
+        c = CHAINS[chain_key]
+        base = "https://%s.binaprojects.com" % c["bina"]
+        want = {"PriceFull": 4, "PromoFull": 5}
+        out = []
+        for ftype in [1] + [want[k] for k in kinds if k in want]:
+            rows = json.loads(http_post(base + "/MainIO_Hok.aspx", {"WStore": 0, "WDate": "", "WFileType": ftype}).decode("utf-8", "replace"))
+            for r in rows:
+                info = parse_name(r["FileNm"])
+                if not info:
+                    continue
+                if not c["id"]:
+                    c["id"] = info["chain"]
+                if info["chain"] != c["id"]:
+                    continue
+                if info["kind"].startswith("stores") or info["store"] in store_ids:
+                    out.append(dict(name=r["FileNm"], url=base + "/Download/" + r["FileNm"], **info))
+        return out
+    return lister
+
+
 def list_pp(chain_key):
     def lister(store_ids, kinds=("PriceFull", "PromoFull")):
         pp = PublishedPrices(CHAINS[chain_key]["pp_user"])
@@ -209,7 +275,9 @@ def list_pp(chain_key):
     return lister
 
 
-LISTERS = {**{k: list_pp(k) for k in CHAINS if CHAINS[k].get("pp_user")}, "shufersal": list_shufersal, "carrefour": list_carrefour, "hazihinam": list_hazihinam}
+LISTERS = {**{k: list_pp(k) for k in CHAINS if CHAINS[k].get("pp_user")},
+           **{k: list_laib(k) for k in CHAINS if CHAINS[k].get("laib")},
+           **{k: list_bina(k) for k in CHAINS if CHAINS[k].get("bina")}, "shufersal": list_shufersal, "carrefour": list_carrefour, "hazihinam": list_hazihinam}
 
 # --------------------------------------------------------------------------
 # database
@@ -255,8 +323,11 @@ def to_epoch(s):
     s = s.strip().replace("T", " ")[:19]
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
         try:
-            return int(datetime.strptime(s, fmt).timestamp())
-        except ValueError:
+            d = datetime.strptime(s, fmt)
+            if d.year < 1975 or d.year > 2100:      # placeholders like 0001-01-01
+                return None
+            return int(d.timestamp())
+        except (ValueError, OverflowError, OSError):
             pass
     return None
 
@@ -490,10 +561,12 @@ def run_chain(db, chain_key, n_branches, localities, store_ids=None):
         raw = read_gz(newest["fetch"]() if newest.get("fetch") else http_get(newest["url"]))
         cache = ItemCache(db)
         ingest_file(db, cache, chain_key, stores_f[0], raw, localities)
-        cand = [r[0] for r in db.execute("SELECT store_id FROM branches WHERE chain_id=? AND store_type=1 ORDER BY store_id", (c["id"],))]
-        # spread picks across the list (different cities)
-        step = max(1, len(cand) // n_branches)
-        store_ids = cand[::step][:n_branches]
+        cand = [r[0] for r in db.execute("SELECT store_id FROM branches WHERE chain_id=? ORDER BY store_type!=1, store_id", (c["id"],))]
+        if n_branches >= len(cand):
+            store_ids = sorted(set(cand))
+        else:                                  # a sample: spread across the list (different cities)
+            step = max(1, len(cand) // n_branches)
+            store_ids = cand[::step][:n_branches]
     print("[%s] branches picked: %s" % (chain_key, store_ids))
     latest = {}
     for f in lister(store_ids):          # newest file per (kind, branch): the full file is the truth

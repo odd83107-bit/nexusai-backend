@@ -45,11 +45,39 @@ class BasketRequest(BaseModel):
     radius_km: Optional[float] = 10
 
 
+def _images(db, req):
+    """pictures for the barcodes in the answer: cached Open Food Facts links (images.db next to the database)."""
+    try:
+        from . import images as imgmod
+    except ImportError:
+        import images as imgmod  # type: ignore
+    p = os.path.join(os.path.dirname(os.path.abspath(db_path())), "images.db")
+    if not os.path.exists(p):
+        return None
+    return _LazyImages(imgmod, p)
+
+
+class _LazyImages:
+    """dict-like: looks barcodes up only when asked."""
+    def __init__(self, mod, path):
+        self.mod, self.path, self.cache = mod, path, {}
+
+    def get(self, barcode):
+        if not barcode:
+            return None
+        if barcode not in self.cache:
+            self.cache[barcode] = self.mod.lookup(self.path, [barcode]).get(barcode)
+        return self.cache[barcode]
+
+    def __bool__(self):
+        return True
+
+
 @router.post("/basket")
 def post_basket(req: BasketRequest):
     db, cat = get_db()
     try:
-        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60))
+        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60), geo=basket.load_geo(db_path()), images=_images(db, req))
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -83,3 +111,17 @@ def get_health():
     return dict(ok=True, branches=one("SELECT COUNT(*) FROM branches WHERE prices_at IS NOT NULL"), products=one("SELECT COUNT(*) FROM products"),
                 prices=one("SELECT COUNT(*) FROM prices"), newest=basket.fmt_time(newest),
                 stale=bool(newest and time.time() - newest > 36 * 3600), chains=chains)
+
+
+@router.get("/locate")
+def get_locate(q: str = Query(..., min_length=3, max_length=120)):
+    """address -> coordinates for the basket form.  Uses a permanent cache; a cache miss makes ONE rate-limited
+    OpenStreetMap request (free).  Kept out of /basket so that /basket itself never touches the network."""
+    try:
+        from . import geocode
+    except ImportError:
+        import geocode  # type: ignore
+    ll = geocode.locate(q, db_path())
+    if not ll:
+        raise HTTPException(404, "לא מצאנו את הכתובת. נסו רחוב ומספר ועיר.")
+    return dict(lat=ll[0], lon=ll[1])

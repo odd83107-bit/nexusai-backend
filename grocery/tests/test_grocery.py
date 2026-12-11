@@ -188,6 +188,23 @@ class TestRanking(unittest.TestCase):
         self.assertEqual([b for b in r["branches"] if b["chain"] == "רשת א"][0]["order_online"], "https://a.example/online")
 
 
+class TestImages(unittest.TestCase):
+    def test_cache_lookup_and_basket_attaches_credit(self):
+        import images, tempfile
+        p = os.path.join(tempfile.mkdtemp(), "images.db")
+        c = images.open_cache(p)
+        c.execute("INSERT INTO images VALUES('7290000000002','https://img/x.jpg','https://img/t.jpg',1)")
+        c.execute("INSERT INTO images VALUES('7290000000001',NULL,NULL,1)")      # asked, no picture
+        c.commit(); c.close()
+        got = images.lookup(p, ["7290000000002", "7290000000001", "123"])
+        self.assertEqual(list(got), ["7290000000002"])
+        self.assertIn("Open Food Facts", got["7290000000002"]["credit"])
+        db = fixture.build()
+        r = basket.compare(db, basket.Catalog(db), "חלב טרה 3%", "תל אביב - יפו", 5, now=fixture.NOW, geo=fixture.GEO, images=got)
+        it = r["branches"][0]["items"][0]
+        self.assertEqual(it["image"]["url"], "https://img/x.jpg")
+
+
 class TestApi(unittest.TestCase):
     def test_endpoints(self):
         try:
@@ -199,7 +216,7 @@ class TestApi(unittest.TestCase):
         p = os.path.join(tempfile.mkdtemp(), "g.db")
         fixture.build(p).close()
         os.environ["GROCERY_DB"] = p
-        basket.load_geo = lambda: fixture.GEO
+        basket.load_geo = lambda *a, **k: fixture.GEO
         app = FastAPI(); app.include_router(router.router)
         c = TestClient(app)
         self.assertTrue(c.get("/grocery/health").json()["ok"])
