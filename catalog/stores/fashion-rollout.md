@@ -93,7 +93,7 @@ zipnet
 | funkiershop | 1,657 |
 | trekmarket | 1,448 |
 | newstar | 1,403 |
-| purpleilat | 1,382 |
+| purpleilat | כובתה 11.12: חנות באילת, המחיר באתר שלה בלי מע"מ (24 אצלנו מול 14 בדף) |
 | biktataor | 1,070 |
 | uvsunway | 985 |
 | stor75 | 985 |
