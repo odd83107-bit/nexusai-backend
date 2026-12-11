@@ -1,0 +1,126 @@
+{
+ "version": "2026-12-11",
+ "rule": "מותג לבד: להציג את מוצרי המותג מקובצים לפי groups בסדר הנתון (2 עד 3 מוצרים מכל קבוצה במסך הראשון), אביזרים לסוף; groups נבדקו מול /qa/search.",
+ "brands": [
+  {
+   "brand": "נייקי",
+   "brand_en": "Nike",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי ריצה",
+     "query": "נעלי ריצה Nike",
+     "example": "נעלי ריצה נייקי Nike REACT ESCAPE RUN — ₪199",
+     "found": 4
+    },
+    {
+     "type": "סניקרס",
+     "query": "סניקרס Nike",
+     "example": "נעלי סניקרס נייקי Nike COURT VISION LOW — ₪239",
+     "found": 4
+    },
+    {
+     "type": "תיק",
+     "query": "תיק Nike",
+     "example": "תיק אימון נייק – Nike Training Bag Deep Blue — ₪249",
+     "found": 1
+    }
+   ],
+   "dropped": [
+    "נעליים",
+    "חולצה"
+   ]
+  },
+  {
+   "brand": "פומה",
+   "brand_en": "Puma",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "סניקרס",
+     "query": "סניקרס Puma",
+     "example": "פומה סניקרס לנשים PUMA Court Lally — ₪180",
+     "found": 10
+    },
+    {
+     "type": "נעל",
+     "query": "נעל Puma",
+     "example": "נעלי קט רגל פומה PUMA Vitoria II TT — ₪130",
+     "found": 9
+    }
+   ],
+   "dropped": [
+    "נעליים",
+    "חולצה"
+   ]
+  },
+  {
+   "brand": "ניו באלאנס",
+   "brand_en": "New Balance",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "סניקרס",
+     "query": "סניקרס New Balance",
+     "example": "סניקרס ניו באלאנס NEW BALANCE 327 WHITE BLACK — ₪299",
+     "found": 9
+    },
+    {
+     "type": "נעל",
+     "query": "נעל New Balance",
+     "example": "נעלי ניו באלאנס-New Balance 574 BLUE WHITE — ₪199",
+     "found": 9
+    }
+   ],
+   "dropped": [
+    "נעליים"
+   ]
+  },
+  {
+   "brand": "קרוקס",
+   "brand_en": "Crocs",
+   "vertical": "fashion",
+   "groups": [
+    {
+     "type": "כפכפי",
+     "query": "כפכפי Crocs",
+     "example": "Crocs Slide - כפכפי סלייד קרוקס בצבע שחור — ₪120",
+     "found": 10
+    },
+    {
+     "type": "סנדל",
+     "query": "סנדל Crocs",
+     "example": "סנדלי מיאמי שתי רצועות לנשים Miami Two Strap Sandal | קרוקס — ₪150",
+     "found": 10
+    },
+    {
+     "type": "Jibbitz",
+     "query": "Jibbitz Crocs",
+     "example": "Crocs Jibbitz Sandal C Charms Enamel Fruit - מארז 5 צ'ארמס ל — ₪75",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "רויאל קנין",
+   "brand_en": "Royal Canin",
+   "vertical": "pets",
+   "groups": [
+    {
+     "type": "מזון",
+     "query": "מזון Royal Canin",
+     "example": "רויאל קנין ניוטרד סטאייטי לחתול מזון רפואי 3.5 ק\"ג Royal Can — ₪189",
+     "found": 2
+    },
+    {
+     "type": "שימורים",
+     "query": "שימורים Royal Canin",
+     "example": "רויאל קנין שימורים חתול מוס גור ואם מניקה 195 גרם — ₪15",
+     "found": 4
+    }
+   ],
+   "dropped": []
+  }
+ ]
+}

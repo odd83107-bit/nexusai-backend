@@ -1,0 +1,1554 @@
+{
+ "version": "2026-12-11",
+ "rule": "מותג לבד: להציג את מוצרי המותג מקובצים לפי groups בסדר הנתון (2 עד 3 מוצרים מכל קבוצה במסך הראשון), אביזרים לסוף; groups נבדקו מול /qa/search.",
+ "brands": [
+  {
+   "brand": "סמסונג",
+   "brand_en": "Samsung",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלפון סלולרי",
+     "query": "טלפון סלולרי Samsung",
+     "example": "טלפון סלולרי Samsung Galaxy A04 SM-A045F/DS 64GB 4GB RAM — ₪349",
+     "found": 10
+    },
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה Samsung",
+     "example": "טלוויזיה חכמה Samsung 32 HD LED Smart TV H5000F – UE32H5000F — ₪781",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Samsung",
+     "example": "מקרר מקפיא עליון Samsung RT31K5014S9 327 ליטר סמסונג — ₪1744",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Samsung",
+     "example": "מכונת כביסה 7 ק\"ג Samsung WW7ST4542TE Add Wash סמסונג — ₪1295",
+     "found": 10
+    },
+    {
+     "type": "טאבלט",
+     "query": "טאבלט Samsung",
+     "example": "טאבלט Samsung Galaxy Tab A11 8.7\" (X135) 4GB/64GB LTE – אפור — ₪458",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אפל",
+   "brand_en": "Apple",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלפון סלולרי",
+     "query": "טלפון סלולרי Apple",
+     "example": "טלפון סלולרי Apple iPhone 7 128GB SimFree אפל — ₪794",
+     "found": 10
+    },
+    {
+     "type": "טאבלט",
+     "query": "טאבלט Apple",
+     "example": "טאבלט Apple iPad Mini 5 7.9 (2019) 64GB Wi-Fi אפל — ₪1389",
+     "found": 10
+    },
+    {
+     "type": "אוזניות",
+     "query": "אוזניות Apple",
+     "example": "אוזניות אלחוטיות Bluetooth דגם i11 מתממשק אפל ואנדרואיד TWS — ₪59",
+     "found": 10
+    },
+    {
+     "type": "שעון חכם",
+     "query": "שעון חכם Apple",
+     "example": "SMART WATCH 2016 שעון חכם ויוקרתי Apple/Android — ₪149",
+     "found": 10
+    },
+    {
+     "type": "מחשב נייד",
+     "query": "מחשב נייד Apple",
+     "example": "מחשב נייד Apple MacBook Pro 2019 16\" i7-9750H 32GB 500GB SSD — ₪2480",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "שיאומי",
+   "brand_en": "Xiaomi",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלפון סלולרי",
+     "query": "טלפון סלולרי Xiaomi",
+     "example": "טלפון סלולרי Xiaomi Poco C71 64GB 3GB RAM יבואן רשמי — ₪399",
+     "found": 10
+    },
+    {
+     "type": "שואב אבק רובוטי",
+     "query": "שואב אבק רובוטי Xiaomi",
+     "example": "שואב אבק רובוטי שוטף שיאומי Xiaomi Robot Vacuum S40C — ₪699",
+     "found": 10
+    },
+    {
+     "type": "שעון חכם",
+     "query": "שעון חכם Xiaomi",
+     "example": "שעון ספורט חכם Xiaomi Redmi Watch 5 Active שיאומי — ₪145",
+     "found": 10
+    },
+    {
+     "type": "אוזניות",
+     "query": "אוזניות Xiaomi",
+     "example": "אוזניות + דיבורית לדגם שיאומי מקשים חצי טאצ' F21 PRO — ₪35",
+     "found": 10
+    },
+    {
+     "type": "קורקינט חשמלי",
+     "query": "קורקינט חשמלי Xiaomi",
+     "example": "קורקינט חשמלי Navee V25i Pro — ₪1340",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "LG",
+   "brand_en": "LG",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה LG",
+     "example": "טלוויזיה \"32 LED Smart TV דגם LG 32LQ630B6LB — ₪999",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר LG",
+     "example": "מקרר מקפיא עליון דגם GE210LG גנרל GENERAL ירוק בהיר רטרו — ₪2059",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה LG",
+     "example": "מכונת כביסה LG F1608WD 8 ק\"ג — ₪1600",
+     "found": 10
+    },
+    {
+     "type": "מזגן",
+     "query": "מזגן LG",
+     "example": "מזגן LG DUAL INV 140 טכנולוגיית אינוורטר — ₪1390",
+     "found": 2
+    },
+    {
+     "type": "מסך מחשב",
+     "query": "מסך מחשב LG",
+     "example": "מסך למחשב נייד 14\" WUXGA 1920×1200 IPS 30PIN – דגם LG LP140W — ₪279",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "פיליפס",
+   "brand_en": "Philips",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מכונת גילוח",
+     "query": "מכונת גילוח Philips",
+     "example": "מכונת גילוח פיליפס Philips OneBlade QP1424/10 — ₪99",
+     "found": 10
+    },
+    {
+     "type": "סיר טיגון ללא שמן",
+     "query": "סיר טיגון ללא שמן Philips",
+     "example": "סיר טיגון ללא שמן PHILIPS פיליפס מדגם: HD-9252 — ₪790",
+     "found": 1
+    },
+    {
+     "type": "מגהץ",
+     "query": "מגהץ Philips",
+     "example": "מגהץ אדים פיליפס Philips GC1744/20 — ₪149",
+     "found": 10
+    },
+    {
+     "type": "מייבש שיער",
+     "query": "מייבש שיער Philips",
+     "example": "מייבש שיער מתקפל פיליפס Philips BHC010/10 — ₪119",
+     "found": 10
+    },
+    {
+     "type": "מברשת שיניים חשמלית",
+     "query": "מברשת שיניים חשמלית Philips",
+     "example": "מברשת שיניים חשמלית נטענת פיליפס Philips Sonicare Serie 3100 — ₪199",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "דייסון",
+   "brand_en": "Dyson",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "שואב אבק",
+     "query": "שואב אבק Dyson",
+     "example": "שואב אבק אלחוטי Dyson V8-Cyclone — ₪999",
+     "found": 10
+    },
+    {
+     "type": "מעצב שיער",
+     "query": "מעצב שיער Dyson",
+     "example": "מעצב שיער Dyson Airwrap i.d HS08 Straight+Wavy — ₪1429",
+     "found": 10
+    },
+    {
+     "type": "מייבש שיער",
+     "query": "מייבש שיער Dyson",
+     "example": "מייבש שיער מקצועי דגם Supersonic Nural HD16 מבית Dyson בצבע  — ₪1099",
+     "found": 10
+    },
+    {
+     "type": "מטהר אוויר",
+     "query": "מטהר אוויר Dyson",
+     "example": "מטהר אוויר ומאוורר Dyson TP10 Purifier Cool Gen1 לבן — ₪1850",
+     "found": 8
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "בוש",
+   "brand_en": "Bosch",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Bosch",
+     "example": "מכונת כביסה Bosch WAN2405MPL 8 ק”ג בוש — ₪1650",
+     "found": 10
+    },
+    {
+     "type": "מדיח כלים",
+     "query": "מדיח כלים Bosch",
+     "example": "מדיח כלים רחב Bosch SMV2ITX16E בוש — ₪1422",
+     "found": 10
+    },
+    {
+     "type": "תנור",
+     "query": "תנור Bosch",
+     "example": "תנור בנוי Bosch דגם HBF113BR0Y — ₪1399",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Bosch",
+     "example": "מקרר מקפיא עליון Bosch KDN75VW3PL לבן 550 ליטר בוש — ₪3640",
+     "found": 10
+    },
+    {
+     "type": "שואב אבק",
+     "query": "שואב אבק Bosch",
+     "example": "שואב אבק נגרר BOSCH Serie 2 BGC05AAA2 — ₪424",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "סימנס",
+   "brand_en": "Siemens",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "תנור",
+     "query": "תנור Siemens",
+     "example": "תנור בנוי סימנס Siemens HB513ABR1 — ₪1990",
+     "found": 10
+    },
+    {
+     "type": "מדיח כלים",
+     "query": "מדיח כלים Siemens",
+     "example": "מדיח כלים אינטגרלי מלא SIEMENS סימנס SN61HX01TE — ₪1999",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Siemens",
+     "example": "מכונת כביסה 7kg מבית Siemens דגם WM12K265IL — ₪1590",
+     "found": 10
+    },
+    {
+     "type": "כיריים",
+     "query": "כיריים Siemens",
+     "example": "כיריים קרמיות 4 להבות דגם SIEMENS ET601FNP1E סימנס — ₪1186",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "טפאל",
+   "brand_en": "Tefal",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מגהץ",
+     "query": "מגהץ Tefal",
+     "example": "מגהץ אדים TEFAL FV1941 — ₪99",
+     "found": 10
+    },
+    {
+     "type": "סיר טיגון ללא שמן",
+     "query": "סיר טיגון ללא שמן Tefal",
+     "example": "סיר טיגון ללא שמן טפאל Tefal EY401815 — ₪689",
+     "found": 1
+    },
+    {
+     "type": "מחבת",
+     "query": "מחבת Tefal",
+     "example": "מחבת Tefal מדגם קוטר 20 — ₪139",
+     "found": 2
+    },
+    {
+     "type": "טוסטר",
+     "query": "טוסטר Tefal",
+     "example": "טוסטר לחיצה טפאל Tefal GC241D28 — ₪314",
+     "found": 7
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "בראון",
+   "brand_en": "Braun",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מכונת גילוח",
+     "query": "מכונת גילוח Braun",
+     "example": "מכונת גילוח בראון Braun 310s — ₪238",
+     "found": 10
+    },
+    {
+     "type": "מסיר שיער",
+     "query": "מסיר שיער Braun",
+     "example": "מסיר שיער פנים קומפקטי Braun face mini FS1000 — ₪119",
+     "found": 10
+    },
+    {
+     "type": "מעצב זקן",
+     "query": "מעצב זקן Braun",
+     "example": "מעצב זקן ושיער Beard Trimmer Series 9 BT9520 BRAUN — ₪499",
+     "found": 1
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "סוני",
+   "brand_en": "Sony",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "אוזניות",
+     "query": "אוזניות Sony",
+     "example": "אוזניות חוטיות Sony MDREX15LP שחור — ₪49",
+     "found": 10
+    },
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה Sony",
+     "example": "טלוויזיה חכמה Sony BRAVIA KD-32W830K 32 אינץ' LED HD Ready G — ₪1199",
+     "found": 10
+    },
+    {
+     "type": "PlayStation",
+     "query": "PlayStation Sony",
+     "example": "קונוסלת משחקים סוני פלייסטיישן SonyPlaystation 4 Slim 500GB  — ₪1949",
+     "found": 10
+    },
+    {
+     "type": "מצלמה",
+     "query": "מצלמה Sony",
+     "example": "מצלמה ל- PS5 — ₪217",
+     "found": 8
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "JBL",
+   "brand_en": "JBL",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "רמקול",
+     "query": "רמקול JBL",
+     "example": "רמקול JBL נייד בלוטוס Go Essential 2 שחור — ₪110",
+     "found": 10
+    },
+    {
+     "type": "אוזניות",
+     "query": "אוזניות JBL",
+     "example": "אוזניות JBL Tune 110 — ₪35",
+     "found": 10
+    },
+    {
+     "type": "מקרן קול",
+     "query": "מקרן קול JBL",
+     "example": "מקרן קול JBL SB120 — ₪369",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "בוז",
+   "brand_en": "Bose",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "אוזניות",
+     "query": "אוזניות Bose",
+     "example": "אוזניות אלחוטיות Noise TWS Master Buds by BOSE – יבואן רשמי — ₪355",
+     "found": 10
+    },
+    {
+     "type": "רמקול",
+     "query": "רמקול Bose",
+     "example": "רמקול Bluetooth נייד עמיד למים ואבק בצבע שחור עם סאונד עוצמת — ₪397",
+     "found": 10
+    },
+    {
+     "type": "מקרן קול",
+     "query": "מקרן קול Bose",
+     "example": "מקרן קול חכם Bose Smart Ultra Soundbar – שחור עם Dolby Atmos — ₪2688",
+     "found": 7
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "לנובו",
+   "brand_en": "Lenovo",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מחשב נייד",
+     "query": "מחשב נייד Lenovo",
+     "example": "מחשב נייד Lenovo IdeaPad Slim 3 15IAN8 – Intel N200 (N-serie — ₪1299",
+     "found": 10
+    },
+    {
+     "type": "טאבלט",
+     "query": "טאבלט Lenovo",
+     "example": "טאבלט Lenovo Tab E7 16GB 3G LTE — ₪400",
+     "found": 10
+    },
+    {
+     "type": "מסך מחשב",
+     "query": "מסך מחשב Lenovo",
+     "example": "מסך למחשב נייד 14\" FHD 1920×1080 IPS 30PIN – דגם AUO B140HAN — ₪249",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "HP",
+   "brand_en": "HP",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מחשב נייד",
+     "query": "מחשב נייד HP",
+     "example": "מחשב נייד HP 250R 15.6 FHD i3-1315U 8GB 512GB SSD Dark Silve — ₪1499",
+     "found": 10
+    },
+    {
+     "type": "מדפסת",
+     "query": "מדפסת HP",
+     "example": "מדפסת הזרקת דיו משולבת HP DeskJet 2910 All in One A24J4B — ₪188",
+     "found": 10
+    },
+    {
+     "type": "דיו",
+     "query": "דיו HP",
+     "example": "בקבוק דיו מקורי HP GT52 ציאן (M0H54AE) למדפסת Smart Tank 515 — ₪38",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "דל",
+   "brand_en": "Dell",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מחשב נייד",
+     "query": "מחשב נייד Dell",
+     "example": "מחשב נייד Dell Latitude 3190 2-IN-1 | Pentium Silver N5030 | — ₪1599",
+     "found": 10
+    },
+    {
+     "type": "מסך מחשב",
+     "query": "מסך מחשב Dell",
+     "example": "מסך למחשב נייד 14\" FHD 1920×1080 IPS 30PIN – דגם BOE NV140FH — ₪249",
+     "found": 10
+    },
+    {
+     "type": "מקלדת",
+     "query": "מקלדת Dell",
+     "example": "מקלדת Dell Multimedia KB216 חוטית – עברית (QWERTY) – שחור — ₪59",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אסוס",
+   "brand_en": "ASUS",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מחשב נייד",
+     "query": "מחשב נייד ASUS",
+     "example": "מחשב נייד \"14 Asus i3-10110U 8GB 256GB — ₪1540",
+     "found": 10
+    },
+    {
+     "type": "נתב",
+     "query": "נתב ASUS",
+     "example": "נתב ASUS RT-AX52 WiFi 6 AX1800 Dual Band — ₪220",
+     "found": 5
+    },
+    {
+     "type": "מסך מחשב",
+     "query": "מסך מחשב ASUS",
+     "example": "מסך למחשב נייד 13.3\" FHD 1920×1080 IPS 30PIN – דגם AUO B133H — ₪249",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "קנון",
+   "brand_en": "Canon",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מצלמה",
+     "query": "מצלמה Canon",
+     "example": "מצלמה קומפקטית Canon IXY 650 כסופה — ₪1097",
+     "found": 10
+    },
+    {
+     "type": "מדפסת",
+     "query": "מדפסת Canon",
+     "example": "מדפסת הזרקת דיו משולבת Canon PIXMA MG2551S — ₪144",
+     "found": 10
+    },
+    {
+     "type": "עדשה",
+     "query": "עדשה Canon",
+     "example": "עדשה קנון Canon lens EF 50mm f/1.8 STM Lens — ₪449",
+     "found": 8
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "ניקון",
+   "brand_en": "Nikon",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מצלמה",
+     "query": "מצלמה Nikon",
+     "example": "Coolpix P950 מצלמה קומפקטית ניקון - יבואן רשמי — ₪3199",
+     "found": 8
+    },
+    {
+     "type": "עדשה",
+     "query": "עדשה Nikon",
+     "example": "Nikon Lens 50mm f/1.8 D AF עדשה ניקון - יבואן רשמי — ₪545",
+     "found": 10
+    },
+    {
+     "type": "משקפת",
+     "query": "משקפת Nikon",
+     "example": "משקפת ניקון Nikon Aculon A30 10x25 - יבואן רשמי — ₪375",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אפסון",
+   "brand_en": "Epson",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מדפסת",
+     "query": "מדפסת Epson",
+     "example": "מדפסת משולבת צבעונית Epson EcoTank L3350 Wi-Fi בצבע שחור — ₪729",
+     "found": 10
+    },
+    {
+     "type": "מקרן",
+     "query": "מקרן Epson",
+     "example": "מקרן Epson EB-W9 — ₪1200",
+     "found": 10
+    },
+    {
+     "type": "דיו",
+     "query": "דיו Epson",
+     "example": "דיו בקבוקים לאפסון צבע כחול דגם 101 — ₪68",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "לוגיטק",
+   "brand_en": "Logitech",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "עכבר",
+     "query": "עכבר Logitech",
+     "example": "עכבר חוטי LOGITECH B100 שחור — ₪21",
+     "found": 10
+    },
+    {
+     "type": "מקלדת",
+     "query": "מקלדת Logitech",
+     "example": "מקלדת חוטית Logitech K120 — ₪45",
+     "found": 10
+    },
+    {
+     "type": "מצלמת רשת",
+     "query": "מצלמת רשת Logitech",
+     "example": "מצלמת רשת Logitech C270 HD — שחורה, 720p — ₪78",
+     "found": 10
+    },
+    {
+     "type": "אוזניות",
+     "query": "אוזניות Logitech",
+     "example": "אוזניות חוטיות עם מיקרופון Logitech H110 — ₪45",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "נינג'ה",
+   "brand_en": "Ninja",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "סיר טיגון ללא שמן",
+     "query": "סיר טיגון ללא שמן Ninja",
+     "example": "סיר טיגון ללא שמן נינג'ה Ninja AF100 — ₪357",
+     "found": 10
+    },
+    {
+     "type": "בלנדר",
+     "query": "בלנדר Ninja",
+     "example": "בלנדר נטען Blast BC151 כחול NINJA — ₪167",
+     "found": 10
+    },
+    {
+     "type": "מכונת גלידה",
+     "query": "מכונת גלידה Ninja",
+     "example": "מכונת גלידה CREAMI דגם NC303 — ₪699",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "נספרסו",
+   "brand_en": "Nespresso",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מכונת קפה",
+     "query": "מכונת קפה Nespresso",
+     "example": "מכונת קפה Nespresso Essenza Mini EN85 אדומה — ₪302",
+     "found": 10
+    },
+    {
+     "type": "מקציף חלב",
+     "query": "מקציף חלב Nespresso",
+     "example": "מקציף חלב Aeroccino 3 - אדום Nespresso — ₪343",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "דלונגי",
+   "brand_en": "DeLonghi",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מכונת קפה",
+     "query": "מכונת קפה DeLonghi",
+     "example": "מכונת קפה ידנית DeLonghi Stilosa EC260.BK שחורה 15 בר — ₪499",
+     "found": 10
+    },
+    {
+     "type": "מכונת אספרסו",
+     "query": "מכונת אספרסו DeLonghi",
+     "example": "מכונת קפה דלונגי סטילוסה אספרסו ידנית Delonghi Stilosa EC260 — ₪545",
+     "found": 10
+    },
+    {
+     "type": "קומקום",
+     "query": "קומקום DeLonghi",
+     "example": "קומקום חשמלי Delonghi דה לונגי Icona Capitals KBOC2001.W | 1 — ₪329",
+     "found": 6
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אלקטרה",
+   "brand_en": "Electra",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מזגן",
+     "query": "מזגן Electra",
+     "example": "מזגן עילי אינוורטר RELAX INV 140 אלקטרה — ₪924",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Electra",
+     "example": "מכונת כביסה פתח חזית 7 ק”ג Electra EL70 במהירות 1200 סל”ד –  — ₪890",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Electra",
+     "example": "מקרר Electra EL217N 206 ליטר נטו – כסוף — ₪799",
+     "found": 10
+    }
+   ],
+   "dropped": [
+    "תנור חימום"
+   ]
+  },
+  {
+   "brand": "תדיראן",
+   "brand_en": "Tadiran",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מזגן",
+     "query": "מזגן Tadiran",
+     "example": "מזגן עילי Tadiran Sfera Inverter 10 NG 1.0 כ”ס תדיראן — ₪949",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Tadiran",
+     "example": "מקרר מקפיא עליון TADIRAN תדיראן TADR334SS — ₪1798",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "טורנדו",
+   "brand_en": "Tornado",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מזגן",
+     "query": "מזגן Tornado",
+     "example": "מזגן אינוורטר אוקס AUX INV 12X EU 9,550BTU מבית טורנדו — ₪899",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "האייר",
+   "brand_en": "Haier",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מזגן",
+     "query": "מזגן Haier",
+     "example": "מזגן עילי Haier Ozz Inv WiFi 11 1.0 כ\"ס האייר — ₪854",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Haier",
+     "example": "מקרר מקפיא עליון Haier HRF220 203 ליטר — ₪1020",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Haier",
+     "example": "מכונת כביסה Haier HW70-B12636N 7 ק”ג האייר — ₪1270",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "מידאה",
+   "brand_en": "Midea",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מקרר",
+     "query": "מקרר Midea",
+     "example": "מקרר מקפיא עליון MIDEA מידאה HD273FN 6339 — ₪898",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Midea",
+     "example": "מכונת כביסה 6 ק\"ג פתח קדמי דגם MIDEA MF100W60/W-IL — ₪872",
+     "found": 10
+    },
+    {
+     "type": "מדיח כלים",
+     "query": "מדיח כלים Midea",
+     "example": "מדיח כלים קטן MIDEA WQP63602F 5455 — ₪1050",
+     "found": 10
+    }
+   ],
+   "dropped": [
+    "מזגן"
+   ]
+  },
+  {
+   "brand": "בקו",
+   "brand_en": "Beko",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מקרר",
+     "query": "מקרר Beko",
+     "example": "מקרר בקו 409 ליטר דגם RDNE455K01XB — ₪2200",
+     "found": 10
+    },
+    {
+     "type": "מכונת כביסה",
+     "query": "מכונת כביסה Beko",
+     "example": "מכונת כביסה Beko WTV7313 7 ק”ג בקו — ₪1200",
+     "found": 10
+    },
+    {
+     "type": "מייבש כביסה",
+     "query": "מייבש כביסה Beko",
+     "example": "מייבש כביסה Beko DC7110 7 ק”ג בקו — ₪1301",
+     "found": 10
+    },
+    {
+     "type": "מדיח כלים",
+     "query": "מדיח כלים Beko",
+     "example": "מדיח כלים רחב Beko DFN05313X בקו — ₪1233",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "שארפ",
+   "brand_en": "Sharp",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מקרר",
+     "query": "מקרר Sharp",
+     "example": "מקרר שארפ Sharp SJ-S430-SS5 מקפיא עליון 315 ליטר נטו נירוסטה — ₪1895",
+     "found": 10
+    },
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה Sharp",
+     "example": "טלוויזיה חכמה SHARP AQUOS 65 אינץ' LED 4K UHD Android TV – 4 — ₪2990",
+     "found": 1
+    },
+    {
+     "type": "מיקרוגל",
+     "query": "מיקרוגל Sharp",
+     "example": "מיקרוגל דיגיטלי לבן דלת שחורה שארפ דגם SHARP R209Z — ₪322",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "TCL",
+   "brand_en": "TCL",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה TCL",
+     "example": "טלוויזיה חכמה TCL 32\" HD 32S4500 — ₪589",
+     "found": 9
+    },
+    {
+     "type": "מזגן",
+     "query": "מזגן TCL",
+     "example": "מזגן עילי אינוורטר TCL טי.סי.אלMarvel Inverter 180 — ₪1493",
+     "found": 5
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "הייסנס",
+   "brand_en": "Hisense",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "טלוויזיה",
+     "query": "טלוויזיה Hisense",
+     "example": "טלוויזיה Hisense 32A4K — ₪550",
+     "found": 10
+    },
+    {
+     "type": "מקרר",
+     "query": "מקרר Hisense",
+     "example": "מקרר מקפיא עליון Hisense RD45S 325 ליטר ברוחב 59.5 ס״מ — ניר — ₪1215",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אנקר",
+   "brand_en": "Anker",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "סוללת גיבוי",
+     "query": "סוללת גיבוי Anker",
+     "example": "סוללת גיבוי Anker 323 Power Bank 10000mA בצבע שחור — ₪69",
+     "found": 10
+    },
+    {
+     "type": "מטען",
+     "query": "מטען Anker",
+     "example": "מטען קיר 20W עם כבל Anker Charger 20W USB-C — ₪34",
+     "found": 10
+    },
+    {
+     "type": "כבל",
+     "query": "כבל Anker",
+     "example": "כבל 0.9 מטר Anker 322 USB-A to USB-C בצבע שחור — ₪16",
+     "found": 10
+    },
+    {
+     "type": "רמקול",
+     "query": "רמקול Anker",
+     "example": "רמקול קומפקטי ANKER soundcore Select 4 GO TWS צבע שחור — ₪109",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "גרמין",
+   "brand_en": "Garmin",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "שעון ספורט",
+     "query": "שעון ספורט Garmin",
+     "example": "שעון ספורט Garmin Forerunner 55 010-02562-11 גרמין לבן — ₪595",
+     "found": 10
+    },
+    {
+     "type": "שעון חכם",
+     "query": "שעון חכם Garmin",
+     "example": "שעון ספורט חכם גרמין Garmin Forerunner 55 בצבע שחור — ₪615",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "DJI",
+   "brand_en": "DJI",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "רחפן",
+     "query": "רחפן DJI",
+     "example": "רחפן DJI Neo ללא שלט — ₪899",
+     "found": 10
+    },
+    {
+     "type": "מצלמת אקסטרים",
+     "query": "מצלמת אקסטרים DJI",
+     "example": "מצלמת אקסטרים DJI DJI Osmo Action 5 Pro Standard Combo — ₪1299",
+     "found": 10
+    },
+    {
+     "type": "גימבל",
+     "query": "גימבל DJI",
+     "example": "גימבל לטלפון Dji Osmo Mobile 7 — ₪490",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "גופרו",
+   "brand_en": "GoPro",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "מצלמת אקסטרים",
+     "query": "מצלמת אקסטרים GoPro",
+     "example": "מצלמת אקסטרים GoPro HERO 4K — ₪824",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "רובורוק",
+   "brand_en": "Roborock",
+   "vertical": "electronics",
+   "groups": [
+    {
+     "type": "שואב אבק רובוטי",
+     "query": "שואב אבק רובוטי Roborock",
+     "example": "שואב אבק רובוטי ROBOROCK S8 — ₪1399",
+     "found": 10
+    },
+    {
+     "type": "שואב אבק",
+     "query": "שואב אבק Roborock",
+     "example": "שואב אבק אלחוטי ROBOROCK רובורוק H60 PRO — ₪937",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "נייקי",
+   "brand_en": "Nike",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי ריצה",
+     "query": "נעלי ריצה Nike",
+     "example": "נעלי ריצה נייקי Nike REACT ESCAPE RUN — ₪199",
+     "found": 4
+    },
+    {
+     "type": "תיק",
+     "query": "תיק Nike",
+     "example": "תיק אימון נייק – Nike Training Bag Deep Blue — ₪249",
+     "found": 1
+    }
+   ],
+   "dropped": [
+    "נעלי ספורט",
+    "חולצה",
+    "מכנסיים"
+   ]
+  },
+  {
+   "brand": "אדידס",
+   "brand_en": "Adidas",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי ספורט",
+     "query": "נעלי ספורט Adidas",
+     "example": "אדידס נעלי ספורט adidas Marvel Spider-Man — ₪100",
+     "found": 3
+    },
+    {
+     "type": "נעלי כדורגל",
+     "query": "נעלי כדורגל Adidas",
+     "example": "נעלי כדורגל אדידס לגברים ADIDAS COPA 19.3 — ₪100",
+     "found": 2
+    },
+    {
+     "type": "טרנינג",
+     "query": "טרנינג Adidas",
+     "example": "אדידס מכנסי טרנינג | adidas ALL SZN Fleece Graphic Pants — ₪150",
+     "found": 2
+    }
+   ],
+   "dropped": [
+    "חולצה"
+   ]
+  },
+  {
+   "brand": "פומה",
+   "brand_en": "Puma",
+   "vertical": "sports",
+   "groups": [],
+   "dropped": [
+    "נעלי ספורט",
+    "חולצה",
+    "מכנסיים"
+   ]
+  },
+  {
+   "brand": "סקצ'רס",
+   "brand_en": "Skechers",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי הליכה",
+     "query": "נעלי הליכה Skechers",
+     "example": "סקצ'רס נעלי הליכה ללא קשירה | Skechers Slip-ins — ₪200",
+     "found": 2
+    },
+    {
+     "type": "נעלי ריצה",
+     "query": "נעלי ריצה Skechers",
+     "example": "סקצ'רס נעלי ריצה Skechers Max Cushioning Premier 2.0 — ₪180",
+     "found": 1
+    }
+   ],
+   "dropped": [
+    "כפכפים"
+   ]
+  },
+  {
+   "brand": "הוקה",
+   "brand_en": "Hoka",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי ריצה",
+     "query": "נעלי ריצה Hoka",
+     "example": "נעלי ריצה הוקה לנשים HOKA MACH 6 WIDE — ₪400",
+     "found": 10
+    },
+    {
+     "type": "נעלי שטח",
+     "query": "נעלי שטח Hoka",
+     "example": "נעלי ריצת שטח הוקה לגברים Hoka Tecton X2 — ₪495",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אסיקס",
+   "brand_en": "Asics",
+   "vertical": "sports",
+   "groups": [
+    {
+     "type": "נעלי ריצה",
+     "query": "נעלי ריצה Asics",
+     "example": "נעלי ריצה אסיקס לנשים ASICS PATRIOT 13 — ₪230",
+     "found": 7
+    },
+    {
+     "type": "נעלי טניס",
+     "query": "נעלי טניס Asics",
+     "example": "נעלי טניס אסיקס לגברים ASICS COURT SLIDE 4 — ₪330",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "ניו באלאנס",
+   "brand_en": "New Balance",
+   "vertical": "sports",
+   "groups": [],
+   "dropped": [
+    "נעלי ספורט",
+    "נעלי ריצה"
+   ]
+  },
+  {
+   "brand": "קרוקס",
+   "brand_en": "Crocs",
+   "vertical": "fashion",
+   "groups": [
+    {
+     "type": "Jibbitz",
+     "query": "Jibbitz Crocs",
+     "example": "Crocs Jibbitz Sandal C Charms Enamel Fruit - מארז 5 צ'ארמס ל — ₪75",
+     "found": 10
+    }
+   ],
+   "dropped": [
+    "כפכפים",
+    "סנדלים"
+   ]
+  },
+  {
+   "brand": "ליוויס",
+   "brand_en": "Levi's",
+   "vertical": "fashion",
+   "groups": [
+    {
+     "type": "ג'ינס",
+     "query": "ג'ינס Levi's",
+     "example": "ג׳ינס ג'ינס לוס טייפר ליוויס — ₪447",
+     "found": 2
+    },
+    {
+     "type": "חולצה",
+     "query": "חולצה Levi's",
+     "example": "חולצה מכופתרת LEVI’S — ₪108",
+     "found": 1
+    },
+    {
+     "type": "ג'קט",
+     "query": "ג'קט Levi's",
+     "example": "ליוויס ג'קט Chore ירוק לנשים בגזרה קצרה — ₪399",
+     "found": 1
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "קסטרו",
+   "brand_en": "Castro",
+   "vertical": "fashion",
+   "groups": [
+    {
+     "type": "חולצה",
+     "query": "חולצה Castro",
+     "example": "חולצה מכופתרת ארוכה REGULAR — ₪200",
+     "found": 1
+    },
+    {
+     "type": "מכנסיים",
+     "query": "מכנסיים Castro",
+     "example": "מכנסיים ארוכים מבד מקומט — ₪56",
+     "found": 2
+    },
+    {
+     "type": "שמלה",
+     "query": "שמלה Castro",
+     "example": "שמלה מיני רבידה — ₪72",
+     "found": 1
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "לגו",
+   "brand_en": "LEGO",
+   "vertical": "games",
+   "groups": [
+    {
+     "type": "לגו סיטי",
+     "query": "לגו סיטי LEGO",
+     "example": "לגו סיטי רכב משטרתי להובלת אסירים 60479 | Lego — ₪80",
+     "found": 7
+    },
+    {
+     "type": "לגו טכניק",
+     "query": "לגו טכניק LEGO",
+     "example": "לגו טכניק מטוס בוש 42198 | Lego — ₪120",
+     "found": 9
+    },
+    {
+     "type": "לגו חברות",
+     "query": "לגו חברות LEGO",
+     "example": "לגו חברות – מסיבת תה ביער 42690 — ₪39",
+     "found": 9
+    },
+    {
+     "type": "לגו דופלו",
+     "query": "לגו דופלו LEGO",
+     "example": "לגו דופלו הרגלים יומיים זמן אמבטיה 10413 | Lego — ₪43",
+     "found": 10
+    },
+    {
+     "type": "לגו הארי פוטר",
+     "query": "לגו הארי פוטר LEGO",
+     "example": "לגו הארי פוטר פורד אנגליה מעופפת 76424- Lego — ₪75",
+     "found": 9
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "פליימוביל",
+   "brand_en": "Playmobil",
+   "vertical": "games",
+   "groups": [
+    {
+     "type": "פליימוביל",
+     "query": "פליימוביל Playmobil",
+     "example": "פליימוביל – מזוודת מולטי ספורט 4 ב – 1 – 70313 — ₪65",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "ברבי",
+   "brand_en": "Barbie",
+   "vertical": "games",
+   "groups": [
+    {
+     "type": "בובת ברבי",
+     "query": "בובת ברבי Barbie",
+     "example": "בובת ברבי פאשניסטה 155 – רוקיסטית בלונדינית | Barbie מקורית — ₪69",
+     "found": 10
+    },
+    {
+     "type": "בית בובות",
+     "query": "בית בובות Barbie",
+     "example": "Barbie- בית בובות מאליבו — ₪600",
+     "found": 1
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "הוט ווילס",
+   "brand_en": "Hot Wheels",
+   "vertical": "games",
+   "groups": [
+    {
+     "type": "מכונית",
+     "query": "מכונית Hot Wheels",
+     "example": "מכונית פרימיום 80 שנה למאטל – HOT WHEELS — ₪65",
+     "found": 10
+    },
+    {
+     "type": "מסלול",
+     "query": "מסלול Hot Wheels",
+     "example": "הוט ווילס – מארז פעלולים: סט מסלול פעלולים וסיבובים — ₪39",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "לוריאל",
+   "brand_en": "L'Oreal",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "שמפו",
+     "query": "שמפו L'Oreal",
+     "example": "שמפו מטאל דיטוקס METAL DETOX לנטרול מתכות לשיער שעבר צביעה ב — ₪45",
+     "found": 10
+    },
+    {
+     "type": "צבע לשיער",
+     "query": "צבע לשיער L'Oreal",
+     "example": "צבע לשיער מספר 7 – מג’ירל MAJIREL — ₪39",
+     "found": 5
+    },
+    {
+     "type": "קרם פנים",
+     "query": "קרם פנים L'Oreal",
+     "example": "קרם יום אנטי אייג'ינג להשבת הנפח בפנים מסדרת 'רויטליפט פילר' — ₪94",
+     "found": 3
+    },
+    {
+     "type": "מסקרה",
+     "query": "מסקרה L'Oreal",
+     "example": "לוריאל פריז מסקרה שקופה לגבות – L'Oréal Paris Clear Brow Mas — ₪40",
+     "found": 10
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "ניוואה",
+   "brand_en": "Nivea",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "קרם גוף",
+     "query": "קרם גוף Nivea",
+     "example": "NIVEA קרם גוף עשיר לעור יבש עד יבש מאוד מעניק לחות מזינה עד  — ₪11",
+     "found": 7
+    },
+    {
+     "type": "דאודורנט",
+     "query": "דאודורנט Nivea",
+     "example": "דאודורנט ספריי NIVEA Black & White שקוף – עד 48 שעות – 150 מ — ₪25",
+     "found": 10
+    },
+    {
+     "type": "קרם הגנה",
+     "query": "קרם הגנה Nivea",
+     "example": "NIVEA SUN קרם הגנה לפנים אנטי אייג'ינג SPF50 — ₪50",
+     "found": 3
+    },
+    {
+     "type": "קרם פנים",
+     "query": "קרם פנים Nivea",
+     "example": "NIVEA CARE קרם אינטנסיבי לפנים ולגוף — ₪37",
+     "found": 4
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "דאב",
+   "brand_en": "Dove",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "דאודורנט",
+     "query": "דאודורנט Dove",
+     "example": "דאודורנט | רול און | אורגינל | 50 מ\"ל | DOVE | דאב | מעניק ה — ₪24",
+     "found": 8
+    },
+    {
+     "type": "סבון",
+     "query": "סבון Dove",
+     "example": "סבון ידיים מוצק | מכיל 90 גרם | דאב - DOVE — ₪8",
+     "found": 4
+    }
+   ],
+   "dropped": [
+    "שמפו"
+   ]
+  },
+  {
+   "brand": "לה רוש פוזה",
+   "brand_en": "La Roche-Posay",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "קרם פנים",
+     "query": "קרם פנים La Roche-Posay",
+     "example": "קרם פנים מרוכז קריום DS | לה רוש פוזה טולריאן Tolerian, 40 מ — ₪88",
+     "found": 3
+    },
+    {
+     "type": "סרום",
+     "query": "סרום La Roche-Posay",
+     "example": "סרום להגנה מהשמש SPF50+ UVAIR | לה רוש פוזה — ₪91",
+     "found": 7
+    }
+   ],
+   "dropped": [
+    "קרם הגנה"
+   ]
+  },
+  {
+   "brand": "וישי",
+   "brand_en": "Vichy",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "סרום",
+     "query": "סרום Vichy",
+     "example": "ליפטאקטיב סרום חומצה היאלורונית אפידרמיק פילר 30 מ\"ל - וישי — ₪184",
+     "found": 7
+    },
+    {
+     "type": "קרם פנים",
+     "query": "קרם פנים Vichy",
+     "example": "קרם הגנה לפנים SPF50+ דריי טאץ’ לעור מעורב עד שמן – וישי Vic — ₪129",
+     "found": 1
+    },
+    {
+     "type": "שמפו",
+     "query": "שמפו Vichy",
+     "example": "דרקוס שמפו מרכך 2 ב-1 נגד קשקשים 200 מ\"ל - וישי — ₪56",
+     "found": 6
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "סרווה",
+   "brand_en": "CeraVe",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "קרם לחות",
+     "query": "קרם לחות CeraVe",
+     "example": "קרם לחות לעור יבש עד יבש מאוד לטיפוח עור הפנים והגוף 177 מ\"ל — ₪53",
+     "found": 6
+    },
+    {
+     "type": "תחליב ניקוי",
+     "query": "תחליב ניקוי CeraVe",
+     "example": "תחליב ניקוי מזין בלחות לעור רגיל עד יבש | מכיל 236 מ\"ל | סרו — ₪43",
+     "found": 6
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "אלטמן",
+   "brand_en": "Altman",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "ויטמין",
+     "query": "ויטמין Altman",
+     "example": "ויטמין D-400 טיפות 15 מ\"ל אלטמן — ₪14",
+     "found": 10
+    },
+    {
+     "type": "תוסף תזונה",
+     "query": "תוסף תזונה Altman",
+     "example": "ביוטין 1000 מק\"ג – תוסף תזונה לשיער, עור וציפורניים (50 טבלי — ₪278",
+     "found": 2
+    },
+    {
+     "type": "אומגה 3",
+     "query": "אומגה 3 Altman",
+     "example": "אומגה 3 9 חודשים 60 כמוסות אלטמן — ₪90",
+     "found": 9
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "brand": "סופהרב",
+   "brand_en": "Supherb",
+   "vertical": "pharma",
+   "groups": [
+    {
+     "type": "ויטמין",
+     "query": "ויטמין Supherb",
+     "example": "טיפות ויטמין D3 400 יחב”ל – מכיל 20 מ”ל – סופהרב — ₪18",
+     "found": 10
+    }
+   ],
+   "dropped": [
+    "תוסף תזונה"
+   ]
+  },
+  {
+   "brand": "רויאל קנין",
+   "brand_en": "Royal Canin",
+   "vertical": "pets",
+   "groups": [],
+   "dropped": [
+    "מזון לכלבים",
+    "מזון לחתולים"
+   ]
+  }
+ ]
+}

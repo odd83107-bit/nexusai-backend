@@ -365,7 +365,7 @@
    "representatives": [
     "מסך מחשב MAG D22F100S 21.45 אינץ׳ — Full HD, 100Hz, רמקולים מובנים — ₪211",
     "מסך מחשב גיימינג 27 אינץ׳ 2K 200Hz Xiaomi 2K Gaming Monitor G27Qi 2026 — ₪745",
-    "מסך מחשב קעור רחב 34 אינץ' Samsung ViewFinity S65VC | רזולוציה WQHD |  — ₪1990"
+    "מסך מחשב גיימינג AOC CU34G2X בגודל 34″ — ₪1990"
    ],
    "push_to_end": [
     "מסך חלופי",
@@ -764,7 +764,7 @@
   },
   {
    "word": "דוד",
-   "common_type_query": "דוד חשמל",
+   "common_type_query": "(חסר בקטלוג — \"אין לנו כרגע דודי חשמל\"; לא להציג מפסקי דוד כתשובה)",
    "vertical": "electronics",
    "representatives": [],
    "push_to_end": [
@@ -1111,7 +1111,7 @@
    "representatives": [
     "שפתון לחות מועשר בחומצה היאלורונית - לבלו — ₪8",
     "שפתון Acu OR SPF 50+ – 4.5 מ”ל – דר עור — ₪24",
-    "שפתון נוזלי עם נצנצים עדינים למראה זוהר ומלא ברק - אינגלוט — ₪76"
+    "שפתון זוהר מנגו 10 גרם – לנייג — ₪79"
    ],
    "push_to_end": [
     "נרתיק לשפתון"
@@ -1124,7 +1124,7 @@
    "representatives": [
     "מסקרה אסנס קרייזי ווליום 12 מ\"ל – Essence Mascara Crazy Volume 12ml — ₪14",
     "קליניק מסקרה היי אימפקט היי-פיי לנפח מקסימלי 10מ״ל Clinique High Impac — ₪89",
-    "בנפיט דייר ריל מגנט מסקרה שחורה 8.5 גרם – Benefit They're Real! Magnet — ₪119"
+    "מסקרה לצביעה ומילוי גבות דלילות – MIKA — ₪120"
    ],
    "push_to_end": [
     ""
@@ -1524,11 +1524,9 @@
   },
   {
    "word": "עגלה",
-   "common_type_query": "עגלת תינוק",
+   "common_type_query": "(חסר בקטלוג — \"אין לנו כרגע עגלות תינוק\"; לא להציג אביזרי עגלה כתשובה)",
    "vertical": "baby",
-   "representatives": [
-    "מעמד לבקבוק וטלפון לעגלת תינוק שחור — ₪65"
-   ],
+   "representatives": [],
    "push_to_end": [
     "עגלת קניות",
     "עגלת בובה",
@@ -1551,7 +1549,7 @@
   },
   {
    "word": "בקבוק",
-   "common_type_query": "בקבוק לתינוק",
+   "common_type_query": "(לשאול: בקבוק לתינוק או בקבוק שתייה? בקבוקי תינוק חסרים בקטלוג)",
    "vertical": "baby",
    "representatives": [],
    "push_to_end": [
@@ -1561,7 +1559,7 @@
   },
   {
    "word": "סלקל",
-   "common_type_query": "סלקל",
+   "common_type_query": "(חסר בקטלוג — \"אין לנו כרגע סלקלים\")",
    "vertical": "baby",
    "representatives": [],
    "push_to_end": [
