@@ -31,7 +31,7 @@ def view(r):
                  ret=iso(s.get("ret")), nights=s.get("nights"), adults=s["adults"], kids=s["children"],
                  inf=s["infants"], ages=s["child_ages"], rooms=s["rooms"], direct=s.get("direct_only"),
                  oneway=s["one_way"], month=s.get("month"), flex=s["flexible"], approx=bool(s.get("approx")),
-                 also=s["also_stay"], cabin=s.get("cabin"), tout=_tw(s.get("time_out")), tret=_tw(s.get("time_ret")), boards=s.get("boards") or None, amenities=s.get("amenities") or None)
+                 also=s["also_stay"], baggage=s.get("baggage"), max_stops=s.get("max_stops"), cabin=s.get("cabin"), tout=_tw(s.get("time_out")), tret=_tw(s.get("time_ret")), boards=s.get("boards") or None, amenities=s.get("amenities") or None)
         b = s.get("budget")
         v.update(budget=b["amount"] if b else None, cur=b["currency"] if b else None, per=b["per"] if b else None)
     return v
@@ -353,6 +353,20 @@ def test_season_window_is_stated():
     a = answer("מלון ביוון בקיץ לשבועיים", None, TODAY)
     assert "בקיץ: 1.7.2027–31.8.2027 (תאריך משוער)" in a["understood"]
     assert answer("טיסה לפריז בקיץ", None, TODAY)["question"].startswith("לכמה ימים? התקופה היא 1.7–31.8.2027")
+
+
+def test_summary_shows_stops_baggage_ages_and_lodging_note():
+    a = answer("טיסה לברלין ב-3 במרץ כיוון אחד עם מעבר אחד בלי מזוודה", None, TODAY)
+    assert a["intent"] == "flight" and "עד מעבר אחד" in a["understood"] and "בלי מזוודה" in a["understood"]
+    assert any(n.startswith("ביקשתם בלי מזוודה") for n in a["notes"]) and any(n.startswith("ביקשתם עד מעבר אחד") for n in a["notes"])
+    b = answer("מלון באילת 19-21.1 קרוב לים עם ילד בן 5", None, TODAY)
+    assert "2 מבוגרים, ילד אחד (בן 5)" in b["understood"] and b["understood"].endswith("חוף")
+    assert b["slots"]["amenities"] == ["BEACH"]
+    c = answer("מלון באילת 19-21.1 2 ילדים בני 4 ו-9", None, TODAY)
+    assert "2 מבוגרים, 2 ילדים (בני 4 ו-9)" in c["understood"]
+    z = answer("צימר ברמת הגולן בחנוכה", None, TODAY)
+    assert z["notes"] == ["ביקשתם צימר. אין לנו חיפוש חי של צימרים, וילות ודירות — מה שמוצג הוא מלונות פתאל (אם יש באזור) והקישורים לאתרי ההזמנה, שם אפשר לבחור סוג מקום."]
+    assert answer("מלון באילת 19-21.1", None, TODAY)["notes"] == []
 
 
 def test_wording_singular_forms():

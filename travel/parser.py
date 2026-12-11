@@ -307,7 +307,7 @@ _BOARDS = [(r"הכל כלול|הכול כלול|אול אינקלוסיב|all[ -
 _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])", "SPA"),
               (r"(?<![א-ת])[בלו]?בריכה(?![א-ת])|(?<![a-z])pool(?![a-z])", "POOL"),
               (r"חדר כושר|(?<![a-z])gym(?![a-z])", "GYM"),
-              (r"על חוף הים|(?<![א-ת])[בלו]?חוף(?![א-ת])|(?<![a-z])beach(?:front)?(?![a-z])", "BEACH")]
+              (r"קרוב לים|קרוב לחוף|ליד הים|על הים|על חוף הים|(?<![א-ת])[בלו]?חוף(?![א-ת])|(?<![a-z])(?:near the sea|beach(?:front)?)(?![a-z])", "BEACH")]
 
 # Optional hook set by the server: PRODUCT_PROBE(query) -> True when the catalogue has exact matches for the whole
 # query. A place name that is also part of a product name ("Pocket", "Milano") is then NOT travel unless the
@@ -324,7 +324,7 @@ _REQUESTS = [
 ]
 _REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף"}
 
-_EMPTY = ["people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -809,10 +809,26 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             w = _blank(w, m6.start(), m6.end())
     out["boards"], out["amenities"] = bl or None, al or None
 
-    # ---- flags
-    if re.search(r"לא\s+(?:חייב\s+)?ישיר|not direct|connecting ok|with (?:a )?(?:stop|layover)s?|עם (?:קונקשן|עצירה|עצירות|קונקשנים)|גם עם קונקשן", w):
+    # ---- baggage and number of stops: said, shown, and used where the source states them
+    mbag = re.search(r"(?<![א-ת])(?:בלי|ללא|אפילו בלי)\s+(?:מזוודה|מזוודות|כבודה|תיק)(?![א-ת])|no (?:checked )?(?:bag|baggage|luggage)", w)
+    if mbag:
+        out["baggage"] = "none"
+        w = _blank(w, mbag.start(), mbag.end())
+    else:
+        mbag = re.search(r"(?<![א-ת])(?:עם|כולל|כולל גם)\s+(?:מזוודה|מזוודות|כבודה)(?![א-ת])|כבודה כלולה|with (?:a )?(?:checked )?(?:bag|baggage|luggage)", w)
+        if mbag:
+            out["baggage"] = "checked"
+            w = _blank(w, mbag.start(), mbag.end())
+    mst = re.search(r"(?<![א-ת])(?:עם|עד|לכל היותר|מקסימום)?\s*(?:מעבר|עצירה|קונקשן|החלפה)\s+(?:אחד|אחת|1)(?![א-ת\d])|(?:one|1)[ -]stop|(?<![א-ת])(?:שני|שתי|2)\s+(?:מעברים|עצירות|קונקשנים)", w)
+    if mst:
+        out["max_stops"] = 2 if re.search(r"שני|שתי|(?<!\d)2", mst.group(0)) and not re.search(r"אחד|אחת|1|one", mst.group(0)) else 1
         out["direct_only"] = False
-    elif re.search(r"(?<![א-ת])(?:ישיר|ישירה|ישירות)(?![א-ת])|(?<![a-z])(?:direct|non-?stop)(?![a-z])|(?:בלי|ללא|אין)\s+(?:קונקשן|עצירות|עצירה)|no stops?", w):
+        w = _blank(w, mst.start(), mst.end())
+
+    # ---- flags
+    if out.get("direct_only") is None and re.search(r"לא\s+(?:חייב\s+)?ישיר|not direct|connecting ok|with (?:a )?(?:stop|layover)s?|עם (?:קונקשן|עצירה|עצירות|קונקשנים)|גם עם קונקשן", w):
+        out["direct_only"] = False
+    elif out.get("direct_only") is None and re.search(r"(?<![א-ת])(?:ישיר|ישירה|ישירות)(?![א-ת])|(?<![a-z])(?:direct|non-?stop)(?![a-z])|(?:בלי|ללא|אין)\s+(?:קונקשן|עצירות|עצירה)|no stops?", w):
         out["direct_only"] = True
     if re.search(r"כיוון אחד|הלוך בלבד|רק הלוך|חד כיווני|one[ -]?way|(?:בלי|ללא|אין צורך ב|לא צריך|לא רוצה|לא מעוניין ב)\s*(?:לחזור|חזרה|טיסת חזרה)|לא חוזר|לא חוזרים|בלי הלוך חזור|no return|without (?:a )?return", w):
         out["one_way"] = True
@@ -859,6 +875,14 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     tr = next((x for x in eff if _is_word(x, _TRANSPORT)), None)
     out["_transport"] = _TRANSPORT_KEY.get(tr) if tr else None
     prod = any(_is_word(x, _PRODUCT_W) for x in toks)        # words already explained as a request ("כיסא גלגלים") do not count
+    if prod:
+        i_prod = next(i for i, x in enumerate(eff) if _is_word(x, _PRODUCT_W)) if any(_is_word(x, _PRODUCT_W) for x in eff) else 10 ** 6
+        i_strong = next((i for i, x in enumerate(eff) if any(_is_word(x, v) for v in (_FLIGHT_W, _STAY_W))), 10 ** 6)
+        if i_strong < i_prod:                                  # the travel word comes first: the product word is a detail
+            prod = False
+    lodg = next((x for x in eff if _is_word(x, {"צימר", "צימרים", "בקתה", "בקתות", "וילה", "דירת", "דירה", "אכסניה", "הוסטל", "airbnb",
+                                                   "apartment", "villa", "cabin", "hostel"})), None)
+    out["lodging_type"] = lodg and lodg.lstrip("בלמהו") if lodg and lodg not in ("דירה",) else None
     places = _find_places(toks, False)
     # weak words need a travel signal next to them (see the vocabulary note)
     strong = f or s or tw                              # strong words only: weak words never enable typo repair
@@ -1012,6 +1036,12 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
                 pass
         elif k == "people_total_only" and isinstance(v, int) and 2 <= v <= 60:
             out[k] = v
+        elif k == "baggage" and v in ("none", "checked"):
+            out[k] = v
+        elif k == "max_stops" and v in (1, 2):
+            out[k] = v
+        elif k == "lodging_type" and isinstance(v, str):
+            out[k] = v[:20]
         elif k == "same_day" and isinstance(v, bool):
             out[k] = v
         elif k == "requests" and isinstance(v, list):

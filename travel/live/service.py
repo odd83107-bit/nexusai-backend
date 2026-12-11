@@ -359,6 +359,25 @@ def apply_time(items: List[Dict[str, Any]], pref: Optional[Dict[str, Any]], leg:
         "לא מצאנו %s (%s); הכי קרוב יוצא ב-%s, %s %s." % (kind_he + " בשעה הזאת" if False else "טיסה בשעה הזאת", pref["label"], hhmm, hebrew_minutes(g), side))
 
 
+def apply_stops(items: List[Dict[str, Any]], max_stops: Optional[int]) -> List[Dict[str, Any]]:
+    """Drop itineraries with more stops than asked, where the source states the stops (Israir: direct, El Al, Aviasales)."""
+    if not max_stops:
+        return items
+    keep = []
+    for it in items:
+        legs = [it.get("outbound"), it.get("inbound")]
+        if all(l is None or l.get("stops") is None or l["stops"] <= max_stops for l in legs):
+            keep.append(it)
+    return keep
+
+
+def apply_baggage(items: List[Dict[str, Any]], baggage: Optional[str]) -> List[Dict[str, Any]]:
+    """"With a suitcase": hide fares the source marks as WITHOUT checked baggage; unknown stays (and says so on the card)."""
+    if baggage != "checked":
+        return items
+    return [it for it in items if it.get("baggage_included") is not False]
+
+
 def shabbat_note(q: FareQuery) -> Optional[str]:
     """Israeli airlines (El Al, Israir) do not usually fly on Shabbat: say so and offer the days around it."""
     parts = []
@@ -424,6 +443,7 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                 nts = (q.check_out - q.check_in).days if kind == "stays" else ((q.return_date - q.depart).days if q.return_date else 1)
                 tnote = None
                 if kind == "flights":
+                    ans[field] = apply_baggage(apply_stops(ans[field], s.get("max_stops")), s.get("baggage"))
                     ans[field], tnote = apply_time(ans[field], s.get("time_out"), "outbound", "ביציאה")
                     ans[field], tnote2 = apply_time(ans[field], s.get("time_ret"), "inbound", "בחזרה")
                     tnote = " ".join(x for x in (tnote, tnote2) if x) or None

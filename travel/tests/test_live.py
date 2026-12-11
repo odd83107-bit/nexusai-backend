@@ -723,6 +723,15 @@ def test_shabbat_explanation_when_nothing_is_found():
         assert "ביקשתם חזרה בשבת (23.1)" in c["live_status"]["flights"]["note"]
 
 
+def test_stops_and_baggage_filters():
+    from travel.live.service import apply_baggage, apply_stops
+    items = [{"outbound": {"stops": 0}, "inbound": {"stops": 0}, "baggage_included": False},
+             {"outbound": {"stops": 1}, "inbound": {"stops": 2}, "baggage_included": True},
+             {"outbound": {"stops": 1}, "inbound": None, "baggage_included": None}]
+    assert apply_stops(items, 1) == [items[0], items[2]] and apply_stops(items, None) == items and apply_stops(items, 2) == items
+    assert apply_baggage(items, "checked") == [items[1], items[2]] and apply_baggage(items, "none") == items
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

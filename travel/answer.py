@@ -49,6 +49,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "cheapest": True, "cheapest_said": bool(s.get("cheapest_said")), "budget": s.get("budget"),
         "cabin": s.get("cabin"), "extra_places": s.get("extra_places") or [],
         "boards": s.get("boards") or [], "amenities": s.get("amenities") or [], "requests": s.get("requests") or [], "intent_assumed": bool(s.get("intent_assumed")),
+        "baggage": s.get("baggage"), "max_stops": s.get("max_stops"), "lodging_type": s.get("lodging_type"),
         "same_day": bool(s.get("same_day")), "people_total_only": s.get("people_total_only"),
     }
     if s.get("holiday"):
@@ -106,7 +107,14 @@ def summary(sl: Dict[str, Any]) -> str:
         pax += ", ילד אחד" if sl["children"] == 1 else ", %d ילדים" % sl["children"]
     if sl["infants"]:
         pax += ", תינוק אחד" if sl["infants"] == 1 else ", %d תינוקות" % sl["infants"]
+    if sl["child_ages"]:
+        ages = sorted(sl["child_ages"])
+        pax += " (בן %d)" % ages[0] if len(ages) == 1 else " (בני %s ו-%d)" % (", ".join(str(a) for a in ages[:-1]), ages[-1])
     parts.append(pax)
+    if sl["intent"] == "flight" and sl.get("baggage"):
+        parts.append("בלי מזוודה" if sl["baggage"] == "none" else "עם מזוודה")
+    if sl["intent"] == "flight" and sl.get("max_stops"):
+        parts.append("עד מעבר אחד" if sl["max_stops"] == 1 else "עד שני מעברים")
     if sl["intent"] == "stay" and sl["rooms"] > 1:
         parts.append("%d חדרים" % sl["rooms"])
     if sl["direct_only"] is True:
@@ -160,6 +168,15 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if sl.get("intent_assumed"):
         notes.append("הנחנו שאתם מחפשים טיסה. אם מלון או שניהם — כתבו זאת (למשל \"מלון בברלין\" או \"טיסה ומלון\").")
     who = "חברת התעופה" if r["intent"] == "flight" else "המלון"
+    if r["intent"] == "flight" and sl.get("baggage") == "checked":
+        notes.append("ביקשתם מזוודה. נסנן טיסות שהמחיר שלהן בלי מזוודה כשהמקור מציין זאת (ישראייר); באל על ובקישורים לא ידוע אם מזוודה כלולה — בדקו שם.")
+    if r["intent"] == "flight" and sl.get("baggage") == "none":
+        notes.append("ביקשתם בלי מזוודה. בכל כרטיס כתוב אם מזוודה כלולה במחיר; בישראייר המחיר הזול לרוב בלי כבודה.")
+    if r["intent"] == "flight" and sl.get("max_stops"):
+        notes.append("ביקשתם %s. נסנן טיסות עם יותר מעצירות כשהמקור מציין זאת; בקישורים לאתרים האחרים לא סיננו."
+                     % ("עד מעבר אחד" if sl["max_stops"] == 1 else "עד שני מעברים"))
+    if r["intent"] == "stay" and sl.get("lodging_type"):
+        notes.append("ביקשתם %s. אין לנו חיפוש חי של צימרים, וילות ודירות — מה שמוצג הוא מלונות פתאל (אם יש באזור) והקישורים לאתרי ההזמנה, שם אפשר לבחור סוג מקום." % sl["lodging_type"])
     if sl.get("people_total_only") and sl["children"] == 0 and sl["infants"] == 0:
         notes.append("הנחנו ש-%d האנשים כולם מבוגרים. אם יש ילדים או תינוקות — כתבו כמה ובני כמה (המחיר משתנה לפי הגיל)." % sl["people_total_only"])
     if r["intent"] == "flight" and sl.get("cabin") in CABIN_HE:        # said at once, also while a question is still open
