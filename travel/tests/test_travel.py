@@ -537,6 +537,20 @@ def test_spoken_hebrew_hotels():
     assert len(PH) >= 40 and not bad, bad[:10]
 
 
+def test_twenty_multi_message_conversations():
+    from travel.tests.phrasings6 import CONVOS as CV
+    bad = []
+    for msgs, exp in CV:
+        ctx, r = None, None
+        for m in msgs:
+            r = parse(m, ctx, dt.date(2026, 12, 11))
+            ctx = r["context"]
+        miss = check(exp, r)
+        if miss:
+            bad.append((" > ".join(msgs), miss))
+    assert len(CV) == 20 and not bad, bad[:5]
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

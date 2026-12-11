@@ -513,6 +513,16 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         approx = True
         w = _blank(w, mm.start(), mm.end())
 
+    msh = re.search(r"(?<![א-ת])לשבת(?:\s+(?:הקרובה|הבאה|הזאת))?(?![א-ת])", w)
+    if msh:                                           # "for Shabbat": Friday to Saturday (the coming one; today if it is Fri/Sat)
+        wd = today.weekday()
+        fri = today if wd in (4, 5) else today + _dt.timedelta(days=(4 - wd) % 7)
+        if wd == 5:
+            fri = today + _dt.timedelta(days=6)
+        found.append((msh.start(), ("r", fri, fri + _dt.timedelta(days=1))))
+        approx = True
+        w = _blank(w, msh.start(), msh.end())
+
     def rel(rx, fn, is_approx=False, kind="d"):
         nonlocal w, approx
         for mm2 in list(re.finditer(rx, w)):
@@ -785,7 +795,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["children"] = (out["children"] or 0) + plus_kids or None
     out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:בני אדם|אנשים|איש|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
     if out["adults"] is None and out["people"] is None:           # spoken counts: "אנחנו שלושה", "חמישה אחים", "לארבעה", "לשתי נוסעות"
-        mw = (re.search(r"(?<![א-ת])(?:אנחנו|אנו|נהיה|נהיו)\s+(" + "|".join(k for k in _HE_NUM if k.isalpha() and not k.isascii()) + r")(?![א-ת])", w)
+        mw = (re.search(r"(?<![א-ת])(?:אנחנו|אנו|נהיה|נהיו)\s+(\d|" + "|".join(k for k in _HE_NUM if k.isalpha() and not k.isascii()) + r")(?![א-ת\d])(?!\s*(?:לילות|ימים|שבוע))", w)
               or re.search(r"(?<![א-ת])(" + "|".join(k for k in _HE_NUM if not k.isascii()) + r")\s+(?:אחים|אחיות|חברים|חברות|נוסעים|נוסעות|בני משפחה|אנשים|בנות|בנים)(?![א-ת])", w)
               or re.search(r"(?<![א-ת])ל(" + "|".join(k for k in _HE_NUM if not k.isascii()) + r")(?![א-ת])(?=\s*(?:[,.!?]|$))", w)
               or re.search(r"(?<![א-ת])ל(שתי|שני)\s+(?:נוסעות|נוסעים|אחיות|אחים|בנות|בנים|חברים|חברות)(?![א-ת])", w))
@@ -1246,8 +1256,12 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     if ctx and not prod and awaiting != "intent":
         if msg_intent and dst_e and ctx.get("destination") and dst_e["ref"] != ctx["destination"]["ref"]:
             fresh = True
-        if msg_intent and ctx.get("intent") and msg_intent != ctx["intent"] and dst_e:
+        same_dest = bool(dst_e and ctx.get("destination") and dst_e["ref"] == ctx["destination"]["ref"])
+        if msg_intent and ctx.get("intent") and msg_intent != ctx["intent"] and dst_e and not same_dest:
             fresh = True
+        elif msg_intent and ctx.get("intent") and msg_intent != ctx["intent"] and same_dest and not ctx.get("intent_assumed") and re.search(
+                r"(?<![א-ת])ו(?:מלון|לינה|צימר|טיסה)|(?<![א-ת])(?:גם|תוסיף|תוסיפי|בנוסף)(?![א-ת])", _norm(text)):
+            new["intent"], new["also_stay"] = "flight", True       # "ומלון ליד הקולוסיאום" after a flight to Rome: a package
     base = {} if (fresh or prod) else ctx
     merged = dict(base)
     merged.update(new)
