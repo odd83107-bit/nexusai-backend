@@ -8,10 +8,10 @@
    "written": "2026-12-11T00:11Z"
   },
   "books": {
-   "products": 25141,
-   "images": 25141,
+   "products": 66505,
+   "images": 66505,
    "model": "fashion-siglip-v1",
-   "written": "2026-12-11T00:11Z"
+   "written": "2026-12-11T09:02Z"
   },
   "electronics": {
    "products": 231731,
@@ -26,16 +26,16 @@
    "written": "2026-12-11T00:12Z"
   },
   "furniture": {
-   "products": 34528,
-   "images": 34528,
+   "products": 35400,
+   "images": 83929,
    "model": "fashion-siglip-v1",
-   "written": "2026-12-11T00:12Z"
+   "written": "2026-12-11T09:02Z"
   },
   "games": {
-   "products": 35928,
-   "images": 35928,
+   "products": 48151,
+   "images": 48151,
    "model": "fashion-siglip-v1",
-   "written": "2026-12-11T00:12Z"
+   "written": "2026-12-11T09:03Z"
   },
   "home": {
    "products": 8922,
@@ -56,69 +56,69 @@
    "written": "2026-12-11T00:12Z"
   },
   "pharma": {
-   "products": 111121,
-   "images": 111121,
+   "products": 125112,
+   "images": 125112,
    "model": "fashion-siglip-v1",
-   "written": "2026-12-11T00:12Z"
+   "written": "2026-12-11T09:03Z"
   }
  },
  "summary": {
   "furniture/shop": {
    "photos": 226,
-   "item_not_indexed": 0,
-   "item_left_catalogue": 2,
+   "item_not_indexed": 2,
+   "item_left_catalogue": 0,
    "vertical_detected": {
     "n": 226,
-    "right": 170,
-    "share": 0.7522,
+    "right": 188,
+    "share": 0.8319,
     "ci95": [
-     0.692,
-     0.804
+     0.778,
+     0.875
     ]
    },
    "item_first": {
     "n": 64,
-    "right": 26,
-    "share": 0.4062,
+    "right": 53,
+    "share": 0.8281,
     "ci95": [
-     0.295,
-     0.529
+     0.718,
+     0.901
     ]
    },
    "item_in_five": {
     "n": 64,
-    "right": 36,
-    "share": 0.5625,
+    "right": 60,
+    "share": 0.9375,
     "ci95": [
-     0.441,
-     0.677
+     0.85,
+     0.975
     ]
    },
    "type_first": {
     "n": 219,
-    "right": 203,
-    "share": 0.9269,
+    "right": 200,
+    "share": 0.9132,
     "ci95": [
-     0.885,
-     0.955
+     0.868,
+     0.944
     ]
    },
    "style_first": {
     "n": 226,
-    "right": 133,
-    "share": 0.5885,
+    "right": 145,
+    "share": 0.6416,
     "ci95": [
-     0.523,
-     0.651
+     0.577,
+     0.701
     ]
    },
    "type_in_five": {
     "n": 219,
-    "mean_share": 0.8968
+    "mean_share": 0.8858
    },
    "style_in_five": {
     "n": 226,
-    "mean_share": 0.5354
+    "mean_share": 0.5425
    }
   },
   "furniture/shopper": {
@@ -127,114 +127,114 @@
    "item_left_catalogue": 0,
    "vertical_detected": {
     "n": 29,
-    "right": 26,
-    "share": 0.8966,
+    "right": 29,
+    "share": 1.0,
     "ci95": [
-     0.736,
-     0.964
+     0.883,
+     1.0
     ]
    },
    "item_first": {
     "n": 29,
-    "right": 14,
-    "share": 0.4828,
+    "right": 25,
+    "share": 0.8621,
     "ci95": [
-     0.314,
-     0.656
+     0.694,
+     0.945
     ]
    },
    "item_in_five": {
     "n": 29,
-    "right": 18,
-    "share": 0.6207,
+    "right": 28,
+    "share": 0.9655,
     "ci95": [
-     0.44,
-     0.773
+     0.828,
+     0.994
     ]
    },
    "type_first": {
     "n": 29,
-    "right": 24,
-    "share": 0.8276,
+    "right": 28,
+    "share": 0.9655,
     "ci95": [
-     0.655,
-     0.924
+     0.828,
+     0.994
     ]
    },
    "style_first": {
     "n": 29,
-    "right": 20,
-    "share": 0.6897,
+    "right": 28,
+    "share": 0.9655,
     "ci95": [
-     0.508,
-     0.827
+     0.828,
+     0.994
     ]
    },
    "type_in_five": {
     "n": 29,
-    "mean_share": 0.8414
+    "mean_share": 0.8759
    },
    "style_in_five": {
     "n": 29,
-    "mean_share": 0.5034
+    "mean_share": 0.6207
    }
   },
   "furniture/all": {
    "photos": 255,
-   "item_not_indexed": 0,
-   "item_left_catalogue": 2,
+   "item_not_indexed": 2,
+   "item_left_catalogue": 0,
    "vertical_detected": {
     "n": 255,
-    "right": 196,
-    "share": 0.7686,
+    "right": 217,
+    "share": 0.851,
     "ci95": [
-     0.713,
-     0.816
+     0.802,
+     0.889
     ]
    },
    "item_first": {
     "n": 93,
-    "right": 40,
-    "share": 0.4301,
+    "right": 78,
+    "share": 0.8387,
     "ci95": [
-     0.334,
-     0.532
+     0.751,
+     0.9
     ]
    },
    "item_in_five": {
     "n": 93,
-    "right": 54,
-    "share": 0.5806,
+    "right": 88,
+    "share": 0.9462,
     "ci95": [
-     0.479,
-     0.676
+     0.88,
+     0.977
     ]
    },
    "type_first": {
     "n": 248,
-    "right": 227,
-    "share": 0.9153,
+    "right": 228,
+    "share": 0.9194,
     "ci95": [
-     0.874,
-     0.944
+     0.879,
+     0.947
     ]
    },
    "style_first": {
     "n": 255,
-    "right": 153,
-    "share": 0.6,
+    "right": 173,
+    "share": 0.6784,
     "ci95": [
-     0.539,
-     0.658
+     0.619,
+     0.733
     ]
    },
    "type_in_five": {
     "n": 248,
-    "mean_share": 0.8903
+    "mean_share": 0.8847
    },
    "style_in_five": {
     "n": 255,
-    "mean_share": 0.5318
+    "mean_share": 0.5514
    }
   }
  },
@@ -633,17 +633,21 @@
    "id": "fur-0001",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.84,
+   "score": 0.9972,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
-     "chancehome",
-     "18219"
+     "barchairs",
+     "153255"
     ],
     [
      "barchairs",
-     "65518"
+     "65508"
+    ],
+    [
+     "barchairs",
+     "153219"
     ],
     [
      "chancehome",
@@ -651,19 +655,15 @@
     ],
     [
      "chancehome",
-     "18283"
-    ],
-    [
-     "barchairs",
-     "153255"
+     "18176"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
+   "item_in_five": true,
+   "type_first": true,
    "type_in_five": 0.4,
    "style_first": false,
-   "style_in_five": 0.0
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0002",
@@ -696,8 +696,8 @@
    ],
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": true,
-   "style_in_five": 0.2
+   "style_first": false,
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0003",
@@ -709,11 +709,11 @@
    "first_five": [
     [
      "barchairs",
-     "108228"
+     "108204"
     ],
     [
      "barchairs",
-     "108204"
+     "108228"
     ],
     [
      "barchairs",
@@ -724,11 +724,11 @@
      "18796"
     ],
     [
-     "nammal",
-     "18801"
+     "visionsee",
+     "2208"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -807,10 +807,14 @@
    "id": "fur-0006",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8891,
+   "score": 0.8897,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
+    [
+     "sirshome",
+     "17388"
+    ],
     [
      "sirshome",
      "26639"
@@ -825,16 +829,12 @@
     ],
     [
      "sirshome",
-     "14754"
-    ],
-    [
-     "homedecor",
-     "4466"
+     "35404"
     ]
    ],
-   "type_first": true,
-   "type_in_five": 1.0,
-   "style_first": false,
+   "type_first": false,
+   "type_in_five": 0.8,
+   "style_first": true,
    "style_in_five": 0.4
   },
   {
@@ -851,6 +851,10 @@
     ],
     [
      "yashaswood",
+     "54001"
+    ],
+    [
+     "yashaswood",
      "53993"
     ],
     [
@@ -860,10 +864,6 @@
     [
      "kare",
      "46297"
-    ],
-    [
-     "yashaswood",
-     "53997"
     ]
    ],
    "style_first": false,
@@ -907,41 +907,41 @@
    "id": "fur-0010",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8014,
+   "score": 0.8215,
    "vertical_detected": false,
    "kind_detected": "furniture",
    "first_five": [
     [
      "barchairs",
-     "122901"
+     "99623"
+    ],
+    [
+     "homedecor",
+     "20010"
     ],
     [
      "barchairs",
-     "99623"
+     "122901"
     ],
     [
      "zaga",
      "27662"
     ],
     [
-     "homedecor",
-     "27218"
-    ],
-    [
-     "betili",
-     "333530"
+     "barchairs",
+     "123308"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0011",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9322,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -994,12 +994,12 @@
      "6876"
     ],
     [
-     "lilachrahitim",
-     "36702"
-    ],
-    [
      "chancehome",
      "23302"
+    ],
+    [
+     "lilachrahitim",
+     "36702"
     ]
    ],
    "type_first": true,
@@ -1020,20 +1020,20 @@
      "10108"
     ],
     [
-     "onedin",
-     "29002"
+     "rahitli",
+     "2585"
     ],
     [
-     "barchairs",
-     "5660"
+     "cohencenter",
+     "999"
     ],
     [
-     "barchairs",
-     "1466"
+     "cohencenter",
+     "984"
     ],
     [
-     "barchairs",
-     "1467"
+     "cohencenter",
+     "954"
     ]
    ],
    "item_first": false,
@@ -1041,13 +1041,13 @@
    "type_first": false,
    "type_in_five": 0.2,
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0018",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8818,
+   "score": 0.9546,
    "vertical_detected": false,
    "kind_detected": "desk",
    "first_five": [
@@ -1057,19 +1057,19 @@
     ],
     [
      "homedecor",
+     "3605"
+    ],
+    [
+     "homedecor",
+     "3165"
+    ],
+    [
+     "homedecor",
+     "2826"
+    ],
+    [
+     "homedecor",
      "3035"
-    ],
-    [
-     "betili",
-     "112132"
-    ],
-    [
-     "barchairs",
-     "76431"
-    ],
-    [
-     "betili",
-     "112131"
     ]
    ],
    "type_first": true,
@@ -1081,7 +1081,7 @@
    "id": "fur-0019",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.836,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
@@ -1099,11 +1099,11 @@
     ],
     [
      "hashmalashemesh",
-     "3943"
+     "5164"
     ],
     [
      "hashmalashemesh",
-     "5164"
+     "3943"
     ]
    ],
    "item_first": true,
@@ -1123,7 +1123,7 @@
    "first_five": [
     [
      "betili",
-     "505131"
+     "505126"
     ],
     [
      "betili",
@@ -1131,7 +1131,7 @@
     ],
     [
      "betili",
-     "505126"
+     "505131"
     ],
     [
      "betili",
@@ -1139,7 +1139,7 @@
     ],
     [
      "betili",
-     "505123"
+     "505138"
     ]
    ],
    "type_first": true,
@@ -1151,33 +1151,33 @@
    "id": "fur-0021",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7204,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "15059"
+    ],
     [
      "betili",
      "היקורי אפור בהיר"
     ],
     [
      "tzemer",
-     "36393"
+     "13714"
     ],
     [
      "tzemer",
-     "14015"
+     "13105"
     ],
     [
      "tzemer",
-     "12986"
-    ],
-    [
-     "tzemer",
-     "2844"
+     "8203"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -1197,11 +1197,7 @@
     ],
     [
      "yashaswood",
-     "8014"
-    ],
-    [
-     "yashaswood",
-     "13403"
+     "7344"
     ],
     [
      "yashaswood",
@@ -1209,61 +1205,65 @@
     ],
     [
      "yashaswood",
-     "7305"
+     "22845"
+    ],
+    [
+     "yashaswood",
+     "7372"
     ]
    ],
    "type_first": true,
-   "type_in_five": 0.4,
+   "type_in_five": 0.6,
    "style_first": false,
-   "style_in_five": 0.6
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0023",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9188,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "design2easy",
-     "6973"
+     "10188"
     ],
     [
      "design2easy",
-     "6975"
+     "13578"
     ],
     [
      "design2easy",
-     "8359"
+     "13548"
     ],
     [
      "design2easy",
-     "8357"
+     "11841"
     ],
     [
      "design2easy",
-     "6512"
+     "13577"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.0
+   "style_first": true,
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0025",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.7951,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
     [
      "sirshome",
-     "34836"
+     "20963"
     ],
     [
      "homedecor",
@@ -1271,32 +1271,36 @@
     ],
     [
      "homedecor",
-     "27397"
+     "39533"
     ],
     [
      "homedecor",
-     "27362"
+     "43774"
     ],
     [
-     "betili",
-     "112390"
+     "sirshome",
+     "34836"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.2
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0027",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7925,
-   "vertical_detected": false,
+   "score": 0.9996,
+   "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "36616"
+    ],
     [
      "yashaswood",
      "14470"
@@ -1306,36 +1310,40 @@
      "21159"
     ],
     [
-     "betili",
-     "שטיח עבודת יד VICTORY דגם V-216"
+     "yashaswood",
+     "21903"
     ],
     [
-     "tzemer",
-     "25820"
-    ],
-    [
-     "tzemer",
-     "21154"
+     "yashaswood",
+     "36866"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 1.0
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0028",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8851,
+   "score": 0.9086,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
      "yashaswood",
+     "54001"
+    ],
+    [
+     "yashaswood",
      "53997"
+    ],
+    [
+     "yashaswood",
+     "53984"
     ],
     [
      "yashaswood",
@@ -1344,14 +1352,6 @@
     [
      "yashaswood",
      "40074"
-    ],
-    [
-     "yashaswood",
-     "53980"
-    ],
-    [
-     "yashaswood",
-     "53984"
     ]
    ],
    "style_first": false,
@@ -1361,53 +1361,57 @@
    "id": "fur-0029",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8188,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "home_textile",
    "first_five": [
-    [
-     "tzemer",
-     "37019"
-    ],
     [
      "tzemer",
      "2532"
     ],
     [
      "tzemer",
+     "2621"
+    ],
+    [
+     "tzemer",
+     "2426"
+    ],
+    [
+     "tzemer",
      "16138"
     ],
     [
-     "kare",
-     "17586"
-    ],
-    [
-     "betili",
-     "291116"
+     "tzemer",
+     "7950"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.6,
+   "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0031",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.84,
+   "score": 0.9972,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
-     "chancehome",
-     "18219"
+     "barchairs",
+     "153255"
     ],
     [
      "barchairs",
-     "65518"
+     "65508"
+    ],
+    [
+     "barchairs",
+     "153219"
     ],
     [
      "chancehome",
@@ -1415,19 +1419,15 @@
     ],
     [
      "chancehome",
-     "18283"
-    ],
-    [
-     "barchairs",
-     "153255"
+     "18176"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
-   "type_first": false,
+   "type_first": true,
    "type_in_five": 0.4,
-   "style_first": false,
-   "style_in_five": 0.4
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0032",
@@ -1439,23 +1439,23 @@
    "first_five": [
     [
      "barchairs",
+     "143582"
+    ],
+    [
+     "barchairs",
      "144050"
     ],
     [
      "barchairs",
-     "145071"
+     "144063"
     ],
     [
      "barchairs",
-     "142012"
+     "142083"
     ],
     [
      "barchairs",
-     "144032"
-    ],
-    [
-     "barchairs",
-     "143582"
+     "145005"
     ]
    ],
    "type_first": true,
@@ -1473,30 +1473,30 @@
    "first_five": [
     [
      "lilachrahitim",
+     "38037"
+    ],
+    [
+     "lilachrahitim",
      "38029"
     ],
     [
-     "barchairs",
-     "11865"
+     "homedecor",
+     "11047"
     ],
     [
      "barchairs",
      "73399"
     ],
     [
-     "barchairs",
-     "7876"
-    ],
-    [
      "homedecor",
-     "2711"
+     "10988"
     ]
    ],
-   "item_left_catalogue": true,
+   "item_not_indexed": true,
    "type_first": false,
    "type_in_five": 0.2,
    "style_first": false,
-   "style_in_five": 0.0
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0034",
@@ -1520,11 +1520,11 @@
     ],
     [
      "cohencenter",
-     "6338"
+     "4045"
     ],
     [
      "cohencenter",
-     "2405"
+     "6338"
     ]
    ],
    "type_first": true,
@@ -1672,7 +1672,7 @@
    "id": "fur-0041",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9312,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -1694,7 +1694,7 @@
     ],
     [
      "nammal",
-     "37272"
+     "34066"
     ]
    ],
    "item_first": true,
@@ -1718,11 +1718,7 @@
     ],
     [
      "betili",
-     "109122"
-    ],
-    [
-     "betili",
-     "109120"
+     "109119"
     ],
     [
      "betili",
@@ -1730,13 +1726,17 @@
     ],
     [
      "betili",
-     "109119"
+     "109118"
+    ],
+    [
+     "betili",
+     "109120"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.4
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0044",
@@ -1759,12 +1759,12 @@
      "18528"
     ],
     [
-     "betili",
-     "שולחן סלון דגם Breeze גוון אלון טבעי"
+     "simplywood",
+     "84334"
     ],
     [
      "betili",
-     "107828"
+     "שולחן סלון דגם Breeze גוון אלון טבעי"
     ]
    ],
    "type_first": true,
@@ -1776,10 +1776,22 @@
    "id": "fur-0045",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8125,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "razco",
+     "93546"
+    ],
+    [
+     "razco",
+     "93650"
+    ],
+    [
+     "razco",
+     "58277"
+    ],
     [
      "betili",
      "שידת לילה דגם Seville שחור מט"
@@ -1787,22 +1799,10 @@
     [
      "betili",
      "שידת לילה דגם Mumbai אלון שחור"
-    ],
-    [
-     "betili",
-     "שידת לילה דגם Seville לבן מט"
-    ],
-    [
-     "betili",
-     "105463"
-    ],
-    [
-     "razco",
-     "93650"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -1825,16 +1825,16 @@
      "19195"
     ],
     [
-     "barchairs",
-     "18188"
-    ],
-    [
      "boxstyle",
      "1015778"
     ],
     [
      "boxstyle",
      "27739"
+    ],
+    [
+     "hashmalashemesh",
+     "3222"
     ]
    ],
    "type_first": true,
@@ -1856,19 +1856,19 @@
     ],
     [
      "lilachrahitim",
-     "13720"
-    ],
-    [
-     "homepluss",
-     "8877"
-    ],
-    [
-     "barchairs",
-     "17323"
+     "13708"
     ],
     [
      "lilachrahitim",
      "13725"
+    ],
+    [
+     "lilachrahitim",
+     "13720"
+    ],
+    [
+     "lilachrahitim",
+     "13711"
     ]
    ],
    "type_first": true,
@@ -1880,17 +1880,21 @@
    "id": "fur-0049",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9853,
+   "score": 0.9987,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "lilachrahitim",
+     "10183"
+    ],
     [
      "lilachrahitim",
      "6919"
     ],
     [
      "lilachrahitim",
-     "22122"
+     "6905"
     ],
     [
      "lilachrahitim",
@@ -1898,15 +1902,11 @@
     ],
     [
      "lilachrahitim",
-     "6856"
-    ],
-    [
-     "lilachrahitim",
-     "6860"
+     "22122"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -1921,24 +1921,24 @@
    "kind_detected": "furniture",
    "first_five": [
     [
+     "rahitli",
+     "5650"
+    ],
+    [
+     "barchairs",
+     "74284"
+    ],
+    [
      "barchairs",
      "75114"
     ],
     [
      "barchairs",
-     "141533"
+     "74203"
     ],
     [
-     "rahitli",
-     "5650"
-    ],
-    [
-     "arista",
-     "3158"
-    ],
-    [
-     "lilachrahitim",
-     "5550"
+     "design2easy",
+     "3261"
     ]
    ],
    "type_first": true,
@@ -1960,11 +1960,11 @@
     ],
     [
      "barchairs",
-     "156973"
+     "156966"
     ],
     [
      "barchairs",
-     "156966"
+     "156973"
     ],
     [
      "chaircoil",
@@ -1972,7 +1972,7 @@
     ],
     [
      "chaircoil",
-     "2836"
+     "3103"
     ]
    ],
    "type_first": true,
@@ -1986,8 +1986,12 @@
    "source": "shop",
    "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
+    [
+     "razco",
+     "55128"
+    ],
     [
      "betili",
      "502632"
@@ -1997,20 +2001,16 @@
      "502630"
     ],
     [
-     "betili",
-     "שידת לילה דגם Lisbon אלון שחור"
-    ],
-    [
-     "betili",
-     "שידת לילה עם 2 מגירות דגם Nalla אלון שחור ואלון טבעי"
-    ],
-    [
      "razco",
-     "64645"
+     "64669"
+    ],
+    [
+     "barchairs",
+     "64011"
     ]
    ],
-   "type_first": true,
-   "type_in_five": 1.0,
+   "type_first": false,
+   "type_in_five": 0.4,
    "style_first": true,
    "style_in_five": 1.0
   },
@@ -2028,7 +2028,11 @@
     ],
     [
      "barchairs",
-     "28291"
+     "146211"
+    ],
+    [
+     "homedecor",
+     "3225"
     ],
     [
      "homedecor",
@@ -2037,10 +2041,6 @@
     [
      "betili",
      "מזנון צף דגם Louie גוון לבן מט"
-    ],
-    [
-     "homedecor",
-     "14734"
     ]
    ],
    "item_first": true,
@@ -2048,7 +2048,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0061",
@@ -2072,11 +2072,11 @@
     ],
     [
      "barchairs",
-     "65455"
+     "73332"
     ],
     [
      "barchairs",
-     "73332"
+     "65455"
     ]
    ],
    "item_first": true,
@@ -2099,6 +2099,10 @@
      "149225"
     ],
     [
+     "barchairs",
+     "109187"
+    ],
+    [
      "homedecor",
      "26406"
     ],
@@ -2108,11 +2112,7 @@
     ],
     [
      "homedecor",
-     "6684"
-    ],
-    [
-     "barchairs",
-     "14170"
+     "26131"
     ]
    ],
    "type_first": true,
@@ -2168,43 +2168,43 @@
     ],
     [
      "yashaswood",
+     "14316"
+    ],
+    [
+     "yashaswood",
+     "7920"
+    ],
+    [
+     "yashaswood",
+     "21765"
+    ],
+    [
+     "yashaswood",
      "7503"
-    ],
-    [
-     "yashaswood",
-     "25453"
-    ],
-    [
-     "yashaswood",
-     "44954"
-    ],
-    [
-     "yashaswood",
-     "23950"
     ]
    ],
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0065",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9986,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
-     "barchairs",
-     "87719"
+     "razco",
+     "93513"
     ],
     [
      "barchairs",
      "78952"
     ],
     [
-     "razco",
-     "93513"
+     "barchairs",
+     "87719"
     ],
     [
      "barchairs",
@@ -2215,7 +2215,7 @@
      "87772"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -2226,29 +2226,29 @@
    "id": "fur-0066",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7438,
-   "vertical_detected": false,
+   "score": 0.7736,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
-     "zaga",
-     "36434"
+     "razco",
+     "21371"
     ],
     [
      "homedecor",
-     "26306"
+     "41820"
     ],
     [
      "homedecor",
-     "34611"
+     "34574"
     ],
     [
-     "vdivani",
-     "2994"
+     "homedecor",
+     "34565"
     ],
     [
      "barchairs",
-     "14170"
+     "63806"
     ]
    ],
    "type_first": true,
@@ -2260,21 +2260,17 @@
    "id": "fur-0069",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8103,
+   "score": 0.8552,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
     [
      "homedecor",
-     "31321"
-    ],
-    [
-     "betili",
-     "103834"
+     "5912"
     ],
     [
      "homedecor",
-     "23446"
+     "7612"
     ],
     [
      "homedecor",
@@ -2282,13 +2278,17 @@
     ],
     [
      "homedecor",
-     "7599"
+     "23454"
+    ],
+    [
+     "homedecor",
+     "23451"
     ]
    ],
    "type_first": true,
-   "type_in_five": 1.0,
-   "style_first": true,
-   "style_in_five": 0.6
+   "type_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0070",
@@ -2296,7 +2296,7 @@
    "source": "shop",
    "score": 0.9996,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
     [
      "barchairs",
@@ -2304,7 +2304,7 @@
     ],
     [
      "razco",
-     "93513"
+     "76077"
     ],
     [
      "barchairs",
@@ -2312,15 +2312,15 @@
     ],
     [
      "razco",
-     "55975"
+     "93537"
     ],
     [
      "razco",
-     "34524"
+     "93513"
     ]
    ],
    "type_first": true,
-   "type_in_five": 1.0,
+   "type_in_five": 0.6,
    "style_first": true,
    "style_in_five": 1.0
   },
@@ -2328,13 +2328,17 @@
    "id": "fur-0071",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8925,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "barchairs",
      "29421"
+    ],
+    [
+     "barchairs",
+     "29408"
     ],
     [
      "betili",
@@ -2345,12 +2349,8 @@
      "501088"
     ],
     [
-     "betili",
-     "110458"
-    ],
-    [
-     "betili",
-     "502965"
+     "zaga",
+     "35111"
     ]
    ],
    "item_first": true,
@@ -2364,44 +2364,56 @@
    "id": "fur-0072",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.699,
+   "score": 0.7173,
    "vertical_detected": false,
    "kind_detected": "",
    "first_five": [
     [
      "homedecor",
+     "39499"
+    ],
+    [
+     "vdivani",
+     "7751"
+    ],
+    [
+     "zaga",
+     "17351"
+    ],
+    [
+     "kare",
+     "127026"
+    ],
+    [
+     "homedecor",
      "36210"
-    ],
-    [
-     "betili",
-     "506141"
-    ],
-    [
-     "betili",
-     "111042"
-    ],
-    [
-     "visionsee",
-     "609"
-    ],
-    [
-     "betili",
-     "104236"
     ]
    ],
    "type_first": true,
-   "type_in_five": 0.6,
+   "type_in_five": 0.8,
    "style_first": false,
-   "style_in_five": 0.8
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0074",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7464,
+   "score": 0.8122,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "homedecor",
+     "22912"
+    ],
+    [
+     "homedecor",
+     "13069"
+    ],
+    [
+     "homedecor",
+     "22922"
+    ],
     [
      "kare",
      "16505"
@@ -2409,18 +2421,6 @@
     [
      "betili",
      "111146"
-    ],
-    [
-     "vdivani",
-     "8253"
-    ],
-    [
-     "homedecor",
-     "22912"
-    ],
-    [
-     "vdivani",
-     "1385"
     ]
    ],
    "type_first": true,
@@ -2460,7 +2460,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 1.0
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0078",
@@ -2534,33 +2534,33 @@
    "id": "fur-0081",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9232,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
     [
      "tzemer",
-     "16126"
+     "8044"
     ],
     [
      "tzemer",
-     "2532"
+     "8005"
     ],
     [
      "tzemer",
-     "9404"
+     "8020"
     ],
     [
      "tzemer",
-     "9424"
+     "4630"
     ],
     [
      "tzemer",
-     "13332"
+     "8026"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -2570,7 +2570,7 @@
    "id": "fur-0082",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9016,
+   "score": 0.9376,
    "vertical_detected": false,
    "kind_detected": "office_chair",
    "first_five": [
@@ -2580,31 +2580,31 @@
     ],
     [
      "keisar",
-     "31760"
+     "32066"
     ],
     [
      "keisar",
-     "32066"
+     "31760"
+    ],
+    [
+     "barchairs",
+     "58372"
     ],
     [
      "waxman",
      "18077"
-    ],
-    [
-     "waxman",
-     "44582"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0083",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9129,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -2622,11 +2622,11 @@
     ],
     [
      "homedecor",
-     "2675"
+     "32917"
     ],
     [
-     "lilachrahitim",
-     "38838"
+     "homedecor",
+     "11823"
     ]
    ],
    "item_first": true,
@@ -2674,10 +2674,14 @@
    "id": "fur-0086",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7715,
+   "score": 0.7851,
    "vertical_detected": false,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "39480"
+    ],
     [
      "tzemer",
      "15478"
@@ -2693,10 +2697,6 @@
     [
      "tzemer",
      "39484"
-    ],
-    [
-     "tzemer",
-     "16177"
     ]
    ],
    "type_first": true,
@@ -2708,7 +2708,7 @@
    "id": "fur-0087",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9259,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -2750,7 +2750,7 @@
    "first_five": [
     [
      "betili",
-     "505136"
+     "505126"
     ],
     [
      "betili",
@@ -2758,7 +2758,7 @@
     ],
     [
      "betili",
-     "505126"
+     "505136"
     ],
     [
      "betili",
@@ -2766,7 +2766,7 @@
     ],
     [
      "betili",
-     "505123"
+     "505138"
     ]
    ],
    "type_first": true,
@@ -2778,10 +2778,14 @@
    "id": "fur-0089",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9282,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "2438"
+    ],
     [
      "tzemer",
      "14015"
@@ -2792,23 +2796,19 @@
     ],
     [
      "tzemer",
-     "13332"
+     "8203"
     ],
     [
      "tzemer",
-     "4782"
-    ],
-    [
-     "tzemer",
-     "4919"
+     "2426"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0090",
@@ -2832,11 +2832,11 @@
     ],
     [
      "chaircoil",
-     "31127"
+     "27610"
     ],
     [
      "chaircoil",
-     "27610"
+     "31127"
     ]
    ],
    "type_first": true,
@@ -2848,37 +2848,37 @@
    "id": "fur-0091",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.7453,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "homedecor",
-     "23141"
+     "31614"
     ],
     [
      "homedecor",
-     "25554"
+     "31630"
     ],
     [
      "homedecor",
-     "25555"
+     "23032"
     ],
     [
      "homedecor",
-     "17498"
+     "39345"
     ],
     [
      "homedecor",
-     "17503"
+     "39356"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.0
+   "style_first": true,
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0093",
@@ -2890,11 +2890,11 @@
    "first_five": [
     [
      "barchairs",
-     "108228"
+     "108204"
     ],
     [
      "barchairs",
-     "108204"
+     "108228"
     ],
     [
      "barchairs",
@@ -2905,11 +2905,11 @@
      "18796"
     ],
     [
-     "nammal",
-     "18801"
+     "visionsee",
+     "2208"
     ]
    ],
-   "item_first": true,
+   "item_first": false,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -2937,8 +2937,8 @@
      "3503"
     ],
     [
-     "nammal",
-     "32992"
+     "italsofa",
+     "F2644354TA39H0049114"
     ],
     [
      "kare",
@@ -2954,7 +2954,7 @@
    "id": "fur-0095",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.983,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -2963,20 +2963,20 @@
      "7092"
     ],
     [
+     "shorpitronot",
+     "7112"
+    ],
+    [
+     "sirshome",
+     "20933"
+    ],
+    [
      "sirshome",
      "20926"
     ],
     [
      "homedecor",
-     "19852"
-    ],
-    [
-     "homedecor",
-     "9043"
-    ],
-    [
-     "homedecor",
-     "12383"
+     "5015"
     ]
    ],
    "item_first": true,
@@ -2984,7 +2984,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 1.0
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0096",
@@ -3012,22 +3012,26 @@
     ],
     [
      "barchairs",
-     "81423"
+     "138132"
     ]
    ],
    "type_first": true,
    "type_in_five": 0.4,
    "style_first": false,
-   "style_in_five": 0.4
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0098",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9139,
+   "score": 0.9192,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "nammal",
+     "35898"
+    ],
     [
      "nammal",
      "36221"
@@ -3039,10 +3043,6 @@
     [
      "nammal",
      "36118"
-    ],
-    [
-     "nammal",
-     "35898"
     ],
     [
      "nammal",
@@ -3058,7 +3058,7 @@
    "id": "fur-0099",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9566,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -3100,6 +3100,10 @@
    "first_five": [
     [
      "homedecor",
+     "43511"
+    ],
+    [
+     "homedecor",
      "20674"
     ],
     [
@@ -3113,13 +3117,9 @@
     [
      "betili",
      "111935"
-    ],
-    [
-     "homedecor",
-     "6707"
     ]
    ],
-   "item_first": true,
+   "item_first": false,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -3130,10 +3130,18 @@
    "id": "fur-0101",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7365,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "lilachrahitim",
+     "38029"
+    ],
+    [
+     "lilachrahitim",
+     "32809"
+    ],
     [
      "lilachrahitim",
      "23222"
@@ -3143,22 +3151,14 @@
      "21871"
     ],
     [
-     "yashaswood",
-     "21760"
-    ],
-    [
      "lilachrahitim",
-     "21880"
-    ],
-    [
-     "lilachrahitim",
-     "5006"
+     "5028"
     ]
    ],
-   "type_first": false,
+   "type_first": true,
    "type_in_five": 0.4,
-   "style_first": false,
-   "style_in_five": 0.2
+   "style_first": true,
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0102",
@@ -3170,11 +3170,11 @@
    "first_five": [
     [
      "betili",
-     "109014"
+     "109018"
     ],
     [
      "betili",
-     "109018"
+     "109022"
     ],
     [
      "betili",
@@ -3182,11 +3182,11 @@
     ],
     [
      "betili",
-     "109026"
+     "109010"
     ],
     [
      "betili",
-     "109022"
+     "109026"
     ]
    ],
    "type_first": true,
@@ -3211,28 +3211,28 @@
      "11000"
     ],
     [
-     "barchairs",
-     "6187"
-    ],
-    [
      "lilachrahitim",
      "21446"
     ],
     [
      "lilachrahitim",
      "21475"
+    ],
+    [
+     "razco",
+     "76123"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0106",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7654,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -3246,15 +3246,15 @@
     ],
     [
      "zaga",
+     "20333"
+    ],
+    [
+     "zaga",
      "29659"
     ],
     [
      "zaga",
      "29657"
-    ],
-    [
-     "zaga",
-     "23285"
     ]
    ],
    "item_first": true,
@@ -3278,6 +3278,10 @@
     ],
     [
      "homedecor",
+     "40049"
+    ],
+    [
+     "homedecor",
      "39382"
     ],
     [
@@ -3287,10 +3291,6 @@
     [
      "betili",
      "110898"
-    ],
-    [
-     "betili",
-     "110699"
     ]
    ],
    "type_first": true,
@@ -3302,7 +3302,7 @@
    "id": "fur-0108",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9793,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -3315,16 +3315,16 @@
      "109911"
     ],
     [
+     "homedecor",
+     "41439"
+    ],
+    [
      "betili",
      "109909"
     ],
     [
      "betili",
      "111042"
-    ],
-    [
-     "homedecor",
-     "41439"
     ]
    ],
    "item_first": true,
@@ -3356,7 +3356,7 @@
     ],
     [
      "betili",
-     "505138"
+     "505133"
     ],
     [
      "betili",
@@ -3372,46 +3372,50 @@
    "id": "fur-0112",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9016,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "homedecor",
+     "39650"
+    ],
+    [
+     "homedecor",
+     "39430"
+    ],
     [
      "betili",
      "110751"
     ],
     [
      "homedecor",
-     "32652"
+     "34300"
     ],
     [
      "homedecor",
-     "32611"
-    ],
-    [
-     "homedecor",
-     "22756"
-    ],
-    [
-     "homedecor",
-     "33930"
+     "30792"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
+   "style_first": true,
    "style_in_five": 0.8
   },
   {
    "id": "fur-0113",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9656,
+   "score": 0.9704,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "8020"
+    ],
     [
      "tzemer",
      "8044"
@@ -3427,16 +3431,12 @@
     [
      "tzemer",
      "37878"
-    ],
-    [
-     "tzemer",
-     "22656"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0114",
@@ -3448,7 +3448,7 @@
    "first_five": [
     [
      "design2easy",
-     "7207"
+     "7203"
     ],
     [
      "design2easy",
@@ -3456,36 +3456,32 @@
     ],
     [
      "design2easy",
-     "7198"
-    ],
-    [
-     "design2easy",
-     "7203"
+     "7207"
     ],
     [
      "design2easy",
      "7201"
+    ],
+    [
+     "design2easy",
+     "10191"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.0
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0115",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8055,
+   "score": 0.8041,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
-    [
-     "barchairs",
-     "2364"
-    ],
     [
      "barchairs",
      "142512"
@@ -3501,11 +3497,15 @@
     [
      "lilachrahitim",
      "33271"
+    ],
+    [
+     "lilachrahitim",
+     "33281"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
+   "style_first": true,
    "style_in_five": 0.4
   },
   {
@@ -3525,20 +3525,20 @@
      "4440"
     ],
     [
+     "homedecor",
+     "19813"
+    ],
+    [
+     "lilachrahitim",
+     "14905"
+    ],
+    [
      "lilachrahitim",
      "39395"
-    ],
-    [
-     "lilachrahitim",
-     "4872"
-    ],
-    [
-     "arista",
-     "3540"
     ]
    ],
    "type_first": false,
-   "type_in_five": 0.4,
+   "type_in_five": 0.2,
    "style_first": false,
    "style_in_five": 0.0
   },
@@ -3556,6 +3556,10 @@
     ],
     [
      "betili",
+     "505132"
+    ],
+    [
+     "betili",
      "505122"
     ],
     [
@@ -3565,10 +3569,6 @@
     [
      "betili",
      "505137"
-    ],
-    [
-     "betili",
-     "505132"
     ]
    ],
    "type_first": true,
@@ -3580,7 +3580,7 @@
    "id": "fur-0122",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9335,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -3594,15 +3594,15 @@
     ],
     [
      "homedecor",
-     "33306"
-    ],
-    [
-     "homedecor",
      "30767"
     ],
     [
      "homedecor",
      "30910"
+    ],
+    [
+     "homedecor",
+     "33306"
     ]
    ],
    "item_first": true,
@@ -3616,35 +3616,35 @@
    "id": "fur-0123",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.5653,
+   "score": 0.5944,
    "vertical_detected": false,
-   "kind_detected": "home_textile",
+   "kind_detected": "",
    "first_five": [
     [
-     "tzemer",
-     "34689"
+     "kare",
+     "17839"
     ],
     [
-     "tzemer",
-     "34921"
+     "kare",
+     "16999"
     ],
     [
-     "tzemer",
-     "16908"
+     "kare",
+     "144346"
     ],
     [
-     "tzemer",
-     "36354"
+     "kare",
+     "144348"
     ],
     [
-     "tzemer",
-     "35550"
+     "kare",
+     "144344"
     ]
    ],
-   "type_first": true,
-   "type_in_five": 1.0,
-   "style_first": true,
-   "style_in_five": 1.0
+   "type_first": false,
+   "type_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0124",
@@ -3664,15 +3664,15 @@
     ],
     [
      "homedecor",
+     "43507"
+    ],
+    [
+     "homedecor",
+     "43511"
+    ],
+    [
+     "homedecor",
      "20674"
-    ],
-    [
-     "betili",
-     "111934"
-    ],
-    [
-     "betili",
-     "111942"
     ]
    ],
    "item_first": true,
@@ -3700,21 +3700,21 @@
     ],
     [
      "betili",
-     "109042"
-    ],
-    [
-     "betili",
      "109050"
     ],
     [
      "betili",
-     "109034"
+     "109054"
+    ],
+    [
+     "betili",
+     "109042"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0126",
@@ -3729,26 +3729,26 @@
      "6354"
     ],
     [
+     "razco",
+     "108494"
+    ],
+    [
      "barchairs",
      "100824"
     ],
     [
      "barchairs",
+     "96662"
+    ],
+    [
+     "barchairs",
      "131096"
-    ],
-    [
-     "barchairs",
-     "116896"
-    ],
-    [
-     "barchairs",
-     "42492"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 1.0
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0127",
@@ -3833,6 +3833,10 @@
      "81397"
     ],
     [
+     "lilachrahitim",
+     "21475"
+    ],
+    [
      "kalnoach",
      "1532"
     ],
@@ -3843,14 +3847,10 @@
     [
      "kare",
      "114110"
-    ],
-    [
-     "homedecor",
-     "9899"
     ]
    ],
    "type_first": false,
-   "type_in_five": 0.4,
+   "type_in_five": 0.2,
    "style_first": true,
    "style_in_five": 0.4
   },
@@ -3858,10 +3858,14 @@
    "id": "fur-0130",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9531,
+   "score": 0.9962,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "barchairs",
+     "74966"
+    ],
     [
      "shorpitronot",
      "9614"
@@ -3869,10 +3873,6 @@
     [
      "shorpitronot",
      "9613"
-    ],
-    [
-     "shorpitronot",
-     "9616"
     ],
     [
      "barchairs",
@@ -3894,34 +3894,34 @@
    "id": "fur-0131",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9357,
+   "score": 0.9993,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
+    [
+     "sirshome",
+     "17388"
+    ],
     [
      "sirshome",
      "14754"
     ],
     [
      "sirshome",
-     "17873"
+     "14757"
     ],
     [
      "sirshome",
-     "23069"
+     "14802"
     ],
     [
      "sirshome",
-     "9950"
-    ],
-    [
-     "sirshome",
-     "13495"
+     "18387"
     ]
    ],
-   "type_first": true,
-   "type_in_five": 1.0,
-   "style_first": false,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
    "style_in_five": 0.2
   },
   {
@@ -3941,16 +3941,16 @@
      "15832"
     ],
     [
+     "sirshome",
+     "35404"
+    ],
+    [
      "homedecor",
      "2799"
     ],
     [
      "sirshome",
      "23069"
-    ],
-    [
-     "sirshome",
-     "35692"
     ]
    ],
    "type_first": true,
@@ -3976,15 +3976,15 @@
     ],
     [
      "cohencenter",
+     "4192"
+    ],
+    [
+     "cohencenter",
      "8117"
     ],
     [
      "cohencenter",
      "5654"
-    ],
-    [
-     "cohencenter",
-     "7142"
     ]
    ],
    "type_first": true,
@@ -3996,13 +3996,21 @@
    "id": "fur-0138",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7881,
-   "vertical_detected": false,
+   "score": 0.9643,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
+     "vdivani",
+     "3414"
+    ],
+    [
      "betili",
      "601247"
+    ],
+    [
+     "vdivani",
+     "8252"
     ],
     [
      "vdivani",
@@ -4011,20 +4019,12 @@
     [
      "kare",
      "1323"
-    ],
-    [
-     "kare",
-     "994"
-    ],
-    [
-     "kare",
-     "993"
     ]
    ],
    "type_first": true,
-   "type_in_five": 0.4,
-   "style_first": false,
-   "style_in_five": 0.0
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0139",
@@ -4064,10 +4064,14 @@
    "id": "fur-0140",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8499,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "sirshome",
+     "23318"
+    ],
     [
      "betili",
      "100241"
@@ -4077,30 +4081,26 @@
      "100240"
     ],
     [
-     "sirshome",
-     "23318"
+     "barchairs",
+     "69043"
     ],
     [
-     "lilachrahitim",
-     "36543"
-    ],
-    [
-     "betili",
-     "100656"
+     "homedecor",
+     "11836"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0142",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8656,
+   "score": 0.9787,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -4114,15 +4114,15 @@
     ],
     [
      "barchairs",
-     "63767"
-    ],
-    [
-     "barchairs",
      "63732"
     ],
     [
-     "betili",
-     "110579"
+     "barchairs",
+     "63767"
+    ],
+    [
+     "sirshome",
+     "35180"
     ]
    ],
    "item_first": true,
@@ -4130,7 +4130,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0143",
@@ -4157,20 +4157,20 @@
      "43505"
     ],
     [
-     "betili",
-     "111935"
+     "zaga",
+     "17800"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0144",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8879,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -4192,7 +4192,7 @@
     ],
     [
      "nammal",
-     "30491"
+     "24431"
     ]
    ],
    "item_first": true,
@@ -4206,33 +4206,33 @@
    "id": "fur-0145",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.733,
+   "score": 0.8129,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
+    [
+     "barchairs",
+     "156483"
+    ],
+    [
+     "barchairs",
+     "156477"
+    ],
     [
      "barchairs",
      "70628"
     ],
     [
-     "barchairs",
-     "74483"
-    ],
-    [
      "shorpitronot",
-     "9611"
-    ],
-    [
-     "barchairs",
-     "13436"
+     "7146"
     ],
     [
      "homedecor",
-     "11082"
+     "4371"
     ]
    ],
-   "type_first": true,
-   "type_in_five": 1.0,
+   "type_first": false,
+   "type_in_five": 0.6,
    "style_first": false,
    "style_in_five": 0.0
   },
@@ -4261,8 +4261,8 @@
      "601129"
     ],
     [
-     "kare",
-     "156518"
+     "homedecor",
+     "13069"
     ]
    ],
    "type_first": true,
@@ -4274,29 +4274,29 @@
    "id": "fur-0147",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.733,
+   "score": 0.7441,
    "vertical_detected": false,
    "kind_detected": "",
    "first_five": [
+    [
+     "kare",
+     "10460"
+    ],
+    [
+     "kare",
+     "53584"
+    ],
     [
      "betili",
      "500581"
     ],
     [
-     "betili",
-     "500978"
+     "kare",
+     "1034"
     ],
     [
-     "betili",
-     "500582"
-    ],
-    [
-     "betili",
-     "339415"
-    ],
-    [
-     "betili",
-     "334587"
+     "kare",
+     "10441"
     ]
    ],
    "type_first": false,
@@ -4356,11 +4356,11 @@
     ],
     [
      "homedecor",
-     "27604"
+     "24444"
     ],
     [
      "homedecor",
-     "24444"
+     "27604"
     ],
     [
      "homedecor",
@@ -4378,10 +4378,14 @@
    "id": "fur-0151",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7664,
+   "score": 0.7758,
    "vertical_detected": false,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "chancehome",
+     "17276"
+    ],
     [
      "betili",
      "502898"
@@ -4392,55 +4396,51 @@
     ],
     [
      "betili",
-     "505131"
-    ],
-    [
-     "betili",
-     "505121"
-    ],
-    [
-     "betili",
      "505136"
+    ],
+    [
+     "betili",
+     "505131"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": true,
-   "style_in_five": 1.0
+   "style_first": false,
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0152",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8866,
+   "score": 0.9911,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "furniture",
    "first_five": [
+    [
+     "barchairs",
+     "137626"
+    ],
+    [
+     "keisar",
+     "33739"
+    ],
     [
      "barchairs",
      "137631"
     ],
     [
-     "lilachrahitim",
-     "11239"
+     "keisar",
+     "17318"
     ],
     [
-     "barchairs",
-     "137680"
-    ],
-    [
-     "barchairs",
-     "76452"
-    ],
-    [
-     "lilachrahitim",
-     "41276"
+     "keisar",
+     "4151"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.6,
+   "type_in_five": 1.0,
    "style_first": true,
    "style_in_five": 0.4
   },
@@ -4488,10 +4488,6 @@
    "first_five": [
     [
      "homedecor",
-     "20205"
-    ],
-    [
-     "homedecor",
      "20212"
     ],
     [
@@ -4499,12 +4495,16 @@
      "20201"
     ],
     [
-     "betili",
-     "106514"
+     "homedecor",
+     "20205"
+    ],
+    [
+     "chancehome",
+     "18776"
     ],
     [
      "betili",
-     "106513"
+     "106514"
     ]
    ],
    "type_first": true,
@@ -4516,37 +4516,37 @@
    "id": "fur-0156",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7181,
-   "vertical_detected": false,
-   "kind_detected": "",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "home_textile",
    "first_five": [
     [
      "boxstyle",
      "23656"
     ],
     [
-     "betili",
-     "323440"
+     "tzemer",
+     "46681"
     ],
     [
-     "betili",
-     "ע.יד SILKON שחור אפור"
+     "tzemer",
+     "12284"
     ],
     [
-     "kare",
-     "126731"
+     "tzemer",
+     "43144"
     ],
     [
-     "betili",
-     "ORLEANS אפור כהה"
+     "tzemer",
+     "7514"
     ]
    ],
    "item_first": true,
    "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.4,
+   "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0157",
@@ -4622,7 +4622,7 @@
    "id": "fur-0159",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8738,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -4643,8 +4643,8 @@
      "111303"
     ],
     [
-     "betili",
-     "111972"
+     "visionsee",
+     "2347"
     ]
    ],
    "item_first": true,
@@ -4658,35 +4658,35 @@
    "id": "fur-0161",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9472,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
-    [
-     "betili",
-     "103834"
-    ],
     [
      "homedecor",
      "31321"
     ],
     [
      "homedecor",
-     "31325"
-    ],
-    [
-     "homedecor",
-     "31323"
+     "31327"
     ],
     [
      "betili",
-     "103835"
+     "103834"
+    ],
+    [
+     "homedecor",
+     "32274"
+    ],
+    [
+     "homedecor",
+     "32275"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
-   "type_in_five": 1.0,
+   "type_in_five": 0.4,
    "style_first": true,
    "style_in_five": 0.4
   },
@@ -4694,10 +4694,14 @@
    "id": "fur-0164",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8956,
+   "score": 0.9413,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "cohencenter",
+     "893"
+    ],
     [
      "cohencenter",
      "3068"
@@ -4713,16 +4717,12 @@
     [
      "cohencenter",
      "3630"
-    ],
-    [
-     "cohencenter",
-     "5700"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0165",
@@ -4832,7 +4832,7 @@
    "id": "fur-0169",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8678,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -4842,19 +4842,19 @@
     ],
     [
      "homedecor",
-     "10909"
+     "27434"
     ],
     [
      "homedecor",
-     "26614"
+     "27420"
     ],
     [
      "homedecor",
-     "26610"
+     "25789"
     ],
     [
      "homedecor",
-     "10917"
+     "25774"
     ]
    ],
    "item_first": true,
@@ -4902,13 +4902,13 @@
    "id": "fur-0171",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9963,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "office_chair",
    "first_five": [
     [
-     "barchairs",
-     "138077"
+     "keisar",
+     "36747"
     ],
     [
      "keisar",
@@ -4916,18 +4916,18 @@
     ],
     [
      "barchairs",
-     "138070"
+     "138077"
     ],
     [
      "keisar",
      "26198"
     ],
     [
-     "keisar",
-     "36747"
+     "barchairs",
+     "138070"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -4938,37 +4938,37 @@
    "id": "fur-0173",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8557,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "furniture",
    "first_five": [
     [
      "homedecor",
+     "40734"
+    ],
+    [
+     "homedecor",
+     "40726"
+    ],
+    [
+     "homedecor",
+     "40710"
+    ],
+    [
+     "homedecor",
+     "40699"
+    ],
+    [
+     "homedecor",
      "37254"
-    ],
-    [
-     "homedecor",
-     "35785"
-    ],
-    [
-     "homedecor",
-     "35757"
-    ],
-    [
-     "homedecor",
-     "35790"
-    ],
-    [
-     "betili",
-     "107678"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.4,
-   "style_first": false,
-   "style_in_five": 0.0
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0174",
@@ -5008,7 +5008,7 @@
    "id": "fur-0176",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7958,
+   "score": 0.8033,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
@@ -5040,7 +5040,7 @@
    "id": "fur-0177",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7859,
+   "score": 0.8303,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -5050,19 +5050,19 @@
     ],
     [
      "lilachrahitim",
+     "40267"
+    ],
+    [
+     "lilachrahitim",
+     "6896"
+    ],
+    [
+     "lilachrahitim",
      "6856"
     ],
     [
      "lilachrahitim",
-     "6864"
-    ],
-    [
-     "lilachrahitim",
-     "10183"
-    ],
-    [
-     "lilachrahitim",
-     "6868"
+     "6919"
     ]
    ],
    "type_first": true,
@@ -5074,10 +5074,18 @@
    "id": "fur-0178",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8221,
+   "score": 0.8395,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "lilachrahitim",
+     "41105"
+    ],
+    [
+     "rahitli",
+     "5411"
+    ],
     [
      "rahitli",
      "2654"
@@ -5087,16 +5095,8 @@
      "5415"
     ],
     [
-     "rahitli",
-     "5411"
-    ],
-    [
-     "rahitli",
-     "3925"
-    ],
-    [
-     "rahitli",
-     "2655"
+     "yashaswood",
+     "42153"
     ]
    ],
    "type_first": true,
@@ -5118,6 +5118,10 @@
     ],
     [
      "tzemer",
+     "8203"
+    ],
+    [
+     "tzemer",
      "13354"
     ],
     [
@@ -5126,11 +5130,7 @@
     ],
     [
      "tzemer",
-     "9404"
-    ],
-    [
-     "tzemer",
-     "13332"
+     "2438"
     ]
    ],
    "type_first": true,
@@ -5142,37 +5142,37 @@
    "id": "fur-0181",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.5796,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
-     "yashaswood",
-     "48075"
+     "shorpitronot",
+     "7167"
     ],
     [
-     "kare",
-     "144379"
+     "barchairs",
+     "101649"
     ],
     [
-     "yashaswood",
-     "23130"
+     "shorpitronot",
+     "7159"
     ],
     [
-     "lilachrahitim",
-     "36430"
+     "barchairs",
+     "62413"
     ],
     [
-     "nammal",
-     "28775"
+     "shorpitronot",
+     "7128"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
-   "type_in_five": 0.2,
-   "style_first": false,
-   "style_in_five": 0.0
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0182",
@@ -5228,15 +5228,15 @@
     ],
     [
      "nammal",
-     "25205"
+     "25771"
+    ],
+    [
+     "homedecor",
+     "40742"
     ],
     [
      "nammal",
-     "25721"
-    ],
-    [
-     "nammal",
-     "25938"
+     "25215"
     ]
    ],
    "type_first": true,
@@ -5257,20 +5257,20 @@
      "44346"
     ],
     [
-     "lilachrahitim",
-     "11127"
-    ],
-    [
-     "chancehome",
-     "23183"
+     "homedecor",
+     "11710"
     ],
     [
      "homedecor",
-     "11726"
+     "11711"
     ],
     [
      "homedecor",
-     "11721"
+     "11720"
+    ],
+    [
+     "barchairs",
+     "77596"
     ]
    ],
    "type_first": true,
@@ -5295,20 +5295,20 @@
      "141645"
     ],
     [
+     "homedecor",
+     "7146"
+    ],
+    [
      "chaircoil",
      "32277"
     ],
     [
-     "barchairs",
-     "125452"
-    ],
-    [
      "homedecor",
-     "7146"
+     "20803"
     ]
    ],
    "type_first": true,
-   "type_in_five": 0.4,
+   "type_in_five": 0.2,
    "style_first": false,
    "style_in_five": 0.0
   },
@@ -5322,15 +5322,11 @@
    "first_five": [
     [
      "betili",
+     "109177"
+    ],
+    [
+     "betili",
      "109179"
-    ],
-    [
-     "betili",
-     "109181"
-    ],
-    [
-     "betili",
-     "109180"
     ],
     [
      "betili",
@@ -5338,7 +5334,11 @@
     ],
     [
      "betili",
-     "109177"
+     "109180"
+    ],
+    [
+     "betili",
+     "109181"
     ]
    ],
    "type_first": true,
@@ -5367,18 +5367,18 @@
      "היילנד כחול 1209 19"
     ],
     [
-     "tzemer",
-     "46336"
+     "simplywood",
+     "85530"
     ],
     [
      "tzemer",
-     "46046"
+     "46336"
     ]
    ],
    "type_first": true,
-   "type_in_five": 0.6,
+   "type_in_five": 0.4,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0191",
@@ -5397,16 +5397,16 @@
      "601009"
     ],
     [
+     "vdivani",
+     "4772"
+    ],
+    [
      "barchairs",
      "94661"
     ],
     [
-     "betili",
-     "601209"
-    ],
-    [
-     "betili",
-     "503712"
+     "chaircoil",
+     "27854"
     ]
    ],
    "type_first": true,
@@ -5428,57 +5428,57 @@
     ],
     [
      "barchairs",
-     "106510"
-    ],
-    [
-     "barchairs",
      "124270"
     ],
     [
-     "vdivani",
-     "8398"
+     "barchairs",
+     "100513"
     ],
     [
      "barchairs",
-     "124433"
+     "103758"
+    ],
+    [
+     "barchairs",
+     "106510"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0194",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8988,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
     [
      "tzemer",
-     "2532"
+     "8026"
     ],
     [
      "tzemer",
-     "16138"
+     "8032"
     ],
     [
      "tzemer",
-     "9404"
+     "8044"
     ],
     [
      "tzemer",
-     "16126"
+     "4630"
     ],
     [
      "tzemer",
-     "9344"
+     "8005"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -5497,6 +5497,10 @@
      "3693"
     ],
     [
+     "homedecor",
+     "7890"
+    ],
+    [
      "homepluss",
      "15123"
     ],
@@ -5505,12 +5509,8 @@
      "3679"
     ],
     [
-     "homepluss",
-     "15127"
-    ],
-    [
      "visionsee",
-     "4452"
+     "3709"
     ]
    ],
    "type_first": true,
@@ -5536,34 +5536,30 @@
     ],
     [
      "betili",
+     "109182"
+    ],
+    [
+     "betili",
      "109178"
     ],
     [
      "betili",
-     "109181"
-    ],
-    [
-     "betili",
-     "109182"
+     "109179"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0198",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8813,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
-    [
-     "homedecor",
-     "39324"
-    ],
     [
      "homedecor",
      "39314"
@@ -5574,14 +5570,18 @@
     ],
     [
      "homedecor",
-     "39307"
+     "39324"
+    ],
+    [
+     "homedecor",
+     "39354"
     ],
     [
      "homedecor",
      "39323"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -5592,10 +5592,18 @@
    "id": "fur-0200",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8752,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
+    [
+     "tzemer",
+     "28173"
+    ],
+    [
+     "tzemer",
+     "21098"
+    ],
     [
      "tzemer",
      "28067"
@@ -5607,18 +5615,10 @@
     [
      "tzemer",
      "19427"
-    ],
-    [
-     "tzemer",
-     "21189"
-    ],
-    [
-     "tzemer",
-     "31544"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -5628,10 +5628,18 @@
    "id": "fur-0203",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7763,
+   "score": 0.8062,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "yashaswood",
+     "14073"
+    ],
+    [
+     "yashaswood",
+     "14062"
+    ],
     [
      "yashaswood",
      "14081"
@@ -5643,14 +5651,6 @@
     [
      "yashaswood",
      "8036"
-    ],
-    [
-     "yashaswood",
-     "14088"
-    ],
-    [
-     "yashaswood",
-     "14083"
     ]
    ],
    "type_first": false,
@@ -5662,13 +5662,21 @@
    "id": "fur-0208",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9567,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
     [
      "tzemer",
+     "2426"
+    ],
+    [
+     "tzemer",
      "9371"
+    ],
+    [
+     "tzemer",
+     "7950"
     ],
     [
      "tzemer",
@@ -5677,18 +5685,10 @@
     [
      "tzemer",
      "16126"
-    ],
-    [
-     "tzemer",
-     "13332"
-    ],
-    [
-     "tzemer",
-     "9404"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -5712,15 +5712,15 @@
     ],
     [
      "betili",
+     "507075"
+    ],
+    [
+     "betili",
+     "507074"
+    ],
+    [
+     "betili",
      "507078"
-    ],
-    [
-     "betili",
-     "507076"
-    ],
-    [
-     "betili",
-     "507077"
     ]
    ],
    "type_first": true,
@@ -5732,29 +5732,29 @@
    "id": "fur-0211",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7985,
+   "score": 0.8227,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "nammal",
+     "31945"
+    ],
     [
      "nammal",
      "37539"
     ],
     [
      "nammal",
-     "31945"
+     "31933"
     ],
     [
      "barchairs",
      "118687"
     ],
     [
-     "nammal",
-     "31933"
-    ],
-    [
-     "betili",
-     "105371"
+     "zaga",
+     "35320"
     ]
    ],
    "type_first": true,
@@ -5776,19 +5776,19 @@
     ],
     [
      "tzemer",
-     "34613"
-    ],
-    [
-     "betili",
-     "היקורי אפור כהה"
-    ],
-    [
-     "betili",
-     "שטיח עבודת יד SILKON צבע שחור כחול"
+     "23934"
     ],
     [
      "tzemer",
-     "31544"
+     "9190"
+    ],
+    [
+     "tzemer",
+     "16924"
+    ],
+    [
+     "tzemer",
+     "36436"
     ]
    ],
    "type_first": true,
@@ -5800,29 +5800,29 @@
    "id": "fur-0214",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8795,
+   "score": 0.7762,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
-     "barchairs",
-     "1240"
+     "lilachrahitim",
+     "26708"
     ],
     [
      "barchairs",
-     "10283"
-    ],
-    [
-     "barchairs",
-     "1481"
-    ],
-    [
-     "barchairs",
-     "1492"
+     "140241"
     ],
     [
      "lilachrahitim",
      "3894"
+    ],
+    [
+     "barchairs",
+     "140276"
+    ],
+    [
+     "barchairs",
+     "146578"
     ]
    ],
    "type_first": true,
@@ -5844,19 +5844,19 @@
     ],
     [
      "lilachrahitim",
-     "43254"
-    ],
-    [
-     "lilachrahitim",
      "36708"
     ],
     [
-     "rahitli",
-     "5415"
+     "lilachrahitim",
+     "43254"
     ],
     [
-     "lilachrahitim",
-     "36698"
+     "homedecor",
+     "2738"
+    ],
+    [
+     "chancehome",
+     "23202"
     ]
    ],
    "type_first": true,
@@ -5868,7 +5868,7 @@
    "id": "fur-0217",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9534,
+   "score": 0.9924,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -5890,7 +5890,7 @@
     ],
     [
      "homedecor",
-     "29792"
+     "40167"
     ]
    ],
    "type_first": true,
@@ -5902,10 +5902,14 @@
    "id": "fur-0218",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7803,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "barchairs",
+     "70835"
+    ],
     [
      "barchairs",
      "119068"
@@ -5921,14 +5925,10 @@
     [
      "barchairs",
      "106327"
-    ],
-    [
-     "betili",
-     "108670"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -5972,43 +5972,43 @@
    "id": "fur-0222",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.862,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "home_textile",
    "first_five": [
     [
      "tzemer",
      "8127"
     ],
     [
-     "kare",
-     "126716"
-    ],
-    [
      "tzemer",
      "8120"
     ],
     [
-     "kare",
-     "144005"
+     "tzemer",
+     "9124"
     ],
     [
-     "kare",
-     "144006"
+     "tzemer",
+     "7833"
+    ],
+    [
+     "tzemer",
+     "7514"
     ]
    ],
    "item_first": true,
    "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.4,
+   "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0224",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8945,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -6017,35 +6017,35 @@
      "21375"
     ],
     [
+     "razco",
+     "21269"
+    ],
+    [
      "barchairs",
      "32380"
     ],
     [
+     "vdivani",
+     "3423"
+    ],
+    [
      "razco",
      "56219"
-    ],
-    [
-     "barchairs",
-     "151749"
-    ],
-    [
-     "betili",
-     "501118"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0226",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7574,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
@@ -6057,16 +6057,16 @@
      "137607"
     ],
     [
-     "kalnoach",
-     "1464"
+     "sirshome",
+     "35189"
     ],
     [
-     "nammal",
-     "27547"
+     "zaga",
+     "19806"
     ],
     [
-     "homedecor",
-     "9302"
+     "chaircoil",
+     "30661"
     ]
    ],
    "item_first": true,
@@ -6074,86 +6074,90 @@
    "type_first": true,
    "type_in_five": 0.4,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0227",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8584,
+   "score": 0.8683,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "homedecor",
+     "39325"
+    ],
     [
      "homedecor",
      "22634"
     ],
     [
      "homedecor",
-     "39325"
+     "39298"
+    ],
+    [
+     "homedecor",
+     "39345"
     ],
     [
      "betili",
      "112286"
-    ],
-    [
-     "homedecor",
-     "22649"
-    ],
-    [
-     "homedecor",
-     "39356"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0228",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.6746,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
+     "tzemer",
+     "36367"
+    ],
+    [
+     "kare",
+     "18430"
+    ],
+    [
+     "kare",
+     "17692"
+    ],
+    [
+     "kare",
+     "17691"
+    ],
+    [
      "betili",
      "307068-1"
-    ],
-    [
-     "tzemer",
-     "7822"
-    ],
-    [
-     "homepluss",
-     "8830"
-    ],
-    [
-     "tzemer",
-     "44095"
-    ],
-    [
-     "lilachrahitim",
-     "19512"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
-   "type_in_five": 0.4,
-   "style_first": false,
-   "style_in_five": 0.4
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0230",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8851,
+   "score": 0.9584,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "yashaswood",
+     "54001"
+    ],
     [
      "yashaswood",
      "53993"
@@ -6164,19 +6168,15 @@
     ],
     [
      "yashaswood",
-     "53980"
+     "53984"
     ],
     [
      "yashaswood",
-     "54001"
-    ],
-    [
-     "betili",
-     "103748"
+     "53980"
     ]
    ],
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0231",
@@ -6216,37 +6216,37 @@
    "id": "fur-0232",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7954,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "sirshome",
-     "13860"
+     "12131"
     ],
     [
-     "lilachrahitim",
-     "10136"
+     "sirshome",
+     "17873"
     ],
     [
-     "lilachrahitim",
-     "1907"
+     "sirshome",
+     "23069"
     ],
     [
-     "lilachrahitim",
-     "1952"
+     "sirshome",
+     "12996"
     ],
     [
-     "lilachrahitim",
-     "1953"
+     "sirshome",
+     "14784"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.0
+   "style_first": true,
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0233",
@@ -6270,23 +6270,23 @@
     ],
     [
      "nammal",
-     "30491"
+     "24431"
     ],
     [
-     "betili",
-     "339621"
+     "nammal",
+     "30491"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0234",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.901,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
@@ -6299,16 +6299,16 @@
      "16126"
     ],
     [
-     "betili",
-     "שטיח  HOUSTON דגם 0740/29"
-    ],
-    [
-     "betili",
-     "שטיח איסלנד דגם 0650/26"
+     "tzemer",
+     "7950"
     ],
     [
      "tzemer",
-     "2601"
+     "12215"
+    ],
+    [
+     "tzemer",
+     "12210"
     ]
    ],
    "item_first": true,
@@ -6316,43 +6316,43 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0236",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9211,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
-    [
-     "lilachrahitim",
-     "46008"
-    ],
     [
      "lilachrahitim",
      "1030"
     ],
     [
      "lilachrahitim",
+     "46008"
+    ],
+    [
+     "lilachrahitim",
      "1032"
     ],
     [
-     "homedecor",
-     "3174"
+     "barchairs",
+     "67595"
     ],
     [
-     "vdivani",
-     "4723"
+     "lilachrahitim",
+     "1035"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.6
+   "style_first": true,
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0237",
@@ -6402,19 +6402,19 @@
     ],
     [
      "sirshome",
-     "31378"
-    ],
-    [
-     "sirshome",
      "31371"
     ],
     [
      "sirshome",
-     "18037"
+     "31378"
     ],
     [
-     "sirshome",
-     "26884"
+     "homedecor",
+     "9276"
+    ],
+    [
+     "homedecor",
+     "10615"
     ]
    ],
    "type_first": true,
@@ -6448,7 +6448,7 @@
     ],
     [
      "cohencenter",
-     "5850"
+     "3420"
     ]
    ],
    "type_first": true,
@@ -6460,14 +6460,10 @@
    "id": "fur-0242",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9975,
+   "score": 0.9964,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
-    [
-     "barchairs",
-     "16844"
-    ],
     [
      "barchairs",
      "128482"
@@ -6481,16 +6477,20 @@
      "6506"
     ],
     [
-     "barchairs",
-     "16919"
+     "homedecor",
+     "6530"
+    ],
+    [
+     "homedecor",
+     "19831"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.4
+   "style_first": true,
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0244",
@@ -6505,12 +6505,12 @@
      "40048"
     ],
     [
-     "betili",
-     "111928"
-    ],
-    [
      "homedecor",
      "40049"
+    ],
+    [
+     "betili",
+     "111928"
     ],
     [
      "betili",
@@ -6534,31 +6534,31 @@
    "source": "shop",
    "score": 0.6591,
    "vertical_detected": false,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
     [
      "betili",
      "600419"
     ],
     [
-     "betili",
-     "600257"
+     "kare",
+     "40435"
     ],
     [
-     "betili",
-     "501057"
+     "kare",
+     "40451"
     ],
     [
-     "betili",
-     "600258"
+     "kare",
+     "126658"
     ],
     [
-     "betili",
-     "501604"
+     "kare",
+     "40330"
     ]
    ],
    "type_first": true,
-   "type_in_five": 1.0,
+   "type_in_five": 0.2,
    "style_first": false,
    "style_in_five": 0.0
   },
@@ -6576,6 +6576,10 @@
     ],
     [
      "cohencenter",
+     "878"
+    ],
+    [
+     "cohencenter",
      "1314"
     ],
     [
@@ -6584,11 +6588,7 @@
     ],
     [
      "cohencenter",
-     "6810"
-    ],
-    [
-     "cohencenter",
-     "1328"
+     "3029"
     ]
    ],
    "type_first": true,
@@ -6600,7 +6600,7 @@
    "id": "fur-0247",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9172,
+   "score": 0.9862,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -6618,11 +6618,11 @@
     ],
     [
      "homedecor",
-     "2819"
+     "29792"
     ],
     [
      "barchairs",
-     "82171"
+     "82226"
     ]
    ],
    "item_first": true,
@@ -6636,8 +6636,8 @@
    "id": "fur-0248",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7502,
-   "vertical_detected": false,
+   "score": 0.7738,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
@@ -6650,15 +6650,15 @@
     ],
     [
      "homedecor",
-     "23630"
-    ],
-    [
-     "mizran",
-     "4458"
+     "36362"
     ],
     [
      "homedecor",
-     "19797"
+     "6530"
+    ],
+    [
+     "homedecor",
+     "26916"
     ]
    ],
    "type_first": true,
@@ -6687,12 +6687,12 @@
      "4531"
     ],
     [
-     "zaga",
-     "37825"
-    ],
-    [
      "vdivani",
      "4501"
+    ],
+    [
+     "zaga",
+     "37825"
     ]
    ],
    "type_first": true,
@@ -6714,34 +6714,46 @@
     ],
     [
      "kingmagic",
-     "8074"
+     "8064"
     ],
     [
      "kingmagic",
-     "8064"
+     "8074"
     ],
     [
      "kingmagic",
      "8072"
     ],
     [
-     "betili",
-     "108080"
+     "homedecor",
+     "41058"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0251",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.6528,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "tzemer",
+     "25237"
+    ],
+    [
+     "tzemer",
+     "25239"
+    ],
+    [
+     "tzemer",
+     "25246"
+    ],
     [
      "soltam",
      "209680"
@@ -6749,25 +6761,13 @@
     [
      "soltam",
      "242965"
-    ],
-    [
-     "tzemer",
-     "34047"
-    ],
-    [
-     "tzemer",
-     "43144"
-    ],
-    [
-     "barchairs",
-     "137471"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
-   "type_in_five": 0.2,
-   "style_first": false,
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
    "style_in_five": 0.6
   },
   {
@@ -6784,6 +6784,10 @@
     ],
     [
      "lilachrahitim",
+     "11127"
+    ],
+    [
+     "lilachrahitim",
      "24487"
     ],
     [
@@ -6793,14 +6797,10 @@
     [
      "lilachrahitim",
      "40256"
-    ],
-    [
-     "lilachrahitim",
-     "40260"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -6810,10 +6810,14 @@
    "id": "fur-0255",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8409,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "zaga",
+     "35017"
+    ],
     [
      "zaga",
      "35201"
@@ -6824,23 +6828,19 @@
     ],
     [
      "zaga",
-     "35205"
-    ],
-    [
-     "betili",
-     "103796"
+     "35010"
     ],
     [
      "zaga",
-     "35010"
+     "35205"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.8,
-   "style_first": false,
-   "style_in_five": 0.2
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0256",
@@ -6859,16 +6859,16 @@
      "2994"
     ],
     [
+     "zaga",
+     "40206"
+    ],
+    [
      "vdivani",
-     "2964"
+     "2800"
     ],
     [
-     "homedecor",
-     "26406"
-    ],
-    [
-     "homedecor",
-     "26306"
+     "zaga",
+     "27662"
     ]
    ],
    "type_first": true,
@@ -6880,37 +6880,37 @@
    "id": "fur-0257",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9093,
+   "score": 0.9934,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "furniture",
    "first_five": [
-    [
-     "barchairs",
-     "137616"
-    ],
     [
      "keisar",
      "4195"
+    ],
+    [
+     "vdivani",
+     "2180"
     ],
     [
      "kalnoach",
      "1660"
     ],
     [
-     "homedecor",
-     "2889"
+     "vdivani",
+     "4315"
     ],
     [
      "zaga",
-     "5418"
+     "22170"
     ]
    ],
-   "item_first": true,
-   "item_in_five": true,
-   "type_first": true,
-   "type_in_five": 0.2,
-   "style_first": true,
-   "style_in_five": 0.2
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0258",
@@ -6925,20 +6925,20 @@
      "61451"
     ],
     [
+     "chancehome",
+     "24283"
+    ],
+    [
+     "homedecor",
+     "3225"
+    ],
+    [
      "barchairs",
      "143129"
     ],
     [
-     "barchairs",
-     "7258"
-    ],
-    [
-     "homedecor",
-     "11211"
-    ],
-    [
      "lilachrahitim",
-     "7757"
+     "7663"
     ]
    ],
    "type_first": true,
@@ -6967,12 +6967,12 @@
      "502899"
     ],
     [
-     "betili",
-     "109119"
+     "kalnoach",
+     "5532"
     ],
     [
      "betili",
-     "109122"
+     "109119"
     ]
    ],
    "type_first": true,
@@ -6984,14 +6984,10 @@
    "id": "fur-0260",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.6593,
+   "score": 0.658,
    "vertical_detected": false,
    "kind_detected": "furniture",
    "first_five": [
-    [
-     "barchairs",
-     "28085"
-    ],
     [
      "lilachrahitim",
      "21862"
@@ -7005,8 +7001,12 @@
      "7173"
     ],
     [
-     "barchairs",
-     "7602"
+     "lilachrahitim",
+     "5297"
+    ],
+    [
+     "lilachrahitim",
+     "20785"
     ]
    ],
    "type_first": true,
@@ -7027,6 +7027,10 @@
      "43568"
     ],
     [
+     "homedecor",
+     "44054"
+    ],
+    [
      "betili",
      "112059"
     ],
@@ -7037,10 +7041,6 @@
     [
      "visionsee",
      "4647"
-    ],
-    [
-     "homedecor",
-     "35842"
     ]
    ],
    "item_first": true,
@@ -7048,7 +7048,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0262",
@@ -7072,11 +7072,11 @@
     ],
     [
      "betili",
-     "109137"
+     "109140"
     ],
     [
      "betili",
-     "109136"
+     "109137"
     ]
    ],
    "item_first": true,
@@ -7084,7 +7084,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0264",
@@ -7100,6 +7100,10 @@
     ],
     [
      "arista",
+     "3227"
+    ],
+    [
+     "arista",
      "3244"
     ],
     [
@@ -7109,10 +7113,6 @@
     [
      "arista",
      "3193"
-    ],
-    [
-     "arista",
-     "3227"
     ]
    ],
    "type_first": false,
@@ -7142,11 +7142,11 @@
     ],
     [
      "barchairs",
-     "13296"
+     "74890"
     ],
     [
-     "barchairs",
-     "74890"
+     "razco",
+     "21212"
     ]
    ],
    "type_first": true,
@@ -7158,37 +7158,37 @@
    "id": "fur-0266",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.802,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "",
+   "kind_detected": "furniture",
    "first_five": [
     [
      "sirshome",
-     "13860"
+     "18087"
     ],
     [
      "sirshome",
-     "13926"
+     "9970"
     ],
     [
-     "lilachrahitim",
-     "10136"
+     "sirshome",
+     "18756"
     ],
     [
-     "mizran",
-     "4455"
+     "sirshome",
+     "34568"
     ],
     [
-     "lilachrahitim",
-     "37164"
+     "sirshome",
+     "15411"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.8,
-   "style_first": false,
-   "style_in_five": 0.0
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0267",
@@ -7211,12 +7211,12 @@
      "4543"
     ],
     [
-     "zaga",
-     "37825"
+     "vdivani",
+     "4249"
     ],
     [
      "vdivani",
-     "4241"
+     "4226"
     ]
    ],
    "type_first": true,
@@ -7241,16 +7241,16 @@
      "1004164"
     ],
     [
+     "shorpitronot",
+     "5293"
+    ],
+    [
      "boxstyle",
      "1004924"
     ],
     [
      "boxstyle",
      "1003982"
-    ],
-    [
-     "boxstyle",
-     "1004245"
     ]
    ],
    "item_first": true,
@@ -7298,7 +7298,7 @@
    "id": "fur-0272",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8666,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -7312,15 +7312,15 @@
     ],
     [
      "homedecor",
-     "7992"
+     "19797"
     ],
     [
      "homedecor",
-     "2773"
+     "29738"
     ],
     [
-     "barchairs",
-     "16919"
+     "homedecor",
+     "19821"
     ]
    ],
    "item_first": true,
@@ -7328,41 +7328,41 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0274",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8059,
+   "score": 0.9999,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
+    [
+     "design2easy",
+     "12709"
+    ],
+    [
+     "sirshome",
+     "34904"
+    ],
     [
      "design2easy",
      "12358"
     ],
     [
-     "homedecor",
-     "11039"
+     "lilachrahitim",
+     "27507"
     ],
     [
      "homedecor",
-     "4265"
-    ],
-    [
-     "homedecor",
-     "4375"
-    ],
-    [
-     "homedecor",
-     "5040"
+     "15490"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
-   "style_first": false,
-   "style_in_five": 0.0
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0279",
@@ -7411,20 +7411,20 @@
      "111501"
     ],
     [
+     "homedecor",
+     "41442"
+    ],
+    [
      "betili",
      "111041"
     ],
     [
      "homedecor",
-     "41442"
+     "31301"
     ],
     [
      "homedecor",
      "41452"
-    ],
-    [
-     "homedecor",
-     "31301"
     ]
    ],
    "type_first": true,
@@ -7446,11 +7446,11 @@
     ],
     [
      "barchairs",
-     "23614"
+     "155868"
     ],
     [
      "barchairs",
-     "155868"
+     "155952"
     ],
     [
      "barchairs",
@@ -7458,10 +7458,10 @@
     ],
     [
      "barchairs",
-     "23624"
+     "156002"
     ]
    ],
-   "item_left_catalogue": true,
+   "item_not_indexed": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -7493,7 +7493,7 @@
     ],
     [
      "homedecor",
-     "27605"
+     "27612"
     ]
    ],
    "type_first": true,
@@ -7555,21 +7555,21 @@
     ],
     [
      "chaircoil",
+     "23811"
+    ],
+    [
+     "chaircoil",
      "28015"
     ],
     [
      "chaircoil",
      "3084"
-    ],
-    [
-     "barchairs",
-     "95693"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.4
+   "style_in_five": 0.2
   },
   {
    "id": "fur-0286",
@@ -7588,16 +7588,16 @@
      "25562"
     ],
     [
+     "barchairs",
+     "148737"
+    ],
+    [
      "nammal",
      "25215"
     ],
     [
      "nammal",
      "38289"
-    ],
-    [
-     "vdivani",
-     "3976"
     ]
    ],
    "item_first": true,
@@ -7611,10 +7611,22 @@
    "id": "fur-0287",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7425,
+   "score": 0.754,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
+    [
+     "nammal",
+     "28553"
+    ],
+    [
+     "kalnoach",
+     "5493"
+    ],
+    [
+     "nammal",
+     "26522"
+    ],
     [
      "kalnoach",
      "5575"
@@ -7622,21 +7634,9 @@
     [
      "nammal",
      "35609"
-    ],
-    [
-     "chaircoil",
-     "31706"
-    ],
-    [
-     "kalnoach",
-     "5493"
-    ],
-    [
-     "chaircoil",
-     "31175"
     ]
    ],
-   "type_first": true,
+   "type_first": false,
    "type_in_five": 0.4,
    "style_first": true,
    "style_in_five": 1.0
@@ -7645,10 +7645,14 @@
    "id": "fur-0288",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.7027,
-   "vertical_detected": false,
-   "kind_detected": "",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "furniture",
    "first_five": [
+    [
+     "zaga",
+     "17840"
+    ],
     [
      "zaga",
      "32905"
@@ -7659,23 +7663,19 @@
     ],
     [
      "zaga",
-     "47447"
+     "25419"
     ],
     [
      "zaga",
-     "17840"
-    ],
-    [
-     "betili",
-     "103060"
+     "32898"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
-   "type_in_five": 0.8,
-   "style_first": false,
-   "style_in_five": 0.2
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0289",
@@ -7715,7 +7715,7 @@
    "id": "fur-0290",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.9753,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -7728,16 +7728,16 @@
      "111042"
     ],
     [
-     "betili",
-     "109911"
-    ],
-    [
      "homedecor",
      "31301"
     ],
     [
      "betili",
-     "111502"
+     "109911"
+    ],
+    [
+     "homedecor",
+     "39450"
     ]
    ],
    "item_first": true,
@@ -7785,7 +7785,7 @@
    "id": "fur-0292",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8728,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -7798,16 +7798,16 @@
      "43856"
     ],
     [
-     "homedecor",
-     "43793"
+     "zaga",
+     "48149"
     ],
     [
-     "betili",
-     "112291"
+     "zaga",
+     "48039"
     ],
     [
-     "betili",
-     "112384"
+     "zaga",
+     "45778"
     ]
    ],
    "item_first": true,
@@ -7827,6 +7827,10 @@
    "first_five": [
     [
      "betili",
+     "505121"
+    ],
+    [
+     "betili",
      "505131"
     ],
     [
@@ -7835,15 +7839,11 @@
     ],
     [
      "betili",
-     "505121"
-    ],
-    [
-     "betili",
      "502950"
     ],
     [
      "betili",
-     "505123"
+     "505138"
     ]
    ],
    "type_first": true,
@@ -7855,37 +7855,37 @@
    "id": "fur-0294",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.5872,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
      "tzemer",
-     "34047"
+     "25246"
     ],
     [
      "tzemer",
-     "43144"
+     "25239"
     ],
     [
-     "soltam",
-     "251370"
+     "tzemer",
+     "25237"
     ],
     [
-     "kare",
-     "144005"
+     "tzemer",
+     "43147"
     ],
     [
-     "hashmalashemesh",
-     "7836"
+     "barchairs",
+     "137471"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
-   "type_in_five": 0.2,
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0295",
@@ -7925,37 +7925,37 @@
    "id": "fur-0296",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7789,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
-     "mizran",
-     "7072"
-    ],
-    [
      "sirshome",
-     "31357"
+     "18037"
     ],
     [
      "sirshome",
      "18035"
     ],
     [
-     "lilachrahitim",
-     "1947"
+     "sirshome",
+     "26884"
     ],
     [
-     "lilachrahitim",
-     "1948"
+     "sirshome",
+     "17850"
+    ],
+    [
+     "sirshome",
+     "17838"
     ]
    ],
    "item_first": false,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.2
+   "style_first": true,
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0297",
@@ -7979,11 +7979,11 @@
     ],
     [
      "lilachrahitim",
-     "41570"
+     "40435"
     ],
     [
      "lilachrahitim",
-     "41574"
+     "40418"
     ]
    ],
    "type_first": true,
@@ -7995,33 +7995,33 @@
    "id": "fur-0298",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9202,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
     [
      "tzemer",
+     "2621"
+    ],
+    [
+     "tzemer",
      "2532"
+    ],
+    [
+     "tzemer",
+     "12251"
     ],
     [
      "betili",
      "שטיח תמזה דגם 05"
     ],
     [
-     "betili",
-     "שטיח איסלנד דגם 0650/26"
-    ],
-    [
-     "betili",
-     "שטיח דטרויט דגם 08"
-    ],
-    [
      "tzemer",
-     "13354"
+     "37581"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -8074,16 +8074,16 @@
      "שולחן סלון דגם Leo אלון שחור"
     ],
     [
+     "barchairs",
+     "150321"
+    ],
+    [
      "betili",
      "300418"
     ],
     [
      "betili",
      "506129"
-    ],
-    [
-     "barchairs",
-     "150321"
     ],
     [
      "betili",
@@ -8109,15 +8109,15 @@
     ],
     [
      "betili",
+     "506269"
+    ],
+    [
+     "betili",
      "506263"
     ],
     [
      "betili",
      "506275"
-    ],
-    [
-     "betili",
-     "506269"
     ],
     [
      "betili",
@@ -8139,6 +8139,10 @@
    "first_five": [
     [
      "betili",
+     "505126"
+    ],
+    [
+     "betili",
      "505131"
     ],
     [
@@ -8147,15 +8151,11 @@
     ],
     [
      "betili",
-     "505126"
-    ],
-    [
-     "betili",
      "502950"
     ],
     [
      "betili",
-     "505123"
+     "505138"
     ]
    ],
    "type_first": true,
@@ -8176,96 +8176,96 @@
      "23253"
     ],
     [
-     "barchairs",
-     "28085"
-    ],
-    [
      "homedecor",
      "11009"
     ],
     [
-     "barchairs",
-     "28096"
-    ],
-    [
      "shorpitronot",
      "7090"
+    ],
+    [
+     "barchairs",
+     "155703"
+    ],
+    [
+     "lilachrahitim",
+     "23239"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0307",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.6689,
-   "vertical_detected": false,
+   "score": 0.7622,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
-     "barchairs",
-     "17323"
+     "lilachrahitim",
+     "13711"
+    ],
+    [
+     "mrahit",
+     "14158"
     ],
     [
      "lilachrahitim",
-     "13716"
-    ],
-    [
-     "visionsee",
-     "2583"
-    ],
-    [
-     "betili",
-     "102248"
+     "19512"
     ],
     [
      "lilachrahitim",
-     "19514"
+     "13720"
+    ],
+    [
+     "lilachrahitim",
+     "13725"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.2
+   "style_in_five": 0.0
   },
   {
    "id": "fur-0308",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9188,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "design2easy",
-     "6973"
+     "10188"
     ],
     [
      "design2easy",
-     "6975"
+     "13578"
     ],
     [
      "design2easy",
-     "8359"
+     "13548"
     ],
     [
      "design2easy",
-     "8357"
+     "11841"
     ],
     [
      "design2easy",
-     "6512"
+     "13577"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
-   "style_in_five": 0.0
+   "style_first": true,
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0309",
@@ -8281,25 +8281,25 @@
     ],
     [
      "tzemer",
+     "16939"
+    ],
+    [
+     "tzemer",
      "28012"
     ],
     [
      "tzemer",
+     "23934"
+    ],
+    [
+     "tzemer",
      "20284"
-    ],
-    [
-     "tzemer",
-     "35585"
-    ],
-    [
-     "tzemer",
-     "20735"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0312",
@@ -8318,16 +8318,16 @@
      "32173"
     ],
     [
-     "cohencenter",
-     "4941"
-    ],
-    [
      "chaircoil",
-     "32097"
+     "32094"
     ],
     [
      "chaircoil",
      "32100"
+    ],
+    [
+     "chaircoil",
+     "32097"
     ]
    ],
    "type_first": false,
@@ -8339,29 +8339,29 @@
    "id": "fur-0313",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7896,
-   "vertical_detected": false,
+   "score": 0.8626,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
+     "barchairs",
+     "147708"
+    ],
+    [
+     "barchairs",
+     "147695"
+    ],
+    [
+     "vdivani",
+     "4178"
+    ],
+    [
+     "vdivani",
+     "4672"
+    ],
+    [
      "vdivani",
      "1577"
-    ],
-    [
-     "vdivani",
-     "5484"
-    ],
-    [
-     "vdivani",
-     "4012"
-    ],
-    [
-     "homedecor",
-     "26013"
-    ],
-    [
-     "vdivani",
-     "4016"
     ]
    ],
    "type_first": true,
@@ -8386,28 +8386,28 @@
      "100220"
     ],
     [
-     "homedecor",
-     "35296"
-    ],
-    [
-     "sirshome",
-     "17205"
-    ],
-    [
      "aronharel",
      "8447"
+    ],
+    [
+     "barchairs",
+     "141669"
+    ],
+    [
+     "barchairs",
+     "138367"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0315",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8515,
+   "score": 0.861,
    "vertical_detected": true,
    "kind_detected": "home_textile",
    "first_five": [
@@ -8429,7 +8429,7 @@
     ],
     [
      "tzemer",
-     "7527"
+     "22110"
     ]
    ],
    "type_first": true,
@@ -8458,26 +8458,26 @@
      "123542"
     ],
     [
-     "waxman",
-     "728"
+     "kalnoach",
+     "1066"
     ],
     [
-     "chaircoil",
-     "27826"
+     "waxman",
+     "728"
     ]
    ],
    "type_first": false,
-   "type_in_five": 0.4,
+   "type_in_five": 0.2,
    "style_first": false,
-   "style_in_five": 0.6
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0318",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8905,
+   "score": 0.9921,
    "vertical_detected": true,
-   "kind_detected": "desk",
+   "kind_detected": "",
    "first_five": [
     [
      "barchairs",
@@ -8489,15 +8489,15 @@
     ],
     [
      "barchairs",
+     "156063"
+    ],
+    [
+     "barchairs",
      "71394"
     ],
     [
      "barchairs",
      "74552"
-    ],
-    [
-     "barchairs",
-     "156063"
     ]
    ],
    "item_first": true,
@@ -8511,7 +8511,7 @@
    "id": "fur-0319",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8105,
+   "score": 0.836,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -8521,19 +8521,19 @@
     ],
     [
      "zaga",
-     "28323"
+     "48423"
     ],
     [
-     "barchairs",
-     "117002"
+     "zaga",
+     "28323"
     ],
     [
      "nammal",
      "35722"
     ],
     [
-     "chaircoil",
-     "28019"
+     "barchairs",
+     "117002"
     ]
    ],
    "type_first": true,
@@ -8559,11 +8559,11 @@
     ],
     [
      "betili",
-     "שטיח סולאה 01"
+     "508598"
     ],
     [
      "betili",
-     "508598"
+     "שטיח סולאה 01"
     ],
     [
      "betili",
@@ -8593,15 +8593,15 @@
     ],
     [
      "barchairs",
+     "101789"
+    ],
+    [
+     "barchairs",
      "123542"
     ],
     [
      "barchairs",
      "123508"
-    ],
-    [
-     "barchairs",
-     "101789"
     ]
    ],
    "type_first": true,
@@ -8613,7 +8613,7 @@
    "id": "fur-0324",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8521,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
@@ -8665,11 +8665,11 @@
     ],
     [
      "cohencenter",
-     "7142"
+     "3420"
     ],
     [
      "cohencenter",
-     "893"
+     "2900"
     ]
    ],
    "type_first": true,
@@ -8681,7 +8681,7 @@
    "id": "fur-0326",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.9064,
+   "score": 0.9091,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
@@ -8715,21 +8715,17 @@
    "id": "fur-0327",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8485,
+   "score": 0.8538,
    "vertical_detected": true,
    "kind_detected": "",
    "first_five": [
     [
      "yashaswood",
-     "54001"
-    ],
-    [
-     "betili",
-     "103789"
+     "53989"
     ],
     [
      "yashaswood",
-     "53989"
+     "54001"
     ],
     [
      "yashaswood",
@@ -8738,6 +8734,10 @@
     [
      "yashaswood",
      "53997"
+    ],
+    [
+     "yashaswood",
+     "53980"
     ]
    ],
    "style_first": true,
@@ -8747,7 +8747,7 @@
    "id": "fur-0329",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.872,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "desk",
    "first_five": [
@@ -8760,16 +8760,16 @@
      "75888"
     ],
     [
+     "razco",
+     "76123"
+    ],
+    [
      "betili",
      "103084"
     ],
     [
      "lilachrahitim",
      "32809"
-    ],
-    [
-     "shorpitronot",
-     "7085"
     ]
    ],
    "item_first": false,
@@ -8801,17 +8801,17 @@
     ],
     [
      "cohencenter",
-     "5697"
+     "4045"
     ],
     [
      "cohencenter",
-     "2912"
+     "5666"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0331",
@@ -8872,30 +8872,30 @@
      "23690"
     ],
     [
-     "lilachrahitim",
-     "24833"
+     "chancehome",
+     "25045"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.8
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0335",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8274,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "desk",
    "first_five": [
     [
-     "barchairs",
-     "75867"
-    ],
-    [
      "lilachrahitim",
      "1046"
+    ],
+    [
+     "barchairs",
+     "75867"
     ],
     [
      "lilachrahitim",
@@ -8906,11 +8906,11 @@
      "1009"
     ],
     [
-     "barchairs",
-     "75903"
+     "lilachrahitim",
+     "1044"
     ]
    ],
-   "item_first": false,
+   "item_first": true,
    "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
@@ -8921,29 +8921,29 @@
    "id": "fur-0336",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7441,
+   "score": 0.7589,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "zaga",
+     "34523"
+    ],
     [
      "nammal",
      "30289"
     ],
     [
+     "visionsee",
+     "2208"
+    ],
+    [
+     "zaga",
+     "23294"
+    ],
+    [
      "zaga",
      "41089"
-    ],
-    [
-     "zaga",
-     "29630"
-    ],
-    [
-     "zaga",
-     "29632"
-    ],
-    [
-     "zaga",
-     "41234"
     ]
    ],
    "type_first": true,
@@ -8955,10 +8955,22 @@
    "id": "fur-0337",
    "vertical": "furniture",
    "source": "shopper",
-   "score": 0.8198,
+   "score": 0.9119,
    "vertical_detected": true,
-   "kind_detected": "console",
+   "kind_detected": "",
    "first_five": [
+    [
+     "barchairs",
+     "70562"
+    ],
+    [
+     "shorpitronot",
+     "9625"
+    ],
+    [
+     "barchairs",
+     "75926"
+    ],
     [
      "homepluss",
      "18800"
@@ -8966,26 +8978,14 @@
     [
      "homepluss",
      "8611"
-    ],
-    [
-     "homepluss",
-     "13454"
-    ],
-    [
-     "hashmalashemesh",
-     "9401"
-    ],
-    [
-     "homepluss",
-     "18591"
     ]
    ],
    "item_first": false,
-   "item_in_five": false,
-   "type_first": false,
-   "type_in_five": 0.0,
-   "style_first": false,
-   "style_in_five": 0.0
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0338",
@@ -9005,15 +9005,15 @@
     ],
     [
      "homedecor",
-     "24276"
+     "31300"
     ],
     [
      "lilachrahitim",
-     "30974"
+     "11436"
     ],
     [
      "homedecor",
-     "24029"
+     "24276"
     ]
    ],
    "type_first": true,
@@ -9035,11 +9035,11 @@
     ],
     [
      "arista",
-     "3233"
+     "3197"
     ],
     [
      "arista",
-     "3197"
+     "3233"
     ],
     [
      "arista",
@@ -9065,7 +9065,15 @@
    "first_five": [
     [
      "homedecor",
+     "39432"
+    ],
+    [
+     "homedecor",
      "39068"
+    ],
+    [
+     "homedecor",
+     "43373"
     ],
     [
      "homedecor",
@@ -9073,15 +9081,7 @@
     ],
     [
      "homedecor",
-     "43373"
-    ],
-    [
-     "betili",
-     "111931"
-    ],
-    [
-     "betili",
-     "111932"
+     "44054"
     ]
    ],
    "item_first": false,
@@ -9089,7 +9089,7 @@
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": false,
-   "style_in_five": 0.8
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0343",
@@ -9129,46 +9129,50 @@
    "id": "fur-0344",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.5928,
-   "vertical_detected": false,
-   "kind_detected": "desk",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
    "first_five": [
     [
      "lilachrahitim",
+     "41988"
+    ],
+    [
+     "lilachrahitim",
+     "6850"
+    ],
+    [
+     "yashaswood",
+     "13943"
+    ],
+    [
+     "kare",
+     "1340"
+    ],
+    [
+     "lilachrahitim",
      "41964"
-    ],
-    [
-     "lilachrahitim",
-     "41950"
-    ],
-    [
-     "lilachrahitim",
-     "41957"
-    ],
-    [
-     "lilachrahitim",
-     "40337"
-    ],
-    [
-     "keisar",
-     "36017"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
-   "type_in_five": 1.0,
+   "type_in_five": 0.4,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 0.4
   },
   {
    "id": "fur-0345",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8724,
+   "score": 0.8748,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "visionsee",
+     "4486"
+    ],
     [
      "barchairs",
      "93375"
@@ -9182,50 +9186,46 @@
      "94329"
     ],
     [
-     "visionsee",
-     "4486"
-    ],
-    [
-     "nammal",
-     "18799"
+     "zaga",
+     "35320"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
-   "style_first": false,
+   "style_first": true,
    "style_in_five": 0.2
   },
   {
    "id": "fur-0346",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.909,
+   "score": 0.9999,
    "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "homedecor",
-     "37254"
-    ],
-    [
-     "betili",
-     "107678"
+     "40726"
     ],
     [
      "homedecor",
-     "37221"
+     "40699"
     ],
     [
-     "nammal",
-     "25205"
+     "homedecor",
+     "40734"
     ],
     [
-     "nammal",
-     "38259"
+     "homedecor",
+     "37254"
+    ],
+    [
+     "homedecor",
+     "43531"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -9244,16 +9244,16 @@
      "14469"
     ],
     [
+     "yashaswood",
+     "9023"
+    ],
+    [
      "tzemer",
      "2426"
     ],
     [
      "tzemer",
      "4770"
-    ],
-    [
-     "yashaswood",
-     "9023"
     ],
     [
      "tzemer",
@@ -9269,37 +9269,37 @@
    "id": "fur-0348",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.7112,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
+    [
+     "lilachrahitim",
+     "39177"
+    ],
+    [
+     "sirshome",
+     "19709"
+    ],
     [
      "vdivani",
      "4442"
     ],
     [
-     "chancehome",
-     "24452"
+     "barchairs",
+     "94685"
     ],
     [
-     "vdivani",
-     "4424"
-    ],
-    [
-     "vdivani",
-     "4436"
-    ],
-    [
-     "vdivani",
-     "4214"
+     "barchairs",
+     "94714"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.8
+   "style_in_five": 1.0
   },
   {
    "id": "fur-0349",
@@ -9307,7 +9307,7 @@
    "source": "shop",
    "score": 0.8268,
    "vertical_detected": true,
-   "kind_detected": "furniture",
+   "kind_detected": "",
    "first_five": [
     [
      "betili",
@@ -9315,7 +9315,7 @@
     ],
     [
      "betili",
-     "109005"
+     "109008"
     ],
     [
      "betili",
@@ -9323,17 +9323,17 @@
     ],
     [
      "betili",
-     "109008"
+     "109005"
     ],
     [
-     "visionsee",
-     "4625"
+     "vdivani",
+     "2712"
     ]
    ],
    "type_first": true,
-   "type_in_five": 1.0,
+   "type_in_five": 0.8,
    "style_first": false,
-   "style_in_five": 0.6
+   "style_in_five": 0.8
   },
   {
    "id": "fur-0353",
@@ -9348,58 +9348,58 @@
      "147666"
     ],
     [
-     "betili",
-     "101133"
+     "barchairs",
+     "147653"
     ],
     [
      "barchairs",
-     "148314"
+     "146754"
     ],
     [
      "barchairs",
-     "148651"
+     "141632"
     ],
     [
-     "kingmagic",
-     "6656"
+     "barchairs",
+     "148541"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 0.4
+   "style_in_five": 0.6
   },
   {
    "id": "fur-0354",
    "vertical": "furniture",
    "source": "shop",
-   "score": 0.8033,
-   "vertical_detected": false,
+   "score": 0.9999,
+   "vertical_detected": true,
    "kind_detected": "furniture",
    "first_five": [
     [
      "lilachrahitim",
-     "22130"
+     "22122"
     ],
     [
      "lilachrahitim",
-     "22148"
+     "22126"
     ],
     [
      "lilachrahitim",
-     "1939"
+     "6586"
     ],
     [
      "lilachrahitim",
-     "22144"
+     "6571"
     ],
     [
      "lilachrahitim",
-     "22134"
+     "6611"
     ]
    ],
-   "item_first": false,
-   "item_in_five": false,
+   "item_first": true,
+   "item_in_five": true,
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
@@ -9461,17 +9461,17 @@
     ],
     [
      "homedecor",
-     "25096"
+     "24444"
     ],
     [
-     "homedecor",
-     "24444"
+     "vdivani",
+     "4120"
     ]
    ],
    "type_first": true,
    "type_in_five": 1.0,
    "style_first": true,
-   "style_in_five": 1.0
+   "style_in_five": 0.8
   }
  ]
 }
