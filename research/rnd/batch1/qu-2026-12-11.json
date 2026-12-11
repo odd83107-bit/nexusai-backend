@@ -15671,6 +15671,1856 @@
 }
 ],
 "typed_vertical": "electronics"
+},
+".1799": {
+"rewrite": "1799",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+".1999": {
+"rewrite": "1999",
+"vertical": "books",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סטפ אין": {
+"rewrite": "נעלי סליפ און",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חולצה לריצה בקיץ חם": {
+"rewrite": "חולצת ריצה",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעיל לגשם לילד בן 5": {
+"rewrite": "מעיל גשם לילדים",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שינגארד לילד": {
+"rewrite": "מגני שוק",
+"vertical": "pharma",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"פוקס נעלי כדורגל כחול": {
+"rewrite": "נעלי כדורגל Puma",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוזניות ספורט": {
+"rewrite": "אוזניות ספורט",
+"vertical": "electronics",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חזיית דחיפה": {
+"rewrite": "חזיית פוש אפ",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בגד ים בטן שטוחה": {
+"rewrite": "בגד ים שלם",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי פיניקס": {
+"rewrite": "Nike Phoenix",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי רנדי": {
+"rewrite": "Nike Revolution",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי ויומי": {
+"rewrite": "Nike Vomero",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי אינפיניטי רן": {
+"rewrite": "Nike Infinity Run",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי טמפו": {
+"rewrite": "Nike Tempo",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי טיאמפו": {
+"rewrite": "Nike Tiempo",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי ספרדיב": {
+"rewrite": "Nike Streakfly",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אדידס רן פלקון": {
+"rewrite": "Adidas Runfalcon",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אדידס אדי זירו": {
+"rewrite": "Adidas Adizero",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"אדידס ספייזל": {
+"rewrite": "Adidas Spezial",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"אדידס אזוויי": {
+"rewrite": "Adidas Adizero",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"פומה ספיד קט": {
+"rewrite": "Puma Speedcat",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"פומה פיוצ'ר": {
+"rewrite": "Puma Future",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פומה אקספרס": {
+"rewrite": "Puma",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פומה קלייד": {
+"rewrite": "Puma Clyde",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אסיקס גל לייט": {
+"rewrite": "Asics Gel-Lyte",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.78
+}
+},
+"הוקה ארו": {
+"rewrite": "Hoka Arahi",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קרוקס ג'יבינס": {
+"rewrite": "Jibbitz",
+"vertical": "fashion",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוגג קלאסיק": {
+"rewrite": "UGG Classic",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מיזונו ריידר": {
+"rewrite": "Mizuno Wave Rider",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סאקוני גיידלייט": {
+"rewrite": "Saucony Guide",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ברוקס גליקרין": {
+"rewrite": "Brooks Glycerin",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אנדר ארמור צ'ארג'ד": {
+"rewrite": "Under Armour Charged",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי אייר זום": {
+"rewrite": "Nike Air Zoom",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי רן ווינטר": {
+"rewrite": "Nike Winter",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"נייקי ויקטורי": {
+"rewrite": "Nike Victori",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אופניים צמיג רחב": {
+"rewrite": "אופני פאט בייק",
+"vertical": "electronics",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אופניים לבית ספר": {
+"rewrite": "אופני ילדים",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי אייר מקס 1": {
+"rewrite": "Nike Air Max 1",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייקי אייר מקס דן": {
+"rewrite": "Nike Air Max Dn",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nike downshifter 13": {
+"rewrite": "Nike Downshifter",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"la sportiva bushido": {
+"rewrite": "La Sportiva",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נברשת": {
+"rewrite": "נברשת",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגבות": {
+"rewrite": "מגבת",
+"vertical": "home",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגהץ": {
+"rewrite": "מגהץ",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מצעים לבנים": {
+"rewrite": "סט מצעים לבן",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נברשת לסלון": {
+"rewrite": "נברשת",
+"vertical": "electronics",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגהץ קיטור": {
+"rewrite": "מגהץ קיטור",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נורה": {
+"rewrite": "נורת לד",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ארון": {
+"rewrite": "ארון",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מצעים לזוגי": {
+"rewrite": "מצעים זוגי",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שמיכת פוך זוגית": {
+"rewrite": "שמיכת פוך זוגית",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מגבות רחצה סט": {
+"rewrite": "סט מגבות",
+"vertical": "home",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מארגן נעליים": {
+"rewrite": "מתקן נעליים",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קולב לבגדים": {
+"rewrite": "קולב",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שטיח 240 ס\"מ": {
+"rewrite": "שטיח 240",
+"vertical": "electronics",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ספה 2.60 כחול": {
+"rewrite": "ספה כחול",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרייה 90 ס\"מ": {
+"rewrite": "ספרייה 90",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ספה 2.60 חום": {
+"rewrite": "ספה חום",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה 2.40 אדום": {
+"rewrite": "ספה אדום",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שטיח 160 ס\"מ": {
+"rewrite": "שטיח 160",
+"vertical": "electronics",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ספה 2.60 ורוד": {
+"rewrite": "ספה ורוד",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה 2.40 כחול": {
+"rewrite": "ספה כחול",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מזרן 240 ס\"מ": {
+"rewrite": "מזרן 200",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה 2.60 שחור": {
+"rewrite": "ספה שחור",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה 2.40 שחור": {
+"rewrite": "ספה שחור",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה 2.40 בז׳": {
+"rewrite": "ספה בז'",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פלייסטיישן 5": {
+"rewrite": "PlayStation 5",
+"vertical": "electronics",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו מקדונלדס": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"רמי קוב": {
+"rewrite": "רמיקוב",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בואו נדבר": {
+"rewrite": "בואו נדבר",
+"vertical": "books",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"טריוויאל פרסיוט": {
+"rewrite": "טריוויה",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו כוכבי הלכת": {
+"rewrite": "לגו חלל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו אבני בניין": {
+"rewrite": "לגו קלאסיק",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו מגה בלוקס": {
+"rewrite": "מגה בלוקס",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל אריזת מתנה": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל וולנטיין": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו שעון": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו וייקינגים": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל לבנות": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל לבנים": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל יצורים": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מונופול דיסני": {
+"rewrite": "מונופול",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פאזל 1200 חלקים": {
+"rewrite": "פאזל 1000 חלקים",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו טיטניק": {
+"rewrite": "לגו טיטאניק",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לגו שיקגו": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו גנגסטר": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו הלוואין": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל בית בעץ": {
+"rewrite": "פליימוביל בית עץ",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל קסם": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אופני שטח לילדים": {
+"rewrite": "אופני ילדים",
+"vertical": "sports",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו 76294 פורמולה": {
+"rewrite": "לגו 76294",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לגו קניון": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו מפה": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו תיבת תופים": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל פורים": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל חנוכה": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו 100 חלקים": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו קטן לילד בן 5": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו ספיידרמן קטן": {
+"rewrite": "לגו ספיידרמן",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו בית בגיל 6": {
+"rewrite": "לגו בית",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו לבנות בגיל 8": {
+"rewrite": "לגו חברות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"לגו לגיל 5 מכונית": {
+"rewrite": "לגו מכונית",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו לגיל 6 חללית": {
+"rewrite": "לגו חללית",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו לגיל 9 טכני": {
+"rewrite": "לגו טכניק",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"פליימוביל גן ילדים": {
+"rewrite": "פליימוביל גן",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל חופש": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מלטונין": {
+"rewrite": "מלטונין",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פילינג לפנים aha bha": {
+"rewrite": "פילינג",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"pampers premium care 3": {
+"rewrite": "פמפרס פרימיום 3",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.78
+}
+},
+"אחרי שמש אלוורה": {
+"rewrite": "אלוורה",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה נגד גזים": {
+"rewrite": "גזים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוויר מרענן ספריי": {
+"rewrite": "מטהר אוויר",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לכה לשיער": {
+"rewrite": "ספריי לשיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"קונדום": {
+"rewrite": "קונדומים",
+"vertical": "games",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"תרופה למיגרנה": {
+"rewrite": "כאב ראש",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"ספירלות יתושים": {
+"rewrite": "דוחה יתושים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חיתולי פמפרס מידה 4": {
+"rewrite": "פמפרס 4",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אופטימום נוטריישן": {
+"rewrite": "Optimum Nutrition",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עגלת קוסי": {
+"rewrite": "עגלת תינוק",
+"vertical": "furniture",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בוסטר לילד": {
+"rewrite": "בוסטר",
+"vertical": "electronics",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מנשא ארגונומי": {
+"rewrite": "מנשא",
+"vertical": "baby",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שטיח פעילות לתינוק": {
+"rewrite": "משטח פעילות",
+"vertical": "baby",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נייד לעריסה": {
+"rewrite": "מובייל",
+"vertical": "electronics",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שמיכת קטיפה לתינוק": {
+"rewrite": "שמיכת תינוק",
+"vertical": "furniture",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בובת בד": {
+"rewrite": "בובת בד",
+"vertical": "games",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הות ווילס hot wheels": {
+"rewrite": "הוט ווילס",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קרוקסclassicclog": {
+"rewrite": "Crocs Classic Clog",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.89
+}
+},
+"לרוש פוזאי effaclar": {
+"rewrite": "La Roche-Posay Effaclar",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לה רש פוזה effaclar": {
+"rewrite": "La Roche-Posay Effaclar",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ero kv rua puzv effaclar": {
+"rewrite": "La Roche-Posay Effaclar",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"להרושפוזהeffaclar": {
+"rewrite": "La Roche-Posay Effaclar",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נורופן reckitt nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נורופן nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נוראופן nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"reckitt nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נורון נורופן nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נרופן nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נורופןnurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חיתולים pampers premium": {
+"rewrite": "פמפרס פרימיום",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"חיתולים huggies freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"האגיס freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הגיס freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"האגייס freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"huggies freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חיתתולים האגיס freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"האגיש freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"האגיסfreedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nfubhu vuy uuhkx hot wheels": {
+"rewrite": "הוט ווילס",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"burupi burupi nurofen": {
+"rewrite": "נורופן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"jh ukho pnprx premium": {
+"rewrite": "פמפרס פרימיום",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"jh ukho vtdhx freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לג - lego 31147": {
+"rewrite": "לגו 31147",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 31147": {
+"rewrite": "לגו 31147",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לג - lego 11382": {
+"rewrite": "לגו 11382",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 11382": {
+"rewrite": "לגו 11382",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לג - lego 42690": {
+"rewrite": "לגו 42690",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 42690": {
+"rewrite": "לגו 42690",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לג - lego 71862": {
+"rewrite": "לגו 71862",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 71862": {
+"rewrite": "לגו 71862",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לג - lego 11025": {
+"rewrite": "לגו 11025",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 11025": {
+"rewrite": "לגו 11025",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לג - lego 71824": {
+"rewrite": "לגו 71824",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"kdu kdu - lego 71824": {
+"rewrite": "לגו 71824",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"air force 1": {
+"rewrite": "Nike Air Force 1",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"bgkh bhheh tiempo": {
+"rewrite": "Nike Tiempo",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"bgkh bhheh court": {
+"rewrite": "Nike Court",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נעלי יניקי revolution": {
+"rewrite": "Nike Revolution",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"bgkh bhheh revolution": {
+"rewrite": "Nike Revolution",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נעי נייקי downshifter": {
+"rewrite": "Nike Downshifter",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"bgkh bhheh downshifter": {
+"rewrite": "Nike Downshifter",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נעי פומה mayze": {
+"rewrite": "Puma Mayze",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פמה mayze": {
+"rewrite": "Puma Mayze",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פמה morphic": {
+"rewrite": "Puma Morphic",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"נעלי ופמה blktop": {
+"rewrite": "Puma Blktop",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"פמה blktop": {
+"rewrite": "Puma Blktop",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"193": {
+"rewrite": "Levi's 193",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"d'hbx khuuhx 193": {
+"rewrite": "Levi's 193",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"478": {
+"rewrite": "Levi's 478",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"d'hbx khuuhx 478": {
+"rewrite": "Levi's 478",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"jukm bhheh miler": {
+"rewrite": "Nike Miler",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"jukm bhheh crop": {
+"rewrite": "Nike Crop",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"חולת נייקי club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"jukm bhheh club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
 }
 },
 "phrases": {
