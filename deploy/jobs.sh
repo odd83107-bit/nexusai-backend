@@ -259,6 +259,9 @@ OnUnitInactiveSec=75
   [ -s "$PUB/public/category_report.txt" ] || systemctl start --no-block nexus-fx.service
   # The very first load does not wait for the night.
   [ -s "$GROCERY_DIR/grocery.db" ] || systemctl start --no-block nexus-grocery.service
+  # Pictures and online prices once, without waiting for the night (their files are missing after they were added).
+  [ -s "$GROCERY_DIR/grocery.db" ] && [ ! -s "$GROCERY_DIR/online.db" ] && ! systemctl is-active --quiet nexus-grocery-extras.service \
+    && systemd-run --quiet --no-block --collect --unit=nexus-grocery-extras /opt/nexus/jobs.sh grocery_extras
   log "timers installed"
 }
 
@@ -363,6 +366,22 @@ sys.exit(0 if a[1] > 0 and a[2] > 0 and a[0] >= b[0] * 0.7 and a[1] >= b[1] * 0.
   rm -f "$GROCERY_DIR"/grocery.new.db-* "$GROCERY_DIR/grocery.refused.db"
   echo "$(date -u +%FT%TZ) branches/prices/products: $after; $(( ($(date +%s) - started) / 60 )) minutes; $(du -m "$GROCERY_DIR/grocery.db" | cut -f1) MB; chains ok $ok, failed:${failed:- none}" > "$STATE/grocery.done"
   log "grocery load done: $(cat "$STATE/grocery.done")"
+  grocery_extras "$image"
+}
+
+# Pictures and online-shop prices (victory, tivtaam), after the price load or on their own (jobs.sh grocery_extras).
+grocery_extras() {
+  local image=${1:-}
+  [ -n "$image" ] || image=$(live_image) || return 0
+  mkdir -p "$GROCERY_DIR"
+  [ -s "$GROCERY_DIR/grocery.db" ] || { log "grocery extras: no grocery.db yet"; return 0; }
+  # Online prices: the code stops by itself on 401/403/429 and follows robots.txt; 10 minutes a chain.
+  for chain in victory tivtaam; do
+    timeout 900 docker run --rm --network host --memory 300m --memory-swap 300m --cpus 1 --cpu-shares 128 -e PYTHONIOENCODING=utf-8 -v "$GROCERY_DIR":/data "$image" \
+      python grocery/online.py --out /data/online.db --chain $chain --minutes 10 >> "$GROCERY_DIR/online.out" 2>&1 \
+      && log "grocery online $chain: $(tail -1 "$GROCERY_DIR/online.out" | cut -c1-200)" || log "grocery online $chain: stopped early (continues next run)"
+  done
+  chmod 644 "$GROCERY_DIR/online.db" 2>/dev/null
   # Product pictures from Open Food Facts (open data, CC BY-SA, credited in the answer): after the swap so it never delays prices.
   # One request every 2 seconds, most-sold barcodes first, at most 55 minutes a run; the cache (images.db) keeps what was found.
   timeout 3900 docker run --rm --network host --memory 300m --memory-swap 300m --cpus 1 --cpu-shares 128 -e PYTHONIOENCODING=utf-8 -v "$GROCERY_DIR":/data "$image" \
@@ -1111,6 +1130,7 @@ case "$JOB" in
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
   grocery) grocery; status ;;
+  grocery_extras) grocery_extras ;;
   probe) probe run ;;
   fx) fx; catreport ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
