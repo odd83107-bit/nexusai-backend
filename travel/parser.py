@@ -153,7 +153,7 @@ _STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חד�
 _BOTH_W = {"שניהם", "both", "חבילה", "package"}                      # all weak
 _TRAVEL_W = {"חופשה", "חופשת", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
 _TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
-_PRODUCT_W = {"נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
+_PRODUCT_W = {"למכירה", "למכור", "נדלן", "משכנתא", "להשקעה", "נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
               "מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
               "טלוויזיה", "טלויזיה", "מחשב", "אייפון", "סמסונג", "שואב", "מכונת", "ספה", "מיטה", "מזרן", "כיסא",
               "שולחן", "מדף", "אוזניות", "טלפון", "סלולרי", "מקלדת", "עכבר", "מסך", "לפטופ", "מזגן", "תנור",
@@ -320,10 +320,11 @@ _REQUESTS = [
     ("access", r"(?<![א-ת])(?:(?:נגיש|נגישה|נגישות)(?:\s+[לב]?כ(?:יסא|סא) גלגלים)?|[לב]?כ(?:יסא|סא) גלגלים|נכה|נכים|מוגבל בניידות)(?![א-ת])|wheelchair|accessible"),
     ("parking", r"(?<![א-ת])[בל]?(?:חניה|חנייה)(?![א-ת])|(?<![a-z])parking(?![a-z])"),
     ("kosher", r"(?<![א-ת])(?:כשר|כשרה|כשרות)(?![א-ת])|(?<![a-z])kosher(?![a-z])"),
+    ("jacuzzi", r"(?<![א-ת])[בלו]?גקוזי(?![א-ת])|(?<![a-z])(?:jacuzzi|hot tub)(?![a-z])"),
     ("cot", r"(?<![א-ת])(?:עריסה|מיטת תינוק|מיטת תינוקות)(?![א-ת])|(?<![a-z])(?:crib|baby cot)(?![a-z])"),
     ("view", r"נוף לים|נוף להר|נוף לכנרת|(?<![a-z])sea view(?![a-z])"),
 ]
-_REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף"}
+_REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף", "jacuzzi": "ג'קוזי"}
 
 _EMPTY = ["ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
@@ -721,6 +722,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["nights"] = 14
     if out["nights"] is None and take(r"(?<![א-ת])[לב]?שבוע(?![א-ת])|(?<![a-z])(?:for\s+)?(?:a|one)\s+week(?![a-z])"):
         out["nights"] = 7
+    if out["nights"] is None and take(r"(?<![א-ת])ל?יומיים(?![א-ת])"):
+        out["nights"] = 2                              # "ליומיים" = two nights (a short stay; 5 days elsewhere = 4 nights)
     if out["nights"] is None and take(r"(?<![א-ת])[לב]?(?:לילה|יום) אחד|(?<![א-ת])ללילה(?![א-ת])|(?<![a-z])(?:one|a|1) night"):
         out["nights"] = 1
 
@@ -773,6 +776,10 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["adults"] = 2
         elif re.search(r"(?<![א-ת])(?:לבד|solo|alone|עבורי)(?![א-ת])|just me|for me|only me", w):
             out["adults"] = 1
+        elif re.search(r"(?<![א-ת])(?:אמא ואבא|אבא ואמא|הורים|סבא וסבתא|סבתא וסבא)(?![א-ת])", w):
+            out["adults"] = 2
+        elif re.search(r"(?<![א-ת])(?:אמא|אימא|אבא)(?![א-ת])", w):
+            out["adults"] = 1                                   # "אמא ושני ילדים": one adult
     mm = re.search(r"משפחה(?: של)?\s*" + _NUM + r"|family of\s*" + _NUM, w)
     if mm:
         n = _num(mm.group(1) or mm.group(2))
@@ -880,12 +887,17 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["adults"] = 2
     tr = next((x for x in eff if _is_word(x, _TRANSPORT)), None)
     out["_transport"] = _TRANSPORT_KEY.get(tr) if tr else None
+    if re.search(r"(?<![א-ת])יום (?:ספא|כיף|פינוק)|(?<![a-z])(?:spa day|fun day|day pass)(?![a-z])", t) and not any(
+            _is_word(x, _STAY_W) for x in eff):
+        out["_transport"] = "dayspa"                  # a spa or fun DAY (no overnight): not a stay, we do not search it
     prod = any(_is_word(x, _PRODUCT_W) for x in toks)        # words already explained as a request ("כיסא גלגלים") do not count
     if prod:
         i_prod = next(i for i, x in enumerate(eff) if _is_word(x, _PRODUCT_W)) if any(_is_word(x, _PRODUCT_W) for x in eff) else 10 ** 6
         i_strong = next((i for i, x in enumerate(eff) if any(_is_word(x, v) for v in (_FLIGHT_W, _STAY_W))), 10 ** 6)
         if i_strong < i_prod:                                  # the travel word comes first: the product word is a detail
             prod = False
+    if any(_is_word(x, {"למכירה", "למכור", "נדלן", "משכנתא", "להשקעה"}) for x in toks):
+        prod = True                                            # real estate for sale is never a trip, whatever comes first
     lodg = next((x for x in eff if _is_word(x, {"צימר", "צימרים", "בקתה", "בקתות", "וילה", "דירת", "דירה", "אכסניה", "הוסטל", "airbnb",
                                                    "apartment", "villa", "cabin", "hostel"})), None)
     out["lodging_type"] = lodg and lodg.lstrip("בלמהו") if lodg and lodg not in ("דירה",) else None
@@ -1053,7 +1065,7 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
         elif k == "same_day" and isinstance(v, bool):
             out[k] = v
         elif k == "requests" and isinstance(v, list):
-            out[k] = [x for x in v if x in ("pets", "access", "parking", "kosher", "cot", "view")][:6]
+            out[k] = [x for x in v if x in ("pets", "access", "parking", "kosher", "cot", "view", "jacuzzi")][:6]
         elif k in ("time_out", "time_ret") and isinstance(v, dict):
             try:
                 ok_ = all(re.fullmatch(r"\d\d:\d\d", str(v.get(x, ""))) for x in ("from", "to"))
@@ -1278,10 +1290,10 @@ def _finish(e: Dict[str, Any], intent: str) -> Tuple[Dict[str, Any], List[str]]:
     ages = list(e.get("child_ages") or [])
     kids, inf_words = e.get("children") or 0, e.get("infants") or 0
     inf_ages = sum(1 for a in ages if a < 2)
-    total = max(len(ages), kids + inf_words)
+    ages_ge2 = len([a for a in ages if a >= 2])
     infants = max(inf_words, inf_ages)
     s["infants"] = infants
-    s["children"] = max(0, total - infants)
+    s["children"] = max(kids - inf_ages, ages_ge2)          # "תינוק ופעוט בן 2": the infant word and the child age add up
     s["child_ages"] = ages
     s["unknown_ages"] = max(0, s["children"] - len([a for a in ages if a >= 2]))
     s["rooms"] = e.get("rooms") or 1

@@ -401,6 +401,37 @@ def test_ski_note_and_question():
     assert answer("חליפת סקי לילדים", None, TODAY)["notes"] == []
 
 
+def test_phrasings_second_batch():
+    from travel.tests.phrasings2 import CASES as PH
+    assert len(PH) >= 120
+    bad = []
+    for q, intent, dest, ex in PH:
+        r = parse(q, None, TODAY)
+        if intent == "unsupported":
+            if r.get("unsupported") != "dayspa":
+                bad.append((q, "not answered as unsupported"))
+            continue
+        if intent is None:
+            if r["is_travel"]:
+                bad.append((q, "should not be travel"))
+            continue
+        if not r["is_travel"]:
+            bad.append((q, "not travel"))
+            continue
+        if intent != "unknown" and r["intent"] != intent:
+            bad.append((q, "intent " + r["intent"]))
+        d = r["slots"].get("destination")
+        if dest and (d or {}).get("name_he") != dest:
+            bad.append((q, "dest %s" % (d or {}).get("name_he")))
+        for k, v in ex.items():
+            if r["slots"].get(k) != v:
+                bad.append((q, "%s=%s" % (k, r["slots"].get(k))))
+    assert not bad, bad[:12]
+    a = answer("יום ספא בים המלח", None, TODAY)
+    assert a["status"] == "unsupported" and a["notes"][0].startswith("אין לנו חיפוש ימי ספא או ימי כיף בלי לינה")
+    assert answer("צימר עם ג'קוזי בצפון 24-26.12", None, TODAY)["slots"]["requests"] == ["jacuzzi"]
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
