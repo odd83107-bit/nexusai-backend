@@ -18,6 +18,8 @@ We show the public website price (never the club price as the headline) and alwa
 """
 from __future__ import annotations
 
+import json
+import re
 from typing import Any, Callable, Dict, List, Optional
 
 from .base import FareAdapter, StayQuery, ToolError, bazak_link, mcp_call, utcnow
@@ -58,6 +60,21 @@ def _cheapest_row(option: Dict[str, Any], price: float) -> Dict[str, Any]:
     return best or {}
 
 
+_PET_RX = re.compile(r"[^.!?\n]{0,60}(?:חיות מחמד|חיית מחמד|כלבים|כלב|חתולים|בעלי חיים)[^.!?\n]{0,60}")
+
+
+def _pets_mention(h: Dict[str, Any]) -> Optional[str]:
+    """A sentence from the hotel's own texts that mentions pets (raw, uninterpreted), else None. The source has no
+    structured pet policy; the recorded Eilat and Tel Aviv answers contain no such mention."""
+    for key in ("description", "highlights", "dealDescriptions", "entertainmentEvents"):
+        v = h.get(key)
+        text = " . ".join(map(str, v)) if isinstance(v, list) else (json.dumps(v, ensure_ascii=False) if isinstance(v, dict) else str(v or ""))
+        m = _PET_RX.search(text)
+        if m:
+            return m.group(0).strip()[:140]
+    return None
+
+
 def parse(data: Any, q: StayQuery) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     now = utcnow()
@@ -92,6 +109,7 @@ def parse(data: Any, q: StayQuery) -> List[Dict[str, Any]]:
                 "free_cancel_until": row.get("free_cancel_until") if exact else None,
                 "rooms_left": row.get("rooms_left") if exact else None,
                 "payment_he": PAYMENT_HE.get(row.get("payment")) if exact else None,
+                "pets_mention": _pets_mention(h),
                 "source": "fattal", "source_name": "פתאל", "is_live": True, "fetched_at": now,
                 "booking_url": url})
             break                                          # one (the first) booking option per hotel

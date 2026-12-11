@@ -420,6 +420,10 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                         block["time_note"] = tnote
                     if any(i.get("near_dates") for i in ans[field]):
                         block["near_header"] = NEAR_HEADER
+                if kind == "stays" and "pets" in (s.get("requests") or []):
+                    for it in ans[field]:                      # what the hotel's own text says, or that we do not know
+                        it["pets_info"] = ("בתיאור המלון מופיע: «%s»" % it["pets_mention"]) if it.get("pets_mention") else \
+                            "אין בנתוני פתאל מידע על קבלת בעלי חיים — כדאי לשאול את המלון"
                 ans[field], bnote = apply_budget(ans[field], s.get("budget"), kind, nts, s.get("adults", 1) + s.get("children", 0))
                 if bnote:
                     block["budget_note"] = bnote

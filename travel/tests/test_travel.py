@@ -287,6 +287,15 @@ def test_special_requests_are_noted_not_dropped():
     assert answer("מלון באילת 24-26.12", None, TODAY)["notes"] == []
 
 
+def test_assumed_flight_is_stated_and_can_be_changed():
+    a = answer("אני וחברה לברלין בסוף השבוע הבא", None, TODAY)
+    assert a["intent"] == "flight" and a["slots"]["adults"] == 2 and a["slots"]["intent_assumed"] is True
+    assert a["notes"][0].startswith("הנחנו שאתם מחפשים טיסה")
+    h = answer("מלון בברלין", a["context"], TODAY)                    # the shopper names it: a stay, no longer an assumption
+    assert h["intent"] == "stay" and h["slots"]["intent_assumed"] is False and h["notes"] == []
+    assert answer("טיסה לברלין בסוף השבוע הבא", None, TODAY)["slots"]["intent_assumed"] is False
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

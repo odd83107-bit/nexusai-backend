@@ -985,7 +985,7 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
             out[k] = v
         elif k == "child_ages" and isinstance(v, list) and all(isinstance(a, int) for a in v):
             out[k] = [a for a in v if 0 <= a <= 17][:10]
-        elif k in ("also_stay", "one_way", "flexible", "direct_only", "approx", "anywhere", "family") and (isinstance(v, bool)):
+        elif k in ("also_stay", "one_way", "flexible", "direct_only", "approx", "anywhere", "family", "intent_assumed") and (isinstance(v, bool)):
             out[k] = v
         elif k == "budget" and isinstance(v, dict) and isinstance(v.get("amount"), int):
             out[k] = {"amount": v["amount"], "currency": str(v.get("currency", "ILS"))[:3], "per": v.get("per")}
@@ -1116,6 +1116,8 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
             merged.pop("nights", None)
         except ValueError:
             pass
+    if "intent" in new:
+        merged.pop("intent_assumed", None)             # the shopper named it: no longer an assumption
     if merged.get("depart"):
         merged.pop("hmonth", None)
         merged.pop("window", None)
@@ -1138,6 +1140,9 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     if not is_travel:
         return {"is_travel": False, "intent": "unknown", "slots": {}, "context": {}, "question": None,
                 "awaiting": None, "defaults_used": []}
+    if intent == "unknown" and foreign and dated and not tw and not strong_word:
+        intent = "flight"                              # "אני וחברה לברלין בסוף השבוע הבא": a trip abroad on dates = a flight
+        explicit["intent"], explicit["intent_assumed"] = "flight", True
     slots, defaults = _finish(explicit, intent)
     question, aw = _question(slots, explicit, intent)
     ctx_out = context_dump(explicit)

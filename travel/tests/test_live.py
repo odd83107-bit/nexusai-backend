@@ -684,6 +684,17 @@ def test_time_of_day_filter_and_nearest():
     assert _gap(23 * 60, 21 * 60, 5 * 60 + 59) == (0, "") and _gap(7 * 60, 21 * 60, 5 * 60 + 59) == (61, "אחרי")
 
 
+def test_pets_info_on_fattal_cards():
+    from travel.live.fattal import _pets_mention
+    assert _pets_mention({"description": "מלון מפנק. מותר להגיע עם כלבים קטנים בתוספת תשלום. בריכה גדולה."}) == "מותר להגיע עם כלבים קטנים בתוספת תשלום"
+    assert _pets_mention({"highlights": ["בריכה", "ספא"], "description": "מלון נחמד"}) is None
+    with env():
+        a = add_live(answer("מלון באילת 19-21 בינואר עם כלב", None, TODAY), svc(FakeHttp(ALL)))
+        assert a["stays"][0]["pets_info"] == "אין בנתוני פתאל מידע על קבלת בעלי חיים — כדאי לשאול את המלון"
+        b = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), svc(FakeHttp(ALL)))
+        assert "pets_info" not in b["stays"][0]
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

@@ -158,7 +158,7 @@ CASES = [
     # ---- both / unknown intent
     ("טיסה ומלון לרומא 10-15 במרץ", dict(intent=F, also=True, dest="city:FCO", dep="2027-03-10", ret="2027-03-15")),
     ("חבילה לאתונה", dict(intent=F, also=True, dest="city:ATH")),
-    ("פריז ב-3 במרץ", dict(intent="unknown", travel=True, aw="intent")),
+    ("פריז ב-3 במרץ", dict(intent=F, dest="city:PAR", dep="2027-03-03", travel=True, aw="return")),
     ("ברצלונה", dict(intent="unknown", travel=True, aw="intent")),
     ("טיול לפראג", dict(intent="unknown", travel=True, aw="intent")),
     ("חופשה", dict(intent="unknown", travel=True, aw="intent")),
@@ -563,9 +563,9 @@ CASES = [
     ("flight to athens jan 21 after 18:00 one way", dict(intent=F, tout=("18:00", "23:59"))),
     ("מלון באילת 19-21.1 בערב", dict(intent=S, tout=("18:00", "22:59"))),
     # ---- tester round 19
-    ("אני וחברה לברלין בסוף השבוע הבא", dict(intent="unknown", travel=True, adults=2, aw="intent")),
-    ("אני ובעלי לברלין בסוף השבוע", dict(travel=True, adults=2, aw="intent")),
-    ("לפריז ב-3 במרץ", dict(travel=True, intent="unknown", dep="2027-03-03", aw="intent")),
+    ("אני וחברה לברלין בסוף השבוע הבא", dict(intent=F, dest="city:BER", adults=2, dep="2026-12-17", ret="2026-12-19", aw=None)),
+    ("אני ובעלי לברלין בסוף השבוע", dict(intent=F, dest="city:BER", adults=2, dep="2026-12-10")),
+    ("לפריז ב-3 במרץ", dict(intent=F, dest="city:PAR", dep="2027-03-03", aw="return")),
     ("לברלין לשבוע במרץ", dict(travel=True, intent=S, nights=7, aw="depart")),
     ("מקרר לדירה בברלין", dict(travel=False)),
     ("ברלין 2027 ספר", dict(travel=False)),
