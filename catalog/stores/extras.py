@@ -61,6 +61,19 @@ _SLOGAN = re.compile(r"משלוח (?:מהיר|חינם)|יבואן רשמי|אח
 _SPEC_ONLY = re.compile(r"(?<![A-Za-z0-9])\d+(?:[.,]\d+)?\s*(?:w|v|mah|gb|tb|ליטר|וואט|אינץ)(?![A-Za-z])", re.I)
 
 
+_TAIL = re.compile(r"^(?:תומך|תומכת|אחריות|משלוח|כולל משלוח|יבואן רשמי|במלאי)(?![א-ת])|תשלומים|ללא ריבית")
+
+
+def main_title(title: str) -> str:
+    """The title without trailing "| …" parts that are a spec fragment or a slogan, not the product's name:
+    "שעון חכם Samsung Galaxy Watch 7 44mm ירוק | תומך Wi-Fi ו-Bluetooth" -> "שעון חכם Samsung Galaxy Watch 7 44mm ירוק".
+    A part that names the model ("… | Apple AirTag (2nd generation)") is kept, and the first part is never dropped."""
+    parts = [p.strip() for p in (title or "").split("|")]
+    while len(parts) > 1 and (not parts[-1] or _TAIL.search(parts[-1])):
+        parts.pop()
+    return " | ".join(parts)
+
+
 def not_a_product(title: str) -> str:
     """Why a row is not a product a shopper compares - "service", "slogan" - or "" when it is one.
 
@@ -69,6 +82,8 @@ def not_a_product(title: str) -> str:
              ("משלוח מהיר", "יבואן רשמי בראון", "120W"); a real name that merely contains such words is kept.
     """
     text = (title or "").strip()
+    if re.fullmatch(r"(?:ב?[\w\"'׳״. -]{2,25}?\s+)?(?:עד \d+ תשלומים|\d+ תשלומים|בתשלומים)(?: ללא ריבית)?", text):
+        return "slogan"                     # "בדינמיקה עד 24 תשלומים": a payment line, not a product
     if _SERVICE.match(text):
         return "service"
     words = lambda t: len(re.findall(r"[A-Za-zא-ת]{2,}", t))
