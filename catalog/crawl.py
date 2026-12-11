@@ -28,6 +28,11 @@ PARALLEL_STORES = int(os.environ.get("CRAWL_PARALLEL", "8"))
 # are not held up behind them. Each shop is still crawled by one sequential crawler, so no shop ever sees
 # more than one request at a time. Memory is the real cost (each shop holds its products until it ends).
 KONIMBO_PARALLEL = int(os.environ.get("CRAWL_KONIMBO_PARALLEL", "8"))
+# Stores whose last crawl took 45 minutes or more spend that time waiting between requests (their own politeness
+# delay), not working. They get a lane of their own so all of them start at once: otherwise, with more long stores
+# than slots, the second wave starts hours late and the round takes twice as long. 0 = no separate lane.
+SLOW_PARALLEL = int(os.environ.get("CRAWL_SLOW_PARALLEL", "0"))
+SLOW_SECONDS = 45 * 60
 # Seconds each store took last time (JSON {key: seconds}). The longest stores start first, so a round is not
 # left waiting on one long store that happened to start last; a store never seen before counts as long.
 TIMES_FILE = os.environ.get("CRAWL_TIMES", "")
@@ -102,10 +107,18 @@ async def main(vertical: str, only: list[str]) -> int:
         modules.sort(key=lambda m: only.index(m.KEY))
     gate = asyncio.Semaphore(PARALLEL_STORES)
     konimbo_gate = asyncio.Semaphore(KONIMBO_PARALLEL)
+    slow_gate = asyncio.Semaphore(SLOW_PARALLEL) if SLOW_PARALLEL > 0 else None
+
+    def lane(module):
+        if isinstance(getattr(module, "inner", module), konimbo.KonimboStore):
+            return konimbo_gate
+        if slow_gate is not None and times.get(module.KEY, 0) >= SLOW_SECONDS:
+            return slow_gate
+        return gate
     running: set[str] = set()
 
     async def limited(module) -> tuple[str, int, str]:
-        async with (konimbo_gate if isinstance(getattr(module, "inner", module), konimbo.KonimboStore) else gate):
+        async with lane(module):
             if SKIP_FILE and module.KEY in _read_keys(SKIP_FILE):
                 print(f"[crawl] {module.KEY}: skipped, being crawled separately right now", flush=True)
                 return module.KEY, 0, "skipped"

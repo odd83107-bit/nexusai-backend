@@ -28,7 +28,7 @@ rm -rf nexus.new && mkdir nexus.new \
   && rm -rf nexus && mv nexus.new nexus || { echo "[round] download failed $(date -u +%FT%TZ)" >> "$LOG"; exit 1; }
 
 echo "[round] start $(date -u +%FT%TZ) parallel=$P konimbo=$K" >> "$LOG"
-cd "$H/nexus" && CATALOG_DB=$H/il_catalog.db CRAWL_STORE_MINUTES=180 CRAWL_PARALLEL=$P CRAWL_KONIMBO_PARALLEL=$K CRAWL_TIMES=$H/il_crawl_times.json \
+cd "$H/nexus" && CATALOG_DB=$H/il_catalog.db CRAWL_PARALLEL=$P CRAWL_KONIMBO_PARALLEL=$K CRAWL_SLOW_PARALLEL=40 CRAWL_STORE_MINUTES=170 CRAWL_TIMES=$H/il_crawl_times.json \
   CRAWL_RUNNING_FILE=$H/il_crawl_running CRAWL_SKIP_FILE=/var/lib/nexus/fresh_running \
   PYTHONIOENCODING=utf-8 python3 -m catalog.crawl all >> "$LOG" 2>&1
 echo "[round] end $(date -u +%FT%TZ) parallel=$P code=$?" >> "$LOG"
