@@ -332,7 +332,7 @@ _REQUESTS = [
 ]
 _REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף", "jacuzzi": "ג'קוזי"}
 
-_EMPTY = ["nights_delta", "ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["anywhere_region", "nights_delta", "ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -894,8 +894,10 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["cabin"] = _cab
             w = _blank(w, _mc.start(), _mc.end())
             break
-    if re.search(r"לכל מקום|בכל מקום|anywhere|לאן שזול|לאן שהכי זול|everywhere|כל יעד|יעד זול|לא משנה לאן|לא משנה איפה", t):
+    if re.search(r"לכל מקום|בכל מקום|anywhere|לאן שזול|לאן שהכי זול|everywhere|כל יעד|יעד זול|לא משנה לאן|לא משנה איפה|לאנשהו|לאן כדאי|לאן לטוס", t):
         out["anywhere"] = True
+    if re.search(r"(?<![א-ת])[בלמ]?אירופה(?![א-ת])|(?<![a-z])europe(?![a-z])", t):
+        out["anywhere"], out["anywhere_region"] = True, "europe"          # "טיסה זולה לאירופה": the cheapest European cities
 
     # ---- words and places
     toks = [x for x in _clean_phrase(w).split(" ") if x]
@@ -1397,6 +1399,10 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
     dest = s.get("destination")
     if intent == "unknown":
         return "מחפשים טיסה, מלון (לינה) או שניהם?", "intent"
+    if s.get("anywhere") and not dest and intent == "flight":
+        if not (s.get("depart") or s.get("month") or e.get("window") or e.get("holiday") or e.get("hmonth")):
+            return "באיזה חודש (או באילו תאריכים) לבדוק את היעדים הזולים?", "depart"
+        return None, None
     if s.get("anywhere") and not dest:
         return "יש אזור או מדינה שמעניינים אתכם? אפשר לכתוב גם כמה יעדים.", "destination"
     if dest is None and e.get("ski"):

@@ -163,7 +163,7 @@ CASES = [
     ("טיול לפראג", dict(intent="unknown", travel=True, aw="intent")),
     ("חופשה", dict(intent="unknown", travel=True, aw="intent")),
     ("טיול של 10 ימים לתאילנד", dict(intent="unknown", travel=True, aw="intent")),
-    ("טיסה לכל מקום הכי זול", dict(intent=F, aw="destination")),
+    ("טיסה לכל מקום הכי זול", dict(intent=F, aw="depart")),
     # ---- not travel (product searches must stay products)
     ("מקרר סמסונג", dict(travel=False)),
     ("iphone 15 pro", dict(travel=False)),

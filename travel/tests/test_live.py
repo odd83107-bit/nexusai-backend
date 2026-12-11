@@ -111,7 +111,7 @@ def test_all_off_nothing_goes_out_and_answer_is_phase0():
             st = got.pop("live_status")
             got.pop("package_estimate")
             assert st["flights"]["asked"] is False and st["stays"]["asked"] is False
-            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got == base
         assert http.calls == [] and s._pool is None and s.stats()["total_cost"] == 0
 
 
@@ -125,7 +125,7 @@ def test_failures_fall_back_to_phase0():
             got = add_live(answer(q, None, TODAY), svc(http))
             st = got.pop("live_status")
             got.pop("package_estimate")
-            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base, bad
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got == base, bad
         http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
         s = svc(http)
         assert s.search(Q_ATH) == [] and not s.breakers["elal"].open()       # one failure does not silence a source
@@ -787,6 +787,37 @@ def test_same_search_at_once_makes_one_call():
             t.join()
         assert len(http.to("elal.bazak.ai")) == 1, len(http.to("elal.bazak.ai"))      # one call for three shoppers
         assert len(out) == 3 and all(o for o in out)
+
+
+def test_flexible_destination_cheapest_cities_for_the_month():
+    import json as _j
+    from travel.live import flexible
+    body = open(os.path.join(os.path.dirname(__file__), "fixtures", "travelpayouts_cheapest_destinations_doc_style.json"), encoding="utf-8").read()
+    got = flexible.parse(body, "europe")
+    assert [x["code"] for x in got] == ["SOF", "ATH", "LCA"]                   # Bangkok is not Europe, ZZZ is unknown, Athens once (the cheaper)
+    assert got[1]["price_ils"] == 455 and got[0]["destination"] == "סופיה" and got[0]["stops"] == 0
+    assert got[0]["booking_url"].startswith("https://www.aviasales.com/search/TLV0903SOF14031") and "utm_source=actolyx" in got[0]["booking_url"]
+    assert got[0]["query"] == "טיסה לסופיה 9.3.2027 חזרה 14.3.2027"
+    assert len(flexible.parse(body, None)) == 4                                    # no region: Bangkok too
+    try:
+        flexible.parse(body.replace('"ILS"', '"USD"'), "europe")
+        assert False
+    except ValueError:
+        pass
+    with env(TRAVELPAYOUTS_TOKEN="t0k"):
+        http = FakeHttp({"https://api.travelpayouts.com/": (200, {}, body)})
+        sv = svc(http)
+        a = add_live(answer("טיסה זולה לאירופה במרץ", None, TODAY), sv)
+        assert [x["code"] for x in a["suggestions"]] == ["SOF", "ATH", "LCA"] and a["itineraries"] == []
+        call = http.to("travelpayouts")[0]["url"]
+        assert "origin=TLV" in call and "destination" not in call and "departure_at=2027-03" in call and "unique=true" in call
+        add_live(answer("טיסה זולה לאירופה במרץ", None, TODAY), sv)
+        assert len(http.to("travelpayouts")) == 1                                  # the second search is served from the cache
+        down = add_live(answer("טיסה זולה לאירופה בפברואר", None, TODAY), svc(FakeHttp({"https://api.travelpayouts.com/": OSError("down")})))
+        assert down["suggestions"] == [] and down["live_status"]["flights"]["note"].startswith("לא הצלחנו לבדוק כרגע יעדים זולים")
+    q = answer("טיסה זולה לאירופה", None, TODAY)
+    assert q["status"] == "needs_clarification" and q["question"].startswith("באיזה חודש")
+    assert answer("טיסה זולה לאירופה במרץ", None, TODAY)["understood"].startswith("טיסה: תל אביב ← יעד גמיש (אירופה) | חודש מרץ 2027")
 
 
 if __name__ == "__main__":

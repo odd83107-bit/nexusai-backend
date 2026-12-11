@@ -30,6 +30,9 @@ from .parser import parse
 DISCLOSURE = "קישורי שותפים: אנחנו עשויים לקבל עמלה, והסדר הקבוע אינו תלוי בה"
 
 
+_MONTH_HE = {1: "ינואר", 2: "פברואר", 3: "מרץ", 4: "אפריל", 5: "מאי", 6: "יוני", 7: "יולי", 8: "אוגוסט", 9: "ספטמבר", 10: "אוקטובר", 11: "נובמבר", 12: "דצמבר"}
+
+
 def _place(p: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     if not p:
         return None
@@ -41,7 +44,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
     iso = lambda d: d.isoformat() if d else None
     out = {
         "intent": s["intent"], "also_stay": s["also_stay"], "origin": _place(s.get("origin")),
-        "destination": _place(s.get("destination")), "anywhere": bool(s.get("anywhere")),
+        "destination": _place(s.get("destination")), "anywhere": bool(s.get("anywhere")), "anywhere_region": s.get("anywhere_region"),
         "depart": iso(s.get("depart")), "return": iso(s.get("ret")), "nights": s.get("nights"),
         "month": s.get("month"), "approx_dates": bool(s.get("approx")), "one_way": s["one_way"],
         "adults": s["adults"], "children": s["children"], "infants": s["infants"], "child_ages": s["child_ages"],
@@ -79,7 +82,8 @@ def _fd_short(d: str) -> str:
 
 def summary(sl: Dict[str, Any]) -> str:
     parts = []
-    dest = sl["destination"]["name_he"] if sl["destination"] else "?"
+    dest = sl["destination"]["name_he"] if sl["destination"] else (
+        "יעד גמיש" + (" (אירופה)" if sl.get("anywhere_region") == "europe" else "") if sl.get("anywhere") else "?")
     d0 = sl["destination"]
     if sl["intent"] == "flight" and d0 and (d0["kind"] in ("region", "town") or d0.get("code") in ("TIB", "DSE", "JRS")):
         parts.append("טיסה: יעד לא נבחר (%s — אין שדה תעופה)" % d0["name_he"])      # never shown as a flight destination
@@ -88,6 +92,9 @@ def summary(sl: Dict[str, Any]) -> str:
                                       sl["origin"]["name_he"] if sl["origin"] else "?", dest))
     else:
         parts.append("לינה: %s" % dest)
+    if sl.get("anywhere") and not sl["destination"] and sl.get("month") and not sl["depart"]:
+        y, mo = sl["month"].split("-")
+        parts.append("חודש %s %s" % (_MONTH_HE[int(mo)], y))
     if sl["depart"]:
         parts.append(("יציאה " if sl["intent"] == "flight" else "כניסה ") + _fd(sl["depart"]))
     if sl["return"]:

@@ -249,3 +249,9 @@ for _code, _names in LANDMARKS.items():
     for _row in CITIES:
         if _row[0] == _code:
             _row[4].extend(_names)
+
+
+# ---- flexible-destination search ("cheap flight to Europe in March"): which countries count as Europe
+EUROPE = {"BG", "GR", "CY", "IT", "ES", "FR", "GB", "DE", "NL", "BE", "AT", "CH", "PT", "IE", "CZ", "HU", "PL", "RO", "HR", "RS", "ME",
+          "SI", "AL", "GE", "AM", "DK", "SE", "NO", "FI", "EE", "LV", "LT", "MT", "SK", "TR", "IS", "AZ", "BA", "MK"}
+CITY_BY_CODE = {row[0]: {"code": row[0], "name_en": row[1], "name_he": row[2], "country": row[3]} for row in CITIES}

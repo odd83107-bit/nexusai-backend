@@ -417,6 +417,56 @@ def apply_baggage(items: List[Dict[str, Any]], baggage: Optional[str]) -> List[D
     return [it for it in items if it.get("baggage_included") is not False]
 
 
+def _add_flexible(ans: Dict[str, Any], svc: LiveService, only: Optional[List[str]]) -> Dict[str, Any]:
+    """"Cheap flight to Europe in March": the cheapest cities for the month from Aviasales' cache (one cached request)."""
+    from . import flexible
+    s = ans["slots"]
+    block: Dict[str, Any] = {"asked": False, "reason": None, "sources": [], "note": None}
+    ad = next((a for a in svc.adapters if a.name == "travelpayouts"), None)
+    dep, month = s.get("depart"), s.get("month")
+    ym = dep.strftime("%Y-%m") if dep else month
+    if ans.get("status") != "ready" or not ym:
+        block["reason"] = "needs_details"
+    elif ad is None or not ad.enabled() or (only is not None and "travelpayouts" not in only):
+        block["reason"] = "not_requested" if only is not None and "travelpayouts" not in (only or []) else "no_live_source_for_this_search"
+        block["note"] = "אין לנו כרגע מקור למחירי יעדים גמישים. אפשר לבדוק באתרים שבקישורים למטה."
+    else:
+        key = ("flexible", "TLV", ym, bool(s.get("one_way")), bool(s.get("direct_only")), s.get("anywhere_region") or "")
+        st = {"source": "travelpayouts", "name_he": "Aviasales", "state": "answered", "count": 0}
+        res = svc.cache.get(key)
+        t0 = _time.monotonic()
+        try:
+            if res is None:
+                if svc.breakers["travelpayouts"].open() or not svc.limits["travelpayouts"].acquire(svc._wait):
+                    raise OSError("busy")
+                try:
+                    svc.counters.add("travelpayouts", "calls")
+                    res = flexible.fetch("TLV", ym, bool(s.get("one_way")), bool(s.get("direct_only")), s.get("anywhere_region"),
+                                         svc._http_fn(), timeout=ad.timeout_sec)
+                    svc.cache.put(key, res, ad.cache_ttl_sec)
+                    svc.breakers["travelpayouts"].ok()
+                finally:
+                    svc.limits["travelpayouts"].release()
+            else:
+                st["cached"] = True
+            ans["suggestions"] = res
+            st.update(state="answered" if res else "empty", count=len(res))
+            block["asked"] = True
+            if not res:
+                block["note"] = "לא נמצאו כרגע מחירים זולים ליעדים בחודש הזה. אפשר לבדוק באתרים שבקישורים למטה."
+        except Exception as e:
+            svc.counters.add("travelpayouts", "errors")
+            svc.breakers["travelpayouts"].trip()
+            st.update(state="failed", reason=type(e).__name__)
+            block["asked"] = True
+            block["note"] = "לא הצלחנו לבדוק כרגע יעדים זולים. אפשר לבדוק באתרים שבקישורים למטה."
+        st["elapsed_ms"] = int((_time.monotonic() - t0) * 1000)
+        block["sources"] = [st]
+    ans["live_status"] = {"flights": block, "stays": {"asked": False, "reason": "not_requested", "sources": [], "note": None}}
+    ans["package_estimate"] = None
+    return ans
+
+
 def package_estimate(ans: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Flight + hotel asked together: the cheapest flight plus the cheapest hotel, in shekels. NOT a booked package:
     each is bought separately. Only when both prices are known in shekels."""
@@ -479,13 +529,15 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
       reason "not_requested": this kind was not asked for.  sources[].state: answered | empty | failed | busy |
       timeout | not_covered | off.   note: one Hebrew line to show when the list is empty or a source failed.
     """
-    ans["itineraries"], ans["stays"] = [], []
+    ans["itineraries"], ans["stays"], ans["suggestions"] = [], [], []
     if not live:                                  # quick first call from the page: understanding and links only
         skipped = {"asked": False, "reason": "live_not_requested", "sources": [], "note": None}
         ans["live_status"] = {"flights": dict(skipped), "stays": dict(skipped)}
         return ans
     svc = service or default_service()
     s = ans.get("slots") or {}
+    if ans.get("is_travel") and ans.get("intent") == "flight" and s.get("anywhere") and not s.get("destination"):
+        return _add_flexible(ans, svc, only)
     wants = {"flights": bool(ans.get("is_travel")) and ans.get("intent") == "flight",
              "stays": bool(ans.get("is_travel")) and (ans.get("intent") == "stay" or bool(s.get("also_stay")))}
     live: Dict[str, Any] = {}
