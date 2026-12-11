@@ -68,6 +68,9 @@ def _fd(d: Optional[str]) -> str:
     return "%s.%s.%s" % (d[8:10], d[5:7], d[:4]) if d else ""
 
 
+CABIN_HE = {"business": "מחלקת עסקים", "premium": "פרימיום אקונומי", "first": "מחלקה ראשונה"}
+
+
 def _fd_short(d: str) -> str:
     return "%d.%d.%s" % (int(d[8:10]), int(d[5:7]), d[:4])
 
@@ -109,6 +112,8 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append("יציאה " + sl["time_out"]["label"])
     if sl["intent"] == "flight" and sl.get("time_ret"):
         parts.append("חזרה " + sl["time_ret"]["label"])
+    if sl["intent"] == "flight" and sl.get("cabin") in CABIN_HE:
+        parts.append(CABIN_HE[sl["cabin"]])
     if sl.get("cheapest_said"):
         parts.append("הכי זול (ממוין לפי מחיר)")
     from .places import AMENITY_HE, BOARD_HE
@@ -152,6 +157,10 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if sl.get("intent_assumed"):
         notes.append("הנחנו שאתם מחפשים טיסה. אם מלון או שניהם — כתבו זאת (למשל \"מלון בברלין\" או \"טיסה ומלון\").")
     who = "חברת התעופה" if r["intent"] == "flight" else "המלון"
+    if r["intent"] == "flight" and sl.get("cabin") in CABIN_HE:        # said at once, also while a question is still open
+        notes.append("ביקשתם %s. נחפש רק בישראייר (אצלה אפשר לסנן לפי מחלקה); באל על ובקישורים לאתרים האחרים לא סיננו — צריך לבדוק שם בעצמכם."
+                     % CABIN_HE[sl["cabin"]] if sl["cabin"] != "first" else
+                     "ביקשתם מחלקה ראשונה. אין לנו מקור שמסנן לפי מחלקה זו — צריך לבדוק באתרי החברות.")
     from .parser import _REQUEST_HE
     for key in sl.get("requests") or []:
         if key == "pets":

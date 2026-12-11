@@ -329,6 +329,15 @@ def test_unsupported_transport_is_answered_not_misread_as_a_stay():
         assert answer(q, None, TODAY)["is_travel"] is False, q
 
 
+def test_cabin_is_stated_at_once():
+    a = answer("טיסה לניו יורק באוקטובר ל-3 אנשים במחלקת עסקים", None, TODAY)
+    assert a["status"] == "needs_clarification" and "מחלקת עסקים" in a["understood"]
+    assert a["notes"] == ["ביקשתם מחלקת עסקים. נחפש רק בישראייר (אצלה אפשר לסנן לפי מחלקה); באל על ובקישורים לאתרים האחרים לא סיננו — צריך לבדוק שם בעצמכם."]
+    assert answer("טיסה לניו יורק באוקטובר מחלקה ראשונה", None, TODAY)["notes"][0].startswith("ביקשתם מחלקה ראשונה")
+    assert answer("טיסה לניו יורק באוקטובר", None, TODAY)["notes"] == []
+    assert answer("מלון באילת 19-21.1", None, TODAY)["notes"] == []
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
