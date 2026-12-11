@@ -28,11 +28,14 @@ LOCAL_CATALOG_URL=http://127.0.0.1:8200/catalog/catalog.db.gz
 MIN_FREE_MB=1000
 # Limits follow the machine and rise by themselves when the instance is resized (2 GB -> 8 GB).
 TOTAL_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
-if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=2; FRESH_BATCH=120
+if   [ "$TOTAL_MB" -ge 7000 ]; then CRAWL_MEMORY=3500M; MERGE_MEMORY=1500m; FRESH_MEMORY=2500m; FRESH_PARALLEL=16; FRESH_KONIMBO=2; FRESH_BATCH=24
 elif [ "$TOTAL_MB" -ge 3500 ]; then CRAWL_MEMORY=1700M; MERGE_MEMORY=800m;  FRESH_MEMORY=400m; FRESH_PARALLEL=3; FRESH_KONIMBO=4; FRESH_BATCH=40
 else                                CRAWL_MEMORY=900M;  MERGE_MEMORY=500m;  FRESH_MEMORY=250m; FRESH_PARALLEL=2; FRESH_KONIMBO=2; FRESH_BATCH=40; fi
 GROCERY_DIR=$STATE/grocery   # mounted read-only into the backend as /grocery (GROCERY_DB=/grocery/grocery.db)
 GROCERY_MEMORY=1200m
+# FRESH_BATCH: the new-store lane takes only what it can finish in its 30-minute run. Every store of a batch is also
+# skipped by the regular round while the run lasts; with 120 a batch, most were never started before the run was
+# cut, so neither the lane nor the round crawled them (11 Dec).
 MAX_ROW_AGE_HOURS=24   # a store whose newest row is older than this leaves the served catalogue
 
 log() { echo "$(date -u +%FT%TZ) [$JOB] $*" >> "$LOG"; }
