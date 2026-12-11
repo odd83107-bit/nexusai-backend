@@ -25,6 +25,44 @@
    "similar": "browse only (hand-made, one-off, used)"
   }
  },
+ "owner_decisions_2026_12_10": {
+  "purchase_rule": "only stores where the shopper orders and pays on the site (Kley Zemer's main site stays out)",
+  "stage_lighting_and_fog_machines": "in scope (family 'lighting')",
+  "projectors_screens_installation_speakers": "belong to electronics (family 'other_vertical', attrs.vertical = 'electronics')",
+  "second_hand": "shown and labelled; one second-hand category for the whole system",
+  "hand_made_ethnic_and_singing_bowls": "kept as they are: answered when the shopper asks for them, never compared across stores (compare_mode 'similar')"
+ },
+ "second_hand": {
+  "he": "יד שנייה",
+  "en": "Second hand",
+  "applies_to": "every vertical, not only music",
+  "member_when": "attrs.condition is one of used, display, b_stock, refurbished",
+  "not_a_member": "surplus / outlet / clearance: new goods at a reduced price (labelled 'עודפים', not second hand)",
+  "query_words": [
+   "יד שנייה",
+   "יד שניה",
+   "יד 2",
+   "משומש",
+   "משומשת",
+   "משומשים",
+   "מתצוגה",
+   "תצוגה",
+   "מחודש",
+   "מחודשת",
+   "b-stock",
+   "used",
+   "second hand",
+   "refurbished"
+  ],
+  "behaviour": "a query with one of these words lists only members; without them members are shown as separate, labelled offers and never as the cheapest offer of the new item",
+  "music_stores_with_most": {
+   "pianoworld": 0.43,
+   "marom": 0.14,
+   "mormusic": 0.08,
+   "kolhamusica": 0.015,
+   "avigil": 0.015
+  }
+ },
  "traps": [
   {
    "trap": "Accessory vs instrument",
@@ -55,6 +93,11 @@
    "trap": "Left-handed",
    "example": "'גיטרה אקוסטית שמאלית MARTIN 00015M LH'",
    "rule": "handedness is identity; default right"
+  },
+  {
+   "trap": "Projectors, screens, installation speakers",
+   "example": "'מקרן Optoma UHD38X', 'מסך הקרנה נייד', 'רמקול שקוע תקרה' in Sound Systems, Sound Center, Kol Hamusica, Sound Store",
+   "rule": "type electronics_av, attrs.vertical = electronics: not a music product"
   },
   {
    "trap": "Toy instruments",
@@ -3135,23 +3178,14 @@
      "synonyms": [
       "רמקול פסיבי",
       "רמקול לא מוגבר",
-      "רמקול תקרה",
-      "רמקול שקוע",
-      "רמקול קיר",
-      "passive speaker",
-      "ceiling speaker"
+      "רמקול פאסיבי",
+      "passive speaker"
      ],
      "match": [
       "רמקול פסיבי",
       "רמקול פאסיבי",
-      "רמקול שקוע",
-      "רמקול תקרה",
-      "רמקול קיר",
-      "רמקול מוגן מים",
-      "רמקול גינה",
-      "שופר כריזה",
-      "passive speaker",
-      "ceiling speaker"
+      "רמקול לא מוגבר",
+      "passive speaker"
      ],
      "attributes": [
       "brand",
@@ -3307,7 +3341,6 @@
      "match": [
       "מגבר הספק",
       "פאוור אמפ",
-      "מגבר כריזה",
       "מגבר class d",
       "power amplifier",
       "power amp"
@@ -3396,52 +3429,60 @@
       "watts"
      ],
      "compare_mode": "same_model"
-    },
+    }
+   ]
+  },
+  {
+   "key": "lighting",
+   "he": "תאורת במה ואפקטים",
+   "en": "Stage lighting & effects",
+   "types": [
     {
-     "key": "stage_lighting",
-     "he": "תאורת במה ואפקטים",
-     "en": "Stage lighting & effects",
+     "key": "stage_light",
+     "he": "פנסי במה",
+     "en": "Stage lights",
      "role": "gear",
      "synonyms": [
       "פנס במה",
       "פאר לד",
+      "תומס לד",
       "פנס לד",
       "ראש נע",
-      "מכונת עשן",
+      "פנס שטיפה",
+      "פנס אפקט",
       "לייזר",
       "סטרובו",
       "תאורת דיסקו",
+      "כדור דיסקו",
+      "תאורה למסיבה",
       "par led",
       "moving head",
-      "fog machine"
+      "wash",
+      "strobe",
+      "laser"
      ],
      "match": [
       "פנס במה",
       "פאר לד",
+      "פר לד",
+      "תומס לד",
+      "תומאס לד",
       "פנס לד",
       "פנס אפקט",
+      "פנס שטיפה",
+      "פנס תומס",
+      "פנס תומאס",
+      "פנסי",
+      "פנס",
       "ראש נע",
-      "מכונת עשן",
-      "מכונת ערפל",
-      "מכונת בועות",
       "לייזר",
       "סטרובו",
       "כדור דיסקו",
-      "par led",
-      "moving head",
-      "fog machine",
-      "dmx",
-      "פנס",
-      "פנסי",
-      "תומס לד",
-      "פר לד",
-      "מסך לד",
-      "מסכי לד",
-      "קלמרה",
       "אפקט תאורה",
-      "נוזל עשן",
       "ספיידר",
-      "טראס"
+      "פס אפקטים",
+      "par led",
+      "moving head"
      ],
      "attributes": [
       "brand",
@@ -3453,10 +3494,106 @@
       "condition",
       "bundle",
       "watts",
-      "led_count"
+      "led_count",
+      "light_type",
+      "battery",
+      "ip_rating",
+      "pack_count"
+     ],
+     "compare_mode": "same_model"
+    },
+    {
+     "key": "fog_machine",
+     "he": "מכונות עשן, ערפל ובועות",
+     "en": "Fog, haze & bubble machines",
+     "role": "gear",
+     "synonyms": [
+      "מכונת עשן",
+      "מכונת ערפל",
+      "מכונת בועות",
+      "מכונת שלג",
+      "מכונת קונפטי",
+      "נוזל עשן",
+      "fog machine",
+      "haze machine",
+      "bubble machine",
+      "smoke fluid"
+     ],
+     "match": [
+      "מכונת עשן",
+      "מכונת ערפל",
+      "מכונת הייזר",
+      "מכונת בועות",
+      "מכונת שלג",
+      "מכונת קונפטי",
+      "מכונת ניצוצות",
+      "נוזל עשן",
+      "נוזל למכונת",
+      "נוזל בועות",
+      "fog machine",
+      "haze machine",
+      "bubble machine",
+      "smoke machine"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "tank_litres",
+      "machine_type"
      ],
      "compare_mode": "same_model",
-     "note": "Sold by every PA shop; outside the owner's list for this vertical. Classified so it can be switched off in one place."
+     "note": "The fluid (נוזל עשן) is an accessory of the machine: same type, never grouped with a machine."
+    },
+    {
+     "key": "lighting_control_rigging",
+     "he": "בקרי תאורה, טראסים וחיבורים",
+     "en": "Lighting control, truss & rigging",
+     "role": "accessory",
+     "synonyms": [
+      "בקר תאורה",
+      "בקר DMX",
+      "קונסולת תאורה",
+      "טראס",
+      "קלמרה",
+      "סטנד תאורה",
+      "כבל DMX",
+      "dmx controller",
+      "truss",
+      "clamp"
+     ],
+     "match": [
+      "בקר תאורה",
+      "בקר dmx",
+      "קונסולת תאורה",
+      "טראס",
+      "קלמרה",
+      "קלמרות",
+      "סטנד תאורה",
+      "סטנד לתאורה",
+      "כבל dmx",
+      "dmx controller",
+      "dmx"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "channels",
+      "length_m"
+     ],
+     "compare_mode": "same_model"
     }
    ]
   },
@@ -3962,6 +4099,76 @@
      ],
      "compare_mode": "same_model",
      "note": "Identity = ISBN / publisher number (HL 00307221). The barcode of a book is its ISBN-13 (978...)."
+    }
+   ]
+  },
+  {
+   "key": "other_vertical",
+   "he": "לא מוזיקה — שייך לאלקטרוניקה",
+   "en": "Not music: belongs to electronics",
+   "types": [
+    {
+     "key": "electronics_av",
+     "he": "מקרנים, מסכים ורמקולי התקנה",
+     "en": "Projectors, screens & installation speakers",
+     "role": "other_vertical",
+     "synonyms": [
+      "מקרן",
+      "מסך הקרנה",
+      "מסך לד",
+      "רמקול תקרה",
+      "רמקול שקוע",
+      "רמקול קיר",
+      "רמקול לגינה",
+      "כריזה",
+      "projector",
+      "projection screen",
+      "ceiling speaker"
+     ],
+     "match": [
+      "מקרן",
+      "מקרנים",
+      "מסך הקרנה",
+      "מסכי הקרנה",
+      "מסך לד",
+      "מסכי לד",
+      "ארון מסך לד",
+      "מעבד וידאו",
+      "כרטיס שליחה",
+      "רמקול שקוע",
+      "רמקול תקרה",
+      "רמקול קיר",
+      "רמקול מוגן מים",
+      "רמקול גינה",
+      "רמקול לגינה",
+      "רמקול סלע",
+      "רמקול כדור",
+      "רמקול דקורטיבי",
+      "שופר כריזה",
+      "מיקסר כריזה",
+      "מגבר כריזה",
+      "לוח מחיק",
+      "לוח כתיבה",
+      "כסא ארגונומי",
+      "projector",
+      "projection screen",
+      "ceiling speaker"
+     ],
+     "attributes": [
+      "brand",
+      "model",
+      "series",
+      "mpn",
+      "barcode",
+      "colour",
+      "condition",
+      "bundle",
+      "watts",
+      "lumens",
+      "resolution"
+     ],
+     "compare_mode": "same_model",
+     "note": "Owner's decision 2026-12-10: projectors, screens and installation speakers sold by PA shops belong to the electronics vertical. music_facts sets attrs.vertical = 'electronics' on them."
     }
    ]
   },

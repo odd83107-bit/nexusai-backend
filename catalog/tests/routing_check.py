@@ -32,6 +32,10 @@ def rows() -> list[tuple]:
     add("games", "g2", "משחק קופסה מונופול", 120.0)
     add("electronics", "e5", "שעון חכם Apple Watch SE 44mm", 1100.0)
     add("electronics", "e6", "כפפות גיימינג לאצבעות", 40.0)
+    add("home", "h1", "מנורת לילה לחדר ילדים", 89.0)
+    add("home", "h2", "כרית נוי רקומה", 59.0)
+    add("office", "o1", "כיסא ארגונומי למשרד עם משענת ראש", 690.0)
+    add("office", "o2", "ארון תיקים 4 מגירות", 450.0)
     add("pharma", "p1", "אקמול 500 מ\"ג 20 קפליות", 15.0)
     add("pharma", "p2", "שמפו קרטין 500 מ\"ל", 40.0)
     return out
@@ -81,6 +85,12 @@ def main(argv: list[str]) -> int:
         check("a vertical that is not open never answers", got[0] is None and got[1] == [] and bool(got[3]), str(got))
         got = ask("ספה", ("electronics", "games"))
         check("a furniture word while furniture is closed: nothing, and the page can say so", got[1] == [] and got[3] == "ספה", str(got))
+        held = index.search_live("ספה", 12, ("electronics", "games"), True)["held_in"]
+        check("…and it names the vertical that holds it", [x["vertical"] for x in held] == ["furniture"], str(held))
+        for query, live, first in (("מנורה", ("home",), "h1"), ("כרית", ("home",), "h2"), ("כיסא ארגונומי", ("office",), "o1"),
+                                   ("ארון תיקים", ("office",), "o2")):
+            got = ask(query, live)
+            check(f"\"{query}\" with {live[0]} open: its own products, though the word is furniture's", got[1][:1] == [first], str(got))
         for query, first in (("Apple Watch SE", "e5"), ("כפפות גיימינג", "e6")):
             got = ask(query, ("electronics",))
             check(f"\"{query}\": a fashion word inside an electronics product's name still answers from electronics",

@@ -410,6 +410,11 @@ def _brands() -> dict:
                     sound.setdefault("c:" + cons, []).append(rec)
                 if len(full) >= 3:
                     sound.setdefault("f:" + full, []).append(rec)
+        for st in doc.get("stores", []):          # a shop that is its own brand: "קארה" = KARE (3,681), not the brand Kira (5)
+            rec = {"id": "store:" + st["store"], "latin": st["store"], "products": st["products"], "store": st["store"], "how_store": True}
+            for f in st["names"]:
+                for k in {f, f.replace(" ", "")}:
+                    exact.setdefault(k, []).append(rec)
         for e in doc.get("not_stocked", []):
             for f in e["latin"] + e["he"] + e["misspellings"]:
                 exact.setdefault(f, [{"id": e["id"], "latin": (e["latin"] or [f])[0], "products": 0}])
@@ -425,6 +430,9 @@ def resolve_brand(text: str) -> list[dict]:
     q = norm(text)
     b = _brands()
     hit = b["exact"].get(q) or b["exact"].get(q.replace(" ", ""))
+    line = _data("query_forms").get("line_he_any", {}).get(q) or _data("query_forms").get("line_he_any", {}).get(q.replace(" ", ""))
+    if line and not any(r["latin"] == line for r in (hit or [])):
+        return []                                  # "אייפון" is the iPhone line, never the brand Ippon
     if hit:                                        # one spelling, two brands ("בוס": Hugo Boss, Bose): all of them, the caller's vertical decides
         return [dict(r, how="alias") for r in sorted(hit, key=lambda r: -r["products"])][:3]
     if not q or not _HEB.search(q) or re.search("[a-z0-9]", q) or q in _data("query_forms").get("type_names", {}):
@@ -482,3 +490,36 @@ def exact_number_ok(query: str, title: str) -> bool:
         if not ok:
             return False
     return True
+
+
+
+# ── 9. condition words ───────────────────────────────────────────────────────────────────────────────────────
+def _conditions():
+    if "cond" not in _cache:
+        d = _data("condition_words")
+        forms = sorted(((norm(f), c) for c, fs in d.get("conditions", {}).items() for f in fs), key=lambda x: -len(x[0]))
+        _cache["cond"] = (forms, [norm(x) for x in d.get("not_in_title", [])])
+    return _cache["cond"]
+
+
+def parse_condition(query: str) -> tuple[str, str | None]:
+    """("אייפון 15 יד שנייה") -> ("אייפון 15", "used"). Conditions: used, refurbished, open_box, display, new."""
+    forms, _ = _conditions()
+    t = " " + norm(query) + " "
+    for f, c in forms:
+        if " " + f + " " in t:
+            return re.sub(r"\s+", " ", t.replace(" " + f + " ", " ")).strip(), c
+    return norm(query), None
+
+
+def title_condition(title: str) -> str | None:
+    """The condition a title states ("… (יד שנייה)", "OPEN BOX", "*מוצר תצוגה"); None for a new product. "הוצאה מחודשת"
+    (a reissued record) and "ריפוד מחודש" are not a condition."""
+    forms, not_in = _conditions()
+    t = " " + norm(title) + " "
+    for x in not_in:
+        t = t.replace(" " + x + " ", " ")
+    for f, c in forms:
+        if c != "new" and " " + f + " " in t:
+            return c
+    return None

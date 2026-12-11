@@ -66,6 +66,83 @@ def main():
             print("vertical dictionaries %d, cross-vertical words %d" % (len(names), len(words)))
         except (OSError, ValueError, KeyError) as exc:
             errors.append("vertical dictionaries could not be read: %s" % exc)
+    if os.path.exists(os.path.join(HERE, "brand_aliases.json")):   # the spellings shoppers typed must each resolve
+        try:
+            import build_brand_aliases as bb
+            import brand_aliases_manual as bm
+            doc = json.load(open(os.path.join(HERE, "brand_aliases.json"), encoding="utf-8"))
+            table = bb.lookup(doc)
+            for q in bm.CASES:
+                k = bb.clean(q)
+                if not (table.get(k) or table.get(k.replace(" ", ""))):
+                    errors.append("brand spelling '%s' resolves to nothing" % q)
+            ids = [e["id"] for e in doc["brands"]]
+            errors += ["brand_aliases: id twice: %s" % i for i, n in collections.Counter(ids).items() if n > 1]
+            print("brand table %d brands, %d not stocked, %d spellings checked" % (len(ids), len(doc["not_stocked"]), len(bm.CASES)))
+        except (OSError, ValueError, KeyError, ImportError) as exc:
+            errors.append("brand table could not be read: %s" % exc)
+    if os.path.exists(os.path.join(HERE, "query_cases.json")):  # the query-forms layer against its written cases
+        try:
+            import query_forms as qf
+            qc = json.load(open(os.path.join(HERE, "query_cases.json"), encoding="utf-8"))
+            n = 0
+            for q, want in qc["hebrew_to_latin"]:
+                n += 1
+                if want not in qf.hebrew_to_latin(q):
+                    errors.append("hebrew_to_latin '%s': %s not in %s" % (q, want, qf.hebrew_to_latin(q)))
+            for q in qc["hebrew_to_latin_unchanged"]:
+                n += 1
+                if qf.hebrew_to_latin(q):
+                    errors.append("hebrew_to_latin '%s' should stay, got %s" % (q, qf.hebrew_to_latin(q)))
+            for q, want in qc["spacing_forms"]:
+                n += 1
+                if want not in qf.spacing_forms(q):
+                    errors.append("spacing_forms '%s': %s not in %s" % (q, want, qf.spacing_forms(q)))
+            for name in ("keyboard_swap", "singular"):
+                for q, want in qc[name]:
+                    n += 1
+                    if getattr(qf, name)(q) != want:
+                        errors.append("%s '%s': expected %s, got %s" % (name, q, want, getattr(qf, name)(q)))
+            for q, want in qc["synonyms"]:
+                n += 1
+                if (qf.synonyms(q) or {}).get("type") != want:
+                    errors.append("synonyms '%s': expected %s" % (q, want))
+            for word, tid, title, want in qc["standard"]:
+                n += 1
+                if (qf.standard(word) or {}).get("standard_subtype") != tid or qf.is_standard(word, title) != want:
+                    errors.append("standard '%s' / '%s': expected %s, %s" % (word, title, tid, want))
+            for q, rest, want in qc["parse_budget"]:
+                n += 1
+                got = qf.parse_budget(q)
+                if got[0] != rest or {k: (float(v) if not isinstance(v, str) else v) for k, v in want.items()} != got[1]:
+                    errors.append("parse_budget '%s': expected (%s, %s), got %s" % (q, rest, want, got))
+            for q, want in qc.get("resolve_brand", []):
+                n += 1
+                if want not in [r["latin"] for r in qf.resolve_brand(q)]:
+                    errors.append("resolve_brand '%s': expected %s, got %s" % (q, want, [r["latin"] for r in qf.resolve_brand(q)]))
+            for q in qc.get("resolve_brand_none", []):
+                n += 1
+                if qf.resolve_brand(q):
+                    errors.append("resolve_brand '%s' is not a brand, got %s" % (q, qf.resolve_brand(q)[0]["latin"]))
+            for q, title, want in qc.get("exact_number", []):
+                n += 1
+                if qf.exact_number_ok(q, title) != want:
+                    errors.append("exact_number_ok '%s' / '%s': expected %s" % (q, title, want))
+            for q, want in qc.get("number_must_match", []):
+                n += 1
+                if qf.number_must_match(q) != want:
+                    errors.append("number_must_match '%s': expected %s" % (q, want))
+            for q, rest, want in qc.get("parse_condition", []):
+                n += 1
+                if qf.parse_condition(q) != (rest, want):
+                    errors.append("parse_condition '%s': expected (%s, %s), got %s" % (q, rest, want, qf.parse_condition(q)))
+            for title, want in qc.get("title_condition", []):
+                n += 1
+                if qf.title_condition(title) != want:
+                    errors.append("title_condition '%s': expected %s, got %s" % (title, want, qf.title_condition(title)))
+            print("query-forms cases %d" % n)
+        except (OSError, ValueError, KeyError, ImportError) as exc:
+            errors.append("query-forms cases could not run: %s" % exc)
     for e in errors:
         print("ERROR", e)
     return 1 if errors else 0

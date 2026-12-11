@@ -207,3 +207,92 @@ probably right; "קונסולה", "garmin", "אל גי" are not.
 - **No colour**: פוקס 0 %, פוט לוקר 0 %, GANT 0 %, ניו באלאנס 0 %, ספורט סוקולוב 1 %, מאסטר ספורט 8 %, יורוספורט 12 %, סקצ'רס 16 %.
 - **No brand on a multi-brand store**: Outsiders 2 %, Outdoor 4 %, FootArmy 4 %, Sand 8 %, רודי 19 %, קיווי קידס 27 %.
 - Good as they are: דלתא, קסטרו, סטיב מאדן, אנדר ארמור, The North Face (apart from sizes), WeShoes, מגה ספורט.
+
+---
+
+# Round 3 (sport, shopper tests) — what changed in apparel.py and what is left for the engine
+
+Measured on the server's file of 10 December 11:43: 532 of 567 (93.8 %), sport 32 of 34, lowest group "unstocked" 11 of 13.
+
+Changed in `apparel.py` (the index must reload; rank facts are rebuilt at load):
+- Use words are types of their own and filter: `work` ("עבודה", "בטיחות"), `trail` ("שטח", "trail"), `hiking` ("טיול", "טיולים",
+  "הרים", "טרק"), `running` also "ריצת" / "run". "עבודה" and "שטח" are no longer dropped as soft words. `work` and `trail` are in
+  `NEUTRAL_TYPES`: they never pull a query into fashion by themselves ("שולחן עבודה").
+- The store's category and tags no longer add a second noun to a product whose title names its own (a running vest filed under
+  shoes is not a shoe); they still add the use, and the noun of a bare model name.
+- "ל..." in a title is what the thing is for: "תרסיס לנעליים" is an accessory, not a shoe.
+- A use word alone ("כדורגל"): the ball, then the shoes, then the clothes (`rank_key`).
+- A brand alone: its main things first (shoes for shoe brands, garments otherwise, `BRAND_ALSO` per brand), small items
+  (socks, bags, hats) last.
+- A brand's own shop wins over a model-line guess ("Aviator Zip Sweatshirt" at GANT was read as Ray-Ban, a Steve Madden
+  "SAMBA" jacket as Adidas); "Outdoor Revolution" is a brand (it was read as Nike Revolution and led the query "נייקי").
+- Numbers: "50 ליטר", "29" after "אופני", a number with a bag / suitcase are numbers of the name, not clothes sizes; "7 ס"מ" is dropped.
+- "ערב" and "פוך" are real words again ("שמלת ערב", "מעיל פוך"); "קטנה", "לטיסה", "ספר" are soft.
+- New: Ray-Ban, Gucci, "סטיב מדן", "דרייפיט", "ספידקרוס", "אביאטור", "וויפרר".
+
+Still the engine's:
+1. **"נורת פייס" is answered from another vertical** (two The North Face backpacks from קרביץ, brand unknown) although
+   `apparel.understand` reads the brand and sets `cue`. With `search_live` sending a query to one open vertical, a query whose
+   apparel reading has a brand must go to fashion / sports when that vertical is open.
+2. **Colour of the asked variant**: "שמלה אדומה" returns a dress that comes in red, shown with its default title and picture.
+   The result must carry the matching variant's colour (and its image where the store gives one) so the page can show it.
+3. **Grouping in the shopper test (12 failures)**: "נייקי פגסוס 41", "ניו באלאנס 530", "הוקה בונדי 8" lead with a single-store
+   MallShoes / Sneakers Online row. Those stores give no style code, so they cannot join a group; the cheapest single row
+   then outranks the grouped product. Required: when a model query has both grouped and ungrouped results, a group of 2+
+   stores goes first (the shopper asked to compare), single-store rows after, each side by price.
+4. §3 (relax a model word), §4 (spelling repair: "נעלי גולף" -> pointed heels), §7b (grouping by name) — unchanged from above.
+5. "מזוודה קטנה לטיסה" -> a trolley cool-box first: `head_type` is in the rank facts; a row whose head noun is not the asked type
+   must not be "certain" (§1b).
+
+---
+
+# Round 4 — the independent tester's 200 queries are now a second test set
+
+`python catalog/tests/fashion_tester_queries.py <catalogue>` (or `--live https://51-17-133-113.sslip.io` for the deployed engine,
+`--replay` to judge the tester's own recorded cards). It reads only what a shopper sees — title, price, store of the first five
+cards — and names one cause per failure. Calibration: on the tester's recorded cards it gives 59 % where the tester gave 53 %,
+same right / not-right verdict on 184 of 200 (it is softer on brand: it fails a brand query only when the first card plainly
+shows another brand). New rounds in `qa/testers/fashion*.jsonl` are folded in with `--build`.
+
+On the server's file of 10 December 11:43, engine as on disk:
+
+| set | deployed (tester, v49) | on disk with this round's apparel.py |
+|---|---|---|
+| tester's 200 | 53 % by eye (59 % by this runner on the same cards) | **142 / 200 = 71.0 %** |
+| the 567 | — | 529 / 567 = 93.3 % |
+
+What moved 59 -> 71 is apparel.py only (not yet committed when the tester ran): "Nike" no longer led by Outdoor Revolution,
+sprays / stickers / LEGO / cleaning stones flagged as add-ons, "Shoe Bag תיק נעליים" is a bag, a brand + model query ranks the
+thing before its wallet, "ציוד ל…", "יש לכם …?", "קלות", "למתחילים", "עם כיסים", "דו חלקי" no longer empty the page,
+"אולטרה בוסט", "מרקיוריאל", "פדל", "גרביי", "שטיח יוגה", "נעלי מגרש סינתטי" are mended.
+
+The 58 that still fail are the engine's, in three changes:
+
+**A. One card per style — 41 failures ("not merged").** Two of the first five cards have the same title and the same price: the
+store lists each colour as its own product (Fox, Castro, Renuar, ZIP, Delta, Foot Locker, Nike). Required in
+`_group_by_model` / `_present`: after ranking, collapse rows that share store + normalised title + price (and rows that share
+`Facts.identity` without its colour part) into ONE card carrying `more_colours: [{colour, url, image, price}]`; the page shows
+"עוד צבעים". The card keeps the row that matches the asked colour when the query names one (this also fixes
+"חולצת פולו נייבי" -> a grey card, "כובע נייבי" -> a black one: 2 failures). Never merge across stores without an identity, never
+sum or mix their prices. Test: `fashion_tester_queries.py` shows 0 "not merged".
+
+**B. Relaxation that keeps the type and says what it dropped — 13 failures ("nothing found").**
+"עניבה לקיץ", "מעיל בהדפס פרחים", "סנפירים למתחילים", "נעלי ריקוד עד 100", "reebok חולצת טי", "Nike ארנק",
+"אדידס אולטרה בוסט" (titles write "Ultraboost" / "Ultra Boost": try the joined and the split form of two adjacent words),
+and five children's sizes: "מעיל לילד 12", "מעיל לילד 9", "סנדלים לתינוקת 10", "סנדלים לילד 10", "מגפיים לילדה 11".
+Ladder in `_find_apparel`, each step only when the one before found nothing:
+1. as typed; 2. one spelling repair; 3. drop `asked.words` one at a time (never the type, the brand or the gender);
+4. drop the size / the number, and return `size_missing: "12"`; 5. drop the brand only when a type remains, and say so.
+Every relaxed answer carries `relaxed: [dropped words]` for the page ("לא מצאנו 'לקיץ', מציגים עניבות"). A children's number
+(2-16 with a children's word) is an age / children's size: match `s:` facets "12", "12y", "12-13"; when the store gives no
+sizes fall to step 4 rather than read 12 as a model number ("נעליים לתינוקת 12" -> "Downshifter 12").
+
+**C. The thing itself before its add-on, in the picks too — the tester's "cheapest card always leads".**
+`rank_key` already puts add-ons (`Facts.accessory`), small items and other nouns last, and now does so for brand + model queries.
+But the labelled picks ("cheapest", "popular", "premium") are chosen over all hits: the "cheapest" pick must be the cheapest among
+the rows of the BEST rank class present (`out.rank` minimum), not the cheapest hit. Same for a price-capped query
+("נעלי בפחות מ-250": the cap filters, the rank class still decides who is "cheapest"). Left for the engine after that:
+"גלגיליים" -> a bicycle sprocket (spelling repair, §4), "נייקי פנטום" / "אסיקס נימבוס" (another shop's product named Phantom /
+Nimbus under the brand filter: the brand facet must come from the product's brand, not from a model-line word — apparel.py now
+lets a brand's own shop win, but a multi-brand shop's "NIMBUS RAIN MAKER" still reads as Asics; require the brand word in the
+title or the store's brand field when the row's own noun is not a shoe).

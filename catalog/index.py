@@ -239,6 +239,48 @@ def _lines_in(words: list[str], strict: bool = False, every: bool = False) -> li
     return found
 
 
+# The model of a product line is the run of words after its name: "iPhone 16e 128GB" is (16e), "Galaxy S25 FE" is
+# (s25, fe), "Xbox Series X" is (series, x). A query for "אייפון 16" asks for the run (16): the products of that run
+# lead, the neighbours (16e, 16 Plus, Pixel 7 for Pixel 8) follow. Storage, a unit or a model code ends the run.
+_MODEL_CANON = {"פרו": "pro", "מקס": "max", "פלוס": "plus", "אולטרה": "ultra", "אולטרא": "ultra", "מיני": "mini", "אייר": "air",
+                "סלים": "slim", "דיגיטל": "digital", "דיגיטלי": "digital", "לייט": "lite", "אדג": "edge", "פולד": "fold", "פליפ": "flip",
+                "סריס": "series", "סיריז": "series", "אקס": "x", "אס": "s", "טי": "t", "סוויץ": "switch", "סוויץ'": "switch"}
+_MODEL_VARIANTS = frozenset("pro max plus ultra fe lite mini air se edge fold flip slim digital oled series x s t e a switch".split())
+_MODEL_CODE = re.compile(r"^[a-z]{0,2}\d{1,3}[a-z]{0,2}$")
+_MODEL_UNIT = re.compile(r"^\d+(?:gb|tb|g|t|mah|hz|mm|cm|kg|w|v|ml|l|inch|mp|ghz)$")
+_STORAGE_NUMBERS = frozenset(("32", "64", "128", "256", "512", "1024", "2048", "1000"))
+
+
+def _model_run(words: list[str], start: int) -> tuple[str, ...]:
+    run: list[str] = []
+    for w in words[start:start + 6]:
+        w = _MODEL_CANON.get(w, w)
+        if _MODEL_UNIT.match(w) or (w in _STORAGE_NUMBERS and run is not None and (run or w in _STORAGE_NUMBERS)):
+            break
+        if w in _MODEL_VARIANTS and (w not in ("x", "s", "t", "e", "a") or (run and (run[-1] == "series" if w in ("x", "s") else run[-1][-1:].isdigit()))):
+            run.append(w)                                # "16e" and "15T" are read as 16 + e, 15 + t
+        elif _MODEL_CODE.match(w) and any(c.isdigit() for c in w):
+            run.append(w)
+        else:
+            break
+    return tuple(run)
+
+
+def _model_runs(words: list[str]) -> dict[str, tuple[str, ...]]:
+    """line -> the run of model words after its name in a title or a query ("iphone 16 pro max" -> {"iphone": (16, pro, max)})."""
+    out: dict[str, tuple[str, ...]] = {}
+    for i, line in _lines_in(words, every=True):
+        if line in out:
+            continue
+        start = i + 1
+        if i + 1 < len(words) and _LINE_OF.get(words[i] + " " + words[i + 1]) == line:
+            start = i + 2
+        run = _model_run(words, start)
+        if run:
+            out[line] = run
+    return out
+
+
 # Letters that sound alike: a slip in the first letter ("קביסה") hides the word from the same-letter search.
 _SOUND_ALIKE = {"ק": "כ", "כ": "קח", "ח": "כ", "ט": "ת", "ת": "ט", "ס": "שצ", "ש": "ס", "צ": "ס", "א": "עה", "ע": "אה",
                 "ה": "אע", "ו": "ב", "ב": "ו"}
@@ -332,8 +374,12 @@ def _codes(title: str) -> list[str]:
             letters = len(code.translate(_DIGITS))
             if letters >= 2 and len(code) - letters >= 2 and not _NOT_A_MODEL.match(code.upper()) \
                     and code.rstrip("0123456789").lower() not in _NAME_WITH_NUMBER:
-                found.append(code.upper())
+                found.append(_TV_REGION.sub("", code.upper()))
     return sorted(dict.fromkeys(found), key=len, reverse=True)       # stable: the first of the longest, as model_key()
+
+
+# A television's region letters are not part of its model: "UE65U8000F" (one store) is "65U8000F" (another, Azuri).
+_TV_REGION = re.compile(r"^(?:UE|QE|UA|UN|QA|QN)(?=\d{2}[A-Z])")
 
 
 _TIER_AFTER_CODE = re.compile(r"^[\s\-–]*(pro|plus|max|ultra|lite|fe|mini|פרו|פלוס|מקס|אולטרה|אולטרא|לייט|מיני)(?![a-zא-ת0-9])", re.IGNORECASE)
@@ -566,7 +612,7 @@ _CONDITION_WORDS = {"מחודש": "refurbished", "מחודשת": "refurbished", 
                     "מציאון": "surplus",               # Ivory's deals label (463 of its 479 also say "מוחדש", which wins)
                     "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus",
                     "ועודפים": "surplus",              # Azuri's "מציאות ועודפים-…"; "מציאות" alone is also "מציאות מדומה"
-                    "מהחזרה": "open_box", "מוחזר": "open_box"}
+                    "מהחזרה": "open_box", "מוחזר": "open_box", "repackaged": "open_box"}
 _CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used", ("יד", "2"): "used", ("כמו", "חדש"): "used",
                     ("אריזה", "פתוחה"): "open_box", ("ללא", "אריזה"): "open_box", ("open", "box"): "open_box",
                     ("אריזה", "פגומה"): "open_box", ("אריזה", "שנפתחה"): "open_box", ("אריזה", "נפתחה"): "open_box",
@@ -574,7 +620,9 @@ _CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used"
                     ("קופסה", "פגומה"): "open_box", ("ללא", "קופסה"): "open_box", ("מוצר", "שנפתח"): "open_box",
                     ("damaged", "packaging"): "open_box", ("damaged", "package"): "open_box", ("damaged", "box"): "open_box",
                     ("open", "packaging"): "open_box", ("החזרת", "לקוח"): "open_box", ("החזרת", "לקוחות"): "open_box",
-                    ("ללא", "אחריות"): "no_warranty", ("second", "hand"): "used", ("pre", "owned"): "used"}
+                    ("ללא", "אחריות"): "no_warranty", ("second", "hand"): "used", ("pre", "owned"): "used",
+                    ("נארז", "מחדש"): "open_box", ("ארוז", "מחדש"): "open_box", ("מביטול", "עסקה"): "open_box",
+                    ("ביטול", "עסקה"): "open_box", ("re", "packaged"): "open_box"}
 # "טסטר" / "tester" is a perfume without its packaging only when the title is a perfume's; a voltage tester is a tool
 _TESTER_WORDS = frozenset(("טסטר", "tester"))
 _PERFUME_WORDS = frozenset("edp edt edc parfum perfume ml מל בושם בשמים eau".split())
@@ -915,6 +963,11 @@ class _Builder:
                 kind = _LINE_TYPE.get(line)
                 if kind in _TYPE_WORDS and _names_its_type(words, kind):
                     facts.add(_FACET + "e:" + kind)
+        try:
+            for line, run in _model_runs(words).items():
+                facts.add(_FACET + "x:" + line + ":" + " ".join(run))
+        except Exception:                                # noqa: BLE001 — a title without a readable model has no run
+            pass
         # A brand that only the brand field names (KARE, Djeco, ד"ר גב) is searched like a title word. The store's
         # category is kept apart, as facets: it helps only a query that the titles alone do not answer. The whole
         # store name is one facet: "שמרת הזורע" finds that shop's products.
@@ -1590,6 +1643,8 @@ def _match(ix: _Index, words: list[str], plain_numbers: list[float], measures: l
     needs: list[list[tuple[array, int, int]]] = []       # each entry: row lists of which a product must be in one
     for w in words:
         spans = _word_spans(ix, w)
+        if len(w) > 3 and w.endswith("ה") and "א" <= w[0] <= "ת":    # a noun's construct form: "מנורה" is also "מנורת לילה"
+            spans = spans + _word_spans(ix, w[:-1] + "ת")
         if loose:
             spans = spans + _category_spans(ix, w)
         for other in (also or {}).get(w, ()):             # the same word written another way
@@ -2016,13 +2071,15 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
     if mean is not None and vertical not in (None, "electronics"):
         mean = None                                      # the dictionary of default meanings is the electronics one
     asks = bool(words or plain_numbers or measures)
+    model = _model_runs(_words(rewritten)) if (words or plain_numbers) else {}
     clothes = cat.apparel
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
         if not asks:
             return []
-        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail, mean)
+        hits, words = _find(cat.electronics, words, plain_numbers, measures, vertical, cap, tail, mean, model)
         hits = _exact_numbers(cat.electronics, hits, query)
-        return _present(cat.electronics, hits, hits.main, limit, group_models)
+        hits = _vitamin_letter(cat.electronics, hits, query)
+        return _present(cat.electronics, hits, getattr(hits, "main", ()), limit, group_models)
 
     asked = _understand(clothes, query)
     wears = asked.anything()
@@ -2060,10 +2117,12 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
             choice = "electronics"
     for which in ((choice,) if only and not vertical else (choice, "apparel") if choice == "electronics" else (choice, "electronics")):
         if which == "electronics" and asks and not vertical:
-            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail, mean)
+            hits, found_words = _find(cat.electronics, words, plain_numbers, measures, None, cap, tail, mean, model)
             if hits:
                 hits = _exact_numbers(cat.electronics, hits, query)
-                return _present(cat.electronics, hits, hits.main, limit, group_models)
+                hits = _vitamin_letter(cat.electronics, hits, query)
+                if hits:
+                    return _present(cat.electronics, hits, getattr(hits, "main", ()), limit, group_models)
         elif which == "apparel":
             hits, main, asked_now = _find_apparel(clothes, asked, vertical, reread)
             if hits and cap is not None:                 # "שמלה עד 200": the price asked for, as in electronics
@@ -2086,7 +2145,7 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
     word decides, every open vertical is asked and the one with the most matches answers. Results of two verticals
     are never mixed in one list: the others are named in `also_in` for a "גם ב: רהיטים" row."""
     live = tuple(v for v in (live or ()) if isinstance(v, str))
-    out = {"vertical": None, "results": [], "also_in": [], "not_stocked": None, "relaxed": [], "other_kinds": []}
+    out = {"vertical": None, "results": [], "also_in": [], "not_stocked": None, "relaxed": [], "other_kinds": [], "held_in": []}
     if not live:
         return out
 
@@ -2120,14 +2179,17 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         way = routing.route(text, live, elsewhere, by_dictionary)
     except Exception:                                    # noqa: BLE001 — routing is advice; without it every vertical is asked
         way = routing.Route()
-    if way.vertical is None and way.not_live and way.rule in (1, 3):
-        # The word belongs to a vertical that is not open ("שמלה" while only electronics is): nothing is shown, not
-        # the open catalogue's nearest-sounding products nor goods a store filed under the wrong vertical.
-        out["not_stocked"] = text.strip() or None
-        return out
-
     def named(verticals) -> list[dict]:
         return [{"vertical": v, "name_he": routing.NAMES_HE.get(v, v)} for v in verticals]
+
+    if way.vertical is None and way.not_live and way.rule in (1, 3, 4) and not any(_holds(v, text) for v in live):
+        # The word belongs to a vertical that is not open ("שמלה" while only electronics is) and no open vertical has a
+        # product of that name: nothing is shown, not the open catalogue's nearest-sounding products. The answer says
+        # which vertical holds it. When an open vertical has products of that very name ("מנורה" in home while
+        # furniture is closed, 2026-12-11), that vertical answers below.
+        out["not_stocked"] = text.strip() or None
+        out["held_in"] = named(way.not_live)
+        return out
     if way.vertical:
         results = search(query, limit, way.vertical, group_models)
         if results:
@@ -2169,6 +2231,28 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
         name = routing.NAMES_HE.get(way.not_live[0])
     out["not_stocked"] = name
     return out
+
+
+def _holds(vertical: str, text: str) -> bool:
+    """Does an open vertical have products whose titles carry the query's own words (a Hebrew construct form "מנורת"
+    for "מנורה" counts; no spelling or sound repair)?"""
+    cat = _current()
+    if cat is None:
+        return False
+    try:
+        clean = _SHOP_TALK.sub(" ", _POLITE.sub(" ", text or ""))
+        if taxo.IGNORED_PHRASES is not None:
+            clean = taxo.IGNORED_PHRASES.sub(" ", _norm(clean))
+        words, numbers, measures = _parse(clean)
+        words = [w for w in words if w not in _FILLERS]
+        if not (words or numbers or measures):
+            return False
+        if vertical in APPAREL_VERTICALS:
+            return bool(search(text, 1, vertical))
+        also = {w: (w[:-1] + "ת",) for w in words if len(w) > 3 and w.endswith("ה") and "א" <= w[0] <= "ת"}
+        return bool(_match(cat.electronics, words, numbers, measures, vertical, False, None, also))
+    except Exception:                                    # noqa: BLE001 — in doubt, let the open verticals answer
+        return True
 
 
 def _kinds_of(text: str, vertical: str | None) -> list[dict]:
@@ -2214,14 +2298,32 @@ def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
     return sum(1 for r in hits if first[r] in mains) if mains else 0
 
 
+def _exact_model_first(ix: _Index, hits, model: dict):
+    """The query names a product line and a model ("אייפון 16", "גלקסי S25", "פיקסל 8"): the products whose model is
+    exactly that lead; its neighbours (16e, S25 FE, Pixel 7) stay in the answer, after them, and are never a pick."""
+    for line, run in model.items():
+        span = ix.words.span(_FACET + "x:" + line + ":" + " ".join(run))
+        if not span:
+            continue
+        exact = _rows_of([span])
+        main = set(getattr(hits, "main", ()) or ())
+        near = [r for r in hits if r in main and r not in exact]
+        if near and any(r in exact for r in hits):
+            hits.special = frozenset(set(getattr(hits, "special", ()) or ()) | set(near))
+        break
+    return hits
+
+
 def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
-          vertical: str | None, cap: float | None = None, tail: set | None = None, mean=None) -> tuple[list[int], list[str]]:
+          vertical: str | None, cap: float | None = None, tail: set | None = None, mean=None, model: dict | None = None) -> tuple[list[int], list[str]]:
     """Electronics: the text search of `_find_text`, then, when the query has a meaning in the dictionary of
     default meanings, the rows ordered by what they are (expected types first, accessories last)."""
     if mean is not None and mean.kind == "brand":
         return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean, words), words
     original = list(words)
     hits, words = _find_text(ix, words, plain_numbers, measures, vertical, cap, tail)
+    if hits and model and getattr(hits, "line", None):
+        hits = _exact_model_first(ix, hits, model)
     said: dict = {}
     if hits:                                             # a word replaced by another, or left out, is never silent
         if len(words) == len(original):
@@ -2232,6 +2334,8 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
             dropped = [w for w in original if w not in words]
             if dropped:
                 said["relaxed"] = dropped
+                if vertical not in (None, "electronics") and not any(_known_in(vertical, w) for w in words):
+                    return _Hits(), original              # nothing the vertical sells is left: an honest empty answer
     colours = [w for w in words if w in _COLOUR_OF]
     if colours and len(colours) < len(words) and not getattr(hits, "main", None):
         # "אייפון 15 ורוד": the products do not say the colour in the title, only the cases do. The colour is left out of
@@ -2266,6 +2370,27 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
         for key, value in said.items():
             setattr(hits, key, value)
     return hits, words
+
+
+_VITAMIN = re.compile(r"(?:ויטמין|vitamin)\s*-?\s*([a-k])(?![a-zא-ת0-9])", re.IGNORECASE)
+
+
+def _vitamin_letter(ix: _Index, hits, text: str):
+    """"ויטמין E" asks for vitamin E, not for the vitamin D that most titles name: only products carrying the letter
+    (E, E400, B12 for B) answer; none, and the answer is honestly empty."""
+    m = _VITAMIN.search(text or "")
+    if not m or not hits:
+        return hits
+    letter = m.group(1).lower()
+    form = re.compile(letter + r"\d{0,4}$")
+    tokens = {letter} | {t for t in ix.vocab if t[:1] == letter and form.match(t)}     # single letters are not in the spelling vocabulary
+    rows = _rows_of([sp for sp in (ix.words.span(t) for t in tokens) if sp])
+    keep = [r for r in hits if r in rows]
+    out = _Hits(keep)
+    for name in ("main", "last", "special", "line", "missing", "tiers", "spread", "spread_per", "spread_top", "extra", "cheap", "relaxed", "corrected"):
+        if hasattr(hits, name):
+            setattr(out, name, getattr(hits, name))
+    return out
 
 
 def _exact_numbers(ix: _Index, hits, text: str):
@@ -2466,7 +2591,7 @@ def _find_text(ix: _Index, words: list[str], plain_numbers: list[float], measure
     order: list[tuple[str, int]] = [("w", i) for i in range(1, len(words)) if words[i][0] == "ל" and len(words[i]) >= 4
                                     and words[i][1:] not in ix.heads]
     if not any(len(w) == 1 for w in words):              # a number at the end of the query ("… 256"), not "9 מגירות"
-        order += [("n", i) for i, n in enumerate(plain_numbers) if n in (tail or ())]
+        order += [("n", i) for i, n in enumerate(plain_numbers) if n in (tail or ()) and n < 1000]   # "לגו 42115": never
     order += [("w", i) for i in range(len(words) - 1, 0, -1) if ("w", i) not in order and words[i] not in _LINE_OF
               and (any(c.isdigit() for c in words[i]) or words[i] in _SPEC_WORDS)]
     if len(order) > 6:
@@ -2479,6 +2604,15 @@ def _find_text(ix: _Index, words: list[str], plain_numbers: list[float], measure
             if found:
                 return found, used
     return _find_wider(ix, words, plain_numbers, measures, vertical, cap) or hits, words
+
+
+def _known_in(vertical: str | None, word: str) -> bool:
+    """A word the vertical's dictionary knows as a product (type name, entry, synonym), or a brand that has products."""
+    names = routing.names_of(vertical or "")
+    w = taxo.norm(word)
+    if w in names or (len(w) > 3 and w[0] in "הלבו" and w[1:] in names) or (len(w) > 4 and w.endswith(_PLURALS) and w[:-2] in names):
+        return True
+    return any(b.get("how") == "alias" and b.get("products") for b in forms.brand_of(w))
 
 
 def _find_wider(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
@@ -2507,6 +2641,8 @@ def _find_wider(ix: _Index, words: list[str], plain_numbers: list[float], measur
         left = words[keep:]
         if not all("א" <= w[0] <= "ת" and not any(c.isdigit() for c in w) for w in left):
             break
+        if not any(_known_in(vertical, w) for w in words[:keep]):
+            continue                                     # "תרופה לכאב ראש": what is kept must be a thing the vertical sells
         found = _match(ix, words[:keep], plain_numbers, measures, vertical, False, cap, None, True)
         if found:
             found.relaxed = list(left)
@@ -2851,6 +2987,10 @@ def _group_by_model(ix: _Index, hits: list[int], mains: set[int], limit: int, as
         main = [k for k in sure if g_lead[k] not in extra] or sure
         # the card's own price (the number the shopper reads), then the price with delivery
         main.sort(key=lambda k: (price[ix_first[k]], g_price[k]))
+    if tiers is None and len(main) >= 3:
+        named = [k for k in main if ix.role[g_lead[k]] != 2]
+        if len(named) >= 3:                              # "משלוח מהיר", "יבואן רשמי בראון": the classifier finds no product in them
+            main = named
     if len(main) >= 4 or (tiers is not None and main):
         picks.append(("cheapest", "הזול ביותר", main[0]))
         median = g_price[main[len(main) // 2]]

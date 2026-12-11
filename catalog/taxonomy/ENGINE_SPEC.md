@@ -103,3 +103,56 @@ Name additions for `types.json` (not applied there; add to the type's `names`): 
 * `types_extra.json` now carries `name_additions` (e.g. "תנור תליה / הלוגן / קוורץ / אמבטיה" → `space_heater`, "פלטת אינדוקציה" → `portable_cooktop`, "כרטיס מתנה / גיפט קארד" → `gift_card`) and `refine_by_word`.
 * "תחנת כוח" stays `power_station`: the catalogue has 238 such titles in 23 stores (Bluetti, Jackery, EcoFlow), most as "<model> תחנת כוח ניידת" with the noun at the end; the docking stations are the wrong answer.
 * The whole live path is checked by `bare_queries.py --shopper <base URL>` (three top cards).
+
+## 9. Brand spellings (`brand_aliases.json`)
+
+* Resolve brand words through this table before any spelling repair, in every vertical. Compare after `taxo.norm`, then with
+  spaces removed against `joined` and against every form without its spaces ("פליי מוביל", "אקס בוקס", "לארוש פוזה").
+  Order of trust: `latin` / `he` with source field, brands, exception, title; then `misspellings`; then `rule` forms.
+* A resolved brand becomes the brand filter: match the product's brand field against `field_values`, and titles against
+  `latin` + `he` (many fashion and furniture rows have no brand field).
+* `not_stocked`: a known brand with fewer than 30 titles ("סטיב מדן", "אקמול", "נורופן"). Answer "אין לנו כרגע <brand>";
+  never repair it to a similar word (today "אקמול" becomes KAMIL soap, "גוטשי" becomes "ג'קט גוטי").
+* `stores`: a shop that is its own brand ("קארה" = KARE, "עמינח" is a brand counted in titles) — filter by store.
+* `lines`: "גלקסי זי פליפ", "שאנל מספר 5", "מונופולי". `type_misspellings`: "דיסק ון קי", "labtop" (also in `types_extra.json`).
+* `brand_groups`: "בושם ערבי" = perfume (`expect` of the pharma entry) restricted to these brand ids.
+* Vertical dictionaries: a type's `names` now carry the words titles really use ("מנורת", "גוף תאורה", "pendant lamp",
+  "framed picture"). A bare word must be searched by the names of its expected types, not by the word itself — "מנורה"
+  finds nothing today because no title says "מנורה".
+
+## 10. Query forms (`catalog/taxonomy/query_forms.py`) — what the engine calls, and when
+
+Standard library only; data in `query_forms.json`, `synonyms.json`, `standard_subtypes.json`, `price_words.json`
+(built by `build_query_forms.py <catalog.db>`); cases in `query_cases.json`, run by `check.py`.
+
+| step | call | when | what to do with the result |
+|---|---|---|---|
+| 1 | `rest, limits = qf.parse_budget(query)` | always, first | search `rest`; `limits` = `max` / `min` / `around` (±20%) / `sort` (`cheapest`, `expensive`). A number followed by a unit of measure is left in the text. |
+| 2 | `qf.synonyms(text)` / `qf.singular(word)` | on the cleaned text, before the dictionary lookup | a synonym group gives the type id and every spelling that means it — search by the type; `singular` gives the dictionary form of a plural ("רמקולים" → "רמקול"), None when the plural is the name ("אוזניות"). |
+| 3 | `qf.hebrew_to_latin(text)` | whenever the text has a Hebrew word that is not a product-type word | forms, best first: search each and keep the first that finds products. The first form already carries the catalogue's own code when it knows it ("אוזניות סוני אקס אם 6" → "אוזניות sony 1000xm6", as titles write "WH-1000XM6"). Type words stay Hebrew. If no form finds anything, the refusal names the Latin form, not what was typed. |
+| 4 | `qf.spacing_forms(text)` | when the text, or one of its words, matches nothing | "flip6" → "flip 6", "wh1000xm5" → "wh 1000xm5", "jblflip" → "jbl flip", "אוזניותבלוטוס" → "אוזניות בלוטוס", "איר פודס" → "אירפודס". Better still, compare model codes by `qf.flat()` (letters and digits only) on both sides. |
+| 5 | `qf.keyboard_swap(text)` | last, only when nothing at all matched | "nerr" → "מקרר", "חנך" → "jbl". Use the swap only if it finds products; None for mixed-script text. |
+| 6 | `qf.standard(word)` / `qf.is_standard(word, title)` | when ranking a bare word | `standard_subtype` is the type that fills the first results; a product whose title has one of `by_name_only_title_words`, or whose type is in `by_name_only_types`, is shown only when the shopper typed that word ("מקרר" never opens with a cube fridge; "מצלמה" is a stills camera, CCTV by name only). |
+
+Owner's ruling applied to the electronics dictionary: "מצלמה" now expects `camera` only; `security_camera`, `webcam`, `dashcam` moved to `forbid_lead`.
+
+Known limits: model lines come from titles that name the brand in Latin (584 brands, 2,695 lines); a line's Hebrew spelling
+is by rule unless listed in `query_forms_manual.LINE_SPELLINGS`, so an unusual pronunciation may be missing — add it there.
+Letter names that are also Hebrew words ("אל", "אם", "או") are read as letters only next to a brand, a model word, another
+letter or a number.
+
+## 11. Brand alone in Hebrew, and consumables by number (round 26 / 28 of the browser tester)
+
+* `qf.resolve_brand(text)` — call when the whole cleaned query is one unknown word or phrase, **before** any fuzzy repair
+  or word-by-word matching. It returns the brand(s), best first: `how: "alias"` = a listed spelling of `brand_aliases.json`
+  (1,102 brands with 30+ products; known spellings plus rule transliteration); `how: "sound"` = no listed spelling, but the
+  Hebrew word sounds like a Latin brand of the catalogue (every brand with 5+ products is in the index, `more_brands`).
+  Then search by `latin` as a brand filter (title or brand field), main products first (section 4). One spelling can name two
+  brands ("בוס": Hugo Boss, Bose) — take the one stocked in the vertical being answered. `products: 0` = a known brand
+  we do not stock: "אין לנו כרגע". A "sound" hit is a guess: use it only if it finds products.
+  This is what stops "רייזר" → a GPU riser bracket, "סטיל סריז" → a Remington "Style series" shaver, "אוגרין" → "Green" switches.
+* Consumables: `qf.synonyms("מחסנית")` → `ink_toner` (also "ראש דיו", "דיו", "טונר", "מחסנית צבעונית").
+  `qf.number_must_match(query, type_id, role)` is True for ink, toner, drum, filters, battery codes, vacuum bags, covers
+  and spare parts when the query carries a model number (`qf.model_numbers`). Then show only products for which
+  `qf.exact_number_ok(query, title)` holds ("62" is in "62", "62XL", not in "GT52" / "123" / "620"); if none:
+  "לא מצאנו בדיוק HP 62 — אלה דגמים אחרים" above the near ones, never silently. Data: `exact_number.json`.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "סוגים שחסרים ב-types.json וגילינו בעבודת 'משמעות ברירת מחדל'. אותו מבנה כמו types.json; הקובץ הראשי לא שונה. המנוע רשאי לטעון את שניהם. name_additions: שמות להוסיף לסוג קיים (המסווג קורא אותם; types.json לא שונה). refine_by_word: מילה בכותרת שמדייקת סוג כללי. name_removals: שם שיש להסיר מסוג קיים כי הוא מושך מוצרים אחרים (\"מיקרו\").",
+  "about": "סוגים שחסרים ב-types.json וגילינו בעבודת 'משמעות ברירת מחדל'. אותו מבנה כמו types.json; הקובץ הראשי לא שונה. המנוע רשאי לטעון את שניהם. name_additions: שמות להוסיף לסוג קיים (המסווג קורא אותם; types.json לא שונה). refine_by_word: מילה בכותרת שמדייקת סוג כללי. name_removals: שם שיש להסיר מסוג קיים כי הוא מושך מוצרים אחרים (\"מיקרו\"). refine_by_size: נפח בכותרת שמדייק סוג (מקרר מתחת ל-100 ליטר = מקרר משרדי).",
   "verticals": [
     {
       "id": "electronics",
@@ -49,13 +49,128 @@
               "catalog": {
                 "products": 89,
                 "stores": 14,
-                "accessories": 37,
+                "accessories": 41,
                 "accessory_stores": 0
               },
               "price_range": {
                 "low": 200,
                 "median": 700,
                 "high": 3500,
+                "based_on": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "computers_extra",
+          "name_he": "מחשבים — סוגים נוספים",
+          "types": [
+            {
+              "id": "mini_pc",
+              "name_he": "מחשב מיני",
+              "names": [
+                "מחשב מיני",
+                "מיני pc",
+                "mini pc",
+                "מיני מחשב",
+                "nuc",
+                "nucbox",
+                "nuc kit",
+                "barebone",
+                "מחשב ברבון"
+              ],
+              "misspellings": [],
+              "accessory_words": [],
+              "attributes": [
+                "brand",
+                "model_code"
+              ],
+              "compare_mode": "same_model",
+              "nearest": [
+                "desktop"
+              ],
+              "catalog": {
+                "products": 181,
+                "stores": 17,
+                "accessories": 0,
+                "accessory_stores": 0
+              },
+              "price_range": {
+                "low": 600,
+                "median": null,
+                "high": null,
+                "based_on": 0
+              }
+            },
+            {
+              "id": "pen_tablet",
+              "name_he": "טאבלט גרפי ומחברת דיגיטלית",
+              "names": [
+                "טאבלט גרפי",
+                "לוח גרפי",
+                "מחברת דיגיטלית",
+                "מחברת אלקטרונית",
+                "digitizer",
+                "pen tablet",
+                "drawing tablet",
+                "טאבלט ציור דיגיטלי"
+              ],
+              "misspellings": [],
+              "accessory_words": [],
+              "attributes": [
+                "brand",
+                "model_code"
+              ],
+              "compare_mode": "same_model",
+              "nearest": [
+                "tablet",
+                "stylus"
+              ],
+              "catalog": {
+                "products": 68,
+                "stores": 10,
+                "accessories": 3,
+                "accessory_stores": 0
+              },
+              "price_range": {
+                "low": 150,
+                "median": null,
+                "high": null,
+                "based_on": 0
+              }
+            },
+            {
+              "id": "display_module",
+              "name_he": "מודול תצוגה לפיתוח",
+              "names": [
+                "מודול תצוגה",
+                "round display",
+                "display module",
+                "מסך לארדואינו",
+                "מסך לרספברי",
+                "oled module",
+                "lcd module"
+              ],
+              "misspellings": [],
+              "accessory_words": [],
+              "attributes": [
+                "brand",
+                "model_code"
+              ],
+              "compare_mode": "same_model",
+              "nearest": [
+                "monitor"
+              ],
+              "catalog": {
+                "products": 9,
+                "stores": 1,
+                "accessories": 0,
+                "accessory_stores": 0
+              },
+              "price_range": {
+                "low": 20,
+                "median": null,
+                "high": null,
                 "based_on": 0
               }
             }
@@ -69,7 +184,9 @@
       "מקרר קוביה",
       "מקרר קובייה",
       "מקרר מיני בר",
-      "מקרר סטודנט"
+      "מקרר סטודנט",
+      "מקרר רטרו קטן",
+      "מקרר קוביה מיני"
     ],
     "display_fridge": [
       "מקרר/מקפיא תצוגה"
@@ -119,6 +236,25 @@
       "זרוע שולחנית למסך",
       "זרוע שולחנית",
       "זרוע למסך מחשב"
+    ],
+    "usb_flash": [
+      "דיסק ון קי",
+      "דיסק אן קי",
+      "דיסק אנקי",
+      "דיסקונקי"
+    ],
+    "laptop": [
+      "labtop",
+      "laptob",
+      "leptop",
+      "לבטופ",
+      "לאפטופ"
+    ],
+    "pc_cooling": [
+      "מקרר מעבד",
+      "קירור מעבד",
+      "מקרר למעבד",
+      "cpu cooler"
     ]
   },
   "refine_by_word": [
@@ -167,5 +303,21 @@
     "microwave": [
       "מיקרו"
     ]
-  }
+  },
+  "refine_by_size": [
+    {
+      "if_type": "refrigerator",
+      "unit": "ליטר",
+      "below": 100,
+      "then": "mini_fridge",
+      "why": "מקרר קטן מ-100 ליטר הוא מקרר משרדי / קוביה גם כשהכותרת לא אומרת זאת (Fujicom 46 ל', רטרו 33–91 ל')"
+    },
+    {
+      "if_type": "freezer",
+      "unit": "ליטר",
+      "below": 40,
+      "then": "car_fridge",
+      "why": "מקפיא קטן מ-40 ליטר הוא מקרר-מקפיא נייד"
+    }
+  ]
 }

@@ -42,45 +42,45 @@
  "detail": {
   "alienware": {
    "line_type": "laptop",
-   "titles": 132,
-   "share_of_line_type": 0.27,
+   "titles": 156,
+   "share_of_line_type": 0.28,
    "found_on": {
-    "monitor": 80,
-    "laptop": 35,
-    "keyboard": 8,
-    "desktop": 7
+    "monitor": 89,
+    "laptop": 43,
+    "desktop": 12,
+    "keyboard": 8
    }
   },
   "foodi": {
    "line_type": "air_fryer",
-   "titles": 32,
-   "share_of_line_type": 0.44,
+   "titles": 29,
+   "share_of_line_type": 0.48,
    "found_on": {
     "air_fryer": 14,
-    "grill_electric": 9,
-    "blender": 3,
-    "hand_blender": 2
+    "grill_electric": 10,
+    "blender": 2,
+    "deep_fryer": 2
    }
   },
   "legion": {
    "line_type": "laptop",
-   "titles": 667,
-   "share_of_line_type": 0.36,
+   "titles": 792,
+   "share_of_line_type": 0.34,
    "found_on": {
-    "laptop": 241,
-    "desktop": 148,
-    "monitor": 124,
-    "mouse": 41
+    "laptop": 267,
+    "desktop": 174,
+    "monitor": 159,
+    "mouse": 46
    }
   },
   "loq": {
    "line_type": "laptop",
-   "titles": 294,
-   "share_of_line_type": 0.61,
+   "titles": 344,
+   "share_of_line_type": 0.58,
    "found_on": {
-    "laptop": 179,
-    "desktop": 107,
-    "monitor": 7,
+    "laptop": 200,
+    "desktop": 132,
+    "monitor": 11,
     "keyboard": 1
    }
   },
@@ -97,43 +97,43 @@
   },
   "nintendo switch": {
    "line_type": "console",
-   "titles": 115,
-   "share_of_line_type": 0.49,
+   "titles": 140,
+   "share_of_line_type": 0.56,
    "found_on": {
-    "console": 56,
+    "console": 79,
     "gaming_headset": 22,
     "memory_card": 16,
-    "racing_wheel": 6
+    "racing_wheel": 7
    }
   },
   "nitro": {
    "line_type": "laptop",
-   "titles": 170,
+   "titles": 183,
    "share_of_line_type": 0.22,
    "found_on": {
-    "monitor": 86,
-    "laptop": 37,
+    "monitor": 96,
+    "laptop": 40,
     "desktop": 23,
     "coffee_grinder": 12
    }
   },
   "omen": {
    "line_type": "laptop",
-   "titles": 130,
-   "share_of_line_type": 0.66,
+   "titles": 151,
+   "share_of_line_type": 0.7,
    "found_on": {
-    "laptop": 86,
-    "desktop": 25,
-    "monitor": 17,
+    "laptop": 106,
+    "desktop": 27,
+    "monitor": 16,
     "mouse": 2
    }
   },
   "pixel": {
    "line_type": "smartphone",
-   "titles": 156,
+   "titles": 157,
    "share_of_line_type": 0.96,
    "found_on": {
-    "smartphone": 149,
+    "smartphone": 150,
     "camera": 4,
     "speaker": 1,
     "headphones": 1
@@ -141,113 +141,113 @@
   },
   "playstation": {
    "line_type": "console",
-   "titles": 227,
-   "share_of_line_type": 0.12,
+   "titles": 258,
+   "share_of_line_type": 0.14,
    "found_on": {
-    "gaming_headset": 102,
-    "headphones": 56,
-    "console": 27,
-    "racing_wheel": 26
+    "gaming_headset": 110,
+    "headphones": 64,
+    "console": 35,
+    "racing_wheel": 27
    }
   },
   "poco": {
    "line_type": "smartphone",
-   "titles": 229,
+   "titles": 242,
    "share_of_line_type": 0.98,
    "found_on": {
-    "smartphone": 225,
+    "smartphone": 238,
     "tablet": 3,
     "desk": 1
    }
   },
   "ps4": {
    "line_type": "console",
-   "titles": 81,
+   "titles": 92,
    "share_of_line_type": 0.0,
    "found_on": {
-    "racing_wheel": 45,
-    "gaming_headset": 15,
-    "desktop": 13,
-    "headphones": 6
+    "racing_wheel": 51,
+    "gaming_headset": 16,
+    "desktop": 15,
+    "headphones": 7
    }
   },
   "ps5": {
    "line_type": "console",
-   "titles": 120,
-   "share_of_line_type": 0.21,
+   "titles": 154,
+   "share_of_line_type": 0.23,
    "found_on": {
-    "racing_wheel": 32,
-    "headphones": 25,
-    "console": 25,
-    "gaming_headset": 22
+    "racing_wheel": 40,
+    "console": 36,
+    "headphones": 33,
+    "gaming_headset": 25
    }
   },
   "ps5 pro": {
    "line_type": "console",
-   "titles": 2,
+   "titles": 6,
    "share_of_line_type": 1.0,
    "found_on": {
-    "console": 2
+    "console": 6
    }
   },
   "ps5 slim": {
    "line_type": "console",
-   "titles": 7,
+   "titles": 8,
    "share_of_line_type": 1.0,
    "found_on": {
-    "console": 7
+    "console": 8
    }
   },
   "redmi": {
    "line_type": "smartphone",
-   "titles": 750,
-   "share_of_line_type": 0.54,
+   "titles": 866,
+   "share_of_line_type": 0.5,
    "found_on": {
-    "smartphone": 405,
-    "headphones": 163,
-    "tablet": 102,
-    "smartwatch": 77
+    "smartphone": 433,
+    "headphones": 217,
+    "tablet": 115,
+    "smartwatch": 96
    }
   },
   "rog": {
    "line_type": "laptop",
-   "titles": 645,
-   "share_of_line_type": 0.38,
+   "titles": 711,
+   "share_of_line_type": 0.41,
    "found_on": {
-    "laptop": 242,
+    "laptop": 290,
     "motherboard": 124,
-    "monitor": 102,
+    "monitor": 107,
     "psu": 49
    }
   },
   "rog strix": {
    "line_type": "laptop",
-   "titles": 385,
-   "share_of_line_type": 0.45,
+   "titles": 423,
+   "share_of_line_type": 0.49,
    "found_on": {
-    "laptop": 174,
+    "laptop": 209,
     "motherboard": 99,
-    "monitor": 54,
+    "monitor": 57,
     "psu": 21
    }
   },
   "rog zephyrus": {
    "line_type": "laptop",
-   "titles": 53,
+   "titles": 64,
    "share_of_line_type": 1.0,
    "found_on": {
-    "laptop": 53
+    "laptop": 64
    }
   },
   "ryzen": {
    "line_type": "cpu",
-   "titles": 1441,
+   "titles": 1478,
    "share_of_line_type": 0.16,
    "found_on": {
-    "desktop": 581,
-    "laptop": 545,
-    "cpu": 235,
-    "all_in_one": 25
+    "desktop": 580,
+    "laptop": 567,
+    "cpu": 240,
+    "all_in_one": 23
    }
   },
   "ryzen 5": {
@@ -255,119 +255,119 @@
    "titles": 377,
    "share_of_line_type": 0.19,
    "found_on": {
-    "desktop": 221,
+    "desktop": 218,
     "cpu": 73,
     "laptop": 54,
-    "all_in_one": 19
+    "all_in_one": 17
    }
   },
   "ryzen 7": {
    "line_type": "cpu",
-   "titles": 528,
+   "titles": 543,
    "share_of_line_type": 0.16,
    "found_on": {
-    "desktop": 263,
-    "laptop": 158,
-    "cpu": 86,
+    "desktop": 265,
+    "laptop": 166,
+    "cpu": 87,
     "motherboard": 11
    }
   },
   "ryzen 9": {
    "line_type": "cpu",
-   "titles": 166,
-   "share_of_line_type": 0.32,
+   "titles": 174,
+   "share_of_line_type": 0.33,
    "found_on": {
+    "cpu": 57,
     "desktop": 57,
-    "cpu": 53,
-    "laptop": 51,
+    "laptop": 55,
     "motherboard": 4
    }
   },
   "soundlink": {
    "line_type": "headphones",
-   "titles": 30,
+   "titles": 32,
    "share_of_line_type": 0.0,
    "found_on": {
-    "speaker": 30
+    "speaker": 32
    }
   },
   "surface": {
    "line_type": "laptop",
-   "titles": 92,
-   "share_of_line_type": 0.34,
+   "titles": 96,
+   "share_of_line_type": 0.33,
    "found_on": {
-    "laptop": 31,
+    "laptop": 32,
     "keyboard": 19,
     "tablet": 19,
-    "mouse": 12
+    "mouse": 15
    }
   },
   "switch 2": {
    "line_type": "console",
-   "titles": 57,
-   "share_of_line_type": 0.44,
+   "titles": 69,
+   "share_of_line_type": 0.46,
    "found_on": {
-    "console": 25,
-    "gaming_headset": 11,
-    "memory_card": 8,
-    "camera": 6
+    "console": 32,
+    "gaming_headset": 12,
+    "camera": 8,
+    "memory_card": 8
    }
   },
   "tuf": {
    "line_type": "laptop",
-   "titles": 455,
-   "share_of_line_type": 0.44,
+   "titles": 515,
+   "share_of_line_type": 0.45,
    "found_on": {
-    "laptop": 198,
+    "laptop": 233,
     "motherboard": 105,
-    "monitor": 57,
-    "desktop": 23
+    "monitor": 56,
+    "desktop": 49
    }
   },
   "tuf gaming": {
    "line_type": "laptop",
-   "titles": 394,
-   "share_of_line_type": 0.42,
+   "titles": 454,
+   "share_of_line_type": 0.44,
    "found_on": {
-    "laptop": 167,
+    "laptop": 201,
     "motherboard": 105,
-    "monitor": 47,
-    "desktop": 22
+    "desktop": 48,
+    "monitor": 47
    }
   },
   "xbox": {
    "line_type": "console",
-   "titles": 321,
-   "share_of_line_type": 0.07,
+   "titles": 358,
+   "share_of_line_type": 0.08,
    "found_on": {
-    "gaming_headset": 138,
-    "racing_wheel": 70,
-    "headphones": 59,
-    "console": 23
+    "gaming_headset": 145,
+    "racing_wheel": 79,
+    "headphones": 70,
+    "console": 29
    }
   },
   "xbox series s": {
    "line_type": "console",
-   "titles": 7,
+   "titles": 9,
    "share_of_line_type": 1.0,
    "found_on": {
-    "console": 7
+    "console": 9
    }
   },
   "xbox series x": {
    "line_type": "console",
-   "titles": 32,
-   "share_of_line_type": 0.47,
+   "titles": 37,
+   "share_of_line_type": 0.49,
    "found_on": {
-    "console": 15,
-    "racing_wheel": 8,
+    "console": 18,
+    "racing_wheel": 10,
     "headphones": 4,
     "gaming_headset": 3
    }
   },
   "סוויץ": {
    "line_type": "console",
-   "titles": 50,
+   "titles": 51,
    "share_of_line_type": 0.04,
    "found_on": {
     "keyboard": 22,
@@ -378,10 +378,10 @@
   },
   "פיקסל": {
    "line_type": "smartphone",
-   "titles": 26,
-   "share_of_line_type": 0.23,
+   "titles": 36,
+   "share_of_line_type": 0.17,
    "found_on": {
-    "security_camera": 12,
+    "security_camera": 22,
     "smartphone": 6,
     "webcam": 5,
     "camera": 1
@@ -389,22 +389,22 @@
   },
   "פלייסטיישן": {
    "line_type": "console",
-   "titles": 9,
-   "share_of_line_type": 0.78,
+   "titles": 12,
+   "share_of_line_type": 0.83,
    "found_on": {
-    "console": 7,
+    "console": 10,
     "ssd": 1,
     "camera": 1
    }
   },
   "רדמי": {
    "line_type": "smartphone",
-   "titles": 35,
-   "share_of_line_type": 0.83,
+   "titles": 44,
+   "share_of_line_type": 0.84,
    "found_on": {
-    "smartphone": 29,
+    "smartphone": 37,
     "tablet": 4,
-    "headphones": 2
+    "headphones": 3
    }
   }
  }

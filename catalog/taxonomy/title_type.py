@@ -117,6 +117,7 @@ class Classifier:
         self._platform_rx = re.compile(r"(?<![a-z0-9א-ת])(" + "|".join(re.escape(a) for a in sorted(platforms, key=len, reverse=True)) + r")(?![a-z0-9א-ת])") if platforms else None
         self._line_rx = self._compile(lines) if lines else None
         self.refine = [(r["if_type"], norm(r["word"]), r["then"]) for r in extra.get("refine_by_word", []) if r.get("then") in self.types]
+        self.refine_size = [(r["if_type"], norm(r["unit"]), float(r["below"]), r["then"]) for r in extra.get("refine_by_size", []) if r.get("then") in self.types]
         self.acc_words = {tid: {norm(w) for w in t.get("accessory_words", [])} for tid, t in self.types.items()}
         self._starts: dict[str, set] = {}                         # "מקרר" -> the types that have a longer name starting with it
         for k, ids in names.items():
@@ -215,6 +216,11 @@ class Classifier:
         for if_type, word, then in self.refine:
             if tid == if_type and (" " + word + " ") in padded:
                 tid, typ = then, self.types[then]
+        for if_type, unit, below, then in self.refine_size:      # "מקרר Fujicom 46 ליטר" is a small fridge
+            if tid == if_type:
+                mm = re.search(r"(\d+(?:\.\d+)?)\s*" + re.escape(unit), t)
+                if mm and float(mm.group(1)) < below:
+                    tid, typ = then, self.types[then]
         for m in ms[1:]:                                          # "מסך מגע למחשב נייד": a part, said by the device it is for
             if m.group(1) in ("ל", "ול", "לה") and not included(m):
                 other = self.resolve(m.group(2))

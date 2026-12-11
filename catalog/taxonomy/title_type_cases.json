@@ -276,6 +276,54 @@
    200,
    "monitor_arm",
    "product"
+  ],
+  [
+   "מקרר Fujicom FJ-BC46 46 ליטר לבן",
+   500,
+   "mini_fridge",
+   "product"
+  ],
+  [
+   "מקרר רטרו 91 ליטר Premier אדום",
+   900,
+   "mini_fridge",
+   "product"
+  ],
+  [
+   "מקרר FUJICOM FJ-NF653W 520 ליטר",
+   3000,
+   "refrigerator",
+   "product"
+  ],
+  [
+   "מקרר מעבד NOCTUA NH-D15 בצבע חום",
+   500,
+   "pc_cooling",
+   "product"
+  ],
+  [
+   "מחברת דיגיטלית Huion Note X10 עם עט דיגיטלי PW320",
+   525,
+   "pen_tablet",
+   "product"
+  ],
+  [
+   "Seeed Studio Round Display for XIAO – 1.28″ Capacitive Touch Screen",
+   120,
+   "display_module",
+   "product"
+  ],
+  [
+   "מיני PC ASUS NUC 15 Pro RNUC15CRHC500002 בצבע שחור Barebone",
+   1500,
+   "mini_pc",
+   "product"
+  ],
+  [
+   "מחשב מיני GMKtec NucBox G3 Pro Intel I3-10110U 16GB 512GB",
+   900,
+   "mini_pc",
+   "product"
   ]
  ]
 }
