@@ -109,8 +109,8 @@ rde
 homecell
 soundstore
 # games (WooCommerce)
-arcadia
-kindertoys
+# arcadia off 2026-12-11: Cloudflare 403 "Just a moment" from the server; not bypassed
+# kindertoys off 2026-12-11: Cloudflare 403 "Just a moment" from the server; not bypassed
 # pharma (Shopify)
 seacret
 # music (WooCommerce)
