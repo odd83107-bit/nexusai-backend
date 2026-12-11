@@ -1419,6 +1419,9 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
         w0, w1 = (_dt.date.fromisoformat(x) for x in e["window"])
         return ("לכמה %s? התקופה היא %d.%d–%d.%d.%d; נתחיל מתחילתה (אפשר גם לכתוב תאריך מדויק בתוכה)."
                 % ("לילות" if intent == "stay" else "ימים", w0.day, w0.month, w1.day, w1.month, w1.year)), "nights"
+    if not s["depart"] and intent == "flight" and s.get("also_stay") and dest and dest.get("code") and dest["kind"] in ("city", "country") \
+            and s.get("month") and not e.get("hmonth") and not s.get("window"):
+        return None, None                  # "חבילה לרומא במרץ": the cheapest dates of the month are found for them
     if not s["depart"]:
         if e.get("hmonth"):
             mh = HEBREW_MONTH_HE[e["hmonth"]]

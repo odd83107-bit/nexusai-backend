@@ -111,7 +111,7 @@ def test_all_off_nothing_goes_out_and_answer_is_phase0():
             st = got.pop("live_status")
             got.pop("package_estimate")
             assert st["flights"]["asked"] is False and st["stays"]["asked"] is False
-            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got == base
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got.pop("package_options") == [] and got == base
         assert http.calls == [] and s._pool is None and s.stats()["total_cost"] == 0
 
 
@@ -125,7 +125,7 @@ def test_failures_fall_back_to_phase0():
             got = add_live(answer(q, None, TODAY), svc(http))
             st = got.pop("live_status")
             got.pop("package_estimate")
-            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got == base, bad
+            assert got.pop("itineraries") == [] and got.pop("stays") == [] and got.pop("suggestions") == [] and got.pop("package_options") == [] and got == base, bad
         http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
         s = svc(http)
         assert s.search(Q_ATH) == [] and not s.breakers["elal"].open()       # one failure does not silence a source
@@ -818,6 +818,26 @@ def test_flexible_destination_cheapest_cities_for_the_month():
     q = answer("טיסה זולה לאירופה", None, TODAY)
     assert q["status"] == "needs_clarification" and q["question"].startswith("באיזה חודש")
     assert answer("טיסה זולה לאירופה במרץ", None, TODAY)["understood"].startswith("טיסה: תל אביב ← יעד גמיש (אירופה) | חודש מרץ 2027")
+
+
+def test_month_package_flight_plus_hotel_estimate():
+    from travel.live import flexible
+    body = open(os.path.join(os.path.dirname(__file__), "fixtures", "travelpayouts_cheapest_destinations_doc_style.json"), encoding="utf-8").read()
+    fares = flexible.parse_fares(body)
+    assert [f["price_ils"] for f in fares][:3] == [100, 412, 455] and fares[2]["nights"] == 4
+    assert flexible.parse_fares(body, 5)[0]["price_ils"] == 412 and all(f["nights"] == 5 for f in flexible.parse_fares(body, 5))
+    with env(TRAVELPAYOUTS_TOKEN="t0k"):
+        http = FakeHttp({"https://api.travelpayouts.com/": (200, {}, body)})
+        sv = svc(http)
+        sv.search_stays = lambda q, limit=20, only=None: [{"name": "מלון בדיקה", "price_total": 1000.0, "price_label": "החל מ-", "booking_url": "https://x", "image": None}]
+        sv.take_status = lambda q: [{"source": "fattal", "name_he": "פתאל", "state": "answered"}]
+        a = add_live(answer("חבילה לרומא במרץ", None, TODAY), sv)
+        assert a["status"] == "ready" and a["package_options"] == [] or a["package_options"]
+        a = add_live(answer("חבילה לאתונה במרץ זוג", None, TODAY), sv)
+        po = a["package_options"][0]
+        assert "destination" not in http.to("travelpayouts")[-1]["url"].replace("destination=ATH", "")
+        assert po["flight"]["total_ils"] == po["flight"]["price_ils"] * 2 and po["hotel"]["name"] == "מלון בדיקה"
+        assert po["total_ils"] == po["flight"]["total_ils"] + 1000 and "לא חבילה מוזמנת" in po["label"]
 
 
 if __name__ == "__main__":

@@ -467,6 +467,93 @@ def _add_flexible(ans: Dict[str, Any], svc: LiveService, only: Optional[List[str
     return ans
 
 
+def _add_month_package(ans: Dict[str, Any], svc: LiveService) -> Dict[str, Any]:
+    """"Package to Rome in March": the cheapest round trip of the month (Aviasales cache) + the cheapest hotel for exactly those
+    dates (Fattal), one request to each source. An estimate: flight and hotel are booked separately."""
+    from . import flexible
+    s = ans["slots"]
+    d = s["destination"]
+    flights: Dict[str, Any] = {"asked": False, "reason": None, "sources": [], "note": None}
+    stays: Dict[str, Any] = {"asked": False, "reason": None, "sources": [], "note": None}
+    ans["live_status"] = {"flights": flights, "stays": stays}
+    ad = next((a for a in svc.adapters if a.name == "travelpayouts"), None)
+    nights = s.get("nights")
+    if ad is None or not ad.enabled() or not d.get("code") or len(d["code"]) != 3:
+        flights["reason"] = "no_live_source_for_this_search"
+        flights["note"] = "אין לנו כרגע מקור למחירי טיסה לפי חודש. אפשר לבדוק באתרים שבקישורים למטה."
+        return ans
+    key = ("monthfares", "TLV", d["code"], s["month"], bool(s.get("direct_only")), nights)
+    fares = svc.cache.get(key)
+    st = {"source": "travelpayouts", "name_he": "Aviasales", "state": "answered", "count": 0}
+    t0 = _time.monotonic()
+    try:
+        if fares is None:
+            if svc.breakers["travelpayouts"].open() or not svc.limits["travelpayouts"].acquire(svc._wait):
+                raise OSError("busy")
+            try:
+                svc.counters.add("travelpayouts", "calls")
+                fares = flexible.fetch_fares("TLV", d["code"], s["month"], bool(s.get("direct_only")), nights, svc._http_fn(), ad.timeout_sec)
+                svc.cache.put(key, fares, ad.cache_ttl_sec)
+                svc.breakers["travelpayouts"].ok()
+            finally:
+                svc.limits["travelpayouts"].release()
+    except Exception as e:
+        svc.counters.add("travelpayouts", "errors")
+        svc.breakers["travelpayouts"].trip()
+        st.update(state="failed", reason=type(e).__name__)
+        fares = []
+        flights["note"] = "לא הצלחנו לבדוק כרגע טיסות לחודש הזה. אפשר לבדוק באתרים שבקישורים למטה."
+    st["elapsed_ms"] = int((_time.monotonic() - t0) * 1000)
+    flights["asked"], flights["sources"] = True, [st]
+    if not fares:
+        st["state"] = st["state"] if st["state"] == "failed" else "empty"
+        flights["note"] = flights["note"] or "לא נמצאו כרגע טיסות זולות ליעד בחודש הזה. אפשר לבדוק באתרים שבקישורים למטה."
+        return ans
+    st["count"] = len(fares)
+    best = fares[0]
+    pax, kids = s.get("adults", 1), s.get("children", 0)
+    flight_total = best["price_ils"] * (pax + kids)
+    opt: Dict[str, Any] = {"depart": best["depart"], "return": best["return"], "nights": best["nights"],
+                           "flight": {"price_ils": best["price_ils"], "price_basis": "per_adult", "total_ils": flight_total,
+                                      "airline": best["airline"], "stops": best["stops"], "booking_url": best["booking_url"]},
+                           "hotel": None, "total_ils": None,
+                           "query": "טיסה ומלון ל%s %s עד %s" % (d["name_he"], _dmy(best["depart"]), _dmy(best["return"]))}
+    flexible_label = "מחיר הטיסה נמצא ב-48 השעות האחרונות לנוסע אחד."
+    sub = dict(ans)
+    sub["slots"] = dict(s, depart=best["depart"], **{"return": best["return"]}, nights=best["nights"])
+    sq = stay_query_from_answer(sub)
+    if sq is not None:
+        try:
+            hotels = svc.search_stays(sq, limit=1)
+            stays["asked"], stays["sources"] = True, svc.take_status(sq)
+            if hotels:
+                h = hotels[0]
+                opt["hotel"] = {"name": h["name"], "price_total": h["price_total"], "price_label": h.get("price_label"),
+                                "booking_url": h.get("booking_url"), "image": h.get("image")}
+                opt["total_ils"] = int(round(flight_total + h["price_total"]))
+            else:
+                stays["note"] = _note("stays", stays["sources"], 0)
+        except Exception:
+            stays["asked"], stays["reason"] = True, "error"
+    else:
+        stays["reason"] = "no_live_source_for_this_search"
+        stays["note"] = NO_SOURCE_NOTE["stays"]
+    fmt = lambda n: format(int(round(n)), ",")
+    if opt["total_ils"]:
+        opt["label"] = ("בערך ₪%s: טיסה ₪%s + מלון ₪%s. הטיסה הזולה בחודש והמלון הזול באותם תאריכים; כל אחד מוזמן בנפרד, לא חבילה מוזמנת. %s"
+                        % (fmt(opt["total_ils"]), fmt(flight_total), fmt(opt["hotel"]["price_total"]), flexible_label))
+    else:
+        opt["label"] = "הטיסה הזולה בחודש: ₪%s (%s). לא מצאנו מלון בדוק לאותם תאריכים; אפשר לבדוק באתרים שבקישורים למטה." % (
+            fmt(flight_total), flexible_label)
+    ans["package_options"] = [opt]
+    return ans
+
+
+def _dmy(iso: str) -> str:
+    d = _dt.date.fromisoformat(iso)
+    return "%d.%d.%d" % (d.day, d.month, d.year)
+
+
 def package_estimate(ans: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Flight + hotel asked together: the cheapest flight plus the cheapest hotel, in shekels. NOT a booked package:
     each is bought separately. Only when both prices are known in shekels."""
@@ -529,7 +616,7 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
       reason "not_requested": this kind was not asked for.  sources[].state: answered | empty | failed | busy |
       timeout | not_covered | off.   note: one Hebrew line to show when the list is empty or a source failed.
     """
-    ans["itineraries"], ans["stays"], ans["suggestions"] = [], [], []
+    ans["itineraries"], ans["stays"], ans["suggestions"], ans["package_options"] = [], [], [], []
     if not live:                                  # quick first call from the page: understanding and links only
         skipped = {"asked": False, "reason": "live_not_requested", "sources": [], "note": None}
         ans["live_status"] = {"flights": dict(skipped), "stays": dict(skipped)}
@@ -538,6 +625,9 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
     s = ans.get("slots") or {}
     if ans.get("is_travel") and ans.get("intent") == "flight" and s.get("anywhere") and not s.get("destination"):
         return _add_flexible(ans, svc, only)
+    if ans.get("is_travel") and ans.get("intent") == "flight" and s.get("also_stay") and s.get("destination") and s.get("month") \
+            and not s.get("depart") and ans.get("status") == "ready":
+        return _add_month_package(ans, svc)
     wants = {"flights": bool(ans.get("is_travel")) and ans.get("intent") == "flight",
              "stays": bool(ans.get("is_travel")) and (ans.get("intent") == "stay" or bool(s.get("also_stay")))}
     live: Dict[str, Any] = {}

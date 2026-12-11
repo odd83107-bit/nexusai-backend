@@ -71,3 +71,43 @@ def fetch(origin: str, month: str, one_way: bool, direct: bool, region: Optional
     if status != 200:
         raise OSError("travelpayouts status %s" % status)
     return parse(text, region)
+
+
+# ------------------------------------------------------------------ package: flight + hotel, same destination and month
+def parse_fares(text: str, nights: Optional[int] = None) -> List[Dict[str, Any]]:
+    """Round-trip fares to ONE destination for a month, cheapest first. `nights` filters the stay when the shopper said it;
+    otherwise only stays of 2-14 nights count (a one-day trip is not a holiday package)."""
+    msg = json.loads(text)
+    if not msg.get("success"):
+        raise ValueError("travelpayouts: not success")
+    if str(msg.get("currency") or "").upper() != "ILS":
+        raise ValueError("travelpayouts: prices are not in shekels")
+    marker = travelpayouts_marker() or ""
+    out: List[Dict[str, Any]] = []
+    for r in msg.get("data") or []:
+        try:
+            price, link = float(r["price"]), str(r["link"])
+            dep, ret = _day(r["departure_at"]), _day(r.get("return_at"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if price <= 0 or dep is None or ret is None or not link.startswith("/"):
+            continue
+        n = (ret - dep).days
+        if (nights is not None and n != nights) or (nights is None and not 2 <= n <= 14):
+            continue
+        sep = "&" if "?" in link else "?"
+        url = "https://www.aviasales.com" + link + sep + urlencode([("utm_source", "actolyx")] + ([("marker", marker)] if marker else []))
+        out.append({"price_ils": int(round(price)), "depart": dep.isoformat(), "return": ret.isoformat(), "nights": n,
+                    "airline": str(r.get("airline") or "").upper() or None, "stops": int(r.get("transfers") or 0), "booking_url": url})
+    out.sort(key=lambda x: (x["price_ils"], x["depart"]))
+    return out
+
+
+def fetch_fares(origin: str, dest: str, month: str, direct: bool, nights: Optional[int], http: Callable[..., Any],
+                timeout: float = 6.0) -> List[Dict[str, Any]]:
+    p = [("origin", origin), ("destination", dest), ("departure_at", month), ("one_way", "false"), ("unique", "false"),
+         ("sorting", "price"), ("currency", "ils"), ("direct", "true" if direct else "false"), ("limit", "100")]
+    status, _h, text = http("GET", ENDPOINT + "?" + urlencode(p), headers={"X-Access-Token": _token()}, timeout=timeout)
+    if status != 200:
+        raise OSError("travelpayouts status %s" % status)
+    return parse_fares(text, nights)
