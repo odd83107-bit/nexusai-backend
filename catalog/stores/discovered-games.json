@@ -66,7 +66,8 @@
       "where": "sku: 9% EAN תקין; לגו = \"600\"+מספר סט (60076339 = סט 76339); פליימוביל = P+מספר; ברודר 530-xxxx; 23% מספר פריט בכותרת",
       "share_with_barcode_or_item_number": 0.35
     },
-    "ready_to_enable": true
+    "ready_to_enable": true,
+    "price_from_page": "listing:/product-category/%d7%9b%d7%9c-%d7%94%d7%9e%d7%95%d7%a6%d7%a8%d7%99%d7%9d/"
   },
   {
     "platform": "woocommerce",

@@ -21,7 +21,8 @@ class WooStore:
     vertical: str = "electronics"
     delay: float = 0.3      # seconds between pages; a store whose robots.txt asks for more gets it from "delay" in its entry
     price_from_page: str = ""   # the store applies a sale at page draw (a plugin) that the Store API does not show:
-    #                             "listing" reads the shop's listing pages; "product" reads each product page's offer
+    #                             "listing" reads /shop/page/N/, "listing:<path>" another listing (a category holding
+    #                             every product); "product" reads each product page's offer (one request per product)
 
     async def page_prices(self, client: httpx.AsyncClient) -> dict:
         """permalink -> the price the shop's own listing pages show every visitor now (`/shop/page/N/`).
@@ -30,21 +31,29 @@ class WooStore:
         shows the reduced one ("המחיר הנוכחי הוא ₪…"). One request per listing page (about 24 products), at least
         one second apart; a page that fails ends the walk and the API prices are used for the rest."""
         found: dict = {}
-        for number in range(1, PAGE_PRICE_MAX_PAGES + 1):
-            url = f"{self.base}/shop/" if number == 1 else f"{self.base}/shop/page/{number}/"
+        mode, _, path = self.price_from_page.partition(":")
+        path = "/" + (path or "/shop/").strip("/") + "/"           # "listing:/product-category/<slug>/" walks that listing
+        async def one(number: int):
+            url = f"{self.base}{path}" if number == 1 else f"{self.base}{path}page/{number}/"
             try:
                 r = await client.get(url)
             except httpx.HTTPError:
-                break
+                return None
             if r.status_code != 200:
+                return None
+            return _TILE.findall(r.text) or _TILE_LINKED.findall(r.text)
+
+        number = 1
+        while number <= PAGE_PRICE_MAX_PAGES:     # two listing pages at a time, at least a second between pairs
+            pair = await asyncio.gather(*(one(n) for n in range(number, min(number + LISTING_AT_ONCE, PAGE_PRICE_MAX_PAGES + 1))))
+            for tiles in pair:
+                for link, block in tiles or []:
+                    shown = _page_price(block)
+                    if shown:
+                        found[_same_page(link)] = shown
+            if not all(pair):                      # a page that failed or listed nothing ends the walk
                 break
-            tiles = _TILE.findall(r.text)
-            if not tiles:
-                break
-            for link, block in tiles:
-                shown = _page_price(block)
-                if shown:
-                    found[_same_page(link)] = shown
+            number += LISTING_AT_ONCE
             await asyncio.sleep(max(self.delay, 1.0))
         print(f"[woocommerce] {self.KEY}: listing prices for {len(found)} products", flush=True)
         return found
@@ -65,7 +74,7 @@ class WooStore:
             return 0.0
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
-        shown = await self.page_prices(client) if self.price_from_page == "listing" else {}
+        shown = await self.page_prices(client) if self.price_from_page.startswith("listing") else {}
         page = 1
         while True:
             r = await client.get(f"{self.base}/wp-json/wc/store/products", params={"per_page": 100, "page": page})
@@ -117,7 +126,10 @@ class WooStore:
             await asyncio.sleep(self.delay)
 
 
-PAGE_PRICE_MAX_PAGES = 200
+PAGE_PRICE_MAX_PAGES = 700
+LISTING_AT_ONCE = 2
+# themes that wrap the tile in its link and print the title as plain text (amigo)
+_TILE_LINKED = re.compile(r'<a href="([^"]+/product/[^"]+)"[^>]*woocommerce-LoopProduct-link[\s\S]{0,8000}?<span class="price">([\s\S]*?)</span>\s*(?:<div|<style|</a|<a |</li)')
 _OFFER = re.compile(r'"offers"\s*:\s*\{\s*"@type"\s*:\s*"Offer"[^{}]*?"price"\s*:\s*"?([\d,]+(?:\.\d+)?)')
 # a product tile of a WooCommerce listing: its link, then its price block
 _TILE = re.compile(r'woocommerce-loop-product__title[^>]*>\s*<a href="([^"]+)"[\s\S]{0,1500}?<span class="price">([\s\S]*?)</span>\s*(?:<style|<div|</div|<a |</li)')
