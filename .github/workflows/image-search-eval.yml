@@ -42,7 +42,7 @@ jobs:
           ls -la data
       - name: Check the file, then score it
         run: |
-          python -m image_search.score --validate "image_search/evalsets/$NAME.jsonl" catalogue.db
+          python -m image_search.score --validate "image_search/evalsets/$NAME.jsonl"
           python -m image_search.score "image_search/evalsets/$NAME.jsonl" data catalogue.db "$NAME.json"
       - name: Publish the numbers to the data branch
         run: |
