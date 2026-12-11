@@ -701,6 +701,9 @@ PY
 # The caller holds the merge lock and has set $image.
 apply_merge() {
   local before after started=$(date +%s)
+  # Never during a deploy: a merge, and the catalogue reload it causes in the running slots, compete with the new
+  # slot's catalogue load for the two cores; on 11 Dec three deploys missed their load limit that way. Wait for it.
+  ( flock -w 1200 9 || true ) 9>/run/nexus-update.lock
   before=$(count "$WORK/catalog.db")
   cp "$WORK/catalog.db" "$WORK/next.db"
   if ! docker run --rm --network none --cpu-shares 256 --memory "$MERGE_MEMORY" --memory-swap "$MERGE_MEMORY" -v "$WORK":/data -e CATALOG_DB=/data/next.db \
