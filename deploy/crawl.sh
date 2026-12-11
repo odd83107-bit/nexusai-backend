@@ -25,7 +25,7 @@ P=$(cat /var/lib/nexus/crawl.parallel 2>/dev/null)
 # Every third round is "full" (slow stores included); the others are "fast". The counter advances at the start, so a
 # round that dies still counts. /var/lib/nexus/crawl.slowevery changes the 3 (0 = every round is full).
 E=$(cat /var/lib/nexus/crawl.slowevery 2>/dev/null); [[ "$E" =~ ^[0-9]+$ ]] || E=3
-N=$(cat /var/lib/nexus/crawl.roundno 2>/dev/null); [[ "$N" =~ ^[0-9]+$ ]] || N=0
+N=$(cat /var/lib/nexus/crawl.roundno 2>/dev/null); [[ "$N" =~ ^[0-9]+$ ]] || N=1   # the round after this change is a fast one
 echo $(( N + 1 )) > /var/lib/nexus/crawl.roundno
 KIND=full; [ "$E" -gt 1 ] && [ $(( N % E )) -ne 0 ] && KIND=fast
 
