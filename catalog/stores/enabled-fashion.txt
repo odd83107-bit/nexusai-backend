@@ -116,3 +116,10 @@ seacret
 # music (WooCommerce)
 rockphonic
 virtuoz
+
+# waiting stores, second group (WooCommerce, checked 11.12.2026: 10 prices = page, buy button, no club / Eilat / VAT-free)
+kamchi
+hayatos
+neshermobile
+cheaphone
+wheele
