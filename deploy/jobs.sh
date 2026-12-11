@@ -396,7 +396,8 @@ def classify(msg):
     kind = "blocked" if ("Blocked" in msg or "bot gate" in msg or "Just a moment" in msg or (code and code.group(1) in ("403", "429"))) \
         else (err.group(1) if err else ("found nothing" if "0 found" in msg else "partial" if "partial" in msg else "not saved"))
     return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None, "seconds": secs,
-            "kept_old": msg.startswith("KEPT OLD")}
+            "kept_old": msg.startswith("KEPT OLD"),
+            "message": re.sub(r" in \d+s\s*$", "", msg)[:200]}   # reason + HTTP + start of the body: challenge vs our bug
 stores = {}
 # When each store was last crawled and last saved: the logs carry no time per store, so an outcome is stamped when
 # this summary first sees it (it runs every minute). A new outcome = a new log line, or the same line in a new
