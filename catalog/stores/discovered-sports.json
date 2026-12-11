@@ -427,7 +427,8 @@
       "LEUPP SHERPA",
       "CHINLE SS T"
     ],
-    "notes": "כותרות באנגלית, שמות דגם."
+    "notes": "כותרות באנגלית, שמות דגם.",
+    "price_from_page": true
   },
   {
     "platform": "woocommerce",

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import asyncio
+import html
+import re
 from dataclasses import dataclass
 from typing import AsyncIterator
 from urllib.parse import unquote
@@ -18,8 +20,36 @@ class WooStore:
     base: str
     vertical: str = "electronics"
     delay: float = 0.3      # seconds between pages; a store whose robots.txt asks for more gets it from "delay" in its entry
+    price_from_page: bool = False   # the store applies a sale at page draw (a plugin) that the Store API does not show
+
+    async def page_prices(self, client: httpx.AsyncClient) -> dict:
+        """permalink -> the price the shop's own listing pages show every visitor now (`/shop/page/N/`).
+
+        For stores whose discount is added when the page is drawn: the Store API then gives the full price, the listing
+        shows the reduced one ("המחיר הנוכחי הוא ₪…"). One request per listing page (about 24 products), at least
+        one second apart; a page that fails ends the walk and the API prices are used for the rest."""
+        found: dict = {}
+        for number in range(1, PAGE_PRICE_MAX_PAGES + 1):
+            url = f"{self.base}/shop/" if number == 1 else f"{self.base}/shop/page/{number}/"
+            try:
+                r = await client.get(url)
+            except httpx.HTTPError:
+                break
+            if r.status_code != 200:
+                break
+            tiles = _TILE.findall(r.text)
+            if not tiles:
+                break
+            for link, block in tiles:
+                shown = _page_price(block)
+                if shown:
+                    found[_same_page(link)] = shown
+            await asyncio.sleep(max(self.delay, 1.0))
+        print(f"[woocommerce] {self.KEY}: listing prices for {len(found)} products", flush=True)
+        return found
 
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
+        shown = await self.page_prices(client) if self.price_from_page else {}
         page = 1
         while True:
             r = await client.get(f"{self.base}/wp-json/wc/store/products", params={"per_page": 100, "page": page})
@@ -48,6 +78,9 @@ class WooStore:
                 title = clean_text(it.get("name"))
                 if not title or price <= 0 or not it.get("permalink"):
                     continue
+                on_page = shown.get(_same_page(it["permalink"]))
+                if on_page and on_page < price:     # only ever lower: the page shows a sale the API does not
+                    price = on_page
                 images = it.get("images") or []
                 brands = it.get("brands") or []
                 extra = {}
@@ -64,6 +97,29 @@ class WooStore:
                 break
             page += 1
             await asyncio.sleep(self.delay)
+
+
+PAGE_PRICE_MAX_PAGES = 200
+# a product tile of a WooCommerce listing: its link, then its price block
+_TILE = re.compile(r'woocommerce-loop-product__title[^>]*>\s*<a href="([^"]+)"[\s\S]{0,1500}?<span class="price">([\s\S]*?)</span>\s*(?:<style|<div|</div|<a |</li)')
+_AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")
+
+
+def _same_page(link: str) -> str:
+    return unquote(link).split("?")[0].rstrip("/").lower()
+
+
+def _page_price(block: str) -> float:
+    """The price a listing tile shows now: the screen-reader "current price" line, else a single amount; 0 when unclear."""
+    text = html.unescape(block)
+    current = re.search(r"המחיר הנוכחי הוא:\s*₪\s*([\d,]+(?:\.\d+)?)", text)
+    if current:
+        return float(current.group(1).replace(",", ""))
+    if "<ins" in block or "<del" in block:
+        amounts = _AMOUNT.findall(block[block.find("<ins"):]) if "<ins" in block else []
+    else:
+        amounts = _AMOUNT.findall(block)
+    return float(amounts[0].replace(",", "")) if len(amounts) == 1 else 0.0
 
 
 def _apparel(it: dict, prices: dict, price: float) -> str:
