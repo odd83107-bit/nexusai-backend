@@ -236,6 +236,23 @@ class Http(unittest.TestCase):
                 self.assertEqual({x["nexus_id"] for x in [r.json()["results"][0]] + (r.json()["results"][0]["other_offers"] or [])},
                                  {"catalog_alpha_sku6", "catalog_beta_sku7"})
 
+    def test_box_from_the_page(self):
+        """The page sends box as form text "x0,y0,x1,y1" in shares of the photo; the model sees exactly that cut."""
+        with tempfile.TemporaryDirectory() as d:
+            s = service(d)
+            from fastapi import FastAPI
+            from fastapi.testclient import TestClient
+            app = FastAPI()
+            app.include_router(make_router(s, True))
+            c = TestClient(app)
+            r = c.post("/image/search", files={"image": ("p.jpg", picture(6), "image/jpeg")}, data={"box": "0.1200,0.0800,0.7000,0.9500"})
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(s.encoders["fake-v1"].boxes[-1], [(0.12, 0.08, 0.7, 0.95)])
+            r = c.post("/image/search", files={"image": ("p.jpg", picture(6), "image/jpeg")})        # no box: the whole photo
+            self.assertEqual((r.status_code, s.encoders["fake-v1"].boxes[-1]), (200, None))
+            r = c.post("/image/search", files={"image": ("p.jpg", picture(6), "image/jpeg")}, data={"box": "bad"})
+            self.assertEqual((r.status_code, s.encoders["fake-v1"].boxes[-1]), (200, None))   # a broken box is ignored
+
     def test_refusals(self):
         with tempfile.TemporaryDirectory() as d:
             c = self.client(d)
