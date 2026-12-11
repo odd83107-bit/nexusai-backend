@@ -116,9 +116,11 @@ class WooStore:
                 brands = it.get("brands") or []
                 brand = clean_text(brands[0].get("name")) if brands else ""
                 extra = {}
-                if self.vertical != "electronics":           # electronics rows stay exactly as they were
-                    brand = brand or _attribute_brand(it)
+                brand = brand or _attribute_brand(it)
+                if self.vertical != "electronics":
                     extra["attrs"] = _apparel(it, prices, price, brand)
+                else:                                        # identifiers only, for matching the same item across stores
+                    extra["attrs"] = _electronics_attrs(it)
                 yield Product(
                     store=self.KEY, store_name=self.NAME, sku=str(it["id"]), title=title, price=price,
                     url=it["permalink"], image=images[0].get("src") if images else None,
@@ -192,6 +194,29 @@ def _attribute_brand(it: dict) -> str:
         if _BRAND_ATTRIBUTE.match(clean_text(a.get("name") or "")) and len(terms) == 1 and 1 < len(terms[0]) <= 40:
             return terms[0]
     return ""
+
+
+def _gtin(code: str) -> str:
+    digits = (code or "").strip()
+    if not digits.isdigit() or len(digits) not in (8, 12, 13, 14) or len(set(digits)) == 1:
+        return ""
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(digits[:-1])))
+    return digits if (10 - total % 10) % 10 == int(digits[-1]) else ""
+
+
+def _electronics_attrs(it: dict) -> str:
+    """sku, barcode (a GTIN with a valid check digit, from the sku) and the manufacturer's model when an attribute
+    named "דגם" / "model" states one; "" when the store gives none of them."""
+    import json
+    sku = clean_text(it.get("sku"))[:60]
+    model = ""
+    for a in it.get("attributes") or []:
+        terms = [clean_text(t.get("name")) for t in a.get("terms") or [] if t.get("name")]
+        if clean_text(a.get("name") or "").lower() in ("דגם", "model", "מק\"ט יצרן") and len(terms) == 1:
+            model = terms[0][:60]
+            break
+    facts = {k: v for k, v in (("sku", sku), ("barcode", _gtin(sku)), ("model", model)) if v}
+    return json.dumps(facts, ensure_ascii=False, separators=(",", ":")) if facts else ""
 
 
 def _apparel(it: dict, prices: dict, price: float, brand: str = "") -> str:
