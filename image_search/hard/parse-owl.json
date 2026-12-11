@@ -1,0 +1,71 @@
+{
+ "source": "google/owlvit-base-patch32",
+ "licence": "apache-2.0",
+ "size": 768,
+ "queries": [
+  [
+   "a photo of a shirt",
+   "top"
+  ],
+  [
+   "a photo of a t-shirt",
+   "top"
+  ],
+  [
+   "a photo of a jacket",
+   "top"
+  ],
+  [
+   "a photo of a sweater",
+   "top"
+  ],
+  [
+   "a photo of trousers",
+   "trousers"
+  ],
+  [
+   "a photo of jeans",
+   "trousers"
+  ],
+  [
+   "a photo of shorts",
+   "trousers"
+  ],
+  [
+   "a photo of a skirt",
+   "skirt"
+  ],
+  [
+   "a photo of a dress",
+   "dress"
+  ],
+  [
+   "a photo of a shoe",
+   "shoes"
+  ],
+  [
+   "a photo of a sneaker",
+   "shoes"
+  ],
+  [
+   "a photo of a boot",
+   "shoes"
+  ],
+  [
+   "a photo of a sandal",
+   "shoes"
+  ],
+  [
+   "a photo of a bag",
+   "bag"
+  ],
+  [
+   "a photo of a hat",
+   "hat"
+  ]
+ ],
+ "max_abs_difference": 7.152557373046875e-05,
+ "best_patch_agreement_min": 1.0,
+ "sha256": "6073ed169b5b17609b74744a2a1cfbd4b5dbd10172f9fa0e5c3d47a95a02aa73",
+ "bytes": 611697675
+}
