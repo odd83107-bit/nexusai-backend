@@ -3872,5 +3872,18 @@
     "evidence": "5/5 מחירים זהים לדף המוצר (ProdPagePriceTop), 'הוסף לסל', 'כולל מע\"מ'; 100 מוצרים, דגם בכותרת ב-99%.",
     "checked_by": "integrator",
     "checked_on": "2026-12-11"
+  },
+  {
+    "key": "eyalhashmal",
+    "name": "אייל פרץ מוצרי חשמל",
+    "url": "https://www.eyalhashmal.co.il",
+    "source": "סורק ייעודי (מכניס האופנה)",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "5/5 מחירים זהים לדף, 'לרכישה'/הוספה לסל; אין מחיר מועדון/אילת (בדיקת האינטגרטור על ריצה של 90 שניות, 1,104 מוצרים).",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-11"
   }
 ]
