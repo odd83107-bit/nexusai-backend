@@ -20,7 +20,8 @@ class WooStore:
     base: str
     vertical: str = "electronics"
     delay: float = 0.3      # seconds between pages; a store whose robots.txt asks for more gets it from "delay" in its entry
-    price_from_page: bool = False   # the store applies a sale at page draw (a plugin) that the Store API does not show
+    price_from_page: str = ""   # the store applies a sale at page draw (a plugin) that the Store API does not show:
+    #                             "listing" reads the shop's listing pages; "product" reads each product page's offer
 
     async def page_prices(self, client: httpx.AsyncClient) -> dict:
         """permalink -> the price the shop's own listing pages show every visitor now (`/shop/page/N/`).
@@ -48,8 +49,23 @@ class WooStore:
         print(f"[woocommerce] {self.KEY}: listing prices for {len(found)} products", flush=True)
         return found
 
+    async def product_page_price(self, client: httpx.AsyncClient, url: str) -> float:
+        """The product page's own schema.org offer price (one request, at least half a second apart); 0 when unreadable."""
+        await asyncio.sleep(max(self.delay, 0.5))
+        try:
+            r = await client.get(url)
+        except httpx.HTTPError:
+            return 0.0
+        if r.status_code != 200:
+            return 0.0
+        found = _OFFER.search(r.text)
+        try:
+            return float(found.group(1).replace(",", "")) if found else 0.0
+        except ValueError:
+            return 0.0
+
     async def crawl(self, client: httpx.AsyncClient) -> AsyncIterator[Product]:
-        shown = await self.page_prices(client) if self.price_from_page else {}
+        shown = await self.page_prices(client) if self.price_from_page == "listing" else {}
         page = 1
         while True:
             r = await client.get(f"{self.base}/wp-json/wc/store/products", params={"per_page": 100, "page": page})
@@ -79,6 +95,8 @@ class WooStore:
                 if not title or price <= 0 or not it.get("permalink"):
                     continue
                 on_page = shown.get(_same_page(it["permalink"]))
+                if self.price_from_page == "product":
+                    on_page = await self.product_page_price(client, it["permalink"])
                 if on_page and on_page < price:     # only ever lower: the page shows a sale the API does not
                     price = on_page
                 images = it.get("images") or []
@@ -100,6 +118,7 @@ class WooStore:
 
 
 PAGE_PRICE_MAX_PAGES = 200
+_OFFER = re.compile(r'"offers"\s*:\s*\{\s*"@type"\s*:\s*"Offer"[^{}]*?"price"\s*:\s*"?([\d,]+(?:\.\d+)?)')
 # a product tile of a WooCommerce listing: its link, then its price block
 _TILE = re.compile(r'woocommerce-loop-product__title[^>]*>\s*<a href="([^"]+)"[\s\S]{0,1500}?<span class="price">([\s\S]*?)</span>\s*(?:<style|<div|</div|<a |</li)')
 _AMOUNT = re.compile(r"</span>\s*([\d,]+(?:\.\d+)?)\s*</bdi>")

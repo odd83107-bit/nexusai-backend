@@ -79,7 +79,7 @@ def _load_discovered() -> None:
             base = (e.get("base_url") or e.get("site") or "").rstrip("/")       # newer lists give only "site"
             if e.get("platform") == "woocommerce" and base:
                 store = woocommerce.WooStore(key, e["name"], base, vertical, float(e.get("delay") or 0.3),
-                                            bool(e.get("price_from_page")))
+                                            "listing" if e.get("price_from_page") is True else str(e.get("price_from_page") or ""))
             elif e.get("platform") == "ucp" and e.get("endpoint"):
                 store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
             elif e.get("platform") == "konimbo" and base:
