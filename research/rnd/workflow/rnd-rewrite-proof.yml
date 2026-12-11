@@ -1,0 +1,33 @@
+# R&D proof: can an open LLM reproduce the hand-written query rewrites? (research/rnd/IDEAS.md idea 1)
+# Free public-repo runners, no secrets. Inputs/scripts live in research/rnd/workflow/ (commit that folder too).
+name: rnd-rewrite-proof
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: qwen25-3b
+            url: https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf
+          - name: qwen25-7b
+            url: https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: research/rnd/workflow }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: install llama-cpp-python (built from source on the runner, ~5 min; the prebuilt CPU wheel is musl-only)
+        run: CMAKE_ARGS="-DGGML_NATIVE=ON" pip install "llama-cpp-python==0.3.2" --no-binary llama-cpp-python
+      - name: download model
+        run: curl -sSL -o model.gguf "${{ matrix.url }}" && ls -la model.gguf
+      - name: rewrite 180 queries
+        run: python research/rnd/workflow/rewrite_llm.py model.gguf research/rnd/workflow/queries180.jsonl out-${{ matrix.name }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewrites-${{ matrix.name }}
+          path: out-${{ matrix.name }}.jsonl

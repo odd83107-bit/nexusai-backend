@@ -21,8 +21,8 @@ jobs:
         with: { sparse-checkout: research/rnd/workflow }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - name: install llama-cpp-python (prebuilt CPU wheel)
-        run: pip install "llama-cpp-python==0.3.2" --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: install llama-cpp-python (built from source on the runner, ~5 min; the prebuilt CPU wheel is musl-only)
+        run: CMAKE_ARGS="-DGGML_NATIVE=ON" pip install "llama-cpp-python==0.3.2" --no-binary llama-cpp-python
       - name: download model
         run: curl -sSL -o model.gguf "${{ matrix.url }}" && ls -la model.gguf
       - name: rewrite 180 queries
