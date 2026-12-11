@@ -21,6 +21,10 @@ on:
         description: "yes = ignore the published vectors files and start over"
         required: false
         default: ""
+      from_run:
+        description: "Merge the fingerprints another run of this workflow already made (its run id), instead of fetching again"
+        required: false
+        default: ""
       e2e:
         description: "yes = after publishing, run the end-to-end measurement (accuracy, latency on 2 CPUs, memory)"
         required: false
@@ -161,7 +165,7 @@ jobs:
 
   embed:
     needs: plan
-    if: ${{ needs.plan.outputs.shards != '0' }}
+    if: ${{ needs.plan.outputs.shards != '0' && inputs.from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -210,6 +214,13 @@ jobs:
       - name: Merge into the vectors files
         run: |
           mkdir -p prev
+          if [ -n "${{ inputs.from_run }}" ]; then          # the plan and the fingerprints of that run, not of this one
+            rm -rf plan raw fromrun && mkdir -p raw
+            gh run download "${{ inputs.from_run }}" -n plan -D plan
+            gh run download "${{ inputs.from_run }}" -p "raw-*" -D fromrun
+            find fromrun -type f -exec mv -t raw {} +
+            ls raw | head -80
+          fi
           if [ "${{ inputs.fresh }}" != "yes" ]; then
             gh release download "$TAG" -p "vectors-*.npz" -p "manifest.json" -D prev || true
           else

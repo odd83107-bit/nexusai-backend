@@ -3,6 +3,7 @@ browser User-Agent, and a store is left alone after repeated 403 / 429 answers. 
 from __future__ import annotations
 
 import asyncio
+import time
 import glob
 import json
 import os
@@ -52,6 +53,11 @@ async def _more_images(client: httpx.AsyncClient, job: dict, entry: dict) -> Lis
     return [u for u in urls if u and not _same_picture(u, job["url"])][: int(job.get("extra") or 0)]
 
 
+# A shard that cannot finish inside the runner's time limit stops asking and hands in what it has; the rest is new
+# work for the next run. Counted from the start of the process, so it covers every engine of the shard together.
+DEADLINE = time.time() + float(os.environ.get("IMAGE_SEARCH_EMBED_MINUTES") or 300) * 60
+
+
 async def fetch_all(jobs: List[dict], on_image: Callable[[dict, int, object], Awaitable[None]]) -> dict:
     """jobs: {store, sku, url, page, extra}. Calls on_image(job, n, image) with n = 0 for the main image, 1.. for
     the extra ones. Returns a report per store; a job whose main image did not arrive is listed in `failed`."""
@@ -93,6 +99,8 @@ async def fetch_all(jobs: List[dict], on_image: Callable[[dict, int, object], Aw
         async def worker() -> None:
             while not queue.empty():
                 job = queue.get_nowait()
+                if not state["stopped"] and time.time() > DEADLINE:
+                    state["stopped"] = "the run's time budget ended; the rest waits for the next run"
                 if state["stopped"]:
                     continue                               # left for a later run, not counted as a failed image
                 image = await get_image(client, job["url"], state)

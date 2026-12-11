@@ -46,6 +46,11 @@ def _previous(folder: str, engine: str) -> Optional[VectorFile]:
     return f
 
 
+def _engines_in(folder: str) -> List[str]:
+    return sorted(n[len("vectors-"):-len(".npz")] for n in (os.listdir(folder) if os.path.isdir(folder) else [])
+                  if n.startswith("vectors-") and n.endswith(".npz"))
+
+
 def _known(f: Optional[VectorFile]) -> Dict[str, int]:
     return {product_key(*f.key(p)): int(f.p_hash[p]) for p in range(f.products)} if f else {}
 
@@ -218,13 +223,20 @@ def merge(argv: List[str]) -> int:
             basis = prev.basis
         else:                                              # the engine's first run: fit on its own images, then never again
             sample = raw["vec"].astype(np.float32)
-            if len(sample) < max(config.DIM * 40, 5000):
-                raise SystemExit(f"{engine}: {len(sample)} fingerprints are too few to fit the basis that is then frozen; "
-                                 "run the first ingest of an engine without --limit")
-            if len(sample) > 120_000:
+            basis = None
+            if len(sample) < max(config.DIM * 40, 5000):   # a small vertical takes the basis of the largest one of its model
+                donors = [f for f in (_previous(previous, e) for e in _engines_in(previous)) if f is not None and f.meta.get("model") == version]
+                if not donors:
+                    print(f"{engine}: {len(sample)} fingerprints are too few to fit a basis and no other engine has one yet; left for a later run", flush=True)
+                    continue
+                donor = max(donors, key=lambda f: f.rows)
+                basis = donor.basis
+                print(f"{engine}: {len(sample)} fingerprints, basis taken from {donor.meta.get('engine')}", flush=True)
+            elif len(sample) > 120_000:
                 sample = sample[np.random.default_rng(1).choice(len(sample), 120_000, replace=False)]
-            basis = basis_mod.fit(sample, config.DIM)
-            print(f"{engine}: basis fitted on {len(sample)} fingerprints", flush=True)
+            if prev is None and basis is None:
+                basis = basis_mod.fit(sample, config.DIM)
+                print(f"{engine}: basis fitted on {len(sample)} fingerprints", flush=True)
 
         catalogue.describe(engine, items)
         current = {product_key(it.store, it.sku): (url_hash(it.image), it) for it in items}
