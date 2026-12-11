@@ -1,0 +1,43 @@
+# Stores the server checks from its own address (jobs.sh probe): robots.txt and the home page, with the crawler's
+# browser headers, over IPv4 and IPv6. Result: https://<server>/data/public/probe.txt (no key). One key per line.
+# Konimbo shops that found nothing on 10-11 Dec
+amk
+azuri
+belshop
+carmelpc
+coelectric
+dragonelectric
+drchip
+futureav
+hashmalonline
+lpcomputers
+lyvent
+madpasotplus
+makorhachashmal
+orpc
+scenter
+sfo
+sontronics
+switchy
+video
+voltstreet
+almondo
+bbk
+buybeauty
+divamakeup
+haircosmetics
+myperfume
+perfumex
+shilatbio
+yourpharm
+allmobile
+# IDUS-theme chains
+aldo
+gali
+intima
+leecooper
+ninewest
+stepin
+rikushet
+# controls that save normally
+ivory

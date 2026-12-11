@@ -484,6 +484,72 @@ sample() {
   close_scraper_port
   round_step
   fresh_cap
+  probe
+}
+
+# What a store's site answers to THIS server (not to an office PC): for each key in deploy/probe_stores.txt, the
+# robots.txt and home page with the crawler's browser headers, over IPv4 and over IPv6. Runs when the list changes
+# and otherwise once an hour; one request per URL, 2 seconds apart. Read-only; nothing is retried or worked around.
+probe() {
+  local image list sum
+  image=$(live_image) || return 0
+  list=$(docker run --rm --network none "$image" cat /app/deploy/probe_stores.txt 2>/dev/null | tr -d '\r' | grep -v '^#' | grep .) || return 0
+  sum=$(md5sum <<< "$list" | cut -d' ' -f1)
+  if [ "$sum" = "$(cat "$STATE/probe.sum" 2>/dev/null)" ] && [ -n "$(find "$PUB/public/probe.txt" -mmin -60 2>/dev/null)" ]; then return 0; fi
+  echo "$sum" > "$STATE/probe.sum"
+  mkdir -p "$PUB/public"
+  ( exec 7>/run/nexus-probe.lock; flock -n 7 || exit 0
+    docker run --rm --network none "$image" python -c '
+import sys
+from catalog.stores import STORES_BY_VERTICAL
+want = sys.argv[1:]
+seen = {}
+for stores in STORES_BY_VERTICAL.values():
+    for s in stores:
+        inner = getattr(s, "inner", s)
+        base = getattr(inner, "base", "") or getattr(inner, "BASE", "") or getattr(type(inner), "BASE", "")
+        if not base:
+            import importlib
+            try:
+                base = getattr(importlib.import_module(type(inner).__module__), "BASE", "")
+            except Exception:
+                base = ""
+        seen.setdefault(s.KEY, base)
+for k in want:
+    print(k, seen.get(k) or "-")
+' $list > "$STATE/probe.targets" 2>/dev/null
+    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    {
+      echo "# written $(date -u +%FT%TZ) from this server; columns: key, family, path, http code, bytes, seconds, remote address, notes"
+      while read -r key base; do
+        [ "$base" = "-" ] && { echo "$key  (not in the registry of the live version)"; continue; }
+        base=${base%/}
+        for fam in 4 6; do
+          for path in /robots.txt /; do
+            out=$(curl -s -$fam -m 25 -o "$STATE/probe.body" -D "$STATE/probe.head" -w '%{http_code} %{size_download} %{time_total} %{remote_ip}' \
+                  -A "$UA" -H 'Accept: text/html,application/json,*/*' -H 'Accept-Language: he-IL,he;q=0.9,en;q=0.8' \
+                  "$base$path" 2>&1 | tail -1)
+            note=$(python3 - "$STATE/probe.body" "$STATE/probe.head" <<'PY' 2>/dev/null
+import re, sys
+b = open(sys.argv[1], "rb").read()[:400000].decode("utf-8", "replace")
+h = open(sys.argv[2], "rb").read().decode("latin-1", "replace").lower()
+n = []
+t = re.search(r"<title[^>]*>(.*?)</title>", b, re.S | re.I)
+if t: n.append("title=" + re.sub(r"\s+", " ", t.group(1)).strip()[:60])
+for word, test in (("cloudflare", "cf-ray" in h or "cloudflare" in h), ("challenge", "just a moment" in b.lower() or "cf-chl" in b or "captcha" in b.lower()),
+                   ("konimbo-items", 'id="item_id_' in b), ("redirect=" + (re.search(r"^location: *(\S+)", h, re.M).group(1)[:80] if re.search(r"^location: *(\S+)", h, re.M) else ""), "location:" in h)):
+    if test: n.append(word)
+print(" ".join(n))
+PY
+)
+            echo "$key  v$fam  $path  $out  $note"
+            sleep 2
+          done
+        done
+      done < "$STATE/probe.targets"
+    } > "$PUB/public/probe.txt.tmp" 2>&1 && mv -f "$PUB/public/probe.txt.tmp" "$PUB/public/probe.txt"
+    rm -f "$STATE/probe.body" "$STATE/probe.head"
+  ) &
 }
 
 # A run of the new-store lane is stopped after 30 minutes: what finished is merged, and the queue is read again,
