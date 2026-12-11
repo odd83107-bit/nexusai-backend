@@ -45,6 +45,11 @@ class BasketRequest(BaseModel):
     radius_km: Optional[float] = 10
 
 
+def _online_path():
+    p = os.path.join(os.path.dirname(os.path.abspath(db_path())), "online.db")
+    return p if os.path.exists(p) else None
+
+
 def _images(db, req):
     """pictures for the barcodes in the answer: cached Open Food Facts links (images.db next to the database)."""
     try:
@@ -77,7 +82,7 @@ class _LazyImages:
 def post_basket(req: BasketRequest):
     db, cat = get_db()
     try:
-        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60), geo=basket.load_geo(db_path()), images=_images(db, req))
+        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60), geo=basket.load_geo(db_path()), images=_images(db, req), online_db=_online_path())
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -125,3 +130,13 @@ def get_locate(q: str = Query(..., min_length=3, max_length=120)):
     if not ll:
         raise HTTPException(404, "לא מצאנו את הכתובת. נסו רחוב ומספר ועיר.")
     return dict(lat=ll[0], lon=ll[1])
+
+
+@router.get("/intent")
+def get_intent(q: str = Query(..., max_length=600)):
+    """is the main search box text a shopping list?  -> {is_list, items, reason}"""
+    try:
+        from . import intent
+    except ImportError:
+        import intent  # type: ignore
+    return intent.shopping_list_intent(q)

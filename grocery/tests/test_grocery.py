@@ -226,5 +226,67 @@ class TestApi(unittest.TestCase):
         self.assertEqual(c.post("/grocery/basket", json={"items": "חלב", "location": "???"}).status_code, 400)
 
 
+
+class TestOnline(unittest.TestCase):
+    D = os.path.join(HERE, "data")
+
+    def test_victory_cards(self):
+        import online
+        rows = online.parse_victory_listing(open(os.path.join(self.D, "victory_cards.txt"), encoding="utf-8").read())
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["barcode"], "7290117610404")
+        self.assertGreater(rows[0]["price"], 0)
+        self.assertTrue(rows[0]["image"].startswith("https://"))
+        sale = online.parse_victory_listing(open(os.path.join(self.D, "victory_sale_card.txt"), encoding="utf-8").read())[0]
+        self.assertIn("24.9", sale["sale"]); self.assertEqual(sale["sale_until"], "02/01/2027")
+
+    def test_tivtaam_products(self):
+        import online, json
+        rows = online.parse_tivtaam(json.load(open(os.path.join(self.D, "tivtaam_products.json"), encoding="utf-8"))["products"])
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(all(r["price"] > 0 and r["name"] for r in rows))
+        self.assertNotIn("{{", rows[0]["image"] or "")
+
+    def test_offers_matching_is_strict(self):
+        import online, tempfile
+        p = os.path.join(tempfile.mkdtemp(), "online.db")
+        d = online.open_db(p)
+        d.execute("INSERT INTO online_chains VALUES('victory','ויקטורי אונליין','https://v/',0,250,'x','ויקטורי אונליין',1)")
+        online._save(d, "victory", [
+            dict(ext_id="1", name="חלב טרה 3% 1 ליטר", barcode=None, price=6.0, sale=None, sale_until=None, image="https://i/1.jpg", brand=None, in_stock=True, url="u1"),
+            dict(ext_id="2", name="לחם אחיד פרוס 750 גרם", barcode="7290000000005", price=7.0, sale=None, sale_until=None, image=None, brand=None, in_stock=True, url="u2"),
+            dict(ext_id="3", name="חלב תנובה 3% 1 ליטר", barcode=None, price=9.9, sale=None, sale_until=None, image=None, brand=None, in_stock=False, url="u3")])
+        d.close()
+        db = fixture.build(); cat = basket.Catalog(db)
+        av = {r[0]: r[1] for r in db.execute("SELECT item_id,COUNT(*) FROM prices GROUP BY 1")}
+        lines = [basket.parse_line(x) for x in ("חלב טרה 3%", "לחם אחיד", "אורז בסמטי", "חלב תנובה 3%")]
+        res = [basket.resolve_line(cat, ln, av) for ln in lines]
+        o = online.offers(p, res, lines, basket.tokens_of)[0]
+        self.assertEqual([i["found"] for i in o["items"]], [True, True, False, False])     # out-of-stock and unknown are NOT guessed
+        self.assertEqual(o["items"][0]["match"], "name"); self.assertEqual(o["items"][1]["match"], "barcode")
+        self.assertEqual(o["items_total"], 13.0)
+        self.assertEqual(o["grand_total"], 13.0); self.assertTrue(o["below_min_order"])
+        self.assertEqual(o["missing"], ["אורז בסמטי", "חלב תנובה 3%"])
+
+
+
+class TestIntent(unittest.TestCase):
+    def test_lists(self):
+        import intent
+        for q in ("סל קניות חלב לחם ביצים", "סל קניות: חלב 3%, לחם אחיד", "חלב, לחם, ביצים", "חלב 3% ולחם ו12 ביצים L, קוטג", "רשימת קניות\nחלב\nלחם",
+                  "חלב ולחם וביצים וקוטג", "קוטג, עגבניות קילו, קפה נמס עלית"):
+            self.assertTrue(intent.shopping_list_intent(q)["is_list"], q)
+
+    def test_not_lists(self):
+        import intent
+        for q in ("אייפון 15 פרו", "מקרר סמסונג 500 ליטר", "חלב", "חלב תנובה 3%", "נעלי ריצה נייק, שחור", "מחשב נייד לנובו, 16GB", "מכונת כביסה", "קפה נמס עלית 200 גרם",
+                  "סל כביסה", "טלוויזיה 55 אינץ"):
+            self.assertFalse(intent.shopping_list_intent(q)["is_list"], q)
+
+    def test_items_cleaned(self):
+        import intent
+        self.assertEqual(intent.shopping_list_intent("סל קניות חלב, לחם")["items"], "חלב, לחם")
+
+
 if __name__ == "__main__":
     unittest.main()

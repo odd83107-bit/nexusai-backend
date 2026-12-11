@@ -349,9 +349,7 @@ def haversine(a, b):
     return 6371.0 * 2 * math.asin(math.sqrt(d))
 
 
-def find_city(name, geo, cities=()):
-    n = norm(name)
-    pool = list(geo) + [c for c in cities if c not in geo]
+def _match_city(n, pool):
     for c in pool:
         if norm(c) == n:
             return c
@@ -364,6 +362,13 @@ def find_city(name, geo, cities=()):
             if norm(c) == m[0]:
                 return c
     return None
+
+
+def find_city(name, geo, cities=()):
+    """prefer places that have coordinates (so distances work); fall back to any city name seen in the branch lists."""
+    n = norm(name)
+    with_xy = [c for c in geo if geo[c]]
+    return _match_city(n, with_xy) or _match_city(n, [c for c in cities if c not in with_xy])
 
 
 def region_branches(db, loc, radius_km, geo):
@@ -513,7 +518,7 @@ def fmt_time(ts):
     return datetime.fromtimestamp(ts).strftime("%d.%m.%Y %H:%M") if ts else None
 
 
-def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max_results=10, images=None):
+def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max_results=10, images=None, online_db=None):
     geo = geo if geo is not None else load_geo()
     if isinstance(items_text, (list, tuple)):
         raw_lines = []
@@ -574,7 +579,19 @@ def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max
         lines_out.append(dict(line=ln["raw"], qty=ln["qty"], qty_unit=ln["qty_unit"], status=r["status"], note=r.get("note"),
                               matches=[p["name"] for p in r["set"][:5]], question=r.get("question")))
     oldest = min((b["prices_at"] for b in branches if b["prices_at"]), default=None)
-    return dict(location=label, radius_km=radius_km, branches_considered=len(branches), lines=lines_out, questions=qs,
+    online = None
+    if online_db:
+        try:
+            try:
+                from . import online as _online
+            except ImportError:
+                import online as _online  # type: ignore
+            online = _online.offers(online_db, resolved, lines, tokens_of)
+            if images:
+                pass
+        except Exception:
+            online = None
+    return dict(location=label, radius_km=radius_km, branches_considered=len(branches), lines=lines_out, questions=qs, online=online,
                 branches=out_b, variants=variants, average_total=round(avg, 2),
                 prices_as_of=("מחירים מעודכנים ל-" + fmt_time(oldest)) if oldest else None,
                 disclaimer="מחירי מדף כולל מע\"מ מקובצי השקיפות של הרשתות. מחיר מועדון/קופון מוצג בנפרד. המרחק משוער (מרכז העיר).")
