@@ -295,9 +295,13 @@ _DIGIT_THEN_LETTER = re.compile(r"(\d)([^\d\s.,x*%/-])")
 _WORD = re.compile(r"[\w֐-׿%.]+")
 
 
+_HEBREW_THEN_LATIN = re.compile(r"(?<=[א-ת]{2})(?=[a-z0-9])|(?<=[a-z])(?=[א-ת])")
+
+
 def _words(text: str) -> list[str]:
-    # split digits from attached Hebrew/Latin unit letters: "8קג" -> "8", "קג"
-    return _WORD.findall(_DIGIT_THEN_LETTER.sub(r"\1 \2", _norm(text)))
+    # split digits from attached Hebrew/Latin unit letters: "8קג" -> "8", "קג"; and a Hebrew word glued to a Latin
+    # model, "סמסונגS25" -> "סמסונג", "s25" (one Hebrew letter before Latin is a prefix: "לiPhone" stays)
+    return _WORD.findall(_DIGIT_THEN_LETTER.sub(r"\1 \2", _HEBREW_THEN_LATIN.sub(" ", _norm(text))))
 
 
 def _stem(word: str) -> str:
@@ -517,6 +521,42 @@ _BUNDLE = re.compile(r"מארז|שלישיי|רביעיי|(?<![א-ת])זוג(?![
 _REFILL = re.compile(r"אריזת מילוי|refill", re.IGNORECASE)
 
 
+_TOY_BRANDS = {"לגו": "lego", "lego": "lego", "פליימוביל": "playmobil", "playmobil": "playmobil", "פליימוביל.": "playmobil"}
+
+
+def _toy_set(words: list[str]) -> str | None:
+    """"lego:10281" when a title names LEGO or Playmobil and one set number (4 to 6 digits) that is not a piece count."""
+    brand = next((_TOY_BRANDS[w] for w in words if w in _TOY_BRANDS), None)
+    if not brand:
+        return None
+    numbers = [w for i, w in enumerate(words) if w.isdigit() and 4 <= len(w) <= 6
+               and not (i + 1 < len(words) and words[i + 1] in ("חלקים", "pcs", "pieces", "חל", "יח"))]
+    return brand + ":" + numbers[0] if len(set(numbers)) == 1 else None
+
+
+def item_key(title: str, sku=None, specs=None, attrs=None, vertical: str | None = None, brand=None) -> str | None:
+    """What names one item across stores, exactly as the index groups it (public, for image search):
+    "ean:<14 digits>" (a barcode, where the vertical trusts it), "set:lego:10281" (a toy set number), or the model code
+    of the title; None when the title names no item. The product's condition and bundles are not part of it."""
+    try:
+        text = clean_text(title or "")
+        words = _words(text)
+        codes = _codes(text)
+        code = codes[0] if codes else None
+        first = ITEM_KEYS.get(vertical, _DEFAULT_ITEM_KEYS)[0]
+        barcode = _barcode(sku, specs, attrs, first == "barcode", vertical in _BARCODE_INSIDE_SKU)
+        if barcode and first != "barcode" and code:
+            barcode = None
+        toy = _toy_set(words) if vertical == "games" and not barcode else None
+        if toy:
+            return "set:" + toy
+        if barcode:
+            return "ean:" + barcode
+        return code
+    except Exception:                                    # noqa: BLE001
+        return None
+
+
 def _valid_barcode(digits: str) -> bool:
     """8, 12, 13 or 14 digits whose last one is the GS1 check digit."""
     if len(digits) not in (8, 12, 13, 14) or not digits.isdigit() or not digits.strip("0"):
@@ -612,7 +652,8 @@ _CONDITION_WORDS = {"מחודש": "refurbished", "מחודשת": "refurbished", 
                     "מציאון": "surplus",               # Ivory's deals label (463 of its 479 also say "מוחדש", which wins)
                     "מתצוגה": "display", "משומש": "used", "משומשת": "used", "כחדש": "used", "עודפים": "surplus",
                     "ועודפים": "surplus",              # Azuri's "מציאות ועודפים-…"; "מציאות" alone is also "מציאות מדומה"
-                    "מהחזרה": "open_box", "מוחזר": "open_box", "repackaged": "open_box"}
+                    "מהחזרה": "open_box", "מוחזר": "open_box", "repackaged": "open_box",
+                    "מפירוק": "used"}                  # "מסך למחשב נייד מפירוק": a part taken out of a used device
 _CONDITION_PAIRS = {("יד", "שניה"): "used", ("יד", "שנייה"): "used", ("יד", "2"): "used", ("כמו", "חדש"): "used",
                     ("אריזה", "פתוחה"): "open_box", ("ללא", "אריזה"): "open_box", ("open", "box"): "open_box",
                     ("אריזה", "פגומה"): "open_box", ("אריזה", "שנפתחה"): "open_box", ("אריזה", "נפתחה"): "open_box",
@@ -1046,7 +1087,12 @@ class _Builder:
             _add(words_p, barcode.lstrip("0"), n)        # typed or scanned, it finds the product
             if ITEM_KEYS.get(vertical, _DEFAULT_ITEM_KEYS)[0] != "barcode" and code:
                 barcode = None                           # this vertical trusts the model code first
-        if barcode:                                      # one barcode is one item in every store; condition and bundles apart
+        toy_set = _toy_set(words) if vertical == "games" and not barcode else None
+        if toy_set:                                      # "לגו 10281" in every store: one item, the set number names it
+            code = None
+            self.names.append(None)
+            key = "set:" + toy_set + "|" + (state or "")
+        elif barcode:                                    # one barcode is one item in every store; condition and bundles apart
             code = None
             self.names.append(None)
             key = "ean:" + barcode + "|" + (state or "") + "|" + ("refill" if _REFILL.search(title) else "pack" if _BUNDLE.search(title) else "")
@@ -1835,7 +1881,7 @@ def _spelling_candidates(ix: _Index, word: str, aliases: dict = _ALIASES) -> lis
         return []
     if word in taxo.BRAND_WORDS:                         # a brand we do not stock is not a typo: "נייקי" is not "נייבי"
         return []
-    if any(b.get("how") == "alias" for b in forms.brand_of(word)):       # nor a brand of the spelling table: "אקמול" is not "אמול"
+    if any(b.get("how") == "alias" for b in forms.brand_of(word)) or forms.brand_spellings(word):   # "אקמול" is not "אמול"
         return []
     # Only words of a similar length can pass the 0.74 cutoff; difflib itself applies the same test first.
     pool = [w for size, bucket in ix.vocab_by_letter.get(word[0], {}).items()
@@ -1871,7 +1917,7 @@ _PRICE_FORMS = (
 # What shoppers add about the deal, not about the product: "חדש באריזה", "משלוח חינם", "במלאי", "במבצע".
 _SHOP_TALK = re.compile(
     r"(?<![a-zא-ת0-9])(?:חדש\s+באריזה(?:\s+סגורה)?|באריזה\s+סגורה|משלוח\s+(?:חינם|מהיר|עד\s+הבית)|עם\s+משלוח|במלאי|זמין\s+במלאי|"
-    r"במבצע|מבצע|עם\s+אחריות|אחריות\s+מלאה|להזמנה|לקנות\s+עכשיו|כדאי\s+לקנות|בהנחה|הנחה)(?![a-zא-ת0-9])", re.IGNORECASE)
+    r"(?:ב|עד\s+\d+\s+|ב-?\d+\s+)?תשלומים(?:\s+ללא\s+ריבית)?|ללא\s+ריבית|במבצע|מבצע|עם\s+אחריות|אחריות\s+מלאה|להזמנה|לקנות\s+עכשיו|כדאי\s+לקנות|בהנחה|הנחה)(?![a-zא-ת0-9])", re.IGNORECASE)
 
 _POLITE = re.compile(
     # a frame with a glued ל ("אני אשמח למחשב"): the ל goes with the frame
@@ -1989,6 +2035,8 @@ def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[s
                 changed = True
                 continue
             alt = next((f for f in forms.synonym_forms(w) if f in vocab or f.replace(" ", "") in vocab), None)
+            if not alt:                                  # a brand in another spelling: "Pampers" is sold as "פמפרס"
+                alt = next((f for f in forms.brand_spellings(w) if f != w and all(x in vocab for x in _words(f))), None)
             if not alt and "א" <= w[:1] <= "ת" and len(w) >= 3:        # a brand written in Hebrew, sold in Latin
                 brands = [b for b in forms.brand_of(w) if b.get("how") == "alias"]
                 alt = brands[0]["latin"] if brands and brands[0].get("products") else None
@@ -2001,8 +2049,8 @@ def _other_readings(cat: _Catalogue, query: str, keyboard: str | None) -> list[s
             out.append(" ".join(new))
     out += forms.latin_forms(text)[:3]
     out += forms.spacing_forms(text)[:3]
-    if keyboard:
-        out.append(keyboard)
+    if keyboard and all(w in vocab or w in _ALIASES for w in _words(keyboard)):
+        out.append(keyboard)                             # "huggies" read on the Hebrew keyboard is no word: not tried
     seen = {text}
     return [a for a in out if a and not (a in seen or seen.add(a))]
 
@@ -2072,6 +2120,8 @@ def _search(cat: _Catalogue, query: str, limit: int, vertical: str | None, group
         mean = None                                      # the dictionary of default meanings is the electronics one
     asks = bool(words or plain_numbers or measures)
     model = _model_runs(_words(rewritten)) if (words or plain_numbers) else {}
+    if not model and (words or plain_numbers) and len(_words(rewritten)) <= 3 and cat.electronics is not None:
+        model = _model_alone(cat.electronics, _words(rewritten))    # "Series X": the single letter that _parse leaves out counts
     clothes = cat.apparel
     if clothes is None or (vertical and vertical not in APPAREL_VERTICALS):
         if not asks:
@@ -2230,7 +2280,20 @@ def search_live(query: str, limit: int = 20, live=("electronics",), group_models
     if not name and way.not_live:
         name = routing.NAMES_HE.get(way.not_live[0])
     out["not_stocked"] = name
+    try:                                                 # where it is: "פמפרס" asked in baby is sold in pharma
+        cat = _current()
+        every = list(cat.electronics.verticals) + [v for v in APPAREL_VERTICALS if cat.apparel is not None] if cat else []
+        out["held_in"] = named([v for v in dict.fromkeys(every) if v and v not in live and _holds(v, text)][:3])
+    except Exception:                                    # noqa: BLE001
+        pass
     return out
+
+
+_FINAL_LETTERS = str.maketrans("ךםןףץ", "כמנפצ")
+
+
+def _plain_letters(word: str) -> str:
+    return word.translate(_FINAL_LETTERS)
 
 
 def _holds(vertical: str, text: str) -> bool:
@@ -2247,10 +2310,18 @@ def _holds(vertical: str, text: str) -> bool:
         words = [w for w in words if w not in _FILLERS]
         if not (words or numbers or measures):
             return False
-        if vertical in APPAREL_VERTICALS:
-            return bool(search(text, 1, vertical))
-        also = {w: (w[:-1] + "ת",) for w in words if len(w) > 3 and w.endswith("ה") and "א" <= w[0] <= "ת"}
-        return bool(_match(cat.electronics, words, numbers, measures, vertical, False, None, also))
+        # its own answer, as the shopper would get it, carries one of the query's words ("פמפרס מידה 3" in baby: diapers
+        # of another size still count; a sound-alike repair does not)
+        answer = search(text, 3, vertical)
+        wanted = {_plain_letters(w) for w in words if not w.isdigit()}
+        wanted |= {_plain_letters(w[1:]) for w in words if len(w) > 3 and w[0] in "הלבו"}
+        wanted = {w for w in wanted if len(w) >= 2}
+        for d in answer:                                 # "מוצץ" is in "מוצצים", "מנורה" in "מנורת"
+            for t in _words(d.get("title", "") + " " + (d.get("brand") or "")):
+                t = _plain_letters(t)
+                if any(t == w or (len(w) >= 3 and (t.startswith(w[:-1] if w[-1] in "הת" else w) and len(t) - len(w) <= 3)) for w in wanted):
+                    return True
+        return False
     except Exception:                                    # noqa: BLE001 — in doubt, let the open verticals answer
         return True
 
@@ -2299,19 +2370,44 @@ def _named_by(ix: _Index, hits: list[int], mains: set[int]) -> int:
 
 
 def _exact_model_first(ix: _Index, hits, model: dict):
-    """The query names a product line and a model ("אייפון 16", "גלקסי S25", "פיקסל 8"): the products whose model is
-    exactly that lead; its neighbours (16e, S25 FE, Pixel 7) stay in the answer, after them, and are never a pick."""
+    """The query names a product line and a model ("אייפון 16", "גלקסי S25", "פיקסל 8", or the model alone, "S23"): the
+    products whose model is exactly that lead; its neighbours (16e, S25 FE, Pixel 7) and the cases, covers and parts
+    for it stay in the answer, after them, and are never a pick."""
+    role = getattr(ix, "role", None)
     for line, run in model.items():
         span = ix.words.span(_FACET + "x:" + line + ":" + " ".join(run))
         if not span:
             continue
         exact = _rows_of([span])
-        main = set(getattr(hits, "main", ()) or ())
+        main = set(getattr(hits, "main", ()) or ()) or set(hits)
+        if role is not None:                             # a case for the S23 carries the S23's model run too
+            covers = meaning.TYPER.accessory_like if meaning.ENABLED else frozenset()
+            ids, typ = (meaning.TYPER.ids if meaning.ENABLED else []), ix.typ
+            device = {r for r in exact if role[r] in (0, 5) and not (typ[r] and ids[typ[r] - 1] in covers)}
+            if device:
+                exact = device
         near = [r for r in hits if r in main and r not in exact]
         if near and any(r in exact for r in hits):
             hits.special = frozenset(set(getattr(hits, "special", ()) or ()) | set(near))
+            if not getattr(hits, "main", None):
+                hits.main = set(exact) & set(hits)
         break
     return hits
+
+
+def _model_alone(ix: _Index, words: list[str]) -> dict:
+    """A query that is a model without its line ("S23", "A16", "Series X"): the line whose titles carry that model run."""
+    run = _model_run(words, 0)
+    if len(run) >= 2 and len(run) == len(words):          # "series x": the whole query is a model run
+        for line in _LINES:
+            if ix.words.span(_FACET + "x:" + line + ":" + " ".join(run)):
+                return {line: run}
+    for w in words:
+        if w not in _LINE_OF and _MODEL_CODE.match(w) and any(c.isdigit() for c in w) and any(c.isalpha() for c in w):
+            for line in _LINES:
+                if ix.words.span(_FACET + "x:" + line + ":" + w):
+                    return {line: (w,)}
+    return {}
 
 
 def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: list[tuple[str, float]],
@@ -2322,7 +2418,15 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
         return _rank(ix, _brand_hits(ix, mean, vertical, cap), mean, words), words
     original = list(words)
     hits, words = _find_text(ix, words, plain_numbers, measures, vertical, cap, tail)
-    if hits and model and getattr(hits, "line", None):
+    if hits and not model and len(original) <= 2:
+        model = _model_alone(ix, original)
+    if hits and mean is None and meaning.ENABLED and not any(w in _ACCESSORY_WORDS for w in original):
+        # no dictionary meaning to rank by ("מסך מגע", "S23"): a part or an accessory never leads while products exist
+        covers, ids, typ, role = meaning.TYPER.accessory_like, meaning.TYPER.ids, ix.typ, ix.role
+        parts = {r for r in hits if role[r] == 1 or (typ[r] and ids[typ[r] - 1] in covers and role[r] != 0)}
+        if parts and len(parts) < len(hits):
+            hits.special = frozenset(set(getattr(hits, "special", ()) or ()) | parts)
+    if hits and model:
         hits = _exact_model_first(ix, hits, model)
     said: dict = {}
     if hits:                                             # a word replaced by another, or left out, is never silent
@@ -2366,6 +2470,16 @@ def _find(ix: _Index, words: list[str], plain_numbers: list[float], measures: li
         carried = {k: getattr(hits, k) for k in ("relaxed", "corrected") if getattr(hits, k, None)}
         hits = _rank(ix, hits, mean, words)
         said = {**carried, **said}
+    if hits and not _asks_accessory(original):
+        hits = _without_accessories(ix, hits)
+    if hits and mean is None and original:
+        marks = forms.standard_marks(" ".join(original)) or forms.standard_marks(original[0])
+        said_words = {x for m in marks for x in taxo.norm(m).split()}
+        if marks and not said_words & set(original):     # "וילון" is for the living room; "וילון אמבטיה" only when asked
+            other = _rows_of([sp for m in marks if " " not in taxo.norm(m) for sp in _word_spans(ix, taxo.norm(m))])
+            other &= set(hits)
+            if other and len(other) < len(hits):
+                hits.special = frozenset(set(getattr(hits, "special", ()) or ()) | other)
     if hits and said:
         for key, value in said.items():
             setattr(hits, key, value)
@@ -2420,6 +2534,43 @@ def _exact_numbers(ix: _Index, hits, text: str):
     except Exception:                                    # noqa: BLE001 — a rule that fails must not empty the page
         pass
     return hits
+
+
+def _asks_accessory(words: list[str]) -> bool:
+    """The query itself asks for an accessory or a part ("נרתיק למחשב", "עדשה לקנון", "מסנן למקרר")."""
+    if any(w in _ACCESSORY_WORDS for w in words):
+        return True
+    if meaning.ENABLED and words:
+        try:
+            tid, role = meaning.TYPER.classify(" ".join(words), 0.0)
+            return role in ("accessory", "part") or (tid in meaning.TYPER.accessory_like)
+        except Exception:                                # noqa: BLE001
+            return False
+    return False
+
+
+def _without_accessories(ix: _Index, hits):
+    """The owner's rule (2026-12-11): who searches a device wants the device. Accessories and parts for it ("עדשה
+    למצלמה" for "מצלמה", "מסנן למקרר" for "מקרר") are not shown at all — as long as the device itself is in the answer."""
+    tiers = getattr(hits, "tiers", None)
+    drop = set(getattr(hits, "last", ()) or ())
+    if tiers:
+        drop |= {r for r, t in tiers.items() if t == 4}
+    elif meaning.ENABLED:
+        covers, ids, typ, role = meaning.TYPER.accessory_like, meaning.TYPER.ids, ix.typ, ix.role
+        drop |= {r for r in hits if role[r] == 1 or (typ[r] and ids[typ[r] - 1] in covers and role[r] != 0)}
+    if not drop:
+        return hits
+    keep = [r for r in hits if r not in drop]
+    if not keep:
+        return hits
+    out = _Hits(keep)
+    for name in ("main", "special", "line", "missing", "tiers", "spread", "spread_per", "spread_top", "extra", "cheap", "relaxed",
+                 "corrected", "number_unmatched"):
+        if hasattr(hits, name):
+            setattr(out, name, getattr(hits, name))
+    out.last = frozenset()
+    return out
 
 
 def _keep_the_type(ix: _Index, mean, vertical: str | None, cap):
@@ -2607,8 +2758,11 @@ def _find_text(ix: _Index, words: list[str], plain_numbers: list[float], measure
 
 
 def _known_in(vertical: str | None, word: str) -> bool:
-    """A word the vertical's dictionary knows as a product (type name, entry, synonym), or a brand that has products."""
+    """A word the vertical's dictionary knows as a product (type name, entry, synonym), or a brand that has products.
+    A vertical without a dictionary (pets, baby, home, office today) knows every word: it is not held to this rule."""
     names = routing.names_of(vertical or "")
+    if not names:
+        return True
     w = taxo.norm(word)
     if w in names or (len(w) > 3 and w[0] in "הלבו" and w[1:] in names) or (len(w) > 4 and w.endswith(_PLURALS) and w[:-2] in names):
         return True
@@ -2669,7 +2823,7 @@ def _find_strict(ix: _Index, words: list[str], plain_numbers: list[float], measu
     if not hits and words:
         for i, word in enumerate(words):                 # repair one word at a time, keep the first repair that finds products
             for candidate in _spelling_candidates(ix, word):
-                most = 1 if len(word) <= 5 else 2        # "גלימה" is not "גלריה": a short word is repaired by one slip only
+                most = 1 if len(word) <= 8 else 2        # "גלימה" is not "גלריה", "קונדומים" not "קונוסים": one slip below nine letters
                 same_sound = candidate[:1] + word[1:] if candidate[:1] in _SOUND_ALIKE.get(word[0], "") else word
                 if _slips(same_sound, candidate, most) > most:
                     continue
@@ -2744,7 +2898,10 @@ def _match_apparel(ix: _Index, asked, vertical: str | None) -> tuple[list[int], 
     for size in asked.sizes:
         needs.append(facet("s", size) + facet("u", size, "*"))
     for w in asked.words:
-        needs.append(_word_spans(ix, w, apparel._ALIAS_OF, "לבהו"))
+        spans = _word_spans(ix, w, apparel._ALIAS_OF, "לבהו")
+        if len(w) > 3 and "א" <= w[0] <= "ת" and w[-1] in "הת":    # "קסדת רכיבה" is also "קסדה", "מנורה" also "מנורת"
+            spans = spans + _word_spans(ix, w[:-1] + ("ה" if w[-1] == "ת" else "ת"), apparel._ALIAS_OF, "לבהו")
+        needs.append(spans)
     for number in asked.numbers:
         span = ix.numbers.span(float(number))
         needs.append([span] if span else [])
@@ -2767,6 +2924,11 @@ def _match_apparel(ix: _Index, asked, vertical: str | None) -> tuple[list[int], 
     rest = [r for r in found if r in doubtful]
     # FASHION_ENGINE_SPEC.md §1: a spare part never leads, nor a child's item when no child was asked for; the
     # product whose own noun is the asked type goes before one that mentions it; a confirmed size first; then price.
+    # a part made for the asked thing ("צמיג לאופני הרים", "נעלי רכיבה לאופני כביש") comes after the thing itself
+    made = _rows_of([sp for w in asked.words for sp in (ix.words.span("ל" + w),) if sp]) if asked.words else set()
+    if made and not made.issuperset(found):
+        main.sort(key=lambda r: r in made)
+        rest.sort(key=lambda r: r in made)
     rank_key = getattr(apparel, "rank_key", None)
     facts = getattr(ix, "rank", None)
     order: dict[int, tuple] = {}
@@ -2776,7 +2938,7 @@ def _match_apparel(ix: _Index, asked, vertical: str | None) -> tuple[list[int], 
         try:
             for r in found:
                 f = facts[r] if r < count else None
-                order[r] = rank_key(asked, f or _NO_RANK_FACTS, price[r], sized is None or r in sized)
+                order[r] = (r in made,) + tuple(rank_key(asked, f or _NO_RANK_FACTS, price[r], sized is None or r in sized))
         except Exception:                                # noqa: BLE001 — a rule that fails must not empty the page
             order = {}
     if order:

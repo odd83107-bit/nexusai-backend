@@ -76,6 +76,27 @@ def brand_of(text: str) -> list[dict]:
     return list(_call("resolve_brand", [], text))
 
 
+_SPELLINGS: dict | None = None
+
+
+def brand_spellings(word: str) -> list[str]:
+    """Every spelling of the brand whose spellings include `word` (brand_aliases.json): "pampers" -> ["pampers",
+    "פמפרס", …]. [] when the word is no listed spelling."""
+    global _SPELLINGS
+    if _SPELLINGS is None:
+        _SPELLINGS = {}
+        try:
+            import json
+            with open(os.path.join(_HERE, "brand_aliases.json"), encoding="utf-8") as fh:
+                for b in json.load(fh).get("brands", []):
+                    forms = [f.lower() for f in list(b.get("latin", [])) + list(b.get("he", [])) if isinstance(f, str) and f]
+                    for f in forms + [m.lower() for m in b.get("misspellings", []) if isinstance(m, str)]:
+                        _SPELLINGS.setdefault(f, forms)
+        except Exception:                                # noqa: BLE001
+            _SPELLINGS = {}
+    return list(_SPELLINGS.get((word or "").lower().strip(), []))
+
+
 def numbers_must_match(text: str) -> bool:
     return bool(_call("number_must_match", False, text))
 

@@ -68,7 +68,7 @@ CASES: list[tuple[str, dict]] = [
     ("טאבלט לנובו", {"top": 5, "any": ["lenovo"], "min": 5}),
     ("גלאקסי s24", {"top": 1, "any": ["galaxy"], "none": ACCESSORY}),
     ("גופרו", {"top": 5, "any": ["gopro", "גופרו"], "min": 5}),
-    ("נינטנדו סוויץ 2", {"top": 2, "any": ["switch 2", "סוויץ"], "none": ["כיסוי", "מגן", "נרתיק"], "min": 3}),
+    ("נינטנדו סוויץ 2", {"top": 2, "any": ["switch 2", "סוויץ"], "none": ["כיסוי", "מגן", "נרתיק"], "min": 2}),   # accessories are not shown for a device (owner, 2026-12-11)
     ("אפל ווטש", {"top": 5, "any": ["watch"], "min": 5}),
     ("איירפודס פרו", {"top": 3, "any": ["airpods pro"], "min": 3}),
     ("apple tv 4k", {"top": 2, "any": ["apple tv"], "min": 2}),
