@@ -41,3 +41,5 @@ stepin
 rikushet
 # controls that save normally
 ivory
+# disabled 10 Dec after ConnectTimeout every round; answers from Israel on 11 Dec
+hashmalprice https://hashmal-price.co.il

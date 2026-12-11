@@ -578,8 +578,13 @@ for stores in STORES_BY_VERTICAL.values():
             except Exception:
                 base = ""
         seen.setdefault(s.KEY, base)
-for k in want:
-    print(k, seen.get(k) or "-")
+i = 0
+while i < len(want):          # "key" alone, or "key https://..." for a store that is not (or no longer) enabled
+    k = want[i]
+    if i + 1 < len(want) and want[i + 1].startswith("http"):
+        print(k, want[i + 1]); i += 2
+    else:
+        print(k, seen.get(k) or "-"); i += 1
 ' $list > "$STATE/probe.targets" 2>/dev/null
     UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     {
@@ -587,11 +592,15 @@ for k in want:
       while read -r key base; do
         [ "$base" = "-" ] && { echo "$key  (not in the registry of the live version)"; continue; }
         base=${base%/}
+        host=${base#*://}; host=${host%%/*}
+        echo "$key  dns  $(getent ahostsv4 "$host" 2>/dev/null | awk '{print $1}' | sort -u | tr '
+' ' ')"
         for fam in 4 6; do
           for path in /robots.txt /; do
             out=$(curl -s -$fam -m 25 -o "$STATE/probe.body" -D "$STATE/probe.head" -w '%{http_code} %{size_download} %{time_total} %{remote_ip}' \
                   -A "$UA" -H 'Accept: text/html,application/json,*/*' -H 'Accept-Language: he-IL,he;q=0.9,en;q=0.8' \
-                  "$base$path" 2>&1 | tail -1)
+                  "$base$path" 2>&1 | tail -1 | tr -d "
+"; echo " curl-exit=${PIPESTATUS[0]}")
             note=$(python3 - "$STATE/probe.body" "$STATE/probe.head" <<'PY' 2>/dev/null
 import re, sys
 b = open(sys.argv[1], "rb").read()[:400000].decode("utf-8", "replace")
