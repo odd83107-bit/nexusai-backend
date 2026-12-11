@@ -1,0 +1,8275 @@
+{
+ "evalset": "books.jsonl",
+ "engines": {
+  "baby": {
+   "products": 252,
+   "images": 252,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "books": {
+   "products": 25141,
+   "images": 25141,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "electronics": {
+   "products": 231731,
+   "images": 231731,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "fashion": {
+   "products": 89902,
+   "images": 143976,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "furniture": {
+   "products": 34528,
+   "images": 34528,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "games": {
+   "products": 35928,
+   "images": 35928,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "home": {
+   "products": 8922,
+   "images": 8922,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "office": {
+   "products": 4044,
+   "images": 4044,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pets": {
+   "products": 7786,
+   "images": 7786,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pharma": {
+   "products": 111121,
+   "images": 111121,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  }
+ },
+ "summary": {
+  "books/shop": {
+   "photos": 223,
+   "item_not_indexed": 10,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 223,
+    "right": 113,
+    "share": 0.5067,
+    "ci95": [
+     0.442,
+     0.572
+    ]
+   },
+   "item_first": {
+    "n": 190,
+    "right": 73,
+    "share": 0.3842,
+    "ci95": [
+     0.318,
+     0.455
+    ]
+   },
+   "item_in_five": {
+    "n": 190,
+    "right": 82,
+    "share": 0.4316,
+    "ci95": [
+     0.363,
+     0.503
+    ]
+   },
+   "style_first": {
+    "n": 223,
+    "right": 86,
+    "share": 0.3857,
+    "ci95": [
+     0.324,
+     0.451
+    ]
+   },
+   "style_in_five": {
+    "n": 223,
+    "mean_share": 0.0969
+   }
+  },
+  "books/all": {
+   "photos": 223,
+   "item_not_indexed": 10,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 223,
+    "right": 113,
+    "share": 0.5067,
+    "ci95": [
+     0.442,
+     0.572
+    ]
+   },
+   "item_first": {
+    "n": 190,
+    "right": 73,
+    "share": 0.3842,
+    "ci95": [
+     0.318,
+     0.455
+    ]
+   },
+   "item_in_five": {
+    "n": 190,
+    "right": 82,
+    "share": 0.4316,
+    "ci95": [
+     0.363,
+     0.503
+    ]
+   },
+   "style_first": {
+    "n": 223,
+    "right": 86,
+    "share": 0.3857,
+    "ci95": [
+     0.324,
+     0.451
+    ]
+   },
+   "style_in_five": {
+    "n": 223,
+    "mean_share": 0.0969
+   }
+  }
+ },
+ "skipped": [
+  {
+   "id": "book-0002",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0006",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0010",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0012",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0016",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0019",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0020",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0025",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0027",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0033",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0034",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0036",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0037",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0038",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0039",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0040",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0042",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0046",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0050",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0053",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0057",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0058",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0064",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0066",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0071",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0072",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0073",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0074",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0076",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0078",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0079",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0082",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0084",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0085",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0091",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0094",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0100",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0102",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0103",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0105",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0108",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0110",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0111",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0112",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0113",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0114",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0115",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0121",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0124",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0129",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0130",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0135",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0136",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0142",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0143",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0151",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0152",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0153",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0159",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0161",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0162",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0163",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0167",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0175",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0177",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0178",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0183",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0185",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0186",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0198",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0199",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0200",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0204",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0206",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0208",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0209",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0210",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0211",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0212",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0213",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0216",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0224",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0228",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0233",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0234",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0237",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0238",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0241",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0242",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0248",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0251",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0258",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0259",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0262",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0265",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0269",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0270",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0272",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0274",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0275",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0276",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0277",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0278",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0279",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0280",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0282",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0284",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0285",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0292",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0295",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0296",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0297",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0298",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0299",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0300",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0303",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0306",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0310",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0311",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0313",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0315",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0316",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0317",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0319",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0323",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0324",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0327",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0328",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0329",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0330",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0332",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0336",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0338",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0341",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0345",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0346",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0348",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0350",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0351",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0354",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0355",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0356",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "book-0357",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0359",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0364",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0366",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "book-0370",
+   "why": "photo: UnicodeEncodeError"
+  }
+ ],
+ "rows": [
+  {
+   "id": "book-0001",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.987,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013621572"
+    ],
+    [
+     "nextstory",
+     "20773"
+    ],
+    [
+     "steimatzky",
+     "010010808"
+    ],
+    [
+     "nextstory",
+     "19323"
+    ],
+    [
+     "steimatzky",
+     "010011185"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0003",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9839,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "13227"
+    ],
+    [
+     "steimatzky",
+     "010073253"
+    ],
+    [
+     "nextstory",
+     "13184"
+    ],
+    [
+     "nextstory",
+     "13543"
+    ],
+    [
+     "nextstory",
+     "6190"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0004",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9768,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015350010"
+    ],
+    [
+     "selasfarim",
+     "8899"
+    ],
+    [
+     "steimatzky",
+     "011411932"
+    ],
+    [
+     "selasfarim",
+     "8778"
+    ],
+    [
+     "nextstory",
+     "7695"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0005",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.627,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415122"
+    ],
+    [
+     "steimatzky",
+     "011412617"
+    ],
+    [
+     "steimatzky",
+     "011415798"
+    ],
+    [
+     "steimatzky",
+     "012050002"
+    ],
+    [
+     "nextstory",
+     "9696"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0007",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9164,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010120061"
+    ],
+    [
+     "steimatzky",
+     "010120062"
+    ],
+    [
+     "steimatzky",
+     "109440009"
+    ],
+    [
+     "steimatzky",
+     "109140046"
+    ],
+    [
+     "steimatzky",
+     "105940244"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0008",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9763,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "19138"
+    ],
+    [
+     "nextstory",
+     "16079"
+    ],
+    [
+     "nextstory",
+     "16078"
+    ],
+    [
+     "steimatzky",
+     "012010302"
+    ],
+    [
+     "nextstory",
+     "12978"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0009",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9933,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014370118"
+    ],
+    [
+     "steimatzky",
+     "014370119"
+    ],
+    [
+     "steimatzky",
+     "011325745"
+    ],
+    [
+     "steimatzky",
+     "011375185"
+    ],
+    [
+     "steimatzky",
+     "010200091"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0011",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5832,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "7229561569441"
+    ],
+    [
+     "steimatzky",
+     "011251173"
+    ],
+    [
+     "steimatzky",
+     "013730231"
+    ],
+    [
+     "nextstory",
+     "12709"
+    ],
+    [
+     "steimatzky",
+     "010074600"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0013",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9851,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011350165"
+    ],
+    [
+     "steimatzky",
+     "011350164"
+    ],
+    [
+     "nextstory",
+     "18819"
+    ],
+    [
+     "steimatzky",
+     "011374982"
+    ],
+    [
+     "steimatzky",
+     "012010093"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0014",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9867,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011620366"
+    ],
+    [
+     "steimatzky",
+     "010074574"
+    ],
+    [
+     "nextstory",
+     "2419"
+    ],
+    [
+     "steimatzky",
+     "017510261"
+    ],
+    [
+     "steimatzky",
+     "011290043"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0015",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6312,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010072887"
+    ],
+    [
+     "nextstory",
+     "13580"
+    ],
+    [
+     "steimatzky",
+     "010073656"
+    ],
+    [
+     "nextstory",
+     "13583"
+    ],
+    [
+     "nextstory",
+     "11290"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0017",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9411,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010074654"
+    ],
+    [
+     "nextstory",
+     "16862"
+    ],
+    [
+     "nextstory",
+     "678"
+    ],
+    [
+     "steimatzky",
+     "011414470"
+    ],
+    [
+     "steimatzky",
+     "010074347"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0018",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9715,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "13480"
+    ],
+    [
+     "steimatzky",
+     "010073825"
+    ],
+    [
+     "nextstory",
+     "13478"
+    ],
+    [
+     "steimatzky",
+     "010073723"
+    ],
+    [
+     "nextstory",
+     "13482"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0021",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5699,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "16335"
+    ],
+    [
+     "nextstory",
+     "16086"
+    ],
+    [
+     "nextstory",
+     "9646"
+    ],
+    [
+     "steimatzky",
+     "011414946"
+    ],
+    [
+     "steimatzky",
+     "011020023"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0022",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8916,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011414374"
+    ],
+    [
+     "nextstory",
+     "1748"
+    ],
+    [
+     "nextstory",
+     "18443"
+    ],
+    [
+     "steimatzky",
+     "010200460"
+    ],
+    [
+     "steimatzky",
+     "013560051"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0023",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9081,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013920553"
+    ],
+    [
+     "steimatzky",
+     "013920589"
+    ],
+    [
+     "steimatzky",
+     "013920528"
+    ],
+    [
+     "steimatzky",
+     "013920533"
+    ],
+    [
+     "steimatzky",
+     "013920568"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0024",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9427,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014562079"
+    ],
+    [
+     "steimatzky",
+     "010074593"
+    ],
+    [
+     "steimatzky",
+     "014562059"
+    ],
+    [
+     "steimatzky",
+     "010074620"
+    ],
+    [
+     "steimatzky",
+     "010200255"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0026",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9658,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "18902"
+    ],
+    [
+     "nextstory",
+     "6524"
+    ],
+    [
+     "nextstory",
+     "7325"
+    ],
+    [
+     "steimatzky",
+     "011414638"
+    ],
+    [
+     "steimatzky",
+     "010200437"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0028",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8921,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "106910418"
+    ],
+    [
+     "steimatzky",
+     "010310146"
+    ],
+    [
+     "steimatzky",
+     "012292560"
+    ],
+    [
+     "steimatzky",
+     "106910173"
+    ],
+    [
+     "steimatzky",
+     "014562093"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0029",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9773,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "017510243"
+    ],
+    [
+     "mendele",
+     "245040"
+    ],
+    [
+     "steimatzky",
+     "013372630"
+    ],
+    [
+     "steimatzky",
+     "011325100"
+    ],
+    [
+     "steimatzky",
+     "011140533"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0030",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6009,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011373948"
+    ],
+    [
+     "nextstory",
+     "715"
+    ],
+    [
+     "steimatzky",
+     "011414739"
+    ],
+    [
+     "nextstory",
+     "6488"
+    ],
+    [
+     "steimatzky",
+     "015350090"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0031",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9786,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415554"
+    ],
+    [
+     "steimatzky",
+     "015500072"
+    ],
+    [
+     "nextstory",
+     "2215"
+    ],
+    [
+     "steimatzky",
+     "011325284"
+    ],
+    [
+     "nextstory",
+     "5913"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0032",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8842,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012193315"
+    ],
+    [
+     "steimatzky",
+     "013660120"
+    ],
+    [
+     "steimatzky",
+     "013640008"
+    ],
+    [
+     "steimatzky",
+     "012193135"
+    ],
+    [
+     "steimatzky",
+     "012193322"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0035",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9668,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015350088"
+    ],
+    [
+     "selasfarim",
+     "9985"
+    ],
+    [
+     "nextstory",
+     "18790"
+    ],
+    [
+     "nextstory",
+     "12953"
+    ],
+    [
+     "steimatzky",
+     "015500291"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0041",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5745,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shalempress",
+     "58"
+    ],
+    [
+     "steimatzky",
+     "015500014"
+    ],
+    [
+     "steimatzky",
+     "011620378"
+    ],
+    [
+     "steimatzky",
+     "011325163"
+    ],
+    [
+     "nextstory",
+     "13251"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0043",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6808,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "16894"
+    ],
+    [
+     "yadvashem",
+     "10127624044822"
+    ],
+    [
+     "nextstory",
+     "13172"
+    ],
+    [
+     "steimatzky",
+     "011432166"
+    ],
+    [
+     "steimatzky",
+     "010011094"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0044",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9432,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325247"
+    ],
+    [
+     "steimatzky",
+     "012010236"
+    ],
+    [
+     "steimatzky",
+     "012010588"
+    ],
+    [
+     "steimatzky",
+     "011330099"
+    ],
+    [
+     "steimatzky",
+     "012010457"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0045",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9674,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "12968"
+    ],
+    [
+     "steimatzky",
+     "013621593"
+    ],
+    [
+     "nextstory",
+     "20999"
+    ],
+    [
+     "steimatzky",
+     "013950001"
+    ],
+    [
+     "steimatzky",
+     "012910169"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0047",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9347,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "816"
+    ],
+    [
+     "steimatzky",
+     "011563572"
+    ],
+    [
+     "steimatzky",
+     "010200342"
+    ],
+    [
+     "steimatzky",
+     "011140781"
+    ],
+    [
+     "steimatzky",
+     "011414579"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0048",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.611,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011374277"
+    ],
+    [
+     "yadtabenkin",
+     "585"
+    ],
+    [
+     "shalempress",
+     "1052"
+    ],
+    [
+     "babel",
+     "512587464750"
+    ],
+    [
+     "sifrut",
+     "2595"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0049",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7695,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011412177"
+    ],
+    [
+     "steimatzky",
+     "011411622"
+    ],
+    [
+     "yadvashem",
+     "10125561495830"
+    ],
+    [
+     "nextstory",
+     "11501"
+    ],
+    [
+     "yadvashem",
+     "10125561430294"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0051",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6751,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "1594287947822"
+    ],
+    [
+     "nextstory",
+     "11730"
+    ],
+    [
+     "steimatzky",
+     "011430111"
+    ],
+    [
+     "nextstory",
+     "11761"
+    ],
+    [
+     "steimatzky",
+     "012301811"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0052",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7333,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013920516"
+    ],
+    [
+     "steimatzky",
+     "013920441"
+    ],
+    [
+     "steimatzky",
+     "013920515"
+    ],
+    [
+     "steimatzky",
+     "013920494"
+    ],
+    [
+     "steimatzky",
+     "013920557"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0054",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9883,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014970208"
+    ],
+    [
+     "nextstory",
+     "11267"
+    ],
+    [
+     "nextstory",
+     "5596"
+    ],
+    [
+     "steimatzky",
+     "011531662"
+    ],
+    [
+     "nextstory",
+     "5610"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0055",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.638,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011180178"
+    ],
+    [
+     "steimatzky",
+     "010073997"
+    ],
+    [
+     "nextstory",
+     "13788"
+    ],
+    [
+     "steimatzky",
+     "011374990"
+    ],
+    [
+     "steimatzky",
+     "011180092"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0056",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9845,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325647"
+    ],
+    [
+     "steimatzky",
+     "011374576"
+    ],
+    [
+     "steimatzky",
+     "010033413"
+    ],
+    [
+     "nextstory",
+     "11534"
+    ],
+    [
+     "steimatzky",
+     "012261867"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0059",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7827,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "025630336"
+    ],
+    [
+     "steimatzky",
+     "020021780"
+    ],
+    [
+     "steimatzky",
+     "020870852"
+    ],
+    [
+     "steimatzky",
+     "025630339"
+    ],
+    [
+     "steimatzky",
+     "020021913"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0060",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9825,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011413688"
+    ],
+    [
+     "nextstory",
+     "730"
+    ],
+    [
+     "steimatzky",
+     "011374384"
+    ],
+    [
+     "steimatzky",
+     "011414570"
+    ],
+    [
+     "nextstory",
+     "6533"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0061",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.599,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "21051"
+    ],
+    [
+     "yadvashem",
+     "10106322944278"
+    ],
+    [
+     "steimatzky",
+     "013621552"
+    ],
+    [
+     "nextstory",
+     "12622"
+    ],
+    [
+     "steimatzky",
+     "011140819"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0062",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9533,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "20810"
+    ],
+    [
+     "steimatzky",
+     "011374125"
+    ],
+    [
+     "nextstory",
+     "16888"
+    ],
+    [
+     "nextstory",
+     "20675"
+    ],
+    [
+     "steimatzky",
+     "013621612"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0063",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7541,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415486"
+    ],
+    [
+     "nextstory",
+     "6012"
+    ],
+    [
+     "steimatzky",
+     "010200313"
+    ],
+    [
+     "steimatzky",
+     "011415546"
+    ],
+    [
+     "steimatzky",
+     "012020117"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0065",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7871,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010310001"
+    ],
+    [
+     "steimatzky",
+     "014561898"
+    ],
+    [
+     "steimatzky",
+     "014561614"
+    ],
+    [
+     "steimatzky",
+     "014561900"
+    ],
+    [
+     "steimatzky",
+     "014561200"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0067",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9258,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "2158"
+    ],
+    [
+     "steimatzky",
+     "010500055"
+    ],
+    [
+     "nextstory",
+     "379"
+    ],
+    [
+     "steimatzky",
+     "010073874"
+    ],
+    [
+     "nextstory",
+     "2507"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0068",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.765,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010073404"
+    ],
+    [
+     "steimatzky",
+     "011374384"
+    ],
+    [
+     "nextstory",
+     "730"
+    ],
+    [
+     "nextstory",
+     "12972"
+    ],
+    [
+     "selasfarim",
+     "8546"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0069",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9788,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "5641"
+    ],
+    [
+     "steimatzky",
+     "011415035"
+    ],
+    [
+     "steimatzky",
+     "011323042"
+    ],
+    [
+     "steimatzky",
+     "011250504"
+    ],
+    [
+     "steimatzky",
+     "010072212"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0070",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9377,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011414993"
+    ],
+    [
+     "nextstory",
+     "5968"
+    ],
+    [
+     "steimatzky",
+     "011324966"
+    ],
+    [
+     "steimatzky",
+     "011415340"
+    ],
+    [
+     "steimatzky",
+     "011460019"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "book-0075",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8458,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012050029"
+    ],
+    [
+     "nextstory",
+     "13412"
+    ],
+    [
+     "steimatzky",
+     "010073173"
+    ],
+    [
+     "nextstory",
+     "13415"
+    ],
+    [
+     "steimatzky",
+     "011323298"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0077",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9901,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "17743"
+    ],
+    [
+     "steimatzky",
+     "010032535"
+    ],
+    [
+     "steimatzky",
+     "012002000"
+    ],
+    [
+     "nextstory",
+     "14219"
+    ],
+    [
+     "steimatzky",
+     "011374913"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "book-0080",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6883,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011250753"
+    ],
+    [
+     "steimatzky",
+     "011360908"
+    ],
+    [
+     "steimatzky",
+     "011251411"
+    ],
+    [
+     "steimatzky",
+     "013621033"
+    ],
+    [
+     "nextstory",
+     "1943"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0081",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7665,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010310183"
+    ],
+    [
+     "steimatzky",
+     "010310108"
+    ],
+    [
+     "steimatzky",
+     "014561813"
+    ],
+    [
+     "steimatzky",
+     "010310104"
+    ],
+    [
+     "nextstory",
+     "10736"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0083",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6188,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012002007"
+    ],
+    [
+     "steimatzky",
+     "010140688"
+    ],
+    [
+     "yadvashem",
+     "10127624110358"
+    ],
+    [
+     "nextstory",
+     "11703"
+    ],
+    [
+     "steimatzky",
+     "011325682"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0086",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8433,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012840133"
+    ],
+    [
+     "steimatzky",
+     "012840131"
+    ],
+    [
+     "steimatzky",
+     "012840091"
+    ],
+    [
+     "steimatzky",
+     "011170528"
+    ],
+    [
+     "steimatzky",
+     "011661099"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0087",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9693,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011373775"
+    ],
+    [
+     "steimatzky",
+     "011375300"
+    ],
+    [
+     "steimatzky",
+     "010090339"
+    ],
+    [
+     "steimatzky",
+     "010033344"
+    ],
+    [
+     "steimatzky",
+     "011413532"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0088",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6822,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010073132"
+    ],
+    [
+     "steimatzky",
+     "011521829"
+    ],
+    [
+     "steimatzky",
+     "010073511"
+    ],
+    [
+     "steimatzky",
+     "010140438"
+    ],
+    [
+     "steimatzky",
+     "011533168"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0089",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9766,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010310183"
+    ],
+    [
+     "steimatzky",
+     "010310180"
+    ],
+    [
+     "steimatzky",
+     "010310155"
+    ],
+    [
+     "steimatzky",
+     "014562077"
+    ],
+    [
+     "steimatzky",
+     "011415822"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0090",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9828,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "017510124"
+    ],
+    [
+     "nextstory",
+     "18851"
+    ],
+    [
+     "steimatzky",
+     "012930028"
+    ],
+    [
+     "steimatzky",
+     "012301780"
+    ],
+    [
+     "steimatzky",
+     "012193276"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0092",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9889,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011500029"
+    ],
+    [
+     "steimatzky",
+     "011500024"
+    ],
+    [
+     "steimatzky",
+     "010310164"
+    ],
+    [
+     "steimatzky",
+     "011500026"
+    ],
+    [
+     "steimatzky",
+     "011415383"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0093",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6242,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012020031"
+    ],
+    [
+     "nextstory",
+     "6251"
+    ],
+    [
+     "nextstory",
+     "842"
+    ],
+    [
+     "steimatzky",
+     "012010040"
+    ],
+    [
+     "steimatzky",
+     "011632338"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0095",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.946,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "20487"
+    ],
+    [
+     "steimatzky",
+     "010300038"
+    ],
+    [
+     "nextstory",
+     "7749"
+    ],
+    [
+     "steimatzky",
+     "011374808"
+    ],
+    [
+     "nextstory",
+     "7681"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0096",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6989,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011324872"
+    ],
+    [
+     "steimatzky",
+     "011325706"
+    ],
+    [
+     "alefbooks",
+     "3900"
+    ],
+    [
+     "steimatzky",
+     "013670100"
+    ],
+    [
+     "nextstory",
+     "7718"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0097",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7909,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "023452119"
+    ],
+    [
+     "steimatzky",
+     "023452020"
+    ],
+    [
+     "steimatzky",
+     "023452474"
+    ],
+    [
+     "steimatzky",
+     "025630393"
+    ],
+    [
+     "steimatzky",
+     "023452398"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0098",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9742,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "19392"
+    ],
+    [
+     "steimatzky",
+     "011460023"
+    ],
+    [
+     "steimatzky",
+     "011251779"
+    ],
+    [
+     "nextstory",
+     "2397"
+    ],
+    [
+     "nextstory",
+     "874"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0099",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5214,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "13204"
+    ],
+    [
+     "nextstory",
+     "10943"
+    ],
+    [
+     "nextstory",
+     "12606"
+    ],
+    [
+     "steimatzky",
+     "011661003"
+    ],
+    [
+     "nextstory",
+     "13156"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0101",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9772,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325422"
+    ],
+    [
+     "steimatzky",
+     "011325445"
+    ],
+    [
+     "nextstory",
+     "20230"
+    ],
+    [
+     "steimatzky",
+     "011374773"
+    ],
+    [
+     "steimatzky",
+     "010074487"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0104",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9868,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013372837"
+    ],
+    [
+     "steimatzky",
+     "013920478"
+    ],
+    [
+     "nextstory",
+     "11548"
+    ],
+    [
+     "steimatzky",
+     "014970095"
+    ],
+    [
+     "steimatzky",
+     "010140688"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0106",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8977,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325718"
+    ],
+    [
+     "steimatzky",
+     "011325755"
+    ],
+    [
+     "yadvashem",
+     "10125559300374"
+    ],
+    [
+     "steimatzky",
+     "011431364"
+    ],
+    [
+     "nextstory",
+     "10931"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0107",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6816,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10211667378454"
+    ],
+    [
+     "yadvashem",
+     "10211667476758"
+    ],
+    [
+     "steimatzky",
+     "026440030"
+    ],
+    [
+     "yadvashem",
+     "10110190944534"
+    ],
+    [
+     "yadvashem",
+     "10125505954070"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0109",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6389,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011191300"
+    ],
+    [
+     "steimatzky",
+     "011980814"
+    ],
+    [
+     "steimatzky",
+     "011562743"
+    ],
+    [
+     "steimatzky",
+     "010073485"
+    ],
+    [
+     "steimatzky",
+     "010073486"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0116",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9821,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015500356"
+    ],
+    [
+     "nextstory",
+     "10524"
+    ],
+    [
+     "steimatzky",
+     "017510116"
+    ],
+    [
+     "nextstory",
+     "20150"
+    ],
+    [
+     "nextstory",
+     "7214"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0117",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9382,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010430097"
+    ],
+    [
+     "babel",
+     "512594772014"
+    ],
+    [
+     "nextstory",
+     "7311"
+    ],
+    [
+     "steimatzky",
+     "011563547"
+    ],
+    [
+     "steimatzky",
+     "015350090"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0118",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6663,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "106930474"
+    ],
+    [
+     "steimatzky",
+     "107590348"
+    ],
+    [
+     "steimatzky",
+     "105940244"
+    ],
+    [
+     "steimatzky",
+     "104100341"
+    ],
+    [
+     "steimatzky",
+     "105320064"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0119",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5293,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013550333"
+    ],
+    [
+     "steimatzky",
+     "011620415"
+    ],
+    [
+     "sifrut",
+     "2879"
+    ],
+    [
+     "steimatzky",
+     "012200003"
+    ],
+    [
+     "steimatzky",
+     "015500037"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0120",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9634,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415859"
+    ],
+    [
+     "steimatzky",
+     "015500180"
+    ],
+    [
+     "steimatzky",
+     "011325239"
+    ],
+    [
+     "steimatzky",
+     "011413869"
+    ],
+    [
+     "steimatzky",
+     "011412139"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0122",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6685,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10125561495830"
+    ],
+    [
+     "steimatzky",
+     "011413502"
+    ],
+    [
+     "steimatzky",
+     "011412343"
+    ],
+    [
+     "steimatzky",
+     "011521938"
+    ],
+    [
+     "nextstory",
+     "13879"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0123",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9823,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011375286"
+    ],
+    [
+     "steimatzky",
+     "013621660"
+    ],
+    [
+     "nextstory",
+     "724"
+    ],
+    [
+     "steimatzky",
+     "011325654"
+    ],
+    [
+     "nextstory",
+     "764"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0125",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9667,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325036"
+    ],
+    [
+     "steimatzky",
+     "011324853"
+    ],
+    [
+     "nextstory",
+     "7131"
+    ],
+    [
+     "steimatzky",
+     "011325808"
+    ],
+    [
+     "nextstory",
+     "6741"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0126",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5546,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011193942"
+    ],
+    [
+     "yadvashem",
+     "10129723687190"
+    ],
+    [
+     "steimatzky",
+     "011414723"
+    ],
+    [
+     "steimatzky",
+     "011620316"
+    ],
+    [
+     "steimatzky",
+     "013620910"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0127",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6192,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015500353"
+    ],
+    [
+     "steimatzky",
+     "015500354"
+    ],
+    [
+     "steimatzky",
+     "013660136"
+    ],
+    [
+     "steimatzky",
+     "011460020"
+    ],
+    [
+     "steimatzky",
+     "015500264"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0128",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8647,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "512593461294"
+    ],
+    [
+     "steimatzky",
+     "011413459"
+    ],
+    [
+     "steimatzky",
+     "011140668"
+    ],
+    [
+     "steimatzky",
+     "014970035"
+    ],
+    [
+     "nextstory",
+     "13830"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0131",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9577,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015500317"
+    ],
+    [
+     "nextstory",
+     "11217"
+    ],
+    [
+     "nextstory",
+     "10950"
+    ],
+    [
+     "steimatzky",
+     "010074508"
+    ],
+    [
+     "nextstory",
+     "19538"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0132",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5854,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10107125039382"
+    ],
+    [
+     "steimatzky",
+     "025301700"
+    ],
+    [
+     "yadvashem",
+     "10110224793878"
+    ],
+    [
+     "steimatzky",
+     "028882053"
+    ],
+    [
+     "yadvashem",
+     "10107124449558"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0133",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7317,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011431468"
+    ],
+    [
+     "nextstory",
+     "10920"
+    ],
+    [
+     "nextstory",
+     "10993"
+    ],
+    [
+     "steimatzky",
+     "013372787"
+    ],
+    [
+     "steimatzky",
+     "011632342"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0134",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9481,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014630009"
+    ],
+    [
+     "babel",
+     "512590807086"
+    ],
+    [
+     "yadvashem",
+     "10130102780182"
+    ],
+    [
+     "yadvashem",
+     "10130102976790"
+    ],
+    [
+     "babel",
+     "8128517898401"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0137",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6086,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "salonet",
+     "142"
+    ],
+    [
+     "steimatzky",
+     "025230893"
+    ],
+    [
+     "yadvashem",
+     "10521199444246"
+    ],
+    [
+     "salonet",
+     "175"
+    ],
+    [
+     "steimatzky",
+     "109440010"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0138",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9458,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325794"
+    ],
+    [
+     "steimatzky",
+     "011290134"
+    ],
+    [
+     "steimatzky",
+     "011251090"
+    ],
+    [
+     "steimatzky",
+     "015500333"
+    ],
+    [
+     "nextstory",
+     "7124"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0139",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7147,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012010526"
+    ],
+    [
+     "steimatzky",
+     "012020115"
+    ],
+    [
+     "steimatzky",
+     "012193088"
+    ],
+    [
+     "steimatzky",
+     "012010361"
+    ],
+    [
+     "steimatzky",
+     "011970047"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0140",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6236,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010074526"
+    ],
+    [
+     "mendele",
+     "244735"
+    ],
+    [
+     "steimatzky",
+     "010200550"
+    ],
+    [
+     "steimatzky",
+     "015500384"
+    ],
+    [
+     "steimatzky",
+     "011460063"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0141",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6128,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011414149"
+    ],
+    [
+     "steimatzky",
+     "011414564"
+    ],
+    [
+     "steimatzky",
+     "011413813"
+    ],
+    [
+     "nextstory",
+     "2572"
+    ],
+    [
+     "nextstory",
+     "20187"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0144",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9942,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012301795"
+    ],
+    [
+     "steimatzky",
+     "012301774"
+    ],
+    [
+     "steimatzky",
+     "012301765"
+    ],
+    [
+     "steimatzky",
+     "011140806"
+    ],
+    [
+     "steimatzky",
+     "011140313"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0145",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.754,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "11585"
+    ],
+    [
+     "nextstory",
+     "11586"
+    ],
+    [
+     "steimatzky",
+     "011324024"
+    ],
+    [
+     "steimatzky",
+     "011190830"
+    ],
+    [
+     "steimatzky",
+     "014562515"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0146",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9743,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415375"
+    ],
+    [
+     "nextstory",
+     "5899"
+    ],
+    [
+     "nextstory",
+     "759"
+    ],
+    [
+     "steimatzky",
+     "010200313"
+    ],
+    [
+     "nextstory",
+     "19272"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0147",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.597,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415835"
+    ],
+    [
+     "nextstory",
+     "7879"
+    ],
+    [
+     "nextstory",
+     "7313"
+    ],
+    [
+     "steimatzky",
+     "010200393"
+    ],
+    [
+     "steimatzky",
+     "010300007"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0148",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9558,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010200023"
+    ],
+    [
+     "steimatzky",
+     "010073523"
+    ],
+    [
+     "nextstory",
+     "8366"
+    ],
+    [
+     "nextstory",
+     "9174"
+    ],
+    [
+     "nextstory",
+     "13237"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0149",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7595,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011251578"
+    ],
+    [
+     "selasfarim",
+     "8605"
+    ],
+    [
+     "steimatzky",
+     "011373930"
+    ],
+    [
+     "steimatzky",
+     "011251568"
+    ],
+    [
+     "steimatzky",
+     "011380065"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0150",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9829,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012301496"
+    ],
+    [
+     "steimatzky",
+     "012431029"
+    ],
+    [
+     "steimatzky",
+     "011321914"
+    ],
+    [
+     "nextstory",
+     "11213"
+    ],
+    [
+     "steimatzky",
+     "011140327"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0154",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6766,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325152"
+    ],
+    [
+     "nextstory",
+     "13591"
+    ],
+    [
+     "steimatzky",
+     "014970133"
+    ],
+    [
+     "shalempress",
+     "90"
+    ],
+    [
+     "steimatzky",
+     "010073211"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0155",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9555,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011413056"
+    ],
+    [
+     "steimatzky",
+     "014370055"
+    ],
+    [
+     "steimatzky",
+     "014370063"
+    ],
+    [
+     "steimatzky",
+     "014370081"
+    ],
+    [
+     "steimatzky",
+     "010420013"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0156",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9798,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011180192"
+    ],
+    [
+     "sifrut",
+     "1885"
+    ],
+    [
+     "steimatzky",
+     "013920532"
+    ],
+    [
+     "steimatzky",
+     "011373315"
+    ],
+    [
+     "steimatzky",
+     "011413671"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0157",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9955,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012020088"
+    ],
+    [
+     "nextstory",
+     "7743"
+    ],
+    [
+     "steimatzky",
+     "010320024"
+    ],
+    [
+     "steimatzky",
+     "011415031"
+    ],
+    [
+     "steimatzky",
+     "017510078"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0158",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6258,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "14530"
+    ],
+    [
+     "steimatzky",
+     "010890013"
+    ],
+    [
+     "steimatzky",
+     "011375034"
+    ],
+    [
+     "steimatzky",
+     "011787572"
+    ],
+    [
+     "nextstory",
+     "11336"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0160",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9121,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415861"
+    ],
+    [
+     "mendele",
+     "244950"
+    ],
+    [
+     "steimatzky",
+     "011415860"
+    ],
+    [
+     "steimatzky",
+     "011372297"
+    ],
+    [
+     "steimatzky",
+     "011415495"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0164",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9919,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "020021856"
+    ],
+    [
+     "steimatzky",
+     "025590048"
+    ],
+    [
+     "steimatzky",
+     "020031452"
+    ],
+    [
+     "steimatzky",
+     "021110421"
+    ],
+    [
+     "steimatzky",
+     "020022000"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0165",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7262,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014562051"
+    ],
+    [
+     "steimatzky",
+     "013621403"
+    ],
+    [
+     "steimatzky",
+     "014561736"
+    ],
+    [
+     "steimatzky",
+     "012292519"
+    ],
+    [
+     "steimatzky",
+     "014562165"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0166",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6215,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "7693"
+    ],
+    [
+     "steimatzky",
+     "011563533"
+    ],
+    [
+     "babel",
+     "512583270446"
+    ],
+    [
+     "steimatzky",
+     "011323774"
+    ],
+    [
+     "nextstory",
+     "11349"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0168",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7691,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011290139"
+    ],
+    [
+     "steimatzky",
+     "011290138"
+    ],
+    [
+     "steimatzky",
+     "013640019"
+    ],
+    [
+     "steimatzky",
+     "010130008"
+    ],
+    [
+     "steimatzky",
+     "012193126"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0169",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8928,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010790083"
+    ],
+    [
+     "nextstory",
+     "10040"
+    ],
+    [
+     "nextstory",
+     "16084"
+    ],
+    [
+     "steimatzky",
+     "011051609"
+    ],
+    [
+     "babel",
+     "512590610478"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0170",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9829,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015350006"
+    ],
+    [
+     "selasfarim",
+     "8899"
+    ],
+    [
+     "steimatzky",
+     "013621348"
+    ],
+    [
+     "selasfarim",
+     "8782"
+    ],
+    [
+     "nextstory",
+     "2181"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0171",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5049,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "9576"
+    ],
+    [
+     "nextstory",
+     "16069"
+    ],
+    [
+     "nextstory",
+     "1336"
+    ],
+    [
+     "steimatzky",
+     "010430057"
+    ],
+    [
+     "steimatzky",
+     "012910421"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0172",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9544,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "6731"
+    ],
+    [
+     "steimatzky",
+     "013660133"
+    ],
+    [
+     "nextstory",
+     "17912"
+    ],
+    [
+     "steimatzky",
+     "011375009"
+    ],
+    [
+     "nextstory",
+     "7891"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0173",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7416,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010033413"
+    ],
+    [
+     "steimatzky",
+     "013621569"
+    ],
+    [
+     "nextstory",
+     "1779"
+    ],
+    [
+     "steimatzky",
+     "010074676"
+    ],
+    [
+     "nextstory",
+     "21029"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0174",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9782,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011251606"
+    ],
+    [
+     "steimatzky",
+     "010073837"
+    ],
+    [
+     "nextstory",
+     "9073"
+    ],
+    [
+     "steimatzky",
+     "010073225"
+    ],
+    [
+     "nextstory",
+     "9066"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0176",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7638,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "10985"
+    ],
+    [
+     "steimatzky",
+     "013621280"
+    ],
+    [
+     "nextstory",
+     "18403"
+    ],
+    [
+     "steimatzky",
+     "013730169"
+    ],
+    [
+     "selasfarim",
+     "10013"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0179",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.709,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011140112"
+    ],
+    [
+     "steimatzky",
+     "011140469"
+    ],
+    [
+     "steimatzky",
+     "013621664"
+    ],
+    [
+     "steimatzky",
+     "010071569"
+    ],
+    [
+     "steimatzky",
+     "010074432"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0180",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8768,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011562886"
+    ],
+    [
+     "steimatzky",
+     "013621641"
+    ],
+    [
+     "nextstory",
+     "20822"
+    ],
+    [
+     "steimatzky",
+     "010200522"
+    ],
+    [
+     "steimatzky",
+     "011562989"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0181",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7968,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014370128"
+    ],
+    [
+     "nextstory",
+     "18160"
+    ],
+    [
+     "nextstory",
+     "21073"
+    ],
+    [
+     "steimatzky",
+     "014370114"
+    ],
+    [
+     "nextstory",
+     "18803"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0182",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6835,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10107125039382"
+    ],
+    [
+     "yadvashem",
+     "10107125006614"
+    ],
+    [
+     "yadvashem",
+     "10107123728662"
+    ],
+    [
+     "steimatzky",
+     "028882024"
+    ],
+    [
+     "steimatzky",
+     "020075204"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0184",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9653,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325419"
+    ],
+    [
+     "steimatzky",
+     "011195006"
+    ],
+    [
+     "yadtabenkin",
+     "9055"
+    ],
+    [
+     "nextstory",
+     "5513"
+    ],
+    [
+     "yadvashem",
+     "10599947010326"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0187",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9201,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012292592"
+    ],
+    [
+     "steimatzky",
+     "012292110"
+    ],
+    [
+     "steimatzky",
+     "012292359"
+    ],
+    [
+     "steimatzky",
+     "012292494"
+    ],
+    [
+     "steimatzky",
+     "011290171"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0188",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.972,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012301801"
+    ],
+    [
+     "steimatzky",
+     "012301831"
+    ],
+    [
+     "steimatzky",
+     "010073338"
+    ],
+    [
+     "nextstory",
+     "14503"
+    ],
+    [
+     "steimatzky",
+     "012301797"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0189",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9075,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "7806"
+    ],
+    [
+     "babel",
+     "512580681774"
+    ],
+    [
+     "babel",
+     "512589037614"
+    ],
+    [
+     "steimatzky",
+     "011414233"
+    ],
+    [
+     "nextstory",
+     "18648"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0190",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9584,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "2122"
+    ],
+    [
+     "nextstory",
+     "7832"
+    ],
+    [
+     "steimatzky",
+     "013830097"
+    ],
+    [
+     "nextstory",
+     "11518"
+    ],
+    [
+     "steimatzky",
+     "010071897"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0191",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5858,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shalempress",
+     "190"
+    ],
+    [
+     "shalempress",
+     "205"
+    ],
+    [
+     "steimatzky",
+     "011250414"
+    ],
+    [
+     "steimatzky",
+     "015500089"
+    ],
+    [
+     "steimatzky",
+     "010072862"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0192",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7141,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011251687"
+    ],
+    [
+     "alefbooks",
+     "4374"
+    ],
+    [
+     "steimatzky",
+     "011251493"
+    ],
+    [
+     "steimatzky",
+     "011350064"
+    ],
+    [
+     "nextstory",
+     "11324"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0193",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.707,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014562108"
+    ],
+    [
+     "steimatzky",
+     "104870030"
+    ],
+    [
+     "steimatzky",
+     "105800110"
+    ],
+    [
+     "steimatzky",
+     "104810313"
+    ],
+    [
+     "steimatzky",
+     "104870056"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0194",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9811,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010033408"
+    ],
+    [
+     "nextstory",
+     "19723"
+    ],
+    [
+     "nextstory",
+     "1814"
+    ],
+    [
+     "nextstory",
+     "5518"
+    ],
+    [
+     "steimatzky",
+     "010031997"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0195",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.658,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "11370"
+    ],
+    [
+     "nextstory",
+     "1931"
+    ],
+    [
+     "steimatzky",
+     "011414738"
+    ],
+    [
+     "nextstory",
+     "632"
+    ],
+    [
+     "nextstory",
+     "16874"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0196",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9732,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011411852"
+    ],
+    [
+     "babel",
+     "512593494062"
+    ],
+    [
+     "alefbooks",
+     "6574"
+    ],
+    [
+     "steimatzky",
+     "011251589"
+    ],
+    [
+     "steimatzky",
+     "011251521"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0197",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7441,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010140814"
+    ],
+    [
+     "steimatzky",
+     "012020084"
+    ],
+    [
+     "nextstory",
+     "6461"
+    ],
+    [
+     "steimatzky",
+     "012930045"
+    ],
+    [
+     "nextstory",
+     "6569"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0201",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6554,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010200474"
+    ],
+    [
+     "steimatzky",
+     "010072052"
+    ],
+    [
+     "steimatzky",
+     "015500139"
+    ],
+    [
+     "steimatzky",
+     "011323550"
+    ],
+    [
+     "nextstory",
+     "674"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0202",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7448,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "selasfarim",
+     "8566"
+    ],
+    [
+     "selasfarim",
+     "8677"
+    ],
+    [
+     "nextstory",
+     "11009"
+    ],
+    [
+     "steimatzky",
+     "010140829"
+    ],
+    [
+     "steimatzky",
+     "012301826"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0203",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6027,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010060062"
+    ],
+    [
+     "nextstory",
+     "6478"
+    ],
+    [
+     "nextstory",
+     "19839"
+    ],
+    [
+     "nextstory",
+     "7897"
+    ],
+    [
+     "nextstory",
+     "2733"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0205",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7411,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "alefbooks",
+     "4397"
+    ],
+    [
+     "alefbooks",
+     "7707"
+    ],
+    [
+     "steimatzky",
+     "010072448"
+    ],
+    [
+     "alefbooks",
+     "4598"
+    ],
+    [
+     "steimatzky",
+     "011431341"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0207",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7089,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011375157"
+    ],
+    [
+     "steimatzky",
+     "010073782"
+    ],
+    [
+     "steimatzky",
+     "012840104"
+    ],
+    [
+     "steimatzky",
+     "011170506"
+    ],
+    [
+     "nextstory",
+     "1859"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0214",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7004,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012301816"
+    ],
+    [
+     "steimatzky",
+     "010200210"
+    ],
+    [
+     "steimatzky",
+     "011251775"
+    ],
+    [
+     "nextstory",
+     "16852"
+    ],
+    [
+     "steimatzky",
+     "012260975"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0215",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9117,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415804"
+    ],
+    [
+     "nextstory",
+     "6613"
+    ],
+    [
+     "nextstory",
+     "7263"
+    ],
+    [
+     "steimatzky",
+     "015500223"
+    ],
+    [
+     "nextstory",
+     "13850"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0217",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8074,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014970084"
+    ],
+    [
+     "nextstory",
+     "9478"
+    ],
+    [
+     "steimatzky",
+     "011981339"
+    ],
+    [
+     "steimatzky",
+     "010073648"
+    ],
+    [
+     "steimatzky",
+     "011980944"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0218",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6934,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "731"
+    ],
+    [
+     "babel",
+     "512580616238"
+    ],
+    [
+     "nextstory",
+     "16896"
+    ],
+    [
+     "nextstory",
+     "11370"
+    ],
+    [
+     "steimatzky",
+     "011251669"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0219",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9929,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011373492"
+    ],
+    [
+     "nextstory",
+     "7904"
+    ],
+    [
+     "steimatzky",
+     "014970165"
+    ],
+    [
+     "nextstory",
+     "2500"
+    ],
+    [
+     "nextstory",
+     "13444"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0220",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9894,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015350058"
+    ],
+    [
+     "steimatzky",
+     "013620853"
+    ],
+    [
+     "nextstory",
+     "1955"
+    ],
+    [
+     "nextstory",
+     "18012"
+    ],
+    [
+     "nextstory",
+     "6569"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0221",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.684,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "512591921198"
+    ],
+    [
+     "steimatzky",
+     "013550268"
+    ],
+    [
+     "steimatzky",
+     "011374178"
+    ],
+    [
+     "nextstory",
+     "670"
+    ],
+    [
+     "steimatzky",
+     "012250060"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0222",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5562,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "1656"
+    ],
+    [
+     "steimatzky",
+     "011170458"
+    ],
+    [
+     "steimatzky",
+     "012840052"
+    ],
+    [
+     "nextstory",
+     "2545"
+    ],
+    [
+     "nextstory",
+     "2702"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0223",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6123,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010031648"
+    ],
+    [
+     "nextstory",
+     "626"
+    ],
+    [
+     "steimatzky",
+     "013950013"
+    ],
+    [
+     "nextstory",
+     "2502"
+    ],
+    [
+     "steimatzky",
+     "010073476"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0225",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8929,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10127626633494"
+    ],
+    [
+     "steimatzky",
+     "012261849"
+    ],
+    [
+     "nextstory",
+     "11606"
+    ],
+    [
+     "nextstory",
+     "5550"
+    ],
+    [
+     "yadvashem",
+     "10127516500246"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0226",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9254,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011414972"
+    ],
+    [
+     "nextstory",
+     "19431"
+    ],
+    [
+     "steimatzky",
+     "011414564"
+    ],
+    [
+     "nextstory",
+     "18014"
+    ],
+    [
+     "nextstory",
+     "20187"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0227",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9354,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012200014"
+    ],
+    [
+     "steimatzky",
+     "011330076"
+    ],
+    [
+     "steimatzky",
+     "012020086"
+    ],
+    [
+     "steimatzky",
+     "011460036"
+    ],
+    [
+     "nextstory",
+     "7128"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0229",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8922,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010200251"
+    ],
+    [
+     "steimatzky",
+     "010200430"
+    ],
+    [
+     "steimatzky",
+     "010200121"
+    ],
+    [
+     "steimatzky",
+     "010200172"
+    ],
+    [
+     "steimatzky",
+     "010200128"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0230",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6576,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "5550"
+    ],
+    [
+     "steimatzky",
+     "013372797"
+    ],
+    [
+     "mendele",
+     "244912"
+    ],
+    [
+     "nextstory",
+     "7706"
+    ],
+    [
+     "sifrut",
+     "392"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0231",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9907,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011374763"
+    ],
+    [
+     "nextstory",
+     "17871"
+    ],
+    [
+     "steimatzky",
+     "011414420"
+    ],
+    [
+     "nextstory",
+     "5851"
+    ],
+    [
+     "nextstory",
+     "7834"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0232",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7691,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014561805"
+    ],
+    [
+     "steimatzky",
+     "014562018"
+    ],
+    [
+     "nextstory",
+     "19889"
+    ],
+    [
+     "nextstory",
+     "13172"
+    ],
+    [
+     "steimatzky",
+     "014561705"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0235",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9776,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012292591"
+    ],
+    [
+     "steimatzky",
+     "014562001"
+    ],
+    [
+     "steimatzky",
+     "011981223"
+    ],
+    [
+     "steimatzky",
+     "014562133"
+    ],
+    [
+     "steimatzky",
+     "014562004"
+    ]
+   ],
+   "item_not_indexed": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0236",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6939,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10129741316374"
+    ],
+    [
+     "nextstory",
+     "11325"
+    ],
+    [
+     "nextstory",
+     "16849"
+    ],
+    [
+     "yadvashem",
+     "10129741218070"
+    ],
+    [
+     "steimatzky",
+     "010010456"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0239",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9637,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011251614"
+    ],
+    [
+     "nextstory",
+     "19289"
+    ],
+    [
+     "steimatzky",
+     "011415029"
+    ],
+    [
+     "nextstory",
+     "1732"
+    ],
+    [
+     "nextstory",
+     "18744"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0240",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6871,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadtabenkin",
+     "528"
+    ],
+    [
+     "steimatzky",
+     "011324303"
+    ],
+    [
+     "steimatzky",
+     "011325596"
+    ],
+    [
+     "steimatzky",
+     "011410913"
+    ],
+    [
+     "nextstory",
+     "11552"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0243",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9831,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013372856"
+    ],
+    [
+     "nextstory",
+     "12335"
+    ],
+    [
+     "nextstory",
+     "10039"
+    ],
+    [
+     "nextstory",
+     "10077"
+    ],
+    [
+     "nextstory",
+     "16343"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0244",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9854,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015500401"
+    ],
+    [
+     "nextstory",
+     "899"
+    ],
+    [
+     "nextstory",
+     "7715"
+    ],
+    [
+     "steimatzky",
+     "011251748"
+    ],
+    [
+     "steimatzky",
+     "015500300"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0245",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.71,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010200500"
+    ],
+    [
+     "steimatzky",
+     "011400594"
+    ],
+    [
+     "steimatzky",
+     "013621036"
+    ],
+    [
+     "steimatzky",
+     "011052493"
+    ],
+    [
+     "steimatzky",
+     "011375255"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0246",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5913,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011632255"
+    ],
+    [
+     "steimatzky",
+     "010072197"
+    ],
+    [
+     "nextstory",
+     "5535"
+    ],
+    [
+     "nextstory",
+     "2039"
+    ],
+    [
+     "nextstory",
+     "17871"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0247",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8918,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "020090947"
+    ],
+    [
+     "steimatzky",
+     "026010657"
+    ],
+    [
+     "steimatzky",
+     "025370086"
+    ],
+    [
+     "steimatzky",
+     "021311372"
+    ],
+    [
+     "steimatzky",
+     "025630425"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0249",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7506,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415294"
+    ],
+    [
+     "steimatzky",
+     "011415486"
+    ],
+    [
+     "steimatzky",
+     "011325808"
+    ],
+    [
+     "steimatzky",
+     "012020117"
+    ],
+    [
+     "steimatzky",
+     "010200600"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0250",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9868,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011325594"
+    ],
+    [
+     "nextstory",
+     "19564"
+    ],
+    [
+     "steimatzky",
+     "011325609"
+    ],
+    [
+     "nextstory",
+     "17881"
+    ],
+    [
+     "steimatzky",
+     "012292205"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0252",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9674,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "015350097"
+    ],
+    [
+     "selasfarim",
+     "9988"
+    ],
+    [
+     "steimatzky",
+     "015350093"
+    ],
+    [
+     "selasfarim",
+     "10283"
+    ],
+    [
+     "steimatzky",
+     "011620189"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0253",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9841,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011251729"
+    ],
+    [
+     "nextstory",
+     "7733"
+    ],
+    [
+     "nextstory",
+     "7736"
+    ],
+    [
+     "nextstory",
+     "7792"
+    ],
+    [
+     "steimatzky",
+     "011521885"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0254",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.668,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011414822"
+    ],
+    [
+     "steimatzky",
+     "010073107"
+    ],
+    [
+     "yadvashem",
+     "10125561430294"
+    ],
+    [
+     "steimatzky",
+     "011620356"
+    ],
+    [
+     "sifrut",
+     "233"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0255",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6554,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "022333187"
+    ],
+    [
+     "steimatzky",
+     "022333078"
+    ],
+    [
+     "steimatzky",
+     "025230957"
+    ],
+    [
+     "steimatzky",
+     "020681908"
+    ],
+    [
+     "steimatzky",
+     "020682062"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0256",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9158,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011374340"
+    ],
+    [
+     "nextstory",
+     "703"
+    ],
+    [
+     "steimatzky",
+     "012910344"
+    ],
+    [
+     "nextstory",
+     "7689"
+    ],
+    [
+     "nextstory",
+     "6770"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0257",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8872,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "512590184494"
+    ],
+    [
+     "nextstory",
+     "19843"
+    ],
+    [
+     "steimatzky",
+     "014620213"
+    ],
+    [
+     "babel",
+     "512593100846"
+    ],
+    [
+     "nextstory",
+     "14253"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0260",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.551,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014970167"
+    ],
+    [
+     "nextstory",
+     "2096"
+    ],
+    [
+     "steimatzky",
+     "011521808"
+    ],
+    [
+     "steimatzky",
+     "010140054"
+    ],
+    [
+     "steimatzky",
+     "010200597"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0261",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6185,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "1788"
+    ],
+    [
+     "steimatzky",
+     "010074397"
+    ],
+    [
+     "nextstory",
+     "5578"
+    ],
+    [
+     "nextstory",
+     "9706"
+    ],
+    [
+     "nextstory",
+     "2547"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0263",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.932,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011415725"
+    ],
+    [
+     "steimatzky",
+     "011412250"
+    ],
+    [
+     "steimatzky",
+     "011413211"
+    ],
+    [
+     "nextstory",
+     "1931"
+    ],
+    [
+     "steimatzky",
+     "011414819"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0264",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9895,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "19850"
+    ],
+    [
+     "steimatzky",
+     "011323126"
+    ],
+    [
+     "steimatzky",
+     "011325568"
+    ],
+    [
+     "steimatzky",
+     "017270059"
+    ],
+    [
+     "nextstory",
+     "17979"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0266",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5935,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "2791"
+    ],
+    [
+     "steimatzky",
+     "011321363"
+    ],
+    [
+     "steimatzky",
+     "010072482"
+    ],
+    [
+     "babel",
+     "512591396910"
+    ],
+    [
+     "steimatzky",
+     "011580242"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0267",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9895,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "732"
+    ],
+    [
+     "steimatzky",
+     "011374328"
+    ],
+    [
+     "nextstory",
+     "2223"
+    ],
+    [
+     "nextstory",
+     "13219"
+    ],
+    [
+     "nextstory",
+     "13012"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0268",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6186,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "023452354"
+    ],
+    [
+     "steimatzky",
+     "023452489"
+    ],
+    [
+     "steimatzky",
+     "023452229"
+    ],
+    [
+     "steimatzky",
+     "023850029"
+    ],
+    [
+     "steimatzky",
+     "023451553"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0271",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9153,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10127622275350"
+    ],
+    [
+     "steimatzky",
+     "010140805"
+    ],
+    [
+     "steimatzky",
+     "015810070"
+    ],
+    [
+     "yadvashem",
+     "10127625290006"
+    ],
+    [
+     "babel",
+     "512594182190"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0273",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6458,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014970086"
+    ],
+    [
+     "nextstory",
+     "396"
+    ],
+    [
+     "nextstory",
+     "6499"
+    ],
+    [
+     "steimatzky",
+     "012923106"
+    ],
+    [
+     "babel",
+     "512583499822"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0281",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9675,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "5847"
+    ],
+    [
+     "steimatzky",
+     "010072743"
+    ],
+    [
+     "nextstory",
+     "6770"
+    ],
+    [
+     "babel",
+     "6923418763425"
+    ],
+    [
+     "nextstory",
+     "6233"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0283",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5538,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010300093"
+    ],
+    [
+     "yadvashem",
+     "10129709564182"
+    ],
+    [
+     "steimatzky",
+     "011413890"
+    ],
+    [
+     "shalempress",
+     "170"
+    ],
+    [
+     "steimatzky",
+     "013372762"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0286",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9853,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "20663"
+    ],
+    [
+     "steimatzky",
+     "013621627"
+    ],
+    [
+     "nextstory",
+     "2209"
+    ],
+    [
+     "steimatzky",
+     "011325284"
+    ],
+    [
+     "nextstory",
+     "13200"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0287",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7056,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "11615"
+    ],
+    [
+     "steimatzky",
+     "011325258"
+    ],
+    [
+     "steimatzky",
+     "015500325"
+    ],
+    [
+     "steimatzky",
+     "011325534"
+    ],
+    [
+     "nextstory",
+     "11501"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0288",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5902,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011411321"
+    ],
+    [
+     "nextstory",
+     "6777"
+    ],
+    [
+     "nextstory",
+     "6740"
+    ],
+    [
+     "nextstory",
+     "5998"
+    ],
+    [
+     "nextstory",
+     "665"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0289",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9918,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "12996"
+    ],
+    [
+     "steimatzky",
+     "015500215"
+    ],
+    [
+     "steimatzky",
+     "015500240"
+    ],
+    [
+     "nextstory",
+     "12973"
+    ],
+    [
+     "steimatzky",
+     "015500234"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0290",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9759,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014562117"
+    ],
+    [
+     "steimatzky",
+     "011414222"
+    ],
+    [
+     "steimatzky",
+     "013621449"
+    ],
+    [
+     "nextstory",
+     "2472"
+    ],
+    [
+     "steimatzky",
+     "010200487"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0291",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9878,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010074345"
+    ],
+    [
+     "nextstory",
+     "19091"
+    ],
+    [
+     "steimatzky",
+     "011415814"
+    ],
+    [
+     "nextstory",
+     "20126"
+    ],
+    [
+     "steimatzky",
+     "011415579"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0293",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9372,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "5545"
+    ],
+    [
+     "nextstory",
+     "14236"
+    ],
+    [
+     "nextstory",
+     "13192"
+    ],
+    [
+     "steimatzky",
+     "013621270"
+    ],
+    [
+     "steimatzky",
+     "011562989"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0294",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9813,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "7679"
+    ],
+    [
+     "babel",
+     "512590741550"
+    ],
+    [
+     "sifrut",
+     "498"
+    ],
+    [
+     "babel",
+     "1583619244078"
+    ],
+    [
+     "babel",
+     "512589398062"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0301",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7352,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011431313"
+    ],
+    [
+     "steimatzky",
+     "012301799"
+    ],
+    [
+     "nextstory",
+     "12904"
+    ],
+    [
+     "steimatzky",
+     "010072905"
+    ],
+    [
+     "steimatzky",
+     "011413635"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0302",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9914,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "8137789407393"
+    ],
+    [
+     "babel",
+     "512585170990"
+    ],
+    [
+     "babel",
+     "512583958574"
+    ],
+    [
+     "nextstory",
+     "5546"
+    ],
+    [
+     "steimatzky",
+     "010200336"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0304",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6595,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "7334631604385"
+    ],
+    [
+     "steimatzky",
+     "011412177"
+    ],
+    [
+     "nextstory",
+     "5589"
+    ],
+    [
+     "steimatzky",
+     "011325534"
+    ],
+    [
+     "steimatzky",
+     "011620191"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0305",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5495,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011374367"
+    ],
+    [
+     "steimatzky",
+     "011374643"
+    ],
+    [
+     "nextstory",
+     "1952"
+    ],
+    [
+     "steimatzky",
+     "014970213"
+    ],
+    [
+     "steimatzky",
+     "010140953"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0307",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9894,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013621651"
+    ],
+    [
+     "nextstory",
+     "2225"
+    ],
+    [
+     "steimatzky",
+     "013620992"
+    ],
+    [
+     "steimatzky",
+     "013621660"
+    ],
+    [
+     "steimatzky",
+     "012020130"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0308",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9649,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013372663"
+    ],
+    [
+     "nextstory",
+     "11013"
+    ],
+    [
+     "steimatzky",
+     "012010408"
+    ],
+    [
+     "steimatzky",
+     "010074306"
+    ],
+    [
+     "steimatzky",
+     "012010578"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0309",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5629,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "16944"
+    ],
+    [
+     "nextstory",
+     "6568"
+    ],
+    [
+     "nextstory",
+     "7729"
+    ],
+    [
+     "nextstory",
+     "17943"
+    ],
+    [
+     "nextstory",
+     "12606"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0312",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9895,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "20816"
+    ],
+    [
+     "steimatzky",
+     "013621639"
+    ],
+    [
+     "steimatzky",
+     "011413630"
+    ],
+    [
+     "steimatzky",
+     "011530718"
+    ],
+    [
+     "yadtabenkin",
+     "551"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "book-0314",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8558,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "alefbooks",
+     "1782"
+    ],
+    [
+     "alefbooks",
+     "2617"
+    ],
+    [
+     "sifrut",
+     "2852"
+    ],
+    [
+     "steimatzky",
+     "016810026"
+    ],
+    [
+     "alefbooks",
+     "4397"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0318",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7451,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "10958"
+    ],
+    [
+     "babel",
+     "512593494062"
+    ],
+    [
+     "babel",
+     "512596246574"
+    ],
+    [
+     "nextstory",
+     "11779"
+    ],
+    [
+     "nextstory",
+     "11690"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0320",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7113,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013621297"
+    ],
+    [
+     "nextstory",
+     "2333"
+    ],
+    [
+     "steimatzky",
+     "014562054"
+    ],
+    [
+     "steimatzky",
+     "013621154"
+    ],
+    [
+     "nextstory",
+     "2458"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0321",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9812,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011140843"
+    ],
+    [
+     "steimatzky",
+     "011140841"
+    ],
+    [
+     "steimatzky",
+     "011140838"
+    ],
+    [
+     "steimatzky",
+     "011374560"
+    ],
+    [
+     "selasfarim",
+     "9489"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0322",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9488,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011620428"
+    ],
+    [
+     "steimatzky",
+     "011375378"
+    ],
+    [
+     "steimatzky",
+     "011325410"
+    ],
+    [
+     "steimatzky",
+     "010140838"
+    ],
+    [
+     "steimatzky",
+     "011325753"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0325",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9462,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011563488"
+    ],
+    [
+     "nextstory",
+     "406"
+    ],
+    [
+     "steimatzky",
+     "013621533"
+    ],
+    [
+     "nextstory",
+     "18916"
+    ],
+    [
+     "steimatzky",
+     "015500332"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0326",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6677,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010073909"
+    ],
+    [
+     "nextstory",
+     "5508"
+    ],
+    [
+     "steimatzky",
+     "011413689"
+    ],
+    [
+     "babel",
+     "512580157486"
+    ],
+    [
+     "steimatzky",
+     "011521862"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "book-0331",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6942,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011412929"
+    ],
+    [
+     "steimatzky",
+     "012160500"
+    ],
+    [
+     "steimatzky",
+     "010071308"
+    ],
+    [
+     "steimatzky",
+     "011415851"
+    ],
+    [
+     "steimatzky",
+     "015500269"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0333",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8077,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011323826"
+    ],
+    [
+     "nextstory",
+     "11198"
+    ],
+    [
+     "steimatzky",
+     "011325503"
+    ],
+    [
+     "steimatzky",
+     "011412666"
+    ],
+    [
+     "steimatzky",
+     "010140822"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0334",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.632,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadtabenkin",
+     "589"
+    ],
+    [
+     "yadvashem",
+     "10127624044822"
+    ],
+    [
+     "yadvashem",
+     "10125562708246"
+    ],
+    [
+     "yadvashem",
+     "10129723457814"
+    ],
+    [
+     "nextstory",
+     "18650"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0335",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6536,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010073289"
+    ],
+    [
+     "nextstory",
+     "13555"
+    ],
+    [
+     "steimatzky",
+     "011411909"
+    ],
+    [
+     "steimatzky",
+     "013260049"
+    ],
+    [
+     "onebook",
+     "554"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0337",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7264,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014470072"
+    ],
+    [
+     "steimatzky",
+     "013920506"
+    ],
+    [
+     "steimatzky",
+     "013920529"
+    ],
+    [
+     "steimatzky",
+     "013920597"
+    ],
+    [
+     "steimatzky",
+     "011632266"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0339",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8068,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "011170481"
+    ],
+    [
+     "steimatzky",
+     "014561513"
+    ],
+    [
+     "steimatzky",
+     "011170341"
+    ],
+    [
+     "steimatzky",
+     "011170372"
+    ],
+    [
+     "nextstory",
+     "2836"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0340",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7149,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "023451675"
+    ],
+    [
+     "steimatzky",
+     "026640620"
+    ],
+    [
+     "steimatzky",
+     "023850124"
+    ],
+    [
+     "steimatzky",
+     "026640622"
+    ],
+    [
+     "steimatzky",
+     "023451409"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0342",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.9258,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010073816"
+    ],
+    [
+     "steimatzky",
+     "010220176"
+    ],
+    [
+     "steimatzky",
+     "012011038"
+    ],
+    [
+     "steimatzky",
+     "600012942"
+    ],
+    [
+     "steimatzky",
+     "011415012"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0343",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7645,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10127625912598"
+    ],
+    [
+     "yadvashem",
+     "10127622963478"
+    ],
+    [
+     "yadvashem",
+     "10130103402774"
+    ],
+    [
+     "yadvashem",
+     "10127623258390"
+    ],
+    [
+     "steimatzky",
+     "011851668"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0344",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7006,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010140830"
+    ],
+    [
+     "nextstory",
+     "11624"
+    ],
+    [
+     "yadtabenkin",
+     "12727"
+    ],
+    [
+     "alefbooks",
+     "1757"
+    ],
+    [
+     "nextstory",
+     "10976"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0347",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7727,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "014370137"
+    ],
+    [
+     "nextstory",
+     "15961"
+    ],
+    [
+     "steimatzky",
+     "014370147"
+    ],
+    [
+     "nextstory",
+     "10050"
+    ],
+    [
+     "steimatzky",
+     "011194447"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0349",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7577,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "nextstory",
+     "3753"
+    ],
+    [
+     "steimatzky",
+     "105460121"
+    ],
+    [
+     "nextstory",
+     "3750"
+    ],
+    [
+     "nextstory",
+     "3693"
+    ],
+    [
+     "steimatzky",
+     "105460259"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "book-0352",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6517,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010320027"
+    ],
+    [
+     "steimatzky",
+     "012193237"
+    ],
+    [
+     "steimatzky",
+     "012192978"
+    ],
+    [
+     "steimatzky",
+     "012193007"
+    ],
+    [
+     "steimatzky",
+     "010320028"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0353",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7763,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "020021905"
+    ],
+    [
+     "steimatzky",
+     "020021833"
+    ],
+    [
+     "steimatzky",
+     "026640672"
+    ],
+    [
+     "steimatzky",
+     "020021770"
+    ],
+    [
+     "steimatzky",
+     "020021964"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0358",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7793,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "10742"
+    ],
+    [
+     "steimatzky",
+     "013372666"
+    ],
+    [
+     "steimatzky",
+     "010310020"
+    ],
+    [
+     "steimatzky",
+     "014561815"
+    ],
+    [
+     "steimatzky",
+     "014561905"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0360",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.5662,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "013600018"
+    ],
+    [
+     "steimatzky",
+     "010073196"
+    ],
+    [
+     "nextstory",
+     "5593"
+    ],
+    [
+     "steimatzky",
+     "011414759"
+    ],
+    [
+     "steimatzky",
+     "011940065"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0361",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.8438,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "010310175"
+    ],
+    [
+     "steimatzky",
+     "020252262"
+    ],
+    [
+     "steimatzky",
+     "025230776"
+    ],
+    [
+     "nextstory",
+     "10676"
+    ],
+    [
+     "steimatzky",
+     "020251531"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0362",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6214,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadtabenkin",
+     "538"
+    ],
+    [
+     "steimatzky",
+     "011180083"
+    ],
+    [
+     "steimatzky",
+     "011180190"
+    ],
+    [
+     "steimatzky",
+     "012160465"
+    ],
+    [
+     "yadtabenkin",
+     "527"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0363",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7638,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "4672"
+    ],
+    [
+     "nextstory",
+     "19675"
+    ],
+    [
+     "steimatzky",
+     "017410002"
+    ],
+    [
+     "steimatzky",
+     "017410003"
+    ],
+    [
+     "steimatzky",
+     "105460479"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0365",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.734,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "babel",
+     "512588349486"
+    ],
+    [
+     "steimatzky",
+     "012160350"
+    ],
+    [
+     "babel",
+     "512590315566"
+    ],
+    [
+     "sifrut",
+     "247"
+    ],
+    [
+     "steimatzky",
+     "105940014"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0367",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.7417,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "steimatzky",
+     "012291704"
+    ],
+    [
+     "steimatzky",
+     "011370003"
+    ],
+    [
+     "nextstory",
+     "10742"
+    ],
+    [
+     "steimatzky",
+     "014561883"
+    ],
+    [
+     "steimatzky",
+     "013372666"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0368",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6462,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextstory",
+     "2855"
+    ],
+    [
+     "nextstory",
+     "2856"
+    ],
+    [
+     "nextstory",
+     "2806"
+    ],
+    [
+     "nextstory",
+     "1690"
+    ],
+    [
+     "nextstory",
+     "17938"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "book-0369",
+   "vertical": "books",
+   "source": "shop",
+   "score": 0.6304,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "yadvashem",
+     "10127517483286"
+    ],
+    [
+     "sifrut",
+     "2729"
+    ],
+    [
+     "yadvashem",
+     "10125559398678"
+    ],
+    [
+     "nextstory",
+     "7941"
+    ],
+    [
+     "yadvashem",
+     "10127515222294"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  }
+ ]
+}
