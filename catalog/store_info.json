@@ -382,6 +382,23 @@
    "https://www.babel.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
   ]
  },
+ "babyfun": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "בייבי פאן",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.babyfun.co.il",
+   "https://www.babyfun.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.babyfun.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
  "bark": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -2527,6 +2544,29 @@
    "https://mizran-online.com",
    "https://mizran-online.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
    "https://mizran-online.com/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%a0%d7%95/"
+  ]
+ },
+ "mommyshop": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 10 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "הממלכה הקסומה MommyShop",
+  "phone": [
+   "099511933"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מבית העסק: במקרה זה ההלקוח נדרש להגיע למחסן ברחוב התע\"ש 4, כפר סבא"
+  ],
+  "source_url": [
+   "https://www.mommyshop.co.il",
+   "https://www.mommyshop.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.mommyshop.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
   ]
  },
  "mormusic": {
