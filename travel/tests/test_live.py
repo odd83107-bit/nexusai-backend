@@ -293,7 +293,10 @@ def test_travelpayouts_needs_switch_and_token_and_parses_doc_example():
         assert it["checked_label"].startswith("מחיר שנמצא ב-48 השעות האחרונות")
         assert it["booking_url"].startswith("https://www.aviasales.com/search/") and "marker=m1" in it["booking_url"]
         assert "utm_source=actolyx" in it["booking_url"] and it["baggage_included"] is None
-        assert s.search(FareQuery("MAD", "BCN", dt.date(2023, 7, 16), dt.date(2023, 7, 20))) == []
+        # another date is never shown as the asked date: within 3 days it comes back marked "near", beyond it not at all
+        near = s.search(FareQuery("MAD", "BCN", dt.date(2023, 7, 16), dt.date(2023, 7, 20)))
+        assert len(near) == 1 and near[0]["near_dates"] is True and near[0]["dates_label"] == "תאריכים קרובים: 15.7 – 20.7 (ביקשתם 16.7 – 20.7)"
+        assert s.search(FareQuery("MAD", "BCN", dt.date(2023, 7, 25), dt.date(2023, 7, 30))) == []
 
 
 def _it(src, live, price, cur="ILS", fn="6H745", stops=0, date="2027-01-15", ret=None):
@@ -541,6 +544,44 @@ def test_board_and_amenity_filters_go_to_fattal_and_are_stated():
         add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), s)
         add_live(answer("מלון באילת הכל כלול 19-21 בינואר", None, TODAY), s)
         assert s.stats()["stay_sources"]["fattal"]["calls"] == 2
+
+
+def test_travelpayouts_near_dates_when_exact_pair_is_empty():
+    import json as _json
+    month = fx("travelpayouts_month_example.txt")
+    empty = _json.dumps({"success": True, "data": [], "currency": "ils"})
+
+    class Seq(FakeHttp):
+        def __call__(self, method, url, headers=None, json_body=None, timeout=0):
+            self.calls.append({"method": method, "url": url, "headers": headers or {}, "body": json_body})
+            return (200, {}, empty if "departure_at=2027-01-05" in url else month)
+    with env(TRAVELPAYOUTS_TOKEN="t0k", TRAVELPAYOUTS_MARKER="m1", **OFF):
+        http = Seq({})
+        s = svc(http)
+        q = FareQuery("TLV", "ATH", dt.date(2027, 1, 5), dt.date(2027, 1, 10))
+        out = s.search(q)
+        assert len(http.calls) == 2                                   # the exact pair, then ONE month request
+        assert "departure_at=2027-01-05" in http.calls[0]["url"] and "return_at=2027-01-10" in http.calls[0]["url"]
+        assert "departure_at=2027-01" in http.calls[1]["url"] and "return_at=2027-01&" in http.calls[1]["url"]
+        assert "limit=100" in http.calls[1]["url"] and "t0k" not in http.calls[1]["url"]
+        # within 3 days of BOTH asked dates: 3.1–9.1 (-2/-1), 4.1–10.1 (-1/0), 7.1–12.1 (+2/+2); the 20.1 fare is far away
+        assert sorted(o["outbound"]["dep"][:10] for o in out) == ["2027-01-03", "2027-01-04", "2027-01-07"]
+        assert all(o["near_dates"] is True for o in out)
+        by = {o["outbound"]["dep"][:10]: o for o in out}
+        assert by["2027-01-04"]["dates_label"] == "תאריכים קרובים: 4.1 – 10.1 (ביקשתם 5.1 – 10.1)"
+        assert by["2027-01-04"]["price"] == 401 and by["2027-01-04"]["checked_label"].startswith("מחיר שנמצא ב-48")
+        assert "marker=m1" in by["2027-01-04"]["booking_url"] and out[0]["price"] <= out[-1]["price"]
+        # exact dates present -> no second request, not marked near
+        http2 = FakeHttp(ALL)
+        s2 = svc(http2)
+        e = s2.search(Q_TP)
+        assert len(http2.calls) == 1 and e[0]["near_dates"] is False and e[0]["dates_label"] is None
+        # exact fares sort before near ones even when the near one is cheaper
+        from travel.live.merge import merge as _merge
+        a = _it("travelpayouts", False, 500, fn="W61")
+        b = _it("travelpayouts", False, 300, fn="W62", date="2027-01-16")
+        b.extra["near"] = True
+        assert [o["outbound"]["flight_numbers"][0] for o in _merge([b, a], NOW)] == ["W61", "W62"]
 
 
 def test_only_asks_just_the_named_sources_two_stage():

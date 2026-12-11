@@ -20,6 +20,8 @@ from .service import LiveService
 
 def main(argv):
     want = set(argv) or {"israir", "elal", "fattal"}
+    if "travelpayouts" in want:                       # needs TRAVELPAYOUTS_TOKEN in the environment (never printed)
+        return _travelpayouts()
     from ..hebcal import israel_today
     d = israel_today() + dt.timedelta(days=42)
     plan = [("israir", IsrairAdapter(), FareQuery("TLV", "ETM", d, d + dt.timedelta(days=3))),
@@ -45,6 +47,25 @@ def main(argv):
                       "| חזור:", (ib["flight_numbers"], ib["dep"]) if ib else None, "| ישיר:", r["direct"], "|",
                       r["price"], r["currency"], "| מזוודה:", r["baggage_included"], "| מלא:", r["is_full"],
                       "| מושבים:", r["seats_left"], "|", r["checked_label"], "|", r["booking_url"])
+    return 0
+
+
+def _travelpayouts():
+    from .travelpayouts import TravelpayoutsAdapter
+    a = TravelpayoutsAdapter()
+    if not a.enabled():
+        print("travelpayouts: no TRAVELPAYOUTS_TOKEN in the environment, not called")
+        return 0
+    routes = [("ATH", "2027-01-05", "2027-01-10"), ("NYC", "2027-02-03", "2027-02-14"),
+              ("LON", "2027-01-15", "2027-01-22"), ("FCO", "2027-02-10", "2027-02-15"), ("BER", "2027-01-20", None)]
+    svc = LiveService(adapters=[a], stay_adapters=[], overall_timeout_sec=30)
+    for dest, d1, d2 in routes:
+        q = FareQuery("TLV", dest, dt.date.fromisoformat(d1), dt.date.fromisoformat(d2) if d2 else None)
+        rows = svc.search(q)
+        print("== TLV-%s %s %s -> %d fares; %s" % (dest, d1, d2, len(rows), svc.stats()["sources"]["travelpayouts"]))
+        for r in rows[:5]:
+            print("  ", r["airline"], r["outbound"]["dep"], r["inbound"] and r["inbound"]["dep"], r["price"], r["currency"],
+                  "| per adult | near:", r["near_dates"], "|", r["dates_label"], "|", r["checked_label"])
     return 0
 
 

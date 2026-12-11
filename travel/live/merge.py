@@ -52,6 +52,19 @@ def _leg(l: Optional[Leg]) -> Optional[Dict[str, Any]]:
             "direct": l.stops == 0, "operated_by": l.operated_by}
 
 
+def _dm(iso: Optional[str]) -> str:
+    return "%d.%d" % (int(iso[8:10]), int(iso[5:7])) if iso else ""
+
+
+def dates_label(it: Itinerary) -> Optional[str]:
+    """For a fare found on neighbouring dates: say so plainly, with the actual dates and the asked ones."""
+    if not it.extra.get("near"):
+        return None
+    got = _dm(it.outbound.date()) + ((" – " + _dm(it.inbound.date())) if it.inbound else "")
+    asked = _dm(it.extra.get("asked_depart")) + ((" – " + _dm(it.extra.get("asked_return"))) if it.extra.get("asked_return") else "")
+    return "תאריכים קרובים: %s (ביקשתם %s)" % (got, asked)
+
+
 def _seller(it: Itinerary, now: _dt.datetime) -> Dict[str, Any]:
     ils = _to_ils(it.price, it.currency)
     return {"source": it.source, "name": it.source_name, "price": it.price, "currency": it.currency,
@@ -61,11 +74,13 @@ def _seller(it: Itinerary, now: _dt.datetime) -> Dict[str, Any]:
             "age_minutes": max(0, int((now - it.fetched_at).total_seconds() // 60)),
             "checked_label": age_label(it, now), "booking_url": it.booking_url,
             "baggage_included": it.baggage_included, "trolley_included": it.trolley_included,
-            "seats_left": it.seats_left, "is_full": it.is_full}
+            "seats_left": it.seats_left, "is_full": it.is_full,
+            "near_dates": bool(it.extra.get("near")), "dates_label": dates_label(it)}
 
 
 def _sort_key(s: Dict[str, Any]):
-    return (0, s["price_ils"], not s["is_live"]) if s["price_ils"] is not None else (1, s["price"], not s["is_live"])
+    k = (0, s["price_ils"], not s["is_live"]) if s["price_ils"] is not None else (1, s["price"], not s["is_live"])
+    return (1 if s.get("near_dates") else 0,) + k           # fares on the exact dates first, near dates after them
 
 
 def merge(items: List[Itinerary], now: _dt.datetime, direct_only: bool = False, limit: int = 20) -> List[Dict[str, Any]]:
@@ -87,7 +102,8 @@ def merge(items: List[Itinerary], now: _dt.datetime, direct_only: bool = False, 
                 "direct": direct, "price_note": FINAL_PRICE_NOTE, "sellers": sellers}
         card.update({k: best[k] for k in ("price", "currency", "price_ils", "price_ils_approx", "price_basis", "source",
                                           "is_live", "fetched_at", "age_minutes", "checked_label", "booking_url",
-                                          "baggage_included", "trolley_included", "seats_left", "is_full")})
+                                          "baggage_included", "trolley_included", "seats_left", "is_full",
+                                          "near_dates", "dates_label")})
         out.append(card)
     out.sort(key=_sort_key)
     return out[:limit]
