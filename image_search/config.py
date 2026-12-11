@@ -30,7 +30,13 @@ LABELS = {"found": LABEL_FOUND, "high": LABEL_HIGH, "similar": LABEL_SIMILAR}
 SIMILAR_ONLY = {"fashion": ("clothing", "other")}
 MAX_RESULTS = 4
 EXTRA_IMAGES = 3                            # more images per product, where the store's own JSON lists them
-EXTRA_FOR = {"fashion": ("clothing",)}     # engine -> kinds that get them (measured: clothing 66.7% -> 88.2%)
+EXTRA_FOR = {"fashion": ("clothing",),     # engine -> kinds that get them, "*" = every kind (measured: clothing 66.7% -> 88.2%)
+             "furniture": ("*",)}           # being measured (12.2026); electronics follows if it helps
+
+
+def wants_extra(engine: str, kind: str) -> bool:
+    kinds = EXTRA_FOR.get(engine, ())
+    return "*" in kinds or kind in kinds
 
 
 def engine_of(vertical: str) -> str:

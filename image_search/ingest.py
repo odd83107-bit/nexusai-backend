@@ -73,17 +73,24 @@ def plan(argv: List[str]) -> int:
         extra_kinds = config.EXTRA_FOR.get(engine, ())
         if extra_kinds:
             catalogue.describe(engine, items)
+        # Extra images switched on for an engine that has a file already: its products that have only their main image
+        # are fetched again, once (the file then records that its extras are done).
+        backfill = bool(extra_kinds) and prev is not None and int(prev.meta.get("extras") or 0) < config.EXTRA_IMAGES
+        single = set()
+        if backfill:
+            counts = np.bincount(prev.r_prod, minlength=prev.products)
+            single = {product_key(*prev.key(p)) for p in np.flatnonzero(counts == 1)}
         todo = []
         given_up = 0
         for it in items:
             key, h = product_key(it.store, it.sku), url_hash(it.image)
-            if known.get(key) == h:
+            if known.get(key) == h and not (key in single and config.wants_extra(engine, it.kind)):
                 continue
             if failed.get(key, [0, 0])[0] == h and failed[key][1] >= MAX_ATTEMPTS:
                 given_up += 1
                 continue
             todo.append({"engine": engine, "store": it.store, "sku": it.sku, "url": it.image, "page": it.url or "",
-                         "extra": config.EXTRA_IMAGES if it.kind in extra_kinds else 0, "h": h})
+                         "extra": config.EXTRA_IMAGES if config.wants_extra(engine, it.kind) else 0, "h": h})
         if limit and len(todo) > limit:                    # a trial run: an even spread over the stores
             todo.sort(key=lambda j: url_hash(j["store"] + j["sku"]))
             todo = todo[:limit]
@@ -251,7 +258,9 @@ def merge(argv: List[str]) -> int:
                     rows.setdefault(keys[p], []).append(prev.r_vec[row])
                     kept += 1
         added = 0
-        fresh = [n for n, k in enumerate(raw["keys"]) if k in current and current[k][0] == int(raw["h"][n]) and k not in rows]
+        fresh = [n for n, k in enumerate(raw["keys"]) if k in current and current[k][0] == int(raw["h"][n])]
+        for k in {raw["keys"][n] for n in fresh} & set(rows):   # fetched again (extra images): the new rows replace the old
+            kept -= len(rows.pop(k))
         if fresh:
             fresh.sort(key=lambda n: (raw["keys"][n], int(raw["n"][n])))
             for start in range(0, len(fresh), 20000):
@@ -286,6 +295,7 @@ def merge(argv: List[str]) -> int:
                 f.failed[k] = [h, min(255, f.failed.get(k, [h, 0])[1] + 1)]
         f.meta = {"engine": engine, "model": version, "model_key": config.model_of(engine), "dim": config.DIM,
                   "catalogue_products": len(items), "kept": kept, "added": added,
+                  "extras": config.EXTRA_IMAGES if config.EXTRA_FOR.get(engine) else 0,
                   "in_two_stores": int(sum(1 for g in np.bincount(f.p_group[f.p_group >= 0]) if g > 1)) if (f.p_group >= 0).any() else 0}
         name = f"vectors-{engine}.npz"
         store.save(os.path.join(out, name), f)

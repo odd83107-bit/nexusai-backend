@@ -9,11 +9,11 @@ from .config import engine_of
 
 
 class Item:
-    __slots__ = ("store", "sku", "title", "image", "brand", "category", "vertical", "attrs", "store_name", "url", "price", "kind", "group")
+    __slots__ = ("store", "sku", "title", "image", "brand", "category", "vertical", "attrs", "store_name", "url", "price", "specs", "kind", "group")
 
     def __init__(self, row: tuple):
         (self.store, self.sku, self.title, self.image, self.brand, self.category, self.vertical, self.attrs,
-         self.store_name, self.url, self.price) = row
+         self.store_name, self.url, self.price, self.specs) = row
         self.kind = ""
         self.group: Optional[str] = None
 
@@ -23,8 +23,9 @@ def read(db_path: str, engines: Optional[List[str]] = None) -> Dict[str, List[It
     try:
         columns = {r[1] for r in con.execute("PRAGMA table_info(products)")}
         attrs = "attrs" if "attrs" in columns else "''"
+        specs = "specs" if "specs" in columns else "''"
         rows = con.execute(
-            f"SELECT store, sku, title, image, brand, category, vertical, {attrs}, store_name, url, price FROM products "
+            f"SELECT store, sku, title, image, brand, category, vertical, {attrs}, store_name, url, price, {specs} FROM products "
             "WHERE image IS NOT NULL AND image != '' AND store IS NOT NULL AND sku IS NOT NULL ORDER BY store, sku").fetchall()
     finally:
         con.close()
@@ -81,4 +82,22 @@ def _describe_by_title(items: List[Item]) -> None:
         except Exception:                                  # noqa: BLE001 — a title the taxonomy cannot read has no kind
             it.kind = ""
         code = index.model_key(it.title or "")
-        it.group = f"m:{code}" if code else None
+        barcode = _barcode_of(index, it)
+        # The search engine's own rule (catalog.index.ITEM_KEYS): where a barcode is the vertical's first key, one
+        # barcode is one item in every store; elsewhere the model code leads and a barcode only names what has none.
+        first = index.ITEM_KEYS.get(it.vertical, index._DEFAULT_ITEM_KEYS)[0]
+        if barcode and (first == "barcode" or not code):
+            it.group = f"ean:{barcode}"
+        else:
+            it.group = f"m:{code}" if code else None
+
+
+def _barcode_of(index, it: Item) -> Optional[str]:
+    try:
+        first = index.ITEM_KEYS.get(it.vertical, index._DEFAULT_ITEM_KEYS)[0]
+        barcode = index._barcode(it.sku, it.specs or "", it.attrs or "", first == "barcode", it.vertical in index._BARCODE_INSIDE_SKU)
+    except Exception:                                      # noqa: BLE001 — an odd field is just no barcode
+        return None
+    if barcode and (index._REFILL.search(it.title or "") or index._BUNDLE.search(it.title or "")):
+        return None                                        # a store's own pack or refill is not the single unit
+    return barcode
