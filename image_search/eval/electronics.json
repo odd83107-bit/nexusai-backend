@@ -1,0 +1,9140 @@
+{
+ "evalset": "electronics.jsonl",
+ "engines": {
+  "baby": {
+   "products": 252,
+   "images": 252,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "books": {
+   "products": 25141,
+   "images": 25141,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "electronics": {
+   "products": 231731,
+   "images": 231731,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "fashion": {
+   "products": 89902,
+   "images": 143976,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "furniture": {
+   "products": 34528,
+   "images": 34528,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "games": {
+   "products": 35928,
+   "images": 35928,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "home": {
+   "products": 8922,
+   "images": 8922,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "office": {
+   "products": 4044,
+   "images": 4044,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pets": {
+   "products": 7786,
+   "images": 7786,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pharma": {
+   "products": 111121,
+   "images": 111121,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  }
+ },
+ "summary": {
+  "electronics/shop": {
+   "photos": 250,
+   "item_not_indexed": 1,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 250,
+    "right": 239,
+    "share": 0.956,
+    "ci95": [
+     0.923,
+     0.975
+    ]
+   },
+   "item_first": {
+    "n": 177,
+    "right": 52,
+    "share": 0.2938,
+    "ci95": [
+     0.232,
+     0.365
+    ]
+   },
+   "item_in_five": {
+    "n": 177,
+    "right": 94,
+    "share": 0.5311,
+    "ci95": [
+     0.458,
+     0.603
+    ]
+   },
+   "type_first": {
+    "n": 247,
+    "right": 220,
+    "share": 0.8907,
+    "ci95": [
+     0.846,
+     0.924
+    ]
+   },
+   "style_first": {
+    "n": 67,
+    "right": 31,
+    "share": 0.4627,
+    "ci95": [
+     0.349,
+     0.581
+    ]
+   },
+   "type_in_five": {
+    "n": 247,
+    "mean_share": 0.8721
+   },
+   "brand_in_five": {
+    "n": 154,
+    "mean_share": 0.7844
+   },
+   "style_in_five": {
+    "n": 67,
+    "mean_share": 0.4537
+   }
+  },
+  "electronics/all": {
+   "photos": 250,
+   "item_not_indexed": 1,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 250,
+    "right": 239,
+    "share": 0.956,
+    "ci95": [
+     0.923,
+     0.975
+    ]
+   },
+   "item_first": {
+    "n": 177,
+    "right": 52,
+    "share": 0.2938,
+    "ci95": [
+     0.232,
+     0.365
+    ]
+   },
+   "item_in_five": {
+    "n": 177,
+    "right": 94,
+    "share": 0.5311,
+    "ci95": [
+     0.458,
+     0.603
+    ]
+   },
+   "type_first": {
+    "n": 247,
+    "right": 220,
+    "share": 0.8907,
+    "ci95": [
+     0.846,
+     0.924
+    ]
+   },
+   "style_first": {
+    "n": 67,
+    "right": 31,
+    "share": 0.4627,
+    "ci95": [
+     0.349,
+     0.581
+    ]
+   },
+   "type_in_five": {
+    "n": 247,
+    "mean_share": 0.8721
+   },
+   "brand_in_five": {
+    "n": 154,
+    "mean_share": 0.7844
+   },
+   "style_in_five": {
+    "n": 67,
+    "mean_share": 0.4537
+   }
+  }
+ },
+ "skipped": [
+  {
+   "id": "elec-0001",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0003",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0006",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0009",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0013",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0014",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0017",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0019",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0020",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0024",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0030",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0044",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0066",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0070",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0074",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0078",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0079",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0087",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0091",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0094",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0097",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0100",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0102",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0110",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0115",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0117",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0122",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0132",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0135",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0138",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0145",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0146",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0150",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0152",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0153",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0157",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0159",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0161",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0165",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0169",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0175",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0176",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0180",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0186",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0196",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0197",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0198",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0199",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0207",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0211",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0220",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0221",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0225",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0237",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0246",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0249",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0250",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0255",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0257",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0258",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0265",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0270",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0272",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0275",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0278",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0280",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0283",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0297",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0304",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0309",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0320",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "elec-0324",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0325",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0328",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0333",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0336",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "elec-0337",
+   "why": "photo: HTTPError"
+  }
+ ],
+ "rows": [
+  {
+   "id": "elec-0002",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9742,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "27135"
+    ],
+    [
+     "osher4u",
+     "8791"
+    ],
+    [
+     "officedist",
+     "110011"
+    ],
+    [
+     "officedist",
+     "110874"
+    ],
+    [
+     "bestec",
+     "26869"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0004",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8189,
+   "vertical_detected": false,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "carmelpc",
+     "2539798"
+    ],
+    [
+     "bestec",
+     "6697"
+    ],
+    [
+     "bestec",
+     "27665"
+    ],
+    [
+     "bestec",
+     "6675"
+    ],
+    [
+     "bestec",
+     "6835"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0007",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9492,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "zol4u",
+     "3311"
+    ],
+    [
+     "shipi",
+     "447208"
+    ],
+    [
+     "shipi",
+     "370579"
+    ],
+    [
+     "katom",
+     "177353"
+    ],
+    [
+     "onepc",
+     "164112"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0008",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9672,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "officedist",
+     "57263"
+    ],
+    [
+     "katom",
+     "163619"
+    ],
+    [
+     "printerdeal",
+     "29532"
+    ],
+    [
+     "officedist",
+     "169778"
+    ],
+    [
+     "printerdeal",
+     "30067"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0011",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8975,
+   "vertical_detected": true,
+   "kind_detected": "usb_flash",
+   "first_five": [
+    [
+     "osher4u",
+     "22907"
+    ],
+    [
+     "osher4u",
+     "22904"
+    ],
+    [
+     "osher4u",
+     "22924"
+    ],
+    [
+     "osher4u",
+     "22901"
+    ],
+    [
+     "osher4u",
+     "22873"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0012",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8431,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "209828"
+    ],
+    [
+     "soferavi",
+     "428585"
+    ],
+    [
+     "soferavi",
+     "428586"
+    ],
+    [
+     "soferavi",
+     "428587"
+    ],
+    [
+     "shazar",
+     "106314"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0015",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9303,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "osher4u",
+     "8833"
+    ],
+    [
+     "bestec",
+     "23461"
+    ],
+    [
+     "bestec",
+     "23445"
+    ],
+    [
+     "ylevcomputers",
+     "4949"
+    ],
+    [
+     "zol4u",
+     "972"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0016",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "katom",
+     "176085"
+    ],
+    [
+     "powercon",
+     "10357987082409"
+    ],
+    [
+     "onepc",
+     "163366"
+    ],
+    [
+     "smartit",
+     "54245"
+    ],
+    [
+     "smartit",
+     "54252"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0018",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9852,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "powercon",
+     "9036337119401"
+    ],
+    [
+     "tsgshop",
+     "187"
+    ],
+    [
+     "powercon",
+     "8994145042601"
+    ],
+    [
+     "onepc",
+     "160987"
+    ],
+    [
+     "maiz",
+     "16160262848798"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0022",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9816,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "colorsil",
+     "19324"
+    ],
+    [
+     "zol4u",
+     "1861"
+    ],
+    [
+     "copysahar",
+     "1810"
+    ],
+    [
+     "copysahar",
+     "1813"
+    ],
+    [
+     "copysahar",
+     "1815"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0023",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8776,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shipi",
+     "307548"
+    ],
+    [
+     "onepc",
+     "209858"
+    ],
+    [
+     "katom",
+     "205029"
+    ],
+    [
+     "katom",
+     "160599"
+    ],
+    [
+     "katom",
+     "160839"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0025",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "onepc",
+     "220086"
+    ],
+    [
+     "onepc",
+     "217235"
+    ],
+    [
+     "onepc",
+     "217010"
+    ],
+    [
+     "onepc",
+     "217239"
+    ],
+    [
+     "onepc",
+     "217014"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0026",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cfix",
+     "51794"
+    ],
+    [
+     "tpc",
+     "4572"
+    ],
+    [
+     "officedist",
+     "130052"
+    ],
+    [
+     "cfix",
+     "51834"
+    ],
+    [
+     "officedist",
+     "190815"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2
+  },
+  {
+   "id": "elec-0027",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "officedist",
+     "141379"
+    ],
+    [
+     "officedist",
+     "141378"
+    ],
+    [
+     "carmelpc",
+     "8813896"
+    ],
+    [
+     "officedist",
+     "130964"
+    ],
+    [
+     "onepc",
+     "209412"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0028",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9913,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "printerdeal",
+     "24604"
+    ],
+    [
+     "ivory",
+     "159685"
+    ],
+    [
+     "metav",
+     "15323443953739"
+    ],
+    [
+     "printerdeal",
+     "24602"
+    ],
+    [
+     "shishar",
+     "8602"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0029",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.972,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "azuri",
+     "7984511"
+    ],
+    [
+     "azuri",
+     "7984515"
+    ],
+    [
+     "hashmal100",
+     "32268"
+    ],
+    [
+     "crazyedi",
+     "12567"
+    ],
+    [
+     "katom",
+     "184691"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0031",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "katom",
+     "166010"
+    ],
+    [
+     "onepc",
+     "223150"
+    ],
+    [
+     "gadgetteam",
+     "159220"
+    ],
+    [
+     "shipi",
+     "324336"
+    ],
+    [
+     "shipi",
+     "320008"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0032",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "tronic",
+     "29031"
+    ],
+    [
+     "tronic",
+     "27415"
+    ],
+    [
+     "tronic",
+     "27403"
+    ],
+    [
+     "carmelpc",
+     "9771615"
+    ],
+    [
+     "carmelpc",
+     "9771587"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0033",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "electrocohen",
+     "729595"
+    ],
+    [
+     "electrocohen",
+     "729407"
+    ],
+    [
+     "electrocohen",
+     "9519039"
+    ],
+    [
+     "electrocohen",
+     "896300"
+    ],
+    [
+     "electrocohen",
+     "2511976"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0034",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9122,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "onepc",
+     "218495"
+    ],
+    [
+     "katom",
+     "200862"
+    ],
+    [
+     "onepc",
+     "204336"
+    ],
+    [
+     "officedist",
+     "141531"
+    ],
+    [
+     "katom",
+     "163758"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0035",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9615,
+   "vertical_detected": true,
+   "kind_detected": "usb_flash",
+   "first_five": [
+    [
+     "onepc",
+     "198661"
+    ],
+    [
+     "ivory",
+     "23902"
+    ],
+    [
+     "ivory",
+     "17872"
+    ],
+    [
+     "ivory",
+     "17871"
+    ],
+    [
+     "ivory",
+     "25148"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0036",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "kevaonline",
+     "27053"
+    ],
+    [
+     "kevaonline",
+     "27102"
+    ],
+    [
+     "kevaonline",
+     "25541"
+    ],
+    [
+     "kevaonline",
+     "25540"
+    ],
+    [
+     "gadgetteam",
+     "194249"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0037",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9991,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "levelectric",
+     "26534"
+    ],
+    [
+     "itechstore",
+     "49139"
+    ],
+    [
+     "itechstore",
+     "49144"
+    ],
+    [
+     "levelectric",
+     "26495"
+    ],
+    [
+     "hashmal100",
+     "44771"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0038",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9688,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "metav",
+     "7553847132235"
+    ],
+    [
+     "metav",
+     "7554051080267"
+    ],
+    [
+     "printerdeal",
+     "2850"
+    ],
+    [
+     "osher4u",
+     "10369"
+    ],
+    [
+     "zol4u",
+     "1859"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0039",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9545,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "9522"
+    ],
+    [
+     "bestec",
+     "8844"
+    ],
+    [
+     "officedist",
+     "188245"
+    ],
+    [
+     "bestec",
+     "20203"
+    ],
+    [
+     "bestec",
+     "26670"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0040",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9998,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "tpc",
+     "2681"
+    ],
+    [
+     "mobeess",
+     "15590137593944"
+    ],
+    [
+     "cfix",
+     "35891"
+    ],
+    [
+     "officedist",
+     "131144"
+    ],
+    [
+     "officedist",
+     "130216"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0041",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9878,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "tnage",
+     "11600"
+    ],
+    [
+     "printerdeal",
+     "15020"
+    ],
+    [
+     "printerdeal",
+     "15017"
+    ],
+    [
+     "printerdeal",
+     "15014"
+    ],
+    [
+     "printerdeal",
+     "15023"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0042",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "carmelpc",
+     "9564385"
+    ],
+    [
+     "carmelpc",
+     "9564258"
+    ],
+    [
+     "carmelpc",
+     "9474634"
+    ],
+    [
+     "carmelpc",
+     "9474638"
+    ],
+    [
+     "carmelpc",
+     "9474633"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0043",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9852,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "onepc",
+     "222596"
+    ],
+    [
+     "tronic",
+     "29100"
+    ],
+    [
+     "tronic",
+     "24595"
+    ],
+    [
+     "samsung",
+     "SM-A185FLBHMEC"
+    ],
+    [
+     "onepc",
+     "222595"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0045",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7497,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "76842"
+    ],
+    [
+     "ivory",
+     "176728"
+    ],
+    [
+     "katom",
+     "186346"
+    ],
+    [
+     "itechstore",
+     "67658"
+    ],
+    [
+     "carmelpc",
+     "7083255"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0046",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9673,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "camera",
+     "23603"
+    ],
+    [
+     "camera",
+     "23457"
+    ],
+    [
+     "camera",
+     "23602"
+    ],
+    [
+     "camera",
+     "23601"
+    ],
+    [
+     "electrocohen",
+     "731279"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2
+  },
+  {
+   "id": "elec-0047",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9403,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "p1000",
+     "421779"
+    ],
+    [
+     "shaoulian",
+     "15494885277869"
+    ],
+    [
+     "shaoulian",
+     "8176067281069"
+    ],
+    [
+     "shaoulian",
+     "8176067215533"
+    ],
+    [
+     "p1000",
+     "421775"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0048",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8589,
+   "vertical_detected": true,
+   "kind_detected": "vacuum",
+   "first_five": [
+    [
+     "itechstore",
+     "3792"
+    ],
+    [
+     "electrobuy",
+     "8535843"
+    ],
+    [
+     "dragonelectric",
+     "8603779"
+    ],
+    [
+     "itechstore",
+     "71511"
+    ],
+    [
+     "ace",
+     "4436050"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0049",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9649,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "shipi",
+     "438254"
+    ],
+    [
+     "katom",
+     "167392"
+    ],
+    [
+     "osher4u",
+     "22630"
+    ],
+    [
+     "officedist",
+     "58959"
+    ],
+    [
+     "shipi",
+     "363915"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0050",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.976,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "sitonai",
+     "413002"
+    ],
+    [
+     "hayevoanim",
+     "4685"
+    ],
+    [
+     "sitonai",
+     "411494"
+    ],
+    [
+     "orsale",
+     "2811937"
+    ],
+    [
+     "kerenby",
+     "15473937350809"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0051",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9727,
+   "vertical_detected": true,
+   "kind_detected": "power_bank",
+   "first_five": [
+    [
+     "printerdeal",
+     "35524"
+    ],
+    [
+     "onepc",
+     "153984"
+    ],
+    [
+     "printerdeal",
+     "35522"
+    ],
+    [
+     "shishar",
+     "4725"
+    ],
+    [
+     "onepc",
+     "159139"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0053",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "katom",
+     "196614"
+    ],
+    [
+     "powercon",
+     "10343796900009"
+    ],
+    [
+     "osher4u",
+     "21727"
+    ],
+    [
+     "officedist",
+     "135311"
+    ],
+    [
+     "tnage",
+     "6854"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0054",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.975,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "samsung",
+     "SM-F976BZKBMEC"
+    ],
+    [
+     "tronic",
+     "26518"
+    ],
+    [
+     "tronic",
+     "26542"
+    ],
+    [
+     "ivory",
+     "170527"
+    ],
+    [
+     "ivory",
+     "171091"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0055",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9654,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "tronic",
+     "36087"
+    ],
+    [
+     "onepc",
+     "215951"
+    ],
+    [
+     "onepc",
+     "196982"
+    ],
+    [
+     "onepc",
+     "196976"
+    ],
+    [
+     "tronic",
+     "36098"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0056",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9547,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "hayevoanim",
+     "3307"
+    ],
+    [
+     "hayevoanim",
+     "3310"
+    ],
+    [
+     "hashmal100",
+     "6578"
+    ],
+    [
+     "kevaonline",
+     "26725"
+    ],
+    [
+     "hashmal100",
+     "6575"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0057",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "powercon",
+     "8935377698985"
+    ],
+    [
+     "katom",
+     "193290"
+    ],
+    [
+     "ivory",
+     "158077"
+    ],
+    [
+     "katom",
+     "193289"
+    ],
+    [
+     "nextech",
+     "163806"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0058",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9538,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "108979"
+    ],
+    [
+     "bestec",
+     "27455"
+    ],
+    [
+     "officedist",
+     "184271"
+    ],
+    [
+     "bestec",
+     "27123"
+    ],
+    [
+     "bestec",
+     "34001"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0059",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9843,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "soferavi",
+     "437444"
+    ],
+    [
+     "sitonai",
+     "401736"
+    ],
+    [
+     "soferavi",
+     "401736"
+    ],
+    [
+     "kerenby",
+     "8679810171033"
+    ],
+    [
+     "kerenby",
+     "8679790248089"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0060",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8907,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "8952"
+    ],
+    [
+     "bestec",
+     "9418"
+    ],
+    [
+     "officedist",
+     "190490"
+    ],
+    [
+     "bestec",
+     "9690"
+    ],
+    [
+     "bestec",
+     "9594"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0061",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9991,
+   "vertical_detected": true,
+   "kind_detected": "memory_card",
+   "first_five": [
+    [
+     "osher4u",
+     "23003"
+    ],
+    [
+     "petcom",
+     "172617"
+    ],
+    [
+     "katom",
+     "199872"
+    ],
+    [
+     "zol4u",
+     "14783"
+    ],
+    [
+     "nextech",
+     "16043"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0062",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8759,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "hayevoanim",
+     "5683"
+    ],
+    [
+     "sitonai",
+     "415326"
+    ],
+    [
+     "hashmal100",
+     "39731"
+    ],
+    [
+     "merkazod",
+     "13193"
+    ],
+    [
+     "osher4u",
+     "28008"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0063",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "itechstore",
+     "16191"
+    ],
+    [
+     "nextech",
+     "33109"
+    ],
+    [
+     "partner",
+     "S-89083"
+    ],
+    [
+     "nextech",
+     "54869"
+    ],
+    [
+     "nextech",
+     "57872"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0064",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9986,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "osher4u",
+     "22883"
+    ],
+    [
+     "osher4u",
+     "22892"
+    ],
+    [
+     "katom",
+     "141360"
+    ],
+    [
+     "katom",
+     "171335"
+    ],
+    [
+     "ylevcomputers",
+     "3608"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0065",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9825,
+   "vertical_detected": true,
+   "kind_detected": "camera",
+   "first_five": [
+    [
+     "video",
+     "4072783"
+    ],
+    [
+     "camera",
+     "41633"
+    ],
+    [
+     "camera",
+     "41512"
+    ],
+    [
+     "video",
+     "9448167"
+    ],
+    [
+     "camera",
+     "31633"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0067",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "katom",
+     "187227"
+    ],
+    [
+     "printerdeal",
+     "10976"
+    ],
+    [
+     "printerdeal",
+     "10985"
+    ],
+    [
+     "officedist",
+     "47400"
+    ],
+    [
+     "cfix",
+     "45091"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0068",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9984,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "sitonai",
+     "398706"
+    ],
+    [
+     "merkazod",
+     "13205"
+    ],
+    [
+     "topdeal",
+     "24508"
+    ],
+    [
+     "hashmal100",
+     "32482"
+    ],
+    [
+     "sitonai",
+     "414658"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0071",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9662,
+   "vertical_detected": true,
+   "kind_detected": "phone_holder",
+   "first_five": [
+    [
+     "powercon",
+     "8939963416745"
+    ],
+    [
+     "mobeess",
+     "15437278380120"
+    ],
+    [
+     "petcom",
+     "199963"
+    ],
+    [
+     "simtik",
+     "7578"
+    ],
+    [
+     "ivory",
+     "176449"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0072",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.948,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "powercon",
+     "9036334891177"
+    ],
+    [
+     "powercon",
+     "9036331614377"
+    ],
+    [
+     "powercon",
+     "9036334923945"
+    ],
+    [
+     "powercon",
+     "9036333383849"
+    ],
+    [
+     "onepc",
+     "217587"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0073",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8927,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "petcom",
+     "143507"
+    ],
+    [
+     "ivory",
+     "71051"
+    ],
+    [
+     "onepc",
+     "213585"
+    ],
+    [
+     "ivory",
+     "154942"
+    ],
+    [
+     "onepc",
+     "143987"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0075",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9769,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "109831"
+    ],
+    [
+     "officedist",
+     "110163"
+    ],
+    [
+     "officedist",
+     "108956"
+    ],
+    [
+     "officedist",
+     "109039"
+    ],
+    [
+     "officedist",
+     "109069"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0076",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9822,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "onepc",
+     "209239"
+    ],
+    [
+     "printerdeal",
+     "38561"
+    ],
+    [
+     "shipi",
+     "395982"
+    ],
+    [
+     "shipi",
+     "395911"
+    ],
+    [
+     "ylevcomputers",
+     "4482"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0077",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9917,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "samsung",
+     "SM-S948BZSOMEC"
+    ],
+    [
+     "samsung",
+     "SM-S948BZSIMEC"
+    ],
+    [
+     "petcom",
+     "209144"
+    ],
+    [
+     "ivory",
+     "168466"
+    ],
+    [
+     "allmobile",
+     "8227473"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0080",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9189,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "shukhashmal",
+     "76366"
+    ],
+    [
+     "hashmal100",
+     "23861"
+    ],
+    [
+     "sitonai",
+     "315070"
+    ],
+    [
+     "p1000",
+     "1523814"
+    ],
+    [
+     "shukhashmal",
+     "87154"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0081",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "141383"
+    ],
+    [
+     "metav",
+     "7554176417867"
+    ],
+    [
+     "metav",
+     "7554174681163"
+    ],
+    [
+     "onepc",
+     "212349"
+    ],
+    [
+     "onepc",
+     "172973"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0082",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9818,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "bestelectric",
+     "6176"
+    ],
+    [
+     "bestelectric",
+     "6174"
+    ],
+    [
+     "superhashmal",
+     "3375"
+    ],
+    [
+     "azuri",
+     "7491196"
+    ],
+    [
+     "hashmal100",
+     "13054"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0083",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.897,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "techzone",
+     "7129"
+    ],
+    [
+     "hashmal100",
+     "16760"
+    ],
+    [
+     "hashmal100",
+     "31670"
+    ],
+    [
+     "hashmal100",
+     "37285"
+    ],
+    [
+     "sitonai",
+     "414563"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0084",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9824,
+   "vertical_detected": true,
+   "kind_detected": "memory_card",
+   "first_five": [
+    [
+     "itechstore",
+     "335"
+    ],
+    [
+     "allmobile",
+     "7200453"
+    ],
+    [
+     "powercon",
+     "8994125316265"
+    ],
+    [
+     "officedist",
+     "130678"
+    ],
+    [
+     "tpc",
+     "4556"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0085",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.954,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "9776"
+    ],
+    [
+     "officedist",
+     "83255"
+    ],
+    [
+     "officedist",
+     "110002"
+    ],
+    [
+     "bestec",
+     "20366"
+    ],
+    [
+     "bestec",
+     "9346"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0086",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8723,
+   "vertical_detected": true,
+   "kind_detected": "hifi",
+   "first_five": [
+    [
+     "ycp",
+     "4169"
+    ],
+    [
+     "maiz",
+     "15863728668958"
+    ],
+    [
+     "ycp",
+     "4162"
+    ],
+    [
+     "crazyedi",
+     "9728"
+    ],
+    [
+     "fuse",
+     "33851"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0088",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9785,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "sitonai",
+     "402243"
+    ],
+    [
+     "electrobuy",
+     "3918153"
+    ],
+    [
+     "soferavi",
+     "384554"
+    ],
+    [
+     "sitonai",
+     "419872"
+    ],
+    [
+     "electrobuy",
+     "6713528"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0089",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9905,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "sitonai",
+     "360813"
+    ],
+    [
+     "sitonai",
+     "25672"
+    ],
+    [
+     "sitonai",
+     "12555"
+    ],
+    [
+     "sitonai",
+     "415886"
+    ],
+    [
+     "sitonai",
+     "12564"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0090",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "osher4u",
+     "29773"
+    ],
+    [
+     "cfix",
+     "41197"
+    ],
+    [
+     "xiaomi_il",
+     "1079"
+    ],
+    [
+     "osher4u",
+     "26718"
+    ],
+    [
+     "karcher",
+     "25563"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0092",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9776,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "electrobuy",
+     "8341544"
+    ],
+    [
+     "p1000",
+     "1527313"
+    ],
+    [
+     "electrobuy",
+     "8229396"
+    ],
+    [
+     "sitonai",
+     "423275"
+    ],
+    [
+     "sitonai",
+     "420334"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0093",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9809,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "shipi",
+     "475703"
+    ],
+    [
+     "shipi",
+     "385826"
+    ],
+    [
+     "onepc",
+     "223572"
+    ],
+    [
+     "shipi",
+     "385806"
+    ],
+    [
+     "shipi",
+     "456932"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0095",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "hayevoanim",
+     "4756"
+    ],
+    [
+     "kevaonline",
+     "26708"
+    ],
+    [
+     "sitonai",
+     "413661"
+    ],
+    [
+     "hayevoanim",
+     "4732"
+    ],
+    [
+     "hayevoanim",
+     "4726"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0096",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9034,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "1877"
+    ],
+    [
+     "officedist",
+     "25313"
+    ],
+    [
+     "officedist",
+     "1871"
+    ],
+    [
+     "officedist",
+     "1885"
+    ],
+    [
+     "officedist",
+     "1883"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.6
+  },
+  {
+   "id": "elec-0098",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9412,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "bestec",
+     "48219"
+    ],
+    [
+     "osher4u",
+     "20019"
+    ],
+    [
+     "bestec",
+     "27583"
+    ],
+    [
+     "bestec",
+     "35692"
+    ],
+    [
+     "officedist",
+     "184405"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0099",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9776,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "soferavi",
+     "366255"
+    ],
+    [
+     "sitonai",
+     "418389"
+    ],
+    [
+     "levelectric",
+     "28728"
+    ],
+    [
+     "azuri",
+     "7748353"
+    ],
+    [
+     "sitonai",
+     "416853"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0101",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "carmelpc",
+     "8349512"
+    ],
+    [
+     "officedist",
+     "161670"
+    ],
+    [
+     "onepc",
+     "203849"
+    ],
+    [
+     "onepc",
+     "204006"
+    ],
+    [
+     "onepc",
+     "204005"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0103",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9354,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "shipi",
+     "345898"
+    ],
+    [
+     "nextech",
+     "41018"
+    ],
+    [
+     "shipi",
+     "243353"
+    ],
+    [
+     "itechstore",
+     "62389"
+    ],
+    [
+     "onepc",
+     "189586"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0104",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9457,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "pcphonix",
+     "8939"
+    ],
+    [
+     "pcphonix",
+     "9023"
+    ],
+    [
+     "officedist",
+     "85643"
+    ],
+    [
+     "onepc",
+     "222857"
+    ],
+    [
+     "mobeess",
+     "15615552585816"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0105",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "officedist",
+     "57245"
+    ],
+    [
+     "printerdeal",
+     "30179"
+    ],
+    [
+     "onepc",
+     "128636"
+    ],
+    [
+     "onepc",
+     "160930"
+    ],
+    [
+     "printerdeal",
+     "30189"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0106",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8389,
+   "vertical_detected": false,
+   "kind_detected": "speaker",
+   "first_five": [
+    [
+     "itechstore",
+     "2312"
+    ],
+    [
+     "shipi",
+     "159133"
+    ],
+    [
+     "osher4u",
+     "11075"
+    ],
+    [
+     "printerdeal",
+     "18871"
+    ],
+    [
+     "powercon",
+     "8855942725801"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0107",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.6487,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "homelectric",
+     "290720"
+    ],
+    [
+     "homelectric",
+     "291768"
+    ],
+    [
+     "homelectric",
+     "291169"
+    ],
+    [
+     "homelectric",
+     "288581"
+    ],
+    [
+     "homelectric",
+     "290213"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0108",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "maiz",
+     "15841822540062"
+    ],
+    [
+     "misradia",
+     "9760714391857"
+    ],
+    [
+     "maiz",
+     "15944248754462"
+    ],
+    [
+     "benkeepcs",
+     "9345309933807"
+    ],
+    [
+     "powercon",
+     "7299483500713"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true
+  },
+  {
+   "id": "elec-0111",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.6976,
+   "vertical_detected": false,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "metav",
+     "15323479244875"
+    ],
+    [
+     "ipro",
+     "22974"
+    ],
+    [
+     "metav",
+     "15323479310411"
+    ],
+    [
+     "bendastore",
+     "50032"
+    ],
+    [
+     "ipro",
+     "25898"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0112",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9989,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "shukhashmal",
+     "81089"
+    ],
+    [
+     "merkazod",
+     "12304"
+    ],
+    [
+     "merkazod",
+     "12305"
+    ],
+    [
+     "dragonelectric",
+     "5874692"
+    ],
+    [
+     "shukhashmal",
+     "90305"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0113",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.948,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "onepc",
+     "204328"
+    ],
+    [
+     "mobeess",
+     "15436736823384"
+    ],
+    [
+     "katom",
+     "191141"
+    ],
+    [
+     "smartit",
+     "49225"
+    ],
+    [
+     "katom",
+     "191142"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0114",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9641,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "20305"
+    ],
+    [
+     "bestec",
+     "27491"
+    ],
+    [
+     "bestec",
+     "27505"
+    ],
+    [
+     "bestec",
+     "26875"
+    ],
+    [
+     "officedist",
+     "86993"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0116",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9791,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "sitonai",
+     "301150"
+    ],
+    [
+     "sitonai",
+     "301149"
+    ],
+    [
+     "hashmal100",
+     "4112"
+    ],
+    [
+     "sitonai",
+     "354756"
+    ],
+    [
+     "sitonai",
+     "27690"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0118",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9834,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "camera",
+     "34860"
+    ],
+    [
+     "video",
+     "5586622"
+    ],
+    [
+     "camera",
+     "31686"
+    ],
+    [
+     "video",
+     "5586632"
+    ],
+    [
+     "osher4u",
+     "22985"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0119",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9958,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "dragonelectric",
+     "5873183"
+    ],
+    [
+     "azuri",
+     "7343034"
+    ],
+    [
+     "dragonelectric",
+     "6302102"
+    ],
+    [
+     "azuri",
+     "7343018"
+    ],
+    [
+     "azuri",
+     "9448104"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0120",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7936,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ivory",
+     "176515"
+    ],
+    [
+     "powercon",
+     "8937402073257"
+    ],
+    [
+     "onepc",
+     "73710"
+    ],
+    [
+     "powercon",
+     "8937307308201"
+    ],
+    [
+     "onepc",
+     "216310"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.8
+  },
+  {
+   "id": "elec-0123",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.989,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "samsung",
+     "SM-F766BZKEMEC"
+    ],
+    [
+     "itechstore",
+     "33484"
+    ],
+    [
+     "itechstore",
+     "33477"
+    ],
+    [
+     "petcom",
+     "173019"
+    ],
+    [
+     "zol4u",
+     "3458"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0124",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "hayevoanim",
+     "7948"
+    ],
+    [
+     "sitonai",
+     "337914"
+    ],
+    [
+     "bestelectric",
+     "4043"
+    ],
+    [
+     "hashmal100",
+     "29635"
+    ],
+    [
+     "hashmal100",
+     "41102"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0125",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "onepc",
+     "205663"
+    ],
+    [
+     "onepc",
+     "207735"
+    ],
+    [
+     "tpc",
+     "2478"
+    ],
+    [
+     "tpc",
+     "2471"
+    ],
+    [
+     "tpc",
+     "2472"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0126",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9085,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "1425"
+    ],
+    [
+     "bestec",
+     "8878"
+    ],
+    [
+     "officedist",
+     "1234"
+    ],
+    [
+     "officedist",
+     "2037"
+    ],
+    [
+     "officedist",
+     "2064"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0127",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9727,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "9788"
+    ],
+    [
+     "bestec",
+     "9568"
+    ],
+    [
+     "officedist",
+     "109005"
+    ],
+    [
+     "officedist",
+     "108152"
+    ],
+    [
+     "bestec",
+     "20966"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0128",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "carmelpc",
+     "9152486"
+    ],
+    [
+     "printerdeal",
+     "29820"
+    ],
+    [
+     "onepc",
+     "219849"
+    ],
+    [
+     "printerdeal",
+     "29831"
+    ],
+    [
+     "officedist",
+     "141400"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0129",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "cfix",
+     "35864"
+    ],
+    [
+     "tpc",
+     "2596"
+    ],
+    [
+     "tpc",
+     "2601"
+    ],
+    [
+     "carmelpc",
+     "9063309"
+    ],
+    [
+     "pcphonix",
+     "8469"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0130",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.999,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "bestelectric",
+     "2719"
+    ],
+    [
+     "bestelectric",
+     "2728"
+    ],
+    [
+     "superhashmal",
+     "3021"
+    ],
+    [
+     "hashmal100",
+     "50141"
+    ],
+    [
+     "soferavi",
+     "28730"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0131",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9986,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "superhashmal",
+     "68071"
+    ],
+    [
+     "superhashmal",
+     "6992"
+    ],
+    [
+     "bestelectric",
+     "3832"
+    ],
+    [
+     "bestelectric",
+     "6115"
+    ],
+    [
+     "bestelectric",
+     "6113"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0133",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9882,
+   "vertical_detected": true,
+   "kind_detected": "iron",
+   "first_five": [
+    [
+     "shopelectrons",
+     "61532"
+    ],
+    [
+     "homecenter",
+     "8112262447351"
+    ],
+    [
+     "sitonai",
+     "416896"
+    ],
+    [
+     "homecenter",
+     "9768098201847"
+    ],
+    [
+     "soferavi",
+     "338814"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0134",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9615,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "merkazod",
+     "12826"
+    ],
+    [
+     "kevaonline",
+     "30407"
+    ],
+    [
+     "kevaonline",
+     "30436"
+    ],
+    [
+     "electrobuy",
+     "8921705"
+    ],
+    [
+     "ace",
+     "4505781"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0136",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.995,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "cfix",
+     "36535"
+    ],
+    [
+     "officedist",
+     "47517"
+    ],
+    [
+     "shishar",
+     "4836"
+    ],
+    [
+     "powercon",
+     "9012927529129"
+    ],
+    [
+     "onepc",
+     "209774"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0137",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "shishar",
+     "10178"
+    ],
+    [
+     "kravitz",
+     "15431789412648"
+    ],
+    [
+     "shishar",
+     "10113"
+    ],
+    [
+     "osher4u",
+     "11775"
+    ],
+    [
+     "metav",
+     "15323509882955"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0140",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9902,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "electrobuy",
+     "7728631"
+    ],
+    [
+     "kerenby",
+     "8679801815193"
+    ],
+    [
+     "shukhashmal",
+     "76818"
+    ],
+    [
+     "merkazod",
+     "12916"
+    ],
+    [
+     "hashmal100",
+     "8042"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0141",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "petcom",
+     "218409"
+    ],
+    [
+     "petcom",
+     "201524"
+    ],
+    [
+     "petcom",
+     "212335"
+    ],
+    [
+     "petcom",
+     "201278"
+    ],
+    [
+     "petcom",
+     "201514"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0143",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.6607,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "katom",
+     "199527"
+    ],
+    [
+     "mobeess",
+     "8867021193304"
+    ],
+    [
+     "zol4u",
+     "248"
+    ],
+    [
+     "itechstore",
+     "69309"
+    ],
+    [
+     "officedist",
+     "57871"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0144",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9652,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "kevaonline",
+     "26787"
+    ],
+    [
+     "bestelectric",
+     "1203"
+    ],
+    [
+     "homelectric",
+     "287252"
+    ],
+    [
+     "superhashmal",
+     "2967"
+    ],
+    [
+     "sitonai",
+     "337914"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0147",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9582,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "carmelpc",
+     "9855901"
+    ],
+    [
+     "officedist",
+     "192440"
+    ],
+    [
+     "officedist",
+     "192435"
+    ],
+    [
+     "officedist",
+     "148079"
+    ],
+    [
+     "officedist",
+     "148078"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0148",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.991,
+   "vertical_detected": true,
+   "kind_detected": "camera",
+   "first_five": [
+    [
+     "itechstore",
+     "60129"
+    ],
+    [
+     "video",
+     "7337479"
+    ],
+    [
+     "sfo",
+     "8422740"
+    ],
+    [
+     "camera",
+     "42355"
+    ],
+    [
+     "camera",
+     "33187"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0149",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9279,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "zol4u",
+     "9186"
+    ],
+    [
+     "zol4u",
+     "9127"
+    ],
+    [
+     "onepc",
+     "217188"
+    ],
+    [
+     "onepc",
+     "218850"
+    ],
+    [
+     "onepc",
+     "218730"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0151",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9731,
+   "vertical_detected": true,
+   "kind_detected": "desktop",
+   "first_five": [
+    [
+     "officedist",
+     "192318"
+    ],
+    [
+     "carmelpc",
+     "9889272"
+    ],
+    [
+     "carmelpc",
+     "9889147"
+    ],
+    [
+     "officedist",
+     "56590"
+    ],
+    [
+     "officedist",
+     "53977"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0154",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8686,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "ivory",
+     "143168"
+    ],
+    [
+     "officedist",
+     "186013"
+    ],
+    [
+     "headphonesil",
+     "3009"
+    ],
+    [
+     "katom",
+     "142340"
+    ],
+    [
+     "ivory",
+     "127041"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0155",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "samsung",
+     "SM-S947BZKIMEC"
+    ],
+    [
+     "allmobile",
+     "9823430"
+    ],
+    [
+     "allmobile",
+     "9823424"
+    ],
+    [
+     "itechstore",
+     "62760"
+    ],
+    [
+     "itechstore",
+     "43266"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0156",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9672,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "camera",
+     "26404"
+    ],
+    [
+     "camera",
+     "26401"
+    ],
+    [
+     "camera",
+     "23424"
+    ],
+    [
+     "camera",
+     "38897"
+    ],
+    [
+     "camera",
+     "26379"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2
+  },
+  {
+   "id": "elec-0158",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9417,
+   "vertical_detected": true,
+   "kind_detected": "camera",
+   "first_five": [
+    [
+     "camera",
+     "42715"
+    ],
+    [
+     "kevaonline",
+     "31075"
+    ],
+    [
+     "camera",
+     "42886"
+    ],
+    [
+     "camera",
+     "38988"
+    ],
+    [
+     "camera",
+     "41637"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0160",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "itechstore",
+     "38628"
+    ],
+    [
+     "video",
+     "8584912"
+    ],
+    [
+     "partner",
+     "S-104919"
+    ],
+    [
+     "petcom",
+     "193381"
+    ],
+    [
+     "camera",
+     "41695"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0162",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9923,
+   "vertical_detected": true,
+   "kind_detected": "smartwatch",
+   "first_five": [
+    [
+     "partner",
+     "1-DFRJJAIF"
+    ],
+    [
+     "shipi",
+     "452367"
+    ],
+    [
+     "petcom",
+     "211397"
+    ],
+    [
+     "petcom",
+     "211400"
+    ],
+    [
+     "petcom",
+     "211398"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0163",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9663,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "sitonai",
+     "411296"
+    ],
+    [
+     "merkazod",
+     "10078"
+    ],
+    [
+     "merkazod",
+     "10079"
+    ],
+    [
+     "sitonai",
+     "412764"
+    ],
+    [
+     "sitonai",
+     "417902"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0164",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9619,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "onepc",
+     "206256"
+    ],
+    [
+     "printerdeal",
+     "38565"
+    ],
+    [
+     "yoyodigital",
+     "11982"
+    ],
+    [
+     "yoyodigital",
+     "12046"
+    ],
+    [
+     "yoyodigital",
+     "11952"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0166",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9836,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "osher4u",
+     "10827"
+    ],
+    [
+     "ace",
+     "4482152"
+    ],
+    [
+     "osher4u",
+     "10839"
+    ],
+    [
+     "tecmobile",
+     "2220"
+    ],
+    [
+     "onepc",
+     "184826"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0167",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "zol4u",
+     "5151"
+    ],
+    [
+     "zol4u",
+     "3607"
+    ],
+    [
+     "zol4u",
+     "3332"
+    ],
+    [
+     "zol4u",
+     "3330"
+    ],
+    [
+     "partner",
+     "S-98455"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0168",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "petcom",
+     "224386"
+    ],
+    [
+     "carmelpc",
+     "9535037"
+    ],
+    [
+     "carmelpc",
+     "9576139"
+    ],
+    [
+     "carmelpc",
+     "9576134"
+    ],
+    [
+     "bezeqstore",
+     "150771"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0170",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9467,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "markshop",
+     "10751"
+    ],
+    [
+     "markshop",
+     "13364"
+    ],
+    [
+     "homelectric",
+     "290096"
+    ],
+    [
+     "sitonai",
+     "420603"
+    ],
+    [
+     "markshop",
+     "13353"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0171",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9623,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "73786"
+    ],
+    [
+     "officedist",
+     "83249"
+    ],
+    [
+     "bestec",
+     "40056"
+    ],
+    [
+     "officedist",
+     "110986"
+    ],
+    [
+     "officedist",
+     "109862"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0172",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9304,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "48174"
+    ],
+    [
+     "tpc",
+     "4532"
+    ],
+    [
+     "itoutlet",
+     "9060576"
+    ],
+    [
+     "ivory",
+     "131343"
+    ],
+    [
+     "tronic",
+     "31613"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0173",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8039,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "ivory",
+     "133650"
+    ],
+    [
+     "ivory",
+     "175657"
+    ],
+    [
+     "tronic",
+     "21647"
+    ],
+    [
+     "partner",
+     "S-65152"
+    ],
+    [
+     "shipi",
+     "218688"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0174",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9953,
+   "vertical_detected": true,
+   "kind_detected": "oven",
+   "first_five": [
+    [
+     "hashmal100",
+     "53436"
+    ],
+    [
+     "shukhashmal",
+     "84599"
+    ],
+    [
+     "dragonelectric",
+     "7742815"
+    ],
+    [
+     "hashmal100",
+     "53487"
+    ],
+    [
+     "electrobuy",
+     "9346652"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0177",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "sitonai",
+     "423335"
+    ],
+    [
+     "sitonai",
+     "423347"
+    ],
+    [
+     "sitonai",
+     "423348"
+    ],
+    [
+     "sitonai",
+     "423333"
+    ],
+    [
+     "futureav",
+     "9601086"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0178",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9853,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "itoutlet",
+     "6184114"
+    ],
+    [
+     "nextech",
+     "16468"
+    ],
+    [
+     "nextech",
+     "16153"
+    ],
+    [
+     "piitel",
+     "47078"
+    ],
+    [
+     "piitel",
+     "47050"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.4,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0179",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7744,
+   "vertical_detected": true,
+   "kind_detected": "cpu",
+   "first_five": [
+    [
+     "ivory",
+     "126060"
+    ],
+    [
+     "ivory",
+     "156256"
+    ],
+    [
+     "ivory",
+     "130800"
+    ],
+    [
+     "ivory",
+     "154048"
+    ],
+    [
+     "ivory",
+     "161527"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0181",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8539,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ivory",
+     "163729"
+    ],
+    [
+     "shipi",
+     "468567"
+    ],
+    [
+     "yoyodigital",
+     "398424"
+    ],
+    [
+     "nextech",
+     "56302"
+    ],
+    [
+     "shipi",
+     "276789"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.8
+  },
+  {
+   "id": "elec-0182",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.6838,
+   "vertical_detected": false,
+   "kind_detected": "label_printer",
+   "first_five": [
+    [
+     "madpasotplus",
+     "1756911"
+    ],
+    [
+     "madpasotplus",
+     "1723939"
+    ],
+    [
+     "misradia",
+     "9207783522609"
+    ],
+    [
+     "madpasotplus",
+     "6536251"
+    ],
+    [
+     "shishar",
+     "3948"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0183",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8334,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ivory",
+     "151984"
+    ],
+    [
+     "tronic",
+     "32498"
+    ],
+    [
+     "bendastore",
+     "35094"
+    ],
+    [
+     "shishar",
+     "9244"
+    ],
+    [
+     "gsmtech",
+     "2439"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8
+  },
+  {
+   "id": "elec-0184",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7331,
+   "vertical_detected": false,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "nextech",
+     "40970"
+    ],
+    [
+     "techzone",
+     "8102"
+    ],
+    [
+     "printerdeal",
+     "31386"
+    ],
+    [
+     "mobilecenter",
+     "6762658529461"
+    ],
+    [
+     "tronic",
+     "21094"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0185",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "printerdeal",
+     "11499"
+    ],
+    [
+     "printerdeal",
+     "11672"
+    ],
+    [
+     "printerdeal",
+     "11854"
+    ],
+    [
+     "printerdeal",
+     "11525"
+    ],
+    [
+     "tronic",
+     "31356"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0187",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9557,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "onepc",
+     "223353"
+    ],
+    [
+     "onepc",
+     "223354"
+    ],
+    [
+     "p1000",
+     "1528145"
+    ],
+    [
+     "onepc",
+     "219309"
+    ],
+    [
+     "zol4u",
+     "4354"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0188",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.996,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "carmelpc",
+     "7904102"
+    ],
+    [
+     "onepc",
+     "179810"
+    ],
+    [
+     "onepc",
+     "179802"
+    ],
+    [
+     "onepc",
+     "179812"
+    ],
+    [
+     "shipi",
+     "331522"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0189",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8104,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "58140"
+    ],
+    [
+     "onepc",
+     "130226"
+    ],
+    [
+     "onepc",
+     "161379"
+    ],
+    [
+     "shipi",
+     "465849"
+    ],
+    [
+     "itechstore",
+     "71180"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0190",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "cfix",
+     "35149"
+    ],
+    [
+     "tpc",
+     "5405"
+    ],
+    [
+     "onepc",
+     "222876"
+    ],
+    [
+     "officedist",
+     "48242"
+    ],
+    [
+     "ylevcomputers",
+     "4038"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0191",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9568,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "nextech",
+     "31784"
+    ],
+    [
+     "tecmobile",
+     "1131"
+    ],
+    [
+     "tecmobile",
+     "1120"
+    ],
+    [
+     "coelectric",
+     "5628259"
+    ],
+    [
+     "nextech",
+     "51218"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0193",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9483,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "83921"
+    ],
+    [
+     "officedist",
+     "87057"
+    ],
+    [
+     "bestec",
+     "27049"
+    ],
+    [
+     "bestec",
+     "26733"
+    ],
+    [
+     "officedist",
+     "109275"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0194",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8653,
+   "vertical_detected": true,
+   "kind_detected": "power_bank",
+   "first_five": [
+    [
+     "allmobile",
+     "8329918"
+    ],
+    [
+     "ace",
+     "4497954"
+    ],
+    [
+     "powercon",
+     "8935373865129"
+    ],
+    [
+     "partner",
+     "S-107244"
+    ],
+    [
+     "itechstore",
+     "29382"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0195",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9239,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "25381"
+    ],
+    [
+     "officedist",
+     "875"
+    ],
+    [
+     "officedist",
+     "25325"
+    ],
+    [
+     "officedist",
+     "1868"
+    ],
+    [
+     "officedist",
+     "1542"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0200",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9353,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "bestec",
+     "27608"
+    ],
+    [
+     "bestec",
+     "20847"
+    ],
+    [
+     "bestec",
+     "6667"
+    ],
+    [
+     "carmelpc",
+     "2543165"
+    ],
+    [
+     "ylevcomputers",
+     "4916"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0201",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9998,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "crazyedi",
+     "8638"
+    ],
+    [
+     "crazyedi",
+     "8641"
+    ],
+    [
+     "crazyedi",
+     "8620"
+    ],
+    [
+     "crazyedi",
+     "8574"
+    ],
+    [
+     "crazyedi",
+     "8646"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0202",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9666,
+   "vertical_detected": true,
+   "kind_detected": "mouse",
+   "first_five": [
+    [
+     "kravitz",
+     "10411582292264"
+    ],
+    [
+     "katom",
+     "201887"
+    ],
+    [
+     "itechstore",
+     "59062"
+    ],
+    [
+     "itechstore",
+     "73595"
+    ],
+    [
+     "ivory",
+     "165670"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0203",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9889,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "onepc",
+     "211947"
+    ],
+    [
+     "tsgshop",
+     "205"
+    ],
+    [
+     "powercon",
+     "7546971488425"
+    ],
+    [
+     "onepc",
+     "217316"
+    ],
+    [
+     "tsgshop",
+     "1721"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0204",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9682,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "electrobuy",
+     "8529813"
+    ],
+    [
+     "electrobuy",
+     "8693570"
+    ],
+    [
+     "electrobuy",
+     "9517702"
+    ],
+    [
+     "petcom",
+     "186384"
+    ],
+    [
+     "hashmal100",
+     "41047"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0205",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9696,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "cfix",
+     "36537"
+    ],
+    [
+     "officedist",
+     "47354"
+    ],
+    [
+     "officedist",
+     "47286"
+    ],
+    [
+     "cfix",
+     "36423"
+    ],
+    [
+     "shipi",
+     "237627"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0206",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9876,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "sitonai",
+     "414281"
+    ],
+    [
+     "dragonelectric",
+     "7402400"
+    ],
+    [
+     "p1000",
+     "1071995"
+    ],
+    [
+     "hashmal100",
+     "34411"
+    ],
+    [
+     "sitonai",
+     "414276"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0208",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9402,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "zol4u",
+     "5214"
+    ],
+    [
+     "zol4u",
+     "5209"
+    ],
+    [
+     "zol4u",
+     "4273"
+    ],
+    [
+     "itechstore",
+     "33580"
+    ],
+    [
+     "itechstore",
+     "35148"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0209",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9131,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "9042"
+    ],
+    [
+     "officedist",
+     "22558"
+    ],
+    [
+     "bestec",
+     "9102"
+    ],
+    [
+     "bestec",
+     "8816"
+    ],
+    [
+     "bestec",
+     "9120"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0210",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "usb_flash",
+   "first_five": [
+    [
+     "osher4u",
+     "22868"
+    ],
+    [
+     "osher4u",
+     "22877"
+    ],
+    [
+     "printerdeal",
+     "35695"
+    ],
+    [
+     "ivory",
+     "160366"
+    ],
+    [
+     "ivory",
+     "160363"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0212",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "officedist",
+     "53103"
+    ],
+    [
+     "officedist",
+     "53082"
+    ],
+    [
+     "officedist",
+     "53178"
+    ],
+    [
+     "officedist",
+     "53136"
+    ],
+    [
+     "carmelpc",
+     "9433198"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0213",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9518,
+   "vertical_detected": true,
+   "kind_detected": "party_speaker",
+   "first_five": [
+    [
+     "samsung",
+     "MX-ST40F/IL"
+    ],
+    [
+     "petcom",
+     "201965"
+    ],
+    [
+     "samsung",
+     "MX-ST50F/IL"
+    ],
+    [
+     "petcom",
+     "201966"
+    ],
+    [
+     "azuri",
+     "9149399"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0214",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8559,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "carmelpc",
+     "9351323"
+    ],
+    [
+     "carmelpc",
+     "9351848"
+    ],
+    [
+     "carmelpc",
+     "9351340"
+    ],
+    [
+     "officedist",
+     "141300"
+    ],
+    [
+     "officedist",
+     "141299"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0215",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7499,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "onepc",
+     "76703"
+    ],
+    [
+     "onepc",
+     "76697"
+    ],
+    [
+     "onepc",
+     "136716"
+    ],
+    [
+     "shipi",
+     "250136"
+    ],
+    [
+     "shipi",
+     "250090"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0216",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "printerdeal",
+     "30075"
+    ],
+    [
+     "katom",
+     "158103"
+    ],
+    [
+     "officedist",
+     "130986"
+    ],
+    [
+     "onepc",
+     "148023"
+    ],
+    [
+     "cfix",
+     "44783"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0217",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7958,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "powercon",
+     "9012954038441"
+    ],
+    [
+     "powercon",
+     "9012953809065"
+    ],
+    [
+     "homecenter",
+     "8396717326583"
+    ],
+    [
+     "katom",
+     "156734"
+    ],
+    [
+     "allmobile",
+     "8109420"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0218",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9991,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "osher4u",
+     "15596"
+    ],
+    [
+     "osher4u",
+     "15599"
+    ],
+    [
+     "osher4u",
+     "15598"
+    ],
+    [
+     "osher4u",
+     "15600"
+    ],
+    [
+     "osher4u",
+     "15279"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.6
+  },
+  {
+   "id": "elec-0219",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "refrigerator",
+   "first_five": [
+    [
+     "mandarin",
+     "12802"
+    ],
+    [
+     "mandarin",
+     "5610"
+    ],
+    [
+     "amk",
+     "6304516"
+    ],
+    [
+     "hayevoanim",
+     "5552"
+    ],
+    [
+     "hayevoanim",
+     "5549"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0222",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "carmelpc",
+     "9245137"
+    ],
+    [
+     "carmelpc",
+     "9245133"
+    ],
+    [
+     "carmelpc",
+     "9258961"
+    ],
+    [
+     "carmelpc",
+     "9258963"
+    ],
+    [
+     "carmelpc",
+     "9258954"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0223",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8541,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "11175"
+    ],
+    [
+     "officedist",
+     "85293"
+    ],
+    [
+     "officedist",
+     "86457"
+    ],
+    [
+     "osher4u",
+     "30699"
+    ],
+    [
+     "bestec",
+     "35944"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0224",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9056,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "onepc",
+     "68634"
+    ],
+    [
+     "zol4u",
+     "2261"
+    ],
+    [
+     "onepc",
+     "66404"
+    ],
+    [
+     "onepc",
+     "160178"
+    ],
+    [
+     "onepc",
+     "90785"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0226",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9522,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "itechstore",
+     "11876"
+    ],
+    [
+     "itechstore",
+     "6663"
+    ],
+    [
+     "kravitz",
+     "10245646090536"
+    ],
+    [
+     "bezeqstore",
+     "145563"
+    ],
+    [
+     "nextech",
+     "19367"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0227",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "petcom",
+     "223490"
+    ],
+    [
+     "idigital",
+     "10651274510517"
+    ],
+    [
+     "idigital",
+     "10651274543285"
+    ],
+    [
+     "idigital",
+     "10651271725237"
+    ],
+    [
+     "idigital",
+     "10651275395253"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0228",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "cfix",
+     "34118"
+    ],
+    [
+     "tpc",
+     "4752"
+    ],
+    [
+     "onepc",
+     "139890"
+    ],
+    [
+     "onepc",
+     "139891"
+    ],
+    [
+     "powercon",
+     "9036189794473"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0229",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.987,
+   "vertical_detected": true,
+   "kind_detected": "speaker",
+   "first_five": [
+    [
+     "ycp",
+     "3890"
+    ],
+    [
+     "ycp",
+     "3899"
+    ],
+    [
+     "ycp",
+     "3893"
+    ],
+    [
+     "ycp",
+     "3887"
+    ],
+    [
+     "ycp",
+     "3884"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0230",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9668,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "26768"
+    ],
+    [
+     "officedist",
+     "109189"
+    ],
+    [
+     "bestec",
+     "27078"
+    ],
+    [
+     "bestec",
+     "26875"
+    ],
+    [
+     "bestec",
+     "28497"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0231",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9664,
+   "vertical_detected": true,
+   "kind_detected": "ssd",
+   "first_five": [
+    [
+     "pcphonix",
+     "8344"
+    ],
+    [
+     "officedist",
+     "48210"
+    ],
+    [
+     "officedist",
+     "48612"
+    ],
+    [
+     "officedist",
+     "48940"
+    ],
+    [
+     "pcphonix",
+     "4563"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0232",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.995,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "sitonai",
+     "13205"
+    ],
+    [
+     "sitonai",
+     "413697"
+    ],
+    [
+     "sitonai",
+     "13206"
+    ],
+    [
+     "superhashmal",
+     "3475"
+    ],
+    [
+     "sitonai",
+     "398243"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "elec-0233",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9922,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "samsung",
+     "SM-F976BDGBMEC"
+    ],
+    [
+     "samsung",
+     "SM-F976BDGCMEC"
+    ],
+    [
+     "samsung",
+     "SM-F976BZKBMEC"
+    ],
+    [
+     "tronic",
+     "26542"
+    ],
+    [
+     "tronic",
+     "26518"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0234",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9998,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "printerdeal",
+     "38755"
+    ],
+    [
+     "printerdeal",
+     "39071"
+    ],
+    [
+     "printerdeal",
+     "38996"
+    ],
+    [
+     "tsgshop",
+     "1674"
+    ],
+    [
+     "printerdeal",
+     "38745"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0235",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "ram",
+   "first_five": [
+    [
+     "onepc",
+     "161860"
+    ],
+    [
+     "onepc",
+     "131357"
+    ],
+    [
+     "powercon",
+     "9036273451177"
+    ],
+    [
+     "onepc",
+     "222839"
+    ],
+    [
+     "onepc",
+     "131355"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0236",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9783,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "onepc",
+     "223064"
+    ],
+    [
+     "printerdeal",
+     "38958"
+    ],
+    [
+     "onepc",
+     "223060"
+    ],
+    [
+     "tsgshop",
+     "2431"
+    ],
+    [
+     "printerdeal",
+     "38948"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0238",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "fan",
+   "first_five": [
+    [
+     "onepc",
+     "221423"
+    ],
+    [
+     "powercon",
+     "9036211552425"
+    ],
+    [
+     "powercon",
+     "9036210077865"
+    ],
+    [
+     "onepc",
+     "221439"
+    ],
+    [
+     "onepc",
+     "221441"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0239",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9991,
+   "vertical_detected": true,
+   "kind_detected": "ink_toner",
+   "first_five": [
+    [
+     "yoyodigital",
+     "207259"
+    ],
+    [
+     "onepc",
+     "162774"
+    ],
+    [
+     "madpasotplus",
+     "7828169"
+    ],
+    [
+     "ivory",
+     "107506"
+    ],
+    [
+     "madpasotplus",
+     "7828063"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0240",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "158638"
+    ],
+    [
+     "carmelpc",
+     "6176039"
+    ],
+    [
+     "onepc",
+     "222841"
+    ],
+    [
+     "tpc",
+     "4589"
+    ],
+    [
+     "officedist",
+     "47553"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0241",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "ipro",
+     "18848"
+    ],
+    [
+     "ivory",
+     "161545"
+    ],
+    [
+     "ivory",
+     "141974"
+    ],
+    [
+     "onepc",
+     "218951"
+    ],
+    [
+     "onepc",
+     "212093"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "elec-0242",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "shishar",
+     "9491"
+    ],
+    [
+     "printerdeal",
+     "3037"
+    ],
+    [
+     "printerdeal",
+     "25350"
+    ],
+    [
+     "printerdeal",
+     "25348"
+    ],
+    [
+     "katom",
+     "164867"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0243",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9611,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "itechstore",
+     "41769"
+    ],
+    [
+     "officedist",
+     "57303"
+    ],
+    [
+     "officedist",
+     "57305"
+    ],
+    [
+     "itechstore",
+     "40480"
+    ],
+    [
+     "tnage",
+     "9630"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0244",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8173,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "coelectric",
+     "4000693"
+    ],
+    [
+     "shazar",
+     "98749"
+    ],
+    [
+     "shazar",
+     "10319"
+    ],
+    [
+     "shazar",
+     "11206"
+    ],
+    [
+     "shazar",
+     "11169"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0245",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "washing_machine",
+   "first_five": [
+    [
+     "homelectric",
+     "291272"
+    ],
+    [
+     "homelectric",
+     "290416"
+    ],
+    [
+     "homelectric",
+     "290360"
+    ],
+    [
+     "homelectric",
+     "290426"
+    ],
+    [
+     "homelectric",
+     "292867"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0247",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9531,
+   "vertical_detected": true,
+   "kind_detected": "soundbar",
+   "first_five": [
+    [
+     "ycp",
+     "523"
+    ],
+    [
+     "fuse",
+     "34292"
+    ],
+    [
+     "homecinema",
+     "8546362786049"
+    ],
+    [
+     "homecinema",
+     "7561506619649"
+    ],
+    [
+     "ycp",
+     "5252"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0248",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "nextech",
+     "165387"
+    ],
+    [
+     "nextech",
+     "170923"
+    ],
+    [
+     "tronic",
+     "26560"
+    ],
+    [
+     "tronic",
+     "26550"
+    ],
+    [
+     "shipi",
+     "453160"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0251",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7855,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "214997"
+    ],
+    [
+     "onepc",
+     "214996"
+    ],
+    [
+     "onepc",
+     "103499"
+    ],
+    [
+     "onepc",
+     "103500"
+    ],
+    [
+     "metav",
+     "7553679294539"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0252",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8876,
+   "vertical_detected": true,
+   "kind_detected": "usb_flash",
+   "first_five": [
+    [
+     "osher4u",
+     "22904"
+    ],
+    [
+     "osher4u",
+     "22924"
+    ],
+    [
+     "osher4u",
+     "22901"
+    ],
+    [
+     "osher4u",
+     "22927"
+    ],
+    [
+     "osher4u",
+     "22871"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0253",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8957,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "tnage",
+     "6829"
+    ],
+    [
+     "zol4u",
+     "14817"
+    ],
+    [
+     "katom",
+     "144796"
+    ],
+    [
+     "printerdeal",
+     "11002"
+    ],
+    [
+     "tsgshop",
+     "983"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0254",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.999,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "nextech",
+     "41022"
+    ],
+    [
+     "allmobile",
+     "7984878"
+    ],
+    [
+     "video",
+     "7261180"
+    ],
+    [
+     "yoyodigital",
+     "18408"
+    ],
+    [
+     "misradia",
+     "9760719143217"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0256",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9582,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "copysahar",
+     "1807"
+    ],
+    [
+     "copysahar",
+     "1810"
+    ],
+    [
+     "copysahar",
+     "1813"
+    ],
+    [
+     "copysahar",
+     "1815"
+    ],
+    [
+     "printerdeal",
+     "2958"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0259",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "zol4u",
+     "7350"
+    ],
+    [
+     "zol4u",
+     "8407"
+    ],
+    [
+     "zol4u",
+     "4364"
+    ],
+    [
+     "zol4u",
+     "6077"
+    ],
+    [
+     "zol4u",
+     "5035"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0260",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.936,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "soferavi",
+     "447610"
+    ],
+    [
+     "shukhashmal",
+     "92274"
+    ],
+    [
+     "dragonelectric",
+     "9680534"
+    ],
+    [
+     "electrobuy",
+     "9312656"
+    ],
+    [
+     "sitonai",
+     "334517"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0261",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.619,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "piitel",
+     "93664"
+    ],
+    [
+     "artos",
+     "14147"
+    ],
+    [
+     "kilombo",
+     "4033592"
+    ],
+    [
+     "ace",
+     "4469301"
+    ],
+    [
+     "homeetec",
+     "9722"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "brand_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0262",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8986,
+   "vertical_detected": true,
+   "kind_detected": "motherboard",
+   "first_five": [
+    [
+     "officedist",
+     "24687"
+    ],
+    [
+     "officedist",
+     "2865"
+    ],
+    [
+     "officedist",
+     "19671"
+    ],
+    [
+     "officedist",
+     "19460"
+    ],
+    [
+     "officedist",
+     "22474"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0263",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8381,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "itechstore",
+     "69729"
+    ],
+    [
+     "katom",
+     "182045"
+    ],
+    [
+     "gadgetteam",
+     "173426"
+    ],
+    [
+     "shipi",
+     "290713"
+    ],
+    [
+     "mobeess",
+     "15437272973400"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0264",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9544,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "officedist",
+     "110874"
+    ],
+    [
+     "officedist",
+     "109148"
+    ],
+    [
+     "officedist",
+     "134791"
+    ],
+    [
+     "bestec",
+     "9718"
+    ],
+    [
+     "officedist",
+     "161496"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0266",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.763,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "icell",
+     "11178484334759"
+    ],
+    [
+     "bendastore",
+     "50082"
+    ],
+    [
+     "shazar",
+     "139828"
+    ],
+    [
+     "metav",
+     "15323436974155"
+    ],
+    [
+     "ivory",
+     "156871"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0267",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8945,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "onepc",
+     "217712"
+    ],
+    [
+     "printerdeal",
+     "18526"
+    ],
+    [
+     "icell",
+     "8626426904743"
+    ],
+    [
+     "printerdeal",
+     "38570"
+    ],
+    [
+     "ace",
+     "4501929"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0268",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9989,
+   "vertical_detected": true,
+   "kind_detected": "desktop",
+   "first_five": [
+    [
+     "cfix",
+     "44796"
+    ],
+    [
+     "tpc",
+     "2195"
+    ],
+    [
+     "tnage",
+     "5853"
+    ],
+    [
+     "tnage",
+     "7347"
+    ],
+    [
+     "tnage",
+     "5421"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0269",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9493,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "48948"
+    ],
+    [
+     "officedist",
+     "49128"
+    ],
+    [
+     "officedist",
+     "49319"
+    ],
+    [
+     "cfix",
+     "51826"
+    ],
+    [
+     "cfix",
+     "45069"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4
+  },
+  {
+   "id": "elec-0271",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9465,
+   "vertical_detected": true,
+   "kind_detected": "printer",
+   "first_five": [
+    [
+     "copysahar",
+     "5985"
+    ],
+    [
+     "printerdeal",
+     "2848"
+    ],
+    [
+     "ylevcomputers",
+     "5896"
+    ],
+    [
+     "misradia",
+     "10361324699953"
+    ],
+    [
+     "ylevcomputers",
+     "6128"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0273",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.92,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "camera",
+     "31504"
+    ],
+    [
+     "camera",
+     "31502"
+    ],
+    [
+     "camera",
+     "23678"
+    ],
+    [
+     "camera",
+     "23743"
+    ],
+    [
+     "camera",
+     "23740"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0276",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9732,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "tnage",
+     "1955"
+    ],
+    [
+     "katom",
+     "198223"
+    ],
+    [
+     "katom",
+     "169133"
+    ],
+    [
+     "tnage",
+     "10712"
+    ],
+    [
+     "officedist",
+     "148958"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0277",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.832,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shukhashmal",
+     "44696"
+    ],
+    [
+     "shukhashmal",
+     "84657"
+    ],
+    [
+     "maiz",
+     "15837611852062"
+    ],
+    [
+     "homecenter",
+     "9956477337847"
+    ],
+    [
+     "sitonai",
+     "413347"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0279",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9625,
+   "vertical_detected": true,
+   "kind_detected": "router",
+   "first_five": [
+    [
+     "onepc",
+     "196982"
+    ],
+    [
+     "onepc",
+     "196976"
+    ],
+    [
+     "onepc",
+     "215129"
+    ],
+    [
+     "tronic",
+     "36087"
+    ],
+    [
+     "tronic",
+     "36103"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0281",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.935,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "sitonai",
+     "423275"
+    ],
+    [
+     "sitonai",
+     "420334"
+    ],
+    [
+     "shukhashmal",
+     "81666"
+    ],
+    [
+     "hashmal100",
+     "43147"
+    ],
+    [
+     "petcom",
+     "205329"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0282",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9685,
+   "vertical_detected": true,
+   "kind_detected": "microwave",
+   "first_five": [
+    [
+     "homecenter",
+     "8112282239223"
+    ],
+    [
+     "hashmal100",
+     "47479"
+    ],
+    [
+     "ace",
+     "4506144"
+    ],
+    [
+     "hashmal100",
+     "20859"
+    ],
+    [
+     "ace",
+     "4481597"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0284",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.969,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "sitonai",
+     "417351"
+    ],
+    [
+     "ace",
+     "7100442"
+    ],
+    [
+     "merkazod",
+     "13089"
+    ],
+    [
+     "electrichome",
+     "14329"
+    ],
+    [
+     "hashmal100",
+     "43533"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0285",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.883,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "modan",
+     "3124"
+    ],
+    [
+     "ace",
+     "4505277"
+    ],
+    [
+     "shipi",
+     "247209"
+    ],
+    [
+     "shipi",
+     "439592"
+    ],
+    [
+     "modan",
+     "9985"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0286",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8632,
+   "vertical_detected": true,
+   "kind_detected": "cable",
+   "first_five": [
+    [
+     "officedist",
+     "1602"
+    ],
+    [
+     "officedist",
+     "2816"
+    ],
+    [
+     "officedist",
+     "1100"
+    ],
+    [
+     "officedist",
+     "1611"
+    ],
+    [
+     "officedist",
+     "1595"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0287",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "hashmal100",
+     "38580"
+    ],
+    [
+     "hashmal100",
+     "38576"
+    ],
+    [
+     "powercon",
+     "9012918583465"
+    ],
+    [
+     "powercon",
+     "9012918649001"
+    ],
+    [
+     "powercon",
+     "9012918616233"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0288",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9514,
+   "vertical_detected": true,
+   "kind_detected": "iron",
+   "first_five": [
+    [
+     "dragonelectric",
+     "7964161"
+    ],
+    [
+     "petcom",
+     "200585"
+    ],
+    [
+     "bezeqstore",
+     "143669"
+    ],
+    [
+     "electrichome",
+     "4101"
+    ],
+    [
+     "ace",
+     "4483490"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0289",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "onepc",
+     "217513"
+    ],
+    [
+     "onepc",
+     "217514"
+    ],
+    [
+     "onepc",
+     "201784"
+    ],
+    [
+     "carmelpc",
+     "8070743"
+    ],
+    [
+     "officedist",
+     "161668"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0290",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7633,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "video",
+     "3175493"
+    ],
+    [
+     "video",
+     "3175477"
+    ],
+    [
+     "video",
+     "3283508"
+    ],
+    [
+     "video",
+     "4142843"
+    ],
+    [
+     "camera",
+     "23747"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0
+  },
+  {
+   "id": "elec-0291",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9958,
+   "vertical_detected": true,
+   "kind_detected": "memory_card",
+   "first_five": [
+    [
+     "bezeqstore",
+     "139160"
+    ],
+    [
+     "ylevcomputers",
+     "3622"
+    ],
+    [
+     "piitel",
+     "38349"
+    ],
+    [
+     "powercon",
+     "9012914553001"
+    ],
+    [
+     "yoyodigital",
+     "8600"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0292",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.7901,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "homecinema",
+     "7560778678529"
+    ],
+    [
+     "surroundsound",
+     "27585"
+    ],
+    [
+     "ycp",
+     "7746"
+    ],
+    [
+     "surroundsound",
+     "26741"
+    ],
+    [
+     "surroundsound",
+     "10976"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4
+  },
+  {
+   "id": "elec-0293",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.915,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "111307"
+    ],
+    [
+     "officedist",
+     "161461"
+    ],
+    [
+     "carmelpc",
+     "5478299"
+    ],
+    [
+     "tnage",
+     "5791"
+    ],
+    [
+     "shipi",
+     "289305"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6
+  },
+  {
+   "id": "elec-0294",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9355,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "osher4u",
+     "23005"
+    ],
+    [
+     "camera",
+     "24352"
+    ],
+    [
+     "camera",
+     "24356"
+    ],
+    [
+     "ivory",
+     "172888"
+    ],
+    [
+     "camera",
+     "32772"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.4,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0295",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.6804,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "camera",
+     "37398"
+    ],
+    [
+     "camera",
+     "38834"
+    ],
+    [
+     "video",
+     "2527769"
+    ],
+    [
+     "camera",
+     "38843"
+    ],
+    [
+     "camera",
+     "41311"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.0
+  },
+  {
+   "id": "elec-0296",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9088,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "26670"
+    ],
+    [
+     "officedist",
+     "109338"
+    ],
+    [
+     "bestec",
+     "25227"
+    ],
+    [
+     "bestec",
+     "8874"
+    ],
+    [
+     "bestec",
+     "20970"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0298",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9093,
+   "vertical_detected": true,
+   "kind_detected": "camera",
+   "first_five": [
+    [
+     "video",
+     "6168900"
+    ],
+    [
+     "camera",
+     "42423"
+    ],
+    [
+     "camera",
+     "36088"
+    ],
+    [
+     "camera",
+     "34539"
+    ],
+    [
+     "camera",
+     "41244"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0299",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8678,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "onepc",
+     "111307"
+    ],
+    [
+     "officedist",
+     "161461"
+    ],
+    [
+     "onepc",
+     "203893"
+    ],
+    [
+     "katom",
+     "146759"
+    ],
+    [
+     "tnage",
+     "5791"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.4
+  },
+  {
+   "id": "elec-0300",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9824,
+   "vertical_detected": true,
+   "kind_detected": "dock_hub",
+   "first_five": [
+    [
+     "carmelpc",
+     "8777694"
+    ],
+    [
+     "carmelpc",
+     "7750124"
+    ],
+    [
+     "printerdeal",
+     "24748"
+    ],
+    [
+     "icell",
+     "11040408862887"
+    ],
+    [
+     "tnage",
+     "11170"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0301",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9279,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "bestec",
+     "15444"
+    ],
+    [
+     "bestec",
+     "6847"
+    ],
+    [
+     "osher4u",
+     "8838"
+    ],
+    [
+     "carmelpc",
+     "2539848"
+    ],
+    [
+     "carmelpc",
+     "2539808"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0302",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9715,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shipi",
+     "307424"
+    ],
+    [
+     "electrocohen",
+     "8688833"
+    ],
+    [
+     "electrocohen",
+     "5173387"
+    ],
+    [
+     "shipi",
+     "307438"
+    ],
+    [
+     "icell",
+     "8570464403623"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2
+  },
+  {
+   "id": "elec-0303",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8115,
+   "vertical_detected": false,
+   "kind_detected": "tools_garden",
+   "first_five": [
+    [
+     "shazar",
+     "10652"
+    ],
+    [
+     "shazar",
+     "142301"
+    ],
+    [
+     "shazar",
+     "74788"
+    ],
+    [
+     "shazar",
+     "10799"
+    ],
+    [
+     "shazar",
+     "10797"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0305",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9997,
+   "vertical_detected": true,
+   "kind_detected": "memory_card",
+   "first_five": [
+    [
+     "osher4u",
+     "22999"
+    ],
+    [
+     "ylevcomputers",
+     "3622"
+    ],
+    [
+     "bezeqstore",
+     "139160"
+    ],
+    [
+     "shazar",
+     "36403"
+    ],
+    [
+     "powercon",
+     "9012914553001"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "elec-0306",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9355,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "video",
+     "915415"
+    ],
+    [
+     "camera",
+     "21260"
+    ],
+    [
+     "camera",
+     "21290"
+    ],
+    [
+     "camera",
+     "21259"
+    ],
+    [
+     "camera",
+     "21275"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0308",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9862,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "azuri",
+     "8435028"
+    ],
+    [
+     "azuri",
+     "8435012"
+    ],
+    [
+     "azuri",
+     "8435017"
+    ],
+    [
+     "azuri",
+     "8434992"
+    ],
+    [
+     "kevaonline",
+     "30351"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "elec-0310",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9806,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "shipi",
+     "180789"
+    ],
+    [
+     "shipi",
+     "463883"
+    ],
+    [
+     "shipi",
+     "180815"
+    ],
+    [
+     "shipi",
+     "463858"
+    ],
+    [
+     "shipi",
+     "197593"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0311",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9657,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "officedist",
+     "48582"
+    ],
+    [
+     "ivory",
+     "94188"
+    ],
+    [
+     "ivory",
+     "94182"
+    ],
+    [
+     "powercon",
+     "9036230688937"
+    ],
+    [
+     "powercon",
+     "9013005254825"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.2,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0312",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9101,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "bestec",
+     "23034"
+    ],
+    [
+     "officedist",
+     "64932"
+    ],
+    [
+     "bestec",
+     "15447"
+    ],
+    [
+     "bestec",
+     "20933"
+    ],
+    [
+     "bestec",
+     "27580"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0313",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "nextech",
+     "165386"
+    ],
+    [
+     "nextech",
+     "165385"
+    ],
+    [
+     "nextech",
+     "169211"
+    ],
+    [
+     "itechstore",
+     "54801"
+    ],
+    [
+     "itechstore",
+     "54800"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "elec-0314",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9783,
+   "vertical_detected": true,
+   "kind_detected": "cooktop",
+   "first_five": [
+    [
+     "dragonelectric",
+     "5872965"
+    ],
+    [
+     "hashmal100",
+     "26480"
+    ],
+    [
+     "dragonelectric",
+     "6959671"
+    ],
+    [
+     "dragonelectric",
+     "5872963"
+    ],
+    [
+     "sitonai",
+     "414320"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0315",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "tv",
+   "first_five": [
+    [
+     "azuri",
+     "8308354"
+    ],
+    [
+     "azuri",
+     "8710814"
+    ],
+    [
+     "azuri",
+     "8308169"
+    ],
+    [
+     "azuri",
+     "8308185"
+    ],
+    [
+     "azuri",
+     "8308246"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0316",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9753,
+   "vertical_detected": true,
+   "kind_detected": "headphones",
+   "first_five": [
+    [
+     "p1000",
+     "774441"
+    ],
+    [
+     "petcom",
+     "121130"
+    ],
+    [
+     "ace",
+     "4483640"
+    ],
+    [
+     "p1000",
+     "419893"
+    ],
+    [
+     "yoyodigital",
+     "368429"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8
+  },
+  {
+   "id": "elec-0317",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9727,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "nextech",
+     "163831"
+    ],
+    [
+     "printerdeal",
+     "30549"
+    ],
+    [
+     "shipi",
+     "292477"
+    ],
+    [
+     "shipi",
+     "292489"
+    ],
+    [
+     "metav",
+     "15323561361483"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2
+  },
+  {
+   "id": "elec-0318",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9944,
+   "vertical_detected": true,
+   "kind_detected": "mixer",
+   "first_five": [
+    [
+     "ace",
+     "4506108"
+    ],
+    [
+     "brimag",
+     "2895"
+    ],
+    [
+     "p1000",
+     "1529310"
+    ],
+    [
+     "ivory",
+     "150994"
+    ],
+    [
+     "bezeqstore",
+     "149828"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0319",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9645,
+   "vertical_detected": true,
+   "kind_detected": "dishwasher",
+   "first_five": [
+    [
+     "sitonai",
+     "418626"
+    ],
+    [
+     "sitonai",
+     "412423"
+    ],
+    [
+     "hayevoanim",
+     "5376"
+    ],
+    [
+     "hashmal100",
+     "20172"
+    ],
+    [
+     "electrobuy",
+     "6677073"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "elec-0321",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.955,
+   "vertical_detected": true,
+   "kind_detected": "memory_card",
+   "first_five": [
+    [
+     "tronic",
+     "31944"
+    ],
+    [
+     "kravitz",
+     "10407508443432"
+    ],
+    [
+     "onepc",
+     "182724"
+    ],
+    [
+     "yoyodigital",
+     "150664"
+    ],
+    [
+     "tronic",
+     "35500"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0322",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9971,
+   "vertical_detected": true,
+   "kind_detected": "monitor",
+   "first_five": [
+    [
+     "officedist",
+     "148520"
+    ],
+    [
+     "tnage",
+     "8985"
+    ],
+    [
+     "officedist",
+     "148519"
+    ],
+    [
+     "katom",
+     "168856"
+    ],
+    [
+     "katom",
+     "169013"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "elec-0323",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "laptop",
+   "first_five": [
+    [
+     "petcom",
+     "201144"
+    ],
+    [
+     "petcom",
+     "203650"
+    ],
+    [
+     "petcom",
+     "208467"
+    ],
+    [
+     "petcom",
+     "201125"
+    ],
+    [
+     "petcom",
+     "201129"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0326",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8678,
+   "vertical_detected": true,
+   "kind_detected": "keyboard",
+   "first_five": [
+    [
+     "gamedrive",
+     "14932664516980"
+    ],
+    [
+     "ivory",
+     "168856"
+    ],
+    [
+     "ivory",
+     "158002"
+    ],
+    [
+     "katom",
+     "201940"
+    ],
+    [
+     "gamedrive",
+     "14929798398324"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0329",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.8925,
+   "vertical_detected": true,
+   "kind_detected": "batteries",
+   "first_five": [
+    [
+     "bestec",
+     "9508"
+    ],
+    [
+     "bestec",
+     "9140"
+    ],
+    [
+     "bestec",
+     "9702"
+    ],
+    [
+     "bestec",
+     "9494"
+    ],
+    [
+     "bestec",
+     "9496"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0330",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "ipro",
+     "27428"
+    ],
+    [
+     "ipro",
+     "12317"
+    ],
+    [
+     "ivory",
+     "165724"
+    ],
+    [
+     "ivory",
+     "150676"
+    ],
+    [
+     "ivory",
+     "150679"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0331",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "printerdeal",
+     "35207"
+    ],
+    [
+     "shipi",
+     "457574"
+    ],
+    [
+     "dynamica",
+     "9263057"
+    ],
+    [
+     "nextech",
+     "164012"
+    ],
+    [
+     "zol4u",
+     "2935"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.8,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "elec-0332",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.866,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ycp",
+     "7024"
+    ],
+    [
+     "maiz",
+     "16157174530334"
+    ],
+    [
+     "camera",
+     "36945"
+    ],
+    [
+     "katom",
+     "161300"
+    ],
+    [
+     "maiz",
+     "15834483654942"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "elec-0334",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9346,
+   "vertical_detected": true,
+   "kind_detected": "charger",
+   "first_five": [
+    [
+     "bestec",
+     "27580"
+    ],
+    [
+     "itechstore",
+     "39207"
+    ],
+    [
+     "bestec",
+     "6811"
+    ],
+    [
+     "bestec",
+     "23034"
+    ],
+    [
+     "katom",
+     "139196"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0
+  },
+  {
+   "id": "elec-0335",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "smartphone",
+   "first_five": [
+    [
+     "kevaonline",
+     "27840"
+    ],
+    [
+     "kevaonline",
+     "27841"
+    ],
+    [
+     "zol4u",
+     "4401"
+    ],
+    [
+     "zol4u",
+     "2922"
+    ],
+    [
+     "zol4u",
+     "4986"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0338",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9856,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "powercon",
+     "9012919664809"
+    ],
+    [
+     "katom",
+     "195008"
+    ],
+    [
+     "cfix",
+     "33844"
+    ],
+    [
+     "tpc",
+     "510"
+    ],
+    [
+     "tpc",
+     "508"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4
+  },
+  {
+   "id": "elec-0339",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.965,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "shipi",
+     "364037"
+    ],
+    [
+     "onepc",
+     "113728"
+    ],
+    [
+     "tronic",
+     "30451"
+    ],
+    [
+     "tronic",
+     "30465"
+    ],
+    [
+     "onepc",
+     "203185"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "elec-0340",
+   "vertical": "electronics",
+   "source": "shop",
+   "score": 0.9813,
+   "vertical_detected": true,
+   "kind_detected": "tablet",
+   "first_five": [
+    [
+     "onepc",
+     "218562"
+    ],
+    [
+     "onepc",
+     "219093"
+    ],
+    [
+     "onepc",
+     "218563"
+    ],
+    [
+     "kravitz",
+     "10370583396648"
+    ],
+    [
+     "kravitz",
+     "10370581758248"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  }
+ ]
+}
