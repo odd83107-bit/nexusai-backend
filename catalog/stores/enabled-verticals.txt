@@ -121,3 +121,10 @@ magicalnotes
 # general (2026-12-10): kitchenware re-checked on 15 product pages, 15/15 prices match, no club price on the page
 kitchenware
 # general held: hayatos (1 of 10 more pages shows a discount the API price lacks), shlomitplants (delivers to the Haifa area only; 11 rows under 1 ILS), hamachsan (0 rows, server dropped the connection)
+# electrical stores from the owner (2026-12-11): rozenfeld, hometechni (WooCommerce); beancafe, mineralbar, directprice (CashCow, cashcow.py; directprice is sinks/taps/waste disposers, filed under general)
+rozenfeld
+hometechni
+beancafe
+mineralbar
+directprice
+# electrical held 2026-12-11: welovecoffee and electroeshed (403 to outside callers), eliashave (Konimbo script gate "limit_no_referer"; not bypassed)

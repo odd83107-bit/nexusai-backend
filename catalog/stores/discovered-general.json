@@ -1,589 +1,629 @@
 [
-  {
-    "platform": "ucp",
-    "key": "gardencenter",
-    "name": "המרכז לבית ולגינה",
-    "endpoint": "https://gardencenter-eyal.myshopify.com/api/ucp/mcp",
-    "site": "https://www.gardencenter.co.il",
-    "products": 5562,
-    "priced_share": null,
-    "what_it_sells": "משתלה: צמחים, דשנים, ציוד גינון",
-    "sample_titles": [
-      "אלבר סופר | קוטל עשבים בררני לרחבי עלים | 1 ליטר",
-      "דוקרן גינה TerraLux 20W | 12V | אור חם | OMEGA",
-      "דוקרן גינה TerraLux 10W | 12V | אור חם | OMEGA"
-    ],
-    "notes": "",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://www.gardencenter.co.il/products/אלבר-סופר-קוטל-עשבים-בררני-רחבי-עלים-1-ליטר",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "royalpet",
-    "name": "רויאל פט",
-    "site": "https://royalpet.co.il",
-    "products": 4451,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לכלבים וחתולים",
-    "sample_titles": [
-      "דוגסי צ'ו חטיף גבינת יאק לכלבים קראנצ'יס 70 גרם Dogsee Chew Premium Crunchies",
-      "דוגסי צ'ו חטיף גבינת יאק לכלבים מיני פופס 70 גרם Dogsee Chew Premium Mini Pops",
-      "דוגסי צ'ו חטיף גבינת יאק לכלבים פאפיס 70 גרם Dogsee Chew Premium Puffies"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://royalpet.co.il/product/dogsee-chew-premium-crunchies-yak-cheese-treat-70g.html",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "zoolu",
-    "name": "זולו",
-    "site": "https://zoolu.co.il",
-    "products": 3949,
-    "priced_share": 1.0,
-    "what_it_sells": "רשת חנויות חיות: מזון, חטיפים, ציוד",
-    "sample_titles": [
-      "ונפי חטיפים לוח שנה ספירה חג המולד לחתולים 100 גר' מהדורה מוגבלת",
-      "ונפי חטיפים קריסמס מאנצים 124 גר' מהדורה מוגבלת",
-      "ונפי מיקס חטיפים לוח שנה ספירה לאחור חג המולד לכלבים 100 גר' מהדורה מוגבלת"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://zoolu.co.il/product/%d7%95%d7%a0%d7%a4%d7%99-%d7%97%d7%98%d7%99%d7%a4%d7%99%d7%9d-%d7%9c%d7%95%d7%97-%d7%a9%d7%a0%d7%94-%d7%a1%d7%a4%d7%99%d7%a8%d7%94-%d7%97%d7%92-%d7%94%d7%9e%d7%95%d7%9c%d7%93-%d7%9c%d7%97%d7%aa%d7%95/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    },
-    "price_from_page": "product"
-  },
-  {
-    "platform": "woocommerce",
-    "key": "cookshop",
-    "name": "קוק שופ",
-    "site": "https://cookshop.co.il",
-    "products": 3913,
-    "priced_share": 1.0,
-    "what_it_sells": "כלי מטבח, בישול ואפייה",
-    "sample_titles": [
-      "סט סכום מנומר 24 חלקים – ROSO",
-      "סוטז 24 ס\"מ 4 ליטר מנומר ROSO CLASSIC",
-      "מסחטת הדרים חשמלית 75 ואט עם ידית לחיצה סולתם – SOLTAM ELECTRIC"
-    ],
-    "notes": "",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://cookshop.co.il/מוצר/%d7%a1%d7%98-%d7%a1%d7%9b%d7%95%d7%9d-%d7%9e%d7%a0%d7%95%d7%9e%d7%a8-24-%d7%97%d7%9c%d7%a7%d7%99%d7%9d-roso/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "chabadstore",
-    "name": "חב\"ד סטור",
-    "site": "https://www.chabadstore.co.il",
-    "products": 3716,
-    "priced_share": 1.0,
-    "what_it_sells": "יודאיקה ותשמישי קדושה, ספרי קודש",
-    "sample_titles": [
-      "שטנדר מעץ עם פלקטה דמוי עור ואותיות בולטות בזהב \"משולשים\" 38×29 ס\"מ",
-      "שטנדר מעץ עם פלקטה דמוי עור 38×30 ס\"מ",
-      "שטנדר מעץ לבן עם פלקטה דמוי עור ואותיות בולטות בכסף \"משולשים\" 38×29 ס\"מ"
-    ],
-    "notes": "גם ספרי קודש; רוב הקטלוג יודאיקה",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://www.chabadstore.co.il/product/%d7%a9%d7%98%d7%a0%d7%93%d7%a8-%d7%9e%d7%a2%d7%a5-%d7%a2%d7%9d-%d7%a4%d7%9c%d7%a7%d7%98%d7%94-%d7%93%d7%9e%d7%95%d7%99-%d7%a2%d7%95%d7%a8-%d7%95%d7%90%d7%95%d7%aa%d7%99%d7%95%d7%aa-%d7%91%d7%95-3/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "michlol",
-    "name": "מכלול",
-    "site": "https://michlol.co.il",
-    "products": 3656,
-    "priced_share": 1.0,
-    "what_it_sells": "רשת כלי כתיבה וציוד משרדי",
-    "sample_titles": [
-      "סט 3 מח. ספירל A4 אורבן 70גר נושא 1 EARTH שורה",
-      "טוש מחיק שטדלר 351B ראש שטוח",
-      "סט 3 עטי פוינט K-POP Demon Hunters סטבילו"
-    ],
-    "notes": "'החל מ' בדף המוצר למוצרים עם וריאנטים",
-    "vertical": "office",
-    "evidence": {
-      "product_page": "https://michlol.co.il/product/%d7%a1%d7%98-3-%d7%9e%d7%97-%d7%a1%d7%a4%d7%99%d7%a8%d7%9c-a4-%d7%90%d7%95%d7%a8%d7%91%d7%9f-%d7%a0%d7%95%d7%a9%d7%90-1-earth-%d7%a9%d7%95%d7%a8%d7%94/",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "החל מ"
-      ],
-      "home_phrases": []
-    },
-    "price_from_page": "product"
-  },
-  {
-    "platform": "woocommerce",
-    "key": "petplanet",
-    "name": "פט פלאנט",
-    "site": "https://petplanet.co.il",
-    "products": 3491,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לחיות מחמד",
-    "sample_titles": [
-      "פרופאק אולטימייט מגזע גדול עוף ואורז",
-      "פרופאק אולטימייט – עוף ואורז חום",
-      "פרמיו טוויסט טונה וסלמון 78 גרם"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://petplanet.co.il/כלבים/מזון-לכלבים-בוגרים/%d7%a4%d7%a8%d7%95%d7%a4%d7%90%d7%a7-%d7%90%d7%95%d7%9c%d7%98%d7%99%d7%9e%d7%99%d7%99%d7%98-%d7%9c%d7%9b%d7%9c%d7%91%d7%99%d7%9d-%d7%91%d7%95%d7%92%d7%a8%d7%99%d7%9d-%d7%9e%d7%92%d7%96%d7%a2-%d7%92",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "speedog",
-    "name": "ספידוג",
-    "site": "https://speedog.co.il",
-    "products": 2571,
-    "priced_share": 1.0,
-    "what_it_sells": "רשת חנויות חיות: מזון וציוד לכלבים וחתולים",
-    "sample_titles": [
-      "חטיף בונזו רול בקר דנטלי 40 גרם",
-      "מעדן פנסי לחתול פטה בקר 85 גרם",
-      "בונזו כלב סניור 15 ק\"ג"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://speedog.co.il/product/%d7%97%d7%98%d7%99%d7%a3-%d7%91%d7%95%d7%a0%d7%96%d7%95-%d7%a8%d7%95%d7%9c-%d7%91%d7%a7%d7%a8-%d7%93%d7%a0%d7%98%d7%9c%d7%99-40-%d7%92%d7%a8%d7%9d/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "jungle",
-    "name": "ג'ונגל",
-    "site": "https://www.jungle-club.co.il",
-    "products": 2200,
-    "priced_share": 1.0,
-    "what_it_sells": "רשת חנויות חיות (14 סניפים)",
-    "sample_titles": [
-      "פרו סיינס בוגר ג.ק מסורס כבש 2 ק\"ג Pro Science",
-      "בונאסיבו גור כבש 3 ק\"ג",
-      "יוליוס K-9 מקלות דנטליים ורוזמרין 70 גרם"
-    ],
-    "notes": "חלק מהמוצרים בווריאנטים ('החל מ') - Extra משמיט טווח מחירים",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://www.jungle-club.co.il/product/%d7%a4%d7%a8%d7%95-%d7%a1%d7%99%d7%99%d7%a0%d7%a1-%d7%91%d7%95%d7%92%d7%a8-%d7%92-%d7%a7-%d7%9e%d7%a1%d7%95%d7%a8%d7%a1-%d7%9b%d7%91%d7%a9-2-%d7%a7%d7%92-pro-science/",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "החל מ"
-      ],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "shlomitplants",
-    "name": "משתלת שלומית",
-    "site": "https://shlomit-plants.co.il",
-    "products": 2073,
-    "priced_share": 1.0,
-    "what_it_sells": "צמחים ועציצים",
-    "sample_titles": [
-      "אלוקסיה אנטורו ולווט",
-      "אפיפילום אדום קצה ק.15",
-      "אלוקסיה מקרוריזה ספלאש"
-    ],
-    "notes": "משתלה בכפר ביאליק; משלוחים בעיקר לחיפה, הקריות והסביבה; 'החל מ' בגדלים",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://shlomit-plants.co.il/product/%d7%90%d7%9c%d7%95%d7%a7%d7%a1%d7%99%d7%94-%d7%90%d7%a0%d7%98%d7%95%d7%a8%d7%95-%d7%95%d7%9c%d7%95%d7%95%d7%98/",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "החל מ"
-      ],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "petpoint",
-    "name": "פט פוינט",
-    "endpoint": "https://new-petpoint.myshopify.com/api/ucp/mcp",
-    "site": "https://petpoint.co.il",
-    "products": 1911,
-    "priced_share": null,
-    "what_it_sells": "סופרמרקט לחיות מחמד",
-    "sample_titles": [
-      "ורסלה לגה קריספי מוזלי שרקן",
-      "אוריג'ן מזון לכלב גזע גדול 11.4 ק\"ג",
-      "האגן פריים תוסף ויטמינים לתוכים 30גרם"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://petpoint.co.il/products/קריספי-לשרקנים-תפזורת-20קג",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "hayatos",
-    "name": "חייתוס",
-    "site": "https://hayatos.co.il",
-    "products": 1870,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לבעלי חיים",
-    "sample_titles": [
-      "קונג ת. חתול בובת קטניפ עכבר חום",
-      "סקוויז צפצפני שלישיה M כחול",
-      "קונג האכלה וובלר L"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://hayatos.co.il/product/%d7%a7%d7%95%d7%a0%d7%92-%d7%aa-%d7%97%d7%aa%d7%95%d7%9c-%d7%91%d7%95%d7%91%d7%aa-%d7%a7%d7%98%d7%a0%d7%99%d7%a4-%d7%a2%d7%9b%d7%91%d7%a8-%d7%97%d7%95%d7%9d/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "olamahay",
-    "name": "קניון עולם החי",
-    "site": "https://olamahay.co.il",
-    "products": 1769,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לכלבים, חתולים ועוד",
-    "sample_titles": [
-      "ריבוס קערת נירוסטה שחורה 18 סמ 1 יחידה",
-      "ריבוס קערת נירוסטה שחורה 15.5 סמ 1 יחידה",
-      "ריבוס קערת נירוסטה שחורה 12 סמ 1 יחידה"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://olamahay.co.il/item-info/5040/%d7%9b%d7%9c%d7%99-%d7%90%d7%95%d7%9b%d7%9c-%d7%95%d7%a9%d7%aa%d7%99%d7%94-%d7%9c%d7%97%d7%aa%d7%95%d7%9c/%d7%a8%d7%99%d7%91%d7%95%d7%a1-%d7%a7%d7%a2%d7%a8%d7%aa-%d7%a0%d7%99%d7%a8%d7%95%d7%a1%d7%98%d7%94-%d7%a9%d7%97%d7%95%d7%a8%d7%94-18-%d7%a1%d7%9e-1-%d7%99%d7%97%d7%99%d7%93%d7%94/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "kitchenware",
-    "name": "Kitchen Ware",
-    "site": "https://www.kitchenware.co.il",
-    "products": 1753,
-    "priced_share": 1.0,
-    "what_it_sells": "כלי מטבח, שולחן ואפייה",
-    "sample_titles": [
-      "צלחת עוגה 17 ס”מ, Teal קורנינג, תוצרת ארה”ב",
-      "בקבוק ילדים CLEANABLE בנות ים 414 מ”ל מבית CONTIGO",
-      "סיר אובלי 35 ס”מ 8.5 ליטר צבע שחור מבית CHASSEUR"
-    ],
-    "notes": "",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://www.kitchenware.co.il/product/%d7%a6%d7%9c%d7%97%d7%aa-%d7%a2%d7%95%d7%92%d7%94-17-%d7%a1%d7%9e-teal-%d7%a7%d7%95%d7%a8%d7%a0%d7%99%d7%a0%d7%92-%d7%aa%d7%95%d7%a6%d7%a8%d7%aa-%d7%90%d7%a8%d7%94%d7%91/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "zer4u",
-    "name": "זר פור יו",
-    "endpoint": "https://zer4u2000.myshopify.com/api/ucp/mcp",
-    "site": "https://zer4u.co.il",
-    "products": 1390,
-    "priced_share": null,
-    "what_it_sells": "פרחים, עציצים ומתנות",
-    "sample_titles": [
-      "זר רגעי קיץ רגיל",
-      "תרומה לעמותת חיים",
-      "שדה של טוליפים וקאווה"
-    ],
-    "notes": "זרים ומשלוחי פרחים, עציצים",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://zer4u.co.il/products/8018070124",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "hamachsan",
-    "name": "המחסן החד פעמי",
-    "site": "https://www.hamachsan.co.il",
-    "products": 745,
-    "priced_share": 0.92,
-    "what_it_sells": "כלים חד פעמיים ומוצרי אירוח",
-    "sample_titles": [
-      "מוצר",
-      "מוצר",
-      "מדבקות עגולות 24 יחי"
-    ],
-    "notes": "מחירים ליחידה קטנה; חלק לעסקים",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://www.hamachsan.co.il/product/%d7%9e%d7%93%d7%91%d7%a7%d7%95%d7%aa-%d7%a2%d7%92%d7%95%d7%9c%d7%95%d7%aa-24-%d7%99%d7%97%d7%99/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "officeshop",
-    "name": "אופיס שופ",
-    "site": "https://www.officeshop.co.il",
-    "products": 515,
-    "priced_share": 0.96,
-    "what_it_sells": "ריהוט משרדי",
-    "sample_titles": [
-      "כסא מעבדה מקצועי – שרפרף PU עגול",
-      "כסא מעבדה מקצועי – שרפרף PU ארגונומי כולל מדרך",
-      "ארון מתכת משרדי 2 דלתות 195X86X43 במבחר צבעי אפוקסי"
-    ],
-    "notes": "'הצעת מחיר' נוסף לכפתור הקנייה; ייצור עצמי",
-    "vertical": "office",
-    "evidence": {
-      "product_page": "https://www.officeshop.co.il/product/%d7%9b%d7%a1%d7%90-%d7%9e%d7%a2%d7%91%d7%93%d7%94-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99-%d7%a9%d7%a8%d7%a4%d7%a8%d7%a3-pu-%d7%a2%d7%92%d7%95%d7%9c/",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "הצעת מחיר"
-      ],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "mashtelaonline",
-    "name": "משתלה אונליין",
-    "endpoint": "https://567292-93.myshopify.com/api/ucp/mcp",
-    "site": "https://mashtelaonline.co.il",
-    "products": 512,
-    "priced_share": null,
-    "what_it_sells": "צמחים, עצים, עציצים",
-    "order_minimum": "מינימום הזמנה 200 ₪ למוצרים גדולים (נמצא בדף המוצר, 11.12.2026)",
-    "sample_titles": [
-      "כד רגליים לעציץ 10 ליטר",
-      "טוף 1 ליטר",
-      "מנורת גידול לצמחים (נורה בהברגה רגילה)"
-    ],
-    "notes": "'החל מ' בגדלים",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://mashtelaonline.co.il/products/כד-רגליים-לעציץ-10-ליטר",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "החל מ"
-      ],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "petsmall",
-    "name": "PetsMall",
-    "site": "https://www.petsmall.co.il",
-    "products": 465,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לחיות מחמד",
-    "sample_titles": [
-      "רויאל קנין מיני אדולט 4 ק\"ג",
-      "שימורים לכלב גולדן דוג בטעם בשר צבי 415 גר",
-      "שימורים לכלב גולדן דוג בטעם עוף 415 גר"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://www.petsmall.co.il/product/%d7%a8%d7%95%d7%99%d7%90%d7%9c-%d7%a7%d7%a0%d7%99%d7%9f-%d7%9e%d7%99%d7%a0%d7%99-%d7%90%d7%93%d7%95%d7%9c%d7%98-4-%d7%a7%d7%92/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "petparadise",
-    "fetch_type": true,
-    "name": "Pet Paradise",
-    "endpoint": "https://bcfwvn-ez.myshopify.com/api/ucp/mcp",
-    "site": "https://petparadise.co.il",
-    "products": 299,
-    "priced_share": null,
-    "what_it_sells": "מזון וציוד לכלבים וחתולים",
-    "sample_titles": [
-      "מיטת ונציה קורדרוי אפורה - לכלבים וחתולים",
-      "סט טיול לונדון – רתמה, קולר, רצועה ומחזיק שקיות לכלב",
-      "סט טיול פיקניק – רתמה, קולר, רצועה ומחזיק שקיות לכלב"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://petparadise.co.il/products/מיטת-ונציה-קורדרוי-אפורה-לכלבים-וחתולים",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "plantit",
-    "name": "PLANT IT",
-    "site": "https://www.plantit.co.il",
-    "products": 284,
-    "priced_share": 1.0,
-    "what_it_sells": "צמחים ועציצים לבית",
-    "sample_titles": [
-      "כלי השרשה כרמל",
-      "כלי השרשה ערוגות",
-      "כלי השרשה חצבה"
-    ],
-    "notes": "",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://www.plantit.co.il/product/%d7%9b%d7%9c%d7%99-%d7%94%d7%a9%d7%a8%d7%a9%d7%94-%d7%9b%d7%a8%d7%9e%d7%9c/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "babyplanet",
-    "name": "בייבי פלאנט",
-    "site": "https://www.babyplanet.co.il",
-    "products": 256,
-    "priced_share": 1.0,
-    "what_it_sells": "מוצרי תינוקות וצעצועים",
-    "sample_titles": [
-      "נעל ראשונה לתינוק – מיקי מאוס",
-      "מסלול לולאה לופ עם 2מכוניות",
-      "סל אחסון מבית דיסני פו הדב מתאים לכוורת"
-    ],
-    "notes": "",
-    "vertical": "baby",
-    "evidence": {
-      "product_page": "https://www.babyplanet.co.il/shop/%d7%a0%d7%a2%d7%9c-%d7%a8%d7%90%d7%a9%d7%95%d7%a0%d7%94-%d7%9c%d7%aa%d7%99%d7%a0%d7%95%d7%a7-%d7%9e%d7%99%d7%a7%d7%99-%d7%9e%d7%90%d7%95%d7%a1/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "woocommerce",
-    "key": "petco",
-    "name": "פיטקו נצרת",
-    "site": "https://petco.co.il",
-    "products": 223,
-    "priced_share": 1.0,
-    "what_it_sells": "מזון וציוד לחיות מחמד",
-    "sample_titles": [
-      "עצם לעיסה דחוסה לכלבים 20.3 ס״מ (8 אינץ׳) – חטיף לעיסה",
-      "עצם לעיסה דחוסה לכלבים 25.4 ס״מ (10 אינץ׳) – חטיף לעיסה",
-      "שימורי פריסקיז פטה כבד ועוף לחתולים 156 גרם – Friskies"
-    ],
-    "notes": "",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://petco.co.il/product/compressed-dog-chew-bone-8-inch/",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "tupperware",
-    "name": "טאפרוור ישראל",
-    "endpoint": "https://tupperwareil.myshopify.com/api/ucp/mcp",
-    "site": "https://tupperware.co.il",
-    "products": 209,
-    "priced_share": null,
-    "what_it_sells": "כלי אחסון ומטבח",
-    "sample_titles": [
-      "קופסאות סנדוויץ׳ בעיצוב כריסמס",
-      "קערה מודולרית 3 ליטר",
-      "קערה מודולרית 4 ליטר"
-    ],
-    "notes": "",
-    "vertical": "home",
-    "evidence": {
-      "product_page": "https://tupperware.co.il/products/קופסאות-סנדוויץ-בעיצוב-כריסמס",
-      "buy_button_seen": true,
-      "blocking_phrases": [],
-      "home_phrases": []
-    }
-  },
-  {
-    "platform": "ucp",
-    "key": "bark",
-    "name": "BARK",
-    "endpoint": "https://4walkers.myshopify.com/api/ucp/mcp",
-    "site": "https://bark.co.il",
-    "products": 27,
-    "priced_share": null,
-    "what_it_sells": "חטיפים טבעיים לכלבים",
-    "sample_titles": [
-      "קוביות חזה ברווז | חטיפי הנריס",
-      "הנריס - קוביות סלמון לאילוף",
-      "קוביות כבד בקר | חטיפי הנריס"
-    ],
-    "notes": "27 מוצרים; 'החל מ' בגדלים",
-    "vertical": "pets",
-    "evidence": {
-      "product_page": "https://bark.co.il/products/duck-bytes",
-      "buy_button_seen": true,
-      "blocking_phrases": [
-        "החל מ"
-      ],
-      "home_phrases": [
-        "החל מ"
-      ]
-    }
+ {
+  "platform": "ucp",
+  "key": "gardencenter",
+  "name": "המרכז לבית ולגינה",
+  "endpoint": "https://gardencenter-eyal.myshopify.com/api/ucp/mcp",
+  "site": "https://www.gardencenter.co.il",
+  "products": 5562,
+  "priced_share": null,
+  "what_it_sells": "משתלה: צמחים, דשנים, ציוד גינון",
+  "sample_titles": [
+   "אלבר סופר | קוטל עשבים בררני לרחבי עלים | 1 ליטר",
+   "דוקרן גינה TerraLux 20W | 12V | אור חם | OMEGA",
+   "דוקרן גינה TerraLux 10W | 12V | אור חם | OMEGA"
+  ],
+  "notes": "",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://www.gardencenter.co.il/products/אלבר-סופר-קוטל-עשבים-בררני-רחבי-עלים-1-ליטר",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
   }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "royalpet",
+  "name": "רויאל פט",
+  "site": "https://royalpet.co.il",
+  "products": 4451,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לכלבים וחתולים",
+  "sample_titles": [
+   "דוגסי צ'ו חטיף גבינת יאק לכלבים קראנצ'יס 70 גרם Dogsee Chew Premium Crunchies",
+   "דוגסי צ'ו חטיף גבינת יאק לכלבים מיני פופס 70 גרם Dogsee Chew Premium Mini Pops",
+   "דוגסי צ'ו חטיף גבינת יאק לכלבים פאפיס 70 גרם Dogsee Chew Premium Puffies"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://royalpet.co.il/product/dogsee-chew-premium-crunchies-yak-cheese-treat-70g.html",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "zoolu",
+  "name": "זולו",
+  "site": "https://zoolu.co.il",
+  "products": 3949,
+  "priced_share": 1.0,
+  "what_it_sells": "רשת חנויות חיות: מזון, חטיפים, ציוד",
+  "sample_titles": [
+   "ונפי חטיפים לוח שנה ספירה חג המולד לחתולים 100 גר' מהדורה מוגבלת",
+   "ונפי חטיפים קריסמס מאנצים 124 גר' מהדורה מוגבלת",
+   "ונפי מיקס חטיפים לוח שנה ספירה לאחור חג המולד לכלבים 100 גר' מהדורה מוגבלת"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://zoolu.co.il/product/%d7%95%d7%a0%d7%a4%d7%99-%d7%97%d7%98%d7%99%d7%a4%d7%99%d7%9d-%d7%9c%d7%95%d7%97-%d7%a9%d7%a0%d7%94-%d7%a1%d7%a4%d7%99%d7%a8%d7%94-%d7%97%d7%92-%d7%94%d7%9e%d7%95%d7%9c%d7%93-%d7%9c%d7%97%d7%aa%d7%95/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  },
+  "price_from_page": "product"
+ },
+ {
+  "platform": "woocommerce",
+  "key": "cookshop",
+  "name": "קוק שופ",
+  "site": "https://cookshop.co.il",
+  "products": 3913,
+  "priced_share": 1.0,
+  "what_it_sells": "כלי מטבח, בישול ואפייה",
+  "sample_titles": [
+   "סט סכום מנומר 24 חלקים – ROSO",
+   "סוטז 24 ס\"מ 4 ליטר מנומר ROSO CLASSIC",
+   "מסחטת הדרים חשמלית 75 ואט עם ידית לחיצה סולתם – SOLTAM ELECTRIC"
+  ],
+  "notes": "",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://cookshop.co.il/מוצר/%d7%a1%d7%98-%d7%a1%d7%9b%d7%95%d7%9d-%d7%9e%d7%a0%d7%95%d7%9e%d7%a8-24-%d7%97%d7%9c%d7%a7%d7%99%d7%9d-roso/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "chabadstore",
+  "name": "חב\"ד סטור",
+  "site": "https://www.chabadstore.co.il",
+  "products": 3716,
+  "priced_share": 1.0,
+  "what_it_sells": "יודאיקה ותשמישי קדושה, ספרי קודש",
+  "sample_titles": [
+   "שטנדר מעץ עם פלקטה דמוי עור ואותיות בולטות בזהב \"משולשים\" 38×29 ס\"מ",
+   "שטנדר מעץ עם פלקטה דמוי עור 38×30 ס\"מ",
+   "שטנדר מעץ לבן עם פלקטה דמוי עור ואותיות בולטות בכסף \"משולשים\" 38×29 ס\"מ"
+  ],
+  "notes": "גם ספרי קודש; רוב הקטלוג יודאיקה",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://www.chabadstore.co.il/product/%d7%a9%d7%98%d7%a0%d7%93%d7%a8-%d7%9e%d7%a2%d7%a5-%d7%a2%d7%9d-%d7%a4%d7%9c%d7%a7%d7%98%d7%94-%d7%93%d7%9e%d7%95%d7%99-%d7%a2%d7%95%d7%a8-%d7%95%d7%90%d7%95%d7%aa%d7%99%d7%95%d7%aa-%d7%91%d7%95-3/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "michlol",
+  "name": "מכלול",
+  "site": "https://michlol.co.il",
+  "products": 3656,
+  "priced_share": 1.0,
+  "what_it_sells": "רשת כלי כתיבה וציוד משרדי",
+  "sample_titles": [
+   "סט 3 מח. ספירל A4 אורבן 70גר נושא 1 EARTH שורה",
+   "טוש מחיק שטדלר 351B ראש שטוח",
+   "סט 3 עטי פוינט K-POP Demon Hunters סטבילו"
+  ],
+  "notes": "'החל מ' בדף המוצר למוצרים עם וריאנטים",
+  "vertical": "office",
+  "evidence": {
+   "product_page": "https://michlol.co.il/product/%d7%a1%d7%98-3-%d7%9e%d7%97-%d7%a1%d7%a4%d7%99%d7%a8%d7%9c-a4-%d7%90%d7%95%d7%a8%d7%91%d7%9f-%d7%a0%d7%95%d7%a9%d7%90-1-earth-%d7%a9%d7%95%d7%a8%d7%94/",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "החל מ"
+   ],
+   "home_phrases": []
+  },
+  "price_from_page": "product"
+ },
+ {
+  "platform": "woocommerce",
+  "key": "petplanet",
+  "name": "פט פלאנט",
+  "site": "https://petplanet.co.il",
+  "products": 3491,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לחיות מחמד",
+  "sample_titles": [
+   "פרופאק אולטימייט מגזע גדול עוף ואורז",
+   "פרופאק אולטימייט – עוף ואורז חום",
+   "פרמיו טוויסט טונה וסלמון 78 גרם"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://petplanet.co.il/כלבים/מזון-לכלבים-בוגרים/%d7%a4%d7%a8%d7%95%d7%a4%d7%90%d7%a7-%d7%90%d7%95%d7%9c%d7%98%d7%99%d7%9e%d7%99%d7%99%d7%98-%d7%9c%d7%9b%d7%9c%d7%91%d7%99%d7%9d-%d7%91%d7%95%d7%92%d7%a8%d7%99%d7%9d-%d7%9e%d7%92%d7%96%d7%a2-%d7%92",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "speedog",
+  "name": "ספידוג",
+  "site": "https://speedog.co.il",
+  "products": 2571,
+  "priced_share": 1.0,
+  "what_it_sells": "רשת חנויות חיות: מזון וציוד לכלבים וחתולים",
+  "sample_titles": [
+   "חטיף בונזו רול בקר דנטלי 40 גרם",
+   "מעדן פנסי לחתול פטה בקר 85 גרם",
+   "בונזו כלב סניור 15 ק\"ג"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://speedog.co.il/product/%d7%97%d7%98%d7%99%d7%a3-%d7%91%d7%95%d7%a0%d7%96%d7%95-%d7%a8%d7%95%d7%9c-%d7%91%d7%a7%d7%a8-%d7%93%d7%a0%d7%98%d7%9c%d7%99-40-%d7%92%d7%a8%d7%9d/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "jungle",
+  "name": "ג'ונגל",
+  "site": "https://www.jungle-club.co.il",
+  "products": 2200,
+  "priced_share": 1.0,
+  "what_it_sells": "רשת חנויות חיות (14 סניפים)",
+  "sample_titles": [
+   "פרו סיינס בוגר ג.ק מסורס כבש 2 ק\"ג Pro Science",
+   "בונאסיבו גור כבש 3 ק\"ג",
+   "יוליוס K-9 מקלות דנטליים ורוזמרין 70 גרם"
+  ],
+  "notes": "חלק מהמוצרים בווריאנטים ('החל מ') - Extra משמיט טווח מחירים",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://www.jungle-club.co.il/product/%d7%a4%d7%a8%d7%95-%d7%a1%d7%99%d7%99%d7%a0%d7%a1-%d7%91%d7%95%d7%92%d7%a8-%d7%92-%d7%a7-%d7%9e%d7%a1%d7%95%d7%a8%d7%a1-%d7%9b%d7%91%d7%a9-2-%d7%a7%d7%92-pro-science/",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "החל מ"
+   ],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "shlomitplants",
+  "name": "משתלת שלומית",
+  "site": "https://shlomit-plants.co.il",
+  "products": 2073,
+  "priced_share": 1.0,
+  "what_it_sells": "צמחים ועציצים",
+  "sample_titles": [
+   "אלוקסיה אנטורו ולווט",
+   "אפיפילום אדום קצה ק.15",
+   "אלוקסיה מקרוריזה ספלאש"
+  ],
+  "notes": "משתלה בכפר ביאליק; משלוחים בעיקר לחיפה, הקריות והסביבה; 'החל מ' בגדלים",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://shlomit-plants.co.il/product/%d7%90%d7%9c%d7%95%d7%a7%d7%a1%d7%99%d7%94-%d7%90%d7%a0%d7%98%d7%95%d7%a8%d7%95-%d7%95%d7%9c%d7%95%d7%95%d7%98/",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "החל מ"
+   ],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "petpoint",
+  "name": "פט פוינט",
+  "endpoint": "https://new-petpoint.myshopify.com/api/ucp/mcp",
+  "site": "https://petpoint.co.il",
+  "products": 1911,
+  "priced_share": null,
+  "what_it_sells": "סופרמרקט לחיות מחמד",
+  "sample_titles": [
+   "ורסלה לגה קריספי מוזלי שרקן",
+   "אוריג'ן מזון לכלב גזע גדול 11.4 ק\"ג",
+   "האגן פריים תוסף ויטמינים לתוכים 30גרם"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://petpoint.co.il/products/קריספי-לשרקנים-תפזורת-20קג",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "hayatos",
+  "name": "חייתוס",
+  "site": "https://hayatos.co.il",
+  "products": 1870,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לבעלי חיים",
+  "sample_titles": [
+   "קונג ת. חתול בובת קטניפ עכבר חום",
+   "סקוויז צפצפני שלישיה M כחול",
+   "קונג האכלה וובלר L"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://hayatos.co.il/product/%d7%a7%d7%95%d7%a0%d7%92-%d7%aa-%d7%97%d7%aa%d7%95%d7%9c-%d7%91%d7%95%d7%91%d7%aa-%d7%a7%d7%98%d7%a0%d7%99%d7%a4-%d7%a2%d7%9b%d7%91%d7%a8-%d7%97%d7%95%d7%9d/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "olamahay",
+  "name": "קניון עולם החי",
+  "site": "https://olamahay.co.il",
+  "products": 1769,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לכלבים, חתולים ועוד",
+  "sample_titles": [
+   "ריבוס קערת נירוסטה שחורה 18 סמ 1 יחידה",
+   "ריבוס קערת נירוסטה שחורה 15.5 סמ 1 יחידה",
+   "ריבוס קערת נירוסטה שחורה 12 סמ 1 יחידה"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://olamahay.co.il/item-info/5040/%d7%9b%d7%9c%d7%99-%d7%90%d7%95%d7%9b%d7%9c-%d7%95%d7%a9%d7%aa%d7%99%d7%94-%d7%9c%d7%97%d7%aa%d7%95%d7%9c/%d7%a8%d7%99%d7%91%d7%95%d7%a1-%d7%a7%d7%a2%d7%a8%d7%aa-%d7%a0%d7%99%d7%a8%d7%95%d7%a1%d7%98%d7%94-%d7%a9%d7%97%d7%95%d7%a8%d7%94-18-%d7%a1%d7%9e-1-%d7%99%d7%97%d7%99%d7%93%d7%94/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "kitchenware",
+  "name": "Kitchen Ware",
+  "site": "https://www.kitchenware.co.il",
+  "products": 1753,
+  "priced_share": 1.0,
+  "what_it_sells": "כלי מטבח, שולחן ואפייה",
+  "sample_titles": [
+   "צלחת עוגה 17 ס”מ, Teal קורנינג, תוצרת ארה”ב",
+   "בקבוק ילדים CLEANABLE בנות ים 414 מ”ל מבית CONTIGO",
+   "סיר אובלי 35 ס”מ 8.5 ליטר צבע שחור מבית CHASSEUR"
+  ],
+  "notes": "",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://www.kitchenware.co.il/product/%d7%a6%d7%9c%d7%97%d7%aa-%d7%a2%d7%95%d7%92%d7%94-17-%d7%a1%d7%9e-teal-%d7%a7%d7%95%d7%a8%d7%a0%d7%99%d7%a0%d7%92-%d7%aa%d7%95%d7%a6%d7%a8%d7%aa-%d7%90%d7%a8%d7%94%d7%91/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "zer4u",
+  "name": "זר פור יו",
+  "endpoint": "https://zer4u2000.myshopify.com/api/ucp/mcp",
+  "site": "https://zer4u.co.il",
+  "products": 1390,
+  "priced_share": null,
+  "what_it_sells": "פרחים, עציצים ומתנות",
+  "sample_titles": [
+   "זר רגעי קיץ רגיל",
+   "תרומה לעמותת חיים",
+   "שדה של טוליפים וקאווה"
+  ],
+  "notes": "זרים ומשלוחי פרחים, עציצים",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://zer4u.co.il/products/8018070124",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "hamachsan",
+  "name": "המחסן החד פעמי",
+  "site": "https://www.hamachsan.co.il",
+  "products": 745,
+  "priced_share": 0.92,
+  "what_it_sells": "כלים חד פעמיים ומוצרי אירוח",
+  "sample_titles": [
+   "מוצר",
+   "מוצר",
+   "מדבקות עגולות 24 יחי"
+  ],
+  "notes": "מחירים ליחידה קטנה; חלק לעסקים",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://www.hamachsan.co.il/product/%d7%9e%d7%93%d7%91%d7%a7%d7%95%d7%aa-%d7%a2%d7%92%d7%95%d7%9c%d7%95%d7%aa-24-%d7%99%d7%97%d7%99/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "officeshop",
+  "name": "אופיס שופ",
+  "site": "https://www.officeshop.co.il",
+  "products": 515,
+  "priced_share": 0.96,
+  "what_it_sells": "ריהוט משרדי",
+  "sample_titles": [
+   "כסא מעבדה מקצועי – שרפרף PU עגול",
+   "כסא מעבדה מקצועי – שרפרף PU ארגונומי כולל מדרך",
+   "ארון מתכת משרדי 2 דלתות 195X86X43 במבחר צבעי אפוקסי"
+  ],
+  "notes": "'הצעת מחיר' נוסף לכפתור הקנייה; ייצור עצמי",
+  "vertical": "office",
+  "evidence": {
+   "product_page": "https://www.officeshop.co.il/product/%d7%9b%d7%a1%d7%90-%d7%9e%d7%a2%d7%91%d7%93%d7%94-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99-%d7%a9%d7%a8%d7%a4%d7%a8%d7%a3-pu-%d7%a2%d7%92%d7%95%d7%9c/",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "הצעת מחיר"
+   ],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "mashtelaonline",
+  "name": "משתלה אונליין",
+  "endpoint": "https://567292-93.myshopify.com/api/ucp/mcp",
+  "site": "https://mashtelaonline.co.il",
+  "products": 512,
+  "priced_share": null,
+  "what_it_sells": "צמחים, עצים, עציצים",
+  "order_minimum": "מינימום הזמנה 200 ₪ למוצרים גדולים (נמצא בדף המוצר, 11.12.2026)",
+  "sample_titles": [
+   "כד רגליים לעציץ 10 ליטר",
+   "טוף 1 ליטר",
+   "מנורת גידול לצמחים (נורה בהברגה רגילה)"
+  ],
+  "notes": "'החל מ' בגדלים",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://mashtelaonline.co.il/products/כד-רגליים-לעציץ-10-ליטר",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "החל מ"
+   ],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "petsmall",
+  "name": "PetsMall",
+  "site": "https://www.petsmall.co.il",
+  "products": 465,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לחיות מחמד",
+  "sample_titles": [
+   "רויאל קנין מיני אדולט 4 ק\"ג",
+   "שימורים לכלב גולדן דוג בטעם בשר צבי 415 גר",
+   "שימורים לכלב גולדן דוג בטעם עוף 415 גר"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://www.petsmall.co.il/product/%d7%a8%d7%95%d7%99%d7%90%d7%9c-%d7%a7%d7%a0%d7%99%d7%9f-%d7%9e%d7%99%d7%a0%d7%99-%d7%90%d7%93%d7%95%d7%9c%d7%98-4-%d7%a7%d7%92/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "petparadise",
+  "fetch_type": true,
+  "name": "Pet Paradise",
+  "endpoint": "https://bcfwvn-ez.myshopify.com/api/ucp/mcp",
+  "site": "https://petparadise.co.il",
+  "products": 299,
+  "priced_share": null,
+  "what_it_sells": "מזון וציוד לכלבים וחתולים",
+  "sample_titles": [
+   "מיטת ונציה קורדרוי אפורה - לכלבים וחתולים",
+   "סט טיול לונדון – רתמה, קולר, רצועה ומחזיק שקיות לכלב",
+   "סט טיול פיקניק – רתמה, קולר, רצועה ומחזיק שקיות לכלב"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://petparadise.co.il/products/מיטת-ונציה-קורדרוי-אפורה-לכלבים-וחתולים",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "plantit",
+  "name": "PLANT IT",
+  "site": "https://www.plantit.co.il",
+  "products": 284,
+  "priced_share": 1.0,
+  "what_it_sells": "צמחים ועציצים לבית",
+  "sample_titles": [
+   "כלי השרשה כרמל",
+   "כלי השרשה ערוגות",
+   "כלי השרשה חצבה"
+  ],
+  "notes": "",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://www.plantit.co.il/product/%d7%9b%d7%9c%d7%99-%d7%94%d7%a9%d7%a8%d7%a9%d7%94-%d7%9b%d7%a8%d7%9e%d7%9c/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "babyplanet",
+  "name": "בייבי פלאנט",
+  "site": "https://www.babyplanet.co.il",
+  "products": 256,
+  "priced_share": 1.0,
+  "what_it_sells": "מוצרי תינוקות וצעצועים",
+  "sample_titles": [
+   "נעל ראשונה לתינוק – מיקי מאוס",
+   "מסלול לולאה לופ עם 2מכוניות",
+   "סל אחסון מבית דיסני פו הדב מתאים לכוורת"
+  ],
+  "notes": "",
+  "vertical": "baby",
+  "evidence": {
+   "product_page": "https://www.babyplanet.co.il/shop/%d7%a0%d7%a2%d7%9c-%d7%a8%d7%90%d7%a9%d7%95%d7%a0%d7%94-%d7%9c%d7%aa%d7%99%d7%a0%d7%95%d7%a7-%d7%9e%d7%99%d7%a7%d7%99-%d7%9e%d7%90%d7%95%d7%a1/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "woocommerce",
+  "key": "petco",
+  "name": "פיטקו נצרת",
+  "site": "https://petco.co.il",
+  "products": 223,
+  "priced_share": 1.0,
+  "what_it_sells": "מזון וציוד לחיות מחמד",
+  "sample_titles": [
+   "עצם לעיסה דחוסה לכלבים 20.3 ס״מ (8 אינץ׳) – חטיף לעיסה",
+   "עצם לעיסה דחוסה לכלבים 25.4 ס״מ (10 אינץ׳) – חטיף לעיסה",
+   "שימורי פריסקיז פטה כבד ועוף לחתולים 156 גרם – Friskies"
+  ],
+  "notes": "",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://petco.co.il/product/compressed-dog-chew-bone-8-inch/",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "tupperware",
+  "name": "טאפרוור ישראל",
+  "endpoint": "https://tupperwareil.myshopify.com/api/ucp/mcp",
+  "site": "https://tupperware.co.il",
+  "products": 209,
+  "priced_share": null,
+  "what_it_sells": "כלי אחסון ומטבח",
+  "sample_titles": [
+   "קופסאות סנדוויץ׳ בעיצוב כריסמס",
+   "קערה מודולרית 3 ליטר",
+   "קערה מודולרית 4 ליטר"
+  ],
+  "notes": "",
+  "vertical": "home",
+  "evidence": {
+   "product_page": "https://tupperware.co.il/products/קופסאות-סנדוויץ-בעיצוב-כריסמס",
+   "buy_button_seen": true,
+   "blocking_phrases": [],
+   "home_phrases": []
+  }
+ },
+ {
+  "platform": "ucp",
+  "key": "bark",
+  "name": "BARK",
+  "endpoint": "https://4walkers.myshopify.com/api/ucp/mcp",
+  "site": "https://bark.co.il",
+  "products": 27,
+  "priced_share": null,
+  "what_it_sells": "חטיפים טבעיים לכלבים",
+  "sample_titles": [
+   "קוביות חזה ברווז | חטיפי הנריס",
+   "הנריס - קוביות סלמון לאילוף",
+   "קוביות כבד בקר | חטיפי הנריס"
+  ],
+  "notes": "27 מוצרים; 'החל מ' בגדלים",
+  "vertical": "pets",
+  "evidence": {
+   "product_page": "https://bark.co.il/products/duck-bytes",
+   "buy_button_seen": true,
+   "blocking_phrases": [
+    "החל מ"
+   ],
+   "home_phrases": [
+    "החל מ"
+   ]
+  }
+ },
+ {
+  "key": "rozenfeld",
+  "name": "רוזנפלד",
+  "platform": "woocommerce",
+  "site": "https://www.rozenfeld.co.il",
+  "vertical": "electronics",
+  "delay": 0.5
+ },
+ {
+  "key": "hometechni",
+  "name": "הום טכני",
+  "platform": "woocommerce",
+  "site": "https://hometechni.co.il",
+  "vertical": "electronics",
+  "delay": 0.5
+ },
+ {
+  "key": "beancafe",
+  "name": "קפה בנימינה",
+  "platform": "cashcow",
+  "site": "https://www.beancafe.co.il",
+  "vertical": "electronics",
+  "delay": 1
+ },
+ {
+  "key": "mineralbar",
+  "name": "מינרל בר",
+  "platform": "cashcow",
+  "site": "https://www.mineralbar.co.il",
+  "vertical": "electronics",
+  "delay": 1
+ },
+ {
+  "key": "directprice",
+  "name": "דיירקט פרייס",
+  "platform": "cashcow",
+  "site": "https://www.directprice.co.il",
+  "vertical": "general",
+  "delay": 1
+ }
 ]

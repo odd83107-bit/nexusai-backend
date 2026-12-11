@@ -261,6 +261,9 @@ def _electronics_attrs(it: dict) -> str:
         if clean_text(a.get("name") or "").lower() in ("דגם", "model", "מק\"ט יצרן") and len(terms) == 1:
             model = terms[0][:60]
             break
+    if not model:          # no model attribute: "דגם X" or a Latin code with digits in the product name
+        from .cashcow import model_from
+        model = model_from(clean_text(it.get("name") or ""))[:60]
     facts = {k: v for k, v in (("sku", sku), ("barcode", _gtin(sku)), ("model", model)) if v}
     return json.dumps(facts, ensure_ascii=False, separators=(",", ":")) if facts else ""
 

@@ -84,6 +84,9 @@ def _load_discovered() -> None:
                 store = ucp.UcpStore(key, e["name"], e["endpoint"], vertical)
             elif e.get("platform") == "konimbo" and base:
                 store = konimbo.KonimboStore(key, e["name"], base, vertical)
+            elif e.get("platform") == "cashcow" and base:
+                from . import cashcow
+                store = cashcow.CashcowStore(key, e["name"], base, vertical, float(e.get("delay") or 1.0))
             else:
                 continue
             if vertical not in extras.CORE:      # barcode, "from" prices out; pharma: regulation class (the category map is applied at merge, for every store)
