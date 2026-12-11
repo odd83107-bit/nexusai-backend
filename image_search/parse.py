@@ -3,6 +3,9 @@
 A photo of a person in a street becomes separate items: top, trousers, skirt, dress, shoes, bag, hat. Each item is a
 box (shares of the image) the search can cut to, and the page can offer the shopper to pick one.
 
+Licence: the model card points to NVIDIA's SegFormer licence, which allows research and evaluation only. It is used
+here to MEASURE whether cutting helps; it must not be switched on for shoppers.
+
 Model: SegFormer-B2 fine-tuned on ATR clothes parsing (Hugging Face `mattmdjaga/segformer_b2_clothes`), exported to
 ONNX on a GitHub runner by `python -m image_search.parse --export <dir>` (needs torch and transformers there only).
 The server needs only onnxruntime, numpy and pillow.
@@ -122,16 +125,27 @@ def export(folder: str) -> None:
     dummy = torch.zeros(1, 3, SIZE, SIZE)
     torch.onnx.export(Wrap(model), (dummy,), path, input_names=["pixels"], output_names=["logits"], opset_version=17,
                       dynamo=False)
-    with torch.no_grad():
-        want = Wrap(model)(dummy).numpy()
     import onnxruntime as ort
-    got = ort.InferenceSession(path, providers=["CPUExecutionProvider"]).run(None, {"pixels": dummy.numpy()})[0]
+
+    from .encoder import check_images
+    session = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+    worst, agree = 0.0, []
+    for image in check_images():                           # real-looking pictures, not zeros
+        pixels = np.asarray(image.convert("RGB").resize((SIZE, SIZE), Image.BILINEAR), np.float32) / 255.0
+        pixels = ((pixels - np.array(MEAN, np.float32)) / np.array(STD, np.float32)).transpose(2, 0, 1)[None]
+        with torch.no_grad():
+            want = Wrap(model)(torch.from_numpy(pixels)).numpy()
+        got = session.run(None, {"pixels": pixels})[0]
+        worst = max(worst, float(np.abs(want - got).max()))
+        agree.append(float((want.argmax(1) == got.argmax(1)).mean()))
+    want, got = np.zeros(1), np.zeros(1)
     readme = open(hf_hub_download(REPO, "README.md"), encoding="utf-8").read()
     licence = next((line.split(":", 1)[1].strip() for line in readme.splitlines() if line.lower().startswith("license:")), "unknown")
     with open(path, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
     card = {"source": REPO, "licence": licence, "size": SIZE, "mean": MEAN, "std": STD, "labels": model.config.id2label,
-            "max_abs_difference": float(np.abs(want - got).max()), "sha256": sha, "bytes": os.path.getsize(path)}
+            "max_abs_difference": worst, "label_agreement_min": min(agree),
+            "licence_note": "model card: SegFormer licence (NVIDIA Source Code License: non-commercial, research or evaluation only); training data ATR", "sha256": sha, "bytes": os.path.getsize(path)}
     with open(os.path.join(folder, "parse-clothes.json"), "w", encoding="utf-8") as fh:
         json.dump(card, fh, ensure_ascii=False, indent=1)
     print(json.dumps(card, ensure_ascii=False, indent=1))
