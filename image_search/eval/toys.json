@@ -1,0 +1,7057 @@
+{
+ "evalset": "toys.jsonl",
+ "engines": {
+  "baby": {
+   "products": 252,
+   "images": 252,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "books": {
+   "products": 25141,
+   "images": 25141,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "electronics": {
+   "products": 231731,
+   "images": 231731,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "fashion": {
+   "products": 89902,
+   "images": 143976,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "furniture": {
+   "products": 34528,
+   "images": 34528,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "games": {
+   "products": 35928,
+   "images": 35928,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "home": {
+   "products": 8922,
+   "images": 8922,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "office": {
+   "products": 4044,
+   "images": 4044,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pets": {
+   "products": 7786,
+   "images": 7786,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pharma": {
+   "products": 111121,
+   "images": 111121,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  }
+ },
+ "summary": {
+  "games/shop": {
+   "photos": 184,
+   "item_not_indexed": 9,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 184,
+    "right": 139,
+    "share": 0.7554,
+    "ci95": [
+     0.689,
+     0.812
+    ]
+   },
+   "item_first": {
+    "n": 78,
+    "right": 67,
+    "share": 0.859,
+    "ci95": [
+     0.765,
+     0.919
+    ]
+   },
+   "item_in_five": {
+    "n": 78,
+    "right": 73,
+    "share": 0.9359,
+    "ci95": [
+     0.859,
+     0.972
+    ]
+   },
+   "type_first": {
+    "n": 82,
+    "right": 69,
+    "share": 0.8415,
+    "ci95": [
+     0.747,
+     0.905
+    ]
+   },
+   "style_first": {
+    "n": 184,
+    "right": 159,
+    "share": 0.8641,
+    "ci95": [
+     0.807,
+     0.906
+    ]
+   },
+   "type_in_five": {
+    "n": 82,
+    "mean_share": 0.7902
+   },
+   "brand_in_five": {
+    "n": 87,
+    "mean_share": 0.892
+   },
+   "style_in_five": {
+    "n": 184,
+    "mean_share": 0.7641
+   }
+  },
+  "games/shopper": {
+   "photos": 1,
+   "item_not_indexed": 0,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 1,
+    "right": 0,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.793
+    ]
+   },
+   "item_first": {
+    "n": 1,
+    "right": 0,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.793
+    ]
+   },
+   "item_in_five": {
+    "n": 1,
+    "right": 1,
+    "share": 1.0,
+    "ci95": [
+     0.207,
+     1.0
+    ]
+   },
+   "type_first": {
+    "n": 1,
+    "right": 0,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.793
+    ]
+   },
+   "style_first": {
+    "n": 1,
+    "right": 0,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.793
+    ]
+   },
+   "type_in_five": {
+    "n": 1,
+    "mean_share": 0.2
+   },
+   "style_in_five": {
+    "n": 1,
+    "mean_share": 0.4
+   }
+  },
+  "games/all": {
+   "photos": 185,
+   "item_not_indexed": 9,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 185,
+    "right": 139,
+    "share": 0.7514,
+    "ci95": [
+     0.684,
+     0.808
+    ]
+   },
+   "item_first": {
+    "n": 79,
+    "right": 67,
+    "share": 0.8481,
+    "ci95": [
+     0.753,
+     0.911
+    ]
+   },
+   "item_in_five": {
+    "n": 79,
+    "right": 74,
+    "share": 0.9367,
+    "ci95": [
+     0.86,
+     0.973
+    ]
+   },
+   "type_first": {
+    "n": 83,
+    "right": 69,
+    "share": 0.8313,
+    "ci95": [
+     0.737,
+     0.897
+    ]
+   },
+   "style_first": {
+    "n": 185,
+    "right": 159,
+    "share": 0.8595,
+    "ci95": [
+     0.802,
+     0.902
+    ]
+   },
+   "type_in_five": {
+    "n": 83,
+    "mean_share": 0.7831
+   },
+   "brand_in_five": {
+    "n": 87,
+    "mean_share": 0.892
+   },
+   "style_in_five": {
+    "n": 185,
+    "mean_share": 0.7622
+   }
+  }
+ },
+ "skipped": [
+  {
+   "id": "toy-0007",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0008",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0012",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0017",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0020",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0022",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0026",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0027",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0028",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0036",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0038",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0039",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0040",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0041",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0043",
+   "why": "photo: URLError"
+  },
+  {
+   "id": "toy-0044",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0047",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0054",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0057",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0059",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0060",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0065",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0067",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0070",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0071",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0073",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0075",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0077",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0078",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0081",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0085",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0086",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0092",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0095",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0097",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0099",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0101",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0105",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0113",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0120",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0125",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0127",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0129",
+   "why": "photo: URLError"
+  },
+  {
+   "id": "toy-0131",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0134",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0135",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0140",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0157",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0159",
+   "why": "photo: URLError"
+  },
+  {
+   "id": "toy-0169",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0170",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0173",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0176",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0182",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0184",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0188",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0189",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0190",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0194",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0195",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0197",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0198",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0201",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0203",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0207",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0208",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0210",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0211",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0216",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0219",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0220",
+   "why": "photo: URLError"
+  },
+  {
+   "id": "toy-0223",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0224",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0227",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0229",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0232",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0233",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0234",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0236",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0237",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0239",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0240",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0242",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0247",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0248",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0249",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0256",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0260",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0262",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0268",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0273",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0274",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0275",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0278",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0283",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0286",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0294",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0295",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0305",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0307",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0313",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0317",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0319",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0320",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0321",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0322",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0331",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0333",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0336",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0337",
+   "why": "photo: HTTPError"
+  },
+  {
+   "id": "toy-0339",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0342",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0345",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0348",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0350",
+   "why": "photo: UnidentifiedImageError"
+  },
+  {
+   "id": "toy-0352",
+   "why": "photo: UnidentifiedImageError"
+  }
+ ],
+ "rows": [
+  {
+   "id": "toy-0002",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8488,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "947250"
+    ],
+    [
+     "amigo",
+     "1000184"
+    ],
+    [
+     "mtoys",
+     "165801"
+    ],
+    [
+     "amigo",
+     "1087914"
+    ],
+    [
+     "mediland",
+     "45946"
+    ]
+   ],
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0003",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9604,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1212181"
+    ],
+    [
+     "amigo",
+     "997357"
+    ],
+    [
+     "amigo",
+     "1286598"
+    ],
+    [
+     "amigo",
+     "1186587"
+    ],
+    [
+     "amigo",
+     "1325005"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0004",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.928,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "8570"
+    ],
+    [
+     "dubitoys",
+     "908"
+    ],
+    [
+     "dubitoys",
+     "905"
+    ],
+    [
+     "amigo",
+     "1339100"
+    ],
+    [
+     "mtoys",
+     "188927"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0005",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7336,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hiphip",
+     "14787"
+    ],
+    [
+     "amigo",
+     "843158"
+    ],
+    [
+     "amigo",
+     "930142"
+    ],
+    [
+     "adinut",
+     "21208"
+    ],
+    [
+     "amigo",
+     "900671"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0006",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9766,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "14668"
+    ],
+    [
+     "mediland",
+     "46426"
+    ],
+    [
+     "supertoy",
+     "14441"
+    ],
+    [
+     "supertoy",
+     "16852"
+    ],
+    [
+     "amigo",
+     "1168690"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0009",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "8774"
+    ],
+    [
+     "mediland",
+     "6051"
+    ],
+    [
+     "mindx",
+     "12425"
+    ],
+    [
+     "amigo",
+     "727651"
+    ],
+    [
+     "mediland",
+     "20577"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0010",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9051,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "42194"
+    ],
+    [
+     "amigo",
+     "1227216"
+    ],
+    [
+     "amigo",
+     "10642"
+    ],
+    [
+     "toyworld",
+     "10083"
+    ],
+    [
+     "amigo",
+     "14123"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0011",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7284,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1113071"
+    ],
+    [
+     "uzitoys",
+     "5379"
+    ],
+    [
+     "mediland",
+     "42107"
+    ],
+    [
+     "toyworld",
+     "16597"
+    ],
+    [
+     "amigo",
+     "1053446"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0013",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "5878"
+    ],
+    [
+     "uzitoys",
+     "4517"
+    ],
+    [
+     "toyworld",
+     "10468"
+    ],
+    [
+     "supertoy",
+     "13832"
+    ],
+    [
+     "uzitoys",
+     "3272"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0014",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9901,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "dubitoys",
+     "2564"
+    ],
+    [
+     "amigo",
+     "1286550"
+    ],
+    [
+     "mtoys",
+     "256190"
+    ],
+    [
+     "amigo",
+     "1175991"
+    ],
+    [
+     "mtoys",
+     "256189"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0016",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "10433"
+    ],
+    [
+     "amigo",
+     "498444"
+    ],
+    [
+     "playmobil",
+     "10395"
+    ],
+    [
+     "amigo",
+     "498406"
+    ],
+    [
+     "playmobil",
+     "10398"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0019",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.709,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "22305"
+    ],
+    [
+     "isratoys",
+     "22338"
+    ],
+    [
+     "isratoys",
+     "22340"
+    ],
+    [
+     "isratoys",
+     "6868"
+    ],
+    [
+     "isratoys",
+     "6874"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0029",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8514,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3034"
+    ],
+    [
+     "isratoys",
+     "7440"
+    ],
+    [
+     "isratoys",
+     "3067"
+    ],
+    [
+     "isratoys",
+     "3057"
+    ],
+    [
+     "isratoys",
+     "3005"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0033",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8334,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "872622"
+    ],
+    [
+     "playmobil",
+     "11776"
+    ],
+    [
+     "amigo",
+     "933911"
+    ],
+    [
+     "playmobil",
+     "10584"
+    ],
+    [
+     "amigo",
+     "721692"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0037",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8634,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43254"
+    ],
+    [
+     "mediland",
+     "43253"
+    ],
+    [
+     "mediland",
+     "43252"
+    ],
+    [
+     "mediland",
+     "43256"
+    ],
+    [
+     "mediland",
+     "43255"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0042",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9007,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "173350"
+    ],
+    [
+     "mtoys",
+     "252803"
+    ],
+    [
+     "mtoys",
+     "252788"
+    ],
+    [
+     "amigo",
+     "1212890"
+    ],
+    [
+     "dubitoys",
+     "2294"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0045",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9525,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1113443"
+    ],
+    [
+     "amigo",
+     "1212220"
+    ],
+    [
+     "dubitoys",
+     "14002"
+    ],
+    [
+     "mediland",
+     "46204"
+    ],
+    [
+     "dubitoys",
+     "5217"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0046",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7514,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "10564"
+    ],
+    [
+     "amigo",
+     "1128084"
+    ],
+    [
+     "amigo",
+     "911096"
+    ],
+    [
+     "amigo",
+     "840093"
+    ],
+    [
+     "dubitoys",
+     "3919"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0049",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9441,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "211916"
+    ],
+    [
+     "amigo",
+     "1213709"
+    ],
+    [
+     "mtoys",
+     "248308"
+    ],
+    [
+     "mtoys",
+     "189914"
+    ],
+    [
+     "amigo",
+     "1197053"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0050",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8321,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "9447"
+    ],
+    [
+     "dubitoys",
+     "1510"
+    ],
+    [
+     "amigo",
+     "1293913"
+    ],
+    [
+     "dubitoys",
+     "1021"
+    ],
+    [
+     "amigo",
+     "1129011"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0051",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7199,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "magikids",
+     "1445"
+    ],
+    [
+     "uzitoys",
+     "4620"
+    ],
+    [
+     "uzitoys",
+     "2265"
+    ],
+    [
+     "amigo",
+     "1112911"
+    ],
+    [
+     "uzitoys",
+     "2311"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0055",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9559,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "13815"
+    ],
+    [
+     "mediland",
+     "45284"
+    ],
+    [
+     "jedcards",
+     "5214"
+    ],
+    [
+     "jedcards",
+     "8022"
+    ],
+    [
+     "dubitoys",
+     "13813"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0056",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "2408"
+    ],
+    [
+     "dubitoys",
+     "2523"
+    ],
+    [
+     "toystore",
+     "12419"
+    ],
+    [
+     "amigo",
+     "1203445"
+    ],
+    [
+     "dubitoys",
+     "2712"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0058",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8954,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "235279"
+    ],
+    [
+     "supertoy",
+     "2869"
+    ],
+    [
+     "supertoy",
+     "2727"
+    ],
+    [
+     "supertoy",
+     "2729"
+    ],
+    [
+     "mtoys",
+     "235274"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0061",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1066211"
+    ],
+    [
+     "dubitoys",
+     "13207"
+    ],
+    [
+     "mtoys",
+     "245533"
+    ],
+    [
+     "amigo",
+     "849331"
+    ],
+    [
+     "playmobil",
+     "10312"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0063",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12094"
+    ],
+    [
+     "amigo",
+     "1000160"
+    ],
+    [
+     "amigo",
+     "1177600"
+    ],
+    [
+     "amigo",
+     "1012906"
+    ],
+    [
+     "playmobil",
+     "12737"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0064",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "22603"
+    ],
+    [
+     "hiphip",
+     "14346"
+    ],
+    [
+     "hiphip",
+     "14345"
+    ],
+    [
+     "hiphip",
+     "14897"
+    ],
+    [
+     "hiphip",
+     "14344"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0066",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9418,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "219503"
+    ],
+    [
+     "dubitoys",
+     "12012"
+    ],
+    [
+     "mediland",
+     "35487"
+    ],
+    [
+     "amigo",
+     "1083644"
+    ],
+    [
+     "amigo",
+     "1347707"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0068",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.6738,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "19540"
+    ],
+    [
+     "mediland",
+     "16772"
+    ],
+    [
+     "amigo",
+     "1203444"
+    ],
+    [
+     "mediland",
+     "30339"
+    ],
+    [
+     "mediland",
+     "34490"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0069",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8295,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "21291"
+    ],
+    [
+     "amigo",
+     "751434"
+    ],
+    [
+     "supertoy",
+     "21299"
+    ],
+    [
+     "amigo",
+     "891216"
+    ],
+    [
+     "amigo",
+     "751508"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0072",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8373,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "255843"
+    ],
+    [
+     "amigo",
+     "904861"
+    ],
+    [
+     "playmobil",
+     "11577"
+    ],
+    [
+     "mtoys",
+     "255854"
+    ],
+    [
+     "mtoys",
+     "48230"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0074",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8362,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3443"
+    ],
+    [
+     "isratoys",
+     "3423"
+    ],
+    [
+     "isratoys",
+     "3439"
+    ],
+    [
+     "mtoys",
+     "220598"
+    ],
+    [
+     "isratoys",
+     "3425"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0080",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "900224"
+    ],
+    [
+     "playmobil",
+     "11547"
+    ],
+    [
+     "dubitoys",
+     "4828"
+    ],
+    [
+     "mtoys",
+     "245533"
+    ],
+    [
+     "dubitoys",
+     "13207"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0082",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "2945"
+    ],
+    [
+     "supertoy",
+     "2943"
+    ],
+    [
+     "supertoy",
+     "2941"
+    ],
+    [
+     "supertoy",
+     "16472"
+    ],
+    [
+     "amigo",
+     "1206058"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0084",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7155,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "770"
+    ],
+    [
+     "amigo",
+     "1057775"
+    ],
+    [
+     "amigo",
+     "1057774"
+    ],
+    [
+     "mediland",
+     "45616"
+    ],
+    [
+     "mtoys",
+     "252670"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0087",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9435,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "16652"
+    ],
+    [
+     "toystore",
+     "14425"
+    ],
+    [
+     "toystore",
+     "12394"
+    ],
+    [
+     "dubitoys",
+     "13959"
+    ],
+    [
+     "mtoys",
+     "163924"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0089",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "13666"
+    ],
+    [
+     "amigo",
+     "1200196"
+    ],
+    [
+     "mtoys",
+     "220059"
+    ],
+    [
+     "amigo",
+     "882650"
+    ],
+    [
+     "playmobil",
+     "11464"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0090",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9805,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1098078"
+    ],
+    [
+     "amigo",
+     "1069550"
+    ],
+    [
+     "amigo",
+     "1098082"
+    ],
+    [
+     "mtoys",
+     "143331"
+    ],
+    [
+     "amigo",
+     "1361394"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0093",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "10720"
+    ],
+    [
+     "amigo",
+     "731134"
+    ],
+    [
+     "amigo",
+     "805317"
+    ],
+    [
+     "playmobil",
+     "9995"
+    ],
+    [
+     "amigo",
+     "97224"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0094",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "256188"
+    ],
+    [
+     "amigo",
+     "1095752"
+    ],
+    [
+     "amigo",
+     "1078153"
+    ],
+    [
+     "amigo",
+     "944330"
+    ],
+    [
+     "amigo",
+     "1286555"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0096",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "19455"
+    ],
+    [
+     "supertoy",
+     "19459"
+    ],
+    [
+     "supertoy",
+     "18720"
+    ],
+    [
+     "supertoy",
+     "19465"
+    ],
+    [
+     "amigo",
+     "1283496"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0100",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8484,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43251"
+    ],
+    [
+     "mediland",
+     "43252"
+    ],
+    [
+     "mediland",
+     "43255"
+    ],
+    [
+     "mediland",
+     "43256"
+    ],
+    [
+     "mediland",
+     "43254"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0102",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8944,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3420"
+    ],
+    [
+     "isratoys",
+     "3419"
+    ],
+    [
+     "isratoys",
+     "3449"
+    ],
+    [
+     "isratoys",
+     "3440"
+    ],
+    [
+     "isratoys",
+     "3418"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0103",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8699,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1177617"
+    ],
+    [
+     "amigo",
+     "1223744"
+    ],
+    [
+     "playmobil",
+     "12665"
+    ],
+    [
+     "amigo",
+     "1177597"
+    ],
+    [
+     "mtoys",
+     "235738"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0104",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8865,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mediland",
+     "46394"
+    ],
+    [
+     "amigo",
+     "1006008"
+    ],
+    [
+     "amigo",
+     "1099784"
+    ],
+    [
+     "amigo",
+     "868985"
+    ],
+    [
+     "mindx",
+     "13111"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0106",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7054,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "isratoys",
+     "2953"
+    ],
+    [
+     "mtoys",
+     "192360"
+    ],
+    [
+     "amigo",
+     "816640"
+    ],
+    [
+     "isratoys",
+     "2952"
+    ],
+    [
+     "mtoys",
+     "248345"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0107",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8935,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3432"
+    ],
+    [
+     "isratoys",
+     "3449"
+    ],
+    [
+     "isratoys",
+     "3451"
+    ],
+    [
+     "isratoys",
+     "3419"
+    ],
+    [
+     "isratoys",
+     "3440"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0108",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "45504"
+    ],
+    [
+     "amigo",
+     "1227242"
+    ],
+    [
+     "amigo",
+     "1227244"
+    ],
+    [
+     "mediland",
+     "45505"
+    ],
+    [
+     "amigo",
+     "1210533"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0109",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9974,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "4447"
+    ],
+    [
+     "toystore",
+     "12390"
+    ],
+    [
+     "uzitoys",
+     "4465"
+    ],
+    [
+     "uzitoys",
+     "4451"
+    ],
+    [
+     "amigo",
+     "1187576"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0112",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "872616"
+    ],
+    [
+     "playmobil",
+     "11371"
+    ],
+    [
+     "amigo",
+     "1020788"
+    ],
+    [
+     "amigo",
+     "1084422"
+    ],
+    [
+     "amigo",
+     "1177606"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0114",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1057773"
+    ],
+    [
+     "amigo",
+     "1354340"
+    ],
+    [
+     "dubitoys",
+     "2825"
+    ],
+    [
+     "amigo",
+     "1197253"
+    ],
+    [
+     "mtoys",
+     "252788"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0115",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8358,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3430"
+    ],
+    [
+     "isratoys",
+     "8070"
+    ],
+    [
+     "isratoys",
+     "3428"
+    ],
+    [
+     "isratoys",
+     "8069"
+    ],
+    [
+     "isratoys",
+     "3431"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0116",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7868,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "208875"
+    ],
+    [
+     "amigo",
+     "1059027"
+    ],
+    [
+     "amigo",
+     "884299"
+    ],
+    [
+     "mtoys",
+     "168916"
+    ],
+    [
+     "amigo",
+     "1211561"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0117",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "17182"
+    ],
+    [
+     "uzitoys",
+     "8871"
+    ],
+    [
+     "uzitoys",
+     "8872"
+    ],
+    [
+     "toyworld",
+     "14462"
+    ],
+    [
+     "amigo",
+     "1050425"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0119",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8641,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "2945"
+    ],
+    [
+     "supertoy",
+     "2941"
+    ],
+    [
+     "amigo",
+     "1333782"
+    ],
+    [
+     "supertoy",
+     "16468"
+    ],
+    [
+     "amigo",
+     "1192217"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0121",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8634,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "13332"
+    ],
+    [
+     "uzitoys",
+     "3328"
+    ],
+    [
+     "toyworld",
+     "12091"
+    ],
+    [
+     "uzitoys",
+     "3340"
+    ],
+    [
+     "uzitoys",
+     "3321"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0122",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7526,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "172569"
+    ],
+    [
+     "mediland",
+     "44547"
+    ],
+    [
+     "amigo",
+     "968849"
+    ],
+    [
+     "mtoys",
+     "172581"
+    ],
+    [
+     "amigo",
+     "1055998"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0123",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9169,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3314"
+    ],
+    [
+     "isratoys",
+     "2997"
+    ],
+    [
+     "isratoys",
+     "3315"
+    ],
+    [
+     "isratoys",
+     "5873"
+    ],
+    [
+     "isratoys",
+     "2969"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0124",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.89,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "14096"
+    ],
+    [
+     "mindx",
+     "37322"
+    ],
+    [
+     "mindx",
+     "37324"
+    ],
+    [
+     "amigo",
+     "939675"
+    ],
+    [
+     "amigo",
+     "1028029"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0130",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "19223"
+    ],
+    [
+     "mindx",
+     "37326"
+    ],
+    [
+     "amigo",
+     "939695"
+    ],
+    [
+     "amigo",
+     "939664"
+    ],
+    [
+     "amigo",
+     "1168709"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0132",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12737"
+    ],
+    [
+     "amigo",
+     "1012906"
+    ],
+    [
+     "amigo",
+     "835954"
+    ],
+    [
+     "amigo",
+     "1000160"
+    ],
+    [
+     "playmobil",
+     "12094"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0133",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9488,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "14425"
+    ],
+    [
+     "toystore",
+     "12394"
+    ],
+    [
+     "toystore",
+     "16652"
+    ],
+    [
+     "mtoys",
+     "208436"
+    ],
+    [
+     "mtoys",
+     "240208"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0136",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "228456"
+    ],
+    [
+     "amigo",
+     "1175978"
+    ],
+    [
+     "dubitoys",
+     "13997"
+    ],
+    [
+     "amigo",
+     "1053548"
+    ],
+    [
+     "dubitoys",
+     "8182"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0137",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11596"
+    ],
+    [
+     "amigo",
+     "906870"
+    ],
+    [
+     "playmobil",
+     "11592"
+    ],
+    [
+     "amigo",
+     "906866"
+    ],
+    [
+     "playmobil",
+     "11583"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0138",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "228539"
+    ],
+    [
+     "mediland",
+     "46208"
+    ],
+    [
+     "amigo",
+     "1212210"
+    ],
+    [
+     "dubitoys",
+     "3715"
+    ],
+    [
+     "dubitoys",
+     "8182"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0139",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "5423"
+    ],
+    [
+     "dubitoys",
+     "3211"
+    ],
+    [
+     "mtoys",
+     "142892"
+    ],
+    [
+     "mtoys",
+     "199926"
+    ],
+    [
+     "dubitoys",
+     "5419"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0141",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8906,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "12091"
+    ],
+    [
+     "uzitoys",
+     "3354"
+    ],
+    [
+     "uzitoys",
+     "3328"
+    ],
+    [
+     "toyworld",
+     "13332"
+    ],
+    [
+     "uzitoys",
+     "3321"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0143",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "10397"
+    ],
+    [
+     "amigo",
+     "498408"
+    ],
+    [
+     "amigo",
+     "498406"
+    ],
+    [
+     "playmobil",
+     "10395"
+    ],
+    [
+     "playmobil",
+     "10396"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0144",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8083,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3439"
+    ],
+    [
+     "isratoys",
+     "3423"
+    ],
+    [
+     "isratoys",
+     "3441"
+    ],
+    [
+     "isratoys",
+     "3431"
+    ],
+    [
+     "isratoys",
+     "3443"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0145",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1186581"
+    ],
+    [
+     "amigo",
+     "1022136"
+    ],
+    [
+     "amigo",
+     "1232744"
+    ],
+    [
+     "mtoys",
+     "212295"
+    ],
+    [
+     "dubitoys",
+     "12549"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0146",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9388,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "211919"
+    ],
+    [
+     "mtoys",
+     "194291"
+    ],
+    [
+     "amigo",
+     "1126687"
+    ],
+    [
+     "amigo",
+     "1197044"
+    ],
+    [
+     "mtoys",
+     "162427"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0147",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8463,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "12390"
+    ],
+    [
+     "mtoys",
+     "208436"
+    ],
+    [
+     "toystore",
+     "14425"
+    ],
+    [
+     "toystore",
+     "12394"
+    ],
+    [
+     "uzitoys",
+     "4447"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0148",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11682"
+    ],
+    [
+     "amigo",
+     "930103"
+    ],
+    [
+     "amigo",
+     "930099"
+    ],
+    [
+     "playmobil",
+     "12929"
+    ],
+    [
+     "amigo",
+     "1012930"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0149",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "22129"
+    ],
+    [
+     "amigo",
+     "977177"
+    ],
+    [
+     "supertoy",
+     "22126"
+    ],
+    [
+     "toyworld",
+     "4274"
+    ],
+    [
+     "amigo",
+     "1028015"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0150",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11589"
+    ],
+    [
+     "amigo",
+     "906863"
+    ],
+    [
+     "playmobil",
+     "11414"
+    ],
+    [
+     "amigo",
+     "882597"
+    ],
+    [
+     "amigo",
+     "882600"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0151",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8769,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1192735"
+    ],
+    [
+     "supertoy",
+     "2219"
+    ],
+    [
+     "amigo",
+     "842932"
+    ],
+    [
+     "amigo",
+     "1000183"
+    ],
+    [
+     "mediland",
+     "19571"
+    ]
+   ],
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0152",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.6944,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1214337"
+    ],
+    [
+     "mtoys",
+     "147520"
+    ],
+    [
+     "amigo",
+     "1050363"
+    ],
+    [
+     "amigo",
+     "887585"
+    ],
+    [
+     "dubitoys",
+     "2048"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0153",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9626,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "45192"
+    ],
+    [
+     "mtoys",
+     "254087"
+    ],
+    [
+     "mindx",
+     "12405"
+    ],
+    [
+     "dubitoys",
+     "12012"
+    ],
+    [
+     "mtoys",
+     "97831"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0154",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "16829"
+    ],
+    [
+     "supertoy",
+     "16838"
+    ],
+    [
+     "amigo",
+     "1190158"
+    ],
+    [
+     "supertoy",
+     "16832"
+    ],
+    [
+     "amigo",
+     "751498"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0155",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8323,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hiphip",
+     "26541"
+    ],
+    [
+     "amigo",
+     "971115"
+    ],
+    [
+     "hiphip",
+     "15882"
+    ],
+    [
+     "hiphip",
+     "15482"
+    ],
+    [
+     "hiphip",
+     "15888"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0156",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.6269,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "952599"
+    ],
+    [
+     "mtoys",
+     "253740"
+    ],
+    [
+     "amigo",
+     "1190864"
+    ],
+    [
+     "supertoy",
+     "16546"
+    ],
+    [
+     "amigo",
+     "951871"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0158",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mediland",
+     "46206"
+    ],
+    [
+     "amigo",
+     "1212273"
+    ],
+    [
+     "amigo",
+     "1113848"
+    ],
+    [
+     "amigo",
+     "1176147"
+    ],
+    [
+     "amigo",
+     "1232896"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0161",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11702"
+    ],
+    [
+     "amigo",
+     "930123"
+    ],
+    [
+     "amigo",
+     "977474"
+    ],
+    [
+     "playmobil",
+     "11779"
+    ],
+    [
+     "playmobil",
+     "12099"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0162",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8307,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "20027"
+    ],
+    [
+     "mtoys",
+     "254474"
+    ],
+    [
+     "toystore",
+     "19969"
+    ],
+    [
+     "amigo",
+     "1224398"
+    ],
+    [
+     "mtoys",
+     "257743"
+    ]
+   ],
+   "brand_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0163",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8172,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "35628"
+    ],
+    [
+     "isratoys",
+     "3114"
+    ],
+    [
+     "isratoys",
+     "3440"
+    ],
+    [
+     "isratoys",
+     "3126"
+    ],
+    [
+     "isratoys",
+     "3417"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0164",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9997,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "12048"
+    ],
+    [
+     "supertoy",
+     "18481"
+    ],
+    [
+     "mindx",
+     "12352"
+    ],
+    [
+     "mtoys",
+     "219559"
+    ],
+    [
+     "mindx",
+     "12073"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0165",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43569"
+    ],
+    [
+     "avora",
+     "1026"
+    ],
+    [
+     "avora",
+     "1030"
+    ],
+    [
+     "mtoys",
+     "1909"
+    ],
+    [
+     "mindx",
+     "11941"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0167",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12041"
+    ],
+    [
+     "amigo",
+     "977475"
+    ],
+    [
+     "amigo",
+     "1057583"
+    ],
+    [
+     "amigo",
+     "826683"
+    ],
+    [
+     "amigo",
+     "880530"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0168",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "22992"
+    ],
+    [
+     "toystore",
+     "16670"
+    ],
+    [
+     "amigo",
+     "857078"
+    ],
+    [
+     "toystore",
+     "15827"
+    ],
+    [
+     "amigo",
+     "1334837"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0171",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.4771,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "adinut",
+     "45494"
+    ],
+    [
+     "adinut",
+     "44970"
+    ],
+    [
+     "amigo",
+     "1192205"
+    ],
+    [
+     "mtoys",
+     "233541"
+    ],
+    [
+     "adinut",
+     "31442"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0172",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8735,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "12394"
+    ],
+    [
+     "toystore",
+     "14425"
+    ],
+    [
+     "toystore",
+     "16652"
+    ],
+    [
+     "mtoys",
+     "208436"
+    ],
+    [
+     "amigo",
+     "1193503"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0174",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "16838"
+    ],
+    [
+     "supertoy",
+     "16832"
+    ],
+    [
+     "supertoy",
+     "16829"
+    ],
+    [
+     "supertoy",
+     "14539"
+    ],
+    [
+     "amigo",
+     "751486"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0175",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9601,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "14672"
+    ],
+    [
+     "isratoys",
+     "20999"
+    ],
+    [
+     "isratoys",
+     "21015"
+    ],
+    [
+     "amigo",
+     "904330"
+    ],
+    [
+     "amigo",
+     "828272"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0177",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8002,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "760310"
+    ],
+    [
+     "magikids",
+     "758"
+    ],
+    [
+     "mtoys",
+     "10835"
+    ],
+    [
+     "dubitoys",
+     "2439"
+    ],
+    [
+     "dubitoys",
+     "2432"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0178",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7271,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "11725"
+    ],
+    [
+     "mediland",
+     "45608"
+    ],
+    [
+     "mtoys",
+     "252708"
+    ],
+    [
+     "mtoys",
+     "200383"
+    ],
+    [
+     "amigo",
+     "1228634"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0179",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7578,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "119451"
+    ],
+    [
+     "amigo",
+     "728349"
+    ],
+    [
+     "isratoys",
+     "4041"
+    ],
+    [
+     "isratoys",
+     "4032"
+    ],
+    [
+     "isratoys",
+     "7421"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0180",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "131042"
+    ],
+    [
+     "amigo",
+     "1333898"
+    ],
+    [
+     "mindx",
+     "12466"
+    ],
+    [
+     "mindx",
+     "12444"
+    ],
+    [
+     "mtoys",
+     "108180"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0181",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "256190"
+    ],
+    [
+     "amigo",
+     "1286550"
+    ],
+    [
+     "dubitoys",
+     "2564"
+    ],
+    [
+     "mtoys",
+     "256112"
+    ],
+    [
+     "amigo",
+     "1175991"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0183",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8994,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3166"
+    ],
+    [
+     "isratoys",
+     "8062"
+    ],
+    [
+     "isratoys",
+     "8057"
+    ],
+    [
+     "isratoys",
+     "9207"
+    ],
+    [
+     "isratoys",
+     "9208"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0185",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.925,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "isratoys",
+     "3417"
+    ],
+    [
+     "isratoys",
+     "3428"
+    ],
+    [
+     "isratoys",
+     "3433"
+    ],
+    [
+     "isratoys",
+     "3434"
+    ],
+    [
+     "isratoys",
+     "3436"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0186",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8104,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mediland",
+     "44216"
+    ],
+    [
+     "amigo",
+     "1212220"
+    ],
+    [
+     "dubitoys",
+     "14002"
+    ],
+    [
+     "dubitoys",
+     "2608"
+    ],
+    [
+     "mediland",
+     "44215"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0187",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7122,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hiphip",
+     "3959"
+    ],
+    [
+     "hiphip",
+     "13041"
+    ],
+    [
+     "hiphip",
+     "14560"
+    ],
+    [
+     "hiphip",
+     "14559"
+    ],
+    [
+     "hiphip",
+     "10103"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0191",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12658"
+    ],
+    [
+     "amigo",
+     "933850"
+    ],
+    [
+     "dubitoys",
+     "2883"
+    ],
+    [
+     "playmobil",
+     "11378"
+    ],
+    [
+     "amigo",
+     "872623"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0192",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7626,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1093103"
+    ],
+    [
+     "mediland",
+     "7353"
+    ],
+    [
+     "amigo",
+     "1093118"
+    ],
+    [
+     "amigo",
+     "1093116"
+    ],
+    [
+     "amigo",
+     "1334550"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0193",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "22120"
+    ],
+    [
+     "amigo",
+     "891198"
+    ],
+    [
+     "toyworld",
+     "4270"
+    ],
+    [
+     "supertoy",
+     "14322"
+    ],
+    [
+     "toyworld",
+     "3855"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0196",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "2937"
+    ],
+    [
+     "supertoy",
+     "2935"
+    ],
+    [
+     "supertoy",
+     "2963"
+    ],
+    [
+     "dubitoys",
+     "3192"
+    ],
+    [
+     "amigo",
+     "899036"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0200",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12742"
+    ],
+    [
+     "amigo",
+     "1012939"
+    ],
+    [
+     "amigo",
+     "1000153"
+    ],
+    [
+     "playmobil",
+     "12087"
+    ],
+    [
+     "playmobil",
+     "12739"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0202",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "4475"
+    ],
+    [
+     "uzitoys",
+     "4477"
+    ],
+    [
+     "toyworld",
+     "16388"
+    ],
+    [
+     "uzitoys",
+     "4473"
+    ],
+    [
+     "toyworld",
+     "16397"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0204",
+   "vertical": "games",
+   "source": "shopper",
+   "score": 0.7515,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "1701"
+    ],
+    [
+     "mtoys",
+     "199997"
+    ],
+    [
+     "amigo",
+     "727241"
+    ],
+    [
+     "toyworld",
+     "18064"
+    ],
+    [
+     "supertoy",
+     "19435"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0205",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9477,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1212248"
+    ],
+    [
+     "amigo",
+     "1125352"
+    ],
+    [
+     "dubitoys",
+     "3740"
+    ],
+    [
+     "amigo",
+     "1176043"
+    ],
+    [
+     "amigo",
+     "1212250"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0209",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8323,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hiphip",
+     "26541"
+    ],
+    [
+     "amigo",
+     "971115"
+    ],
+    [
+     "hiphip",
+     "15882"
+    ],
+    [
+     "hiphip",
+     "15482"
+    ],
+    [
+     "hiphip",
+     "15888"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "brand_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0212",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9279,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3434"
+    ],
+    [
+     "isratoys",
+     "3433"
+    ],
+    [
+     "isratoys",
+     "3428"
+    ],
+    [
+     "isratoys",
+     "3444"
+    ],
+    [
+     "isratoys",
+     "3424"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0213",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8864,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "adinut",
+     "37163"
+    ],
+    [
+     "adinut",
+     "26373"
+    ],
+    [
+     "mediland",
+     "43766"
+    ],
+    [
+     "adinut",
+     "45198"
+    ],
+    [
+     "adinut",
+     "4938"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0214",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.971,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1212222"
+    ],
+    [
+     "amigo",
+     "1053584"
+    ],
+    [
+     "amigo",
+     "1078153"
+    ],
+    [
+     "amigo",
+     "1212230"
+    ],
+    [
+     "dubitoys",
+     "13019"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0215",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.853,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1053548"
+    ],
+    [
+     "mediland",
+     "33893"
+    ],
+    [
+     "amigo",
+     "1212220"
+    ],
+    [
+     "dubitoys",
+     "14002"
+    ],
+    [
+     "amigo",
+     "1113443"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0217",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9332,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "6229"
+    ],
+    [
+     "amigo",
+     "1197266"
+    ],
+    [
+     "mtoys",
+     "216978"
+    ],
+    [
+     "toyworld",
+     "13853"
+    ],
+    [
+     "toyworld",
+     "13860"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0218",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "45503"
+    ],
+    [
+     "amigo",
+     "1210536"
+    ],
+    [
+     "amigo",
+     "1227238"
+    ],
+    [
+     "amigo",
+     "1183652"
+    ],
+    [
+     "amigo",
+     "1183650"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0221",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9873,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43586"
+    ],
+    [
+     "mindx",
+     "15214"
+    ],
+    [
+     "mediland",
+     "43588"
+    ],
+    [
+     "mindx",
+     "17426"
+    ],
+    [
+     "mtoys",
+     "257502"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0222",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7793,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "123662"
+    ],
+    [
+     "amigo",
+     "1175788"
+    ],
+    [
+     "amigo",
+     "499049"
+    ],
+    [
+     "mediland",
+     "40155"
+    ],
+    [
+     "amigo",
+     "1113113"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0225",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "16836"
+    ],
+    [
+     "amigo",
+     "939765"
+    ],
+    [
+     "mediland",
+     "46381"
+    ],
+    [
+     "amigo",
+     "939699"
+    ],
+    [
+     "supertoy",
+     "14426"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0230",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.804,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "857106"
+    ],
+    [
+     "amigo",
+     "868371"
+    ],
+    [
+     "amigo",
+     "857247"
+    ],
+    [
+     "toystore",
+     "12641"
+    ],
+    [
+     "toystore",
+     "12693"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0231",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "21479"
+    ],
+    [
+     "amigo",
+     "1278515"
+    ],
+    [
+     "amigo",
+     "1288265"
+    ],
+    [
+     "amigo",
+     "1288264"
+    ],
+    [
+     "supertoy",
+     "20662"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0235",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7519,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "830923"
+    ],
+    [
+     "supertoy",
+     "24991"
+    ],
+    [
+     "mtoys",
+     "235511"
+    ],
+    [
+     "dubitoys",
+     "3805"
+    ],
+    [
+     "mtoys",
+     "254458"
+    ]
+   ],
+   "brand_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0238",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "228558"
+    ],
+    [
+     "amigo",
+     "1212234"
+    ],
+    [
+     "mediland",
+     "15467"
+    ],
+    [
+     "dubitoys",
+     "1842"
+    ],
+    [
+     "amigo",
+     "1232788"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0241",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7089,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "16608"
+    ],
+    [
+     "mediland",
+     "37652"
+    ],
+    [
+     "amigo",
+     "1113071"
+    ],
+    [
+     "amigo",
+     "1197294"
+    ],
+    [
+     "mediland",
+     "43792"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0243",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9664,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "219511"
+    ],
+    [
+     "mtoys",
+     "256575"
+    ],
+    [
+     "dubitoys",
+     "8955"
+    ],
+    [
+     "amigo",
+     "1197298"
+    ],
+    [
+     "mediland",
+     "45726"
+    ]
+   ],
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0245",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9538,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "dubitoys",
+     "2319"
+    ],
+    [
+     "amigo",
+     "734576"
+    ],
+    [
+     "mtoys",
+     "255947"
+    ],
+    [
+     "amigo",
+     "1175788"
+    ],
+    [
+     "mediland",
+     "37653"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0246",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "257914"
+    ],
+    [
+     "amigo",
+     "1361399"
+    ],
+    [
+     "mtoys",
+     "257912"
+    ],
+    [
+     "amigo",
+     "1361397"
+    ],
+    [
+     "mtoys",
+     "257913"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0250",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9657,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "10584"
+    ],
+    [
+     "amigo",
+     "721692"
+    ],
+    [
+     "playmobil",
+     "11588"
+    ],
+    [
+     "amigo",
+     "906862"
+    ],
+    [
+     "mtoys",
+     "219621"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0251",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9699,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "18341"
+    ],
+    [
+     "mindx",
+     "13025"
+    ],
+    [
+     "toyworld",
+     "4355"
+    ],
+    [
+     "mindx",
+     "13138"
+    ],
+    [
+     "isratoys",
+     "21032"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0252",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8947,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "5797"
+    ],
+    [
+     "toystore",
+     "12930"
+    ],
+    [
+     "toystore",
+     "14100"
+    ],
+    [
+     "toystore",
+     "5800"
+    ],
+    [
+     "toystore",
+     "13757"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0253",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.841,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "3944"
+    ],
+    [
+     "amigo",
+     "1111764"
+    ],
+    [
+     "mtoys",
+     "199934"
+    ],
+    [
+     "dubitoys",
+     "12505"
+    ],
+    [
+     "amigo",
+     "1188846"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0254",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.6594,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "44579"
+    ],
+    [
+     "amigo",
+     "1026693"
+    ],
+    [
+     "mediland",
+     "22182"
+    ],
+    [
+     "amigo",
+     "943229"
+    ],
+    [
+     "mtoys",
+     "243409"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0255",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8392,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mediland",
+     "33893"
+    ],
+    [
+     "dubitoys",
+     "8182"
+    ],
+    [
+     "dubitoys",
+     "3715"
+    ],
+    [
+     "amigo",
+     "1053548"
+    ],
+    [
+     "mediland",
+     "46208"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0257",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9131,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "14208"
+    ],
+    [
+     "amigo",
+     "963466"
+    ],
+    [
+     "amigo",
+     "947837"
+    ],
+    [
+     "amigo",
+     "1168680"
+    ],
+    [
+     "amigo",
+     "947859"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0258",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7933,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toystore",
+     "14105"
+    ],
+    [
+     "toystore",
+     "12930"
+    ],
+    [
+     "toystore",
+     "5796"
+    ],
+    [
+     "toystore",
+     "5800"
+    ],
+    [
+     "dubitoys",
+     "1472"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0261",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "12929"
+    ],
+    [
+     "amigo",
+     "930099"
+    ],
+    [
+     "amigo",
+     "930103"
+    ],
+    [
+     "playmobil",
+     "11682"
+    ],
+    [
+     "amigo",
+     "930101"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0263",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8242,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "2941"
+    ],
+    [
+     "amigo",
+     "1346325"
+    ],
+    [
+     "mtoys",
+     "154009"
+    ],
+    [
+     "dubitoys",
+     "13902"
+    ],
+    [
+     "dubitoys",
+     "3407"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0264",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "856745"
+    ],
+    [
+     "playmobil",
+     "11322"
+    ],
+    [
+     "mtoys",
+     "218132"
+    ],
+    [
+     "amigo",
+     "1000168"
+    ],
+    [
+     "playmobil",
+     "12102"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0265",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9481,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "13813"
+    ],
+    [
+     "dubitoys",
+     "13815"
+    ],
+    [
+     "dubitoys",
+     "8947"
+    ],
+    [
+     "dubitoys",
+     "13811"
+    ],
+    [
+     "mediland",
+     "45286"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0266",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "256189"
+    ],
+    [
+     "amigo",
+     "1175991"
+    ],
+    [
+     "mtoys",
+     "256190"
+    ],
+    [
+     "amigo",
+     "1286550"
+    ],
+    [
+     "dubitoys",
+     "2564"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0267",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "6051"
+    ],
+    [
+     "mtoys",
+     "8774"
+    ],
+    [
+     "mindx",
+     "12425"
+    ],
+    [
+     "amigo",
+     "727651"
+    ],
+    [
+     "mediland",
+     "20577"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0269",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9142,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "108168"
+    ],
+    [
+     "mediland",
+     "6116"
+    ],
+    [
+     "mtoys",
+     "2181"
+    ],
+    [
+     "mindx",
+     "12517"
+    ],
+    [
+     "amigo",
+     "1050654"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0270",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7905,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "18523"
+    ],
+    [
+     "supertoy",
+     "3272"
+    ],
+    [
+     "mtoys",
+     "130976"
+    ],
+    [
+     "supertoy",
+     "3029"
+    ],
+    [
+     "mtoys",
+     "107980"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0276",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11683"
+    ],
+    [
+     "amigo",
+     "930104"
+    ],
+    [
+     "amigo",
+     "930098"
+    ],
+    [
+     "playmobil",
+     "11677"
+    ],
+    [
+     "amigo",
+     "930100"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0277",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.827,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "23562"
+    ],
+    [
+     "mtoys",
+     "217526"
+    ],
+    [
+     "mtoys",
+     "233444"
+    ],
+    [
+     "mtoys",
+     "255378"
+    ],
+    [
+     "mtoys",
+     "233447"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0279",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9089,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3319"
+    ],
+    [
+     "isratoys",
+     "3314"
+    ],
+    [
+     "isratoys",
+     "2997"
+    ],
+    [
+     "isratoys",
+     "3309"
+    ],
+    [
+     "isratoys",
+     "3316"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0280",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9684,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "jedcards",
+     "8018"
+    ],
+    [
+     "jedcards",
+     "1557"
+    ],
+    [
+     "jedcards",
+     "8024"
+    ],
+    [
+     "jedcards",
+     "8202"
+    ],
+    [
+     "jedcards",
+     "8203"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0282",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8803,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1212247"
+    ],
+    [
+     "amigo",
+     "1286566"
+    ],
+    [
+     "amigo",
+     "1212248"
+    ],
+    [
+     "dubitoys",
+     "4095"
+    ],
+    [
+     "mtoys",
+     "228109"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0284",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "20662"
+    ],
+    [
+     "amigo",
+     "1288266"
+    ],
+    [
+     "amigo",
+     "1288264"
+    ],
+    [
+     "amigo",
+     "1278515"
+    ],
+    [
+     "supertoy",
+     "21311"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0285",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9679,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1347730"
+    ],
+    [
+     "dubitoys",
+     "13976"
+    ],
+    [
+     "isratoys",
+     "7440"
+    ],
+    [
+     "isratoys",
+     "7436"
+    ],
+    [
+     "amigo",
+     "1052259"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0287",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1361394"
+    ],
+    [
+     "amigo",
+     "1361391"
+    ],
+    [
+     "mtoys",
+     "257923"
+    ],
+    [
+     "amigo",
+     "1098086"
+    ],
+    [
+     "amigo",
+     "1069550"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0288",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9316,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "supertoy",
+     "2727"
+    ],
+    [
+     "mtoys",
+     "235274"
+    ],
+    [
+     "supertoy",
+     "2875"
+    ],
+    [
+     "supertoy",
+     "2729"
+    ],
+    [
+     "mtoys",
+     "235278"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0289",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7575,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1129009"
+    ],
+    [
+     "mediland",
+     "45685"
+    ],
+    [
+     "amigo",
+     "1361245"
+    ],
+    [
+     "mediland",
+     "43253"
+    ],
+    [
+     "mediland",
+     "45684"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0291",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8413,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "734576"
+    ],
+    [
+     "amigo",
+     "1175788"
+    ],
+    [
+     "dubitoys",
+     "2319"
+    ],
+    [
+     "mtoys",
+     "255947"
+    ],
+    [
+     "mtoys",
+     "123645"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0292",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9039,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "dubitoys",
+     "8247"
+    ],
+    [
+     "amigo",
+     "1113683"
+    ],
+    [
+     "dubitoys",
+     "11991"
+    ],
+    [
+     "amigo",
+     "1176043"
+    ],
+    [
+     "mtoys",
+     "245889"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0293",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7618,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "isratoys",
+     "3060"
+    ],
+    [
+     "amigo",
+     "902795"
+    ],
+    [
+     "amigo",
+     "817712"
+    ],
+    [
+     "amigo",
+     "818995"
+    ],
+    [
+     "amigo",
+     "818011"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0296",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.882,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "233511"
+    ],
+    [
+     "mtoys",
+     "217435"
+    ],
+    [
+     "mtoys",
+     "217430"
+    ],
+    [
+     "mtoys",
+     "233553"
+    ],
+    [
+     "mtoys",
+     "233518"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0297",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8031,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11466"
+    ],
+    [
+     "amigo",
+     "882652"
+    ],
+    [
+     "amigo",
+     "1012902"
+    ],
+    [
+     "playmobil",
+     "12735"
+    ],
+    [
+     "amigo",
+     "498451"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0299",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "111148"
+    ],
+    [
+     "dubitoys",
+     "3657"
+    ],
+    [
+     "mediland",
+     "12180"
+    ],
+    [
+     "dubitoys",
+     "2275"
+    ],
+    [
+     "amigo",
+     "1086992"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0301",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9433,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "8270"
+    ],
+    [
+     "mtoys",
+     "1721"
+    ],
+    [
+     "mediland",
+     "36554"
+    ],
+    [
+     "mtoys",
+     "132042"
+    ],
+    [
+     "uzitoys",
+     "5498"
+    ]
+   ],
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0302",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "playmobil",
+     "11378"
+    ],
+    [
+     "amigo",
+     "872623"
+    ],
+    [
+     "dubitoys",
+     "2883"
+    ],
+    [
+     "amigo",
+     "933850"
+    ],
+    [
+     "playmobil",
+     "12658"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0303",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8274,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43252"
+    ],
+    [
+     "mediland",
+     "43254"
+    ],
+    [
+     "mediland",
+     "43253"
+    ],
+    [
+     "mediland",
+     "43251"
+    ],
+    [
+     "mediland",
+     "43255"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0304",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7242,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "toyworld",
+     "16383"
+    ],
+    [
+     "uzitoys",
+     "4704"
+    ],
+    [
+     "uzitoys",
+     "4721"
+    ],
+    [
+     "uzitoys",
+     "4657"
+    ],
+    [
+     "uzitoys",
+     "5797"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0309",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "16832"
+    ],
+    [
+     "supertoy",
+     "16838"
+    ],
+    [
+     "supertoy",
+     "14539"
+    ],
+    [
+     "supertoy",
+     "16829"
+    ],
+    [
+     "dubitoys",
+     "1444"
+    ]
+   ],
+   "item_not_indexed": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0310",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8457,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "isratoys",
+     "3058"
+    ],
+    [
+     "isratoys",
+     "3034"
+    ],
+    [
+     "isratoys",
+     "3094"
+    ],
+    [
+     "amigo",
+     "853160"
+    ],
+    [
+     "mindx",
+     "11954"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0311",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "45505"
+    ],
+    [
+     "amigo",
+     "1227244"
+    ],
+    [
+     "mediland",
+     "45504"
+    ],
+    [
+     "amigo",
+     "1227242"
+    ],
+    [
+     "amigo",
+     "1210533"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0312",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9375,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "42194"
+    ],
+    [
+     "amigo",
+     "1227216"
+    ],
+    [
+     "toyworld",
+     "10083"
+    ],
+    [
+     "amigo",
+     "10642"
+    ],
+    [
+     "amigo",
+     "1069550"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0314",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8246,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dubitoys",
+     "12505"
+    ],
+    [
+     "mtoys",
+     "199934"
+    ],
+    [
+     "mtoys",
+     "211896"
+    ],
+    [
+     "mtoys",
+     "190069"
+    ],
+    [
+     "amigo",
+     "1188846"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0315",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9195,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "257253"
+    ],
+    [
+     "supertoy",
+     "13015"
+    ],
+    [
+     "mtoys",
+     "257262"
+    ],
+    [
+     "mtoys",
+     "49182"
+    ],
+    [
+     "amigo",
+     "760195"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0316",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.952,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1034712"
+    ],
+    [
+     "mtoys",
+     "235738"
+    ],
+    [
+     "amigo",
+     "1299050"
+    ],
+    [
+     "amigo",
+     "1177589"
+    ],
+    [
+     "amigo",
+     "1223746"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "toy-0323",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9359,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "6078"
+    ],
+    [
+     "amigo",
+     "778002"
+    ],
+    [
+     "amigo",
+     "1033967"
+    ],
+    [
+     "mtoys",
+     "153710"
+    ],
+    [
+     "amigo",
+     "1347723"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0325",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8627,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "5603"
+    ],
+    [
+     "amigo",
+     "1098238"
+    ],
+    [
+     "amigo",
+     "1104528"
+    ],
+    [
+     "toyworld",
+     "19141"
+    ],
+    [
+     "amigo",
+     "1338217"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0326",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7437,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "1232732"
+    ],
+    [
+     "mtoys",
+     "212295"
+    ],
+    [
+     "amigo",
+     "1113269"
+    ],
+    [
+     "dubitoys",
+     "12549"
+    ],
+    [
+     "mtoys",
+     "180720"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "toy-0328",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9928,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43587"
+    ],
+    [
+     "mindx",
+     "15216"
+    ],
+    [
+     "mediland",
+     "43588"
+    ],
+    [
+     "mindx",
+     "17426"
+    ],
+    [
+     "amigo",
+     "1099595"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0329",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43572"
+    ],
+    [
+     "avora",
+     "1032"
+    ],
+    [
+     "mindx",
+     "11933"
+    ],
+    [
+     "avora",
+     "1025"
+    ],
+    [
+     "mindx",
+     "11908"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0330",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.987,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "supertoy",
+     "16731"
+    ],
+    [
+     "supertoy",
+     "15741"
+    ],
+    [
+     "supertoy",
+     "21526"
+    ],
+    [
+     "supertoy",
+     "14096"
+    ],
+    [
+     "amigo",
+     "939671"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0332",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9218,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "amigo",
+     "751542"
+    ],
+    [
+     "supertoy",
+     "15750"
+    ],
+    [
+     "supertoy",
+     "15529"
+    ],
+    [
+     "amigo",
+     "751488"
+    ],
+    [
+     "supertoy",
+     "21295"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0334",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "mtoys",
+     "228273"
+    ],
+    [
+     "amigo",
+     "1212148"
+    ],
+    [
+     "dubitoys",
+     "6350"
+    ],
+    [
+     "dubitoys",
+     "3685"
+    ],
+    [
+     "mtoys",
+     "255950"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "toy-0338",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.8906,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "1358115"
+    ],
+    [
+     "amigo",
+     "1177572"
+    ],
+    [
+     "amigo",
+     "1177575"
+    ],
+    [
+     "amigo",
+     "1359586"
+    ],
+    [
+     "mtoys",
+     "213909"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "toy-0340",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "amigo",
+     "15075"
+    ],
+    [
+     "mindx",
+     "12065"
+    ],
+    [
+     "mtoys",
+     "1913"
+    ],
+    [
+     "dubitoys",
+     "449"
+    ],
+    [
+     "mtoys",
+     "1909"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "toy-0343",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.6637,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mtoys",
+     "165534"
+    ],
+    [
+     "amigo",
+     "1346293"
+    ],
+    [
+     "dubitoys",
+     "5851"
+    ],
+    [
+     "mtoys",
+     "217170"
+    ],
+    [
+     "amigo",
+     "998820"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0344",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9578,
+   "vertical_detected": false,
+   "kind_detected": "toys_games",
+   "first_five": [
+    [
+     "isratoys",
+     "3434"
+    ],
+    [
+     "isratoys",
+     "3424"
+    ],
+    [
+     "isratoys",
+     "3436"
+    ],
+    [
+     "isratoys",
+     "3433"
+    ],
+    [
+     "isratoys",
+     "3438"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0346",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.7941,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "uzitoys",
+     "2265"
+    ],
+    [
+     "uzitoys",
+     "4620"
+    ],
+    [
+     "mtoys",
+     "233440"
+    ],
+    [
+     "uzitoys",
+     "2316"
+    ],
+    [
+     "uzitoys",
+     "4422"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "toy-0353",
+   "vertical": "games",
+   "source": "shop",
+   "score": 0.9873,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "mediland",
+     "43588"
+    ],
+    [
+     "mindx",
+     "17426"
+    ],
+    [
+     "amigo",
+     "732055"
+    ],
+    [
+     "isratoys",
+     "14062"
+    ],
+    [
+     "mindx",
+     "11205"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  }
+ ]
+}
