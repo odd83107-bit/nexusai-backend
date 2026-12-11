@@ -103,3 +103,16 @@ modu
 
 # electronics (owner list, 11.12.2026), Konimbo
 rde
+
+# --- waiting stores from the discovery lists, checked 11.12.2026: price = page on 10 products, buy button, no club / Eilat / VAT-free price ---
+# electronics (WooCommerce)
+homecell
+soundstore
+# games (WooCommerce)
+arcadia
+kindertoys
+# pharma (Shopify)
+seacret
+# music (WooCommerce)
+rockphonic
+virtuoz
