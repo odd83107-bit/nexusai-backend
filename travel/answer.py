@@ -58,6 +58,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
     if s.get("window"):
         out["window"] = s["window"]
         out["window_start_used"] = bool(s.get("window_start_used"))
+    out["time_out"], out["time_ret"] = s.get("time_out"), s.get("time_ret")
     if s.get("origin_note"):
         out["origin_note"] = s["origin_note"]
     return out
@@ -101,6 +102,10 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append("%d חדרים" % sl["rooms"])
     if sl["direct_only"] is True:
         parts.append("ישיר בלבד")
+    if sl["intent"] == "flight" and sl.get("time_out"):
+        parts.append("יציאה " + sl["time_out"]["label"])
+    if sl["intent"] == "flight" and sl.get("time_ret"):
+        parts.append("חזרה " + sl["time_ret"]["label"])
     if sl.get("cheapest_said"):
         parts.append("הכי זול (ממוין לפי מחיר)")
     from .places import AMENITY_HE, BOARD_HE

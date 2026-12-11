@@ -628,6 +628,62 @@ def test_budget_filters_and_explains():
         assert len(b["stays"]) == 1 and "budget_note" not in b["live_status"]["stays"]
 
 
+def test_hebrew_words_for_differences():
+    from travel.live.merge import day_diff_text
+    from travel.live.service import hebrew_minutes
+    assert [day_diff_text(d) for d in (0, -1, 1, -2, 2, 3, -5)] == [
+        "באותו יום", "יום אחד לפני", "יום אחד אחרי", "יומיים לפני", "יומיים אחרי", "3 ימים אחרי", "5 ימים לפני"]
+    assert [hebrew_minutes(m) for m in (20, 60, 90, 120, 150, 180, 200, 61, 1)] == [
+        "20 דקות", "שעה", "שעה וחצי", "שעתיים", "שעתיים וחצי", "3 שעות", "3 שעות ו-20 דקות", "שעה ודקה", "דקה"]
+
+
+def test_near_dates_in_words_and_header():
+    import json as _json
+    month = fx("travelpayouts_month_example.txt")
+    empty = _json.dumps({"success": True, "data": [], "currency": "ils"})
+
+    class Seq(FakeHttp):
+        def __call__(self, method, url, headers=None, json_body=None, timeout=0):
+            self.calls.append({"method": method, "url": url, "headers": headers or {}, "body": json_body})
+            return (200, {}, empty if "departure_at=2027-01-05" in url else month)
+    with env(TRAVELPAYOUTS_TOKEN="t0k", **OFF):
+        a = add_live(answer("טיסה לאתונה ב-5 בינואר חזרה ב-10 בינואר", None, TODAY), svc(Seq({})))
+        f = a["live_status"]["flights"]
+        assert f["near_header"] == "לא מצאנו בדיוק בתאריכים שביקשתם — הנה הקרובים"
+        by = {i["outbound"]["dep"][:10]: i["date_diff_text"] for i in a["itineraries"]}
+        assert by == {"2027-01-03": "יציאה: יומיים לפני; חזרה: יום אחד לפני",
+                      "2027-01-04": "יציאה: יום אחד לפני; חזרה: באותו יום",
+                      "2027-01-07": "יציאה: יומיים אחרי; חזרה: יומיים אחרי"}
+        # exact dates: no header, no difference text
+        b = add_live(answer("טיסה למדריד ב-15 ביולי חזרה ב-20 ביולי", None, dt.date(2023, 7, 1)), svc(FakeHttp(ALL)))
+        assert "near_header" not in b["live_status"]["flights"]
+
+
+def test_time_of_day_filter_and_nearest():
+    with env(TRAVEL_LIVE_ELAL="0"):
+        # Israir TLV-ETM 21-24.1: outbound 06:30; returns 06:30, 08:15, 13:00, 16:45, 20:15
+        a = add_live(answer("טיסה לאילת ב-21 בינואר חזרה ב-24 בינואר אחרי 16:00", None, TODAY), svc(FakeHttp(ALL)))
+        assert sorted(i["inbound"]["dep"][11:16] for i in a["itineraries"]) == ["16:45", "20:15"]
+        assert a["live_status"]["flights"]["time_note"] == "הוצגו רק טיסות בחזרה (אחרי 16:00); 3 טיסות בשעות אחרות הוסתרו."
+        assert "חזרה אחרי 16:00" in a["understood"]
+        # nothing at that time: all flights, nearest first, each with the gap in words, and one honest sentence
+        b = add_live(answer("טיסה לאילת ב-21 בינואר חזרה ב-24 בינואר ביציאה אחרי 18:00", None, TODAY), svc(FakeHttp(ALL)))
+        assert len(b["itineraries"]) == 5 and all(i["time_diff_text"] == "11 שעות וחצי לפני השעה שביקשתם" for i in b["itineraries"])
+        assert b["live_status"]["flights"]["time_note"] == "לא מצאנו טיסה בשעה הזאת (אחרי 18:00); הכי קרוב יוצא ב-06:30, 11 שעות וחצי לפני."
+        # a window that matches everything changes nothing
+        c = add_live(answer("טיסה לאילת ב-21 בינואר חזרה ב-24 בינואר בבוקר", None, TODAY), svc(FakeHttp(ALL)))
+        assert "time_note" in c["live_status"]["flights"]                 # "בבוקר" is the return: 06:30 and 08:15 match
+        assert sorted(i["inbound"]["dep"][11:16] for i in c["itineraries"]) == ["06:30", "08:15"]
+    from travel.live.service import apply_time
+    items = [{"outbound": {"dep": "2027-01-21T12:40"}}, {"outbound": {"dep": "2027-01-21T09:00"}}]
+    out, note = apply_time(items, {"from": "05:00", "to": "07:59", "label": "בבוקר"}, "outbound", "ביציאה")
+    assert note == "לא מצאנו טיסה בשעה הזאת (בבוקר); הכי קרוב יוצא ב-09:00, שעה ודקה אחרי."
+    assert [i["time_diff_text"] for i in out] == ["שעה ודקה אחרי השעה שביקשתם", "4 שעות ו-41 דקות אחרי השעה שביקשתם"]
+    # a night window (21:00-05:59) wraps past midnight
+    from travel.live.service import _gap
+    assert _gap(23 * 60, 21 * 60, 5 * 60 + 59) == (0, "") and _gap(7 * 60, 21 * 60, 5 * 60 + 59) == (61, "אחרי")
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

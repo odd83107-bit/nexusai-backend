@@ -17,6 +17,10 @@ from travel.tests.cases import CASES, MULTI
 TODAY = dt.date(2026, 12, 10)
 
 
+def _tw(t):
+    return (t["from"], t["to"]) if t else None
+
+
 def view(r):
     s, ctx = r["slots"], r["context"]
     iso = lambda d: d.isoformat() if d else None
@@ -27,7 +31,7 @@ def view(r):
                  ret=iso(s.get("ret")), nights=s.get("nights"), adults=s["adults"], kids=s["children"],
                  inf=s["infants"], ages=s["child_ages"], rooms=s["rooms"], direct=s.get("direct_only"),
                  oneway=s["one_way"], month=s.get("month"), flex=s["flexible"], approx=bool(s.get("approx")),
-                 also=s["also_stay"], cabin=s.get("cabin"), boards=s.get("boards") or None, amenities=s.get("amenities") or None)
+                 also=s["also_stay"], cabin=s.get("cabin"), tout=_tw(s.get("time_out")), tret=_tw(s.get("time_ret")), boards=s.get("boards") or None, amenities=s.get("amenities") or None)
         b = s.get("budget")
         v.update(budget=b["amount"] if b else None, cur=b["currency"] if b else None, per=b["per"] if b else None)
     return v

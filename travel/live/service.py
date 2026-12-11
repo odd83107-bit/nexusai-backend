@@ -291,6 +291,74 @@ def apply_budget(items: List[Dict[str, Any]], budget: Optional[Dict[str, Any]], 
         format(int(limit), ","), unit, format(int(round(cheapest)), ","), unit, format(int(round(cheapest - limit)), ","))
 
 
+NEAR_HEADER = "לא מצאנו בדיוק בתאריכים שביקשתם — הנה הקרובים"
+
+
+def hebrew_minutes(m: int) -> str:
+    """Minutes as people say them: 20 -> "20 דקות", 60 -> "שעה", 150 -> "שעתיים וחצי", 200 -> "3 שעות ו-20 דקות"."""
+    h, r = divmod(int(m), 60)
+    hs = "" if h == 0 else "שעה" if h == 1 else "שעתיים" if h == 2 else "%d שעות" % h
+    if r == 0:
+        return hs
+    if r == 30 and h:
+        return hs + " וחצי"
+    if not hs:
+        return "דקה" if r == 1 else "%d דקות" % r
+    return "%s ודקה" % hs if r == 1 else "%s ו-%d דקות" % (hs, r)
+
+
+def _mins(hhmm: str) -> int:
+    return int(hhmm[:2]) * 60 + int(hhmm[3:5])
+
+
+def _in_window(t: int, w0: int, w1: int) -> bool:
+    return (w0 <= t <= w1) if w0 <= w1 else (t >= w0 or t <= w1)          # a window past midnight: 21:00-05:59
+
+
+def _gap(t: int, w0: int, w1: int):
+    """(minutes outside the window, "אחרי" / "לפני"); distance to the nearest edge, around the clock."""
+    if _in_window(t, w0, w1):
+        return 0, ""
+    if w0 <= w1:                                  # an ordinary window inside one day: plain distance
+        return (w0 - t, "לפני") if t < w0 else (t - w1, "אחרי")
+    after = (t - w1) % 1440
+    before = (w0 - t) % 1440
+    return (after, "אחרי") if after <= before else (before, "לפני")
+
+
+def apply_time(items: List[Dict[str, Any]], pref: Optional[Dict[str, Any]], leg: str, kind_he: str):
+    """Filter flights by the wished time of day on the outbound or the return leg.
+    Some match -> only those, with a note. None -> all, nearest first, each with time_diff_text, and a note that says
+    which one is nearest and by how much."""
+    if not pref or not items:
+        return items, None
+    w0, w1 = _mins(pref["from"]), _mins(pref["to"])
+    scored = []
+    for it in items:
+        node = it.get(leg)
+        t = node.get("dep") if isinstance(node, dict) else None
+        if not t or len(t) < 16:
+            scored.append((None, "", it, ""))
+            continue
+        tm = _mins(t[11:16])
+        g, side = _gap(tm, w0, w1)
+        scored.append((g, side, it, t[11:16]))
+    known = [x for x in scored if x[0] is not None]
+    if not known:
+        return items, None
+    ok = [x for x in known if x[0] == 0]
+    if ok:
+        hidden = len(items) - len(ok)
+        return [x[2] for x in ok] + [x[2] for x in scored if x[0] is None], (
+            "הוצגו רק טיסות %s (%s); %d טיסות בשעות אחרות הוסתרו." % (kind_he, pref["label"], hidden) if hidden else None)
+    known.sort(key=lambda x: x[0])
+    for g, side, it, hhmm in known:
+        it["time_diff_text"] = "%s %s השעה שביקשתם" % (hebrew_minutes(g), side)
+    g, side, _it, hhmm = known[0]
+    return [x[2] for x in known] + [x[2] for x in scored if x[0] is None], (
+        "לא מצאנו %s (%s); הכי קרוב יוצא ב-%s, %s %s." % (kind_he + " בשעה הזאת" if False else "טיסה בשעה הזאת", pref["label"], hhmm, hebrew_minutes(g), side))
+
+
 def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     """One honest Hebrew line for the page when a live list is empty or partial."""
     asked = [x for x in status if x["state"] in ("answered", "empty", "failed", "busy", "timeout")]
@@ -343,6 +411,15 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
             else:
                 ans[field] = run(q)
                 nts = (q.check_out - q.check_in).days if kind == "stays" else ((q.return_date - q.depart).days if q.return_date else 1)
+                tnote = None
+                if kind == "flights":
+                    ans[field], tnote = apply_time(ans[field], s.get("time_out"), "outbound", "ביציאה")
+                    ans[field], tnote2 = apply_time(ans[field], s.get("time_ret"), "inbound", "בחזרה")
+                    tnote = " ".join(x for x in (tnote, tnote2) if x) or None
+                    if tnote:
+                        block["time_note"] = tnote
+                    if any(i.get("near_dates") for i in ans[field]):
+                        block["near_header"] = NEAR_HEADER
                 ans[field], bnote = apply_budget(ans[field], s.get("budget"), kind, nts, s.get("adults", 1) + s.get("children", 0))
                 if bnote:
                     block["budget_note"] = bnote

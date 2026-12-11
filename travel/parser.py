@@ -311,9 +311,20 @@ _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])",
 # query carries a travel word or a date.
 PRODUCT_PROBE = None
 
-_EMPTY = ["extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
+
+
+def _time_role(t: str, pos: int) -> str:
+    """A time of day belongs to the return if a return word came shortly before it with no departure word after it."""
+    ctx = t[max(0, pos - 32):pos]
+    m = None
+    for m in re.finditer(r"חזרה|חוזר|חוזרים|return|back", ctx):
+        pass
+    if m is None:
+        return "out"
+    return "out" if re.search(r"יציאה|יוצא|יוצאים|depart|outbound", ctx[m.end():]) else "ret"
 
 
 def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
@@ -566,6 +577,61 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["hmonth"] = None
     out["heb"] = [h for h in heb if h["iso"] in [d.isoformat() for d in (depart, ret) if d]] or None
     out["approx"] = approx or None
+
+    # ---- time of day ("בבוקר", "אחרי 18:00", "לפני 10", "בסביבות 14:30", "ב-10 בערב"), for the outbound or the return
+    _PARTS = [(r"(?<![א-ת])(?:ב|ל)?(?:אחרי הצהריים|אחר הצהריים|אחהצ|אחה צ)(?![א-ת])|(?<![a-z])afternoon(?![a-z])", (14 * 60, 18 * 60 + 59), "אחר הצהריים"),
+              (r"(?<![א-ת])ב?צהריים(?![א-ת])|(?<![a-z])noon(?![a-z])", (11 * 60, 14 * 60 + 59), "בצהריים"),
+              (r"(?<![א-ת])בבוקר(?![א-ת])|(?<![a-z])morning(?![a-z])", (5 * 60, 11 * 60 + 59), "בבוקר"),
+              (r"(?<![א-ת])בערב(?![א-ת])|(?<![a-z])evening(?![a-z])", (18 * 60, 22 * 60 + 59), "בערב"),
+              (r"(?<![א-ת])בלילה(?![א-ת])|(?<![a-z])at night(?![a-z])", (21 * 60, 5 * 60 + 59), "בלילה")]
+    times: List[Tuple[int, Dict[str, Any]]] = []
+
+    def hm(h: str, m: Optional[str], part: str = "") -> Optional[int]:
+        hh, mm_ = int(h), int(m or 0)
+        if hh > 23 or mm_ > 59:
+            return None
+        if part in ("ערב", "אחר הצהריים", "לילה") and hh < 12:
+            hh += 12 if not (part == "לילה" and hh in (10, 11) and False) else 0
+        return hh * 60 + mm_
+
+    def fmt(mn: int) -> str:
+        return "%02d:%02d" % (mn // 60 % 24, mn % 60)
+    for mt in list(re.finditer(r"(?<![א-תa-z\d])(?:ב|בשעה|בסביבות|סביב|בערך ב|החל מ|מ|אחרי|לפני|after|before|around|at|from)\s*(?:השעה\s*)?(\d{1,2})(?::(\d{2}))?"
+                               r"(?:\s*(?:לפנות בוקר|בבוקר|בצהריים|אחר הצהריים|אחה\"צ|בערב|בלילה|am|pm))?(?![\d./])", w)):
+        whole = mt.group(0)
+        verb = re.match(r"(בשעה|בסביבות|סביב|בערך ב|החל מ|אחרי|לפני|after|before|around|at|from|ב|מ)", whole).group(1)
+        h, m5 = mt.group(1), mt.group(2)
+        tail = w[mt.end():mt.end() + 14]
+        if not m5 and verb in ("ב", "מ") and not re.search(r"בבוקר|בצהריים|בערב|בלילה|אחר הצהריים|אחה", whole):
+            continue                                                # a bare "ב-10" / "מ-5" is a day, not a time
+        if not m5 and re.match(r"\s*(?:" + "|".join(k for k in _MON_FULL) + r"|ב(?:" + "|".join(_MON_FULL) + r")|לילות|לילה|ימים|יום|שבוע|שבועות|אנשים|מבוגרים|ילדים|חדרים|שקל|ils|usd|eur)", tail):
+            continue                                                # "אחרי 18 בינואר", "לפני 3 ימים"
+        part = ("ערב" if "בערב" in whole else "לילה" if "בלילה" in whole else "אחר הצהריים" if ("אחר הצהריים" in whole or "אחה" in whole or "pm" in whole)
+                else "")
+        mins = hm(h, m5, part)
+        if mins is None:
+            continue
+        if verb in ("אחרי", "החל מ", "after", "from") or (verb == "מ" and m5):
+            win = (mins, 23 * 60 + 59)
+            label = "אחרי %s" % fmt(mins)
+        elif verb in ("לפני", "before"):
+            win = (0, mins)
+            label = "לפני %s" % fmt(mins)
+        else:
+            win = (max(mins - 60, 0), min(mins + 60, 23 * 60 + 59))
+            label = "בסביבות %s" % fmt(mins)
+        role = _time_role(t, mt.start())
+        times.append((mt.start(), {"role": role, "from": fmt(win[0]), "to": fmt(win[1]), "label": label}))
+        w = _blank(w, mt.start(), mt.end())
+    for rx, win, label in _PARTS:
+        mp = re.search(rx, w)
+        if mp:
+            role = _time_role(t, mp.start())
+            if not any(x[1]["role"] == role for x in times):
+                times.append((mp.start(), {"role": role, "from": fmt(win[0]), "to": fmt(win[1]), "label": label}))
+            w = _blank(w, mp.start(), mp.end())
+    for _pos, tp in sorted(times, key=lambda x: x[0]):
+        out["time_ret" if tp["role"] == "ret" else "time_out"] = {k: tp[k] for k in ("from", "to", "label")}
 
     # ---- durations
     def take(rx):
@@ -864,6 +930,13 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
             try:
                 out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
             except (TypeError, ValueError):
+                pass
+        elif k in ("time_out", "time_ret") and isinstance(v, dict):
+            try:
+                ok_ = all(re.fullmatch(r"\d\d:\d\d", str(v.get(x, ""))) for x in ("from", "to"))
+                if ok_:
+                    out[k] = {"from": v["from"], "to": v["to"], "label": str(v.get("label", ""))[:30]}
+            except (TypeError, AttributeError):
                 pass
         elif k == "extra_places" and isinstance(v, list):
             out[k] = [x for x in v if x in BY_REF][:4]

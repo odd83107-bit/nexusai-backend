@@ -56,6 +56,32 @@ def _dm(iso: Optional[str]) -> str:
     return "%d.%d" % (int(iso[8:10]), int(iso[5:7])) if iso else ""
 
 
+def day_diff_text(days: int) -> str:
+    """Whole days as people say them: 0 -> "באותו יום", 1 -> "יום אחד לפני", 2 -> "יומיים אחרי", 5 -> "5 ימים לפני"."""
+    if days == 0:
+        return "באותו יום"
+    n, side = abs(days), "לפני" if days < 0 else "אחרי"
+    return "%s %s" % ("יום אחד" if n == 1 else "יומיים" if n == 2 else "%d ימים" % n, side)
+
+
+def date_diff_text(it: Itinerary) -> Optional[str]:
+    """For a fare on neighbouring dates: the difference in words, for the outbound and the return separately."""
+    if not it.extra.get("near"):
+        return None
+    def diff(a: Optional[str], b: Optional[str]) -> Optional[int]:
+        if not a or not b:
+            return None
+        return (_dt.date.fromisoformat(a[:10]) - _dt.date.fromisoformat(b[:10])).days
+    d_out = diff(it.outbound.date(), it.extra.get("asked_depart"))
+    d_ret = diff(it.inbound.date() if it.inbound else None, it.extra.get("asked_return"))
+    parts = []
+    if d_out is not None:
+        parts.append("יציאה: " + day_diff_text(d_out))
+    if d_ret is not None:
+        parts.append("חזרה: " + day_diff_text(d_ret))
+    return "; ".join(parts) or None
+
+
 def dates_label(it: Itinerary) -> Optional[str]:
     """For a fare found on neighbouring dates: say so plainly, with the actual dates and the asked ones."""
     if not it.extra.get("near"):
@@ -75,7 +101,8 @@ def _seller(it: Itinerary, now: _dt.datetime) -> Dict[str, Any]:
             "checked_label": age_label(it, now), "booking_url": it.booking_url,
             "baggage_included": it.baggage_included, "trolley_included": it.trolley_included,
             "seats_left": it.seats_left, "is_full": it.is_full,
-            "near_dates": bool(it.extra.get("near")), "dates_label": dates_label(it)}
+            "near_dates": bool(it.extra.get("near")), "dates_label": dates_label(it),
+            "date_diff_text": date_diff_text(it)}
 
 
 def _sort_key(s: Dict[str, Any]):
@@ -103,7 +130,7 @@ def merge(items: List[Itinerary], now: _dt.datetime, direct_only: bool = False, 
         card.update({k: best[k] for k in ("price", "currency", "price_ils", "price_ils_approx", "price_basis", "source",
                                           "is_live", "fetched_at", "age_minutes", "checked_label", "booking_url",
                                           "baggage_included", "trolley_included", "seats_left", "is_full",
-                                          "near_dates", "dates_label")})
+                                          "near_dates", "dates_label", "date_diff_text")})
         out.append(card)
     out.sort(key=_sort_key)
     return out[:limit]
