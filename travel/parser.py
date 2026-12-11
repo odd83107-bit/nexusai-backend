@@ -473,8 +473,14 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     mm = re.search(r"(?<![א-ת])[בל]?(?:סוף השבוע|סוף שבוע|סופש)(?:\s+(הבא|הקרוב|הזה))?|(?<![a-z])(this |next )?weekend(?![a-z])", w)
     if mm:
         nxt = (mm.group(1) == "הבא") or (mm.group(2) or "").strip() == "next"
-        thu = _next_weekday(today, 3, strictly_after=False) + _dt.timedelta(days=7 if nxt else 0)
-        found.append((mm.start(), ("r", thu, thu + _dt.timedelta(days=2))))
+        wd = today.weekday()                          # Mon=0 ... Thu=3, Fri=4, Sat=5, Sun=6
+        # The weekend we are in on Thu/Fri/Sat started on THIS week's Thursday (not the coming one):
+        cur_thu = today - _dt.timedelta(days=wd - 3) if wd in (3, 4, 5) else today + _dt.timedelta(days=(3 - wd) % 7)
+        if wd == 5 and not nxt:                       # it is Saturday: "this weekend" is over, take the coming one
+            cur_thu += _dt.timedelta(days=7)
+        thu = cur_thu + _dt.timedelta(days=7 if nxt else 0)
+        start = max(thu, today)                       # already inside the weekend: from today
+        found.append((mm.start(), ("r", start, thu + _dt.timedelta(days=2))))
         approx = True
         w = _blank(w, mm.start(), mm.end())
 

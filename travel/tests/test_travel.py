@@ -296,6 +296,26 @@ def test_assumed_flight_is_stated_and_can_be_changed():
     assert answer("טיסה לברלין בסוף השבוע הבא", None, TODAY)["slots"]["intent_assumed"] is False
 
 
+def test_weekend_depends_on_the_weekday_we_are_in():
+    D = dt.date
+    cases = [  # (today, weekday name, this weekend, next weekend)
+        (D(2026, 12, 6), "Sun", (D(2026, 12, 10), D(2026, 12, 12)), (D(2026, 12, 17), D(2026, 12, 19))),
+        (D(2026, 12, 9), "Wed", (D(2026, 12, 10), D(2026, 12, 12)), (D(2026, 12, 17), D(2026, 12, 19))),
+        (D(2026, 12, 10), "Thu", (D(2026, 12, 10), D(2026, 12, 12)), (D(2026, 12, 17), D(2026, 12, 19))),
+        (D(2026, 12, 11), "Fri", (D(2026, 12, 11), D(2026, 12, 12)), (D(2026, 12, 17), D(2026, 12, 19))),
+        (D(2026, 12, 12), "Sat", (D(2026, 12, 17), D(2026, 12, 19)), (D(2026, 12, 17), D(2026, 12, 19))),
+        (D(2026, 12, 13), "Sun", (D(2026, 12, 17), D(2026, 12, 19)), (D(2026, 12, 24), D(2026, 12, 26))),
+    ]
+    for today, name, this_w, next_w in cases:
+        a = parse("מלון באילת בסוף השבוע", None, today)["slots"]
+        b = parse("מלון באילת בסוף השבוע הבא", None, today)["slots"]
+        assert (a["depart"], a["ret"]) == this_w, (name, "this", a["depart"], a["ret"])
+        assert (b["depart"], b["ret"]) == next_w, (name, "next", b["depart"], b["ret"])
+    # the case from the live site: Friday 11.12.2026, "בסוף השבוע הבא" = 17-19.12 (not 24-26.12)
+    f = parse("אני וחברה לברלין בסוף השבוע הבא", None, D(2026, 12, 11))["slots"]
+    assert (f["depart"], f["ret"]) == (D(2026, 12, 17), D(2026, 12, 19))
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
