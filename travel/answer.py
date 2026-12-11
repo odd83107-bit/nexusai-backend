@@ -49,7 +49,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "cheapest": True, "cheapest_said": bool(s.get("cheapest_said")), "budget": s.get("budget"),
         "cabin": s.get("cabin"), "extra_places": s.get("extra_places") or [],
         "boards": s.get("boards") or [], "amenities": s.get("amenities") or [], "requests": s.get("requests") or [], "intent_assumed": bool(s.get("intent_assumed")),
-        "baggage": s.get("baggage"), "max_stops": s.get("max_stops"), "lodging_type": s.get("lodging_type"),
+        "ski": bool(s.get("ski")), "baggage": s.get("baggage"), "max_stops": s.get("max_stops"), "lodging_type": s.get("lodging_type"),
         "same_day": bool(s.get("same_day")), "people_total_only": s.get("people_total_only"),
     }
     if s.get("holiday"):
@@ -168,6 +168,8 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if sl.get("intent_assumed"):
         notes.append("הנחנו שאתם מחפשים טיסה. אם מלון או שניהם — כתבו זאת (למשל \"מלון בברלין\" או \"טיסה ומלון\").")
     who = "חברת התעופה" if r["intent"] == "flight" else "המלון"
+    if sl.get("ski"):
+        notes.append("ביקשתם חופשת סקי. אין לנו מידע על אתרי סקי, שלג או כרטיסי מעליות — מוצגים טיסות ומלונות ליעד שנבחר; כדאי לבדוק את מצב השלג והמעליות באתר האתר.")
     if r["intent"] == "flight" and sl.get("baggage") == "checked":
         notes.append("ביקשתם מזוודה. נסנן טיסות שהמחיר שלהן בלי מזוודה כשהמקור מציין זאת (ישראייר); באל על ובקישורים לא ידוע אם מזוודה כלולה — בדקו שם.")
     if r["intent"] == "flight" and sl.get("baggage") == "none":

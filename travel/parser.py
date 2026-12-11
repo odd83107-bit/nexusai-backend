@@ -44,14 +44,15 @@ def _norm(s: str) -> str:
     s = re.sub(r"(\d)\s*(?:₪|שח|שקלים|שקל|nis|ils)(?![א-תa-z])", r"\1 ils ", s)
     s = re.sub(r"(\d)\s*(?:דולרים|דולר|\$|usd|dollars?)(?![א-תa-z])", r"\1 usd ", s)
     s = re.sub(r"(\d)\s*(?:אירו|יורו|€|eur|euros?)(?![א-תa-z])", r"\1 eur ", s)
-    s = re.sub(r"(?<![א-ת])([בלמוהש]?)באר[ -]שבע(?![א-ת])", r"בארשבע", s)
-    s = re.sub(r"(?<![א-ת])([בלמוהש]?)קריי?ת[ -]שמונה(?![א-ת])", r"קרייתשמונה", s)
+    s = re.sub(r"(?<![א-ת])([בלמוהש]?)באר[ -]שבע(?![א-ת])", r"\1בארשבע", s)
+    s = re.sub(r"(?<![א-ת])([בלמוהש]?)קריי?ת[ -]שמונה(?![א-ת])", r"\1קרייתשמונה", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
 def _skeleton(s: str) -> str:
     s = _QUOTES.sub("", s.lower()).translate(_FINAL)
-    return re.sub(r"[וי\s\-]", "", s)
+    s = re.sub(r"[וי\s\-]", "", s).translate(str.maketrans("טק", "תכ"))      # ט/ת and ק/כ sound alike
+    return s[:-1] + "א" if s.endswith("ה") else s                              # a final ה / א are written both ways
 
 
 def _clean_phrase(s: str) -> str:
@@ -150,7 +151,7 @@ _STAY_W = {"מלון", "מלונות", "לינה", "ללון", "צימר", "צי
 _STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חדרים", "לישון", "stay", "apartment", "resort", "room", "rooms",
               "villa", "בקתה", "יחידת"}
 _BOTH_W = {"שניהם", "both", "חבילה", "package"}                      # all weak
-_TRAVEL_W = {"חופשה", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
+_TRAVEL_W = {"חופשה", "חופשת", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
 _TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
 _PRODUCT_W = {"נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
               "מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
@@ -324,7 +325,7 @@ _REQUESTS = [
 ]
 _REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף"}
 
-_EMPTY = ["baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -490,7 +491,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         if 1 <= int(g.group(2)) <= 12 and 1 <= int(g.group(1)) <= 31 else None)
 
     # weekend (Israeli weekend; we use Thursday to Saturday)
-    mm = re.search(r"(?<![א-ת])[בל]?(?:סוף השבוע|סוף שבוע|סופש)(?:\s+(הבא|הקרוב|הזה))?|(?<![a-z])(this |next )?weekend(?![a-z])", w)
+    mm = re.search(r"(?<![א-ת])[בל]?(?:סוף השבוע|סוף שבוע|סופש)(?:\s+ארוך)?(?:\s+(הבא|הקרוב|הזה))?(?:\s+ארוך)?|(?<![a-z])(this |next |long )?weekend(?![a-z])", w)
     if mm:
         nxt = (mm.group(1) == "הבא") or (mm.group(2) or "").strip() == "next"
         wd = today.weekday()                          # Mon=0 ... Thu=3, Fri=4, Sat=5, Sun=6
@@ -500,7 +501,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             cur_thu += _dt.timedelta(days=7)
         thu = cur_thu + _dt.timedelta(days=7 if nxt else 0)
         start = max(thu, today)                       # already inside the weekend: from today
-        found.append((mm.start(), ("r", start, thu + _dt.timedelta(days=2))))
+        long_we = "ארוך" in mm.group(0) or "long" in mm.group(0)           # Thursday to Sunday
+        found.append((mm.start(), ("r", start, thu + _dt.timedelta(days=3 if long_we else 2))))
         approx = True
         w = _blank(w, mm.start(), mm.end())
 
@@ -556,7 +558,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         nm = today.month % 12 + 1
         out["month"] = "%04d-%02d" % (today.year + (1 if today.month == 12 else 0), nm)
         w = _blank(w, mm.start(), mm.end())
-    ms = re.search(r"(?<![א-ת])(?<!תל )(?<!תל-)[בל]?(קיץ|חורף|אביב|סתיו|חופש הגדול|חופשה הגדולה)(?![א-ת])", w)
+    ms = re.search(r"(?<![א-ת])(?<!תל )(?<!תל-)[בלה]?(קיץ|חורף|אביב|סתיו|חופש הגדול|חופשה הגדולה)(?![א-ת])", w)
     if ms and not found:
         season = {"קיץ": ((7, 1), (8, 31)), "חופש הגדול": ((7, 1), (8, 31)), "חופשה הגדולה": ((7, 1), (8, 31)),
                   "חורף": ((12, 1), (2, 28)), "אביב": ((4, 1), (5, 31)), "סתיו": ((10, 1), (11, 30))}[ms.group(1)]
@@ -867,6 +869,10 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     f = any(_is_word(x, _FLIGHT_W) for x in eff)
     s = any(_is_word(x, _STAY_W) for x in eff)
     tw = any(_is_word(x, _TRAVEL_W) for x in eff)
+    ski = bool(re.search(r"(?:חופשת|חופשה|טיול|נסיעת|נסיעה|יציאה|חבילת)\s+(?:ל)?סקי|(?<![א-ת])לסקי|ski (?:trip|holiday|vacation)|(?<![a-z])skiing trip", t))
+    if ski:
+        tw = True
+        out["ski"] = True
     honey = bool(re.search(r"ירח דבש|הנימון|הונימון|honeymoon", t))      # a honeymoon: a trip for two, flight / stay not said
     if honey:
         tw = True
@@ -988,7 +994,7 @@ def _find_places(toks: List[str], allow_fuzzy: bool) -> List[Dict[str, Any]]:
                                                          _STAY_WEAK, _TRAVEL_WEAK)):
                         k = _SKEL.get(_skeleton(cand))
                         if not k and len(cand) >= 5:
-                            cm = difflib.get_close_matches(cand, pools, n=1, cutoff=0.86)
+                            cm = [c for c in difflib.get_close_matches(cand, pools, n=3, cutoff=0.8) if c[0] == cand[0]]
                             k = cm[0] if cm else None
                         if k:
                             got = (_PLACE[k], pref)
@@ -1035,6 +1041,8 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
             except (TypeError, ValueError):
                 pass
         elif k == "people_total_only" and isinstance(v, int) and 2 <= v <= 60:
+            out[k] = v
+        elif k == "ski" and isinstance(v, bool):
             out[k] = v
         elif k == "baggage" and v in ("none", "checked"):
             out[k] = v
@@ -1316,6 +1324,8 @@ def _question(s: Dict[str, Any], e: Dict[str, Any], intent: str) -> Tuple[Option
         return "מחפשים טיסה, מלון (לינה) או שניהם?", "intent"
     if s.get("anywhere") and not dest:
         return "יש אזור או מדינה שמעניינים אתכם? אפשר לכתוב גם כמה יעדים.", "destination"
+    if dest is None and e.get("ski"):
+        return "לאן לנסוע לסקי? (יעדי סקי נפוצים מישראל: בולגריה, גאורגיה, אוסטריה, איטליה, צרפת)", "destination"
     if dest is None:
         return ("לאן טסים? (עיר או מדינה)" if intent == "flight" else "באיזו עיר, אזור או מדינה?"), "destination"
     if intent == "flight" and (dest["kind"] in ("region", "town") or dest.get("code") in NO_AIRPORT):

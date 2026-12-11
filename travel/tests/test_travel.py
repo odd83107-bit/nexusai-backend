@@ -369,6 +369,38 @@ def test_summary_shows_stops_baggage_ages_and_lodging_note():
     assert answer("מלון באילת 19-21.1", None, TODAY)["notes"] == []
 
 
+def test_phrasings():
+    from travel.tests.phrasings import CASES as PH
+    assert len(PH) >= 100
+    bad = []
+    for q, intent, dest, ex in PH:
+        r = parse(q, None, TODAY)
+        if intent is None:
+            if r["is_travel"]:
+                bad.append((q, "should not be travel"))
+            continue
+        if not r["is_travel"]:
+            bad.append((q, "not travel"))
+            continue
+        if intent != "unknown" and r["intent"] != intent:
+            bad.append((q, "intent " + r["intent"]))
+        d = r["slots"].get("destination")
+        if dest and (d or {}).get("name_he") != dest:
+            bad.append((q, "dest %s" % (d or {}).get("name_he")))
+        for k, v in ex.items():
+            if r["slots"].get(k) != v:
+                bad.append((q, "%s=%s" % (k, r["slots"].get(k))))
+    assert not bad, bad[:12]
+
+
+def test_ski_note_and_question():
+    a = answer("חופשת סקי בבולגריה", None, TODAY)
+    assert a["slots"]["ski"] is True and a["notes"][0].startswith("ביקשתם חופשת סקי. אין לנו מידע על אתרי סקי")
+    q = answer("טיסה לחופשת סקי", None, TODAY)["question"]
+    assert q == "לאן לנסוע לסקי? (יעדי סקי נפוצים מישראל: בולגריה, גאורגיה, אוסטריה, איטליה, צרפת)"
+    assert answer("חליפת סקי לילדים", None, TODAY)["notes"] == []
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
