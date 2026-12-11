@@ -1,0 +1,11176 @@
+{
+ "evalset": "pharma.jsonl",
+ "engines": {
+  "baby": {
+   "products": 252,
+   "images": 252,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "books": {
+   "products": 25141,
+   "images": 25141,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "electronics": {
+   "products": 231731,
+   "images": 231731,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:11Z"
+  },
+  "fashion": {
+   "products": 89902,
+   "images": 143976,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "furniture": {
+   "products": 34528,
+   "images": 34528,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "games": {
+   "products": 35928,
+   "images": 35928,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "home": {
+   "products": 8922,
+   "images": 8922,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "office": {
+   "products": 4044,
+   "images": 4044,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pets": {
+   "products": 7786,
+   "images": 7786,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  },
+  "pharma": {
+   "products": 111121,
+   "images": 111121,
+   "model": "fashion-siglip-v1",
+   "written": "2026-12-11T00:12Z"
+  }
+ },
+ "summary": {
+  "pharma/shop": {
+   "photos": 308,
+   "item_not_indexed": 0,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 308,
+    "right": 285,
+    "share": 0.9253,
+    "ci95": [
+     0.89,
+     0.95
+    ]
+   },
+   "item_first": {
+    "n": 271,
+    "right": 156,
+    "share": 0.5756,
+    "ci95": [
+     0.516,
+     0.633
+    ]
+   },
+   "item_in_five": {
+    "n": 271,
+    "right": 231,
+    "share": 0.8524,
+    "ci95": [
+     0.805,
+     0.89
+    ]
+   },
+   "type_first": {
+    "n": 41,
+    "right": 36,
+    "share": 0.878,
+    "ci95": [
+     0.745,
+     0.947
+    ]
+   },
+   "style_first": {
+    "n": 297,
+    "right": 228,
+    "share": 0.7677,
+    "ci95": [
+     0.716,
+     0.812
+    ]
+   },
+   "type_in_five": {
+    "n": 41,
+    "mean_share": 0.8537
+   },
+   "brand_in_five": {
+    "n": 275,
+    "mean_share": 0.784
+   },
+   "style_in_five": {
+    "n": 297,
+    "mean_share": 0.6465
+   }
+  },
+  "pharma/all": {
+   "photos": 308,
+   "item_not_indexed": 0,
+   "item_left_catalogue": 0,
+   "vertical_detected": {
+    "n": 308,
+    "right": 285,
+    "share": 0.9253,
+    "ci95": [
+     0.89,
+     0.95
+    ]
+   },
+   "item_first": {
+    "n": 271,
+    "right": 156,
+    "share": 0.5756,
+    "ci95": [
+     0.516,
+     0.633
+    ]
+   },
+   "item_in_five": {
+    "n": 271,
+    "right": 231,
+    "share": 0.8524,
+    "ci95": [
+     0.805,
+     0.89
+    ]
+   },
+   "type_first": {
+    "n": 41,
+    "right": 36,
+    "share": 0.878,
+    "ci95": [
+     0.745,
+     0.947
+    ]
+   },
+   "style_first": {
+    "n": 297,
+    "right": 228,
+    "share": 0.7677,
+    "ci95": [
+     0.716,
+     0.812
+    ]
+   },
+   "type_in_five": {
+    "n": 41,
+    "mean_share": 0.8537
+   },
+   "brand_in_five": {
+    "n": 275,
+    "mean_share": 0.784
+   },
+   "style_in_five": {
+    "n": 297,
+    "mean_share": 0.6465
+   }
+  }
+ },
+ "skipped": [
+  {
+   "id": "pharma-0008",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0025",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0027",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0035",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0041",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0063",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0071",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0077",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0079",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0086",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0096",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0103",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0105",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0115",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0117",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0118",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0121",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0122",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0126",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0128",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0133",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0150",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0168",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0174",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0177",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0186",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0188",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0190",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0204",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0206",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0217",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0220",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0221",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0230",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0232",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0235",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0236",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0237",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0238",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0239",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0243",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0251",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0258",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0259",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0262",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0263",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0265",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0266",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0267",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0268",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0283",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0291",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0296",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0316",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0321",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0322",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0327",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0328",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0330",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0346",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0347",
+   "why": "photo: UnicodeEncodeError"
+  },
+  {
+   "id": "pharma-0370",
+   "why": "photo: HTTPError"
+  }
+ ],
+ "rows": [
+  {
+   "id": "pharma-0001",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9759,
+   "vertical_detected": true,
+   "kind_detected": "ink_toner",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "21135"
+    ],
+    [
+     "kolboyehuda",
+     "21143"
+    ],
+    [
+     "kolboyehuda",
+     "21129"
+    ],
+    [
+     "kolboyehuda",
+     "21145"
+    ],
+    [
+     "kolboyehuda",
+     "21139"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0002",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "796073"
+    ],
+    [
+     "superpharm_care",
+     "668774"
+    ],
+    [
+     "lolaray",
+     "796039"
+    ],
+    [
+     "perelado",
+     "52104"
+    ],
+    [
+     "lolaray",
+     "795973"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0003",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9989,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "382710"
+    ],
+    [
+     "cosmeticclub",
+     "183582"
+    ],
+    [
+     "kolboyehuda",
+     "157202"
+    ],
+    [
+     "vitamins4all",
+     "382704"
+    ],
+    [
+     "beautyshopmotagim",
+     "72771"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0004",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "26210"
+    ],
+    [
+     "cosmeticclub",
+     "248030"
+    ],
+    [
+     "kolboyehuda",
+     "16653"
+    ],
+    [
+     "lolaray",
+     "11400"
+    ],
+    [
+     "lolaray",
+     "11399"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0005",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9544,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminsninja",
+     "458026"
+    ],
+    [
+     "superpharm_care",
+     "708574"
+    ],
+    [
+     "superpharm_care",
+     "711371"
+    ],
+    [
+     "beautyshopmotagim",
+     "23553"
+    ],
+    [
+     "beautyshopmotagim",
+     "32168"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0006",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "157900"
+    ],
+    [
+     "cosmeticclub",
+     "116592"
+    ],
+    [
+     "kolboyehuda",
+     "77935"
+    ],
+    [
+     "kolboyehuda",
+     "122288"
+    ],
+    [
+     "cosmeticclub",
+     "157897"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0007",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8506,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "52713"
+    ],
+    [
+     "perelado",
+     "52901"
+    ],
+    [
+     "perelado",
+     "52703"
+    ],
+    [
+     "lolaray",
+     "797740"
+    ],
+    [
+     "perelado",
+     "48649"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0009",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9672,
+   "vertical_detected": false,
+   "kind_detected": "hair_styler",
+   "first_five": [
+    [
+     "superpharm_care",
+     "719958"
+    ],
+    [
+     "cosmeticclub",
+     "215809"
+    ],
+    [
+     "kolboyehuda",
+     "190974"
+    ],
+    [
+     "cosmeticclub",
+     "156109"
+    ],
+    [
+     "kolboyehuda",
+     "119945"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "pharma-0010",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "25670"
+    ],
+    [
+     "lolaray",
+     "793208"
+    ],
+    [
+     "ybrands",
+     "62120"
+    ],
+    [
+     "perelado",
+     "25992"
+    ],
+    [
+     "cosmeticclub",
+     "20462"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0011",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9401,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hilabateva",
+     "77635"
+    ],
+    [
+     "vitaminless4u",
+     "12307"
+    ],
+    [
+     "superpharm_care",
+     "mp-00204207"
+    ],
+    [
+     "vitamins4all",
+     "7174"
+    ],
+    [
+     "vitaminless4u",
+     "48712"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0012",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "262122"
+    ],
+    [
+     "cosmeticclub",
+     "262121"
+    ],
+    [
+     "kolboyehuda",
+     "235214"
+    ],
+    [
+     "cosmeticclub",
+     "262124"
+    ],
+    [
+     "cosmeticclub",
+     "262125"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0013",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.949,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "375725"
+    ],
+    [
+     "cosmeticclub",
+     "4779"
+    ],
+    [
+     "kolboyehuda",
+     "4674"
+    ],
+    [
+     "vitamins4all",
+     "375731"
+    ],
+    [
+     "superpharm_care",
+     "681260"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0014",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8865,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "698743"
+    ],
+    [
+     "lashantel",
+     "94723"
+    ],
+    [
+     "beautyshopmotagim",
+     "73798"
+    ],
+    [
+     "lashantel",
+     "71933"
+    ],
+    [
+     "superpharm_care",
+     "698742"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0015",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9905,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "119904"
+    ],
+    [
+     "lashantel",
+     "70785"
+    ],
+    [
+     "superpharm_care",
+     "mp-00032056"
+    ],
+    [
+     "superpharm_care",
+     "mp-00032058"
+    ],
+    [
+     "lashantel",
+     "58838"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0016",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9447,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "711631"
+    ],
+    [
+     "vitamins4all",
+     "385232"
+    ],
+    [
+     "superpharm_care",
+     "711632"
+    ],
+    [
+     "superpharm_care",
+     "711629"
+    ],
+    [
+     "vitamins4all",
+     "385229"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0017",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.988,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "380483"
+    ],
+    [
+     "superpharm_care",
+     "450719"
+    ],
+    [
+     "superpharm_care",
+     "418550"
+    ],
+    [
+     "vitamins4all",
+     "380539"
+    ],
+    [
+     "vitamins4all",
+     "380544"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0018",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9873,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255635"
+    ],
+    [
+     "superpharm_care",
+     "695982"
+    ],
+    [
+     "cosmeticclub",
+     "237423"
+    ],
+    [
+     "kolboyehuda",
+     "202363"
+    ],
+    [
+     "kolboyehuda",
+     "227321"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0019",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8305,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "219734"
+    ],
+    [
+     "vitamins4all",
+     "393957"
+    ],
+    [
+     "superpharm_care",
+     "614353"
+    ],
+    [
+     "cosmeticclub",
+     "250702"
+    ],
+    [
+     "lolaray",
+     "791761"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0020",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9932,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "10548"
+    ],
+    [
+     "kolboyehuda",
+     "4561"
+    ],
+    [
+     "cosmeticclub",
+     "4669"
+    ],
+    [
+     "cosmeticclub",
+     "108404"
+    ],
+    [
+     "thebeauty",
+     "15433231139137"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0021",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "111606"
+    ],
+    [
+     "kolboyehuda",
+     "71917"
+    ],
+    [
+     "perelado",
+     "49332"
+    ],
+    [
+     "superpharm_care",
+     "674483"
+    ],
+    [
+     "perelado",
+     "49232"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0022",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9363,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "15512"
+    ],
+    [
+     "kolboyehuda",
+     "15510"
+    ],
+    [
+     "superpharm_care",
+     "341875"
+    ],
+    [
+     "kolboyehuda",
+     "18218"
+    ],
+    [
+     "kolboyehuda",
+     "16554"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0023",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9977,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautyshopmotagim",
+     "101327"
+    ],
+    [
+     "perelado",
+     "48257"
+    ],
+    [
+     "lolaray",
+     "797616"
+    ],
+    [
+     "beautyshopmotagim",
+     "101332"
+    ],
+    [
+     "perelado",
+     "48261"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0024",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9491,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "396776"
+    ],
+    [
+     "superpharm_care",
+     "590742"
+    ],
+    [
+     "vitamins4all",
+     "385685"
+    ],
+    [
+     "superpharm_care",
+     "707417"
+    ],
+    [
+     "vitamins4all",
+     "385741"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0026",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9204,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "57400"
+    ],
+    [
+     "vitaminless4u",
+     "57435"
+    ],
+    [
+     "vitamins4all",
+     "329753"
+    ],
+    [
+     "hilabateva",
+     "68109"
+    ],
+    [
+     "hilabateva",
+     "68116"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0028",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9797,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hlavin",
+     "50501"
+    ],
+    [
+     "beautypoint",
+     "271371"
+    ],
+    [
+     "hlavin",
+     "50531"
+    ],
+    [
+     "beautypoint",
+     "271360"
+    ],
+    [
+     "hlavin",
+     "50514"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0029",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "28688"
+    ],
+    [
+     "cosmeticclub",
+     "158180"
+    ],
+    [
+     "beautyshopmotagim",
+     "54458"
+    ],
+    [
+     "perelado",
+     "45163"
+    ],
+    [
+     "cosmeticclub",
+     "162670"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0030",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9856,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "24868"
+    ],
+    [
+     "cosmeticclub",
+     "157859"
+    ],
+    [
+     "perelado",
+     "45443"
+    ],
+    [
+     "kolboyehuda",
+     "122227"
+    ],
+    [
+     "perelado",
+     "26884"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0031",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9915,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "52100"
+    ],
+    [
+     "perelado",
+     "52031"
+    ],
+    [
+     "lolaray",
+     "796027"
+    ],
+    [
+     "lolaray",
+     "796031"
+    ],
+    [
+     "lolaray",
+     "796023"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0032",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9494,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "5188"
+    ],
+    [
+     "superpharm_care",
+     "595317"
+    ],
+    [
+     "cosmeticclub",
+     "255608"
+    ],
+    [
+     "kolboyehuda",
+     "227262"
+    ],
+    [
+     "superpharm_care",
+     "663991"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0033",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8633,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "314644"
+    ],
+    [
+     "superpharm_care",
+     "717826"
+    ],
+    [
+     "superpharm_care",
+     "665840"
+    ],
+    [
+     "vitamins4all",
+     "394052"
+    ],
+    [
+     "superpharm_care",
+     "577954"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0034",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9467,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "193216"
+    ],
+    [
+     "vitamins4all",
+     "376760"
+    ],
+    [
+     "superpharm_care",
+     "193217"
+    ],
+    [
+     "vitamins4all",
+     "376816"
+    ],
+    [
+     "vitamins4all",
+     "376826"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0036",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7938,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "4704"
+    ],
+    [
+     "vitamins4all",
+     "4708"
+    ],
+    [
+     "lavido",
+     "7962481524798"
+    ],
+    [
+     "superpharm_care",
+     "706129"
+    ],
+    [
+     "vitamins4all",
+     "4700"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0037",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9293,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "262860"
+    ],
+    [
+     "kolboyehuda",
+     "236557"
+    ],
+    [
+     "cosmeticclub",
+     "262861"
+    ],
+    [
+     "superpharm_care",
+     "700328"
+    ],
+    [
+     "koreanbeauty",
+     "15845463589150"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0038",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9157,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "40237"
+    ],
+    [
+     "superpharm_care",
+     "715783"
+    ],
+    [
+     "perelado",
+     "27544"
+    ],
+    [
+     "superpharm_care",
+     "715776"
+    ],
+    [
+     "superpharm_care",
+     "715786"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0039",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8731,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "179160"
+    ],
+    [
+     "vitaminsninja",
+     "451317"
+    ],
+    [
+     "lolaray",
+     "20743"
+    ],
+    [
+     "kolboyehuda",
+     "152414"
+    ],
+    [
+     "perelado",
+     "53419"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0040",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "262107"
+    ],
+    [
+     "beautyshopmotagim",
+     "37289"
+    ],
+    [
+     "cosmeticclub",
+     "262106"
+    ],
+    [
+     "kolboyehuda",
+     "235199"
+    ],
+    [
+     "lashantel",
+     "25841"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0042",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7616,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "20388"
+    ],
+    [
+     "superpharm_care",
+     "650109"
+    ],
+    [
+     "kolboyehuda",
+     "95945"
+    ],
+    [
+     "cosmeticclub",
+     "129549"
+    ],
+    [
+     "lashantel",
+     "22958"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0043",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9399,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "51120"
+    ],
+    [
+     "ybrands",
+     "87403"
+    ],
+    [
+     "perelado",
+     "48727"
+    ],
+    [
+     "lolaray",
+     "786341"
+    ],
+    [
+     "lolaray",
+     "7927"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0044",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.835,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lashantel",
+     "44595"
+    ],
+    [
+     "superpharm_care",
+     "mp-00237256"
+    ],
+    [
+     "kolboyehuda",
+     "19064"
+    ],
+    [
+     "lashantel",
+     "46930"
+    ],
+    [
+     "dealhair",
+     "7843207970909"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0045",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.979,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "597965"
+    ],
+    [
+     "superpharm_care",
+     "671454"
+    ],
+    [
+     "superpharm_care",
+     "381583"
+    ],
+    [
+     "superpharm_care",
+     "2844"
+    ],
+    [
+     "superpharm_care",
+     "581410"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0046",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9562,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "97031"
+    ],
+    [
+     "cosmeticclub",
+     "239965"
+    ],
+    [
+     "kolboyehuda",
+     "205657"
+    ],
+    [
+     "ybrands",
+     "74520"
+    ],
+    [
+     "perelado",
+     "38549"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0047",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9976,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "164969"
+    ],
+    [
+     "cosmeticclub",
+     "232196"
+    ],
+    [
+     "superpharm_care",
+     "mp-00619111"
+    ],
+    [
+     "kolboyehuda",
+     "131349"
+    ],
+    [
+     "cosmeticclub",
+     "164972"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0048",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8253,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "215811"
+    ],
+    [
+     "kolboyehuda",
+     "190976"
+    ],
+    [
+     "kolboyehuda",
+     "190973"
+    ],
+    [
+     "cosmeticclub",
+     "215808"
+    ],
+    [
+     "beautyshopmotagim",
+     "94445"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0049",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9973,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "lolaray",
+     "788317"
+    ],
+    [
+     "beautyshopmotagim",
+     "74675"
+    ],
+    [
+     "lolaray",
+     "787122"
+    ],
+    [
+     "perelado",
+     "22940"
+    ],
+    [
+     "ybrands",
+     "51623"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0050",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9761,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255402"
+    ],
+    [
+     "cosmeticclub",
+     "255401"
+    ],
+    [
+     "kolboyehuda",
+     "50301"
+    ],
+    [
+     "cosmeticclub",
+     "255129"
+    ],
+    [
+     "cosmeticclub",
+     "255259"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0051",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9618,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lashantel",
+     "59895"
+    ],
+    [
+     "vitaminsninja",
+     "439537"
+    ],
+    [
+     "beautyshopmotagim",
+     "3978"
+    ],
+    [
+     "beautyshopmotagim",
+     "23934"
+    ],
+    [
+     "lashantel",
+     "59600"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0052",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9987,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "7061"
+    ],
+    [
+     "perelado",
+     "49326"
+    ],
+    [
+     "perelado",
+     "52953"
+    ],
+    [
+     "perelado",
+     "48847"
+    ],
+    [
+     "cosmeticclub",
+     "6850"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0053",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8452,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "11079"
+    ],
+    [
+     "superpharm_care",
+     "518667"
+    ],
+    [
+     "kolboyehuda",
+     "12696"
+    ],
+    [
+     "superpharm_care",
+     "691137"
+    ],
+    [
+     "superpharm_care",
+     "617511"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0054",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8409,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "411672"
+    ],
+    [
+     "superpharm_care",
+     "411675"
+    ],
+    [
+     "kolboyehuda",
+     "227420"
+    ],
+    [
+     "superpharm_care",
+     "668747"
+    ],
+    [
+     "superpharm_care",
+     "668147"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0055",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9582,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115749"
+    ],
+    [
+     "cosmeticclub",
+     "153673"
+    ],
+    [
+     "cosmeticclub",
+     "210918"
+    ],
+    [
+     "superpharm_care",
+     "mp-00398167"
+    ],
+    [
+     "superpharm_care",
+     "mp-00401351"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0056",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9886,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "16963"
+    ],
+    [
+     "drfischer",
+     "16961"
+    ],
+    [
+     "drfischer",
+     "16859"
+    ],
+    [
+     "vitamins4all",
+     "379928"
+    ],
+    [
+     "drfischer",
+     "16861"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0057",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "44847"
+    ],
+    [
+     "cosmeticclub",
+     "109369"
+    ],
+    [
+     "ybrands",
+     "82394"
+    ],
+    [
+     "cosmeticclub",
+     "255417"
+    ],
+    [
+     "lolaray",
+     "789331"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0058",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8877,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "23677"
+    ],
+    [
+     "superpharm_care",
+     "697783"
+    ],
+    [
+     "cosmeticclub",
+     "20099"
+    ],
+    [
+     "cosmeticclub",
+     "25230"
+    ],
+    [
+     "kolboyehuda",
+     "21807"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0059",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9924,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "148527"
+    ],
+    [
+     "ybrands",
+     "87371"
+    ],
+    [
+     "cosmeticclub",
+     "186281"
+    ],
+    [
+     "lolaray",
+     "789351"
+    ],
+    [
+     "perelado",
+     "46118"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0060",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9515,
+   "vertical_detected": false,
+   "kind_detected": "hair_styler",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "215809"
+    ],
+    [
+     "superpharm_care",
+     "718257"
+    ],
+    [
+     "kolboyehuda",
+     "119945"
+    ],
+    [
+     "beautyshopmotagim",
+     "49753"
+    ],
+    [
+     "cosmeticclub",
+     "156109"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6
+  },
+  {
+   "id": "pharma-0061",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "25686"
+    ],
+    [
+     "lolaray",
+     "2219"
+    ],
+    [
+     "kolboyehuda",
+     "21488"
+    ],
+    [
+     "perelado",
+     "40758"
+    ],
+    [
+     "kolboyehuda",
+     "18821"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0062",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8768,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "227332"
+    ],
+    [
+     "cosmeticclub",
+     "255639"
+    ],
+    [
+     "cosmeticclub",
+     "255367"
+    ],
+    [
+     "cosmeticclub",
+     "255641"
+    ],
+    [
+     "kolboyehuda",
+     "57647"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0064",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "108531"
+    ],
+    [
+     "cosmeticclub",
+     "23014"
+    ],
+    [
+     "cosmeticclub",
+     "23016"
+    ],
+    [
+     "cosmeticclub",
+     "24409"
+    ],
+    [
+     "perelado",
+     "27582"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0065",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8921,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "2081"
+    ],
+    [
+     "superpharm_care",
+     "598846"
+    ],
+    [
+     "vitaminless4u",
+     "2071"
+    ],
+    [
+     "superpharm_care",
+     "598849"
+    ],
+    [
+     "cosmeticclub",
+     "119947"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0066",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9958,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lashantel",
+     "42354"
+    ],
+    [
+     "superpharm_care",
+     "mp-00727827"
+    ],
+    [
+     "lashantel",
+     "42325"
+    ],
+    [
+     "beautypoint",
+     "272818"
+    ],
+    [
+     "superpharm_care",
+     "mp-00727692"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0067",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "136256"
+    ],
+    [
+     "superpharm_care",
+     "676506"
+    ],
+    [
+     "perelado",
+     "26216"
+    ],
+    [
+     "superpharm_care",
+     "676507"
+    ],
+    [
+     "superpharm_care",
+     "710305"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0068",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7451,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "226846"
+    ],
+    [
+     "superpharm_care",
+     "10702"
+    ],
+    [
+     "moraz",
+     "4128"
+    ],
+    [
+     "moraz",
+     "706"
+    ],
+    [
+     "superpharm_care",
+     "602770"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0069",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8356,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "2715"
+    ],
+    [
+     "vitamins4all",
+     "393970"
+    ],
+    [
+     "superpharm_care",
+     "659332"
+    ],
+    [
+     "superpharm_care",
+     "623583"
+    ],
+    [
+     "superpharm_care",
+     "517928"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0070",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7462,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "18061"
+    ],
+    [
+     "superpharm_care",
+     "693675"
+    ],
+    [
+     "superpharm_care",
+     "719482"
+    ],
+    [
+     "superpharm_care",
+     "697100"
+    ],
+    [
+     "superpharm_care",
+     "705286"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0072",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9268,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "708690"
+    ],
+    [
+     "kolboyehuda",
+     "147319"
+    ],
+    [
+     "cosmeticclub",
+     "176291"
+    ],
+    [
+     "superpharm_care",
+     "708689"
+    ],
+    [
+     "cosmeticclub",
+     "183526"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0073",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "800802"
+    ],
+    [
+     "perelado",
+     "53449"
+    ],
+    [
+     "lolaray",
+     "800794"
+    ],
+    [
+     "perelado",
+     "53451"
+    ],
+    [
+     "lolaray",
+     "800797"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0074",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8022,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "20060"
+    ],
+    [
+     "cosmeticclub",
+     "255654"
+    ],
+    [
+     "cosmeticclub",
+     "21291"
+    ],
+    [
+     "kolboyehuda",
+     "15579"
+    ],
+    [
+     "cosmeticclub",
+     "20066"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0075",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "lolaray",
+     "782210"
+    ],
+    [
+     "cosmeticclub",
+     "150425"
+    ],
+    [
+     "beautyshopmotagim",
+     "54406"
+    ],
+    [
+     "cosmeticclub",
+     "160702"
+    ],
+    [
+     "beautyshopmotagim",
+     "54408"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0076",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8313,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ahavail",
+     "7225292390586"
+    ],
+    [
+     "ahavail",
+     "6891940544698"
+    ],
+    [
+     "kolboyehuda",
+     "226480"
+    ],
+    [
+     "cosmeticclub",
+     "255324"
+    ],
+    [
+     "kolboyehuda",
+     "226628"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0078",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8905,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "149123"
+    ],
+    [
+     "kolboyehuda",
+     "72850"
+    ],
+    [
+     "lashantel",
+     "60897"
+    ],
+    [
+     "kolboyehuda",
+     "72844"
+    ],
+    [
+     "kolboyehuda",
+     "72847"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0080",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9379,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "ahavail",
+     "7992095572154"
+    ],
+    [
+     "kolboyehuda",
+     "227433"
+    ],
+    [
+     "kolboyehuda",
+     "225802"
+    ],
+    [
+     "cosmeticclub",
+     "254556"
+    ],
+    [
+     "kolboyehuda",
+     "225827"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0081",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9612,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lashantel",
+     "110569"
+    ],
+    [
+     "lashantel",
+     "110565"
+    ],
+    [
+     "lashantel",
+     "110571"
+    ],
+    [
+     "superpharm_care",
+     "719083"
+    ],
+    [
+     "superpharm_care",
+     "719082"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0082",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9295,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lavido",
+     "8171356618814"
+    ],
+    [
+     "superpharm_care",
+     "714115"
+    ],
+    [
+     "hilabateva",
+     "60953"
+    ],
+    [
+     "lavido",
+     "8171356717118"
+    ],
+    [
+     "hilabateva",
+     "60957"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0083",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9619,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "360676"
+    ],
+    [
+     "vitamins4all",
+     "381530"
+    ],
+    [
+     "vitamins4all",
+     "381531"
+    ],
+    [
+     "vitamins4all",
+     "381528"
+    ],
+    [
+     "vitamins4all",
+     "388192"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0084",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.929,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "547815"
+    ],
+    [
+     "vitamins4all",
+     "396303"
+    ],
+    [
+     "vitamins4all",
+     "396305"
+    ],
+    [
+     "superpharm_care",
+     "665593"
+    ],
+    [
+     "vitamins4all",
+     "396313"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0085",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9856,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "81593"
+    ],
+    [
+     "superpharm_care",
+     "650064"
+    ],
+    [
+     "cosmeticclub",
+     "119918"
+    ],
+    [
+     "kolboyehuda",
+     "81597"
+    ],
+    [
+     "kolboyehuda",
+     "81587"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0087",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9624,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "594878"
+    ],
+    [
+     "superpharm_care",
+     "571863"
+    ],
+    [
+     "superpharm_care",
+     "571860"
+    ],
+    [
+     "superpharm_care",
+     "571861"
+    ],
+    [
+     "superpharm_care",
+     "571862"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0088",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9573,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "2587"
+    ],
+    [
+     "vitamins4all",
+     "2603"
+    ],
+    [
+     "superpharm_care",
+     "504734"
+    ],
+    [
+     "superpharm_care",
+     "211251"
+    ],
+    [
+     "vitaminless4u",
+     "12898"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0089",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9149,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "114422"
+    ],
+    [
+     "superpharm_care",
+     "686182"
+    ],
+    [
+     "superpharm_care",
+     "686179"
+    ],
+    [
+     "superpharm_care",
+     "686178"
+    ],
+    [
+     "superpharm_care",
+     "686181"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0090",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.991,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "47853"
+    ],
+    [
+     "kolboyehuda",
+     "191587"
+    ],
+    [
+     "cosmeticclub",
+     "228041"
+    ],
+    [
+     "lolaray",
+     "786240"
+    ],
+    [
+     "superpharm_care",
+     "713055"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0091",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9447,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "600734"
+    ],
+    [
+     "superpharm_care",
+     "204320"
+    ],
+    [
+     "superpharm_care",
+     "613554"
+    ],
+    [
+     "superpharm_care",
+     "719480"
+    ],
+    [
+     "superpharm_care",
+     "719847"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0092",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9935,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "10063"
+    ],
+    [
+     "kolboyehuda",
+     "10224"
+    ],
+    [
+     "superpharm_care",
+     "637739"
+    ],
+    [
+     "perfumeil",
+     "7967679"
+    ],
+    [
+     "kolboyehuda",
+     "225708"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0093",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9247,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "672663"
+    ],
+    [
+     "cosmeticclub",
+     "142148"
+    ],
+    [
+     "kolboyehuda",
+     "22224"
+    ],
+    [
+     "perelado",
+     "29650"
+    ],
+    [
+     "cosmeticclub",
+     "26319"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.8,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0094",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9105,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "47015"
+    ],
+    [
+     "superpharm_care",
+     "662182"
+    ],
+    [
+     "superpharm_care",
+     "648319"
+    ],
+    [
+     "lolaray",
+     "789348"
+    ],
+    [
+     "perelado",
+     "43422"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0095",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6663,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "679211"
+    ],
+    [
+     "cosmeticclub",
+     "183497"
+    ],
+    [
+     "superpharm_care",
+     "679216"
+    ],
+    [
+     "kolboyehuda",
+     "119900"
+    ],
+    [
+     "superpharm_care",
+     "695834"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0097",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9364,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "429870"
+    ],
+    [
+     "superpharm_care",
+     "332316"
+    ],
+    [
+     "superpharm_care",
+     "250888"
+    ],
+    [
+     "superpharm_care",
+     "551155"
+    ],
+    [
+     "superpharm_care",
+     "648069"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0098",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "8941"
+    ],
+    [
+     "cosmeticclub",
+     "8817"
+    ],
+    [
+     "kolboyehuda",
+     "8933"
+    ],
+    [
+     "cosmeticclub",
+     "8827"
+    ],
+    [
+     "kolboyehuda",
+     "8943"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0099",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9914,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "129536"
+    ],
+    [
+     "lashantel",
+     "63236"
+    ],
+    [
+     "cosmeticclub",
+     "129533"
+    ],
+    [
+     "kolboyehuda",
+     "95926"
+    ],
+    [
+     "lashantel",
+     "63241"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0100",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9645,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "53386"
+    ],
+    [
+     "superpharm_care",
+     "710300"
+    ],
+    [
+     "superpharm_care",
+     "685962"
+    ],
+    [
+     "kolboyehuda",
+     "91927"
+    ],
+    [
+     "cosmeticclub",
+     "127302"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0101",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9516,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "397349"
+    ],
+    [
+     "vitamins4all",
+     "397347"
+    ],
+    [
+     "superpharm_care",
+     "707145"
+    ],
+    [
+     "superpharm_care",
+     "703486"
+    ],
+    [
+     "superpharm_care",
+     "668703"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0102",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9991,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "136301"
+    ],
+    [
+     "perelado",
+     "26212"
+    ],
+    [
+     "superpharm_care",
+     "708567"
+    ],
+    [
+     "ybrands",
+     "84495"
+    ],
+    [
+     "perelado",
+     "42656"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.8,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0104",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8253,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "42427"
+    ],
+    [
+     "beautyshopmotagim",
+     "97377"
+    ],
+    [
+     "lashantel",
+     "103168"
+    ],
+    [
+     "cosmeticclub",
+     "129536"
+    ],
+    [
+     "kolboyehuda",
+     "95929"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0106",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9585,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "363376"
+    ],
+    [
+     "superpharm_care",
+     "363375"
+    ],
+    [
+     "superpharm_care",
+     "377934"
+    ],
+    [
+     "vitamins4all",
+     "3109"
+    ],
+    [
+     "vitaminless4u",
+     "56023"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0107",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8205,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "26774"
+    ],
+    [
+     "kolboyehuda",
+     "106714"
+    ],
+    [
+     "lolaray",
+     "18842"
+    ],
+    [
+     "cosmeticclub",
+     "136973"
+    ],
+    [
+     "perelado",
+     "16837"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0108",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7829,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "676075"
+    ],
+    [
+     "superpharm_care",
+     "676074"
+    ],
+    [
+     "perelado",
+     "24966"
+    ],
+    [
+     "superpharm_care",
+     "696329"
+    ],
+    [
+     "perelado",
+     "25828"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0109",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9461,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dealhair",
+     "7843225239645"
+    ],
+    [
+     "lashantel",
+     "44599"
+    ],
+    [
+     "superpharm_care",
+     "mp-00237249"
+    ],
+    [
+     "kolboyehuda",
+     "134237"
+    ],
+    [
+     "superpharm_care",
+     "mp-00249979"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0110",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9882,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "120849"
+    ],
+    [
+     "cosmeticclub",
+     "156842"
+    ],
+    [
+     "kolboyehuda",
+     "89327"
+    ],
+    [
+     "kolboyehuda",
+     "183347"
+    ],
+    [
+     "kolboyehuda",
+     "42842"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0111",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.996,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "141179"
+    ],
+    [
+     "kolboyehuda",
+     "69274"
+    ],
+    [
+     "cosmeticclub",
+     "109182"
+    ],
+    [
+     "kolboyehuda",
+     "71470"
+    ],
+    [
+     "beautyshopmotagim",
+     "53558"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0112",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9607,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "18510"
+    ],
+    [
+     "kolboyehuda",
+     "134644"
+    ],
+    [
+     "cosmeticclub",
+     "125884"
+    ],
+    [
+     "beautyshopmotagim",
+     "74695"
+    ],
+    [
+     "kolboyehuda",
+     "120849"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0113",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9631,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "77281"
+    ],
+    [
+     "superpharm_care",
+     "516303"
+    ],
+    [
+     "vitamins4all",
+     "379872"
+    ],
+    [
+     "superpharm_care",
+     "648818"
+    ],
+    [
+     "vitamins4all",
+     "379916"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0114",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8337,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "668456"
+    ],
+    [
+     "kolboyehuda",
+     "16631"
+    ],
+    [
+     "cosmeticclub",
+     "229078"
+    ],
+    [
+     "lolaray",
+     "790587"
+    ],
+    [
+     "perelado",
+     "43548"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0116",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9949,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "21245"
+    ],
+    [
+     "vitamins4all",
+     "379424"
+    ],
+    [
+     "drfischer",
+     "16804"
+    ],
+    [
+     "superpharm_care",
+     "602918"
+    ],
+    [
+     "drfischer",
+     "16802"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0119",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9591,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "385232"
+    ],
+    [
+     "superpharm_care",
+     "711631"
+    ],
+    [
+     "vitamins4all",
+     "385231"
+    ],
+    [
+     "superpharm_care",
+     "711629"
+    ],
+    [
+     "vitamins4all",
+     "385229"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0120",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8685,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "715776"
+    ],
+    [
+     "superpharm_care",
+     "715786"
+    ],
+    [
+     "perelado",
+     "27522"
+    ],
+    [
+     "perelado",
+     "53213"
+    ],
+    [
+     "perelado",
+     "53211"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0123",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8655,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "721130"
+    ],
+    [
+     "vitamins4all",
+     "386298"
+    ],
+    [
+     "superpharm_care",
+     "625055"
+    ],
+    [
+     "superpharm_care",
+     "650406"
+    ],
+    [
+     "superpharm_care",
+     "673412"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0124",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9941,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "16857"
+    ],
+    [
+     "superpharm_care",
+     "516298"
+    ],
+    [
+     "drfischer",
+     "20854"
+    ],
+    [
+     "drfischer",
+     "16854"
+    ],
+    [
+     "vitamins4all",
+     "379926"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0125",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9953,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "176283"
+    ],
+    [
+     "vitaminless4u",
+     "47924"
+    ],
+    [
+     "superpharm_care",
+     "699526"
+    ],
+    [
+     "vitaminless4u",
+     "47927"
+    ],
+    [
+     "kolboyehuda",
+     "147311"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0127",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.95,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hilabateva",
+     "72134"
+    ],
+    [
+     "vitaminless4u",
+     "55871"
+    ],
+    [
+     "vitamins4all",
+     "4117"
+    ],
+    [
+     "superpharm_care",
+     "244417"
+    ],
+    [
+     "superpharm_care",
+     "474297"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0129",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.995,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "47043"
+    ],
+    [
+     "cosmeticclub",
+     "94102"
+    ],
+    [
+     "kolboyehuda",
+     "47046"
+    ],
+    [
+     "kolboyehuda",
+     "47049"
+    ],
+    [
+     "cosmeticclub",
+     "94107"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0130",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9986,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "213929"
+    ],
+    [
+     "cosmeticclub",
+     "245044"
+    ],
+    [
+     "divamakeup",
+     "7829553"
+    ],
+    [
+     "superpharm_care",
+     "595052"
+    ],
+    [
+     "perelado",
+     "53433"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0131",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8227,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "11081"
+    ],
+    [
+     "kolboyehuda",
+     "12698"
+    ],
+    [
+     "kolboyehuda",
+     "19106"
+    ],
+    [
+     "kolboyehuda",
+     "12702"
+    ],
+    [
+     "perelado",
+     "49614"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0132",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8753,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "394235"
+    ],
+    [
+     "vitamins4all",
+     "394236"
+    ],
+    [
+     "vitamins4all",
+     "394234"
+    ],
+    [
+     "vitamins4all",
+     "394237"
+    ],
+    [
+     "vitamins4all",
+     "394225"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0134",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "27984"
+    ],
+    [
+     "beautyshopmotagim",
+     "53538"
+    ],
+    [
+     "cosmeticclub",
+     "168577"
+    ],
+    [
+     "lolaray",
+     "783104"
+    ],
+    [
+     "perelado",
+     "27980"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0135",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9956,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "47049"
+    ],
+    [
+     "cosmeticclub",
+     "94102"
+    ],
+    [
+     "kolboyehuda",
+     "47046"
+    ],
+    [
+     "kolboyehuda",
+     "47043"
+    ],
+    [
+     "cosmeticclub",
+     "94098"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0136",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115735"
+    ],
+    [
+     "cosmeticclub",
+     "153705"
+    ],
+    [
+     "kolboyehuda",
+     "115737"
+    ],
+    [
+     "cosmeticclub",
+     "153709"
+    ],
+    [
+     "kolboyehuda",
+     "115740"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0137",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9547,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "55871"
+    ],
+    [
+     "hilabateva",
+     "72156"
+    ],
+    [
+     "vitamins4all",
+     "4117"
+    ],
+    [
+     "superpharm_care",
+     "244417"
+    ],
+    [
+     "vitaminless4u",
+     "55868"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0138",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9984,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "227103"
+    ],
+    [
+     "cosmeticclub",
+     "255478"
+    ],
+    [
+     "kolboyehuda",
+     "226482"
+    ],
+    [
+     "cosmeticclub",
+     "255271"
+    ],
+    [
+     "kolboyehuda",
+     "226981"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0139",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9166,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "17858"
+    ],
+    [
+     "lolaray",
+     "785884"
+    ],
+    [
+     "kolboyehuda",
+     "165987"
+    ],
+    [
+     "cosmeticclub",
+     "191418"
+    ],
+    [
+     "lashantel",
+     "15846"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0140",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "227295"
+    ],
+    [
+     "cosmeticclub",
+     "255634"
+    ],
+    [
+     "kolboyehuda",
+     "227316"
+    ],
+    [
+     "kolboyehuda",
+     "227297"
+    ],
+    [
+     "cosmeticclub",
+     "255625"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0141",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9412,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "72844"
+    ],
+    [
+     "kolboyehuda",
+     "72847"
+    ],
+    [
+     "cosmeticclub",
+     "149126"
+    ],
+    [
+     "lashantel",
+     "60899"
+    ],
+    [
+     "cosmeticclub",
+     "149123"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0142",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9694,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "25828"
+    ],
+    [
+     "superpharm_care",
+     "676075"
+    ],
+    [
+     "superpharm_care",
+     "676074"
+    ],
+    [
+     "perelado",
+     "24966"
+    ],
+    [
+     "perelado",
+     "24970"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0143",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "111996"
+    ],
+    [
+     "kolboyehuda",
+     "72442"
+    ],
+    [
+     "superpharm_care",
+     "679744"
+    ],
+    [
+     "kolboyehuda",
+     "72437"
+    ],
+    [
+     "cosmeticclub",
+     "111991"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0144",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9285,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "91687"
+    ],
+    [
+     "vitamins4all",
+     "5609"
+    ],
+    [
+     "superpharm_care",
+     "427027"
+    ],
+    [
+     "superpharm_care",
+     "427029"
+    ],
+    [
+     "superpharm_care",
+     "427025"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0145",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9945,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "43536"
+    ],
+    [
+     "beautyshopmotagim",
+     "93969"
+    ],
+    [
+     "lolaray",
+     "780417"
+    ],
+    [
+     "kolboyehuda",
+     "193130"
+    ],
+    [
+     "perelado",
+     "43548"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0146",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9032,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "72847"
+    ],
+    [
+     "cosmeticclub",
+     "149126"
+    ],
+    [
+     "kolboyehuda",
+     "72844"
+    ],
+    [
+     "kolboyehuda",
+     "72850"
+    ],
+    [
+     "kolboyehuda",
+     "72828"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0147",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7695,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "376736"
+    ],
+    [
+     "vitamins4all",
+     "376804"
+    ],
+    [
+     "vitamins4all",
+     "376806"
+    ],
+    [
+     "superpharm_care",
+     "711248"
+    ],
+    [
+     "vitamins4all",
+     "376803"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0148",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6426,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "goodpharm",
+     "10607"
+    ],
+    [
+     "superpharm_care",
+     "mp-00608851"
+    ],
+    [
+     "superpharm_care",
+     "720959"
+    ],
+    [
+     "koreanbeauty",
+     "15845465522462"
+    ],
+    [
+     "ahavail",
+     "8350222745786"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0149",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.914,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "hilabateva",
+     "72159"
+    ],
+    [
+     "vitaminless4u",
+     "55910"
+    ],
+    [
+     "hilabateva",
+     "72079"
+    ],
+    [
+     "vitamins4all",
+     "218915"
+    ],
+    [
+     "hilabateva",
+     "72140"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0151",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8865,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "611991"
+    ],
+    [
+     "superpharm_care",
+     "611990"
+    ],
+    [
+     "kolboyehuda",
+     "16401"
+    ],
+    [
+     "kolboyehuda",
+     "8781"
+    ],
+    [
+     "cosmeticclub",
+     "8636"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0152",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9763,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "49999"
+    ],
+    [
+     "perelado",
+     "17478"
+    ],
+    [
+     "cosmeticclub",
+     "154537"
+    ],
+    [
+     "kolboyehuda",
+     "117986"
+    ],
+    [
+     "superpharm_care",
+     "717846"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0153",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6259,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "694778"
+    ],
+    [
+     "vitaminsninja",
+     "414553"
+    ],
+    [
+     "vitaminsninja",
+     "421906"
+    ],
+    [
+     "kolboyehuda",
+     "91393"
+    ],
+    [
+     "koreanbeauty",
+     "15845469913374"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0154",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7811,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "90546"
+    ],
+    [
+     "cosmeticclub",
+     "126754"
+    ],
+    [
+     "kolboyehuda",
+     "90560"
+    ],
+    [
+     "cosmeticclub",
+     "126760"
+    ],
+    [
+     "kolboyehuda",
+     "90519"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0155",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8842,
+   "vertical_detected": true,
+   "kind_detected": "milk_frother",
+   "first_five": [
+    [
+     "superpharm_care",
+     "590732"
+    ],
+    [
+     "superpharm_care",
+     "590731"
+    ],
+    [
+     "vitamins4all",
+     "385699"
+    ],
+    [
+     "vitamins4all",
+     "385707"
+    ],
+    [
+     "vitamins4all",
+     "385713"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0156",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8881,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "685963"
+    ],
+    [
+     "superpharm_care",
+     "685964"
+    ],
+    [
+     "kolboyehuda",
+     "137658"
+    ],
+    [
+     "kolboyehuda",
+     "97275"
+    ],
+    [
+     "lolaray",
+     "13318"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0157",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8919,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "234755"
+    ],
+    [
+     "beautyshopmotagim",
+     "75011"
+    ],
+    [
+     "cosmeticclub",
+     "261801"
+    ],
+    [
+     "beautyshopmotagim",
+     "41144"
+    ],
+    [
+     "cosmeticclub",
+     "261800"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0158",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "lolaray",
+     "793306"
+    ],
+    [
+     "perelado",
+     "51290"
+    ],
+    [
+     "perelado",
+     "29086"
+    ],
+    [
+     "cosmeticclub",
+     "144389"
+    ],
+    [
+     "cosmeticclub",
+     "191245"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0159",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "lolaray",
+     "783032"
+    ],
+    [
+     "perelado",
+     "28028"
+    ],
+    [
+     "perelado",
+     "48942"
+    ],
+    [
+     "cosmeticclub",
+     "137503"
+    ],
+    [
+     "cosmeticclub",
+     "148521"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0160",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9163,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "375727"
+    ],
+    [
+     "kolboyehuda",
+     "35128"
+    ],
+    [
+     "cosmeticclub",
+     "29104"
+    ],
+    [
+     "superpharm_care",
+     "582724"
+    ],
+    [
+     "cosmeticclub",
+     "125039"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0161",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8404,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "211524"
+    ],
+    [
+     "kolboyehuda",
+     "184972"
+    ],
+    [
+     "lolaray",
+     "788422"
+    ],
+    [
+     "lolaray",
+     "788423"
+    ],
+    [
+     "kolboyehuda",
+     "184965"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0162",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115742"
+    ],
+    [
+     "cosmeticclub",
+     "153695"
+    ],
+    [
+     "kolboyehuda",
+     "115743"
+    ],
+    [
+     "kolboyehuda",
+     "115741"
+    ],
+    [
+     "cosmeticclub",
+     "153691"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0163",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9327,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "321960"
+    ],
+    [
+     "hilabateva",
+     "33826"
+    ],
+    [
+     "superpharm_care",
+     "696382"
+    ],
+    [
+     "vitamins4all",
+     "299514"
+    ],
+    [
+     "superpharm_care",
+     "671974"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0164",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8983,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "379081"
+    ],
+    [
+     "vitamins4all",
+     "379079"
+    ],
+    [
+     "vitamins4all",
+     "379094"
+    ],
+    [
+     "vitamins4all",
+     "379118"
+    ],
+    [
+     "hilabateva",
+     "41591"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0165",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9827,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "699926"
+    ],
+    [
+     "superpharm_care",
+     "672638"
+    ],
+    [
+     "vitamins4all",
+     "385731"
+    ],
+    [
+     "vitamins4all",
+     "395516"
+    ],
+    [
+     "vitaminsninja",
+     "432561"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0166",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9272,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "2079"
+    ],
+    [
+     "superpharm_care",
+     "mp-00475119"
+    ],
+    [
+     "superpharm_care",
+     "612355"
+    ],
+    [
+     "vitaminless4u",
+     "13903"
+    ],
+    [
+     "almondo",
+     "9412388"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0167",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9899,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "5066"
+    ],
+    [
+     "beautyshopmotagim",
+     "14286"
+    ],
+    [
+     "superpharm_care",
+     "mp-00483770"
+    ],
+    [
+     "cosmeticclub",
+     "20640"
+    ],
+    [
+     "cosmeticclub",
+     "19162"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0169",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "790054"
+    ],
+    [
+     "lolaray",
+     "790052"
+    ],
+    [
+     "lolaray",
+     "790053"
+    ],
+    [
+     "lolaray",
+     "790121"
+    ],
+    [
+     "perelado",
+     "49272"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0170",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9743,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "28972"
+    ],
+    [
+     "beautyshopmotagim",
+     "28542"
+    ],
+    [
+     "vitaminsninja",
+     "474229"
+    ],
+    [
+     "lashantel",
+     "41711"
+    ],
+    [
+     "beautypoint",
+     "275587"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0171",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7313,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "578495"
+    ],
+    [
+     "superpharm_care",
+     "596671"
+    ],
+    [
+     "superpharm_care",
+     "519338"
+    ],
+    [
+     "superpharm_care",
+     "676167"
+    ],
+    [
+     "superpharm_care",
+     "703484"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0172",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.906,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "427028"
+    ],
+    [
+     "vitamins4all",
+     "91687"
+    ],
+    [
+     "superpharm_care",
+     "526476"
+    ],
+    [
+     "vitamins4all",
+     "5609"
+    ],
+    [
+     "superpharm_care",
+     "427027"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0173",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8898,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "20196"
+    ],
+    [
+     "superpharm_care",
+     "272628"
+    ],
+    [
+     "kolboyehuda",
+     "20212"
+    ],
+    [
+     "superpharm_care",
+     "326862"
+    ],
+    [
+     "superpharm_care",
+     "250700"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0175",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9764,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "311997"
+    ],
+    [
+     "vitamins4all",
+     "383274"
+    ],
+    [
+     "superpharm_care",
+     "mp-00359165"
+    ],
+    [
+     "superpharm_care",
+     "672413"
+    ],
+    [
+     "superpharm_care",
+     "678516"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2
+  },
+  {
+   "id": "pharma-0176",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9162,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "47532"
+    ],
+    [
+     "ybrands",
+     "87393"
+    ],
+    [
+     "perelado",
+     "50278"
+    ],
+    [
+     "ybrands",
+     "88448"
+    ],
+    [
+     "perelado",
+     "43256"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0178",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8438,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "780576"
+    ],
+    [
+     "perelado",
+     "45509"
+    ],
+    [
+     "thebeauty",
+     "15546039238977"
+    ],
+    [
+     "perelado",
+     "45505"
+    ],
+    [
+     "lolaray",
+     "780568"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0179",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "8762"
+    ],
+    [
+     "lolaray",
+     "799661"
+    ],
+    [
+     "superpharm_care",
+     "611988"
+    ],
+    [
+     "cosmeticclub",
+     "8606"
+    ],
+    [
+     "kolboyehuda",
+     "8749"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0180",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8605,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "394351"
+    ],
+    [
+     "vitamins4all",
+     "394395"
+    ],
+    [
+     "vitamins4all",
+     "394221"
+    ],
+    [
+     "vitamins4all",
+     "394396"
+    ],
+    [
+     "vitamins4all",
+     "394328"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0181",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9698,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "397337"
+    ],
+    [
+     "superpharm_care",
+     "620610"
+    ],
+    [
+     "superpharm_care",
+     "665557"
+    ],
+    [
+     "vitamins4all",
+     "375745"
+    ],
+    [
+     "vitamins4all",
+     "375757"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0182",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.991,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "46293"
+    ],
+    [
+     "superpharm_care",
+     "702481"
+    ],
+    [
+     "kolboyehuda",
+     "137661"
+    ],
+    [
+     "cosmeticclub",
+     "171195"
+    ],
+    [
+     "perelado",
+     "40754"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0183",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9967,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "126747"
+    ],
+    [
+     "cosmeticclub",
+     "126778"
+    ],
+    [
+     "kolboyehuda",
+     "90550"
+    ],
+    [
+     "koreanbeauty",
+     "15845471813918"
+    ],
+    [
+     "kolboyehuda",
+     "91154"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0184",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7528,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "300912"
+    ],
+    [
+     "hlavin",
+     "5435"
+    ],
+    [
+     "superpharm_care",
+     "450046"
+    ],
+    [
+     "superpharm_care",
+     "341830"
+    ],
+    [
+     "hlavin",
+     "5436"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0185",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115734"
+    ],
+    [
+     "cosmeticclub",
+     "255136"
+    ],
+    [
+     "kolboyehuda",
+     "226386"
+    ],
+    [
+     "kolboyehuda",
+     "115739"
+    ],
+    [
+     "cosmeticclub",
+     "153702"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0187",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "176576"
+    ],
+    [
+     "kolboyehuda",
+     "15328"
+    ],
+    [
+     "cosmeticclub",
+     "24604"
+    ],
+    [
+     "perelado",
+     "47657"
+    ],
+    [
+     "lolaray",
+     "787121"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0189",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "795973"
+    ],
+    [
+     "perelado",
+     "52086"
+    ],
+    [
+     "lolaray",
+     "795971"
+    ],
+    [
+     "lolaray",
+     "796011"
+    ],
+    [
+     "perelado",
+     "52096"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0191",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9978,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "21244"
+    ],
+    [
+     "vitamins4all",
+     "379405"
+    ],
+    [
+     "drfischer",
+     "16794"
+    ],
+    [
+     "superpharm_care",
+     "247808"
+    ],
+    [
+     "superpharm_care",
+     "613206"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0192",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9489,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255507"
+    ],
+    [
+     "cosmeticclub",
+     "255578"
+    ],
+    [
+     "kolboyehuda",
+     "227197"
+    ],
+    [
+     "sacara",
+     "2000224001"
+    ],
+    [
+     "cosmeticclub",
+     "19865"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0193",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9969,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "227103"
+    ],
+    [
+     "kolboyehuda",
+     "226981"
+    ],
+    [
+     "cosmeticclub",
+     "255532"
+    ],
+    [
+     "cosmeticclub",
+     "255478"
+    ],
+    [
+     "kolboyehuda",
+     "226482"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0194",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9937,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "796109"
+    ],
+    [
+     "superpharm_care",
+     "687680"
+    ],
+    [
+     "superpharm_care",
+     "673765"
+    ],
+    [
+     "lolaray",
+     "796117"
+    ],
+    [
+     "perelado",
+     "52060"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0195",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9065,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "6932"
+    ],
+    [
+     "kolboyehuda",
+     "6940"
+    ],
+    [
+     "cosmeticclub",
+     "6727"
+    ],
+    [
+     "superpharm_care",
+     "624210"
+    ],
+    [
+     "cosmeticclub",
+     "255435"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0196",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "105262"
+    ],
+    [
+     "cosmeticclub",
+     "135964"
+    ],
+    [
+     "superpharm_care",
+     "697397"
+    ],
+    [
+     "lolaray",
+     "15179"
+    ],
+    [
+     "superpharm_care",
+     "611992"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0197",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9987,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "69439"
+    ],
+    [
+     "kolboyehuda",
+     "80516"
+    ],
+    [
+     "perelado",
+     "47021"
+    ],
+    [
+     "lolaray",
+     "789336"
+    ],
+    [
+     "perelado",
+     "24270"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0198",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8891,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "165010"
+    ],
+    [
+     "kolboyehuda",
+     "165011"
+    ],
+    [
+     "kolboyehuda",
+     "165012"
+    ],
+    [
+     "ahavail",
+     "8440866242746"
+    ],
+    [
+     "kolboyehuda",
+     "76018"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0199",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7938,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "5346"
+    ],
+    [
+     "kolboyehuda",
+     "5381"
+    ],
+    [
+     "kolboyehuda",
+     "105207"
+    ],
+    [
+     "cosmeticclub",
+     "135868"
+    ],
+    [
+     "kolboyehuda",
+     "5350"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0200",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8976,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminsninja",
+     "414311"
+    ],
+    [
+     "lolaray",
+     "795642"
+    ],
+    [
+     "lolaray",
+     "795643"
+    ],
+    [
+     "lolaray",
+     "795640"
+    ],
+    [
+     "lolaray",
+     "795638"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0201",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9182,
+   "vertical_detected": false,
+   "kind_detected": "hair_styler",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "196913"
+    ],
+    [
+     "cosmeticclub",
+     "156105"
+    ],
+    [
+     "kolboyehuda",
+     "119942"
+    ],
+    [
+     "cosmeticclub",
+     "232735"
+    ],
+    [
+     "superpharm_care",
+     "672535"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0202",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.5775,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "132562"
+    ],
+    [
+     "kolboyehuda",
+     "100380"
+    ],
+    [
+     "perelado",
+     "23390"
+    ],
+    [
+     "perelado",
+     "15948"
+    ],
+    [
+     "superpharm_care",
+     "609321"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0203",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7506,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255663"
+    ],
+    [
+     "cosmeticclub",
+     "10269"
+    ],
+    [
+     "cosmeticclub",
+     "255658"
+    ],
+    [
+     "kolboyehuda",
+     "227375"
+    ],
+    [
+     "superpharm_care",
+     "613571"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0205",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9566,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "713090"
+    ],
+    [
+     "vitamins4all",
+     "217153"
+    ],
+    [
+     "superpharm_care",
+     "623990"
+    ],
+    [
+     "superpharm_care",
+     "623900"
+    ],
+    [
+     "vitamins4all",
+     "384533"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0207",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "105652"
+    ],
+    [
+     "perelado",
+     "26218"
+    ],
+    [
+     "kolboyehuda",
+     "24083"
+    ],
+    [
+     "ybrands",
+     "32633"
+    ],
+    [
+     "perelado",
+     "24884"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0208",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9989,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "26164"
+    ],
+    [
+     "perelado",
+     "24976"
+    ],
+    [
+     "perelado",
+     "23466"
+    ],
+    [
+     "ybrands",
+     "62014"
+    ],
+    [
+     "perelado",
+     "24974"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.4,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0209",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9069,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "55889"
+    ],
+    [
+     "hilabateva",
+     "72162"
+    ],
+    [
+     "vitaminless4u",
+     "55209"
+    ],
+    [
+     "hilabateva",
+     "72076"
+    ],
+    [
+     "vitamins4all",
+     "4453"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0210",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9321,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "17184"
+    ],
+    [
+     "kolboyehuda",
+     "80516"
+    ],
+    [
+     "perelado",
+     "24270"
+    ],
+    [
+     "perelado",
+     "47021"
+    ],
+    [
+     "cosmeticclub",
+     "90446"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0211",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "291"
+    ],
+    [
+     "hilabateva",
+     "34358"
+    ],
+    [
+     "vitamins4all",
+     "2811"
+    ],
+    [
+     "superpharm_care",
+     "48042"
+    ],
+    [
+     "hilabateva",
+     "73294"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0212",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9929,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautypoint",
+     "103007"
+    ],
+    [
+     "lolaray",
+     "2045"
+    ],
+    [
+     "kolboyehuda",
+     "10903"
+    ],
+    [
+     "cosmeticclub",
+     "96889"
+    ],
+    [
+     "superpharm_care",
+     "650104"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0213",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9098,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "627331"
+    ],
+    [
+     "cosmeticclub",
+     "25761"
+    ],
+    [
+     "kolboyehuda",
+     "9366"
+    ],
+    [
+     "cosmeticclub",
+     "9233"
+    ],
+    [
+     "superpharm_care",
+     "702796"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0214",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.933,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "614590"
+    ],
+    [
+     "superpharm_care",
+     "590741"
+    ],
+    [
+     "vitamins4all",
+     "385691"
+    ],
+    [
+     "superpharm_care",
+     "590737"
+    ],
+    [
+     "superpharm_care",
+     "590740"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0215",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9989,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "142045"
+    ],
+    [
+     "perelado",
+     "27002"
+    ],
+    [
+     "cosmeticclub",
+     "24249"
+    ],
+    [
+     "kolboyehuda",
+     "83443"
+    ],
+    [
+     "kolboyehuda",
+     "115178"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.4,
+   "brand_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0216",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7969,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "546057"
+    ],
+    [
+     "vitamins4all",
+     "377528"
+    ],
+    [
+     "vitamins4all",
+     "377514"
+    ],
+    [
+     "beautyshopmotagim",
+     "95682"
+    ],
+    [
+     "vitamins4all",
+     "377505"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0218",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8085,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "797686"
+    ],
+    [
+     "perelado",
+     "52711"
+    ],
+    [
+     "perelado",
+     "52881"
+    ],
+    [
+     "perelado",
+     "52709"
+    ],
+    [
+     "lolaray",
+     "797683"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0219",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.891,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "24523"
+    ],
+    [
+     "superpharm_care",
+     "706142"
+    ],
+    [
+     "cosmeticclub",
+     "135520"
+    ],
+    [
+     "kolboyehuda",
+     "104809"
+    ],
+    [
+     "superpharm_care",
+     "669374"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.2,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0222",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9717,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "23483"
+    ],
+    [
+     "probody",
+     "10966"
+    ],
+    [
+     "kolboyehuda",
+     "19448"
+    ],
+    [
+     "kolboyehuda",
+     "19450"
+    ],
+    [
+     "kolboyehuda",
+     "19435"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0223",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.895,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "676699"
+    ],
+    [
+     "kolboyehuda",
+     "45848"
+    ],
+    [
+     "cosmeticclub",
+     "92660"
+    ],
+    [
+     "superpharm_care",
+     "719100"
+    ],
+    [
+     "perfumeil",
+     "7967671"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0224",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9975,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "11771"
+    ],
+    [
+     "perelado",
+     "20819"
+    ],
+    [
+     "ybrands",
+     "59476"
+    ],
+    [
+     "cosmeticclub",
+     "19202"
+    ],
+    [
+     "cosmeticclub",
+     "28408"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0225",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9346,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautyshopmotagim",
+     "53082"
+    ],
+    [
+     "lolaray",
+     "783860"
+    ],
+    [
+     "perelado",
+     "39172"
+    ],
+    [
+     "perfumeil",
+     "3536813"
+    ],
+    [
+     "beautyshopmotagim",
+     "53074"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0226",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9303,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "707416"
+    ],
+    [
+     "vitamins4all",
+     "385735"
+    ],
+    [
+     "superpharm_care",
+     "672637"
+    ],
+    [
+     "vitamins4all",
+     "385737"
+    ],
+    [
+     "superpharm_care",
+     "707415"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0227",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "48900"
+    ],
+    [
+     "cosmeticclub",
+     "7994"
+    ],
+    [
+     "lolaray",
+     "787634"
+    ],
+    [
+     "lolaray",
+     "20539"
+    ],
+    [
+     "superpharm_care",
+     "595338"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0228",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9888,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "157199"
+    ],
+    [
+     "cosmeticclub",
+     "183579"
+    ],
+    [
+     "vitamins4all",
+     "382702"
+    ],
+    [
+     "kolboyehuda",
+     "191290"
+    ],
+    [
+     "cosmeticclub",
+     "183580"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0229",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9156,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "17965"
+    ],
+    [
+     "cosmeticclub",
+     "17969"
+    ],
+    [
+     "cosmeticclub",
+     "17911"
+    ],
+    [
+     "cosmeticclub",
+     "17977"
+    ],
+    [
+     "perelado",
+     "24164"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0231",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.915,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautyshopmotagim",
+     "23941"
+    ],
+    [
+     "superpharm_care",
+     "650660"
+    ],
+    [
+     "lashantel",
+     "59337"
+    ],
+    [
+     "superpharm_care",
+     "650662"
+    ],
+    [
+     "lashantel",
+     "59387"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0233",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9497,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "16921"
+    ],
+    [
+     "superpharm_care",
+     "602423"
+    ],
+    [
+     "drfischer",
+     "270239"
+    ],
+    [
+     "drfischer",
+     "16927"
+    ],
+    [
+     "vitamins4all",
+     "379863"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0234",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8044,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "21816"
+    ],
+    [
+     "cosmeticclub",
+     "25236"
+    ],
+    [
+     "cosmeticclub",
+     "25230"
+    ],
+    [
+     "cosmeticclub",
+     "20101"
+    ],
+    [
+     "cosmeticclub",
+     "22648"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0240",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9495,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "712701"
+    ],
+    [
+     "vitamins4all",
+     "217528"
+    ],
+    [
+     "superpharm_care",
+     "719277"
+    ],
+    [
+     "superpharm_care",
+     "623328"
+    ],
+    [
+     "vitamins4all",
+     "223825"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0241",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "209198"
+    ],
+    [
+     "superpharm_care",
+     "680792"
+    ],
+    [
+     "superpharm_care",
+     "581860"
+    ],
+    [
+     "cosmeticclub",
+     "208592"
+    ],
+    [
+     "superpharm_care",
+     "716752"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0242",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9972,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "184653"
+    ],
+    [
+     "superpharm_care",
+     "307712"
+    ],
+    [
+     "superpharm_care",
+     "688537"
+    ],
+    [
+     "drfischer",
+     "16779"
+    ],
+    [
+     "vitamins4all",
+     "379421"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0244",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "785831"
+    ],
+    [
+     "cosmeticclub",
+     "191394"
+    ],
+    [
+     "kolboyehuda",
+     "165962"
+    ],
+    [
+     "lashantel",
+     "38081"
+    ],
+    [
+     "beautyshopmotagim",
+     "12930"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0245",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "17902"
+    ],
+    [
+     "perelado",
+     "20397"
+    ],
+    [
+     "superpharm_care",
+     "650108"
+    ],
+    [
+     "cosmeticclub",
+     "21520"
+    ],
+    [
+     "lashantel",
+     "22953"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0246",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9751,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "694764"
+    ],
+    [
+     "superpharm_care",
+     "616751"
+    ],
+    [
+     "vitaminless4u",
+     "29486"
+    ],
+    [
+     "vitamins4all",
+     "373466"
+    ],
+    [
+     "superpharm_care",
+     "606897"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0247",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9052,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "389998"
+    ],
+    [
+     "superpharm_care",
+     "679487"
+    ],
+    [
+     "superpharm_care",
+     "679488"
+    ],
+    [
+     "vitamins4all",
+     "394506"
+    ],
+    [
+     "superpharm_care",
+     "649770"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0248",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115751"
+    ],
+    [
+     "superpharm_care",
+     "mp-00398505"
+    ],
+    [
+     "vitaminsninja",
+     "453108"
+    ],
+    [
+     "superpharm_care",
+     "688938"
+    ],
+    [
+     "koreanbeauty",
+     "15845469061406"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0249",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9326,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "719083"
+    ],
+    [
+     "lashantel",
+     "110565"
+    ],
+    [
+     "superpharm_care",
+     "719082"
+    ],
+    [
+     "lashantel",
+     "110569"
+    ],
+    [
+     "lashantel",
+     "110568"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0250",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "52009"
+    ],
+    [
+     "perelado",
+     "52017"
+    ],
+    [
+     "lolaray",
+     "795973"
+    ],
+    [
+     "lolaray",
+     "796011"
+    ],
+    [
+     "perelado",
+     "52096"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0252",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9581,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "3109"
+    ],
+    [
+     "vitaminless4u",
+     "26607"
+    ],
+    [
+     "vitamins4all",
+     "3757"
+    ],
+    [
+     "superpharm_care",
+     "363375"
+    ],
+    [
+     "superpharm_care",
+     "377934"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0253",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9995,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "8933"
+    ],
+    [
+     "cosmeticclub",
+     "8825"
+    ],
+    [
+     "kolboyehuda",
+     "8941"
+    ],
+    [
+     "cosmeticclub",
+     "8827"
+    ],
+    [
+     "kolboyehuda",
+     "8943"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0254",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8452,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "374854"
+    ],
+    [
+     "superpharm_care",
+     "706797"
+    ],
+    [
+     "superpharm_care",
+     "718053"
+    ],
+    [
+     "vitamins4all",
+     "380454"
+    ],
+    [
+     "vitamins4all",
+     "380544"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0255",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6187,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "643845"
+    ],
+    [
+     "vitamins4all",
+     "396729"
+    ],
+    [
+     "superpharm_care",
+     "643849"
+    ],
+    [
+     "superpharm_care",
+     "650861"
+    ],
+    [
+     "superpharm_care",
+     "mp-00544941"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.4
+  },
+  {
+   "id": "pharma-0256",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "785442"
+    ],
+    [
+     "superpharm_care",
+     "707473"
+    ],
+    [
+     "superpharm_care",
+     "707471"
+    ],
+    [
+     "superpharm_care",
+     "704577"
+    ],
+    [
+     "superpharm_care",
+     "707482"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0257",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8753,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "125935"
+    ],
+    [
+     "kolboyehuda",
+     "21069"
+    ],
+    [
+     "cosmeticclub",
+     "125930"
+    ],
+    [
+     "kolboyehuda",
+     "33501"
+    ],
+    [
+     "beautyshopmotagim",
+     "40694"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0260",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9967,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "157201"
+    ],
+    [
+     "cosmeticclub",
+     "183581"
+    ],
+    [
+     "vitamins4all",
+     "382704"
+    ],
+    [
+     "lolaray",
+     "788410"
+    ],
+    [
+     "vitamins4all",
+     "382710"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0261",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9969,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "90543"
+    ],
+    [
+     "koreanbeauty",
+     "15845472141598"
+    ],
+    [
+     "koreanbeauty",
+     "15845472043294"
+    ],
+    [
+     "kolboyehuda",
+     "90550"
+    ],
+    [
+     "kolboyehuda",
+     "90527"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0264",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9921,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "129149"
+    ],
+    [
+     "cosmeticclub",
+     "129146"
+    ],
+    [
+     "cosmeticclub",
+     "152118"
+    ],
+    [
+     "cosmeticclub",
+     "152115"
+    ],
+    [
+     "cosmeticclub",
+     "23474"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0269",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9957,
+   "vertical_detected": true,
+   "kind_detected": "phone_case",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "18618"
+    ],
+    [
+     "cosmeticclub",
+     "18601"
+    ],
+    [
+     "cosmeticclub",
+     "18625"
+    ],
+    [
+     "cosmeticclub",
+     "18605"
+    ],
+    [
+     "cosmeticclub",
+     "18614"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0270",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8934,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "376642"
+    ],
+    [
+     "vitamins4all",
+     "327037"
+    ],
+    [
+     "vitamins4all",
+     "327053"
+    ],
+    [
+     "vitamins4all",
+     "376651"
+    ],
+    [
+     "superpharm_care",
+     "681257"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0271",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9468,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "120309"
+    ],
+    [
+     "vitaminless4u",
+     "57423"
+    ],
+    [
+     "superpharm_care",
+     "591525"
+    ],
+    [
+     "vitaminless4u",
+     "57437"
+    ],
+    [
+     "vitaminless4u",
+     "57417"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0272",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9628,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "381531"
+    ],
+    [
+     "superpharm_care",
+     "353595"
+    ],
+    [
+     "vitamins4all",
+     "381530"
+    ],
+    [
+     "vitamins4all",
+     "381528"
+    ],
+    [
+     "superpharm_care",
+     "713645"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0
+  },
+  {
+   "id": "pharma-0273",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9998,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "262117"
+    ],
+    [
+     "joy365",
+     "328"
+    ],
+    [
+     "beautyshopmotagim",
+     "3617"
+    ],
+    [
+     "cosmeticclub",
+     "191159"
+    ],
+    [
+     "beautypoint",
+     "275060"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0274",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9988,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255634"
+    ],
+    [
+     "kolboyehuda",
+     "227295"
+    ],
+    [
+     "cosmeticclub",
+     "255624"
+    ],
+    [
+     "kolboyehuda",
+     "227297"
+    ],
+    [
+     "cosmeticclub",
+     "255625"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0275",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.729,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "263664"
+    ],
+    [
+     "drfischer",
+     "21140"
+    ],
+    [
+     "drfischer",
+     "16746"
+    ],
+    [
+     "vitamins4all",
+     "383274"
+    ],
+    [
+     "superpharm_care",
+     "709641"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0276",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "52013"
+    ],
+    [
+     "lolaray",
+     "796015"
+    ],
+    [
+     "perelado",
+     "52029"
+    ],
+    [
+     "lolaray",
+     "795965"
+    ],
+    [
+     "perelado",
+     "52011"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0277",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9546,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "709716"
+    ],
+    [
+     "lolaray",
+     "793041"
+    ],
+    [
+     "lolaray",
+     "19117"
+    ],
+    [
+     "cosmeticclub",
+     "148274"
+    ],
+    [
+     "kolboyehuda",
+     "109389"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0278",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9992,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "4606"
+    ],
+    [
+     "cosmeticclub",
+     "207637"
+    ],
+    [
+     "cosmeticclub",
+     "239963"
+    ],
+    [
+     "kolboyehuda",
+     "205655"
+    ],
+    [
+     "lolaray",
+     "794878"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0279",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9312,
+   "vertical_detected": true,
+   "kind_detected": "cleaning_supplies",
+   "first_five": [
+    [
+     "vitamins4all",
+     "385904"
+    ],
+    [
+     "vitamins4all",
+     "394689"
+    ],
+    [
+     "superpharm_care",
+     "718794"
+    ],
+    [
+     "superpharm_care",
+     "714137"
+    ],
+    [
+     "superpharm_care",
+     "718795"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0280",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.983,
+   "vertical_detected": true,
+   "kind_detected": "ink_toner",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "21141"
+    ],
+    [
+     "kolboyehuda",
+     "21145"
+    ],
+    [
+     "kolboyehuda",
+     "21137"
+    ],
+    [
+     "kolboyehuda",
+     "21131"
+    ],
+    [
+     "kolboyehuda",
+     "21125"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0281",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9857,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "1963"
+    ],
+    [
+     "vitamins4all",
+     "48433"
+    ],
+    [
+     "superpharm_care",
+     "586096"
+    ],
+    [
+     "superpharm_care",
+     "570429"
+    ],
+    [
+     "vitamins4all",
+     "3085"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0282",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9607,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "27862"
+    ],
+    [
+     "superpharm_care",
+     "700829"
+    ],
+    [
+     "lashantel",
+     "35558"
+    ],
+    [
+     "beautyshopmotagim",
+     "31527"
+    ],
+    [
+     "kolboyehuda",
+     "18374"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0284",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7817,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "mp-00351950"
+    ],
+    [
+     "cosmeticclub",
+     "152115"
+    ],
+    [
+     "cosmeticclub",
+     "119022"
+    ],
+    [
+     "superpharm_care",
+     "mp-00671508"
+    ],
+    [
+     "kolboyehuda",
+     "114061"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0285",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "dealhair",
+     "8074660905053"
+    ],
+    [
+     "superpharm_care",
+     "650607"
+    ],
+    [
+     "beautyshopmotagim",
+     "23927"
+    ],
+    [
+     "dealhair",
+     "8074661363805"
+    ],
+    [
+     "lashantel",
+     "59646"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0286",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9994,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "35817"
+    ],
+    [
+     "lashantel",
+     "31792"
+    ],
+    [
+     "beautyshopmotagim",
+     "41824"
+    ],
+    [
+     "superpharm_care",
+     "mp-00164581"
+    ],
+    [
+     "cosmeticclub",
+     "28603"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0287",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9472,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitaminless4u",
+     "57088"
+    ],
+    [
+     "hilabateva",
+     "72143"
+    ],
+    [
+     "vitamins4all",
+     "189345"
+    ],
+    [
+     "superpharm_care",
+     "237459"
+    ],
+    [
+     "vitamins4all",
+     "3552"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0288",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9826,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "40910"
+    ],
+    [
+     "kolboyehuda",
+     "40907"
+    ],
+    [
+     "superpharm_care",
+     "mp-00082759"
+    ],
+    [
+     "kolboyehuda",
+     "3791"
+    ],
+    [
+     "cosmeticclub",
+     "3925"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0289",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9857,
+   "vertical_detected": true,
+   "kind_detected": "ink_toner",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "25240"
+    ],
+    [
+     "cosmeticclub",
+     "25234"
+    ],
+    [
+     "cosmeticclub",
+     "25228"
+    ],
+    [
+     "cosmeticclub",
+     "25242"
+    ],
+    [
+     "cosmeticclub",
+     "25226"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0290",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9993,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "9804"
+    ],
+    [
+     "kolboyehuda",
+     "3668"
+    ],
+    [
+     "superpharm_care",
+     "714274"
+    ],
+    [
+     "kolboyehuda",
+     "145176"
+    ],
+    [
+     "cosmeticclub",
+     "3811"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0292",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9483,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "255447"
+    ],
+    [
+     "kolboyehuda",
+     "226905"
+    ],
+    [
+     "kolboyehuda",
+     "14281"
+    ],
+    [
+     "superpharm_care",
+     "615280"
+    ],
+    [
+     "kolboyehuda",
+     "12422"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0293",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9909,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautyshopmotagim",
+     "101343"
+    ],
+    [
+     "lolaray",
+     "792709"
+    ],
+    [
+     "perelado",
+     "48263"
+    ],
+    [
+     "perelado",
+     "48038"
+    ],
+    [
+     "perelado",
+     "28910"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0294",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7377,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "5169"
+    ],
+    [
+     "dealhair",
+     "7749700845661"
+    ],
+    [
+     "superpharm_care",
+     "mp-00483813"
+    ],
+    [
+     "superpharm_care",
+     "mp-00688489"
+    ],
+    [
+     "kolboyehuda",
+     "225693"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0295",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9996,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "perelado",
+     "26508"
+    ],
+    [
+     "perelado",
+     "20721"
+    ],
+    [
+     "ybrands",
+     "26087"
+    ],
+    [
+     "beautyshopmotagim",
+     "53720"
+    ],
+    [
+     "superpharm_care",
+     "660291"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 0.6,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0297",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8274,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "717649"
+    ],
+    [
+     "superpharm_care",
+     "706783"
+    ],
+    [
+     "vitamins4all",
+     "393960"
+    ],
+    [
+     "vitamins4all",
+     "383759"
+    ],
+    [
+     "vitamins4all",
+     "372325"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0298",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8902,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "beautyshopmotagim",
+     "47419"
+    ],
+    [
+     "lashantel",
+     "79824"
+    ],
+    [
+     "superpharm_care",
+     "712303"
+    ],
+    [
+     "lashantel",
+     "113222"
+    ],
+    [
+     "beautyshopmotagim",
+     "30461"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0299",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9075,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "780205"
+    ],
+    [
+     "perelado",
+     "22088"
+    ],
+    [
+     "perelado",
+     "22086"
+    ],
+    [
+     "lolaray",
+     "780203"
+    ],
+    [
+     "perelado",
+     "22284"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0300",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9627,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "koreanbeauty",
+     "15845463490846"
+    ],
+    [
+     "superpharm_care",
+     "692082"
+    ],
+    [
+     "superpharm_care",
+     "692075"
+    ],
+    [
+     "superpharm_care",
+     "692083"
+    ],
+    [
+     "superpharm_care",
+     "692088"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0301",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.954,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "356719"
+    ],
+    [
+     "vitamins4all",
+     "235195"
+    ],
+    [
+     "hilabateva",
+     "49762"
+    ],
+    [
+     "superpharm_care",
+     "285939"
+    ],
+    [
+     "hilabateva",
+     "33376"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0302",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.985,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "115746"
+    ],
+    [
+     "cosmeticclub",
+     "153683"
+    ],
+    [
+     "kolboyehuda",
+     "115748"
+    ],
+    [
+     "cosmeticclub",
+     "209146"
+    ],
+    [
+     "cosmeticclub",
+     "207072"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0303",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "785842"
+    ],
+    [
+     "cosmeticclub",
+     "191394"
+    ],
+    [
+     "kolboyehuda",
+     "165962"
+    ],
+    [
+     "lashantel",
+     "38081"
+    ],
+    [
+     "beautyshopmotagim",
+     "12930"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0304",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9915,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "109185"
+    ],
+    [
+     "kolboyehuda",
+     "69279"
+    ],
+    [
+     "beautyshopmotagim",
+     "53558"
+    ],
+    [
+     "perelado",
+     "27996"
+    ],
+    [
+     "cosmeticclub",
+     "141122"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0305",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8788,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "18216"
+    ],
+    [
+     "kolboyehuda",
+     "18218"
+    ],
+    [
+     "kolboyehuda",
+     "15512"
+    ],
+    [
+     "kolboyehuda",
+     "15510"
+    ],
+    [
+     "kolboyehuda",
+     "16554"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0306",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7639,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "123035"
+    ],
+    [
+     "vitaminless4u",
+     "57411"
+    ],
+    [
+     "hilabateva",
+     "68057"
+    ],
+    [
+     "vitaminless4u",
+     "57439"
+    ],
+    [
+     "vitamins4all",
+     "123034"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0307",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9221,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "711028"
+    ],
+    [
+     "perelado",
+     "46079"
+    ],
+    [
+     "superpharm_care",
+     "711027"
+    ],
+    [
+     "ybrands",
+     "87337"
+    ],
+    [
+     "beautyshopmotagim",
+     "73180"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": false,
+   "type_in_five": 0.4,
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0308",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.996,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "165991"
+    ],
+    [
+     "lashantel",
+     "16057"
+    ],
+    [
+     "beautyshopmotagim",
+     "5961"
+    ],
+    [
+     "cosmeticclub",
+     "191422"
+    ],
+    [
+     "kolboyehuda",
+     "165990"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0309",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9939,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "795647"
+    ],
+    [
+     "lolaray",
+     "795649"
+    ],
+    [
+     "lolaray",
+     "795651"
+    ],
+    [
+     "lolaray",
+     "795650"
+    ],
+    [
+     "vitaminsninja",
+     "414345"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0310",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7598,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "712300"
+    ],
+    [
+     "lavido",
+     "8250464370750"
+    ],
+    [
+     "vitamins4all",
+     "4702"
+    ],
+    [
+     "hilabateva",
+     "69736"
+    ],
+    [
+     "superpharm_care",
+     "557787"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0311",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9568,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lashantel",
+     "15846"
+    ],
+    [
+     "kolboyehuda",
+     "165987"
+    ],
+    [
+     "cosmeticclub",
+     "191418"
+    ],
+    [
+     "lolaray",
+     "785882"
+    ],
+    [
+     "lolaray",
+     "785885"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0312",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.952,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "3034"
+    ],
+    [
+     "vitamins4all",
+     "63094"
+    ],
+    [
+     "superpharm_care",
+     "534033"
+    ],
+    [
+     "vitaminless4u",
+     "24391"
+    ],
+    [
+     "vitamins4all",
+     "4059"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0313",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9795,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "708572"
+    ],
+    [
+     "lashantel",
+     "91679"
+    ],
+    [
+     "superpharm_care",
+     "708571"
+    ],
+    [
+     "superpharm_care",
+     "711370"
+    ],
+    [
+     "beautyshopmotagim",
+     "96252"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0314",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9017,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "14670"
+    ],
+    [
+     "cosmeticclub",
+     "4192"
+    ],
+    [
+     "cosmeticclub",
+     "255675"
+    ],
+    [
+     "superpharm_care",
+     "604227"
+    ],
+    [
+     "cosmeticclub",
+     "255366"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0315",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9968,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "69279"
+    ],
+    [
+     "beautyshopmotagim",
+     "53558"
+    ],
+    [
+     "perelado",
+     "27996"
+    ],
+    [
+     "cosmeticclub",
+     "141122"
+    ],
+    [
+     "cosmeticclub",
+     "9133"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0317",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9288,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "717830"
+    ],
+    [
+     "vitamins4all",
+     "391928"
+    ],
+    [
+     "superpharm_care",
+     "717829"
+    ],
+    [
+     "superpharm_care",
+     "429439"
+    ],
+    [
+     "vitamins4all",
+     "314637"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0318",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8608,
+   "vertical_detected": false,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "25531"
+    ],
+    [
+     "kolboyehuda",
+     "21296"
+    ],
+    [
+     "kolboyehuda",
+     "69274"
+    ],
+    [
+     "lolaray",
+     "783114"
+    ],
+    [
+     "cosmeticclub",
+     "109182"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0319",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7956,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "596654"
+    ],
+    [
+     "goodpharm",
+     "10629"
+    ],
+    [
+     "loccitane",
+     "8333234110656"
+    ],
+    [
+     "thebeauty",
+     "9988119429441"
+    ],
+    [
+     "loccitane",
+     "8333231194304"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0320",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9964,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "144439"
+    ],
+    [
+     "perelado",
+     "29480"
+    ],
+    [
+     "perelado",
+     "29478"
+    ],
+    [
+     "perelado",
+     "29476"
+    ],
+    [
+     "kolboyehuda",
+     "177367"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": false,
+   "brand_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0323",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "lolaray",
+     "797509"
+    ],
+    [
+     "beautyshopmotagim",
+     "101360"
+    ],
+    [
+     "beautyshopmotagim",
+     "101363"
+    ],
+    [
+     "perelado",
+     "52618"
+    ],
+    [
+     "lolaray",
+     "797525"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0324",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9976,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "16789"
+    ],
+    [
+     "superpharm_care",
+     "581787"
+    ],
+    [
+     "drfischer",
+     "21244"
+    ],
+    [
+     "vitamins4all",
+     "379425"
+    ],
+    [
+     "superpharm_care",
+     "247808"
+    ]
+   ],
+   "item_first": false,
+   "item_in_five": true,
+   "brand_in_five": 0.2,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0325",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9466,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "97027"
+    ],
+    [
+     "cosmeticclub",
+     "156987"
+    ],
+    [
+     "perelado",
+     "38551"
+    ],
+    [
+     "ybrands",
+     "87329"
+    ],
+    [
+     "perelado",
+     "24556"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0326",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8001,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "vitamins4all",
+     "376827"
+    ],
+    [
+     "superpharm_care",
+     "651049"
+    ],
+    [
+     "superpharm_care",
+     "321539"
+    ],
+    [
+     "superpharm_care",
+     "170195"
+    ],
+    [
+     "superpharm_care",
+     "689531"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0329",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8406,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "715792"
+    ],
+    [
+     "superpharm_care",
+     "715786"
+    ],
+    [
+     "perelado",
+     "27542"
+    ],
+    [
+     "perelado",
+     "27518"
+    ],
+    [
+     "perelado",
+     "53211"
+    ]
+   ],
+   "item_first": true,
+   "item_in_five": true,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0331",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9999,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "3979"
+    ],
+    [
+     "lolaray",
+     "3981"
+    ],
+    [
+     "lolaray",
+     "3982"
+    ],
+    [
+     "lolaray",
+     "3976"
+    ],
+    [
+     "lolaray",
+     "3973"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0332",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8116,
+   "vertical_detected": false,
+   "kind_detected": "cleaning_supplies",
+   "first_five": [
+    [
+     "vitamins4all",
+     "393167"
+    ],
+    [
+     "vitamins4all",
+     "393173"
+    ],
+    [
+     "vitamins4all",
+     "393178"
+    ],
+    [
+     "hilabateva",
+     "74738"
+    ],
+    [
+     "vitamins4all",
+     "373878"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0333",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9828,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "7324"
+    ],
+    [
+     "cosmeticclub",
+     "7346"
+    ],
+    [
+     "cosmeticclub",
+     "7352"
+    ],
+    [
+     "cosmeticclub",
+     "7322"
+    ],
+    [
+     "cosmeticclub",
+     "7336"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0334",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8283,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "83885"
+    ],
+    [
+     "superpharm_care",
+     "689862"
+    ],
+    [
+     "superpharm_care",
+     "689906"
+    ],
+    [
+     "superpharm_care",
+     "584259"
+    ],
+    [
+     "cosmeticclub",
+     "129360"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0335",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8271,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "mp-00154007"
+    ],
+    [
+     "vitamins4all",
+     "6485"
+    ],
+    [
+     "vitamins4all",
+     "5984"
+    ],
+    [
+     "vitamins4all",
+     "6008"
+    ],
+    [
+     "vitamins4all",
+     "5870"
+    ]
+   ],
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0336",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7774,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "lolaray",
+     "796242"
+    ],
+    [
+     "lolaray",
+     "796240"
+    ],
+    [
+     "lolaray",
+     "796243"
+    ],
+    [
+     "lolaray",
+     "796249"
+    ],
+    [
+     "cosmeticclub",
+     "167267"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.2,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0337",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8454,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "222683"
+    ],
+    [
+     "superpharm_care",
+     "221989"
+    ],
+    [
+     "superpharm_care",
+     "284253"
+    ],
+    [
+     "superpharm_care",
+     "479347"
+    ],
+    [
+     "superpharm_care",
+     "170026"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0338",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9574,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "drfischer",
+     "16550"
+    ],
+    [
+     "superpharm_care",
+     "284733"
+    ],
+    [
+     "superpharm_care",
+     "531318"
+    ],
+    [
+     "drfischer",
+     "16552"
+    ],
+    [
+     "superpharm_care",
+     "333091"
+    ]
+   ],
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0339",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8313,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "700089"
+    ],
+    [
+     "superpharm_care",
+     "712689"
+    ],
+    [
+     "superpharm_care",
+     "700086"
+    ],
+    [
+     "superpharm_care",
+     "700083"
+    ],
+    [
+     "superpharm_care",
+     "700088"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0340",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7794,
+   "vertical_detected": false,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "92484"
+    ],
+    [
+     "cosmeticclub",
+     "96552"
+    ],
+    [
+     "cosmeticclub",
+     "26495"
+    ],
+    [
+     "cosmeticclub",
+     "255649"
+    ],
+    [
+     "perfumeplus",
+     "3687"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0341",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8324,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "702833"
+    ],
+    [
+     "superpharm_care",
+     "712516"
+    ],
+    [
+     "superpharm_care",
+     "712517"
+    ],
+    [
+     "kolboyehuda",
+     "141766"
+    ],
+    [
+     "superpharm_care",
+     "719476"
+    ]
+   ],
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.2
+  },
+  {
+   "id": "pharma-0342",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6884,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "690945"
+    ],
+    [
+     "superpharm_care",
+     "691064"
+    ],
+    [
+     "superpharm_care",
+     "691065"
+    ],
+    [
+     "superpharm_care",
+     "690915"
+    ],
+    [
+     "superpharm_care",
+     "691063"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0343",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9505,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "191263"
+    ],
+    [
+     "kolboyehuda",
+     "14354"
+    ],
+    [
+     "perelado",
+     "50784"
+    ],
+    [
+     "perelado",
+     "38321"
+    ],
+    [
+     "superpharm_care",
+     "mp-00123705"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.6,
+   "style_first": false,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0344",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7564,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "287166"
+    ],
+    [
+     "superpharm_care",
+     "719588"
+    ],
+    [
+     "superpharm_care",
+     "719590"
+    ],
+    [
+     "superpharm_care",
+     "719591"
+    ],
+    [
+     "superpharm_care",
+     "667313"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0345",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9472,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "109506"
+    ],
+    [
+     "lolaray",
+     "17900"
+    ],
+    [
+     "perelado",
+     "27866"
+    ],
+    [
+     "superpharm_care",
+     "700826"
+    ],
+    [
+     "cosmeticclub",
+     "148350"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0348",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.95,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "perelado",
+     "28604"
+    ],
+    [
+     "lolaray",
+     "782246"
+    ],
+    [
+     "cosmeticclub",
+     "144572"
+    ],
+    [
+     "cosmeticclub",
+     "3149"
+    ],
+    [
+     "cosmeticclub",
+     "142196"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0349",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8059,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "664518"
+    ],
+    [
+     "superpharm_care",
+     "664511"
+    ],
+    [
+     "superpharm_care",
+     "664513"
+    ],
+    [
+     "superpharm_care",
+     "664517"
+    ],
+    [
+     "lashantel",
+     "15812"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0350",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9866,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "biocare",
+     "1767"
+    ],
+    [
+     "superpharm_care",
+     "mp-00171289"
+    ],
+    [
+     "superpharm_care",
+     "mp-00154028"
+    ],
+    [
+     "vitamins4all",
+     "6485"
+    ],
+    [
+     "superpharm_care",
+     "mp-00171266"
+    ]
+   ],
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0351",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8218,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "706912"
+    ],
+    [
+     "vitaminsninja",
+     "461242"
+    ],
+    [
+     "superpharm_care",
+     "706894"
+    ],
+    [
+     "superpharm_care",
+     "706895"
+    ],
+    [
+     "vitaminsninja",
+     "461070"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0352",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8038,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "604078"
+    ],
+    [
+     "vitamins4all",
+     "48431"
+    ],
+    [
+     "superpharm_care",
+     "668067"
+    ],
+    [
+     "superpharm_care",
+     "604079"
+    ],
+    [
+     "superpharm_care",
+     "358264"
+    ]
+   ],
+   "brand_in_five": 0.2,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0353",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9005,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "645773"
+    ],
+    [
+     "superpharm_care",
+     "537101"
+    ],
+    [
+     "superpharm_care",
+     "713393"
+    ],
+    [
+     "superpharm_care",
+     "689387"
+    ],
+    [
+     "superpharm_care",
+     "679456"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0354",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7021,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "717115"
+    ],
+    [
+     "superpharm_care",
+     "714221"
+    ],
+    [
+     "superpharm_care",
+     "714222"
+    ],
+    [
+     "perelado",
+     "43109"
+    ],
+    [
+     "superpharm_care",
+     "714220"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0355",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.948,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "639379"
+    ],
+    [
+     "superpharm_care",
+     "667483"
+    ],
+    [
+     "superpharm_care",
+     "639382"
+    ],
+    [
+     "superpharm_care",
+     "718571"
+    ],
+    [
+     "beautypoint",
+     "267297"
+    ]
+   ],
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0356",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8341,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "loccitane",
+     "10289405722816"
+    ],
+    [
+     "superpharm_care",
+     "695789"
+    ],
+    [
+     "loccitane",
+     "10289405198528"
+    ],
+    [
+     "superpharm_care",
+     "718755"
+    ],
+    [
+     "superpharm_care",
+     "677792"
+    ]
+   ],
+   "brand_in_five": 0.6,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0357",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7515,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "260888"
+    ],
+    [
+     "kolboyehuda",
+     "233273"
+    ],
+    [
+     "lolaray",
+     "18427"
+    ],
+    [
+     "perelado",
+     "52794"
+    ],
+    [
+     "kolboyehuda",
+     "59802"
+    ]
+   ],
+   "type_first": false,
+   "type_in_five": 0.4,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0358",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9312,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "superpharm_care",
+     "mp-00689366"
+    ],
+    [
+     "lolaray",
+     "788073"
+    ],
+    [
+     "cosmeticclub",
+     "131337"
+    ],
+    [
+     "perelado",
+     "24476"
+    ],
+    [
+     "cosmeticclub",
+     "163464"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  },
+  {
+   "id": "pharma-0359",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8403,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "611784"
+    ],
+    [
+     "superpharm_care",
+     "611783"
+    ],
+    [
+     "superpharm_care",
+     "611785"
+    ],
+    [
+     "lolaray",
+     "3894"
+    ],
+    [
+     "lolaray",
+     "4233"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0360",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9195,
+   "vertical_detected": true,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "119281"
+    ],
+    [
+     "kolboyehuda",
+     "13302"
+    ],
+    [
+     "lolaray",
+     "10706"
+    ],
+    [
+     "perelado",
+     "23962"
+    ],
+    [
+     "beautyshopmotagim",
+     "53486"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0361",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.9252,
+   "vertical_detected": true,
+   "kind_detected": "running_shoes",
+   "first_five": [
+    [
+     "superpharm_care",
+     "703800"
+    ],
+    [
+     "superpharm_care",
+     "715373"
+    ],
+    [
+     "superpharm_care",
+     "703096"
+    ],
+    [
+     "superpharm_care",
+     "703193"
+    ],
+    [
+     "superpharm_care",
+     "703049"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0362",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8508,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "138423"
+    ],
+    [
+     "kolboyehuda",
+     "4736"
+    ],
+    [
+     "kolboyehuda",
+     "7015"
+    ],
+    [
+     "cosmeticclub",
+     "6799"
+    ],
+    [
+     "superpharm_care",
+     "138269"
+    ]
+   ],
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0363",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.8402,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "689191"
+    ],
+    [
+     "superpharm_care",
+     "680117"
+    ],
+    [
+     "superpharm_care",
+     "695756"
+    ],
+    [
+     "kolboyehuda",
+     "8373"
+    ],
+    [
+     "superpharm_care",
+     "702782"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 0.8
+  },
+  {
+   "id": "pharma-0364",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7288,
+   "vertical_detected": true,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "701052"
+    ],
+    [
+     "superpharm_care",
+     "714676"
+    ],
+    [
+     "superpharm_care",
+     "701034"
+    ],
+    [
+     "superpharm_care",
+     "707030"
+    ],
+    [
+     "superpharm_care",
+     "701074"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0365",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7342,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "superpharm_care",
+     "513103"
+    ],
+    [
+     "goodpharm",
+     "5305"
+    ],
+    [
+     "goodpharm",
+     "5304"
+    ],
+    [
+     "goodpharm",
+     "5306"
+    ],
+    [
+     "superpharm_care",
+     "626543"
+    ]
+   ],
+   "brand_in_five": 0.4,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0366",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7341,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "134062"
+    ],
+    [
+     "perelado",
+     "26694"
+    ],
+    [
+     "cosmeticclub",
+     "171234"
+    ],
+    [
+     "cosmeticclub",
+     "133479"
+    ],
+    [
+     "kolboyehuda",
+     "101413"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.4
+  },
+  {
+   "id": "pharma-0367",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.7698,
+   "vertical_detected": false,
+   "kind_detected": "",
+   "first_five": [
+    [
+     "kolboyehuda",
+     "227170"
+    ],
+    [
+     "cosmeticclub",
+     "255566"
+    ],
+    [
+     "superpharm_care",
+     "695983"
+    ],
+    [
+     "cosmeticclub",
+     "255597"
+    ],
+    [
+     "cosmeticclub",
+     "255568"
+    ]
+   ],
+   "brand_in_five": 0.8,
+   "style_first": true,
+   "style_in_five": 0.6
+  },
+  {
+   "id": "pharma-0368",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.887,
+   "vertical_detected": true,
+   "kind_detected": "cleaning_supplies",
+   "first_five": [
+    [
+     "superpharm_care",
+     "mp-00136808"
+    ],
+    [
+     "superpharm_care",
+     "mp-00241381"
+    ],
+    [
+     "superpharm_care",
+     "mp-00374114"
+    ],
+    [
+     "vitamins4all",
+     "402962"
+    ],
+    [
+     "superpharm_care",
+     "mp-00136806"
+    ]
+   ],
+   "brand_in_five": 1.0,
+   "style_first": true,
+   "style_in_five": 1.0
+  },
+  {
+   "id": "pharma-0369",
+   "vertical": "pharma",
+   "source": "shop",
+   "score": 0.6697,
+   "vertical_detected": false,
+   "kind_detected": "perfume",
+   "first_five": [
+    [
+     "cosmeticclub",
+     "7305"
+    ],
+    [
+     "kolboyehuda",
+     "7555"
+    ],
+    [
+     "perelado",
+     "51037"
+    ],
+    [
+     "perelado",
+     "28210"
+    ],
+    [
+     "perfumeil",
+     "4041569"
+    ]
+   ],
+   "type_first": true,
+   "type_in_five": 1.0,
+   "brand_in_five": 0.0,
+   "style_first": false,
+   "style_in_five": 0.0
+  }
+ ]
+}
