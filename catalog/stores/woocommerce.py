@@ -114,13 +114,15 @@ class WooStore:
                     price = on_page
                 images = it.get("images") or []
                 brands = it.get("brands") or []
+                brand = clean_text(brands[0].get("name")) if brands else ""
                 extra = {}
                 if self.vertical != "electronics":           # electronics rows stay exactly as they were
-                    extra["attrs"] = _apparel(it, prices, price)
+                    brand = brand or _attribute_brand(it)
+                    extra["attrs"] = _apparel(it, prices, price, brand)
                 yield Product(
                     store=self.KEY, store_name=self.NAME, sku=str(it["id"]), title=title, price=price,
                     url=it["permalink"], image=images[0].get("src") if images else None,
-                    brand=clean_text(brands[0].get("name")) if brands else "",
+                    brand=brand,
                     category=" > ".join(clean_text(c.get("name")) for c in it.get("categories") or []),
                     vertical=self.vertical, in_stock=bool(it.get("is_in_stock", True)), **extra,
                 )
@@ -179,7 +181,20 @@ def _page_price(block: str) -> float:
     return float(amounts[0].replace(",", "")) if len(amounts) == 1 else 0.0
 
 
-def _apparel(it: dict, prices: dict, price: float) -> str:
+# product attributes that name the maker, for stores without WooCommerce's brands field ("מותג", "מותג:", "יצרן", "Brand")
+_BRAND_ATTRIBUTE = re.compile(r"^\s*(?:מותג|יצרן|brand|manufacturer)\s*:?\s*$", re.I)
+
+
+def _attribute_brand(it: dict) -> str:
+    """The brand a store gives as a product attribute: the single term of an attribute named like a brand; "" otherwise."""
+    for a in it.get("attributes") or []:
+        terms = [clean_text(t.get("name")) for t in a.get("terms") or [] if t.get("name")]
+        if _BRAND_ATTRIBUTE.match(clean_text(a.get("name") or "")) and len(terms) == 1 and 1 < len(terms[0]) <= 40:
+            return terms[0]
+    return ""
+
+
+def _apparel(it: dict, prices: dict, price: float, brand: str = "") -> str:
     """Sizes, colours, gender, SKU, tags and list price of a fashion / sports product, as the Store API lists them.
     The product list has no stock per size: the sizes are the ones the model comes in."""
     attributes = {}
@@ -196,7 +211,7 @@ def _apparel(it: dict, prices: dict, price: float) -> str:
     return apparel_attrs(
         range=[span.get("min_amount"), span.get("max_amount")] if span and span.get("min_amount") != span.get("max_amount") else None,
         sku=clean_text(it.get("sku"))[:60], handle=unquote(str(it.get("slug") or ""))[:120],
-        brand=", ".join(clean_text(b.get("name")) for b in (it.get("brands") or [])[:3]),
+        brand=", ".join(clean_text(b.get("name")) for b in (it.get("brands") or [])[:3]) or brand,
         tags=[t for t in tags if 0 < len(t) <= 60][:40], list=regular if regular > price else None, attr=attributes,
     )
 
