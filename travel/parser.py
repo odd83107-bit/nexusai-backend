@@ -37,6 +37,7 @@ def _norm(s: str) -> str:
     s = _QUOTES.sub("", s)
     s = s.replace("־", "-").replace("–", "-").replace("—", "-")
     s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)
+    s = re.sub(r"(?<=[א-תa-z])\s*\+\s*(?=[א-תa-z])", " ו", s)          # "טיסה+מלון", "טיסה + מלון" (not "2+2")
     s = re.sub(r"([א-ת])-(?=\d)", r"\1 ", s)
     s = re.sub(r"[₪]\s*(\d+)", r"\1 ils ", s)
     s = re.sub(r"\$\s*(\d+)", r"\1 usd ", s)
@@ -150,7 +151,7 @@ _STAY_W = {"מלון", "מלונות", "לינה", "ללון", "צימר", "צי
            "airbnb", "accommodation", "lodging", "bnb", "מלונית"}
 _STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חדרים", "לישון", "stay", "apartment", "resort", "room", "rooms",
               "villa", "בקתה", "יחידת"}
-_BOTH_W = {"שניהם", "both", "חבילה", "package"}                      # all weak
+_BOTH_W = {"שניהם", "both", "חבילה", "חבילת", "package"}                      # all weak
 _TRAVEL_W = {"חופשה", "חופשת", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
 _TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
 _PRODUCT_W = {"למכירה", "למכור", "נדלן", "משכנתא", "להשקעה", "נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
@@ -167,7 +168,12 @@ _NOT_PLACE = {"כיוון", "הלוך", "חזרה", "וחזרה", "אחד", "א�
               "תינוק", "חדר", "חדרים", "זוג", "לבד", "גמיש", "ישיר", "זול", "בבקשה", "תמצא", "מחפש", "רוצה", "אפשר",
               "ישירה", "הבא", "הקרוב", "מחר", "היום", "בחודש", "אחרי", "גמישים", "תאריכים", "משפחה", "ביזנס"}
 # words that may surround an answer inside a travel conversation without making it a new search
-_FILLER = {"אני", "אנחנו", "רוצה", "רוצים", "צריך", "צריכים", "מחפש", "מחפשת", "מחפשים", "בבקשה", "תודה", "כן", "לא", "אולי",
+_FILLER = {"מה", "ומה", "לגבי", "במקום", "תשנה", "תשני", "שנה", "תחליף", "תחליפי", "החלף", "תוסיף", "תוסיפי", "הוסף", "להוסיף",
+           "וגם", "בנוסף", "אותו", "אותה", "זה", "זאת", "ככה", "אחר", "אחרת", "שונה", "משהו", "אוקיי", "אוקי", "סבבה", "בסדר",
+           "עדיף", "נסה", "נסי", "תנסה", "תנסי", "שוב", "מחדש", "בלי", "ללא", "what", "about", "how", "instead", "change", "make",
+           "same", "again", "also", "add", "plus", "ok", "okay", "מה אם", "נגיד", "למשל", "אפילו", "ממש", "תעשה", "תעשי",
+           "אני", "אנחנו", "רוצה", "רוצים", "צריך", "צריכה", "בבקשה", "תודה", "אפשר", "יהיה", "יכול", "פחות", "יותר",
+           "אני", "אנחנו", "רוצה", "רוצים", "צריך", "צריכים", "מחפש", "מחפשת", "מחפשים", "בבקשה", "תודה", "כן", "לא", "אולי",
            "רק", "גם", "עם", "בלי", "ללא", "אין", "יש", "של", "את", "או", "עד", "מ", "זה", "אז", "אפשר", "עדיף", "בערך",
            "סביב", "קונקשן", "קונקשנים", "עצירה", "עצירות", "ישיר", "ישירה", "ישירות", "כיוון", "הלוך", "חזור", "וחזור",
            "חזרה", "וחזרה", "בחזרה", "חוזרים", "חוזר", "יוצאים", "יוצא", "נכנסים", "זול", "הזול", "הכי", "זולה", "משתלם",
@@ -326,7 +332,7 @@ _REQUESTS = [
 ]
 _REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף", "jacuzzi": "ג'קוזי"}
 
-_EMPTY = ["ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["nights_delta", "ski", "baggage", "max_stops", "lodging_type", "people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -701,6 +707,11 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             w = _blank(w, mm3.start(), mm3.end())
         return mm3
 
+    md = re.search(r"(?<![א-ת])(?:עוד|תוסיף|תוסיפי|להוסיף|הוסף|להאריך ב)\s+(?:" + _NUM + r"\s+)?(לילות|לילה|ימים|יום)(?![א-ת])", w)
+    if md:
+        out["nights_delta"] = _num(md.group(1)) if md.group(1) else 1
+        w = _blank(w, md.start(), md.end())
+
     mm = take(r"(?:אחרי|לאחר)\s+(?:" + _NUM + r"\s+)?(שבועיים|שבועות|שבוע|ימים|יום|לילות|לילה)(?![א-ת])")
     if mm:
         n = _num(mm.group(1)) if mm.group(1) else 1
@@ -758,9 +769,17 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
 
     a1 = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:מבוגרים|מבוגר|adults?|בוגרים)(?![א-תa-z])")
     a2 = count_of(r"(?<![א-ת])(?:מבוגר|adult)(?![א-תa-z])(?:\s+(?:אחד|one))?")
+    mno = re.search(r"(?<![א-ת])(?:בלי|ללא)\s+(?:ה)?(ילדים|ילדה|ילד|תינוקות|תינוק|תינוקת)(?![א-ת])", w)
+    if mno:
+        w = _blank(w, mno.start(), mno.end())
     out["adults"] = (a1 or 0) + (a2 or 0) or None
     out["children"] = count_of(r"(?<![א-ת\d])ו?(?:ל\s*)?(?:" + _NUM + r"\s*)?(?:ילדים|ילדות|ילדה|ילד|kids?|children|child)(?![א-תa-z])")
     out["infants"] = count_of(r"(?<![א-ת\d])ו?(?:ל\s*)?(?:" + _NUM + r"\s*)?(?:תינוקות|תינוקת|תינוק|infants?|babies|baby)(?![א-תa-z])")
+    if mno:                                                           # "בלי הילדים": the children are taken out
+        if mno.group(1).startswith("תינוק"):
+            out["infants"] = 0
+        else:
+            out["children"], out["infants"], out["child_ages"] = 0, 0, []
     if plus_adults is not None:
         out["adults"] = out["adults"] or plus_adults
         out["children"] = (out["children"] or 0) + plus_kids or None
@@ -847,14 +866,14 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["cheapest"] = True
     if re.search(r"גמיש|פלוס מינוס|±|\+-|flexib|בכל תאריך|any date|כל תאריך", w):
         out["flexible"] = True
-    if re.search(r"ביזנס|business|מחלקת עסקים", w):
-        out["cabin"] = "business"
-    elif re.search(r"first class|מחלקה ראשונה", w):
-        out["cabin"] = "first"
-    elif re.search(r"פרימיום|premium", w):
-        out["cabin"] = "premium"
-    elif re.search(r"אקונומי|economy", w):
-        out["cabin"] = "economy"
+    for _rx, _cab in ((r"(?:במחלקת |מחלקת |ב)?(?:ביזנס|עסקים)|business(?: class)?", "business"),
+                      (r"first class|(?:ב)?מחלקה ראשונה", "first"), (r"(?:ב)?פרימיום|premium", "premium"),
+                      (r"(?:ב)?(?:מחלקת )?(?:אקונומי|תיירים)|economy", "economy")):
+        _mc = re.search(_rx, w)
+        if _mc:
+            out["cabin"] = _cab
+            w = _blank(w, _mc.start(), _mc.end())
+            break
     if re.search(r"לכל מקום|בכל מקום|anywhere|לאן שזול|לאן שהכי זול|everywhere|כל יעד|יעד זול|לא משנה לאן|לא משנה איפה", t):
         out["anywhere"] = True
 
@@ -1182,6 +1201,9 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     new = {k: v for k, v in x.items() if v is not None and k != "people"}
     if msg_intent:
         new["intent"] = msg_intent
+    if ctx.get("intent") and msg_intent and msg_intent != ctx["intent"] and not dst_e and re.search(
+            r"(?<![א-ת])(?:תוסיף|תוסיפי|להוסיף|הוסף|גם|וגם|בנוסף)(?![א-ת])|(?<![a-z])(?:also|add|plus)(?![a-z])", _norm(text)):
+        new["intent"], new["also_stay"] = "flight", True               # "תוסיף מלון" / "תוסיף טיסה": a package, flight first
     if b or (f and s):
         new["also_stay"] = True
     if org_e:
@@ -1204,7 +1226,8 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
         specific = org_e or dst_e or any(new.get(k) is not None for k in ("depart", "ret", "ret_day", "dep_day", "month", "holiday", "hmonth"))
         answers = specific or bare or strong_word or any(new.get(k) is not None for k in (
             "nights", "adults", "children", "infants", "child_ages", "rooms", "one_way", "direct_only", "anywhere",
-            "family", "budget", "flexible", "cabin")) or (msg_intent is not None)
+            "family", "budget", "flexible", "cabin", "nights_delta", "time_out", "time_ret", "boards", "amenities", "requests",
+            "max_stops", "baggage", "lodging_type", "same_day")) or (msg_intent is not None)
         if prod or not answers or unknown > (1 if specific else 0):
             return parse(query, None, today)
 
@@ -1236,6 +1259,22 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
             merged.pop("nights", None)
         except ValueError:
             pass
+    delta = new.pop("nights_delta", None)
+    merged.pop("nights_delta", None)
+    if delta:
+        if merged.get("depart") and merged.get("ret"):
+            merged["ret"] = merged["ret"] + _dt.timedelta(days=delta)
+            merged.pop("nights", None)
+        elif merged.get("nights"):
+            merged["nights"] = merged["nights"] + delta
+        else:
+            merged["nights"] = delta
+    if (new.get("ret") or new.get("ret_day")) and "one_way" not in new and merged.get("one_way"):
+        merged["one_way"] = False                      # "תוסיף חזרה ב-8": a return date makes it a round trip
+    if new.get("month") and not new.get("depart"):     # "אולי בפברואר": a new month replaces the old dates
+        merged.pop("depart", None)
+        merged.pop("ret", None)
+        merged.pop("ret_day", None)
     if "intent" in new:
         merged.pop("intent_assumed", None)             # the shopper named it: no longer an assumption
     if merged.get("depart"):

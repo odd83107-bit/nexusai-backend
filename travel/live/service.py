@@ -378,6 +378,25 @@ def apply_baggage(items: List[Dict[str, Any]], baggage: Optional[str]) -> List[D
     return [it for it in items if it.get("baggage_included") is not False]
 
 
+def package_estimate(ans: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Flight + hotel asked together: the cheapest flight plus the cheapest hotel, in shekels. NOT a booked package:
+    each is bought separately. Only when both prices are known in shekels."""
+    s = ans.get("slots") or {}
+    if not s.get("also_stay") or not ans.get("itineraries") or not ans.get("stays"):
+        return None
+    flight = next((i for i in ans["itineraries"] if i.get("price_ils") is not None), None)
+    stay = ans["stays"][0] if ans["stays"] and ans["stays"][0].get("price_total") else None
+    if not flight or not stay:
+        return None
+    pax = max(1, s.get("adults", 1) + s.get("children", 0))
+    flight_total = flight["price_ils"] * (pax if flight.get("price_basis") == "per_adult" else 1)
+    total = int(round(flight_total + stay["price_total"]))
+    fmt = lambda n: format(int(round(n)), ",")
+    return {"flight_ils": int(round(flight_total)), "stay_ils": int(stay["price_total"]), "total_ils": total,
+            "label": "בערך ₪%s: טיסה ₪%s + מלון ₪%s. זו הערכה של הטיסה הזולה והמלון הזול — כל אחד מוזמן בנפרד, לא חבילה." % (
+                fmt(total), fmt(flight_total), fmt(stay["price_total"]))}
+
+
 def shabbat_note(q: FareQuery) -> Optional[str]:
     """Israeli airlines (El Al, Israir) do not usually fly on Shabbat: say so and offer the days around it."""
     parts = []
@@ -485,6 +504,7 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
         if fn:
             live["stays"]["filters_note"] = fn
     ans["live_status"] = live
+    ans["package_estimate"] = package_estimate(ans)
     return ans
 
 

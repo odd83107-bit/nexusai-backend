@@ -109,6 +109,7 @@ def test_all_off_nothing_goes_out_and_answer_is_phase0():
             base = answer(q, None, TODAY)
             got = add_live(answer(q, None, TODAY), s)
             st = got.pop("live_status")
+            got.pop("package_estimate")
             assert st["flights"]["asked"] is False and st["stays"]["asked"] is False
             assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base
         assert http.calls == [] and s._pool is None and s.stats()["total_cost"] == 0
@@ -123,6 +124,7 @@ def test_failures_fall_back_to_phase0():
             http = FakeHttp({ISRAIR_URL: bad, ELAL_URL: bad})
             got = add_live(answer(q, None, TODAY), svc(http))
             st = got.pop("live_status")
+            got.pop("package_estimate")
             assert got.pop("itineraries") == [] and got.pop("stays") == [] and got == base, bad
         http = FakeHttp({ISRAIR_URL: (403, {}, ""), ELAL_URL: (403, {}, "")})
         s = svc(http)

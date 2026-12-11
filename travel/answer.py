@@ -84,7 +84,8 @@ def summary(sl: Dict[str, Any]) -> str:
     if sl["intent"] == "flight" and d0 and (d0["kind"] in ("region", "town") or d0.get("code") in ("TIB", "DSE", "JRS")):
         parts.append("טיסה: יעד לא נבחר (%s — אין שדה תעופה)" % d0["name_he"])      # never shown as a flight destination
     elif sl["intent"] == "flight":
-        parts.append("טיסה: %s ← %s" % (sl["origin"]["name_he"] if sl["origin"] else "?", dest))
+        parts.append("%s: %s ← %s" % ("טיסה + מלון" if sl.get("also_stay") else "טיסה",
+                                      sl["origin"]["name_he"] if sl["origin"] else "?", dest))
     else:
         parts.append("לינה: %s" % dest)
     if sl["depart"]:

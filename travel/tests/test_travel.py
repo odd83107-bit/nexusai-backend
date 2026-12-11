@@ -21,6 +21,18 @@ def _tw(t):
     return (t["from"], t["to"]) if t else None
 
 
+class env_off:
+    def __enter__(self):
+        self.old = os.environ.get("TRAVEL_LIVE")
+        os.environ["TRAVEL_LIVE"] = "0"
+
+    def __exit__(self, *a):
+        if self.old is None:
+            os.environ.pop("TRAVEL_LIVE", None)
+        else:
+            os.environ["TRAVEL_LIVE"] = self.old
+
+
 def view(r):
     s, ctx = r["slots"], r["context"]
     iso = lambda d: d.isoformat() if d else None
@@ -430,6 +442,46 @@ def test_phrasings_second_batch():
     a = answer("יום ספא בים המלח", None, TODAY)
     assert a["status"] == "unsupported" and a["notes"][0].startswith("אין לנו חיפוש ימי ספא או ימי כיף בלי לינה")
     assert answer("צימר עם ג'קוזי בצפון 24-26.12", None, TODAY)["slots"]["requests"] == ["jacuzzi"]
+
+
+def test_phrasings_third_batch_and_followups():
+    from travel.tests.phrasings3 import CASES as PH, CONVOS
+    bad = []
+    for q, intent, dest, ex in PH:
+        r = parse(q, None, TODAY)
+        if intent is None:
+            if r["is_travel"]:
+                bad.append((q, "should not be travel"))
+            continue
+        if not r["is_travel"]:
+            bad.append((q, "not travel"))
+            continue
+        if intent != "unknown" and r["intent"] != intent:
+            bad.append((q, "intent " + r["intent"]))
+        d = r["slots"].get("destination")
+        if dest and (d or {}).get("name_he") != dest:
+            bad.append((q, "dest %s" % (d or {}).get("name_he")))
+        for k, v in ex.items():
+            if k == "also_stay" and r["slots"].get("also_stay") != v:
+                bad.append((q, "also_stay"))
+            elif k != "also_stay" and r["slots"].get(k) != v:
+                bad.append((q, "%s=%s" % (k, r["slots"].get(k))))
+    for msgs, exp in CONVOS:
+        ctx, r = None, None
+        for m in msgs:
+            r = parse(m, ctx, TODAY)
+            ctx = r["context"]
+        got = view(r)
+        miss = {k: (e, got.get(k)) for k, e in exp.items() if got.get(k) != e}
+        if miss:
+            bad.append((" > ".join(msgs), miss))
+    assert not bad, bad[:10]
+
+
+def test_package_estimate_and_summary():
+    with env_off():
+        a = answer("טיסה ומלון לפריז 10-14 במרץ זוג", None, TODAY)
+    assert a["understood"].startswith("טיסה + מלון: תל אביב ← פריז | יציאה 10.03.2027 | חזרה 14.03.2027")
 
 
 def test_wording_singular_forms():
