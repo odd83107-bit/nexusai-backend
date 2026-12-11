@@ -51,6 +51,8 @@ alter
 
 # baby (entry in discovered-fashion.json): captured price is the regular price, the club price is shown separately and is not captured
 shilav
+# motsesim: sale prices are club-only; its entry carries club_sale, so the regular price is captured (30 of 30 checked)
+motsesim
 
 # games, Shopify, batch 1
 brickland
