@@ -75,7 +75,10 @@ def _fd_short(d: str) -> str:
 def summary(sl: Dict[str, Any]) -> str:
     parts = []
     dest = sl["destination"]["name_he"] if sl["destination"] else "?"
-    if sl["intent"] == "flight":
+    d0 = sl["destination"]
+    if sl["intent"] == "flight" and d0 and (d0["kind"] in ("region", "town") or d0.get("code") in ("TIB", "DSE", "JRS")):
+        parts.append("טיסה: יעד לא נבחר (%s — אין שדה תעופה)" % d0["name_he"])      # never shown as a flight destination
+    elif sl["intent"] == "flight":
         parts.append("טיסה: %s ← %s" % (sl["origin"]["name_he"] if sl["origin"] else "?", dest))
     else:
         parts.append("לינה: %s" % dest)

@@ -266,6 +266,15 @@ def test_notes_and_cheapest_are_shown():
     assert answer("מקרר", None, TODAY)["notes"] == []
 
 
+def test_no_airport_place_is_not_shown_as_a_flight_destination():
+    for q, name in (("טיסה לטבריה", "טבריה"), ("טיסה לצפון", "צפון"), ("טיסה לנצרת", "נצרת"), ("טיסה לירושלים", "ירושלים"),
+                    ("טיסה לים המלח", "ים המלח")):
+        a = answer(q, None, TODAY)
+        assert a["understood"].startswith("טיסה: יעד לא נבחר (%s — אין שדה תעופה)" % name), (q, a["understood"])
+        assert a["question"] and a["providers"] == [] and "←" not in a["understood"]
+    assert answer("טיסה לאילת", None, TODAY)["understood"].startswith("טיסה: תל אביב ← אילת")
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
