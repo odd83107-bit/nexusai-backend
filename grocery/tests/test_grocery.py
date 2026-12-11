@@ -338,5 +338,21 @@ class TestOwnerRules(unittest.TestCase):
         ln = basket.parse_line("קילו מלפפון"); self.assertEqual((ln["qty"], ln["qty_unit"]), (1.0, "kg"))
 
 
+
+class TestSpokenAndTypes(unittest.TestCase):
+    def test_spans_point_into_original_text(self):
+        import intent
+        q = "אני רוצה אורז, 2 חלב וקילו עגבניות"
+        r = intent.shopping_list_intent(q)
+        self.assertTrue(r["is_list"])
+        self.assertEqual([q[p["start"]:p["end"]] for p in r["products"]], ["אורז", "2 חלב", "קילו עגבניות"])
+        self.assertFalse(intent.shopping_list_intent("אני רוצה אייפון")["is_list"])
+
+    def test_types_and_choice(self):
+        cat = basket.Catalog(fixture.build())
+        self.assertIsInstance(basket.type_options(cat, "חלב"), list)
+        self.assertEqual(basket.parse_line("אורז בסמטי")["tokens"][-1], basket.stem("בסמטי"))
+
+
 if __name__ == "__main__":
     unittest.main()

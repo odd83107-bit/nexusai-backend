@@ -80,6 +80,7 @@ class BasketRequest(BaseModel):
     items: Any                         # free text, or a list of lines
     location: Any                      # "עיר" or {"city": ..} or {"lat":..,"lon":..}
     radius_km: Optional[float] = 10
+    choices: Optional[dict] = None     # {"אורז": "בסמטי"} -> the shopper picked a kind for that line; the basket is recalculated
 
 
 def _online_path():
@@ -118,8 +119,13 @@ class _LazyImages:
 @router.post("/basket")
 def post_basket(req: BasketRequest):
     db, cat = get_db()
+    items = req.items
+    if req.choices:
+        lines = basket.split_lines(items) if isinstance(items, str) else [str(x) for x in items]
+        ch = {basket.norm(k): str(v) for k, v in req.choices.items()}
+        items = [(l + " " + ch[basket.norm(l)]) if basket.norm(l) in ch else l for l in lines]
     try:
-        return basket.compare(db, cat, req.items, req.location, min(max(req.radius_km or 10, 1), 60), geo=basket.load_geo(db_path()), images=_images(db, req), online_db=_online_path())
+        return basket.compare(db, cat, items, req.location, min(max(req.radius_km or 10, 1), 60), geo=basket.load_geo(db_path()), images=_images(db, req), online_db=_online_path())
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -186,3 +192,11 @@ def get_intent(q: str = Query(..., max_length=600)):
     except ImportError:
         import intent  # type: ignore
     return intent.shopping_list_intent(q)
+
+
+@router.get("/types")
+def get_types(q: str = Query(..., max_length=100)):
+    """kinds of a generic product, for the picker: GET /grocery/types?q=אורז -> [{label, choice}].
+    The page then re-posts /grocery/basket with choices={"אורז": "בסמטי"}."""
+    _, cat = get_db()
+    return basket.type_options(cat, q)

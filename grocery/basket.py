@@ -450,6 +450,25 @@ def line_cost(prod, price_row, qty, qunit, promos, include_club=False):
     return tot, p, price
 
 
+def type_options(cat, raw, limit=8):
+    """kinds of a generic product ("אורז" -> בסמטי / פרסי / יסמין ...): the commonest extra words in the names, brands and units left out."""
+    toks = parse_line(raw)["tokens"]
+    if not toks:
+        return []
+    ids, _ = cat.candidates(toks)
+    qset, bs, freq = set(toks), _brand_stems(), {}
+    for i in ids:
+        p = cat.by_id[i]
+        if p["first"] != toks[0] or (p["toks"] & NOT_PLAIN_STEMS):
+            continue                                   # "שוקולד חלב", "פירורי לחם" are other things
+        for t in p["toks"]:
+            if t in qset or t in bs or t in UNITW or len(t) < 3 or re.fullmatch(r"[\d.]+%?", t) or t.endswith("%"):
+                continue
+            freq[t] = freq.get(t, 0) + p["nchains"]
+    top = sorted(freq.items(), key=lambda kv: -kv[1])
+    return [dict(label=t, choice=t, weight=n) for t, n in top[:limit] if n >= 3]
+
+
 CAND_CAP = 400
 
 
