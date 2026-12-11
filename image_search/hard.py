@@ -25,6 +25,7 @@ import sqlite3
 import sys
 import time
 from typing import Dict, List
+from urllib.parse import urljoin
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -65,11 +66,12 @@ def collect(argv: List[str]) -> int:
     listed: List[dict] = []
     got = {k: 0 for k in KINDS}
     per_store: Dict[str, int] = {}
+    page_now = [""]
     with httpx.Client(headers=HEADERS, follow_redirects=True, timeout=25) as client:
         def fetch(url: str) -> bytes:
             try:
-                r = client.get(tidy_url(url))
-            except httpx.HTTPError:
+                r = client.get(urljoin(page_now[0], tidy_url(url)))
+            except (httpx.HTTPError, ValueError):
                 return b""
             finally:
                 time.sleep(0.4)
@@ -87,6 +89,7 @@ def collect(argv: List[str]) -> int:
             if not others or per_store.get(store_key, 0) >= 12:
                 continue
             page, main = by_key.get((store_key, sku), ("", ""))
+            page_now[0] = page
             entry = known.get(store_key) or {}
             if entry.get("platform") == "woocommerce" and entry.get("base_url"):
                 address = f"{entry['base_url'].rstrip('/')}/wp-json/wc/store/products/{sku}"
@@ -96,7 +99,7 @@ def collect(argv: List[str]) -> int:
                 continue
             per_store[store_key] = per_store.get(store_key, 0) + 1
             try:
-                r = client.get(address)
+                r = client.get(urljoin(page, address))
                 time.sleep(0.4)
                 images = (r.json().get("images") or []) if r.status_code == 200 else []
             except (httpx.HTTPError, ValueError):
