@@ -2505,5 +2505,25 @@
       "AirPods 5"
     ],
     "notes": "רשת אפל גדולה; חלק מהכותרות באנגלית."
+  },
+  {
+    "platform": "woocommerce",
+    "key": "gladiator",
+    "name": "גלדיאטור",
+    "base_url": "https://gladiator.org.il",
+    "site": "https://gladiator.org.il",
+    "vertical": "electronics",
+    "products": 1490,
+    "notes": "owner's list 11.12.2026; 5/5 prices vs pages, add to cart"
+  },
+  {
+    "platform": "woocommerce",
+    "key": "mall4all",
+    "name": "מול פור אול",
+    "base_url": "https://mall4all.co.il",
+    "site": "https://mall4all.co.il",
+    "vertical": "electronics",
+    "products": 10555,
+    "notes": "owner's list 11.12.2026; 5/5 prices, add to cart; dummy prices of 10^16+ are dropped by the ceiling"
   }
 ]

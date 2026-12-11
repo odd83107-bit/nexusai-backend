@@ -135,8 +135,8 @@ class WooStore:
                 except (TypeError, ValueError):
                     continue
                 title = clean_text(it.get("name"))
-                if not title or price <= 0 or not it.get("permalink"):
-                    continue
+                if not title or price <= 0 or price >= PRICE_CEILING or not it.get("permalink"):
+                    continue                     # a price of a million or more is a store's placeholder, not a price
                 on_page = shown.get(_same_page(it["permalink"]))
                 text = await self.product_page(client, it["permalink"]) if read_page else ""
                 if self.price_from_page == "product":
@@ -166,6 +166,7 @@ class WooStore:
 
 
 PAGE_PRICE_MAX_PAGES = 700
+PRICE_CEILING = 1_000_000
 LISTING_AT_ONCE = 2
 # themes that wrap the tile in its link and print the title as plain text (amigo)
 _TILE_LINKED = re.compile(r'<a href="([^"]+/product/[^"]+)"[^>]*woocommerce-LoopProduct-link[\s\S]{0,8000}?<span class="price">([\s\S]*?)</span>\s*(?:<div|<style|</a|<a |</li)')

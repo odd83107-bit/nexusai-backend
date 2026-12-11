@@ -344,3 +344,8 @@ hashmalonline
 welovecoffee
 lumines
 # electronics held after this pass: ocpc (API price below the page price), cheaphone, maorled, polack (page price not confirmed), neshermobile ('log in' text on every page), softride, ehh (monthly-payment text), mkelectronics (distributor catalogue, 'from' wording), cellcomshop, ercell ('from' wording on phones), photofreak (second-hand items), computergiants, pixcellstore (3-4 rows in the test), jsale (0 rows), jrubin (barber supplies, not electronics); car audio, bikes and scooters (autopower, wheele, syncopeaudio, orielcar) stay out as before
+# batch 8 (2026-12-11, owner's electronics list): 5/5 prices vs pages, add to cart / order form
+gladiator
+mall4all
+smartdeal
+# owner's list, held: cwc (Cloudflare 403 to plain requests), free247 (Store API prices off by 100x on some products), cell-tec (Magento behind Cloudflare, needs a crawler), time2buy (own platform, needs a crawler)

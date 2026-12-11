@@ -3820,5 +3820,44 @@
     "evidence": "5 מתוך 5 מחירים זהים לדף, 'הוספה לסל'; בתקנון: כרטיס אשראי, סליקה, PCI. שורה אחת לכל שם מוצר (תצורת הבסיס).",
     "checked_by": "integrator",
     "checked_on": "2026-12-10"
+  },
+  {
+    "key": "gladiator",
+    "name": "גלדיאטור",
+    "url": "https://gladiator.org.il",
+    "source": "owner's list 11.12",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "5/5 מחירים זהים לדף, כפתור הוספה לסל; מחיר מלא כולל מע\"מ.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-11"
+  },
+  {
+    "key": "mall4all",
+    "name": "מול פור אול",
+    "url": "https://mall4all.co.il",
+    "source": "owner's list 11.12",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "5/5 מחירים זהים לדף, כפתור הוספה לסל; מחירי דמה של 10^16 ומעלה מסוננים.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-11"
+  },
+  {
+    "key": "smartdeal",
+    "name": "סמארט דיל",
+    "url": "https://www.smart-deal.co.il",
+    "source": "owner's list 11.12",
+    "verdict": "buyable",
+    "action": "keep",
+    "flags": [],
+    "vertical": "electronics",
+    "evidence": "4/4 מחירים זהים לדף, טופס הזמנה של Konimbo.",
+    "checked_by": "integrator",
+    "checked_on": "2026-12-11"
   }
 ]

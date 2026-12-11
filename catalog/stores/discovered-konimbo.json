@@ -1486,5 +1486,14 @@
       "SKG WS500 מכשיר עיסוי ברכיים עם טיפול באור אדום"
     ],
     "notes": "יש פריטי 'אריזה פגומה', מסומנים בכותרת."
+  },
+  {
+    "platform": "konimbo",
+    "key": "smartdeal",
+    "name": "סמארט דיל",
+    "base_url": "https://www.smart-deal.co.il",
+    "site": "https://www.smart-deal.co.il",
+    "vertical": "electronics",
+    "notes": "owner's list 11.12.2026; 4/4 prices vs pages, order form"
   }
 ]
