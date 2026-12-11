@@ -15632,6 +15632,45 @@
 "before": 0.0,
 "after": 1.0
 }
+},
+"מה כדאי יותר טלוויזיה 55 או 65 לסלון?": {
+"split": [
+{
+"rewrite": "טלוויזיה 55 אינץ'",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלוויזיה 65 אינץ'",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"טלוויזיה 55 או 65 אינץ": {
+"split": [
+{
+"rewrite": "טלוויזיה 55 אינץ'",
+"vertical": "electronics"
+},
+{
+"rewrite": "טלוויזיה 65 אינץ'",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
+},
+"מסך מחשב 24 או 27 אינץ": {
+"split": [
+{
+"rewrite": "מסך מחשב 24 אינץ'",
+"vertical": "electronics"
+},
+{
+"rewrite": "מסך מחשב 27 אינץ'",
+"vertical": "electronics"
+}
+],
+"typed_vertical": "electronics"
 }
 },
 "phrases": {

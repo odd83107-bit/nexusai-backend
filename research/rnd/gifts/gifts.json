@@ -1,0 +1,826 @@
+{
+ "version": "2026-12-11",
+ "note": "דף מתנות: לכל קטגוריה שאילתות קטלוג שנבדקו מול /qa/search; budget_max מוחל כתקרת מחיר.",
+ "categories": [
+  {
+   "id": "dad-300",
+   "title": "מתנה לאבא עד 300 ₪",
+   "for": "אבא",
+   "budget_max": 300,
+   "queries": [
+    {
+     "q": "מעצב זקן",
+     "vertical": "electronics",
+     "checked_good_results": 6
+    },
+    {
+     "q": "אוזניות אלחוטיות",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "ארנק עור",
+     "vertical": "fashion",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בושם לגבר",
+     "vertical": "pharma",
+     "checked_good_results": 6
+    },
+    {
+     "q": "מכונת גילוח Philips",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "dad-1000",
+   "title": "מתנה לאבא עד 1000 ₪",
+   "for": "אבא",
+   "budget_max": 1000,
+   "queries": [
+    {
+     "q": "שעון חכם",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "רמקול נייד",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מכונת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מכונת גילוח Philips",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "mom-200",
+   "title": "מתנה לאמא עד 200 ₪",
+   "for": "אמא",
+   "budget_max": 200,
+   "queries": [
+    {
+     "q": "בושם לאישה",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "קרם ידיים",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מייבש שיער",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "תיק יד לנשים",
+     "vertical": "fashion",
+     "checked_good_results": 3
+    }
+   ]
+  },
+  {
+   "id": "mom-800",
+   "title": "מתנה לאמא עד 800 ₪",
+   "for": "אמא",
+   "budget_max": 800,
+   "queries": [
+    {
+     "q": "מעצב שיער",
+     "vertical": "electronics",
+     "checked_good_results": 8
+    },
+    {
+     "q": "מכונת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בושם לאישה",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "שעון חכם",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "grandma",
+   "title": "מתנה לסבתא",
+   "for": "סבתא",
+   "budget_max": 400,
+   "queries": [
+    {
+     "q": "כרית חימום",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מד לחץ דם",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "שמיכה",
+     "vertical": "furniture",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "teen-boy-500",
+   "title": "מתנה לנער עד 500 ₪",
+   "for": "נער",
+   "budget_max": 500,
+   "queries": [
+    {
+     "q": "אוזניות גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "עכבר גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "רמקול בלוטוס",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "נעלי ריצה",
+     "vertical": "sports",
+     "checked_good_results": 7
+    }
+   ]
+  },
+  {
+   "id": "teen-girl-500",
+   "title": "מתנה לנערה עד 500 ₪",
+   "for": "נערה",
+   "budget_max": 500,
+   "queries": [
+    {
+     "q": "אוזניות אלחוטיות",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מחליק שיער",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בושם לאישה",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "gamer",
+   "title": "מתנה לגיימר",
+   "for": "גיימר",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "עכבר גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "מקלדת גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "אוזניות גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בקר PS5",
+     "vertical": "electronics",
+     "checked_good_results": 3
+    },
+    {
+     "q": "כיסא גיימינג",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "music-lover",
+   "title": "מתנה למי שאוהב מוזיקה",
+   "for": "אוהב מוזיקה",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "רמקול נייד",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "אוזניות ביטול רעשים",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "פטיפון",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "יוקללה",
+     "vertical": "music",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "musician",
+   "title": "מתנה לנגן",
+   "for": "נגן",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "טיונר",
+     "vertical": "music",
+     "checked_good_results": 10
+    },
+    {
+     "q": "קאפו",
+     "vertical": "music",
+     "checked_good_results": 10
+    },
+    {
+     "q": "רצועה לגיטרה",
+     "vertical": "music",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מיתרים לגיטרה",
+     "vertical": "music",
+     "checked_good_results": 10
+    },
+    {
+     "q": "סטנד לגיטרה",
+     "vertical": "music",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "runner",
+   "title": "מתנה לרץ",
+   "for": "ספורטאי",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "שעון ספורט",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "אוזניות ספורט",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "נעלי ריצה",
+     "vertical": "sports",
+     "checked_good_results": 6
+    },
+    {
+     "q": "חגורת ריצה",
+     "vertical": "sports",
+     "checked_good_results": 8
+    }
+   ]
+  },
+  {
+   "id": "cook",
+   "title": "מתנה למי שאוהב לבשל",
+   "for": "בשלן",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "סיר טיגון ללא שמן",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מיקסר",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "סכין שף",
+     "vertical": "home",
+     "checked_good_results": 10
+    },
+    {
+     "q": "ספר בישול",
+     "vertical": "books",
+     "checked_good_results": 8
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "title": "מתנה לחובב קפה",
+   "for": "חובב קפה",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מכונת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מטחנת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מקציף חלב",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "new-home",
+   "title": "מתנה לבית חדש",
+   "for": "בית חדש",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מכונת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "סט מצעים",
+     "vertical": "furniture",
+     "checked_good_results": 10
+    },
+    {
+     "q": "שואב אבק רובוטי",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מנורה",
+     "vertical": "furniture",
+     "checked_good_results": 10
+    },
+    {
+     "q": "סט סכינים",
+     "vertical": "home",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "wedding",
+   "title": "מתנה לחתונה",
+   "for": "זוג",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מכונת קפה",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מיקסר",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "סט מצעים",
+     "vertical": "furniture",
+     "checked_good_results": 10
+    },
+    {
+     "q": "שואב אבק רובוטי",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "birth",
+   "title": "מתנה ללידה",
+   "for": "תינוק",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "סט מצעים למיטת תינוק",
+     "vertical": "baby",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בגד גוף",
+     "vertical": "baby",
+     "checked_good_results": 10
+    },
+    {
+     "q": "צעצוע התפתחותי",
+     "vertical": "games",
+     "checked_good_results": 2
+    },
+    {
+     "q": "מנשא",
+     "vertical": "baby",
+     "checked_good_results": 5
+    }
+   ]
+  },
+  {
+   "id": "kid-3",
+   "title": "מתנה לילד בן 3",
+   "for": "ילד 3",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "לגו דופלו",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "פאזל לגיל 3",
+     "vertical": "games",
+     "checked_good_results": 2
+    },
+    {
+     "q": "בימבה",
+     "vertical": "games",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "kid-5",
+   "title": "מתנה לילד או ילדה בני 5",
+   "for": "ילד 5",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "משחק קופסה",
+     "vertical": "games",
+     "checked_good_results": 7
+    },
+    {
+     "q": "פליימוביל",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "לגו קלאסיק",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "אופני איזון",
+     "vertical": "sports",
+     "checked_good_results": 7
+    }
+   ]
+  },
+  {
+   "id": "kid-7",
+   "title": "מתנה לילד או ילדה בני 7",
+   "for": "ילד 7",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "לגו סיטי",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "לגו חברות",
+     "vertical": "games",
+     "checked_good_results": 9
+    },
+    {
+     "q": "משחק קופסה",
+     "vertical": "games",
+     "checked_good_results": 7
+    },
+    {
+     "q": "קורקינט",
+     "vertical": "sports",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "kid-10",
+   "title": "מתנה לילד או ילדה בני 10",
+   "for": "ילד 10",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "לגו טכניק",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "משחק קופסה",
+     "vertical": "games",
+     "checked_good_results": 7
+    },
+    {
+     "q": "רחפן",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "שעון חכם לילדים",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "girl-barbie",
+   "title": "מתנה לילדה שאוהבת בובות",
+   "for": "ילדה",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "בובת ברבי",
+     "vertical": "games",
+     "checked_good_results": 9
+    },
+    {
+     "q": "בית בובות",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "בובה",
+     "vertical": "games",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "lego-fan",
+   "title": "מתנה לחובב לגו",
+   "for": "חובב לגו",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "לגו טכניק",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "לגו אייקונס",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "לגו הארי פוטר",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "לגו סטאר וורס",
+     "vertical": "games",
+     "checked_good_results": 9
+    }
+   ]
+  },
+  {
+   "id": "reader",
+   "title": "מתנה לאוהב ספרים",
+   "for": "קורא",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "Kindle",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מנורת קריאה",
+     "vertical": "furniture",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "student",
+   "title": "מתנה לסטודנט",
+   "for": "סטודנט",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "אוזניות ביטול רעשים",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "סוללת גיבוי",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "תיק גב למחשב",
+     "vertical": "fashion",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מחשבון",
+     "vertical": "office",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "soldier",
+   "title": "מתנה לחייל או חיילת",
+   "for": "חייל",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "סוללת גיבוי",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "אוזניות אלחוטיות",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "פנס ראש",
+     "vertical": "sports",
+     "checked_good_results": 10
+    },
+    {
+     "q": "תיק גב",
+     "vertical": "sports",
+     "checked_good_results": 5
+    }
+   ]
+  },
+  {
+   "id": "pet-dog",
+   "title": "מתנה לבעל כלב",
+   "for": "בעל כלב",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מיטה לכלב",
+     "vertical": "pets",
+     "checked_good_results": 10
+    },
+    {
+     "q": "צעצוע לכלב",
+     "vertical": "pets",
+     "checked_good_results": 9
+    },
+    {
+     "q": "רצועה לכלב",
+     "vertical": "pets",
+     "checked_good_results": 10
+    },
+    {
+     "q": "חטיף לכלב",
+     "vertical": "pets",
+     "checked_good_results": 8
+    }
+   ]
+  },
+  {
+   "id": "pet-cat",
+   "title": "מתנה לבעל חתול",
+   "for": "בעל חתול",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מתקן גירוד",
+     "vertical": "pets",
+     "checked_good_results": 9
+    },
+    {
+     "q": "צעצוע לחתול",
+     "vertical": "pets",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מזרקת מים לחתול",
+     "vertical": "pets",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "beauty",
+   "title": "מתנה לאוהבת טיפוח",
+   "for": "טיפוח",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "סרום פנים",
+     "vertical": "pharma",
+     "checked_good_results": 7
+    },
+    {
+     "q": "מארז בושם",
+     "vertical": "pharma",
+     "checked_good_results": 9
+    },
+    {
+     "q": "מעצב שיער",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מחליק שיער",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    }
+   ]
+  },
+  {
+   "id": "traveler",
+   "title": "מתנה למטייל",
+   "for": "מטייל",
+   "budget_max": null,
+   "queries": [
+    {
+     "q": "מזוודה",
+     "vertical": "fashion",
+     "checked_good_results": 5
+    },
+    {
+     "q": "סוללת גיבוי",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "מצלמת אקסטרים",
+     "vertical": "electronics",
+     "checked_good_results": 10
+    },
+    {
+     "q": "תיק גב",
+     "vertical": "sports",
+     "checked_good_results": 5
+    }
+   ]
+  },
+  {
+   "id": "under-100",
+   "title": "מתנה קטנה עד 100 ₪",
+   "for": "כל אחד",
+   "budget_max": 100,
+   "queries": [
+    {
+     "q": "רמקול בלוטוס",
+     "vertical": "electronics",
+     "checked_good_results": 9
+    },
+    {
+     "q": "משחק קלפים",
+     "vertical": "games",
+     "checked_good_results": 10
+    },
+    {
+     "q": "קרם ידיים",
+     "vertical": "pharma",
+     "checked_good_results": 10
+    },
+    {
+     "q": "מחזיק מפתחות",
+     "vertical": "games",
+     "checked_good_results": 10
+    }
+   ]
+  }
+ ]
+}
