@@ -449,6 +449,7 @@
   {
     "platform": "ucp",
     "key": "petparadise",
+    "fetch_type": true,
     "name": "Pet Paradise",
     "endpoint": "https://bcfwvn-ez.myshopify.com/api/ucp/mcp",
     "site": "https://petparadise.co.il",
