@@ -1527,7 +1527,8 @@
   "barcode": "שדה sku ב-API: ברקוד תקין ב-2 מתוך 100 שנדגמו; JSON-LD gtin בדף המוצר: כן (2 מתוך 2 דפים)",
   "delay": 10,
   "hand_check": "נבדק 10.12: 3 מחירים מה-API = המחיר המובנה בדף (69.90). robots.txt מבקש Crawl-delay 10 - הסורק חייב לחכות 10 שניות בין בקשות (שדה delay).",
-  "barcode_sku_share": 0.02
+  "barcode_sku_share": 0.02,
+  "price_from_page": "listing"
  },
  {
   "platform": "woocommerce",
