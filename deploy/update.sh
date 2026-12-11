@@ -269,14 +269,15 @@ if [ -n "$OLD_PORT" ]; then
   # (it is broken), any loaded catalogue is better: wait for one, and switch anyway at the end.
   LIVE_N=$(products "$OLD_PORT")
   WANT=$(( LIVE_N * 8 / 10 )); [ "$WANT" -lt 1 ] && WANT=1
-  for _ in $(seq 1 72); do
+  # 780,000 products load in about 5-6 minutes on two busy cores; the wait is 12 minutes.
+  for _ in $(seq 1 144); do
     [ "$(products "$NEW_PORT")" -ge "$WANT" ] && break
     sleep 5
   done
   HAVE=$(products "$NEW_PORT")
   if [ "$HAVE" -lt "$WANT" ] && [ "$LIVE_N" -gt 0 ]; then
     # Never hand visitors a version that holds a fraction of the catalogue: the old one keeps serving.
-    log "CATALOGUE NOT LOADED in $LATEST after 6 minutes ($HAVE products, the running version has $(products "$OLD_PORT")); still running $LIVE_SHA"
+    log "CATALOGUE NOT LOADED in $LATEST after 12 minutes ($HAVE products, the running version has $(products "$OLD_PORT")); still running $LIVE_SHA"
     docker logs --tail 15 "nexus-$NEW_COLOUR" >> "$LOG" 2>&1
     docker rm -f "nexus-$NEW_COLOUR" >/dev/null 2>&1
     echo "$LATEST" > "$STATE/failed"; exit 1
