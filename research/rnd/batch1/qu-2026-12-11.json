@@ -17521,6 +17521,976 @@
 "before": 0.0,
 "after": 1.0
 }
+},
+"שולחן משרדי עד 800": {
+"rewrite": "שולחן משרדי עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": 800,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"עגלת תינוק עד 1500": {
+"rewrite": "עגלת תינוק עד 1500 שקל",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": 1500,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"ספר ללימוד אנגלית": {
+"rewrite": "ללימוד אנגלית",
+"vertical": "games",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"ספרי נוער": {
+"rewrite": "נוער",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"ספרי כלכלה": {
+"rewrite": "כלכלה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספר על שינה לתינוק": {
+"rewrite": "שינה לתינוק",
+"vertical": "furniture",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר לגיל 6": {
+"rewrite": "לגיל 6",
+"vertical": "games",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספרי קריאה עד 40 שקל": {
+"rewrite": "קריאה עד 40 שקל",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": 40,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"ספרי אפיה עד 80 שקל": {
+"rewrite": "אפיה עד 80 שקל",
+"vertical": "electronics",
+"typed_vertical": "books",
+"budget_max": 80,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ספרי נתן זך": {
+"rewrite": "נתן זך",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספרי עיון": {
+"rewrite": "עיון",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר חדש": {
+"rewrite": "ספר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר לגיל 5": {
+"rewrite": "לגיל 5",
+"vertical": "pharma",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"ספר טוב לטיסה": {
+"rewrite": "לטיסה",
+"vertical": "electronics",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספר של פלוני אלמוני": {
+"rewrite": "פלוני אלמוני",
+"vertical": "games",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"ספר לילדים בגיל 8": {
+"rewrite": "לילדים בגיל 8",
+"vertical": "fashion",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 1.0
+}
+},
+"ספר לילד בן 10": {
+"rewrite": "לילד בן 10",
+"vertical": "electronics",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"ספרי מתח": {
+"rewrite": "מתח",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספרי אמנות": {
+"rewrite": "אמנות",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספרי צילום": {
+"rewrite": "צילום",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ספרי כדורגל": {
+"rewrite": "כדורגל",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי קבלה": {
+"rewrite": "קבלה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"ספרי הלכה": {
+"rewrite": "הלכה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי דרמה": {
+"rewrite": "דרמה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוכל לאוגר": {
+"rewrite": "מזון לאוגר",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"פנקס": {
+"rewrite": "פנקס",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעטפות": {
+"rewrite": "מעטפה",
+"vertical": "office",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בגדי תינוקות": {
+"rewrite": "בגד גוף",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מדפסת צבעונית": {
+"rewrite": "מדפסת צבעונית",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"מדפסת הזרקת דיו": {
+"rewrite": "מדפסת הזרקת דיו",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.78
+}
+},
+"מדפסת מולטי": {
+"rewrite": "מדפסת משולבת",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ארגונית מגירה": {
+"rewrite": "ארגונית מגירה",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מוצץ סיליקון 0-6": {
+"rewrite": "מוצץ 0-6",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוברול לתינוק 6-9": {
+"rewrite": "אוברול 6-9",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"חליפת שינה 3-6": {
+"rewrite": "שק שינה",
+"vertical": "electronics",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סלקל לתינוק": {
+"rewrite": "סלקל",
+"vertical": "games",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"משאבת חלב ידנית": {
+"rewrite": "משאבת חלב",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגבונים לתינוק": {
+"rewrite": "מגבונים לחים",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אמבטיית תינוק מתקפלת": {
+"rewrite": "אמבטיה מתקפלת",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"משחקי אמבטיה": {
+"rewrite": "צעצועי אמבטיה",
+"vertical": "games",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעקה בטיחות למיטה": {
+"rewrite": "מעקה למיטה",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"1984 אורוול": {
+"rewrite": "1984",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מתנה לילד שרוצה לנגן": {
+"rewrite": "גיטרה לילדים",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"גיבסון לס פול": {
+"rewrite": "Gibson Les Paul",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יאמהה גיטרה": {
+"rewrite": "גיטרה Yamaha",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יאמהה גיטרה קלאסית": {
+"rewrite": "גיטרה קלאסית Yamaha",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אפיפון לס פול": {
+"rewrite": "Epiphone Les Paul",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סקווייר סטראט": {
+"rewrite": "Squier Stratocaster",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יאמהה p45": {
+"rewrite": "Yamaha P-45",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מלודיקה יאמהה": {
+"rewrite": "מלודיקה Yamaha",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"צלצלים זילג'יאן": {
+"rewrite": "Zildjian",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שרפרף לפסנתר": {
+"rewrite": "כיסא לפסנתר",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טרנספורטר לחתול": {
+"rewrite": "תיק נשיאה לחתול",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טרנספורטר לכלב": {
+"rewrite": "כלוב נשיאה לכלב",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"cat tree": {
+"rewrite": "מתקן גירוד",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"שק אוכל לכלב 3 ק\"ג": {
+"rewrite": "מזון לכלבים 3 ק\"ג",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"וויסקס": {
+"rewrite": "Whiskas",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לנובו": {
+"rewrite": "מחשב נייד Lenovo",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.56,
+"after": 1.0
+}
+},
+"מחשב?": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"רמקול?": {
+"rewrite": "רמקול בלוטוס",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"אוזניות?": {
+"rewrite": "אוזניות אלחוטיות",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"מכונט כביסה": {
+"rewrite": "מכונת כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"מייבש בגדים": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"קונסולת משחקים": {
+"rewrite": "קונסולה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"גזל": {
+"rewrite": "Adidas Gazelle",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"polo": {
+"rewrite": "חולצת פולו",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"boost": {
+"rewrite": "Adidas Ultraboost",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.83
+}
+},
+"ליוויס193": {
+"rewrite": "Levi's 193",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ליוויס478": {
+"rewrite": "Levi's 478",
+"vertical": "music",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"נייקיclub": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"revolution": {
+"rewrite": "Nike Revolution",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"אדידס גזל": {
+"rewrite": "Adidas Gazelle",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"נייק club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"nike club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"נייקי club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"נייכי club": {
+"rewrite": "Nike Club",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"ברוקס נעלי ריצה": {
+"rewrite": "נעלי ריצה Brooks",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.44,
+"after": 1.0
+}
+},
+"נייק": {
+"rewrite": "Nike",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"דמבל": {
+"rewrite": "משקולות יד",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.17,
+"after": 1.0
+}
+},
+"דמבלים": {
+"rewrite": "משקולות יד",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.17,
+"after": 1.0
+}
+},
+"פטגוניה": {
+"rewrite": "Patagonia",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"דיסקיות": {
+"rewrite": "מטקות",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שחיינים": {
+"rewrite": "משקפי שחייה",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"iron": {
+"rewrite": "ברזל",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אנואה": {
+"rewrite": "ANUA",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אוורדרם": {
+"rewrite": "Avène",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"pampers": {
+"rewrite": "פמפרס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"premium": {
+"rewrite": "פמפרס פרימיום",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"freedry": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"lipstick": {
+"rewrite": "שפתון",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"melatonin": {
+"rewrite": "מלטונין",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"לק נוד": {
+"rewrite": "לק ניוד",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.17,
+"after": 1.0
+}
+},
+"לק אסי": {
+"rewrite": "לק Essie",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"לק עליון": {
+"rewrite": "טופ קוט",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אבן שמפו": {
+"rewrite": "שמפו מוצק",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"קיו טיפס": {
+"rewrite": "מקלוני אוזניים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"בושם גאס": {
+"rewrite": "בושם Guess",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.17,
+"after": 1.0
+}
 }
 },
 "phrases": {
