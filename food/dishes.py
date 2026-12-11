@@ -92,6 +92,25 @@ def find_city(text):
     return None, None
 
 
+# an area a shopper names instead of a town: the towns we search for it
+REGIONS = {
+    "קריות": ["קריית מוצקין", "קריית ביאליק", "קריית ים", "קריית אתא"],
+    "גוש דן": ["תל אביב", "רמת גן", "גבעתיים", "בני ברק"],
+    "השרון": ["הרצליה", "רעננה", "כפר סבא", "הוד השרון", "רמת השרון"],
+    "המפרץ": ["קריית מוצקין", "קריית ביאליק", "קריית ים", "קריית אתא", "חיפה"],
+}
+
+
+def find_region(text):
+    """-> (region, its towns, the matched text with its prefix letter) or (None, None, None)."""
+    t = " " + norm(text) + " "
+    for name, towns in REGIONS.items():
+        m = re.search(r"(?<![א-ת])[בלמ]?%s(?![א-ת])" % re.escape(name), t)
+        if m:
+            return name, towns, m.group(0)
+    return None, None, None
+
+
 def city_of_address(address):
     return find_city(address or "")[0]
 
@@ -156,7 +175,17 @@ def serves(rest_city, city):
     return rest_city == city or rest_city in NEIGHBOURS.get(city, []) or city in NEIGHBOURS.get(rest_city, [])
 
 
-LESSER = ["אוניגירי", "חצי ", "מיני ", "קטן ", "קטנה ", "ניגירי", "טעימה", "נשנוש", "ביס ", "יח' ", "יחידות", "לילד"]
+LESSER = ["בודד", "אוניגירי", "חצי ", "מיני ", "קטן ", "קטנה ", "ניגירי", "טעימה", "נשנוש", "ביס ", "יח' ", "יחידות", "לילד"]
+
+
+# the least a main dish of a type costs in Israel; under it the item is a piece, a side or a snack
+MAIN_FLOOR = {"סושי": 32, "המבורגר": 32, "שווארמה": 35, "שניצל": 32, "פסטה": 38, "פיצה": 28, "סלט": 28,
+              "סטייק": 60, "כריך": 28, "נודלס": 32, "פלאפל": 20}
+
+
+def clean_name(name):
+    """A menu number in front of the name ("603. מאקי צמחוני") is the restaurant's code, not part of the dish."""
+    return re.sub(r"^\s*\d{1,4}\s*[.)]\s*", "", name or "").strip()
 
 
 def is_lesser(name):

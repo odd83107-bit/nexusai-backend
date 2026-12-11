@@ -13,7 +13,7 @@ Rebuild the results part of the "אוכל" page at `/food`. Hebrew, right-to-lef
 
 Response: `{query, count, results[], notes[], live}`. Fields of each result used by the page:
 
-`restaurant, city, other_city, dish, description, dish_price, fee_text, total, total_max, total_from, min_text, min_note, time, status_now, kosher_label, source_label, order_url, image, price_missing, cheapest, freshness`
+`restaurant, city, other_city, lower_dish_price, dish, description, dish_price, fee_text, total, total_max, total_from, min_text, min_note, time, status_now, kosher_label, source_label, order_url, image, price_missing, cheapest, freshness`
 
 Show `results` **in the order received**. Never re-sort.
 
@@ -26,6 +26,7 @@ Show `results` **in the order received**. Never re-sort.
   - `total` is a number and `total_from` is true → big "מ-₪{total} כולל משלוח", and under it small grey "עד ₪{total_max}, לפי המרחק".
   - `total` is null and `dish_price` is a number → big "₪{dish_price}" and under it small grey "+ דמי משלוח".
 - **Delivery line:** print `fee_text` exactly as received ("משלוח 18 ₪", "משלוח 0–32 ₪", "משלוח מ-10 ₪", "משלוח חינם", "דמי משלוח: באתר ההזמנה"). **Never write "משלוח חינם" or "₪0" yourself** — only when `fee_text` is literally "משלוח חינם". Do not read any numeric fee field.
+- **Cheaper dishes without a total:** when `lower_dish_price` is a number, show a small blue line on that card: "יש גם מנות מ-₪{lower_dish_price}, בלי סכום כולל (דמי משלוח לפי מרחק) — למטה". This tells the shopper that the first card is not the cheapest dish, only the cheapest known total.
 - **Dish line:** "מנה ₪{dish_price}".
 - **Minimum:** if `min_text` is not null show it as a small tag ("מינימום 60–100 ₪"). If `min_note` is not null show it as an orange line right under the price ("מתחת למינימום ההזמנה (₪60)").
 - Small tags when present: `kosher_label`, `time`, and `status_now` in red (for example "המסעדה סגורה ותפתח ב-10:00").

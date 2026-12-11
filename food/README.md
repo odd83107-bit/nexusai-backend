@@ -43,6 +43,7 @@ Two places state delivery terms, and they differ in meaning:
 - Dish choice (`search.pick_dish`): the type must match; a stated size must be in the title; deal lines, sides, ingredients ("בצק פיצה") and single pieces are out; a whole dish comes before a half, a small one or pieces.
 - **Open / closed:** `open_now` is True / False / None (None = unknown). A closed one (the listing says "סגורה, תפתח ב-…", or the hours say so) sorts after the open ones and never gets `cheapest`; when nothing is known to be open there is no label and a note says so. Hours (`Su 11:00-21:00`) are used when the listing is silent.
 - **A dish far under the restaurant's minimum** (under 40% of it) is a single piece, never "the dish"; **a pickup-only dish** ("… באיסוף עצמי בלבד") is not a delivery result. **A named cuisine** ("אוכל סיני", תאילנדי, הודי, יפני, מקסיקני) needs dish names that fit it (`dishes.CUISINE_WORDS`), so a sushi bar does not answer for Chinese food.
+- **An area** ("קריות", "גוש דן", "השרון", "המפרץ"; `dishes.REGIONS`) is searched town by town in parallel and merged into one list (`query.region`), with a note naming the towns.
 - `other_city: true` marks a restaurant that sits in a neighbouring town of the searched city.
 
 ## Manners toward live sources
@@ -57,7 +58,7 @@ One hard cap for all shoppers together, 60 requests a minute (`FOOD_LIVE_PER_MIN
 - `query.py`, `dishes.py` — rules: dish type, size, cuisine, city, street, kosher, budget, delivery / pickup. No model call.
 - `search.py` — merges stored and live rows into one list, one dish per restaurant, sorted by dish + delivery.
 - `router.py` — `POST /food/search {"q": "...", "limit": 20}`, `GET /food/health`.
-- `tests/` — 71 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
+- `tests/` — 72 tests, fixtures only: `python -m unittest food.tests.test_food`. `fixtures/smoke_search.json` is the recorded answer of the real search "שניצל בפתח תקווה".
 - `smoke.py` — manual check against the real sources: `python -m food.smoke "שניצל בפתח תקווה"`
 
 Wire-up (integrator): `from food.router import router as food_router; app.include_router(food_router)`. Cron on the server: both ingest commands once a day.

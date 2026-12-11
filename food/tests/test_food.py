@@ -245,7 +245,7 @@ class LiveSearch(unittest.TestCase):
                   {"1": own_page("א פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 39)]}, fee="12-20"),
                    "2": own_page("ב פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 44)]}, fee="12"),
                    "3": own_page("ג פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 45)]}, fee="3-22"),
-                   "4": own_page("ד פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 20)]})})
+                   "4": own_page("ד פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בצלחת", 34)]})})
         rows = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)["results"]
         self.assertEqual([r["total"] for r in rows], [48.0, 51.0, 56.0, None])   # dish + the city's fee: one number for order and label
         self.assertEqual([r["cheapest"] for r in rows], [True, False, False, False])
@@ -319,6 +319,10 @@ class LiveSearch(unittest.TestCase):
         out = search("גלידה בתל אביב", fetch=fetch, menu_loader=no_network, con=self.con)
         self.assertEqual((out["count"], out["live"]), (0, "live"))
         self.assertTrue(any("לא מצאנו גלידה בתל אביב" in n for n in out["notes"]))
+        live.reset(per_minute=60)
+        w = World([card(1, "פיצה א תל אביב", "₪10 משלוח")], {"1": own_page("פיצה א תל אביב", "תל אביב", {"פיצות": [("פיצה מרגריטה", 50)]})})
+        out = search("פיצה חדה בתל אביב", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertTrue(any("לא מצאנו פיצה חדה בתל אביב" in n for n in out["notes"]))     # the word that was not found is named
 
     def test_dish_types_without_a_category_page_use_one_that_exists(self):
         from food.search import CATEGORY_OF_TYPE
@@ -427,6 +431,50 @@ class LiveSearch(unittest.TestCase):
         self.assertFalse(open_now(["%s %02d:00-%02d:00" % (day, (mins // 60 + 2) % 24, (mins // 60 + 3) % 24)], tue_noon))
         self.assertIsNone(open_now(None, tue_noon))
         self.assertTrue(open_now(["%s 00:00-23:59" % day], tue_noon))
+
+    # tester 3 round 27: a cheaper dish with an unknown fee is said, not hidden behind the first firm total
+    def test_the_first_card_says_when_cheaper_dishes_have_no_total(self):
+        w = World([card(1, "א פתח תקווה", "₪16 משלוח"), card(2, "ב פתח תקווה"), card(3, "ג פתח תקווה")],
+                  {"1": own_page("א פתח תקווה", "פתח תקווה", {"בשרים": [("שניצלונים", 50)]}),
+                   "2": own_page("ב פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בבגט", 35)]}, fee="3-22"),
+                   "3": own_page("ג פתח תקווה", "פתח תקווה", {"בשרים": [("שניצל בפיתה", 58)]}, fee="5-30")})
+        out = search("שניצל בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        first = out["results"][0]
+        self.assertEqual((first["restaurant"], first["total"], first["lower_dish_price"]), ("א פתח תקווה", 66.0, 35.0))
+        self.assertTrue(any("נמוך יותר (מ-₪35)" in n for n in out["notes"]))
+        self.assertIsNone(out["results"][1]["lower_dish_price"])
+
+    # tester 3 round 14
+    def test_a_single_piece_is_not_the_sushi_and_the_menu_number_is_dropped(self):
+        w = World([card(1, "גאסיה יפו העתיקה", "₪10 משלוח"), card(2, "מאקי בר תל אביב", "₪10 משלוח")],
+                  {"1": own_page("גאסיה יפו העתיקה", "תל אביב", {"סושי": [("602. מאקי בודד", 14), ("603. מאקי צמחוני", 48), ("604. סט סושי", 90)]}),
+                   "2": own_page("מאקי בר תל אביב", "תל אביב", {"סושי": [("אוניגירי טונה", 18), ("מאקי סלמון", 21), ("רול סלמון אבוקדו", 36)]})})
+        out = search("סושי בתל אביב", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual([(r["restaurant"], r["dish"]) for r in out["results"]], [("מאקי בר תל אביב", "רול סלמון אבוקדו"), ("גאסיה יפו העתיקה", "מאקי צמחוני")])
+        from food.dishes import clean_name
+        self.assertEqual(clean_name("603. מאקי צמחוני"), "מאקי צמחוני")
+        self.assertEqual(clean_name("7-UP"), "7-UP")
+
+    def test_a_sandwich_at_a_wok_bar_is_not_chinese_food(self):
+        w = World([card(1, "שיסו ווק אנד סושי נתניה", "₪10 משלוח")],
+                  {"1": own_page("שיסו ווק אנד סושי נתניה", "נתניה", {"מנות": [("סנדוויץ' צמחוני", 38), ("ווק עוף", 52)]})})
+        out = search("אוכל סיני בנתניה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual(out["results"][0]["dish"], "ווק עוף")
+
+    # tester 3 round 11: an area is not "no city"
+    def test_an_area_is_searched_town_by_town(self):
+        from food.dishes import find_region
+        self.assertEqual(find_region("פיצה חדה בקריות")[0], "קריות")
+        w = World([card(1, "פיצה א קריית ביאליק", "₪10 משלוח"), card(2, "פיצה ב קריית אתא", "₪12 משלוח")],
+                  {"1": own_page("פיצה א קריית ביאליק", "קריית ביאליק", {"פיצות": [("פיצה חדה", 50)]}),
+                   "2": own_page("פיצה ב קריית אתא", "קריית אתא", {"פיצות": [("פיצה חדה", 44)]})})
+        out = search("פיצה חדה בקריות", fetch=w.fetch, menu_loader=w.menu, con=self.con)
+        self.assertEqual(out["query"]["region"], "קריות")
+        names = [r["restaurant"] for r in out["results"]]
+        self.assertEqual(sorted(names), ["פיצה א קריית ביאליק", "פיצה ב קריית אתא"])   # each town's restaurant, once
+        self.assertFalse(any("כתבו גם עיר" in n for n in out["notes"]))
+        self.assertTrue(any("ב-4 ערים" in n for n in out["notes"]))
+        self.assertEqual([r["cheapest"] for r in out["results"]].count(True), 0 if not any(r["open_now"] for r in out["results"]) else 1)
 
     # tester 3 round 8, case 4: a dish that exists for pickup only is not a delivery result
     def test_a_pickup_only_dish_is_not_a_delivery_result(self):
@@ -659,9 +707,9 @@ class StoredAndIndex(unittest.TestCase):
 
     def test_one_catalogue_stored_chain_and_live_together(self):
         ingest.run(self.con, pause=0, fetch=lambda u: CLICKEAT_PAGE)
-        w = World([card(9, "סושי ט פתח תקווה")], {"9": own_page("סושי ט פתח תקווה", "פתח תקווה", {"סושי": [("רול טונה", 30)]}, fee="10")})
+        w = World([card(9, "סושי ט פתח תקווה")], {"9": own_page("סושי ט פתח תקווה", "פתח תקווה", {"סושי": [("רול טונה", 34)]}, fee="10")})
         out = search("סושי בפתח תקווה", fetch=w.fetch, menu_loader=w.menu, con=self.con)
-        self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט פתח תקווה", 40.0), ("אושי אושי", 53.0)])
+        self.assertEqual([(r["restaurant"], r["total"]) for r in out["results"]], [("סושי ט פתח תקווה", 44.0), ("אושי אושי", 53.0)])
         chain = out["results"][1]
         self.assertTrue(chain["freshness"].startswith("עודכן ב-"))
         self.assertEqual((chain["min_order"], chain["min_note"], chain["source_label"]), (100.0, "מתחת למינימום ההזמנה (₪100)", "אתר הרשת"))

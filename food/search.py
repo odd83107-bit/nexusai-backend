@@ -9,7 +9,7 @@ import json
 import time
 
 from . import config, db, http, live
-from .dishes import canon_city, dish_match, find_city, is_lesser, is_side, norm, open_now, serves, size_of
+from .dishes import MAIN_FLOOR, canon_city, clean_name, dish_match, find_city, find_region, is_lesser, is_side, norm, open_now, serves, size_of
 from .query import parse
 from .sources import clickeat, mishloha, whitelabel
 
@@ -60,6 +60,8 @@ def pick_dish(dishes, q, rest_name="", min_order=None):
             continue                                     # "פיצה משפחתית באיסוף עצמי בלבד!": not a delivery dish
         if marks and not q["dish_type"] and not name_marks and not any(m in norm(d["name"]) for m in marks):
             continue                                     # the dish's own name must look like the cuisine
+        if marks and not q["dish_type"] and name_marks and kind in ("כריך", "המבורגר", "פיצה", "סטייק", "שווארמה", "פלאפל"):
+            continue                                     # a wok bar that also sells a sandwich: not Chinese food
         if q["size"] and size_of(d["name"]) != q["size"]:
             continue
         pool.append((by_name, d))
@@ -70,6 +72,11 @@ def pick_dish(dishes, q, rest_name="", min_order=None):
     if min_order:
         big = [d for d in pool if d["price"] >= 0.4 * min_order]     # far under the minimum: a piece, not a dish
         pool = big or pool
+    floor_main = MAIN_FLOOR.get(q["dish_type"])
+    if floor_main and not q["size"]:
+        pool = [d for d in pool if d["price"] >= floor_main]         # a roll set or a burger, not a single onigiri
+        if not pool:
+            return None                                              # a restaurant that sells only pieces is not an answer
     if not q["size"]:
         full = [d for d in pool if not is_lesser(d["name"])]      # a whole dish before a half, a small one or pieces
         pool = full or pool
@@ -126,7 +133,7 @@ def _row(rest, dish, terms, q, source, checked_at, now, stored=False):
     below = bool(mn and price is not None and price < mn)
     row = {"restaurant": rest.get("name"), "chain": rest.get("chain"), "address": rest.get("address"),
            "city": rest.get("city"),
-           "dish": dish["name"] if dish else None, "description": (dish.get("description") or "")[:200] if dish else None,
+           "dish": clean_name(dish["name"]) if dish else None, "description": (dish.get("description") or "")[:200] if dish else None,
            "category": dish.get("category") if dish else None,
            "dish_price": price, "delivery_fee": fee, "delivery_fee_max": terms["fee_max"], "fee_text": terms["fee_text"],
            "total": price + fee if price is not None and fee is not None else None,
@@ -471,6 +478,48 @@ def _mishloha_search(q, now, fetch, menu_loader, con, notes):
     return rows, status, True
 
 
+def sort_key(r, anyopen):
+    """The one ordering: the searched city's own first, open before closed (only while something is open),
+    then by total (dish + the city's fee); an unknown fee after every known one; unpriced rows last."""
+    return (r["other_city"], r["closed"] if anyopen else False) + (
+        (0, r["total"], r["total_max"] if r["total_max"] is not None else r["total"]) if r["total"] is not None else
+        ((1, r["dish_price"], 0) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999, 0)))
+
+
+def _region_search(text, region, towns, hit, limit, now, fetch, menu_loader, con):
+    """An area ("קריות") is searched town by town and merged into one list."""
+    def one(town):
+        return search(text.replace(hit.strip(), "ב" + town, 1), 50, now, fetch, menu_loader, con)
+    if con is None and fetch is None:                    # production: the towns in parallel, each with its own connection
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=len(towns)) as pool:
+            subs = list(pool.map(one, towns))
+    else:
+        subs = [one(t) for t in towns]
+    rows, seen, notes = [], set(), []
+    for sub in subs:
+        for r in sub["results"]:
+            key = (r["order_url"], r["dish"])
+            if key not in seen:
+                seen.add(key)
+                r["other_city"] = False
+                r["cheapest"] = False
+                rows.append(r)
+        for n in sub["notes"]:
+            if n not in notes and "לא מצאנו" not in n:
+                notes.append(n)
+    anyopen = any(r["open_now"] is True for r in rows)
+    rows.sort(key=lambda r: sort_key(r, anyopen))
+    if rows and rows[0]["total"] is not None and rows[0]["open_now"] is True:
+        rows[0]["cheapest"] = True
+    q = dict(subs[0]["query"], city=None, region=region)
+    notes.insert(0, "החיפוש באזור %s נעשה ב-%d ערים: %s." % (region, len(towns), ", ".join(towns)))
+    if not rows:
+        notes.append("לא מצאנו תוצאות באזור %s. נסו עיר אחת." % region)
+    status = "live" if any(s["live"] in ("live", "cached") for s in subs) else subs[0]["live"]
+    return {"query": q, "count": len(rows), "results": rows[:limit], "notes": notes, "live": status}
+
+
 def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     """One catalogue to the shopper: stored sources from food.db, live sources asked now, merged and sorted.
 
@@ -487,6 +536,10 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     out = {"query": q, "count": 0, "results": [], "notes": [], "live": "skipped"}
     notes = out["notes"]
 
+    if not q["city"]:
+        region, towns, hit = find_region(text)
+        if region:
+            return _region_search(text, region, towns, hit, limit, now, fetch, menu_loader, con)
     if not q["city"]:
         notes.append("כתבו גם עיר (למשל \"פיצה משפחתית בפתח תקווה\") — דמי המשלוח והמסעדות תלויים בעיר.")
         return out
@@ -533,9 +586,7 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     # While anything is open, closed restaurants (and the "cheapest" label) wait behind the open ones; when nothing
     # is known to be open, the order is by total alone and there is no label. Unknown hours are not "open".
     anyopen = any(r["open_now"] is True for r in rows)
-    rows.sort(key=lambda r: (r["other_city"], r["closed"] if anyopen else False) +
-              ((0, r["total"], r["total_max"] if r["total_max"] is not None else r["total"]) if r["total"] is not None else
-               ((1, r["dish_price"], 0) if r["dish_price"] is not None else (2, r["delivery_fee"] if r["delivery_fee"] is not None else 999, 0))))
+    rows.sort(key=lambda r: sort_key(r, anyopen))
     if rows and rows[0]["total"] is not None and rows[0]["open_now"] is True:
         rows[0]["cheapest"] = True
     if rows and not anyopen:
@@ -544,7 +595,7 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     if status == "off" and not rows:
         notes.append("המקור כבוי כרגע.")
     elif not rows and status in ("live", "cached", "skipped") and wants_menu(q):
-        what = " ".join(q["words"]) if q["words"] and not q["dish_type"] else (q["dish_type"] or q["cuisine"])
+        what = " ".join([w for w in [q["dish_type"] or q["cuisine"]] + list(q["words"]) if w])
         why = []
         if q["budget"] is not None:
             why.append("עד %s ₪" % _money(q["budget"]))
@@ -559,6 +610,17 @@ def search(text, limit=20, now=None, fetch=None, menu_loader=None, con=None):
     elif status in ("limited", "error", "refused") and not rows:
         notes.append("לא ניתן לבדוק כרגע מול הספק, ואין עדיין מסעדות שמורות ב%s לסוג המנה הזה — נסו שוב בעוד דקה." % q["city"])
     shown = rows[:limit]
+    # rows with a cheaper dish but an unknown fee come after the firm totals; say so on the first card, so it
+    # does not read as "the cheapest of everything"
+    for r in rows:
+        r["lower_dish_price"] = None
+    firm = next((r for r in rows if r["total"] is not None), None)
+    if firm:
+        lower = [r for r in rows if r["total"] is None and r["dish_price"] is not None and r["dish_price"] < firm["dish_price"]]
+        if lower:
+            firm["lower_dish_price"] = min(r["dish_price"] for r in lower)
+            notes.append("יש עוד %d מסעדות שמחיר המנה אצלן נמוך יותר (מ-₪%s), אבל דמי המשלוח שלהן תלויים במרחק ולכן אין להן סכום כולל — הן מופיעות אחרי המסעדות עם סכום מלא."
+                         % (len(lower), _money(firm["lower_dish_price"])))
     if rows and status in ("limited", "error", "refused") and not any(r["checked_minutes_ago"] is not None for r in shown):
         notes.append("לא ניתן לבדוק כרגע מול הספק — מוצגים מחירים שמורים, עם תאריך העדכון על כל תוצאה.")
     if shown and q["mode"] == "delivery":
