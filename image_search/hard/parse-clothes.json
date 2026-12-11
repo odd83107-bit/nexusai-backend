@@ -1,0 +1,40 @@
+{
+ "source": "mattmdjaga/segformer_b2_clothes",
+ "licence": "other",
+ "size": 512,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "labels": {
+  "0": "Background",
+  "1": "Hat",
+  "2": "Hair",
+  "3": "Sunglasses",
+  "4": "Upper-clothes",
+  "5": "Skirt",
+  "6": "Pants",
+  "7": "Dress",
+  "8": "Belt",
+  "9": "Left-shoe",
+  "10": "Right-shoe",
+  "11": "Face",
+  "12": "Left-leg",
+  "13": "Right-leg",
+  "14": "Left-arm",
+  "15": "Right-arm",
+  "16": "Bag",
+  "17": "Scarf"
+ },
+ "max_abs_difference": 8.555427551269531,
+ "label_agreement_min": 0.99981689453125,
+ "licence_note": "model card: SegFormer licence (NVIDIA Source Code License: non-commercial, research or evaluation only); training data ATR",
+ "sha256": "4fdd4595a053d65a2a710abc3f16a9d99ef45a8b2a0d47abfb7bb0b8c633d9de",
+ "bytes": 109749579
+}
