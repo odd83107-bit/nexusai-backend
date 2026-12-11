@@ -597,6 +597,7 @@ while i < len(want):          # "key" alone, or "key https://..." for a store th
 ' ' ')"
         for fam in 4 6; do
           for path in /robots.txt /; do
+            : > "$STATE/probe.body"; : > "$STATE/probe.head"
             out=$(curl -s -$fam -m 25 -o "$STATE/probe.body" -D "$STATE/probe.head" -w '%{http_code} %{size_download} %{time_total} %{remote_ip}' \
                   -A "$UA" -H 'Accept: text/html,application/json,*/*' -H 'Accept-Language: he-IL,he;q=0.9,en;q=0.8' \
                   "$base$path" 2>&1 | tail -1 | tr -d "
