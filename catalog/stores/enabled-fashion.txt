@@ -38,7 +38,7 @@ tzz
 funkiershop
 trekmarket
 newstar
-purpleilat
+# purpleilat — removed 11.12: Eilat store, prices before VAT (store auditor: ₪99 shown vs ₪117 on the page)
 annnafashion
 tik4u
 uvsunway
