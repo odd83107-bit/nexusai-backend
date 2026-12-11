@@ -251,7 +251,7 @@ def load_prices(db, bids, item_ids):
     for i in range(0, len(items), 400):
         chunk = items[i:i + 400]
         q = ("SELECT p.branch_id,p.item_id,p.price,p.unit_price,i.unit FROM prices p JOIN items i ON i.id=p.item_id "
-             "WHERE p.branch_id IN (%s) AND p.item_id IN (%s)" % (ph_b, ",".join("?" * len(chunk))))
+             "WHERE p.price >= 0.5 AND p.branch_id IN (%s) AND p.item_id IN (%s)" % (ph_b, ",".join("?" * len(chunk))))
         for r in db.execute(q, list(bids) + chunk):
             out[(r[0], r[1])] = (r[2], r[3], r[4])
     return out
@@ -324,16 +324,20 @@ def resolve_line(cat, line, avail, drop_brand=False):
     mn = min(extra(p) for p in prods)
     strict = line["qty_unit"] == "kg" or (bare and toks[0] in PRODUCE)
     prods = [p for p in prods if extra(p) <= (mn if strict else mn + 1)]
+    tiers = None
     if bare and toks[0] in DEFAULTS:
         for pref in DEFAULTS[toks[0]]:
             pick = [p for p in prods if p["toks"] & pref]
             if pick:
                 prods = pick
         if toks[0] == "ביצ" and not line["size"]:
-            sized = [p for p in prods if p["size"] == EGG_DEFAULT_PACK[0] and p["size_unit"] == "unit"]
-            prods = sized or prods
+            t12 = [p for p in prods if p["size"] == 12.0 and p["size_unit"] == "unit"]
+            t30 = [p for p in prods if p["size"] == 30.0 and p["size_unit"] == "unit"]
+            if t12 or t30:
+                tiers = [t for t in (t12, t30) if t]      # a 12-tray first; a 30-tray only where there is no 12
+                prods = t12 + t30
     question = None
-    if len(toks) == 1 and len(prods) >= 5 :
+    if len(toks) == 1 and len(prods) >= 5 and not tiers:
         freq = {}
         for p in prods:
             for t in p["toks"]:
@@ -348,7 +352,7 @@ def resolve_line(cat, line, avail, drop_brand=False):
             prods = sized
         else:
             note = (note or "") + " אין בדיוק את הגודל שביקשת; מוצגים גדלים קרובים"
-    elif line["qty_unit"] != "kg":
+    elif line["qty_unit"] != "kg" and not tiers:
         cnt = {}
         for p in prods:
             if p["size"] is not None:
@@ -357,7 +361,7 @@ def resolve_line(cat, line, avail, drop_brand=False):
             top = max(cnt, key=cnt.get)
             prods = [p for p in prods if p["size"] is None or (p["size"], p["size_unit"]) == top]
     prods.sort(key=lambda p: (-avail.get(p["id"], 0), p["ntoks"]))
-    return dict(status="ok", set=prods[:300], line=line, note=(note or "").strip() or None, question=question)
+    return dict(status="ok", set=prods[:300], tiers=[[p["id"] for p in t] for t in tiers] if tiers else None, line=line, note=(note or "").strip() or None, question=question)
 
 
 # --------------------------------------------------------------------------
@@ -489,11 +493,21 @@ def price_basket(db, cat, lines, branches, now=None, drop_brand=False):
         for r in resolved:
             ln = r["line"]
             best = None
+            opts = []
+            allowed = None
+            if r.get("tiers"):
+                for t in r["tiers"]:
+                    if any((b["id"], i) in prices for i in t):
+                        allowed = set(t)
+                        break
             for p in r["set"]:
+                if allowed is not None and p["id"] not in allowed:
+                    continue
                 pr = prices.get((b["id"], p["id"]))
                 if not pr:
                     continue
                 cost, promo, unit = line_cost(p, pr, ln["qty"], ln["qty_unit"], promos.get((b["id"], p["id"]), []))
+                opts.append((cost, p["name"]))
                 if best is None or cost < best[0]:
                     best = (cost, p, promo, unit, pr)
             if best is None:
@@ -504,6 +518,10 @@ def price_basket(db, cat, lines, branches, now=None, drop_brand=False):
             ccost, cpromo, _ = line_cost(p, pr, ln["qty"], ln["qty_unit"], promos.get((b["id"], p["id"]), []), include_club=True)
             it = dict(line=ln["raw"], found=True, name=p["name"], barcode=p["barcode"], qty=ln["qty"], qty_unit=ln["qty_unit"],
                       unit_price=round(unit, 2), shelf_total=round(unit * ln["qty"], 2), total=cost)
+            if len(opts) >= 3:       # cheapest is the one shown; also the middle and the dearest of the same kind
+                opts.sort()
+                it["options"] = [dict(label=l, name=o[1], total=round(o[0], 2)) for l, o in
+                                 (("זול", opts[0]), ("בינוני", opts[len(opts) // 2]), ("יקר", opts[-1]))]
             if promo:
                 it["promo"] = dict(description=promo["desc"], saving=round(unit * ln["qty"] - cost, 2), club_only=False)
             if ccost < cost - 0.005 and cpromo:
@@ -583,6 +601,10 @@ def compare(db, cat, items_text, location, radius_km=10, now=None, geo=None, max
     variants = {}
     if ranked:
         top = ranked[0]
+        full = [r for r in ranked if not r["missing"]] or ranked
+        nb = min(full, key=lambda r: r["estimated_total"] + 1.0 * (r["branch"]["distance_km"] or 0))   # each km costs ~1 shekel
+        variants["cheap_and_near"] = dict(chain=nb["branch"]["chain"], branch=nb["branch"]["name"], total=nb["total"],
+                                          distance_km=nb["branch"]["distance_km"], text="הסל הכי זול והכי קרוב (כל ק\"מ נחשב ₪1)")
         variants["best_single"] = dict(chain=top["branch"]["chain"], branch=top["branch"]["name"], total=top["total"])
         sp = best_split(ranked, len(lines))
         if sp:

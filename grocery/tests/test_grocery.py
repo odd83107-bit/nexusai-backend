@@ -320,5 +320,23 @@ class TestIntent(unittest.TestCase):
         self.assertEqual(intent.shopping_list_intent("סל קניות חלב, לחם")["items"], "חלב, לחם")
 
 
+
+class TestOwnerRules(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = fixture.build(); cls.cat = basket.Catalog(cls.db)
+
+    def test_options_cheap_mid_dear_and_near(self):
+        r = basket.compare(self.db, self.cat, "חלב, לחם, ביצים", "תל אביב", 20, now=fixture.NOW, geo=fixture.GEO)
+        self.assertIn("cheap_and_near", r["variants"])
+        for it in r["branches"][0]["items"]:
+            if it.get("options"):
+                t = [o["total"] for o in it["options"]]
+                self.assertEqual(t, sorted(t)); self.assertEqual(it["options"][0]["total"], it["total"])
+
+    def test_kilo_cucumber(self):
+        ln = basket.parse_line("קילו מלפפון"); self.assertEqual((ln["qty"], ln["qty_unit"]), (1.0, "kg"))
+
+
 if __name__ == "__main__":
     unittest.main()
