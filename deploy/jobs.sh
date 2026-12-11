@@ -496,7 +496,11 @@ probe() {
   list=$(docker run --rm --network none "$image" cat /app/deploy/probe_stores.txt 2>/dev/null | tr -d '\r' | grep -v '^#' | grep .) || return 0
   sum=$(md5sum <<< "$list" | cut -d' ' -f1)
   if [ "$sum" = "$(cat "$STATE/probe.sum" 2>/dev/null)" ] && [ -n "$(find "$PUB/public/probe.txt" -mmin -60 2>/dev/null)" ]; then return 0; fi
-  echo "$sum" > "$STATE/probe.sum"
+  [ "${1:-}" = run ] || {
+    # The minute sampler is a short systemd job that kills what it leaves behind: the probe runs as its own unit.
+    systemctl is-active --quiet nexus-probe.service || systemd-run --quiet --no-block --collect --unit=nexus-probe /opt/nexus/jobs.sh probe
+    return 0
+  }
   mkdir -p "$PUB/public"
   ( exec 7>/run/nexus-probe.lock; flock -n 7 || exit 0
     docker run --rm --network none "$image" python -c '
@@ -549,7 +553,8 @@ PY
       done < "$STATE/probe.targets"
     } > "$PUB/public/probe.txt.tmp" 2>&1 && mv -f "$PUB/public/probe.txt.tmp" "$PUB/public/probe.txt"
     rm -f "$STATE/probe.body" "$STATE/probe.head"
-  ) &
+    echo "$sum" > "$STATE/probe.sum"
+  )
 }
 
 # A run of the new-store lane is stopped after 30 minutes: what finished is merged, and the queue is read again,
@@ -1019,6 +1024,7 @@ case "$JOB" in
   fresh)   fresh; status ;;
   secupdate) secupdate; status ;;
   grocery) grocery; status ;;
+  probe) probe run ;;
   fx) fx; catreport ;;
   *) echo "usage: jobs.sh install|merge|monitor|status"; exit 2 ;;
 esac
