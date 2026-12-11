@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-11-v59-theme4-part2"
+BUILD_TAG = "2026-12-11-v59b-open-verticals"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -603,7 +603,7 @@ CATALOG_RESULT_LIMIT = 12
 CATALOG_MIN_HITS = 1
 LEGACY_SEARCH = os.getenv("LEGACY_SEARCH", "0") == "1"
 # Verticals shoppers can search. A vertical is crawled first and switched on here only after its search rules are tested.
-LIVE_VERTICALS = ["electronics"]
+LIVE_VERTICALS = ["electronics", "pharma", "games", "fashion", "sports", "furniture", "home"]  # owner opened 2026-12-11
 # routing between verticals (search_live). Off since 10.12: it answered "not stocked" for electronics models whose name
 # holds a fashion word ("Apple Watch SE"). Back on when the engine's fix is committed and verified.
 ROUTED_SEARCH = os.getenv("ROUTED_SEARCH", "1") == "1"
