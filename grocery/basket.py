@@ -26,7 +26,7 @@ SYN = {  # query phrase -> replacement (applied on the normalised text)
     "ביצי": "ביצים", "שמן זית": "שמן זית", "סוכר לבן": "סוכר", "נייר טואלט": "נייר טואלט", "טואלט": "נייר טואלט",
     "תפוא": "תפוח אדמה", "תפוחי אדמה": "תפוח אדמה", "מלפפונים": "מלפפון", "פתיתים": "פתיתים",
     "שוקו": "שוקו", "חלב שוקו": "שוקו", "לחם פרוס": "לחם פרוס", "פיתות": "פיתות", "מים מינרלים": "מים מינרלים",
-    "עוף שלם": "עוף שלם", "חזה עוף": "חזה עוף", "מרגרינה": "מרגרינה", "טונה": "טונה", "אורז בסמטי": "אורז בסמטי",
+    "עוף שלם": "עוף שלם", "חזה עוף": "חזה עוף", "שתיה אנרגיה": "משקה אנרגיה", "שתייה אנרגיה": "משקה אנרגיה", "מרגרינה": "מרגרינה", "טונה": "טונה", "אורז בסמטי": "אורז בסמטי",
 }
 BRANDS = {"עלית", "תנובה", "שטראוס", "אוסם", "טרה", "יטבתה", "זוגלובק", "טעמן", "סוגת", "אחוה", "נסקפה", "מגדים", "ויסוצקי",
           "קוקה", "פפסי", "דנונה", "שופרסל", "קרפור", "יד מרדכי", "פרי גליל", "תלמה", "אסם", "מאמא", "בייגל", "כרמית",
@@ -75,10 +75,35 @@ def tokens_of(s):
 # --------------------------------------------------------------------------
 # line parsing
 # --------------------------------------------------------------------------
+_VAV = re.compile(r"\s+ו(?=\d|קילו|קג|חצי|רבע|ליטר)")        # joining vav before a number / quantity word: "2 חלב וקילו מלפפון"
+
+
+def _split_vav(part):
+    """also split on a joining vav before a known grocery word ("חלב ולחם"); never inside a word ("וופל")."""
+    try:
+        from intent import STAPLES
+    except Exception:
+        try:
+            from .intent import STAPLES
+        except Exception:
+            STAPLES = set()
+    out = []
+    for pc in _VAV.split(part):
+        pos = 0
+        for m in re.finditer(r"\s+ו([א-ת]{2,})", pc):
+            w = m.group(1)
+            if w in STAPLES or stem(w) in STAPLES:
+                out.append(pc[pos:m.start()])
+                pos = m.end() - len(w)
+        out.append(pc[pos:])
+    return out
+
+
 def split_lines(text):
     parts = []
     for ln in re.split(r"[\n;]+", text):
-        parts += re.split(r"(?<!\d),|,(?!\d)", ln)
+        for p in re.split(r"(?<!\d),|,(?!\d)", ln):
+            parts += _split_vav(p)
     return [p.strip(" .-•*\t") for p in parts if p and p.strip(" .-•*\t")]
 
 
@@ -268,12 +293,14 @@ def size_ok(prod, size):
 
 # words that make a product a *different thing* from the plain staple ("פירורי לחם" is not bread)
 NOT_PLAIN = {"פירורי", "פירור", "מרוסק", "מרוסקות", "רסק", "מיובש", "חטיף", "קרוטונים", "פורס", "מבושל", "מבושלות", "בטעם", "טעם", "בושם",
-             "אבקת", "תחליף", "צעצוע", "משחק", "מארז", "קלוי", "קלויים", "חמוץ", "מחמצים", "ממרח", "עוגת", "עוגיות", "תבלין", "ריחן", "נוזל"}
+             "אבקת", "תחליף", "צעצוע", "משחק", "מארז", "קלוי", "קלויים", "חמוץ", "מחמצים", "ממרח", "עוגת", "עוגיות", "תבלין", "ריחן", "נוזל", "הימלאיה", "הימאליה", "פרימיום", "מעושן", "הודו", "ורוד", "לימון", "קטוגני", "קיטוגני"}
 NOT_PLAIN_STEMS = {stem(w) for w in NOT_PLAIN}
 PRODUCE = {"עגבני", "מלפפון", "בצל", "גזר", "פלפל", "חסה", "בננ", "תפוח", "תפוז", "לימון", "אבוקדו", "חציל", "קישוא", "כרוב", "ברוקולי",
            "כרובית", "בטטה", "סלק", "אגס", "ענבים", "אבטיח", "מלון", "נקטרינ", "שזיף", "אפרסק", "תפוח אדמה"}
 # default meaning of a bare staple word: ordered preferences, each applied only if something matches
-DEFAULTS = {"חלב": [{"3%"}], "לחם": [{"אחיד"}, {"פרוס"}], "ביצ": [{"l"}], "קוטג": [{"5%"}], "יוגורט": [], "גבינה": []}
+DEFAULTS = {"חלב": [{"3%"}], "לחם": [{"אחיד"}, {"פרוס"}], "ביצ": [{"l"}], "קוטג": [{"5%"}], "יוגורט": [], "גבינה": [],
+            "בשר טחון": [{"בקר"}]}
+SOFT_DEFAULTS = {"בשר טחון"}          # preferred kind first, any other kind in branches that do not have it
 EGG_DEFAULT_PACK = (12.0, "unit")
 
 
@@ -303,6 +330,8 @@ def resolve_line(cat, line, avail, drop_brand=False):
     qstems = set(toks)
     plain = [p for p in prods if not (p["toks"] & NOT_PLAIN_STEMS) or (p["toks"] & NOT_PLAIN_STEMS) <= qstems]
     prods = plain or prods
+    if "חזה" in toks and "טחון" not in toks:          # chicken breast is not ground chicken
+        prods = [p for p in prods if "טחון" not in p["toks"]] or prods
     bare = len([t for t in toks if not re.fullmatch(r"[\d.]+%?", t)]) == 1 and not any(t.endswith("%") for t in toks)
     if len(toks) <= 2:                                   # the staple must be the HEAD of the name: "פורס ביצים" is not eggs
         head = [p for p in prods if p["first"] == toks[0]]
@@ -325,10 +354,13 @@ def resolve_line(cat, line, avail, drop_brand=False):
     strict = line["qty_unit"] == "kg" or (bare and toks[0] in PRODUCE)
     prods = [p for p in prods if extra(p) <= (mn if strict else mn + 1)]
     tiers = None
-    if bare and toks[0] in DEFAULTS:
-        for pref in DEFAULTS[toks[0]]:
+    dkey = " ".join(toks) if " ".join(toks) in DEFAULTS else (toks[0] if bare and toks[0] in DEFAULTS else None)
+    if dkey:
+        for pref in DEFAULTS[dkey]:
             pick = [p for p in prods if p["toks"] & pref]
-            if pick:
+            if pick and dkey in SOFT_DEFAULTS:
+                tiers = [pick, prods]
+            elif pick:
                 prods = pick
         if toks[0] == "ביצ" and not line["size"]:
             t12 = [p for p in prods if p["size"] == 12.0 and p["size_unit"] == "unit"]

@@ -18,7 +18,8 @@ STAPLES = {  # grocery basics: a line made of these is a food-shopping line
     "שקדים", "אגוזים", "עדשים", "קוסקוס", "שוקו", "גלידה", "מרגרינה", "זיתים", "מלפפונים חמוצים", "פופקורן", "עוגיות", "סודה", "מרק", "נקניק",
 }
 QTY = re.compile(r"\d+\s*(?:ק\"ג|קילו|קג|גרם|ליטר|מ\"ל|מל|יח|יחידות|%)|\b\d{1,2}\b")
-SPLIT = re.compile(r"[,\n;،]+|\s+ו(?=[א-ת]{2,})")
+SPLIT = re.compile(r"[,\n;،]+|\s+ו(?=\d|קילו|חצי|רבע|[א-ת]{2,})")
+QW = re.compile(r"^(?:\d|קילו|חצי|רבע)")
 
 
 def _stem(w):
@@ -31,6 +32,22 @@ def _stem(w):
 
 FILLER = re.compile(r"^(?:(?:אני|אנחנו)\s+(?:רוצה|רוצים|צריך|צריכה|צריכים|מחפש|מחפשת)|(?:תוסיף|תוסיפי|תביא|תביאי|בבקשה|רוצה|צריך|צריכה|הוסף|הוסיפי|קנה|לקנות)(?:\s+לי)?|יש\s+לי\s+רשימה[:]?)\s+", re.I)
 PUNCT = " .-•*	:"
+
+
+class _End:
+    def __init__(self, n): self.n = n
+    def start(self): return self.n
+    def end(self): return self.n
+
+
+def _vav_cuts(seg):
+    """joining-vav separators: before a number / quantity word / known grocery word; never inside a word ("ופל")."""
+    cuts = []
+    for m in re.finditer(r"\s+ו(?=(\d|קילו|חצי|רבע)|([א-ת]{2,}))", seg):
+        w = re.match(r"[א-ת]+", seg[m.end():])
+        if m.group(1) or (w and (w.group(0) in STAPLES or _stem(w.group(0)) in STAPLES)):
+            cuts.append(m)
+    return cuts + [_End(len(seg))]
 
 
 def product_spans(q):
@@ -50,7 +67,7 @@ def product_spans(q):
         seg, st = sp.group(0), base + sp.start()
         # split on a joining vav before a Hebrew word: "חלב ועגבניות"
         pos = 0
-        for sub in re.finditer(r"\s+ו(?=[א-ת]{2,})|$", seg):
+        for sub in _vav_cuts(seg):
             part = seg[pos:sub.start()]
             if part.strip(PUNCT):
                 lead = len(part) - len(part.lstrip(PUNCT))
@@ -81,7 +98,13 @@ def _intent(q):
     text = text[f:]
     m = PREFIX.match(text)
     body = text[m.end():] if m else text
-    parts = [p.strip() for p in SPLIT.split(body) if p and p.strip()]
+    parts = []
+    for seg in SPLIT.split(body):
+        pos = 0
+        for c in _vav_cuts(seg):
+            if seg[pos:c.start()].strip():
+                parts.append(seg[pos:c.start()].strip())
+            pos = c.end()
     def known(p):
         ws = [_stem(w) for w in re.findall(r"[א-ת'\"]+", p)]
         return any(w in STAPLES or _stem(w) in STAPLES for w in ws)
@@ -91,6 +114,8 @@ def _intent(q):
         return dict(is_list=True, items=", ".join(parts), reason="spoken request")
     short = [p for p in parts if len(p.split()) <= 5]
     hits = [p for p in short if known(p)]
+    if len(parts) >= 2 and all(known(p) or QW.match(p) for p in parts) and any(known(p) for p in parts) and all(len(p.split()) <= 4 for p in parts):
+        return dict(is_list=True, items=", ".join(parts), reason="quantities and grocery words")
     if len(parts) >= 3 and len(short) == len(parts) and len(hits) >= 2:
         return dict(is_list=True, items=", ".join(parts), reason="%d items, %d grocery words" % (len(parts), len(hits)))
     if len(parts) >= 2 and len(hits) == len(parts) and all(len(p.split()) <= 3 for p in parts) and ("," in body or "\n" in body):

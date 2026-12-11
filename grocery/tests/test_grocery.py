@@ -354,5 +354,32 @@ class TestSpokenAndTypes(unittest.TestCase):
         self.assertEqual(basket.parse_line("אורז בסמטי")["tokens"][-1], basket.stem("בסמטי"))
 
 
+
+class TestJoiningVav(unittest.TestCase):
+    def test_split_on_vav_before_quantity_or_known_word(self):
+        import intent
+        for q, want in (("2 חלב וקילו מלפפון", ["2 חלב", "קילו מלפפון"]), ("חלב ו2 ביצים", ["חלב", "2 ביצים"]),
+                        ("חלב וחצי קילו עגבניות", ["חלב", "חצי קילו עגבניות"]), ("חלב ולחם", ["חלב", "לחם"])):
+            self.assertEqual(basket.split_lines(q), want, q)
+            r = intent.shopping_list_intent(q)
+            self.assertTrue(r["is_list"], q)
+            self.assertEqual([q[p["start"]:p["end"]] for p in r["products"]], want, q)
+
+    def test_vav_inside_a_word_is_kept(self):
+        import intent
+        self.assertEqual(basket.split_lines("חלב וופל"), ["חלב וופל"])
+        self.assertEqual(basket.split_lines("וופל בלגי"), ["וופל בלגי"])
+        self.assertFalse(intent.shopping_list_intent("נעלי ריצה ושחור")["is_list"])
+
+
+
+class TestOwnerFindings(unittest.TestCase):
+    def test_energy_drink_phrase_and_salt_and_breast(self):
+        ln = basket.parse_line("2 שתיה אנרגיה")
+        self.assertEqual(ln["qty"], 2.0); self.assertEqual(ln["tokens"].count(basket.stem("משקה")), 1)
+        self.assertIn("הימלאיה", basket.NOT_PLAIN); self.assertIn("פרימיום", basket.NOT_PLAIN)
+        self.assertIn("בשר טחון", basket.SOFT_DEFAULTS)
+
+
 if __name__ == "__main__":
     unittest.main()

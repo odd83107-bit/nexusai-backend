@@ -31,6 +31,68 @@
   ],
   "status": "ok"
  },
+ "adinut": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": null,
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "– באמצעות שליח – 29.9 ש\"ח",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במידה והחבילה כבר נשלחה, אזי הביטול יחויב בעלויות משלוח: 29.90 ₪",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח חינם!",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "• משלוח חינם:",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "אם בעת ביצוע הזמנה, בהגעה לסכום מסוים, קיבלתם משלוח חינם, במקרה כזה, עם הביטול תחויבו בעלות המשלוח וסכום הזיכוי יוחזר בניכוי עלות שיטת המשלוח שנבחרה.",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "עבור אלו המעדיפים להגיע אלינו, באיסוף עצמי ניתן לבצע את התשלום גם במזומן.",
+    "url": "https://adinut.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "• ניתן לאסוף את ההזמנה מבאר יעקב: יש לבחור \"איסוף עצמי\" בקופה בעת ביצוע ההזמנה וליצור קשר בטלפון 054-6899567 או בוואטסאפ בטלפון 051-5061280 לתיאום.",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "תשלום במזומן רק באיסוף עצמי מבאר יעקב (רק אם בחרתם באיסוף עצמי, תיפתח אפשרות תשלום במזומן).",
+    "url": "https://adinut.co.il/paymentanddelivery/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 29.9,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://adinut.co.il/paymentanddelivery/",
+   "https://adinut.co.il/"
+  ],
+  "status": "ok"
+ },
  "akolaudio": {
   "checked_on": "2026-12-09",
   "confidence": "medium",
@@ -98,6 +160,67 @@
    "https://allincell.co.il/"
   ],
   "status": "no_policy_page"
+ },
+ "almondo": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "הזמנות בסכום של 1 ₪ ועד 399 ₪ – 30 ₪ למשלוח.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "הזמנות מעל 399 ₪ – משלוח חינם .",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "fee?",
+    "sentence": "סכום ההזמנה המינימלי למשלוח הינו 1 ₪.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "fee_pickup_point",
+    "sentence": "משלוח לנקודת חלוקה עד 399 ש\"ח יהיה בעלות של 16.90 ש\"ח.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "pickup",
+    "sentence": "ישנה אפשרות לאיסוף עצמי של ההזמנות.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי- ללא עלות.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמני אספקת משלוחים לאזורים שאינם חריגים יהיו עד 7 ימי עסקים מיום ההזמנה.",
+    "url": "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   }
+  ],
+  "extras_he": "בעת ביצוע ההזמנה, אנא כתבו הוראות הגעה מדויקות ככל האפשר, כולל קוד כניסה לבניין, דירה, קומה, כניסה וסימני זיהוי נוספים על מנת למנוע עיכובים במסירת המשלוח.",
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 399,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.almondo.co.il/pages/37574-%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+  ],
+  "status": "ok"
  },
  "artos": {
   "checked_on": "2026-12-09",
@@ -469,6 +592,82 @@
   ],
   "status": "ok"
  },
+ "blueheart": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 10 ימי עסקים / עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "עלות המשלוח: 30 ₪ בהזמנה עד 299 ₪ | ברכישה מעל 299 ₪ ללא עלות.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח: 30 ₪ בהזמנה עד 299 ₪ | ברכישה מעל 299 ₪ ללא עלות.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "ההחזרה תתבצע בחנויות הרשת ללא עלות, או באמצעות שליח מטעם החברה בעלות דמי איסוף של 30 ₪ .",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "8.3.2 החלפה עם שליח עד הבית (בעלות 30 ₪) – שירות המיועד ללקוחות רשומים בלבד.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "8.3.3 החזרה עם שליח עד הבית (בעלות דמי איסוף 30 ₪) – השליח יאסוף את החבילה בתוך 7 ימי עסקים.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "בהזמנות במשלוח עד הבית תצורף החשבונית פיזית לחבילה, ובאיסוף עצמי מהסניף היא תישלח למייל או תצורף לחבילה.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "5.2.2 איסוף עצמי מחנויות הרשת – ללא עלות.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "5.10 איסוף עצמי מהסניף: עם הגעת המשלוח לחנות שנבחרה, תיצור החברה קשר עם המשתמש לתיאום איסוף.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "5.2.1 משלוח עד הבית – זמן אספקה משוער 3 עד 10 ימי עסקים.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה משוער 2 עד 7 ימי עסקים מתאריך הרכישה.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "לאחר שהחבילה יצאה, ככל ששינוי היעד יתאפשר, ייתכן עיכוב של עד 2 ימי עסקים נוספים בזמן האספקה המקורי.",
+    "url": "https://www.blueheart.co.il/terms-of-use/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 30,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.blueheart.co.il/terms-of-use/"
+  ],
+  "status": "ok"
+ },
  "camera": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -530,6 +729,82 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://campus1.co.il/terms/"
+  ],
+  "status": "ok"
+ },
+ "carters": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים / בתוך 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה בסך 199 ₪ ומעלה.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "בהזמנה בסכום הנמוך מ־199 ₪, עלות המשלוח היא 24 ₪.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם - בהזמנה מעל 199 ש\"ח",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "בהזמנה בסכום הנמוך מ-199 ש\"ח, עלות המשלוח היא 24 ש\"ח.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "pickup",
+    "sentence": "משלוחים ואיסוף עצמי",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי ללא עלות",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מתבצע מסניף Carter's במתחם שוסטר, רמת אביב בלבד.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן האספקה הוא עד 7 ימי עסקים, בכפוף לחישוב ימי העסקים המפורט בהמשך.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "המשלוח יגיע לכל המאוחר בתוך 7 ימי עסקים ממועד ביצוע ההזמנה באתר*.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח של מוצרים בהתאמה אישית יסופק בנפרד מיתר המוצרים במוצגים באתר, ויישלח עד 14 ימי עסקים ממועד ביצוע ההזמנה באתר*.",
+    "url": "https://www.cartersoshkosh.co.il/deliveries"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 24,
+  "free_above_ils": 199,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.cartersoshkosh.co.il/deliveries"
   ],
   "status": "ok"
  },
@@ -946,6 +1221,42 @@
   ],
   "status": "ok"
  },
+ "danel4u": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח עבור מוצרים רגילים באתר תעמוד על סך קבוע של 40 ש\"ח כולל מע\"מ.",
+    "url": "https://danel4u.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%95%d7%9c%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "עבור מוצרים כבדים, בעלי נפח חריג או כאלו הדורשים הובלה מיוחדת, לרבות אך מבלי לגרוע מכלליות האמור: כיסאות גלגלים ממונעים וקולנועיות, תעמוד עלות המשלוח על סך של 150 ש\"ח כולל מע\"מ.",
+    "url": "https://danel4u.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%95%d7%9c%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "החברה תפעל לספק את המוצרים שהוזמנו בתוך פרק זמן של 1 עד 7 ימי עסקים ממועד אישור העסקה על ידי חברת האשראי.",
+    "url": "https://danel4u.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%95%d7%9c%d7%97%d7%99%d7%9d/"
+   }
+  ],
+  "extras_he": "במקרים של יישובים מרוחקים או יישובים מעבר לקו הירוק, ייתכן וזמני האספקה יהיו ארוכים מהרגיל, בהתאם למדיניות חברת השליחויות. במקרים בהם נדרשת הובלה ידנית לקומות גבוהות ללא מעלית, או שימוש במנוף, עלויות אלו יחולו על המשתמש וישולמו ישירות למוביל/לחברה בתיאום מראש.",
+  "fee_large_ils": null,
+  "fee_small_ils": 40,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://danel4u.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%95%d7%9c%d7%97%d7%99%d7%9d/"
+  ],
+  "status": "ok"
+ },
  "danielight": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -979,6 +1290,48 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://danielightdesign.co.il/terms/"
+  ],
+  "status": "ok"
+ },
+ "delta": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": null,
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 199 ₪ | משלוח עד הבית 3-5 ימי עבודה",
+    "url": "https://www.delta.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 199 ₪ | משלוח עד הבית 3-5 ימי עבודה",
+    "url": "https://www.delta.co.il/customer-service/deliveries"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם עד הבית בהזמנה מעל 199 ש\"ח | משלוח הוא עד 3-5 ימי עבודה, פיג'מות עם כיתוב עד 7 ימי עבודה, וחולצות בית ספר עד 10 ימי עבודה",
+    "url": "https://www.delta.co.il/customer-service/deliveries"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מחנות",
+    "url": "https://www.delta.co.il/customer-service/deliveries"
+   }
+  ],
+  "extras_he": "*בישובים מרוחקים זמן המשלוח יכול להתארך.",
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 199,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.delta.co.il/customer-service/deliveries",
+   "https://www.delta.co.il/"
   ],
   "status": "ok"
  },
@@ -1035,6 +1388,52 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://digitalphone.co.il/15533-2/"
+  ],
+  "status": "ok"
+ },
+ "drfischer": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 8 ימי עסקים / בתוך 8 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוחים עד הבית - עד 8 ימי עסקים | דמי משלוח בסך 30 ש\"ח",
+    "url": "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח היא 30 ₪ (עבור כל הזמנה).",
+    "url": "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח: ₪30.00",
+    "url": "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוחים עד הבית - עד 8 ימי עסקים | דמי משלוח בסך 30 ש\"ח",
+    "url": "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח הזמנה עד הבית: ההזמנה תסופק בתוך 8 ימי עסקים ממועד אישור ההזמנה על ידי החברה, למעט משלוח ליישובים מרוחקים.",
+    "url": "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   }
+  ],
+  "extras_he": "עד 8 ימי עסקים, למעט משלוח לישובים מרוחקים משלוח הזמנה עד הבית: ההזמנה תסופק בתוך 8 ימי עסקים ממועד אישור ההזמנה על ידי החברה, למעט משלוח ליישובים מרוחקים.",
+  "fee_large_ils": null,
+  "fee_small_ils": 30,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://dr-fischer.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
   ],
   "status": "ok"
  },
@@ -1117,6 +1516,88 @@
   "source_urls": [
    "https://www.dugit.co.il/policies/shipping-policy",
    "https://www.dugit.co.il/"
+  ],
+  "status": "ok"
+ },
+ "duomo": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 3 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "המשלוח עולה 29 ₪, וחינם בקנייה מעל 299 ₪.",
+    "url": "https://duomo.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל ₪299",
+    "url": "https://duomo.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל ₪299",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "שליח יאסוף מהבית בעלות של 29 ₪, או שאפשר להחליף בחינם בסניף שלנו בקריון.",
+    "url": "https://duomo.co.il/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "שליח עד הבית – עד 3 ימי עסקים בעלות של 29 ₪ (ייתכנו עיכובים), בקניה מעל 299 ₪ המשלוח חינם!",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "שליח עד הבית – עד 3 ימי עסקים בעלות של 29 ₪ (ייתכנו עיכובים), בקניה מעל 299 ₪ המשלוח חינם!",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "הלקוח רשאי להחזיר את המוצר באמצעות שליח או ללא עלות משלוח לסניף קריון וגרנד קניון",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "כן, עד 10 תשלומים שווים ללא ריבית.",
+    "url": "https://duomo.co.il/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "עד 10 תשלומים",
+    "url": "https://duomo.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי – בתיאום מראש מסניף הקריון בדרך עכו 192, קרית ביאליק",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "עד 10 תשלומים",
+    "url": "https://duomo.co.il/shipping/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "שליח עד הבית – עד 3 ימי עסקים בעלות של 29 ₪ (ייתכנו עיכובים), בקניה מעל 299 ₪ המשלוח חינם!",
+    "url": "https://duomo.co.il/shipping/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": "עד 10 תשלומים ללא ריבית",
+  "max_instalments": 10,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://duomo.co.il/shipping/",
+   "https://duomo.co.il/"
   ],
   "status": "ok"
  },
@@ -1484,6 +1965,135 @@
   ],
   "status": "ok"
  },
+ "erroca": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "תוך 2 ימי עסקים / תוך 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם עד הבית ברכישה מ ₪299",
+    "url": "https://erroca.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם עד הבית ברכישה מ ₪299",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "ג.2 בכל הזמנה בסכום של מעל 299 ₪ המשלוח הינו ללא עלות .",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "ג.1 בכל הזמנה בסכום שעד (כולל) 299 ₪ עלות המשלוח הינה 22.90 ₪.",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "• הזמנה שתתקבל בימים א’-ד’ עד השעה 20:00 תסופק תוך 2 ימי עסקים.",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "באם הלקוח לא יגיע לאסוף את המוצרים מהסניף הנבחר תוך 7 ימי עסקים מהמועד בו קיבל הלקוח הודעת SMS ו/או המייל שההזמנה לוקטה ומוכנה לאיסוף, סופר-פארם תהא רשאית לבטל את ההזמנה (מבלי לחייב את הלקוח עבור עלות המוצרים) ולחייב את הלקוח בדמי טיפול על סך 14.90 ₪ בנוסף לעלות הכנת המשלוח (ככל שרלוונטית).",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "במידה והלקוח מעוניין שהמשלוח יגיע ליישוב אליו לא מבוצעת אספקה יומית, מועד המשלוח יקבע בהתאם למועדי החלוקה של חברת המשלוחים, ובכל מקרה עד 7 ימי עסקים מיום ביצוע ההזמנה.",
+    "url": "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://erroca.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/",
+   "https://erroca.co.il/"
+  ],
+  "status": "ok"
+ },
+ "eshetach": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "❄ מאות מוצרי חורף חדשים באתר | משלוח חינם עד 7 ימי עסקים בהזמנה מעל 349 ₪ | אין אפשרות לאיסוף עצמי.",
+    "url": "https://www.e-shetach.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "❄ מוצרי החורף החדשים | משלוח חינם מעל 349 ₪ | אין איסוף עצמי",
+    "url": "https://www.e-shetach.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "⚡ משלוח חינם בהזמנה מעל ₪349 ⌛ החבילה אצלכם עד 7 ימי עסקים ⌛",
+    "url": "https://www.e-shetach.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "❄ מאות מוצרי חורף חדשים באתר | משלוח חינם עד 7 ימי עסקים בהזמנה מעל 349 ₪ | אין אפשרות לאיסוף עצמי.",
+    "url": "https://www.e-shetach.co.il/orders/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "בהזמנות נמוכות מ-349 ש\"ח, עלות המשלוח תהיה 49 ש\"ח.",
+    "url": "https://www.e-shetach.co.il/orders/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "❄ מוצרי החורף החדשים | משלוח חינם מעל 349 ₪ | אין איסוף עצמי",
+    "url": "https://www.e-shetach.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "❄ מאות מוצרי חורף חדשים באתר | משלוח חינם עד 7 ימי עסקים בהזמנה מעל 349 ₪ | אין אפשרות לאיסוף עצמי.",
+    "url": "https://www.e-shetach.co.il/orders/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "❄ מוצרי החורף החדשים | משלוח חינם מעל 349 ₪ | אין איסוף עצמי",
+    "url": "https://www.e-shetach.co.il/orders/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "האם ניתן לבצע איסוף עצמי להזמנות?",
+    "url": "https://www.e-shetach.co.il/orders/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "❄ מאות מוצרי חורף חדשים באתר | משלוח חינם עד 7 ימי עסקים בהזמנה מעל 349 ₪ | אין אפשרות לאיסוף עצמי.",
+    "url": "https://www.e-shetach.co.il/orders/"
+   }
+  ],
+  "extras_he": "אני גר/ה ביישוב מרוחק – האם המשלוחים שלכם מגיעים אלי?",
+  "fee_large_ils": null,
+  "fee_small_ils": 49,
+  "free_above_ils": 349,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.e-shetach.co.il/orders/",
+   "https://www.e-shetach.co.il/"
+  ],
+  "status": "ok"
+ },
  "espressimo": {
   "checked_on": "2026-12-09",
   "confidence": "medium",
@@ -1522,6 +2132,83 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://espressimo.co.il/tou/"
+  ],
+  "status": "ok"
+ },
+ "eurosport": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "1-3 ימי עסקים / עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 299 ₪",
+    "url": "https://euro-sport.co.il/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח YDM עד הבית בעלות של ₪19",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם לנקודת חלוקה בקניה מעל 299 ₪",
+    "url": "https://euro-sport.co.il/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם לנקודת חלוקה בקניה מעל 299 ₪",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החלפה עם שליח עד הבית בעלות ₪29",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החזרת מוצר עם שליח עד הבית בעלות של ₪19",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee_pickup_point",
+    "sentence": "משלוח UPS לנקודות חלוקה לוקרים בעלות ₪10",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי בחיפה",
+    "url": "https://euro-sport.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מחנות יורוספורט ללא עלות",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה: 1-3 ימי עסקים",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה: עד 7 ימי עסקים,",
+    "url": "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 19,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://euro-sport.co.il/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+   "https://euro-sport.co.il/"
   ],
   "status": "ok"
  },
@@ -1606,6 +2293,238 @@
   "platform": "ucp",
   "source_urls": [
    "https://familygroup.co.il/policies/shipping-policy"
+  ],
+  "status": "ok"
+ },
+ "footarmy": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / 11–17 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות משלוח עד הבית היא 49 ₪.",
+    "url": "https://footarmy.net/shipping-returns/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח חינם לנקודת מסירה או בדואר רשום",
+    "url": "https://footarmy.net/shipping-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן הכנת ההזמנה עשוי להימשך עד 5 ימי עסקים, ולאחר מכן ההזמנה מועברת לחברת המשלוחים.",
+    "url": "https://footarmy.net/shipping-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן המשלוח לאחר היציאה מהמחסן: 11–17 ימי עסקים.",
+    "url": "https://footarmy.net/shipping-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה כולל משוער: 11–22 ימי עסקים.",
+    "url": "https://footarmy.net/shipping-returns/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 49,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://footarmy.net/shipping-returns/"
+  ],
+  "status": "ok"
+ },
+ "footlocker": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": null,
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד הבית ב-14.9 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://footlocker.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד הבית ב-14.9 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://footlocker.co.il/pages/help-shipping"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח עד הבית ב-14.9 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://footlocker.co.il/pages/help-shipping"
+   },
+   {
+    "field": "pickup",
+    "sentence": "הזמנות מעל ל199₪ - שליח עד הבית/איסוף עצמי",
+    "url": "https://footlocker.co.il/pages/help-shipping"
+   },
+   {
+    "field": "pickup",
+    "sentence": "הזמנות מתחת ל199₪ - שליח עד הבית/איסוף עצמי",
+    "url": "https://footlocker.co.il/pages/help-shipping"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 14.9,
+  "free_above_ils": 199,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://footlocker.co.il/pages/help-shipping",
+   "https://footlocker.co.il/"
+  ],
+  "status": "ok"
+ },
+ "fox": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 4 ימי עסקים / עד 5-7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד הבית ב 19.90 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://fox.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "שליח עד הבית חינם בקניה מעל ₪199",
+    "url": "https://fox.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד הבית ב 19.90 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "שליח עד הבית בעלות 19.90 ₪",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח עד הבית ב 19.90 ₪ או חינם בקנייה מעל 199 ₪",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "שליח עד הבית חינם",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח עד 4 ימי עסקים 🚛 *למזמינים עד השעה 16:00",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אספקה ליישובים מרוחקים - ייתכנו עיכובים עד 5-7 ימי עסקים נוספים על ימי האספקה המצוינים באתר, לרשימת היישובים מרוחקים לחצו כאן",
+    "url": "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 199,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://fox.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D",
+   "https://fox.co.il/"
+  ],
+  "status": "ok"
+ },
+ "francobane": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "תוך 1-7 ימי עסקים / עד 10 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל ₪600",
+    "url": "https://francobane.com/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "מחיר משלוח כפול: 35 ש\"ח - אלא אם צוין אחרת.",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל ₪600",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם בקנייה מעל 600 ₪ + החלפה ראשונה חינם!",
+    "url": "https://francobane.com/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם בקנייה מעל 600 ₪ + החלפה ראשונה חינם!",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במידה ונבצר ממך להגיע ישנה אופציה לבצע החזרה או החלפה בעזרת שליח עד לפתח הבית בעלות של ₪35.",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי בתאום מראש בלבד:",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "במידה ובחרתם איסוף עצמי, אנא התקשר/י לפני ההגעה אלינו וודאו שהזמנתכם אכן מוכנה.",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה תוך 1-7 ימי עסקים.",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "* ליישובים מרוחקים משלוחים זמן האספקה עלול להתארך מעט (עד 10 ימי עסקים)",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה עד 5 ימי עסקים.",
+    "url": "https://francobane.com/deliveries-and-returns/"
+   }
+  ],
+  "extras_he": "* ליישובים מרוחקים משלוחים זמן האספקה עלול להתארך מעט (עד 10 ימי עסקים)",
+  "fee_large_ils": null,
+  "fee_small_ils": 35,
+  "free_above_ils": 600,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://francobane.com/deliveries-and-returns/",
+   "https://francobane.com/"
   ],
   "status": "ok"
  },
@@ -1718,6 +2637,83 @@
   "source_urls": [
    "https://gamedrive.co.il/policies/shipping-policy",
    "https://gamedrive.co.il/"
+  ],
+  "status": "ok"
+ },
+ "gant": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 3 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "◆ משלוח חינם בקנייה מעל 299 ש\"ח ◆",
+    "url": "https://www.gant.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "◆ משלוח חינם בקנייה מעל 299 ש\"ח ◆",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "ברכישת מוצרים בלבד בסכום של 299 ש\"ח (כולל) ומעלה – לפי סכום רכישה נטו (כהגדרת מונח זה להלן), במסגרת רכישה אחת- הלקוח לא יחויב בתשלום בגין דמי משלוח.",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "במקרה כאמור, החברה תהיה רשאית לגבות דמי משלוח על פי שיקול דעתה ובכל מקרה לא יעלה על 19 ₪ וזאת גם במקרה בו הלקוח לא היה מחויב בתשלום דמי משלוח בגין הזמנתו.",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "ברכישת מוצרים בלבד מתחת לסכום של 299 ש\"ח, לפי סכום רכישה נטו (כהגדרת מונח זה להלן) במסגרת רכישה אחת – דמי המשלוח הינם בסך של 19 ₪.",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "החברה רשאית לאפשר משלוח חינם בתנאים מסוימים או בכלל וכן לבטל או לשנות את תנאי המשלוח והכל כפי שיפורט באתר ולפי החלטתה ושיקול דעתה של החברה בלבד.",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "בקנית מוצרים בסך של עד 500 ש\"ח – עד 2 תשלומים.",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "בקנית מוצרים בסך של עד 800 ש\"ח – עד 3 תשלומים",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "בקנית מוצרים בסך של עד 1,200 ש\"ח – עד 4 תשלומים",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "בקנית מוצרים בסך של עד 1,800 ש\"ח – עד 5 תשלומים",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמני אספקת משלוח עד 3 ימי עסקים",
+    "url": "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": 6,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.gant.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%94%d7%90%d7%aa%d7%a8/",
+   "https://www.gant.co.il/"
   ],
   "status": "ok"
  },
@@ -2176,6 +3172,94 @@
   ],
   "status": "ok"
  },
+ "hermosa": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "תוך 3-5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "אופן המשלוח הינו שליח עד הבית תוך 3-5 ימי עסקים בעלות של 25 ש\"ח.",
+    "url": "https://www.hermosa.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אופן המשלוח הינו שליח עד הבית תוך 3-5 ימי עסקים בעלות של 25 ש\"ח.",
+    "url": "https://www.hermosa.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 25,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.hermosa.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+  ],
+  "status": "ok"
+ },
+ "hiphip": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / עד 4 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם - הזמנות מעל 249 ש\"ח יסופק ללא עלות באמצעות משלוח עד הבית עד 4 ימי עסקים.",
+    "url": "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח רגיל - הזמנות מתחת ל-249 ש\"ח יהיה בעלות של 29.90 ש\"ח באמצעות משלוח עד הבית עד 4 ימי עסקים.",
+    "url": "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee_pickup_point",
+    "sentence": "רכישה מתחת ל- 349 ₪ כרוכה בתשלום דמי משלוח בגובה 29.90 ₪, החברה רשאית לעדכן את תעריפי המשלוחים מעת לעת ובלא צורך בהודעה מוקדמת בעבור שיטת משלוח איסוף מסניף לא ייגבה תשלום מהלקוח.",
+    "url": "https://hiphip.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "אפשרות לאיסוף עצמי - ניתן לאסוף הזמנות באיסוף עצמי בתיאום מראש בלבד או בקבלת הודעת SMS שהמשלוח מוכן.",
+    "url": "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "האם ניתן להגיע אליכם פיזית או רק לבצע איסוף עצמי?",
+    "url": "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "במידה והמשלוח יתבצע באמצעות שליח “עד הבית”, השליח יגיע לכתובת כפי שהוקלדה על ידי הלקוח עד 5 ימי עסקים, מיום העסקים הבא מרגע אישור ההזמנה בחברת האשראי ובימי עסקים בלבד (במידה ומועד המשלוח יוצא ביום שאינו יום עסקים, יתקבל המשלוח במהלך יום העסקים הבא) בין השעות 8:00 ל-15:00.",
+    "url": "https://hiphip.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח חינם - הזמנות מעל 249 ש\"ח יסופק ללא עלות באמצעות משלוח עד הבית עד 4 ימי עסקים.",
+    "url": "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 29.9,
+  "free_above_ils": 249,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://hiphip.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+   "https://hiphip.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+  ],
+  "status": "ok"
+ },
  "homecell": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -2546,6 +3630,52 @@
   "source_urls": [
    "https://ipro.co.il/delivery-return/",
    "https://ipro.co.il/terms/"
+  ],
+  "status": "ok"
+ },
+ "isratoys": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 10 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח עם שליח עד הבית אספקה עד 10 ימי עסקים – בעלות של 40 שקלים.",
+    "url": "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במקרה כזה, יוכל הלקוח לבחור בין איסוף המוצר ממחסני החברה ללא תשלום או משלוח לבית הלקוח בתשלום ההפרש שבין עלות משלוח לנקודת חלוקה ומשלוח לבית הלקוח (20 שקלים)",
+    "url": "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "המשתמש מסכים בזאת מראש כי במשלוח תכנים לפרסום \"בישראטויס\", הינו מקנה \"לישראטויס\" רישיון חינם בלתי חוזר ושאינו מוגבל בזמן, להציג, לשכפל, להעתיק, להפיץ, לשווק ולעשות בתכנים כל שימוש אחר לפי שיקול דעתה .במיוחד מסכים בזאת המשתמש כי הוא לא יהא זכאי, בשום שלב, לתשלום כלשהוא בגין תכנים כלשהם שימסור לפרסום ב\"ישראטויס\".",
+    "url": "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי ממחסני החברה בימים א’-ה’ בין השעות 8:00-15:00 – ובתיאום מראש",
+    "url": "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "איסוף ממספר נקודות חלוקה ברחבי הארץ אספקה עד 10 ימי עסקים – בעלות של 20 שקלים",
+    "url": "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
+   }
+  ],
+  "extras_he": "* ייתכנו עיכובים בהגעת השליח במידה ומדובר ביישובים מרוחקים, קטנים, קיבוצים, מושבים, יישובים קהילתיים קטנים, אזור רמת הגולן , אילת, יישובי הערבה ויישובים מעבר לקו הירוק.",
+  "fee_large_ils": null,
+  "fee_small_ils": 40,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.isratoys.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%90%d7%aa%d7%a8/"
   ],
   "status": "ok"
  },
@@ -2938,6 +4068,88 @@
   ],
   "status": "ok"
  },
+ "lashantel": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "3-5 ימי עסקים / 5-8 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 199 ש\"ח",
+    "url": "https://www.lashantel.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 199₪",
+    "url": "https://www.lashantel.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 199 ש\"ח",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 199₪",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "שליח עד בית הלקוח לכל חלקי הארץ – 23 ש\"ח",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "במידה והלקוח אינו אסף את החבילה מנקודת האיסוף והחבילה חזרה אלינו יקוזז גם עלות משלוח של 10 שח נוספים.",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במידה והלקוח החליט לבטל עסקה לאחר שהמוצר עבר לחברת המשלוחים, יקוזז גם עלות המשלוח (25 ש\"ח).",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "fee_pickup_point",
+    "sentence": "משלוח לנקודות חלוקה – 13 ש\"ח",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי – חינם",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "יש לתאם מראש זמן הגעה לאיסוף עצמי בטלפון 09-8323532",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה 3-5 ימי עסקים.",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה 5-8 ימי עסקים.",
+    "url": "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 199,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.lashantel.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/",
+   "https://www.lashantel.co.il/"
+  ],
+  "status": "ok"
+ },
  "levelectric": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -3045,6 +4257,73 @@
   "source_urls": [
    "https://www.lior-electric.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%95%d7%91%d7%9c%d7%94-%d7%9c%d7%99%d7%90%d7%95%d7%a8-%d7%9e%d7%95%d7%a6%d7%a8%d7%99-%d7%97%d7%a9%d7%9e%d7%9c/",
    "https://www.lior-electric.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9/"
+  ],
+  "status": "ok"
+ },
+ "lolaray": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 4 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל 700 ₪",
+    "url": "https://lolaray.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל 700 ₪",
+    "url": "https://lolaray.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם בהזמנה מעל 700₪, בהזמנה עד 299.99₪ – עלות משלוח – 20₪, בהזמנה עד 699.99₪ – עלות משלוח 10₪.",
+    "url": "https://lolaray.co.il/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "עלויות המשלוחים הן : הזמנה בעלות של 299.99₪ עלות המשלוח היא 20 ש״ח, הזמנה בעלות של בין 300 ש״ח ל-699.99 ש״ח עלות המשלוח היא 10₪, הזמנה בעלות של 700 ש״ח המשלוח בחינם.",
+    "url": "https://lolaray.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "עלות החזרת המוצר באמצעות שליח מטעם החברה הינה 40 ₪ ותנוכה מסכום ההחזר.",
+    "url": "https://lolaray.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "האם יש אפשרות לאיסוף עצמי?",
+    "url": "https://lolaray.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "ניתן לבצע איסוף עצמי מהסניף שלנו בראשון לציון, האצ״ל 2.",
+    "url": "https://lolaray.co.il/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "אנחנו מקבלים את כל כרטיסי האשראי (ויזה, מאסטרקארד, אמריקן אקספרס), Apple Pay, Google Pay, ביט ותשלומים ללא ריבית עד 6 תשלומים ברכישה מעל 200₪.",
+    "url": "https://lolaray.co.il/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח עד 4 ימי עסקים",
+    "url": "https://lolaray.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 700,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": 6,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://lolaray.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/",
+   "https://lolaray.co.il/"
   ],
   "status": "ok"
  },
@@ -3294,6 +4573,78 @@
   ],
   "status": "ok"
  },
+ "mastersport": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "2-5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בהזמנות מעל ₪300 | אספקה תוך 48 שעות*",
+    "url": "https://mastersport.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בהזמנות מעל ₪300 | אספקה תוך 48 שעות*",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עם שליח עד הבית – חינם בהזמנות מעל ₪300 | ₪30 בהזמנות נמוכות מ- ₪300",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח עם שליח עד הבית – חינם בהזמנות מעל ₪300 | ₪30 בהזמנות נמוכות מ- ₪300",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח לנקודת מסירה – חינם בהזמנות מעל ₪300 | ₪20 בהזמנות נמוכות מ – ₪300",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח לנקודת מסירה – חינם בהזמנות מעל ₪300 | ₪20 בהזמנות נמוכות מ – ₪300",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החזרה באמצעות שליח – בעלות ₪30",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החזרה והחלפה באמצעות שליח – ₪50",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהחנות שלנו | המלאכה 4 פארק אפק, ראש העין – חינם | מייל עדכון יישלח כשההזמנה מוכנה לאיסוף",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "שליח עד הבית – 2-5 ימי עסקים, אנו משתדלים (ורוב הזמן מצליחים) למסור את הזמנות עד 48 שעות, תלוי בכתובת הלקוח והיישוב.",
+    "url": "https://mastersport.co.il/deliveries-returns/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 300,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://mastersport.co.il/deliveries-returns/",
+   "https://mastersport.co.il/"
+  ],
+  "status": "ok"
+ },
  "maxsale": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -3343,6 +4694,62 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://www.m-cell.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f/"
+  ],
+  "status": "ok"
+ },
+ "mediland": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "2-4 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח הינה 35 ₪.",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "(משלוח עד בית הלקוח חינם בקניה מעל 299 ₪).",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "מחיר המשלוח הינו ₪50",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "לא יבוצע זיכוי בגין משלוח – ועל הלקוח לשלם דמי שילוח נוספים בעלות של 35 ש\"ח אשר תקוזז מעלות העיסקה, יבוצע איסוף מהלקוח מטעמנו.",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במקרה של ביטול עיסקה – משלוח חינם מעל קנייה של 299 יקוזז 35 ש\"ח מעלות הקנייה",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "• איסוף עצמי – מחנות הצעצועים \"מדילנד\" ברחוב חיים לנדאו 16,",
+    "url": "https://mediland.co.il/refund_returns/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמני האספקה הינם 2-4 ימי עסקים (לא כולל יום ההזמנה, שבתות וחגים).",
+    "url": "https://mediland.co.il/refund_returns/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://mediland.co.il/refund_returns/"
   ],
   "status": "ok"
  },
@@ -3804,6 +5211,47 @@
   ],
   "status": "ok"
  },
+ "mtoys": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "2-5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "במשלוח עד הבית 2-5 ימי עסקים – עלות 30 ש\"ח – מגיע לבית הלקוח, טרם הגעת המוצר תיצור חברת השליחויות קשר עם הלקוח לשם תיאום האספקה (יש להשאיר פרטי משלוח מדוייקים כולל מספר פלאפון זמין).",
+    "url": "https://mtoys.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9d/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "במשלוח אקספרס מהיום למחר – עלות 45 ש\"ח – הזמנות שבוצעו עד שעה 21:00 כפוף לאזורי חלוקה:",
+    "url": "https://mtoys.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9d/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "המשלוחים יבוצעו לאזורים בתוך ישראל ובכפוף ליכולת חברת השליחויות להגיע אליהם, מחירי המשלוח מוגדרים בדף הרכישה, במידה ונבחרה אופציית איסוף עצמי לא יחויב הלקוח בדמי משלוח אך יש לתאם מראש איסוף בחנות.",
+    "url": "https://mtoys.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "במשלוח עד הבית 2-5 ימי עסקים – עלות 30 ש\"ח – מגיע לבית הלקוח, טרם הגעת המוצר תיצור חברת השליחויות קשר עם הלקוח לשם תיאום האספקה (יש להשאיר פרטי משלוח מדוייקים כולל מספר פלאפון זמין).",
+    "url": "https://mtoys.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9d/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 30,
+  "free_above_ils": null,
+  "free_shipping": "unknown",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://mtoys.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9d/"
+  ],
+  "status": "ok"
+ },
  "nextech": {
   "checked_on": "2026-12-09",
   "confidence": "medium",
@@ -4120,6 +5568,58 @@
   ],
   "status": "ok"
  },
+ "orangeclub": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "2-5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם עד הבית בקנייה מעל 299 ש\"ח",
+    "url": "https://orangeclub.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם עד הבית בקנייה מעל 299 ש\"ח",
+    "url": "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח חינם",
+    "url": "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "החברה תספק את המוצרים שנרכשו באתר באמצעות חברת שליחויות ו/או באמצעות איסוף עצמי מחנויות Orange Club, בהתאם לאפשרויות המשלוח והאיסוף המוצגות באתר ולבחירת הלקוח בעת ביצוע ההזמנה.",
+    "url": "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי יתבצע מחנויות Orange Club בבת ים, בהתאם לשעות הפעילות של החנות ולאחר קבלת אישור מהחברה כי ההזמנה מוכנה לאיסוף.",
+    "url": "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקת המוצרים הינו 2-5 ימי עסקים ממועד אישור ההזמנה והתשלום, למעט אזורים חריגים, אזורים מרוחקים, ימי עומס, תקופות חגים או נסיבות שאינן בשליטת החברה, שבהם ייתכן זמן אספקה ארוך יותר.",
+    "url": "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://orangeclub.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%90%D7%AA%D7%A8/",
+   "https://orangeclub.co.il/"
+  ],
+  "status": "ok"
+ },
  "oriphone": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -4254,6 +5754,120 @@
    "https://osher4u.co.il/shipping-policy/",
    "https://osher4u.co.il/terms-conditions/",
    "https://osher4u.co.il/"
+  ],
+  "status": "ok"
+ },
+ "outdoorrevolution": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 8 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בכל קנייה מעל 249 ₪",
+    "url": "https://outdoorrevolution.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בכל קנייה מעל 249 ₪",
+    "url": "https://outdoorrevolution.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_shipping",
+    "sentence": "משלוחים חינם בכל קניה",
+    "url": "https://outdoorrevolution.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החזרת מוצר באמצעות שליחות כרוכה בתשלום עבור השליחות בסך 30 ₪ למעט אם נפל במוצר פגם.",
+    "url": "https://outdoorrevolution.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן שילוח: עד 8 ימי עסקים ממועד אישור ההזמנה",
+    "url": "https://outdoorrevolution.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 249,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://outdoorrevolution.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/",
+   "https://outdoorrevolution.co.il/"
+  ],
+  "status": "ok"
+ },
+ "outsiders": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "תוך 3 ימי עסקים / תוך 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בקנייה מעל 299 ש”ח",
+    "url": "https://www.outsiders.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם בקנייה מעל 299 ש”ח",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות משלוח של הזמנה (בחבילה אחת) שסכומה אינו עולה על 299 ₪ – תעמוד על 29 ₪ דמי משלוח לכל חבילה.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח של הזמנה (בחבילה אחת) שסכומה הסופי לאחר הנחות (לרבות הנחות במעמד החיוב) עולה על 299 ₪ – יהיה ללא עלות משלוח (לחבילה אחת).",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "fee?",
+    "sentence": "אם סכום המוצרים בסל הקניות אינו מקנה קבלת משלוח חינם (בכפוף למדיניות החברה כמופיע באתר), עלות המשלוח בסך 29 ₪ תתווסף לסכום המוצרים בסל הקניות.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "fee?",
+    "sentence": "דוגמא להמחשה: פריט עולה 100 ₪ + 29 ₪ דמי משלוח – מחיר כולל 129 ₪.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מחנות – ניתן לאסוף את החבילה מהחנות שנבחרה בעת ביצוע ההזמנה, בתוך 7 ימי עסקים ממועד ביצוע ההזמנה באתר.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "המוצר הנרכש יסופק באמצעות חברת שילוח לבית המשתמש תוך 3 ימי עסקים ממועד ביצוע ההזמנה, כהגדרתה לעיל.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח לישובים מרוחקים יסופק באמצעות חברת שילוח לבית המשתמש תוך 7 ימי עסקים ממועד ביצוע ההזמנה, כהגדרתה לעיל.",
+    "url": "https://www.outsiders.co.il/shipping-policy"
+   }
+  ],
+  "extras_he": "משלוח לישובים מרוחקים יסופק באמצעות חברת שילוח לבית המשתמש תוך 7 ימי עסקים ממועד ביצוע ההזמנה, כהגדרתה לעיל.",
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.outsiders.co.il/shipping-policy",
+   "https://www.outsiders.co.il/"
   ],
   "status": "ok"
  },
@@ -4473,6 +6087,58 @@
   ],
   "status": "ok"
  },
+ "plantit": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "בתוך 3 ימי עסקים / בתוך 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל ₪350!",
+    "url": "https://www.plantit.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל ₪350",
+    "url": "https://www.plantit.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל ₪350!",
+    "url": "https://www.plantit.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%9e%d7%a9%d7%9c%d7%95%d7%97/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל ₪350",
+    "url": "https://www.plantit.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%9e%d7%a9%d7%9c%d7%95%d7%97/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אזורי משלוח בתוך 3 ימי עסקים:",
+    "url": "https://www.plantit.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%9e%d7%a9%d7%9c%d7%95%d7%97/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אזורי משלוח בתוך 7 ימי עסקים:",
+    "url": "https://www.plantit.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%9e%d7%a9%d7%9c%d7%95%d7%97/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 350,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.plantit.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%9e%d7%a9%d7%9c%d7%95%d7%97/",
+   "https://www.plantit.co.il/"
+  ],
+  "status": "ok"
+ },
  "play4fun": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -4512,6 +6178,73 @@
   "source_urls": [
    "https://www.play4fun.co.il/terms-and-conditions-of-use/",
    "https://www.play4fun.co.il/faq/"
+  ],
+  "status": "ok"
+ },
+ "playmobil": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם מעל ₪499",
+    "url": "https://www.playmobil.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח הביתה עד 5 ימי עסקים – חינם בהזמנות מעל 499 ₪, אחרת בעלות של 30 ש”ח.",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח הביתה עד 5 ימי עסקים – חינם בהזמנות מעל 499 ₪, אחרת בעלות של 30 ש”ח.",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים חינם מעל ₪499",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "fee?",
+    "sentence": "שליח מטעמנו – איסוף המוצר הינו בעלות 30 ש”ח, אם הנכם מעוניינים בהחלפה, העלות הינה 60 ש”ח (30 ש”ח לכל צד).",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח לנקודת חלוקה עד 5 ימי עסקים – משלוח חינם למבחר נקודות חלוקה (כ- 1,000 נקודות) ברחבי הארץ (מוגבל למוצרים קטנים ולגודל של עד קופסת נעליים).",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי – מהמחסן ברחוב החרושת 26 אשדוד (חנייה חינם) – בימי א’-ה’ (לא כולל חגים וערבי חג) בשעות: 08:30-16:00.",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי יתאפשר רק לאחר קבלת מייל שההזמנה נארזה.",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח לנקודת חלוקה עד 5 ימי עסקים – משלוח חינם למבחר נקודות חלוקה (כ- 1,000 נקודות) ברחבי הארץ (מוגבל למוצרים קטנים ולגודל של עד קופסת נעליים).",
+    "url": "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 30,
+  "free_above_ils": 499,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.playmobil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa",
+   "https://www.playmobil.co.il/"
   ],
   "status": "ok"
  },
@@ -4581,6 +6314,232 @@
   "source_urls": [
    "https://www.printerdeal.co.il/policy/terms-of-use/",
    "https://www.printerdeal.co.il/"
+  ],
+  "status": "ok"
+ },
+ "probody": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים / עד 10 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "בקניה מעל 500 ש\"ח משלוח חינם",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 500 ש״ח",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "מלאי הנשמר בקפידה בתנאי טמפרטורה ולחות מבוקרים, עם מערך משלוחים מהיר לכל הארץ (משלוח חינם בקנייה מעל 500 ₪).",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "בקניה מעל 500 ש\"ח משלוח חינם",
+    "url": "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "אפשרות משלוח מהיר עד הבית\\עבודה עד 7 ימי עסקים בערים המרכזיות בעלות 30 ש\"ח.",
+    "url": "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "כמו כן עבור המשלוח החוזר ישלם הלקוח את התשלום לפי 40 שקלים לכל כיוון,למען הסר ספק במידה והלקוח ירצה שנשלח לו שוב את המשלוח עליו לשלם שוב 40שקלים..",
+    "url": "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי בתל אביב",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "הזמנה מקוונת, ליווי מקצועי ממאמן כושר מוסמך, ואיסוף עצמי מהיר בתל אביב",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "📍 איסוף עצמי בתיאום בתל אביב",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהיר בתיאום מראש בטלפון 054-208-3009, כולל ייעוץ במקום.",
+    "url": "https://pro-body.co.il/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אפשרות משלוח מהיר עד הבית\\עבודה עד 7 ימי עסקים בערים המרכזיות בעלות 30 ש\"ח.",
+    "url": "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוחים בערים לא מרכזיות כמו מושבים מרוחקים או קיבוצים יכול לקחת עד 10 ימי עסקים.",
+    "url": "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/"
+   }
+  ],
+  "extras_he": "משלוחים בערים לא מרכזיות כמו מושבים מרוחקים או קיבוצים יכול לקחת עד 10 ימי עסקים.",
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 500,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://pro-body.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+   "https://pro-body.co.il/"
+  ],
+  "status": "ok"
+ },
+ "rudi": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "תוך 2 ימי עסקים / עד 2 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_shipping",
+    "sentence": "משלוח חינם לכל הארץ, או איסוף מהחנות ברחוב המרד 29",
+    "url": "https://www.rudi.co.il/"
+   },
+   {
+    "field": "free_shipping",
+    "sentence": "משלוח חינם בכל הזמנה",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "🎁 משלוחים חינם בתוך 2 ימי עבודה!",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוחים חינם",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "כל הזמנה מגיעה אליך ללא עלות משלוח, בכל סכום.",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "רודי שולח את כל ההזמנות עם משלוחים חינם, ללא תנאים וללא סף מינימום.",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהסטודיו",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "משלוח חינם לכל הארץ בתוך 2 ימי עסקים, ללא סכום מינימוםאיסוף עצמי מהחנות, המרד 29 תל אביברודי, מאז 1984",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "ללא מינימום רכישה · אספקה תוך 2 ימי עסקים · לכל הארץ",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה: עד 2 ימי עסקים מרגע אישור ההזמנה (בדגמים שמוזמנים מפירנצה, לפי המועד שבעמוד הדגם)",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח חינם לכל הארץ בתוך 2 ימי עסקים, ללא סכום מינימוםאיסוף עצמי מהחנות, המרד 29 תל אביברודי, מאז 1984",
+    "url": "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": 0,
+  "fee_small_ils": 0,
+  "free_above_ils": null,
+  "free_shipping": "always",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://www.rudi.co.il/"
+  ],
+  "status": "ok"
+ },
+ "sandisrael": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 10 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם ברכישה מעל 250 ש״ח",
+    "url": "https://sandisrael.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם ברכישה מעל 250 ש\"ח",
+    "url": "https://sandisrael.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 250 ש״ח",
+    "url": "https://sandisrael.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל ₪250",
+    "url": "https://sandisrael.co.il/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח עד הבית : 19.9 ₪ – זמני ההפצה ל-3 עד 10 ימי עסקים מיום החיוב תלוי באזור החלוקה בארץ .",
+    "url": "https://sandisrael.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%9C%D7%A4%D7%95%D7%AA-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החזרות/החלפות עם שליח עד הבית בעלות של 30 ש״ח",
+    "url": "https://sandisrael.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%9C%D7%A4%D7%95%D7%AA-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי חינם : מהחנויות שלנו.",
+    "url": "https://sandisrael.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%9C%D7%A4%D7%95%D7%AA-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח עד הבית : 19.9 ₪ – זמני ההפצה ל-3 עד 10 ימי עסקים מיום החיוב תלוי באזור החלוקה בארץ .",
+    "url": "https://sandisrael.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%9C%D7%A4%D7%95%D7%AA-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 250,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://sandisrael.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%97%D7%9C%D7%A4%D7%95%D7%AA-%D7%95%D7%94%D7%97%D7%96%D7%A8%D7%95%D7%AA/",
+   "https://sandisrael.co.il/"
   ],
   "status": "ok"
  },
@@ -5062,6 +7021,78 @@
   ],
   "status": "ok"
  },
+ "skechers": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / בתוך 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד אליך בעלות ₪28, חינם בהזמנה מעל ₪299",
+    "url": "https://www.skechers.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח עד אליך בעלות ₪28, חינם בהזמנה מעל ₪299",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח עד אליך בעלות ₪28, חינם בהזמנה מעל ₪299",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה של מוצרים מעל 299 ₪ (עבור כל הזמנה).",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "בהזמנה של עד 299 ₪, עלות המשלוח היא 28 ₪ (עבור כל הזמנה).",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מסניפי החברה –",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "pickup",
+    "sentence": "הזמנה שבוצעה לאיסוף עצמי מסניפי החברה: תסופק לסניף שהמשתמש בחר בעת ביצוע ההזמנה בתוך 5 ימי עסקים, ממועד אישור ההזמנה על ידי החברה ובכפוף לקבלת הודעת SMS שתשלח למשתמש שבה יצוין כי הזמנתו מוכנה לאיסוף בסניף.",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח עד 5 ימי עסקים",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "הזמנה שבוצעה לבית הלקוח: תסופק בתוך 7 ימי עסקים, ממועד אישור ההזמנה על ידי החברה.",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "הזמנה שבוצעה לאיסוף עצמי מסניפי החברה: תסופק לסניף שהמשתמש בחר בעת ביצוע ההזמנה בתוך 5 ימי עסקים, ממועד אישור ההזמנה על ידי החברה ובכפוף לקבלת הודעת SMS שתשלח למשתמש שבה יצוין כי הזמנתו מוכנה לאיסוף בסניף.",
+    "url": "https://www.skechers.co.il/pages/shipping-policy"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 28,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.skechers.co.il/pages/shipping-policy",
+   "https://www.skechers.co.il/"
+  ],
+  "status": "ok"
+ },
  "smartit": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -5188,6 +7219,98 @@
   ],
   "status": "ok"
  },
+ "sportsokolov": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 4 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 299 ₪",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינםבקנייה מעל 299 ₪",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 299₪",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 299 ₪",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "בקנייה מתחת לסכום זה – עלות משלוח: 30 ש\"ח.",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "ניתן להחזיר את המוצר באמצעות שליח בעלות של 30 ש\"ח.",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "עקב עומס מבצעי סוף השנה ומזג האוויר, ייתכנו עיכובים קלים במשלוחים.משלוח חינם בקניה מעל 299₪בקרו אותנו בחנות: רח׳ אלחנן 10 פינת סחרוב 5, ראשון לציוןעקב עומס מבצעי סוף השנה ומזג האוויר, ייתכנו עיכובים קלים במשלוחים.משלוח חינם בקניה מעל 299₪בקרו אותנו בחנות: רח׳ אלחנן 10 פינת סחרוב 5, ראשון לציון",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "המשלוח חינם הוא הטבה שניתנת על הזמנה בסך 299 ₪ ומעלה, והיא תלויה בסכום ההזמנה הסופי שנשאר אצלכם לאחר החזרות.",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "לכן, אם תחזירו או תבטלו חלק מההזמנה, וכתוצאה מכך הסכום הסופי יורד מתחת ל-299 ₪, ההזמנה כבר לא עומדת בתנאי להטבה – ועלות המשלוח (30 ₪) תקוזז מסכום ההחזר או הזיכוי, בהתאם לתעריף המשלוח שהיה בתוקף במועד ההזמנה.",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח חינם והחזרות חלקיות – חשוב להבין",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהחנות בראשון לציון",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי חינםמהחנות בראשון לציון",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי חינםמזמינים באתר ואוספים מהחנות",
+    "url": "https://sportsokolov.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהחנות בראשון לציון",
+    "url": "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 30,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://sportsokolov.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/",
+   "https://sportsokolov.co.il/"
+  ],
+  "status": "ok"
+ },
  "sterns": {
   "checked_on": "2026-12-09",
   "confidence": "medium",
@@ -5227,6 +7350,58 @@
   "source_urls": [
    "https://www.sterns.co.il/policies/shipping-policy",
    "https://www.sterns.co.il/"
+  ],
+  "status": "ok"
+ },
+ "stevemadden": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח מהיר בעלות של 25 ש\"ח | בקניה מעל 299 ש\"ח המשלוח חינם",
+    "url": "https://stevemadden.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח מהיר בעלות של 25 ש\"ח | בקניה מעל 299 ש\"ח המשלוח חינם",
+    "url": "https://stevemadden.co.il/policies/shipping-policy"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוחים עם שליח עד הבית הלקוח הינם בחינם בקניה מעל 299₪.",
+    "url": "https://stevemadden.co.il/policies/shipping-policy"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "ברכישה מתחת ל-299₪ עלות המשלוח הינה 25₪.",
+    "url": "https://stevemadden.co.il/policies/shipping-policy"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח מהיר בעלות של 25 ש\"ח | בקניה מעל 299 ש\"ח המשלוח חינם",
+    "url": "https://stevemadden.co.il/policies/shipping-policy"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן משלוח – לרוב 3 ימי עסקים אך עד 7 ימי עסקים מרגע אישור ההזמנה.",
+    "url": "https://stevemadden.co.il/policies/shipping-policy"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 25,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://stevemadden.co.il/policies/shipping-policy",
+   "https://stevemadden.co.il/"
   ],
   "status": "ok"
  },
@@ -5344,6 +7519,98 @@
   ],
   "status": "ok"
  },
+ "supertoy": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "3–5 ימי עסקים / עד 8 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 349 ₪",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח רגיל ללא עלות בהזמנות מעל 349 ₪, ובנוסף ניתן לבחור איסוף עצמי מציזלינג 26, קריית חיים מזרחית, חיפה.",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל 349 ₪",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקניה מעל 349 ₪",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "הזמנה של 151–250 ₪ · משלוח 18 ₪",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "הזמנה של 251–348 ₪ · משלוח 12 ₪",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח אקספרס 45 ₪",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "הזמנה עד 150 ₪ · משלוח 29 ₪",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח אקספרס הוא שירות נפרד בעלות 45 ₪.",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "סופר טוי חנות צעצועים באינטרנט משלוחים לכל הארץ ואיסוף עצמי בחיפה",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "מזמינים אונליין בקלות, עם משלוחים לכל הארץ ואפשרות לאיסוף עצמי בחיפה.",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "מגוון רחב במלאי משלוחים לכל הארץ איסוף עצמי בחיפה",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהחנות – ללא עלות",
+    "url": "https://www.supertoy.co.il/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן האספקה הרגיל הוא 3–5 ימי עסקים.",
+    "url": "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
+   }
+  ],
+  "extras_he": "משלוח רגיל — יישובים מרוחקים, אילת, הערבה ורמת הגולן",
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 349,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.supertoy.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+   "https://www.supertoy.co.il/"
+  ],
+  "status": "ok"
+ },
  "surroundsound": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -5430,6 +7697,48 @@
   "source_urls": [
    "https://www.tecmobile.co.il/term-of-use/",
    "https://www.tecmobile.co.il/"
+  ],
+  "status": "ok"
+ },
+ "tevatnoah": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 300 ₪",
+    "url": "https://tevatnoah.com/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 300 ₪",
+    "url": "https://tevatnoah.com/shipping-policy/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהחנות",
+    "url": "https://tevatnoah.com/shipping-policy/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה: עד 7 ימי עסקים.",
+    "url": "https://tevatnoah.com/shipping-policy/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 300,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://tevatnoah.com/shipping-policy/",
+   "https://tevatnoah.com/"
   ],
   "status": "ok"
  },
@@ -5594,6 +7903,88 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://www.touchstore.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%95%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+  ],
+  "status": "ok"
+ },
+ "toyworld": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / 1-2 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 299 ₪",
+    "url": "https://toy-world.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "בקנייה מעל 299 ש''ח משלוח חינם!",
+    "url": "https://toy-world.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "בקנייה מעל 299 ש''ח משלוח חינם!",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "בקניה מעל 299 שקל משלוח חינם.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח רגיל עם מספר מעקב עד 5 ימי עסקים לכל הארץ – 29.90 שקל.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "299 ₪ומעלה המשלוח עלינו",
+    "url": "https://toy-world.co.il/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "משלוח אקספרס עד בית הלקוח באמצעות שליח 1-2 ימי עסקים 49.90 שקל.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "כן, אנו מציעים גם אפשרות לאיסוף עצמי לנוחיותכם.",
+    "url": "https://toy-world.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "בעת ההזמנה, ניתן לבחור באפשרות \"איסוף עצמי\" ולבחור את הסניף הקרוב אליכם.",
+    "url": "https://toy-world.co.il/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח רגיל עם מספר מעקב עד 5 ימי עסקים לכל הארץ – 29.90 שקל.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "משלוח אקספרס עד בית הלקוח באמצעות שליח 1-2 ימי עסקים 49.90 שקל.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "במקרה של נזק הנגרם בעת המשלוח, יש לפנות אלינו באמצעי הקשר הכתובים מעלה (עד 3 ימי עסקים מיום קבלת המוצר) ובמידת האפשר לשלוח צילום של המוצר הפגום באמצעות דוא”ל.",
+    "url": "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 29.9,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://toy-world.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9-%d7%91%d7%90%d7%aa%d7%a8/",
+   "https://toy-world.co.il/"
   ],
   "status": "ok"
  },
@@ -5874,6 +8265,43 @@
   "source_urls": [],
   "status": "no_policy_page"
  },
+ "uzitoys": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": null,
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל 299 ש\"ח סגור",
+    "url": "https://uzi-toys.com/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בהזמנה מעל 299 ש\"ח סגור",
+    "url": "https://uzi-toys.com/terms-and-conditions/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח בעלות של 50 ש\"ח.",
+    "url": "https://uzi-toys.com/terms-and-conditions/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": 50,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://uzi-toys.com/terms-and-conditions/",
+   "https://uzi-toys.com/"
+  ],
+  "status": "ok"
+ },
  "venta": {
   "checked_on": "2026-12-09",
   "confidence": "low",
@@ -5911,6 +8339,217 @@
   ],
   "status": "ok"
  },
+ "vitaminless4u": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": null,
+  "evidence": [
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח 30 ₪.",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "בהזמנה מ 399 ש”ח המשלוח בחינם!",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "כן, 105 ש”ח (לא כולל דמי משלוח).",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "האם הסכום בעגלה הוא לפחות 105 ₪ (לא כולל משלוח)?",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "מיקוםחולון (אין איסוף עצמי)",
+    "url": "https://www.vitaminless4u.co.il/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "האם ניתן לבצע איסוף עצמי?",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "לא, אין אפשרות של איסוף עצמי.",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "מ- 200 ש”ח ומעלה ב- 2 תשלומים ללא ריבית.",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "max_instalments",
+    "sentence": "מ- 600 ש”ח ומעלה ב- 3 תשלומים ללא ריבית.",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "מיקוםחולון (אין איסוף עצמי)",
+    "url": "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 399,
+  "free_shipping": "above_amount",
+  "instalments_note_he": "עד 3 תשלומים ללא ריבית",
+  "max_instalments": 3,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://www.vitaminless4u.co.il/%d7%a9%d7%90%d7%9c%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%95%d7%91%d7%95%d7%aa/",
+   "https://www.vitaminless4u.co.il/"
+  ],
+  "status": "ok"
+ },
+ "vitamins4all": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / עד 7 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 350 ש\"ח לאחר הנחות",
+    "url": "https://vitamins4all.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם בקנייה מעל 350 ש\"ח לאחר הנחות",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "ברכישה עד 169 ש\"ח – עלות דמי המשלוח 25 ש\"ח",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "ברכישה בין 170-349 ש\"ח – דמי המשלוח 20 ש\"ח",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "ברכישה מעל 350 ש\"ח – שליח עד הבית חינם",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "fee?",
+    "sentence": "לקוח/ה שלא יהיה זמין לקבלת המשלוח למעלה מ7 ימים, החבילה תוחזר חזרה והלקוח/ה יזוכה בניכוי 35 ש\"ח עלויות שילוח ואריזה",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "משלוח חינם",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה של משלוח עם שליח – עד 5 ימי עסקים.",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמן אספקה של משלוח עם שליח לישובים חריגים – עד 7 ימי עסקים.",
+    "url": "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 350,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://vitamins4all.co.il/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%90%D7%A1%D7%A4%D7%A7%D7%94/",
+   "https://vitamins4all.co.il/"
+  ],
+  "status": "ok"
+ },
+ "vitaminsninja": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "4-12 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 279 שח!",
+    "url": "https://vitamins-ninja.com/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם מעל 279 שח!",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "משלוח עד הבית: 49 ש\"ח",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "בהזמנה בסך 279 ₪ ומעלה, המשלוח לנקודת איסוף ניתן ללא עלות, בעוד שמשלוח עד הבית עולה 49 ₪.",
+    "url": "https://vitamins-ninja.com/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "בנוסף, בהזמנה בסך 279 ₪ ומעלה תקבלו משלוח חינם לנקודת איסוף.",
+    "url": "https://vitamins-ninja.com/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם: בקנייה מעל 279 ש\"ח (נקודת איסוף בלבד)",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "fee_pickup_point",
+    "sentence": "משלוח לנקודת איסוף: 29 ש\"ח",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "במידה והחזרתם את כל המוצרים של ההזמנה ללא שימוש, במסגרת משלוח חינם — איננו מזכים על עלות השילוח חזרה אלינו.",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "במידה והחזרתם ביגוד תקין של ההזמנה במסגרת משלוח חינם — איננו מזכים על עלות השילוח חזרה אלינו.",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "כל משלוח נארז ונשלח מהמחסנים שלנו בלונדון תוך 3 ימים (לא כולל שבת, ראשון, ערב חג וחג) וזמן השילוח שלו נע בממוצע בין 4-12 ימי עסקים.",
+    "url": "https://vitamins-ninja.com/pages/shipping-policy/"
+   }
+  ],
+  "extras_he": "ישנם ערים ויישובים מרוחקים שזמן המשלוח יכול להתעכב בעוד 3 ימי עסקים.",
+  "fee_large_ils": null,
+  "fee_small_ils": 49,
+  "free_above_ils": 279,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": null,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://vitamins-ninja.com/pages/shipping-policy/",
+   "https://vitamins-ninja.com/"
+  ],
+  "status": "ok"
+ },
  "we24": {
   "checked_on": "2026-12-09",
   "confidence": "medium",
@@ -5939,6 +8578,135 @@
   "platform": "woocommerce",
   "source_urls": [
    "https://we24.co.il/delivery-and-pickup/"
+  ],
+  "status": "ok"
+ },
+ "weshoes": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים / עד 8 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם לסניפים או בהזמנה מעל 249 שקלים.",
+    "url": "https://weshoes.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם לסניפים או בהזמנה מעל 249 שקלים.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות משלוח: 19.90 שקלים.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "fee_small_ils",
+    "sentence": "עלות המשלוח היא 19.90 ₪ (עבור כל הזמנה).",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם מעל 249 ש\"ח | החלפות/החזרות עם שליח עד הבית",
+    "url": "https://weshoes.co.il/"
+   },
+   {
+    "field": "free_above_ils?",
+    "sentence": "משלוח חינם מעל 249 ש\"ח | החלפות/החזרות עם שליח עד הבית",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "fee?",
+    "sentence": "אם עדיין לא עברו 60 יום מהקנייה, אפשר להחליף את המוצר באמצעות שליח עד הבית במחיר של 36 ש\"ח, באמצעות מילוי פרטי בקשת ההחלפה במערכת ההחזרות.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "fee?",
+    "sentence": "החלפה/ החזרת המוצר ע\"י שליח עד הבית בעלות 36 ש\"ח באמצעות מערכת החזרות בקישור הבא:",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "free_shipping?",
+    "sentence": "למען הסר ספק, בכל מקרה של טעות בהזמנה על ידי החברה, או פגם במוצר, החלפת המוצר תיעשה באותו האופן בו סופקה ההזמנה המקורית (איסוף בסניף/משלוח עד הבית ללא עלות).",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "pickup",
+    "sentence": "סניפי החברה בהם ניתן לבצע איסוף עצמי הינם בהתאם לרשימת הסניפים המפורטת באתר החברה.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "pickup",
+    "sentence": "איסוף עצמי מהסניף יתבצע בתוך 10 ימים ממועד הגעת ההזמנה לסניף.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "זמני משלוח | עד 5 ימי עסקים* | עד 8 ימי עסקים*",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אספקת הפריטים לאחד מסניפי החברה תתבצע עד 8 ימי עסקים (ייתכנו עיכובים) ממועד אישור ההזמנה על ידי החברה.",
+    "url": "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24"
+   }
+  ],
+  "extras_he": "מובהר עוד, כי אספקת המוצרים על ידי חברת השליחויות ליעדים מרוחקים תוכל להאריך את זמן אספקת המוצרים. לרשימת היעדים המרוחקים יש להיכנס לאתר חברת השליחויות.",
+  "fee_large_ils": null,
+  "fee_small_ils": 19.9,
+  "free_above_ils": 249,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://weshoes.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A8%D7%94-%D7%95%D7%94%D7%97%D7%9C%D7%A4%D7%94-23-05-24",
+   "https://weshoes.co.il/"
+  ],
+  "status": "ok"
+ },
+ "wlight": {
+  "checked_on": "2026-12-11",
+  "confidence": "medium",
+  "delivery_days_he": "עד 5 ימי עסקים",
+  "evidence": [
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם על הזמנה מעל 299 ש\"ח",
+    "url": "https://wlight.co.il/"
+   },
+   {
+    "field": "free_above_ils",
+    "sentence": "משלוח חינם על הזמנה מעל 299 ש\"ח",
+    "url": "https://wlight.co.il/site-terms/"
+   },
+   {
+    "field": "pickup",
+    "sentence": "המשתמש רשאי לבחור באספקת הפריטים המוזמנים ישירות לביתו ו/או באיסוף עצמי ממשרדי WELIGHT.",
+    "url": "https://wlight.co.il/site-terms/"
+   },
+   {
+    "field": "delivery_days_he",
+    "sentence": "אספקת הפריטים על ידי חברת השילוח תיעשה בתוך מספר ימים ממועד ביצוע ההזמנה באתר (עד 5 ימי עסקים).",
+    "url": "https://wlight.co.il/site-terms/"
+   }
+  ],
+  "extras_he": null,
+  "fee_large_ils": null,
+  "fee_small_ils": null,
+  "free_above_ils": 299,
+  "free_shipping": "above_amount",
+  "instalments_note_he": null,
+  "max_instalments": null,
+  "method": "policy_page",
+  "pickup": true,
+  "platform": "woocommerce",
+  "source_urls": [
+   "https://wlight.co.il/site-terms/",
+   "https://wlight.co.il/"
   ],
   "status": "ok"
  },
