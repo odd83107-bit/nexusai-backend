@@ -584,6 +584,7 @@
   {
     "platform": "woocommerce",
     "key": "trekmarket",
+    "price_from_page": "product",
     "name": "Trek Market",
     "base_url": "https://trekmarket.co.il",
     "site": "https://trekmarket.co.il",

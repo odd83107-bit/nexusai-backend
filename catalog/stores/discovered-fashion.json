@@ -508,6 +508,7 @@
   {
     "platform": "woocommerce",
     "key": "nitichic",
+    "price_from_page": "product",
     "name": "Niti Chic",
     "base_url": "https://nitichic.com",
     "site": "https://nitichic.com",
@@ -667,6 +668,7 @@
   {
     "platform": "woocommerce",
     "key": "kbfashion",
+    "price_from_page": "product",
     "name": "KB",
     "base_url": "https://kbfashion.co.il",
     "site": "https://kbfashion.co.il",
