@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import threading
 import time
 from typing import Any, Optional
 
@@ -24,19 +25,55 @@ def db_path():
     return os.environ.get("GROCERY_DB", os.path.join(HERE, "grocery.db"))
 
 
+_lock = threading.Lock()
+
+
+def _build(p, m):
+    db = sqlite3.connect("file:%s?mode=ro" % p.replace("\\", "/"), uri=True, check_same_thread=False)
+    cat = basket.Catalog(db)                       # ~10-20 s for 140k products: never on a user's request if avoidable
+    _cache.update(path=p, mtime=m, db=db, cat=cat)
+
+
+def _rebuild_bg(p, m):
+    def run():
+        with _lock:
+            if _cache["mtime"] != m:
+                try:
+                    _build(p, m)
+                except Exception:
+                    pass
+    threading.Thread(target=run, daemon=True).start()
+
+
 def get_db():
     p = db_path()
     if not os.path.exists(p):
         raise HTTPException(503, "מסד המחירים עדיין לא נטען")
     m = os.path.getmtime(p)
-    if _cache["path"] != p or _cache["mtime"] != m:
-        db = sqlite3.connect("file:%s?mode=ro" % p.replace("\\", "/"), uri=True, check_same_thread=False)
-        try:
-            cat = basket.Catalog(db)
-        except sqlite3.OperationalError:
-            raise HTTPException(503, "שכבת המוצרים עדיין לא נבנתה (products.py)")
-        _cache.update(path=p, mtime=m, db=db, cat=cat)
+    if _cache["db"] is not None and _cache["path"] == p and _cache["mtime"] != m:
+        _rebuild_bg(p, m)                          # the daily swap: keep serving the old catalogue until the new one is ready
+    elif _cache["db"] is None or _cache["path"] != p:
+        with _lock:
+            if _cache["db"] is None or _cache["path"] != p:
+                try:
+                    _build(p, m)
+                except sqlite3.OperationalError:
+                    raise HTTPException(503, "שכבת המוצרים עדיין לא נבנתה (products.py)")
     return _cache["db"], _cache["cat"]
+
+
+def warm_up():
+    """load the catalogue right after start-up so the first shopper does not wait."""
+    def run():
+        try:
+            if os.path.exists(db_path()):
+                get_db()
+        except Exception:
+            pass
+    threading.Thread(target=run, daemon=True).start()
+
+
+warm_up()
 
 
 class BasketRequest(BaseModel):
@@ -102,8 +139,13 @@ def get_branches(city: Optional[str] = None, chain: Optional[str] = None, limit:
             for r in db.execute(q, args)]
 
 
+_health = {"at": 0, "val": None}
+
+
 @router.get("/health")
 def get_health():
+    if _health["val"] is not None and time.time() - _health["at"] < 600:
+        return _health["val"]
     p = db_path()
     if not os.path.exists(p):
         return dict(ok=False, reason="no database")
@@ -113,9 +155,13 @@ def get_health():
               for r in db.execute("SELECT c.name,COUNT(b.id),MIN(b.prices_at),MAX(b.prices_at) FROM chains c LEFT JOIN branches b "
                                   "ON b.chain_id=c.id AND b.prices_at IS NOT NULL GROUP BY c.id")]
     newest = one("SELECT MAX(prices_at) FROM branches")
-    return dict(ok=True, branches=one("SELECT COUNT(*) FROM branches WHERE prices_at IS NOT NULL"), products=one("SELECT COUNT(*) FROM products"),
-                prices=one("SELECT COUNT(*) FROM prices"), newest=basket.fmt_time(newest),
-                stale=bool(newest and time.time() - newest > 36 * 3600), chains=chains)
+    d = os.path.dirname(os.path.abspath(p))
+    val = dict(ok=True, branches=one("SELECT COUNT(*) FROM branches WHERE prices_at IS NOT NULL"), products=one("SELECT COUNT(*) FROM products"),
+               prices=one("SELECT COALESCE(SUM(rows),0) FROM files WHERE kind LIKE 'price%'"), newest=basket.fmt_time(newest),
+               stale=bool(newest and time.time() - newest > 36 * 3600), chains=chains,
+               pictures_cached=os.path.exists(os.path.join(d, "images.db")), online_prices=os.path.exists(os.path.join(d, "online.db")))
+    _health.update(at=time.time(), val=val)
+    return val
 
 
 @router.get("/locate")

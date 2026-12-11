@@ -157,7 +157,7 @@ class Catalog:
             iid = r[0]
             toks = tokens_of(r[2])
             self.by_id[iid] = dict(id=iid, barcode=r[1], name=r[2], brand=r[3], category=r[4], size=r[5], size_unit=r[6],
-                                   weighted=r[7], nchains=r[8], toks=set(toks), ntoks=len(toks))
+                                   weighted=r[7], nchains=r[8], toks=set(toks), ntoks=len(toks), first=(toks[0] if toks else ""))
             for t in set(toks):
                 self.post.setdefault(t, []).append(iid)
         self.vocab = list(self.post)
@@ -266,6 +266,17 @@ def size_ok(prod, size):
     return prod["size_unit"] == size[1] and abs(prod["size"] - size[0]) <= max(1.0, 0.02 * size[0])
 
 
+# words that make a product a *different thing* from the plain staple ("פירורי לחם" is not bread)
+NOT_PLAIN = {"פירורי", "פירור", "מרוסק", "מרוסקות", "רסק", "מיובש", "חטיף", "קרוטונים", "פורס", "מבושל", "מבושלות", "בטעם", "טעם", "בושם",
+             "אבקת", "תחליף", "צעצוע", "משחק", "מארז", "קלוי", "קלויים", "חמוץ", "מחמצים", "ממרח", "עוגת", "עוגיות", "תבלין", "ריחן", "נוזל"}
+NOT_PLAIN_STEMS = {stem(w) for w in NOT_PLAIN}
+PRODUCE = {"עגבני", "מלפפון", "בצל", "גזר", "פלפל", "חסה", "בננ", "תפוח", "תפוז", "לימון", "אבוקדו", "חציל", "קישוא", "כרוב", "ברוקולי",
+           "כרובית", "בטטה", "סלק", "אגס", "ענבים", "אבטיח", "מלון", "נקטרינ", "שזיף", "אפרסק", "תפוח אדמה"}
+# default meaning of a bare staple word: ordered preferences, each applied only if something matches
+DEFAULTS = {"חלב": [{"3%"}], "לחם": [{"אחיד"}, {"פרוס"}], "ביצ": [{"l"}], "קוטג": [{"5%"}], "יוגורט": [], "גבינה": []}
+EGG_DEFAULT_PACK = (12.0, "unit")
+
+
 def resolve_line(cat, line, avail, drop_brand=False):
     """avail: {item_id: n branches in region that carry it}.
     -> dict(status ok|missing, set=[prod], note, question)"""
@@ -289,6 +300,16 @@ def resolve_line(cat, line, avail, drop_brand=False):
     if not ids:
         return dict(status="missing", set=[], line=line, unknown=unknown)
     prods = [cat.by_id[i] for i in ids]
+    qstems = set(toks)
+    plain = [p for p in prods if not (p["toks"] & NOT_PLAIN_STEMS) or (p["toks"] & NOT_PLAIN_STEMS) <= qstems]
+    prods = plain or prods
+    bare = len([t for t in toks if not re.fullmatch(r"[\d.]+%?", t)]) == 1 and not any(t.endswith("%") for t in toks)
+    if len(toks) <= 2:                                   # the staple must be the HEAD of the name: "פורס ביצים" is not eggs
+        head = [p for p in prods if p["first"] == toks[0]]
+        prods = head or prods
+    if bare and toks[0] in PRODUCE and line["qty_unit"] != "kg" and any(p["weighted"] for p in prods):
+        line["qty_unit"] = "kg"                          # fresh produce by the kilo
+        note = (note or "") + " חושב לפי ק\"ג"
     if line["qty_unit"] == "kg":
         w = [p for p in prods if p["weighted"]]
         if w:
@@ -301,7 +322,16 @@ def resolve_line(cat, line, avail, drop_brand=False):
         return len([t for t in p["toks"] if t not in qset and not t.isdigit() and not re.fullmatch(r"[\d.]+%?", t)
                     and not t.endswith("%") and len(t) > 1 and t not in UNITW])
     mn = min(extra(p) for p in prods)
-    prods = [p for p in prods if extra(p) <= mn + 1]
+    strict = line["qty_unit"] == "kg" or (bare and toks[0] in PRODUCE)
+    prods = [p for p in prods if extra(p) <= (mn if strict else mn + 1)]
+    if bare and toks[0] in DEFAULTS:
+        for pref in DEFAULTS[toks[0]]:
+            pick = [p for p in prods if p["toks"] & pref]
+            if pick:
+                prods = pick
+        if toks[0] == "ביצ" and not line["size"]:
+            sized = [p for p in prods if p["size"] == EGG_DEFAULT_PACK[0] and p["size_unit"] == "unit"]
+            prods = sized or prods
     question = None
     if len(toks) == 1 and len(prods) >= 5 :
         freq = {}
@@ -416,6 +446,9 @@ def line_cost(prod, price_row, qty, qunit, promos, include_club=False):
     return tot, p, price
 
 
+CAND_CAP = 400
+
+
 def price_basket(db, cat, lines, branches, now=None, drop_brand=False):
     now = now or int(time.time())
     bids = [b["id"] for b in branches]
@@ -434,6 +467,7 @@ def price_basket(db, cat, lines, branches, now=None, drop_brand=False):
                     ids, _ = cat.candidates(toks[:k])
                     if ids:
                         break
+            ids = set(sorted(ids, key=lambda i: -cat.by_id[i]["nchains"])[:CAND_CAP])    # most widely sold first
             pre.append(ids)
             all_ids |= ids
     avail = {}

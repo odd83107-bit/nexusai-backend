@@ -211,15 +211,34 @@ def read_page(body: str) -> tuple[dict | None, str]:
     return product, crumbs
 
 
-def _offer(product: dict) -> tuple[float, str, bool]:
-    offers = product.get("offers")
-    offer = offers[0] if isinstance(offers, list) and offers else offers if isinstance(offers, dict) else {}
-    raw = offer.get("price") or offer.get("lowPrice") or 0
+def _number(raw) -> float:
     try:
-        price = float(str(raw).replace(",", ""))
+        return float(str(raw).replace(",", ""))
     except ValueError:
-        price = 0.0
-    return price, str(offer.get("priceCurrency") or "ILS"), "OutOfStock" not in str(offer.get("availability") or "")
+        return 0.0
+
+
+def _offer(product: dict) -> tuple[float, str, bool]:
+    """Price, currency and stock of a Product. `offers` may be one offer or a list (Yoast), and the price may sit in
+    `price`, `lowPrice` or `priceSpecification` (one object or a list; the lowest positive one is the shopper's price)."""
+    offers = product.get("offers")
+    if isinstance(offers, dict) and isinstance(offers.get("offers"), list):      # AggregateOffer with its offers inside
+        offers = offers["offers"] + [offers]
+    offers = offers if isinstance(offers, list) else [offers] if isinstance(offers, dict) else []
+    prices, currency, stock = [], "", []
+    for offer in offers:
+        if not isinstance(offer, dict):
+            continue
+        specs = offer.get("priceSpecification")
+        specs = specs if isinstance(specs, list) else [specs] if isinstance(specs, dict) else []
+        for source in [offer, *[x for x in specs if isinstance(x, dict)]]:
+            value = _number(source.get("price") or source.get("lowPrice") or 0)
+            if value > 0:
+                prices.append(value)
+                currency = currency or str(source.get("priceCurrency") or offer.get("priceCurrency") or "")
+                break
+        stock.append("OutOfStock" not in str(offer.get("availability") or ""))
+    return (min(prices) if prices else 0.0), (currency or "ILS"), (any(stock) if stock else True)
 
 
 def _path_category(path: str) -> str:
@@ -292,6 +311,9 @@ class SitemapLdStore:
             nonlocal errors
             try:
                 r = await client.get(url, timeout=40)
+            except httpx.TooManyRedirects:       # one page redirecting in a circle: skip that page, keep the crawl
+                await asyncio.sleep(DELAY)
+                return None
             except httpx.TransportError:
                 r = None
             await asyncio.sleep(DELAY)

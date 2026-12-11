@@ -65,6 +65,38 @@ class TestResolution(unittest.TestCase):
         self.assertIsNone(r["question"])
 
 
+class TestDefaults(unittest.TestCase):
+    """bare staple words mean the usual product (owner's browser tester, 11.12)"""
+    @classmethod
+    def setUpClass(cls):
+        cls.db = fixture.build(); cls.cat = basket.Catalog(cls.db)
+        cls.avail = {r[0]: r[1] for r in cls.db.execute("SELECT item_id,COUNT(*) FROM prices GROUP BY 1")}
+
+    def top(self, raw):
+        ln = basket.parse_line(raw)
+        r = basket.resolve_line(self.cat, ln, self.avail)
+        return [p["name"] for p in r["set"]], ln
+
+    def test_bread_is_not_breadcrumbs(self):
+        names, _ = self.top("לחם")
+        self.assertTrue(all("פירורי" not in n for n in names)); self.assertIn("אחיד", names[0])
+
+    def test_12_eggs_is_a_tray_of_L(self):
+        names, _ = self.top("12 ביצים")
+        self.assertEqual(names[0], "ביצים L תבנית 12 יחידות"); self.assertTrue(all("פורס" not in n for n in names))
+
+    def test_tomatoes_are_fresh_by_the_kilo(self):
+        names, ln = self.top("עגבניות")
+        self.assertEqual(names, ["עגבניה"]); self.assertEqual(ln["qty_unit"], "kg")
+
+    def test_cottage_default_5_percent_and_milk_3(self):
+        self.assertIn("5%", self.top("קוטג'")[0][0]); self.assertIn("3%", self.top("חלב")[0][0])
+        self.assertIn("שטראוס", " ".join(self.top("קוטג' שטראוס")[0]))        # explicit brand still wins
+
+    def test_explicit_wins_over_default(self):
+        self.assertIn("M", self.top("12 ביצים M")[0][0]); self.assertIn("1%", self.top("חלב 1%")[0][0])
+
+
 class TestPromos(unittest.TestCase):
     P = lambda self, **k: dict(dict(min_qty=1, price=None, rate=None, reward=1, gift=0, club=0, coupon=0, min_purchase=None, days="", hours="", desc="x"), **k)
 
