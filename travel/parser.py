@@ -311,7 +311,17 @@ _AMENITIES = [(r"(?<![א-ת])[בלו]?ספא(?![א-ת])|(?<![a-z])spa(?![a-z])",
 # query carries a travel word or a date.
 PRODUCT_PROBE = None
 
-_EMPTY = ["time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_REQUESTS = [
+    ("pets", r"(?<![א-ת])(?:עם\s+|ו)?(?:ה)?(?:כלבים|כלבה|כלב|חתולים|חתולה|חתול|חיות מחמד|חיית מחמד|בעלי חיים|בעל חיים)(?![א-ת])(?:\s+שלי)?|(?<![a-z])(?:with (?:a |my )?)?(?:dogs?|cats?|pets?)(?![a-z])|pet[- ]friendly|dog[- ]friendly"),
+    ("access", r"(?<![א-ת])(?:(?:נגיש|נגישה|נגישות)(?:\s+[לב]?כ(?:יסא|סא) גלגלים)?|[לב]?כ(?:יסא|סא) גלגלים|נכה|נכים|מוגבל בניידות)(?![א-ת])|wheelchair|accessible"),
+    ("parking", r"(?<![א-ת])[בל]?(?:חניה|חנייה)(?![א-ת])|(?<![a-z])parking(?![a-z])"),
+    ("kosher", r"(?<![א-ת])(?:כשר|כשרה|כשרות)(?![א-ת])|(?<![a-z])kosher(?![a-z])"),
+    ("cot", r"(?<![א-ת])(?:עריסה|מיטת תינוק|מיטת תינוקות)(?![א-ת])|(?<![a-z])(?:crib|baby cot)(?![a-z])"),
+    ("view", r"נוף לים|נוף להר|נוף לכנרת|(?<![a-z])sea view(?![a-z])"),
+]
+_REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף"}
+
+_EMPTY = ["requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -723,6 +733,15 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["rooms"] = _num(mm.group(1)) if mm.group(1) else 1
         w = _blank(w, mm.start(), mm.end())
 
+    # ---- special requests we cannot filter by: we notice them and say so (never silently dropped)
+    reqs: List[str] = []
+    for key, rx in _REQUESTS:
+        mq = re.search(rx, w)
+        if mq:
+            reqs.append(key)
+            w = _blank(w, mq.start(), mq.end())
+    out["requests"] = reqs or None
+
     # ---- board basis and amenities (stays)
     bl, al = [], []
     for rx, code in _BOARDS:
@@ -779,7 +798,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     f = any(_is_word(x, _FLIGHT_W) for x in eff)
     s = any(_is_word(x, _STAY_W) for x in eff)
     tw = any(_is_word(x, _TRAVEL_W) for x in eff)
-    prod = any(_is_word(x, _PRODUCT_W) for x in allw)
+    prod = any(_is_word(x, _PRODUCT_W) for x in toks)        # words already explained as a request ("כיסא גלגלים") do not count
     places = _find_places(toks, False)
     # weak words need a travel signal next to them (see the vocabulary note)
     strong = f or s or tw                              # strong words only: weak words never enable typo repair
@@ -931,6 +950,8 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
                 out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
             except (TypeError, ValueError):
                 pass
+        elif k == "requests" and isinstance(v, list):
+            out[k] = [x for x in v if x in ("pets", "access", "parking", "kosher", "cot", "view")][:6]
         elif k in ("time_out", "time_ret") and isinstance(v, dict):
             try:
                 ok_ = all(re.fullmatch(r"\d\d:\d\d", str(v.get(x, ""))) for x in ("from", "to"))
@@ -1104,7 +1125,9 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     dest = explicit.get("destination")
     foreign = dest is not None and not dest["domestic"]
     # a foreign place alone ("ברצלונה", "פריז ב-3 במרץ") is travel; a place inside other words ("כדור ברצלונה") is not
-    is_travel = (not prod) and (intent != "unknown" or (foreign and (only_place or bool(base))) or tw or bool(base and awaiting))
+    dated = any(explicit.get(k) is not None for k in ("depart", "ret", "month", "holiday", "nights", "window", "hmonth"))
+    is_travel = (not prod) and (intent != "unknown" or (foreign and (only_place or bool(base) or dated)) or tw
+                                or bool(base and awaiting))
     if is_travel and PRODUCT_PROBE is not None and not base and not strong_word and not any(
             explicit.get(k) is not None for k in ("depart", "ret", "month", "holiday", "nights", "dep_day", "ret_day")):
         try:

@@ -275,6 +275,18 @@ def test_no_airport_place_is_not_shown_as_a_flight_destination():
     assert answer("טיסה לאילת", None, TODAY)["understood"].startswith("טיסה: תל אביב ← אילת")
 
 
+def test_special_requests_are_noted_not_dropped():
+    a = answer("מלון באילת 24 בדצמבר עד 31 בדצמבר לזוג עם כלב", None, TODAY)
+    assert a["slots"]["requests"] == ["pets"]
+    assert a["notes"] == ["ביקשתם להגיע עם בעל חיים. אין לנו מידע אם המלון מקבל בעלי חיים — כדאי לבדוק מול המלון לפני ההזמנה."]
+    b = answer("מלון באילת 24-26.12 חניה כשר נגיש", None, TODAY)
+    assert b["slots"]["requests"] == ["access", "parking", "kosher"]
+    assert len(b["notes"]) == 3 and b["notes"][0].startswith("ביקשתם") and "המלון" in b["notes"][0]
+    f = answer("טיסה לאתונה ב-3 במרץ כיוון אחד עם כלב", None, TODAY)
+    assert f["notes"] == ["ביקשתם להגיע עם בעל חיים. אין לנו מידע על הובלת בעל חיים בטיסה — כדאי לבדוק מול חברת התעופה לפני ההזמנה."]
+    assert answer("מלון באילת 24-26.12", None, TODAY)["notes"] == []
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

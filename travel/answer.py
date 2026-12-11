@@ -48,7 +48,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "rooms": s["rooms"], "flexible": s["flexible"], "direct_only": s.get("direct_only"),
         "cheapest": True, "cheapest_said": bool(s.get("cheapest_said")), "budget": s.get("budget"),
         "cabin": s.get("cabin"), "extra_places": s.get("extra_places") or [],
-        "boards": s.get("boards") or [], "amenities": s.get("amenities") or [],
+        "boards": s.get("boards") or [], "amenities": s.get("amenities") or [], "requests": s.get("requests") or [],
     }
     if s.get("holiday"):
         from .hebcal import HOLIDAY_HE
@@ -137,6 +137,15 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
                                          or s["destination"].get("code") in ("TIB", "DSE", "JRS"))):
         cards = build_cards(s)
     notes = []
+    who = "חברת התעופה" if r["intent"] == "flight" else "המלון"
+    from .parser import _REQUEST_HE
+    for key in sl.get("requests") or []:
+        if key == "pets":
+            notes.append("ביקשתם להגיע עם בעל חיים. אין לנו מידע על הובלת בעל חיים בטיסה — כדאי לבדוק מול חברת התעופה לפני ההזמנה."
+                         if r["intent"] == "flight" else
+                         "ביקשתם להגיע עם בעל חיים. אין לנו מידע אם המלון מקבל בעלי חיים — כדאי לבדוק מול המלון לפני ההזמנה.")
+        else:
+            notes.append("ביקשתם %s. לא סיננו לפי זה ואין לנו מידע — כדאי לבדוק מול %s." % (_REQUEST_HE[key], who))
     if sl.get("extra_places"):
         notes.append("ביקשתם כמה יעדים. בשלב זה אנחנו מחפשים יעד אחד בכל חיפוש — חיפשנו את %s; את %s אפשר לחפש בנפרד."
                      % (sl["destination"]["name_he"] if sl["destination"] else "הראשון", " ו".join(sl["extra_places"])))
