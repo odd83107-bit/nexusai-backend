@@ -468,8 +468,9 @@ def test_live_status_says_what_each_source_did():
         assert a["live_status"]["flights"]["sources"][0]["state"] == "not_covered"
         # stays
         a = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), svc(FakeHttp(ALL)))
-        assert a["live_status"]["stays"]["sources"] == [
-            {"source": "fattal", "name_he": "פתאל", "state": "answered", "count": 1, "cached": False}]
+        srcs = a["live_status"]["stays"]["sources"]
+        assert isinstance(srcs[0].pop("elapsed_ms"), int) and srcs == [
+            {"source": "fattal", "name_he": "פתאל", "state": "answered", "count": 1, "cached": False, "reason": None}]
         a = add_live(answer("מלון בסופיה 19-21 בינואר", None, TODAY), svc(FakeHttp({})))
         assert a["live_status"]["stays"]["asked"] is False and a["live_status"]["stays"]["reason"] == "no_live_source_for_this_search"
     with env(TRAVEL_LIVE_ELAL="0"):
@@ -494,7 +495,7 @@ def test_slow_source_is_not_silenced_and_lands_in_cache():
         a = add_live(answer("מלון בתל אביב 19-21 בינואר", None, TODAY), s)
         st = a["live_status"]["stays"]
         assert a["stays"] == [] and st["sources"][0]["state"] == "timeout" and st["retry_after_sec"] == 6
-        assert st["note"].startswith("הבדיקה אצל פתאל לוקחת יותר זמן מהרגיל") and a["providers"]     # links still shown
+        assert st["note"].startswith("פתאל עדיין בודק — התשובה בדרך") and a["providers"]     # links still shown
         assert not s.breakers["fattal"].open()                # one slow city does not silence the source
         # another city right behind it is served while Tel Aviv is still in flight
         b = add_live(answer("מלון באילת 19-21 בינואר", None, TODAY), s)

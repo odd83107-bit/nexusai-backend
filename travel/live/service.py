@@ -12,6 +12,7 @@ Guarantees:
 from __future__ import annotations
 
 import concurrent.futures as _cf
+import time as _time
 import datetime as _dt
 from typing import Any, Callable, Dict, List, Optional
 
@@ -52,6 +53,12 @@ class LiveService:
             from .http import request            # imported only when a live call is really about to happen
             self._http = request
         return self._http
+
+    def _timed(self, a: FareAdapter, q: Any, st: Dict[str, Any], t0: float) -> List[Any]:
+        try:
+            return self._one(a, q, st)
+        finally:
+            st["elapsed_ms"] = int((_time.monotonic() - t0) * 1000)      # from the start of this search, queue included
 
     def _one(self, a: FareAdapter, q: Any, st: Dict[str, Any]) -> List[Any]:
         """Fetch from one source. `st` receives the outcome: answered | empty | failed | busy."""
@@ -110,7 +117,8 @@ class LiveService:
             return []
         if self._pool is None:
             self._pool = _cf.ThreadPoolExecutor(max_workers=6, thread_name_prefix="travel-live")
-        futs = [self._pool.submit(self._one, a, q, st) for a, st in active]
+        t0 = _time.monotonic()
+        futs = [self._pool.submit(self._timed, a, q, st, t0) for a, st in active]
         items: List[Any] = []
         try:
             for f in _cf.as_completed(futs, timeout=self._overall):
@@ -120,10 +128,17 @@ class LiveService:
                     pass
         except _cf.TimeoutError:
             pass
+        for _a, st in active:                        # the answer is not in yet: say so, with the time we waited
+            if st["state"] == "timeout":
+                st["elapsed_ms"] = int((_time.monotonic() - t0) * 1000)
         return items
 
     def take_status(self, q: Any) -> List[Dict[str, Any]]:
-        return [dict(x) for x in self._status_of.pop(id(q), [])]
+        out = [dict(x) for x in self._status_of.pop(id(q), [])]
+        for x in out:                                  # one machine-readable reason per source
+            if "reason" not in x:
+                x["reason"] = {"timeout": "timeout", "busy": "busy", "empty": "no_results"}.get(x["state"])
+        return out
 
     def search(self, q: FareQuery, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """`only` = source names to ask (two-stage fill: the page asks israir first, then elal; the cache makes a
@@ -423,7 +438,8 @@ def _note(kind: str, status: List[Dict[str, Any]], found: int) -> Optional[str]:
     if bad:
         parts.append("לא הצלחנו לבדוק כרגע את %s" % " ואת ".join(bad))
     if slow:
-        parts.append("הבדיקה אצל %s לוקחת יותר זמן מהרגיל, נסו שוב בעוד כמה שניות" % " ואצל ".join(slow))
+        parts.append("%s עדיין בודק — התשובה בדרך, נסו שוב בעוד כמה שניות" % " ו".join(slow) if len(slow) == 1 else
+                     "%s עדיין בודקים — התשובה בדרך, נסו שוב בעוד כמה שניות" % " ו".join(slow))
     if not parts:
         return None
     tail = "אפשר לבדוק באתרים שבקישורים למטה." if not found else ""
