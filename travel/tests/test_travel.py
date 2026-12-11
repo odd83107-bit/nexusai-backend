@@ -349,6 +349,12 @@ def test_same_day_return_and_people_total_notes():
     assert answer("מלון ל-3 אנשים כולל ילד בן 5 באילת 19-21.1", None, TODAY)["notes"] == []
 
 
+def test_season_window_is_stated():
+    a = answer("מלון ביוון בקיץ לשבועיים", None, TODAY)
+    assert "בקיץ: 1.7.2027–31.8.2027 (תאריך משוער)" in a["understood"]
+    assert answer("טיסה לפריז בקיץ", None, TODAY)["question"].startswith("לכמה ימים? התקופה היא 1.7–31.8.2027")
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

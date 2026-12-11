@@ -125,7 +125,7 @@ HOLIDAYS: Dict[str, Tuple[str, int, int]] = {
     "pesach": ("nisan", 15, 7), "purim": ("adar2", 14, 1), "shavuot": ("sivan", 6, 1), "rosh": ("tishrei", 1, 2),
     "yomkippur": ("tishrei", 10, 1), "sukkot": ("tishrei", 15, 8), "hanukkah": ("kislev", 25, 8),
 }
-HOLIDAY_HE = {"pesach": "פסח", "sukkot": "סוכות", "rosh": "ראש השנה", "hanukkah": "חנוכה", "purim": "פורים",
+HOLIDAY_HE = {"season": "תקופה", "pesach": "פסח", "sukkot": "סוכות", "rosh": "ראש השנה", "hanukkah": "חנוכה", "purim": "פורים",
               "shavuot": "שבועות", "yomkippur": "יום כיפור"}
 
 

@@ -333,7 +333,7 @@ def _time_role(t: str, pos: int) -> str:
     """A time of day belongs to the return if a return word came shortly before it with no departure word after it."""
     ctx = t[max(0, pos - 32):pos]
     m = None
-    for m in re.finditer(r"חזרה|חזור|חוזר|חוזרים|return|back", ctx):
+    for m in re.finditer(r"חזרה|חזור|חוזר|חוזרים|להיפך|להפך|return|back", ctx):
         pass
     if m is None:
         return "out"
@@ -471,6 +471,9 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
 
     eat(r"(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)",
         lambda g: ("d", _resolve(int(g.group(3)), int(g.group(2)), int(g.group(1)), today)))
+    eat(r"(?<![א-ת])בין\s+(?:ה\s*)?(\d{1,2})\s+ל\s*(?:ה\s*)?(\d{1,2})\s+" + _MON_RE, lambda g: _range(g, today))
+    eat(r"(?<![a-z])between\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+and\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?" + _MON_RE,
+        lambda g: _range(g, today))
     eat(r"(?<!\d)(\d{1,2})\s*(?:-|עד|to|until|till|through)\s*(?:ה\s*)?(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?" + _MON_RE,
         lambda g: _range(g, today))
     eat(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?" + _MON_RE + r"(?:\s+(\d{4}))?",
@@ -519,7 +522,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     rel(r"(?<![א-ת])[בל]?סוף החודש(?![א-ת])", end_of_month, True)
     rel(r"(?<![א-ת])מ(?:ה)?יום\s+ה?(ראשון|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
         lambda g: _next_weekday(today, _WD[g.group(1)]), False, "w")
-    rel(r"(?<![א-ת])ב(ראשון|שלישי|רביעי|חמישי|שישי)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
+    rel(r"(?<![א-ת])ב(ראשון|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
         lambda g: _next_weekday(today, _WD[g.group(1)]), False, "w")
     rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
         lambda g: _next_weekday(today, _WD[g.group(1) or g.group(2)]), False, "w")
@@ -537,7 +540,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         nonlocal approx
         u = g.group(2)
         n = _num(g.group(1)) if g.group(1) else 1
-        if u in ("שבועיים", "חודשיים"):
+        if u in ("שבועיים", "חודשיים", "יומיים"):
             n = 2
         if u.startswith("שבוע") or u.startswith("week"):
             return today + _dt.timedelta(days=7 * n)
@@ -545,7 +548,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             approx = True
             return today + _dt.timedelta(days=30 * n)
         return today + _dt.timedelta(days=n)
-    rel(r"(?<![א-ת])ב?עוד\s+(?:" + _NUM + r"\s+)?(שבועיים|חודשיים|ימים|יום|שבועות|שבוע|חודשים|חודש)(?![א-ת])", in_n)
+    rel(r"(?<![א-ת])ב?עוד\s+(?:" + _NUM + r"\s+)?(שבועיים|חודשיים|יומיים|ימים|יום|שבועות|שבוע|חודשים|חודש)(?![א-ת])", in_n)
     rel(r"(?<![a-z])in\s+(?:" + _NUM + r"\s+)?(days?|weeks?|months?)(?![a-z])", in_n)
     rel(r"(?<![א-ת])ב?שבוע הבא|next week", lambda g: _next_weekday(today, 6), True)
     mm = re.search(r"(?<![א-ת])ב?חודש הבא|next month", w)
@@ -553,6 +556,20 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         nm = today.month % 12 + 1
         out["month"] = "%04d-%02d" % (today.year + (1 if today.month == 12 else 0), nm)
         w = _blank(w, mm.start(), mm.end())
+    ms = re.search(r"(?<![א-ת])(?<!תל )(?<!תל-)[בל]?(קיץ|חורף|אביב|סתיו|חופש הגדול|חופשה הגדולה)(?![א-ת])", w)
+    if ms and not found:
+        season = {"קיץ": ((7, 1), (8, 31)), "חופש הגדול": ((7, 1), (8, 31)), "חופשה הגדולה": ((7, 1), (8, 31)),
+                  "חורף": ((12, 1), (2, 28)), "אביב": ((4, 1), (5, 31)), "סתיו": ((10, 1), (11, 30))}[ms.group(1)]
+        for yr in (today.year - 1, today.year, today.year + 1):
+            a0 = _dt.date(yr, season[0][0], season[0][1])
+            b0 = _dt.date(yr + (1 if season[1][0] < season[0][0] else 0), season[1][0], season[1][1])
+            if b0 >= today:
+                out["window"] = [max(a0, today).isoformat(), b0.isoformat()]
+                out["holiday"], out["holiday_range"] = "season", [max(a0, today).isoformat(), b0.isoformat()]
+                out["holiday_label"] = "ב" + ms.group(1) if ms.group(1)[0] != "ח" or ms.group(1) == "חורף" else "בחופש הגדול"
+                approx = True
+                w = _blank(w, ms.start(), ms.end())
+                break
     mm = re.search(r"(?<![א-ת])[בל]?(סוף|אמצע|תחילת)\s+(?:של\s+)?" + _MONF_RE + r"|(?<![a-z])(early|mid|late|end of)\s+" + _MON_EN_RE, w)
     if mm:
         mod = mm.group(1) or mm.group(4)
@@ -579,7 +596,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         if d is None:
             continue
         ctx = t[max(0, pos - 16):pos]
-        if re.search(r"(חזרה|חוזר|חוזרים|return|back|until|עד|checkout|check out|עזיבה)\s*(?:ב|ל|ה)?\s*$", ctx):
+        if re.search(r"(חזרה|חוזר|חוזרים|להיפך|להפך|return|back|until|עד|checkout|check out|עזיבה)\s*(?:ב|ל|ה)?\s*$", ctx):
             if item[0] == "w" and depart is not None:
                 while d <= depart:
                     d += _dt.timedelta(days=7)
