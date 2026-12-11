@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from agent import PROVIDER_NAMES, AmazonAgent, ProductResult, VariationResult, _detect_intent, _has_negative_match
 
-BUILD_TAG = "2026-12-10-v55-travel-purpose"
+BUILD_TAG = "2026-12-11-v56-engine-theme2"
 
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -700,6 +700,14 @@ _QA_GATE = asyncio.Semaphore(1)
 _qa_waiting = 0
 
 
+def _qa_answer(q: str, limit: int, vertical: str) -> dict:
+    """The whole routed answer for one vertical (relaxed words, other kinds, what the text was read as)."""
+    try:
+        return dict(catalog_index.search_live(q, limit, live=(vertical,), group_models=True))
+    except Exception as exc:                                       # never worse than the plain search
+        return {"results": catalog_index.search(q, limit, vertical=vertical, group_models=True), "error": str(exc)}
+
+
 @app.get("/qa/search")
 async def qa_search(q: str, vertical: str = "electronics", limit: int = 12) -> dict:
     """For the test sessions: the same grouped search the site runs, on any crawled vertical, open or closed. Read-only."""
@@ -712,10 +720,12 @@ async def qa_search(q: str, vertical: str = "electronics", limit: int = 12) -> d
     try:
         async with _QA_GATE:
             started = time.perf_counter()
-            hits = await asyncio.to_thread(catalog_index.search, q, min(limit, 30), vertical=vertical, group_models=True)
+            answer = await asyncio.to_thread(_qa_answer, q, min(limit, 30), vertical)
     finally:
         _qa_waiting -= 1
-    return {"query": q, "vertical": vertical, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits), "results": hits}
+    hits = answer.get("results") or []
+    answer.update({"query": q, "vertical": vertical, "ms": round((time.perf_counter() - started) * 1000, 1), "count": len(hits)})
+    return answer
 
 
 @app.get("/catalog/search")
