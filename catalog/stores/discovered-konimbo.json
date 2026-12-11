@@ -1495,5 +1495,17 @@
     "site": "https://www.smart-deal.co.il",
     "vertical": "electronics",
     "notes": "owner's list 11.12.2026; 4/4 prices vs pages, order form"
+  },
+  {
+    "platform": "konimbo",
+    "key": "rde",
+    "name": "ר.ד.א",
+    "base_url": "https://www.rde.co.il",
+    "site": "https://www.rde.co.il",
+    "vertical": "electronics",
+    "products": 2300,
+    "priced_share": 1.0,
+    "what_it_sells": "מוצרי חשמל, מטבח, מחשוב ואביזרים",
+    "notes": "robots.txt Crawl-delay 10. נבדק 11.12.2026: 6/6 מחירים זהים לדף, כפתור 'קנה עכשיו', משלוח עד הבית או לנקודת מסירה, זמן אספקה עד 5 ימי עסקים, אפשרות איסוף עצמי בסניפים. דגם יצרן בכותרת (LAV6900, BH9875)."
   }
 ]

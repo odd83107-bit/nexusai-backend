@@ -100,3 +100,6 @@ zvz
 vidadesign
 terminal
 modu
+
+# electronics (owner list, 11.12.2026), Konimbo
+rde
