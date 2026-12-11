@@ -847,8 +847,16 @@ reg_path, cat, pend_path, hash_path, running_path = sys.argv[1:6]
 batch = int(sys.argv[6])
 reg = [json.loads(l) for l in open(reg_path) if l.strip()]
 have = {}
-if os.path.exists(cat):
-    have = dict(sqlite3.connect(cat).execute("SELECT store, COUNT(*) FROM products GROUP BY store").fetchall())
+try:
+    # Read-only, and wait if a merge is writing: on 11 Dec a read during a merge came back empty, every live store
+    # then looked new, and about 250 long-live stores were crawled again in the new-store lane.
+    con = sqlite3.connect("file:%s?mode=ro" % cat, uri=True, timeout=120)
+    have = dict(con.execute("SELECT store, COUNT(*) FROM products GROUP BY store").fetchall())
+    con.close()
+except Exception:
+    have = {}
+if len(have) < 50:
+    sys.exit(0)          # the catalogue could not be read properly: decide nothing this time
 def load(p):
     try:
         return json.load(open(p))
