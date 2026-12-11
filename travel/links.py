@@ -7,8 +7,8 @@ VERIFICATION STATUS (read before trusting a format; honest, checked 2026-12-10):
             The searchresults.html path, ss, group_children, age, lang, label are NOT in the docs we could read.
   expedia   PARTIAL  Expedia Group's Travel Redirect API doc shows a Hotel-Search link with startDate, endDate, adults,
             locale, currency (https://developers.expediagroup.com/travel-redirect-api/api/shopping-apis/lodging-listings).
-            `destination`, children and the affiliate parameter are NOT documented there; we send no children and
-            use `camref` only when EXPEDIA_CAMREF is set (owner: replace with the link your Expedia programme gives).
+            `destination`, children and the affiliate parameter are NOT documented there; we send children as below and
+            use `camref` only when EXPEDIA_CAMREF is set; children=1_5,1_8 (room_age, comma) WAS verified in Chrome 11.12.2026 (4 travelers, ages 5 and 8 filled in) (owner: replace with the link your Expedia programme gives).
   aviasales PARTIAL  Travelpayouts says a Data API ticket "link" is appended to https://www.aviasales.com/ and turned into a
             partner link with their deep-link form (https://support.travelpayouts.com/hc/en-us/articles/203956163).
             The support site returned 403 to our reader, so the path pattern (/search/TLV1501SOF2201<adults>), the extra
@@ -137,8 +137,11 @@ def expedia(s: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if _env("EXPEDIA_CAMREF"):
         q.append(("camref", _env("EXPEDIA_CAMREF")))
     note = ""
-    if s["children"] or s["infants"]:
-        note = " הילדים לא מועברים בקישור; מוסיפים אותם באתר."
+    ages = _ages_for_hotels(s)
+    if ages:                                   # verified in a real browser 11.12.2026: children=1_5,1_8 = room 1, ages 5 and 8
+        q.append(("children", ",".join("1_%d" % a for a in ages)))
+        if s["unknown_ages"]:
+            note = " גיל הילדים לא נאמר, הוצב 8; אפשר לתקן באתר."
     url = "https://www.expedia.com/Hotel-Search?" + urlencode(q + UTM)
     return _card("expedia", "Expedia", url, "מלונות וחבילות; כדאי להשוות מחיר כולל מיסים." + note,
                  bool(_env("EXPEDIA_CAMREF")), "provider")

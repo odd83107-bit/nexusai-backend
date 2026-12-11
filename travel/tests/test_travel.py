@@ -484,6 +484,12 @@ def test_package_estimate_and_summary():
     assert a["understood"].startswith("טיסה + מלון: תל אביב ← פריז | יציאה 10.03.2027 | חזרה 14.03.2027")
 
 
+def test_expedia_link_carries_children():
+    a = answer("מלון בפריז 10-14 במרץ זוג ושני ילדים בני 5 ו-8", None, TODAY)
+    u = next(c["url"] for c in a["providers"] if c["id"] == "expedia")
+    assert "children=1_5%2C1_8" in u and "adults=2" in u and "startDate=2027-03-10" in u
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
