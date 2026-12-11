@@ -23,6 +23,28 @@
    "https://www.ace.co.il/stores"
   ]
  },
+ "acord": {
+  "addresses": [
+   "רבי יהודה הנשיא 8, מודיעין עילית",
+   "רב תנחומא 4, בית שמש"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "אקורד",
+  "phone": [
+   "0526933666"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://acord.co.il",
+   "https://acord.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://acord.co.il/support/"
+  ]
+ },
  "ahavail": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -37,6 +59,47 @@
   "source_url": [
    "https://www.ahava.co.il/",
    "https://www.ahava.co.il/policies/shipping-policy"
+  ]
+ },
+ "albatross": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "skyline@albatross.co.il"
+  ],
+  "name": "אלבטרוס",
+  "phone": [
+   "099540066"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://albatross.co.il",
+   "https://albatross.co.il/contact/"
+  ]
+ },
+ "alefbooks": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@alefbooks.co.il"
+  ],
+  "name": "אלף הוצאה לאור",
+  "phone": [
+   "0523951920"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://alefbooks.co.il",
+   "https://alefbooks.co.il/contact/",
+   "https://alefbooks.co.il/about/"
   ]
  },
  "allbikes": {
@@ -148,6 +211,121 @@
    "https://www.annna-fashion.co.il/"
   ]
  },
+ "aradtextile": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "ערד טקסטיל",
+  "phone": [
+   "1800200424",
+   "048438594",
+   "046362709",
+   "0522565634"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.aradtextile.com",
+   "https://www.aradtextile.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.aradtextile.com/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://www.aradtextile.com/%d7%a1%d7%a0%d7%99%d7%a4%d7%99%d7%9d/"
+  ]
+ },
+ "arista": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 7 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "עריסטה",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://arista.co.il",
+   "https://arista.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://arista.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://arista.co.il/%d7%9e%d7%99-%d7%90%d7%a0%d7%97%d7%a0%d7%95/"
+  ]
+ },
+ "aronharel": {
+  "addresses": [
+   "רחוב אליהו איתן 34, ראשון לציון. לחלופין, החברה תאסוף את המזרן מבית הל"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 21 ימי",
+   "תוך 10 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "ארונות הראל",
+  "phone": [
+   "0529095100"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.aron.co.il",
+   "https://www.aron.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
+   "https://www.aron.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://www.aron.co.il/%d7%91%d7%95%d7%90%d7%95-%d7%9c%d7%91%d7%a7%d7%a8-%d7%90%d7%a6%d7%9c%d7%a0%d7%95/"
+  ]
+ },
+ "arthome": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@arthome.co.il"
+  ],
+  "name": "ארט הום",
+  "phone": [
+   "0534862063"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.arthome.co.il",
+   "https://www.arthome.co.il/contact",
+   "https://www.arthome.co.il/about"
+  ]
+ },
+ "askol": {
+  "addresses": [
+   "יגאל ידין 3 עפולה",
+   "אברבאנל 82, תל אביב"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים מהירים לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "אסקול",
+  "phone": [
+   "0502627377",
+   "035590722",
+   "0525522415"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.askol.co.il",
+   "https://www.askol.co.il/contact/",
+   "https://www.askol.co.il/about-us/"
+  ]
+ },
  "assafpelleg": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -165,6 +343,45 @@
    "https://www.assafpelleg.com/%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%a7%d7%95%d7%97%d7%95%d7%aa/contact-us/"
   ]
  },
+ "avigil": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים שלנו מגיעים לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "אבי גיל — מרכז הגיטרות",
+  "phone": [
+   "097714057"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://avigil.co.il",
+   "https://avigil.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://avigil.co.il/משלוחים/"
+  ]
+ },
+ "babel": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "בבל",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.babel.co.il",
+   "https://www.babel.co.il/pages/%D7%A6%D7%A8%D7%95-%D7%A7%D7%A9%D7%A8",
+   "https://www.babel.co.il/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA",
+   "https://www.babel.co.il/pages/%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+  ]
+ },
  "bark": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -180,6 +397,68 @@
   "pickup_from": [],
   "source_url": [
    "https://bark.co.il/"
+  ]
+ },
+ "bathroomcoil": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "bathroom.co.il",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://bathroom.co.il",
+   "https://bathroom.co.il/contact/",
+   "https://bathroom.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "bbcenter": {
+  "addresses": [
+   "שדרות רבי יהודה הנשיא 5"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@bb-center.co.il"
+  ],
+  "name": "בדק בית סנטר",
+  "phone": [
+   "025666561"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.bb-center.co.il",
+   "https://www.bb-center.co.il/contact",
+   "https://www.bb-center.co.il/745640-%D7%90%D7%91%D7%99%D7%96%D7%A8%D7%99-%D7%9E%D7%A9%D7%9C%D7%95%D7%97-%D7%9E%D7%A0%D7%95%D7%AA",
+   "https://www.bb-center.co.il/about"
+  ]
+ },
+ "beancafe": {
+  "addresses": [
+   "המיסדים 12 בינימינה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "קפה בנימינה",
+  "phone": [
+   "046380048"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.beancafe.co.il",
+   "https://www.beancafe.co.il/page/About_us",
+   "https://www.beancafe.co.il/page/%D7%94%D7%97%D7%9C%D7%95%D7%9D"
   ]
  },
  "beautyshopmotagim": {
@@ -254,6 +533,27 @@
    "https://www.betili-shop.com",
    "https://www.betili-shop.com/contact-us",
    "https://www.betili-shop.com/store-locator/"
+  ]
+ },
+ "bigsleeper": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "sleepin96@gmail.com"
+  ],
+  "name": "ביג סליפר",
+  "phone": [
+   "0537018869"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.big-sleeper.co.il",
+   "https://www.big-sleeper.co.il/contact",
+   "https://www.big-sleeper.co.il/about"
   ]
  },
  "biktataor": {
@@ -345,6 +645,25 @@
    "https://campus1.co.il/about/"
   ]
  },
+ "carpetcoil": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "carpet.co.il",
+  "phone": [
+   "0737599978"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://carpet.co.il",
+   "https://carpet.co.il/contact/",
+   "https://carpet.co.il/about/"
+  ]
+ },
  "castro": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -381,6 +700,51 @@
    "https://celio.co.il/%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%a7%d7%95%d7%97%d7%95%d7%aa/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
   ]
  },
+ "chaircoil": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מרכז הכסאות",
+  "phone": [
+   "048575757"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://chair.co.il",
+   "https://chair.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8-2/",
+   "https://chair.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+   "https://chair.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "chancehome": {
+  "addresses": [
+   "הרצל 63, אשקלון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים ליישובים ביהודה ושומרון – עיכוב אפשרי של עד 14 ימי עסקים"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "צ'אנס רהיטים",
+  "phone": [
+   "0527411224",
+   "086722906"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://chancehome.co.il",
+   "https://chancehome.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://chancehome.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://chancehome.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%97%d7%a0%d7%95%d7%aa-%d7%a8%d7%94%d7%99%d7%98%d7%99%d7%9d/"
+  ]
+ },
  "citydeal": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -395,6 +759,26 @@
   "source_url": [
    "https://www.citydeal.co.il",
    "https://www.citydeal.co.il/about"
+  ]
+ },
+ "cohencenter": {
+  "addresses": [
+   "המלאכה 18 כרמיאל"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "כהן סנטר",
+  "phone": [
+   "0546696038"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://cohencenter.co.il",
+   "https://cohencenter.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
   ]
  },
  "com4tech": {
@@ -492,6 +876,30 @@
    "https://dealhair.co.il/pages/contact"
   ]
  },
+ "design2easy": {
+  "addresses": [
+   "מתחם פרדס, ליד קיבוץ בית גמליאל, פרדס"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "hello@design2easy.co.il"
+  ],
+  "name": "Design2Easy",
+  "phone": [
+   "0733742145",
+   "0733745297"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://design2easy.co.il",
+   "https://design2easy.co.il/contact-us/",
+   "https://design2easy.co.il/about-us/"
+  ]
+ },
  "diesel": {
   "addresses": [
    "בן צבי 84"
@@ -511,6 +919,70 @@
   "source_url": [
    "https://diesel.co.il/",
    "https://diesel.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
+ "diez": {
+  "addresses": [
+   "לזרוב 25, ראשון לציון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "דיאז",
+  "phone": [
+   "039611776"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://diez.co.il",
+   "https://diez.co.il/contact-us/",
+   "https://diez.co.il/%d7%9b%d7%9c%d7%9c%d7%99/%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%93%d7%99%d7%90%d7%96/"
+  ]
+ },
+ "directprice": {
+  "addresses": [
+   "לוין אפשטיין 14 רחובות , ישראל."
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "דיירקט פרייס",
+  "phone": [
+   "088606933"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.directprice.co.il",
+   "https://www.directprice.co.il/page/%D7%A6%D7%A8%D7%95_%D7%A7%D7%A9%D7%A8",
+   "https://www.directprice.co.il/page/%D7%90%D7%95%D7%93%D7%95%D7%AA%D7%99%D7%A0%D7%95"
+  ]
+ },
+ "djstore": {
+  "addresses": [
+   "כתובת החנות תעודכן כאן, בשעות הפעילות א׳–ה׳ 10:00–19:00 · ו׳ 09:00–13:"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "DJ Store",
+  "phone": [
+   "030000000"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://dj-store.co.il",
+   "https://dj-store.co.il/contact/",
+   "https://dj-store.co.il/shipping/",
+   "https://dj-store.co.il/about/"
   ]
  },
  "djzone": {
@@ -551,6 +1023,48 @@
    "https://www.dragon-electric.co.il/about"
   ]
  },
+ "dreamhome": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@dreamhomeil.com"
+  ],
+  "name": "Dream Home",
+  "phone": [
+   "089733754",
+   "0507880338"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://dreamhomeil.com",
+   "https://dreamhomeil.com/contact-us/",
+   "https://dreamhomeil.com/about-us/"
+  ]
+ },
+ "drumbite": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "דראם בייט",
+  "phone": [
+   "025000632"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי חינם מהחנות, החבצלת 6 ירושלים"
+  ],
+  "source_url": [
+   "https://www.drumbite.co.il",
+   "https://www.drumbite.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
  "duomo": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -564,6 +1078,36 @@
   "pickup_from": [],
   "source_url": [
    "https://duomo.co.il/"
+  ]
+ },
+ "effectiveshop": {
+  "addresses": [
+   "רחוב תמר 4, מושב שדה יצחק"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח מהיר לכל הארץ",
+   "משלוחים לכל הארץ"
+  ],
+  "delivery_days": [
+   "תוך 7 ימי",
+   "תוך 14 ימים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "effective@bezeqint.net"
+  ],
+  "name": "אפקטיב",
+  "phone": [
+   "046229907"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.effective-shop.co.il",
+   "https://www.effective-shop.co.il/contact",
+   "https://www.effective-shop.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.effective-shop.co.il/about"
   ]
  },
  "electrobuy": {
@@ -761,6 +1305,27 @@
    "https://funkiershop.co.il/"
   ]
  },
+ "funkydj": {
+  "addresses": [
+   "מקוה ישראל 6, תל אביב"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "פאנקי דיג'יי",
+  "phone": [
+   "035255255"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.funkydj.co.il",
+   "https://www.funkydj.co.il/contact/",
+   "https://www.funkydj.co.il/about/"
+  ]
+ },
  "gadgetteam": {
   "addresses": [
    "שדרות משה דיין 3, קניון סביונים, יהוד"
@@ -778,6 +1343,23 @@
   "pickup_from": [],
   "source_url": [
    "https://gadget-team.co.il"
+  ]
+ },
+ "galor": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "גלאור ריהוט גן",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.galor-online.co.il",
+   "https://www.galor-online.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.galor-online.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
   ]
  },
  "gant": {
@@ -816,6 +1398,70 @@
    "https://www.gardencenter.co.il/policies/shipping-policy"
   ]
  },
+ "gardensale": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "service@gardensale.co.il"
+  ],
+  "name": "גארדן סייל",
+  "phone": [
+   "0775449824"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.gardensale.co.il",
+   "https://www.gardensale.co.il/contact",
+   "https://www.gardensale.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.gardensale.co.il/about"
+  ]
+ },
+ "ginges": {
+  "addresses": [
+   "שטנד 34, קרית אתא"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח לכל הארץ",
+   "משלוח, למעט חריגים שמפורטים בעמוד",
+   "משלוח חינם, למעט חריגים"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "ג'ינג'ס",
+  "phone": [
+   "0554526468"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.ginges.co.il",
+   "https://www.ginges.co.il/contact-us/",
+   "https://www.ginges.co.il/about/"
+  ]
+ },
+ "girudim": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "גירודים",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://girudim.co.il",
+   "https://girudim.co.il/contact/",
+   "https://girudim.co.il/about/"
+  ]
+ },
  "gladiator": {
   "addresses": [],
   "checked_on": "2026-12-11",
@@ -838,6 +1484,48 @@
    "https://gladiator.org.il/%d7%90%d7%95%d7%93%d7%95%d7%aa-2/"
   ]
  },
+ "guitart": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "gil@guitart.co.il"
+  ],
+  "name": "Guitart",
+  "phone": [
+   "035441483"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://guitart.co.il",
+   "https://guitart.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
+ "hamechola": {
+  "addresses": [
+   "מושב בצרה, רחוב הנחלים 6"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח חינם לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "המכולה",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.hamechola.co.il",
+   "https://www.hamechola.co.il/contact",
+   "https://www.hamechola.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.hamechola.co.il/about"
+  ]
+ },
  "hashmal100": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -856,6 +1544,25 @@
    "https://100-100.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
   ]
  },
+ "healingsound": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "משלוח תוך 7 ימי עסקים",
+   "תוך 10 ימים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "Healing Sound Shop",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://healingsoundshop.com",
+   "https://healingsoundshop.com/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%94%d7%97%d7%96%d7%a8%d7%94-%d7%90%d7%95-%d7%94%d7%97%d7%9c%d7%a4%d7%94/"
+  ]
+ },
  "hermosa": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -870,6 +1577,30 @@
   "pickup_from": [],
   "source_url": [
    "https://www.hermosa.co.il/"
+  ]
+ },
+ "homebath": {
+  "addresses": [
+   "נח מוזס 6, ראשון לציון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "homebath5@gmail.com"
+  ],
+  "name": "הומבט",
+  "phone": [
+   "0737576923",
+   "0503444496"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.homebath.co.il",
+   "https://www.homebath.co.il/contact",
+   "https://www.homebath.co.il/about"
   ]
  },
  "homecenter": {
@@ -898,6 +1629,89 @@
    "https://www.homecenter.co.il/",
    "https://www.homecenter.co.il/pages/contact",
    "https://www.homecenter.co.il/pages/branches"
+  ]
+ },
+ "homepluss": {
+  "addresses": [
+   "קהילת מילנו 7 א.ת שדרות"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח לאיזורי הקו הירוק, הערבה ואילת - בתיאום טלפוני אישי"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@homepluss.co.il"
+  ],
+  "name": "הום פלוס",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://homepluss.co.il",
+   "https://homepluss.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://homepluss.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+  ]
+ },
+ "hometechni": {
+  "addresses": [
+   "היוזמים 9 אור יהודה",
+   "העבודה 1 אור יהודה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "הום טכני",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://hometechni.co.il",
+   "https://hometechni.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://hometechni.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "inbartoy": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "צעצועי ענבר",
+  "phone": [
+   "035798661",
+   "035798662"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.inbartoy.com/",
+   "https://www.inbartoy.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.inbartoy.com/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/",
+   "https://www.inbartoy.com/אודות/"
+  ]
+ },
+ "insnet": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "insnet2003@gmail.com"
+  ],
+  "name": "אינסנט Instyle",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.insnet.co.il",
+   "https://www.insnet.co.il/contact",
+   "https://www.insnet.co.il/about"
   ]
  },
  "itechstore": {
@@ -938,6 +1752,51 @@
    "https://www.ivory.co.il",
    "https://www.ivory.co.il/contact.php",
    "https://www.ivory.co.il/contact.php?l=eng"
+  ]
+ },
+ "jedcards": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "JEDCARDS",
+  "phone": [
+   "0545912121"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.jedcards.com/",
+   "https://www.jedcards.com/contact-us/",
+   "https://www.jedcards.com/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "kalnoach": {
+  "addresses": [
+   "סניף פתח תקווה אולם תצוגה הסדנה 9"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "kalnoah@vavadoo.co.il",
+   "info@kalnoah.co.il"
+  ],
+  "name": "קל נוח ריהוט משרדי",
+  "phone": [
+   "0737597180"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.kalnoach.co.il",
+   "https://www.kalnoach.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.kalnoach.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
   ]
  },
  "kamedis": {
@@ -1000,6 +1859,81 @@
    "https://kbfashion.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%94%d7%97%d7%96%d7%a8%d7%95%d7%aa/"
   ]
  },
+ "kingmagic": {
+  "addresses": [
+   "העבודה 28, אשקלון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח עד הבית, כמעט לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "King Magic",
+  "phone": [
+   "0538212278",
+   "086750366"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי ממחסן החברה הממוקם באשקלון העבודה 28 , בתיאום מראש"
+  ],
+  "source_url": [
+   "https://kingmagic.co.il",
+   "https://kingmagic.co.il/contact-us/",
+   "https://kingmagic.co.il/about-us/",
+   "https://kingmagic.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97/"
+  ]
+ },
+ "kitchenware": {
+  "addresses": [
+   "בר כוכבא 17, רחובות"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים לכל הארץ",
+   "משלוחים שלנו מגיעים עד 2 ימי עסקים לכל הארץ",
+   "משלוחים באזור הערבה,ים המלח,מעבר לקו הירוק ורמת הגולן עשויים להתעכב מעבר למצויין"
+  ],
+  "delivery_days": [
+   "תוך 4 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "Kitchen Ware",
+  "phone": [
+   "0538225228"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.kitchenware.co.il",
+   "https://www.kitchenware.co.il/contact-asppage184",
+   "https://www.kitchenware.co.il/contact-asppage184/",
+   "https://www.kitchenware.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+  ]
+ },
+ "kitos": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "קיטוס",
+  "phone": [
+   "0533630606"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://kitos.co.il",
+   "https://kitos.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/"
+  ]
+ },
  "kiwikids": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1011,6 +1945,25 @@
   "pickup_from": [],
   "source_url": [
    "https://kiwi-kids.co.il/"
+  ]
+ },
+ "kleymeitar": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "כלי-מיתר",
+  "phone": [
+   "0522893228"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.kley-meitar.co.il",
+   "https://www.kley-meitar.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.kley-meitar.co.il/%d7%97%d7%a0%d7%95%d7%aa-%d7%9b%d7%9c%d7%99-%d7%a0%d7%92%d7%99%d7%a0%d7%94-%d7%90%d7%95%d7%93%d7%95%d7%aa-%d7%9e%d7%99-%d7%90%d7%a0%d7%97%d7%a0%d7%95/"
   ]
  },
  "kolboyehuda": {
@@ -1032,6 +1985,28 @@
    "https://kolboyehuda.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
   ]
  },
+ "kolhamusica": {
+  "addresses": [
+   "חורי 2, חיפה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "קול המוסיקה",
+  "phone": [
+   "048624424"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://kolhamusica.com",
+   "https://kolhamusica.com/contact-us/",
+   "https://kolhamusica.com/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://kolhamusica.com/musical-instruments-store-in-israel/"
+  ]
+ },
  "koreanbeauty": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1045,6 +2020,52 @@
   "pickup_from": [],
   "source_url": [
    "https://koreanbeauty.co.il/"
+  ]
+ },
+ "ktl": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים מהירים לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "קניה טובה",
+  "phone": [
+   "039222451"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://ktl.co.il",
+   "https://ktl.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8-%d7%a2%d7%9d-%d7%a7%d7%a0%d7%99%d7%94-%d7%98%d7%95%d7%91%d7%94-%d7%a9%d7%99%d7%a8%d7%95%d7%aa-%d7%9c%d7%a7%d7%95%d7%97%d7%95%d7%aa-%d7%95%d7%94/",
+   "https://ktl.co.il/about-us/",
+   "https://ktl.co.il/product-category/aronot-hazaza/fast-delivery-sliding-wardrobes/"
+  ]
+ },
+ "labebe": {
+  "addresses": [
+   "נחום חת 9 חיפה מול איצטדיון סמי עופר"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@2mybaby.co.il"
+  ],
+  "name": "לה בבה 2mybaby",
+  "phone": [
+   "048734472"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.2mybaby.co.il",
+   "https://www.2mybaby.co.il/contact",
+   "https://www.2mybaby.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.2mybaby.co.il/about"
   ]
  },
  "laline": {
@@ -1108,6 +2129,27 @@
    "https://lavido.co.il/"
   ]
  },
+ "lazula": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "lazulaa@gmail.com"
+  ],
+  "name": "לה זולה",
+  "phone": [
+   "0507620333"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.lazula.co.il",
+   "https://www.lazula.co.il/contact",
+   "https://www.lazula.co.il/about"
+  ]
+ },
  "leaderkids": {
   "addresses": [
    "שדרות אליהו סעדון 120, אור יהודה",
@@ -1142,6 +2184,32 @@
   "pickup_from": [],
   "source_url": [
    "https://lfyt.co.il/"
+  ]
+ },
+ "livemusic": {
+  "addresses": [
+   "כניסה ראשית מרכז מסחרי טמרה מול, קומה 1 מעל סופר פארם"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "livemusic1912@gmail.com",
+   "livemusic.tamra@gmail.com",
+   "livemusic.tarshiha@gmail.com"
+  ],
+  "name": "לייב מיוזיק",
+  "phone": [
+   "0775280025"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://livemusic.shop",
+   "https://livemusic.shop/contact",
+   "https://livemusic.shop/about",
+   "https://livemusic.shop/pages/35246-סניפים"
   ]
  },
  "loccitane": {
@@ -1185,6 +2253,46 @@
    "https://lolaray.co.il/about/"
   ]
  },
+ "magicalnotes": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@magical-notes.co.il"
+  ],
+  "name": "מג'יקל נוטס",
+  "phone": [
+   "0775363077"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.magical-notes.co.il",
+   "https://www.magical-notes.co.il/contact",
+   "https://www.magical-notes.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.magical-notes.co.il/about"
+  ]
+ },
+ "magikids": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מג'יקידס",
+  "phone": [
+   "0586864488"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://magikids.co.il",
+   "https://magikids.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
  "mall4all": {
   "addresses": [
    "רחוב בוסל 1, חולון"
@@ -1211,6 +2319,51 @@
    "https://mall4all.co.il/%d7%9c%d7%9e%d7%94-%d7%a7%d7%a0%d7%99%d7%95%d7%9f-%d7%91%d7%a9%d7%91%d7%99%d7%9c-%d7%9b%d7%95%d7%9c%d7%9d/",
    "https://mall4all.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97-%d7%95%d7%90%d7%99%d7%a1%d7%95%d7%a3-%d7%a2%d7%a6%d7%9e%d7%99/",
    "https://mall4all.co.il/contcat/"
+  ]
+ },
+ "mandelboim": {
+  "addresses": [
+   "אליהו נאווי 12, מתחם דיזיין פלוס"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מנדלבוים",
+  "phone": [
+   "086836965",
+   "039389777",
+   "0747244844",
+   "046272062"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.mandelboim.com",
+   "https://www.mandelboim.com/%d7%97%d7%a0%d7%95%d7%99%d7%95%d7%aa-%d7%9e%d7%96%d7%a8%d7%95%d7%a0%d7%99%d7%9d/",
+   "https://www.mandelboim.com/branches/",
+   "https://www.mandelboim.com/חנויות-מזרונים/%d7%a1%d7%a0%d7%99%d7%a3-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/"
+  ]
+ },
+ "marom": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מרום כלי נגינה",
+  "phone": [
+   "036124466",
+   "097452986",
+   "086450621"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.marom-music.com",
+   "https://www.marom-music.com/contact/"
   ]
  },
  "mashtelaonline": {
@@ -1245,6 +2398,73 @@
   "source_url": [
    "https://mastersport.co.il/",
    "https://mastersport.co.il/contact/"
+  ]
+ },
+ "menagenet": {
+  "addresses": [
+   "רח' הבשן 14"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@menagenet.store"
+  ],
+  "name": "קהילה מנגנת",
+  "phone": [
+   "0533222182"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://menagenet.store",
+   "https://menagenet.store/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+   "https://menagenet.store/delivery-options/"
+  ]
+ },
+ "mendele": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "support@mendele.co.il"
+  ],
+  "name": "מנדלי מוכר ספרים",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.mendele.co.il",
+   "https://www.mendele.co.il/contact-us/",
+   "https://www.mendele.co.il/contact-us",
+   "https://www.mendele.co.il/published-about-us"
+  ]
+ },
+ "mineralbar": {
+  "addresses": [
+   "רחוב האורזים 2  בניין אינטרו קומה 1 משרד מספר 6 נתניה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים והתקנה לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מינרל בר",
+  "phone": [
+   "*3908",
+   "0775525690"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.mineralbar.co.il",
+   "https://www.mineralbar.co.il/page/%D7%A6%D7%A8%D7%95_%D7%A7%D7%A9%D7%A8",
+   "https://www.mineralbar.co.il/page/%D7%90%D7%95%D7%93%D7%95%D7%AA%D7%99%D7%A0%D7%95"
   ]
  },
  "misradia": {
@@ -1285,6 +2505,157 @@
    "https://mist.co.il/"
   ]
  },
+ "mizranonline": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "mizranonline@gmail.com"
+  ],
+  "name": "מזרן אונליין",
+  "phone": [
+   "0587659965"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://mizran-online.com",
+   "https://mizran-online.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://mizran-online.com/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%a0%d7%95/"
+  ]
+ },
+ "mormusic": {
+  "addresses": [
+   "רחוב אדיר 70, מתחם בית הקשת, ראש העין ("
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך עד 2 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "mormusic23@gmail.com"
+  ],
+  "name": "מור מיוזיק",
+  "phone": [
+   "0548370360"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://mormusicstore.co.il",
+   "https://mormusicstore.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+   "https://mormusicstore.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d-%d7%95%d7%90%d7%a1%d7%a4%d7%a7%d7%94/"
+  ]
+ },
+ "mrahit": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "מרכז הרהיטים באר שבע",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://mrahit.com",
+   "https://mrahit.com/contact-us/",
+   "https://mrahit.com/about-me/"
+  ]
+ },
+ "musicgate": {
+  "addresses": [
+   "בר כוכבא 29",
+   "הנוטע 1 נתניה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "Music Gate",
+  "phone": [
+   "039130331",
+   "098337015"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://musicgate.co.il",
+   "https://musicgate.co.il/צור-קשר",
+   "https://musicgate.co.il/%D7%A6%D7%95%D7%A8-%D7%A7%D7%A9%D7%A8",
+   "https://musicgate.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8"
+  ]
+ },
+ "musicmart": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים מהירים לכל הארץ",
+   "משלוחים חינם, לכל רחבי הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "MUSICMART",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://musicmart.co.il",
+   "https://musicmart.co.il/אודות"
+  ]
+ },
+ "musiczol": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "musiczol.info@gmail.com"
+  ],
+  "name": "מיוזיק-זול",
+  "phone": [
+   "0722329009"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.musiczol.co.il",
+   "https://www.musiczol.co.il/contact",
+   "https://www.musiczol.co.il/about"
+  ]
+ },
+ "nammal": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "online@nammal.co.il"
+  ],
+  "name": "הנמל ONLINE",
+  "phone": [
+   "0722000033",
+   "0508883119",
+   "033094769",
+   "043014943"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.nammalonline.co.il",
+   "https://www.nammalonline.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.nammalonline.co.il/about/"
+  ]
+ },
  "narsil": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1320,6 +2691,52 @@
    "https://www.newstar.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
   ]
  },
+ "nextpro": {
+  "addresses": [
+   "הנגר 4, כפר סבא"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "NEXT-PRO",
+  "phone": [
+   "036700606"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.next-pro.co.il",
+   "https://www.next-pro.co.il/צור-קשר/",
+   "https://www.next-pro.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.next-pro.co.il/אודות/"
+  ]
+ },
+ "nextstory": {
+  "addresses": [
+   "העבודה 7, ראש העין"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "זמן אספקה 3 – 7 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "service@nextstory.co.il"
+  ],
+  "name": "הסיפור הבא",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://nextstory.co.il",
+   "https://nextstory.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://nextstory.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://nextstory.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+  ]
+ },
  "nike": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1350,6 +2767,29 @@
    "https://officedist.co.il",
    "https://officedist.co.il/contact/",
    "https://officedist.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "onedin": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים לכל הארץ"
+  ],
+  "delivery_days": [
+   "תוך 1-10 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "onedin@onedintex.com"
+  ],
+  "name": "אונידין",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://onedintex.com",
+   "https://onedintex.com/contact-us/",
+   "https://onedintex.com/about/"
   ]
  },
  "onepc": {
@@ -1387,6 +2827,27 @@
   "pickup_from": [],
   "source_url": [
    "https://orangeclub.co.il/"
+  ]
+ },
+ "orior": {
+  "addresses": [
+   "בורוכוב 15, אשקלון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "support@orior.co.il"
+  ],
+  "name": "אוריאור כלי נגינה",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.orior.co.il",
+   "https://www.orior.co.il/contact",
+   "https://www.orior.co.il/about"
   ]
  },
  "osher4u": {
@@ -1571,6 +3032,123 @@
    "https://pharm2u.co.il/"
   ]
  },
+ "pianohouse": {
+  "addresses": [
+   "לח”י 29, בני ברק"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "bet.hapsanter@gmail.com"
+  ],
+  "name": "בית הפסנתר",
+  "phone": [
+   "035663023",
+   "0543131328"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://pianohouse.co.il",
+   "https://pianohouse.co.il/%d7%a6%d7%a8%d7%95-%d7%a7%d7%a9%d7%a8/",
+   "https://pianohouse.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "pianoworld": {
+  "addresses": [
+   "הרכב 2, תל אביב"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "pianoworld48@gmail.com"
+  ],
+  "name": "עולם הפסנתרים",
+  "phone": [
+   "036963544"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.piano-world.co.il",
+   "https://www.piano-world.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.piano-world.co.il/about/",
+   "https://www.piano-world.co.il/about-piano-world/"
+  ]
+ },
+ "pierrecardinkids": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "pierrecardinkidss@gmail.com"
+  ],
+  "name": "פייר קארדן חדרי ילדים",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.pierrecardinkidsroom.co.il",
+   "https://www.pierrecardinkidsroom.co.il/contact",
+   "https://www.pierrecardinkidsroom.co.il/about"
+  ]
+ },
+ "playetz": {
+  "addresses": [
+   "הכרם 96, עזריאל"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 2-5 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "משחק העץ",
+  "phone": [
+   "0772026664"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://playetz.co.il",
+   "https://playetz.co.il/our-contacts/"
+  ]
+ },
+ "pollitos": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח חינם לכל הארץ",
+   "משלוחי צעצועים ומוצרי תינוקות לכל הארץ"
+  ],
+  "delivery_days": [
+   "תוך 5 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "info@pollitos.co.il"
+  ],
+  "name": "פוליטוס",
+  "phone": [
+   "098924349",
+   "098924340"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://pollitos.co.il",
+   "https://pollitos.co.il/contact-us/",
+   "https://pollitos.co.il/משלוחים/",
+   "https://pollitos.co.il/about-us/"
+  ]
+ },
  "posh": {
   "addresses": [
    "רחוב המרכבה 40"
@@ -1648,6 +3226,26 @@
    "https://www.printerdeal.co.il/about/"
   ]
  },
+ "prodj": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח חינם בקניה מעל 350₪ למעט מוצרים חריגים שמשקלם לא עולה על 20 ק”ג"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "PRODJ",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://prodj.co.il",
+   "https://prodj.co.il/prodj-%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://prodj.co.il/contact/",
+   "https://prodj.co.il/%d7%9e%d7%93%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+  ]
+ },
  "prorunner": {
   "addresses": [
    "רח' כנרת 13, בני ברק"
@@ -1698,6 +3296,96 @@
    "https://purpleilat.co.il/"
   ]
  },
+ "rahitli": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "appelnir@gmail.com"
+  ],
+  "name": "רהיט לי",
+  "phone": [
+   "046324080",
+   "0546966140"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.rahit-li.co.il"
+  ]
+ },
+ "razco": {
+  "addresses": [
+   "המסגר 21, אזור התעשייה הישן, נתניה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 10 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "razcosale@gmail.com"
+  ],
+  "name": "רזקו",
+  "phone": [
+   "0507999807"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://razco.co.il",
+   "https://razco.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8",
+   "https://razco.co.il/%D7%9E%D7%91%D7%A6%D7%A2%D7%99%D7%9D",
+   "https://razco.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa"
+  ]
+ },
+ "redwood": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "Redwood",
+  "phone": [
+   "0747452410",
+   "*2978",
+   "0737590329",
+   "039667737"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.redwood.co.il",
+   "https://www.redwood.co.il/contactus/",
+   "https://www.redwood.co.il/locations/",
+   "https://www.redwood.co.il/aboutus/"
+  ]
+ },
+ "resling": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "רסלינג",
+  "phone": [
+   "098782819",
+   "036915437"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://resling.co.il",
+   "https://resling.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://resling.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://resling.co.il/אודות/"
+  ]
+ },
  "ricco": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -1718,6 +3406,31 @@
   "source_url": [
    "https://ricco.co.il/",
    "https://ricco.co.il/contact/"
+  ]
+ },
+ "rozenfeld": {
+  "addresses": [
+   "בן ציון גליס 32"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 1–7 ימי עסקים",
+   "תוך 1–2 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "רוזנפלד",
+  "phone": [
+   "039050005"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.rozenfeld.co.il",
+   "https://www.rozenfeld.co.il/contact-v2/",
+   "https://www.rozenfeld.co.il/1134455-2/",
+   "https://www.rozenfeld.co.il/about/"
   ]
  },
  "rudi": {
@@ -1746,6 +3459,25 @@
    "https://www.rudi.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
   ]
  },
+ "salonet": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "office@salonetph.co.il"
+  ],
+  "name": "סלונט",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://salonetph.co.il",
+   "https://salonetph.co.il/contact/",
+   "https://salonetph.co.il/about/"
+  ]
+ },
  "sandisrael": {
   "addresses": [
    "אלנבי 60"
@@ -1761,6 +3493,96 @@
   "pickup_from": [],
   "source_url": [
    "https://sandisrael.co.il/"
+  ]
+ },
+ "santur": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "סנטור",
+  "phone": [
+   "0585567856"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.santur.co.il",
+   "https://www.santur.co.il/contact-us/",
+   "https://www.santur.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://www.santur.co.il/about-us/"
+  ]
+ },
+ "selasfarim": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "selabooks@gmail.com"
+  ],
+  "name": "סלע ספרים",
+  "phone": [
+   "0544544780"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://sela-sfarim.co.il",
+   "https://sela-sfarim.co.il/contact-us/",
+   "https://sela-sfarim.co.il/%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/",
+   "https://sela-sfarim.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "sfree": {
+  "addresses": [
+   "מחסן המרלו״ג, צומת כוכב יאיר (כביש 444)"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "אספקה מהירה לכל רחבי הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "office@s-free.co.il"
+  ],
+  "name": "S-FREE",
+  "phone": [
+   "097493591"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.s-free.co.il",
+   "https://www.s-free.co.il/contact",
+   "https://www.s-free.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.s-free.co.il/about"
+  ]
+ },
+ "shalmon": {
+  "addresses": [
+   "מעלה כמון 25, א.ת כרמיאל"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "שלמון כלי נגינה",
+  "phone": [
+   "049887516",
+   "049580405"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://shalmonmusic.co.il",
+   "https://shalmonmusic.co.il/contact",
+   "https://shalmonmusic.co.il/about"
   ]
  },
  "shazar": {
@@ -1812,6 +3634,167 @@
    "https://www.shopelectrons.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
   ]
  },
+ "shopgarden": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "shivook3000@gmail.com"
+  ],
+  "name": "שופ גארדן",
+  "phone": [
+   "0548635566"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.shopgarden.co.il",
+   "https://www.shopgarden.co.il/contact",
+   "https://www.shopgarden.co.il/about"
+  ]
+ },
+ "shorpitronot": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח לכל הארץ",
+   "משלוח מהיר לכל הארץ",
+   "משלוחים לכל הארץ"
+  ],
+  "delivery_days": [
+   "תוך 5 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "office@shorpitronot.co.il"
+  ],
+  "name": "שור פתרונות",
+  "phone": [
+   "0534519911"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://shorpitronot.co.il",
+   "https://shorpitronot.co.il/contact-us/",
+   "https://shorpitronot.co.il/about-us/",
+   "https://shorpitronot.co.il/shipping-and-returns-policy/"
+  ]
+ },
+ "sifrut": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@sifrut.co.il"
+  ],
+  "name": "ספרות עכשיו",
+  "phone": [
+   "039229175"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://sifrut.co.il",
+   "https://sifrut.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://sifrut.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa%d7%99%d7%a0%d7%95/"
+  ]
+ },
+ "signalaudio": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "סיגנאל מעבדות",
+  "phone": [
+   "036820892"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.signal-audio.co.il",
+   "https://www.signal-audio.co.il/contact",
+   "https://www.signal-audio.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.signal-audio.co.il/about"
+  ]
+ },
+ "simplywood": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "simply-wood@simply-wood.co.il"
+  ],
+  "name": "Simply Wood",
+  "phone": [
+   "0528281885",
+   "099773022",
+   "099773000",
+   "0524097771"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://simply-wood.co.il",
+   "https://simply-wood.co.il/contact-us/",
+   "https://simply-wood.co.il/branches/",
+   "https://simply-wood.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
+ "sipurpashut": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@sipurpashut.com"
+  ],
+  "name": "סיפור פשוט",
+  "phone": [
+   "035107040"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.sipurpashut.com",
+   "https://www.sipurpashut.com/pages/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8",
+   "https://www.sipurpashut.com/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA",
+   "https://www.sipurpashut.com/pages/about-us"
+  ]
+ },
+ "sirshome": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 14 ימים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "Sir's Home (אינטרביג)",
+  "phone": [
+   "0522181577"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מהמחסן בחיפה"
+  ],
+  "source_url": [
+   "https://www.sirshome.co.il",
+   "https://www.sirshome.co.il/contacts/",
+   "https://www.sirshome.co.il/about/",
+   "https://www.sirshome.co.il/delivery/"
+  ]
+ },
  "sitonai": {
   "addresses": [
    "רח’ ההגנה 6 אור יהודה – אבי סופר"
@@ -1833,6 +3816,26 @@
    "https://sitonai.co.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/"
   ]
  },
+ "sleepspa": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "Sleep Spa",
+  "phone": [
+   "0549089227"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.sleepspa.co.il",
+   "https://www.sleepspa.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.sleepspa.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://www.sleepspa.co.il/אודות/"
+  ]
+ },
  "smartdeal": {
   "addresses": [],
   "checked_on": "2026-12-11",
@@ -1850,6 +3853,29 @@
    "https://www.smart-deal.co.il",
    "https://www.smart-deal.co.il/contact",
    "https://www.smart-deal.co.il/about"
+  ]
+ },
+ "sofa4u": {
+  "addresses": [
+   "השר חיים משה שפירא 4, ראשון לציון (מבנה תעשייה מול דוכן הפיס)"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 7 ימים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "sofa4u",
+  "phone": [
+   "0723306446"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.sofa4u.co.il",
+   "https://www.sofa4u.co.il/contact",
+   "https://www.sofa4u.co.il/about"
   ]
  },
  "soferavi": {
@@ -1872,6 +3898,58 @@
    "https://www.soferavi.co.il",
    "https://www.soferavi.co.il/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/",
    "https://www.soferavi.co.il/branches/"
+  ]
+ },
+ "soundcenter": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח לכל הארץ",
+   "משלוח מהיר לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "soundcenter42@gmail.com"
+  ],
+  "name": "סאונד סנטר",
+  "phone": [
+   "0772080290",
+   "0548845222"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://soundcenter.co.il",
+   "https://soundcenter.co.il/contact/",
+   "https://soundcenter.co.il/about/",
+   "https://soundcenter.co.il/shipping/"
+  ]
+ },
+ "soundsystems": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח עד הבית לכל הארץ"
+  ],
+  "delivery_days": [
+   "אספקה תוך 2–4 ימי עסקים",
+   "תוך 2–4 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "סאונד סיסטמס",
+  "phone": [
+   "0779300621",
+   "0542873055"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.sound-systems.co.il",
+   "https://www.sound-systems.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://www.sound-systems.co.il/about/",
+   "https://www.sound-systems.co.il/shipping/"
   ]
  },
  "sportonline": {
@@ -1957,6 +4035,56 @@
    "https://shop.super-pharm.co.il/optics/contact-lenses/c/65120000"
   ]
  },
+ "supertoy": {
+  "addresses": [
+   "ציזלינג 26, קריית חיים מזרחית, חיפה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים לכל הארץ",
+   "משלוח לכל הארץ",
+   "משלוח רגיל לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "סופר טוי",
+  "phone": [
+   "0533737944"
+  ],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי מציזלינג 26, קריית חיים מזרחית, חיפה"
+  ],
+  "source_url": [
+   "https://www.supertoy.co.il/",
+   "https://www.supertoy.co.il/contact/",
+   "https://www.supertoy.co.il/מדיניות-משלוחים/",
+   "https://www.supertoy.co.il/about/"
+  ]
+ },
+ "tamirkids": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "tamirkids5@gmail.com"
+  ],
+  "name": "תמיר קידס",
+  "phone": [
+   "0509686047",
+   "1700505510"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://tamirkids.co.il",
+   "https://tamirkids.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://tamirkids.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
+  ]
+ },
  "thebeauty": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -2009,6 +4137,52 @@
    "https://tik4u.co.il/"
   ]
  },
+ "todo": {
+  "addresses": [
+   "שדרות ארלוזורוב 28 עפולה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוח לכל רחבי הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "todob@todob.co.il"
+  ],
+  "name": "טודו (עפולה)",
+  "phone": [
+   "0548080057"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.todob.co.il",
+   "https://www.todob.co.il/contact",
+   "https://www.todob.co.il/contact?CancellingTransaction=true&msg=%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94",
+   "https://www.todob.co.il/about"
+  ]
+ },
+ "topmusic": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "Top Music",
+  "phone": [
+   "049561597",
+   "0544961689"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.topmusic.co.il",
+   "https://www.topmusic.co.il/contact",
+   "https://www.topmusic.co.il/about"
+  ]
+ },
  "touchstore": {
   "addresses": [
    "קניון הנגב, צומת אלי כהן, באר שבע",
@@ -2033,6 +4207,23 @@
    "https://www.touchstore.co.il",
    "https://www.touchstore.co.il/%d7%a1%d7%a0%d7%99%d7%a4%d7%99%d7%9d/",
    "https://www.touchstore.co.il/סניפים/"
+  ]
+ },
+ "toystore": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "Toystore",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://toystore.co.il",
+   "https://toystore.co.il/%d7%a2%d7%9c%d7%99%d7%a0%d7%95/",
+   "https://toystore.co.il/order-tracking/"
   ]
  },
  "trekmarket": {
@@ -2105,6 +4296,31 @@
    "https://tupperware.co.il/"
   ]
  },
+ "tzemer": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "support@tzemer.co.il"
+  ],
+  "name": "צמר שטיחים",
+  "phone": [
+   "0737837713",
+   "035136173",
+   "0737784564",
+   "0737821178"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://tzemer.co.il",
+   "https://tzemer.co.il/contact-us/",
+   "https://tzemer.co.il/writing-about-us/",
+   "https://tzemer.co.il/about-us/"
+  ]
+ },
  "tzomet": {
   "addresses": [],
   "checked_on": "2026-12-10",
@@ -2153,6 +4369,33 @@
    "https://uvsunway.com/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
   ]
  },
+ "vdivani": {
+  "addresses": [
+   "רוז'נסקי 11, ראשון לציון, 7574516",
+   "הסדנא 14, ירושלים",
+   "הצורן 4 ב', נתניה, כניסה 12 מול העירייה",
+   "אודם 15, בית שמש",
+   "מרקוני 18, צ'ק פוסט, חיפה"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "ויטוריו דיוואני",
+  "phone": [
+   "*6759",
+   "0543314775"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://vdivani.co.il",
+   "https://vdivani.co.il/contacts/",
+   "https://vdivani.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+   "https://vdivani.co.il/product-category/מזרנים/"
+  ]
+ },
  "via0101": {
   "addresses": [
    "רח׳ התפוח 8, ראש פינה"
@@ -2168,6 +4411,51 @@
   "pickup_from": [],
   "source_url": [
    "https://www.via0101.co.il/"
+  ]
+ },
+ "violinshop": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "משלוחים מהיר לכל הארץ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "צאהן כינורות",
+  "phone": [
+   "0542213009",
+   "0546548919"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://violinshop.co.il",
+   "https://violinshop.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/"
+  ]
+ },
+ "visionsee": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [
+   "הובלה לאזורים שמעבר לקו הירוק מצריכה אישור מראש של החנות",
+   "הובלה צפונה מחיפה, מזרחה מעפולה, אילת, מצפה רמון, ערבה וישובי ים המלח, תיתכן תוספת למחיר ההובלה נ"
+  ],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "ויז'ן סי",
+  "phone": [
+   "0772317211",
+   "0505565373",
+   "0502158032"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://visionsee.co.il",
+   "https://visionsee.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://visionsee.co.il/about-us/"
   ]
  },
  "vitamins4all": {
@@ -2226,6 +4514,86 @@
    "https://vitaminzol.co.il/"
   ]
  },
+ "viva": {
+  "addresses": [
+   "האומן 15, אשקלון"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "magnightinfo@gmail.com"
+  ],
+  "name": "ויוה מזרנים מגנטיים",
+  "phone": [
+   "0585588345"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://viva.co.il",
+   "https://viva.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+   "https://viva.co.il/הרעיון-והפיתוח/"
+  ]
+ },
+ "waxman": {
+  "addresses": [
+   "לח\"י 28 בני ברק"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "וקסמן שופ",
+  "phone": [
+   "036161601"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://shop.waxman.co.il",
+   "https://shop.waxman.co.il/contact/",
+   "https://shop.waxman.co.il/about-us/",
+   "https://shop.waxman.co.il/shipping-terms-and-conditions/"
+  ]
+ },
+ "yadvashem": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [],
+  "name": "יד ושם - החנות",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://store.yadvashem.org/en-us",
+   "https://store.yadvashem.org/en-us/pages/contact",
+   "https://store.yadvashem.org/en-us/policies/shipping-policy"
+  ]
+ },
+ "yanshoofi": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 14 ימים"
+  ],
+  "delivery_only": false,
+  "email": [],
+  "name": "ינשופי",
+  "phone": [],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://yanshoofi.co.il",
+   "https://yanshoofi.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%9e%d7%a9%d7%9c%d7%95%d7%97%d7%99%d7%9d/"
+  ]
+ },
  "yaridbeitar": {
   "addresses": [
    "הר״ן 14, ביתר עילית",
@@ -2251,6 +4619,34 @@
    "https://yarid-b.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/"
   ]
  },
+ "ybook": {
+  "addresses": [
+   "רחוב נח מוזס 1, ראשון לציון. בשתי האפשרויות יש לציין בבירור כי זה מיוע"
+  ],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [
+   "תוך 14 ימים",
+   "תוך 3 ימי עסקים"
+  ],
+  "delivery_only": false,
+  "email": [
+   "gopal.bariya@identixweb.in",
+   "michal-b@yedbooks.co.il",
+   "mzkirut@yedbooks.co.il"
+  ],
+  "name": "ידיעות ספרים",
+  "phone": [],
+  "pickup": true,
+  "pickup_from": [
+   "איסוף עצמי ממרלו\"ג ידיעות ספרים, רח' הירקון 35, יבנה"
+  ],
+  "source_url": [
+   "https://ybook.co.il",
+   "https://ybook.co.il/pages/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8",
+   "https://ybook.co.il/pages/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D"
+  ]
+ },
  "ybrands": {
   "addresses": [
    "אל מסעודי 3, ירושלים"
@@ -2267,6 +4663,29 @@
   "source_url": [
    "https://ybrands.co.il",
    "https://ybrands.co.il/צור-קשר/"
+  ]
+ },
+ "zaga": {
+  "addresses": [],
+  "checked_on": "2026-12-11",
+  "delivery_areas": [],
+  "delivery_days": [],
+  "delivery_only": false,
+  "email": [
+   "info@zaga.co.il"
+  ],
+  "name": "ZAGA",
+  "phone": [
+   "0737599953",
+   "0737599952"
+  ],
+  "pickup": null,
+  "pickup_from": [],
+  "source_url": [
+   "https://www.zaga.co.il",
+   "https://www.zaga.co.il/contact/",
+   "https://www.zaga.co.il/branches/",
+   "https://www.zaga.co.il/about-us/"
   ]
  },
  "zer4u": {
