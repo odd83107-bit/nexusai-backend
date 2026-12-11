@@ -175,7 +175,7 @@ eurosport
 via0101
 hermosa
 sportonline
-aminbike
+# aminbike — removed 11.12: sells from Eilat, catalogue prices without VAT (its own terms page)
 allbikes
 eshetach
 pakalhagor
@@ -220,7 +220,7 @@ gant
 erroca
 mastersport
 rudi
-francobane
+# francobane — removed 11.12: its catalogue API now refuses ("Public REST product catalog scraping is disabled"); respected
 ricco
 celio
 orangeclub
