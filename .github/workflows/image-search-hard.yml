@@ -1,0 +1,68 @@
+name: Image search - hard photos, before and after cutting the item out
+
+# Shopper-like photos of shoes and clothing (other photo, blur, dark, tilt, cut off, busy, screenshot, all at once),
+# searched as they are and after the clothes-parsing model cuts the item out. Results go to the data branch
+# image-pilot-data under image_search/hard/. Runs here only: two models, nothing on the server or anyone's computer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_kind:
+        description: "Products per kind (shoes, clothing)"
+        required: false
+        default: "150"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: image-search-hard
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: image-search-data
+
+jobs:
+  hard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r image_search/requirements-serve.txt httpx
+      - name: The published index and model
+        run: |
+          gh release download "$TAG" -p "vectors-fashion.npz" -p "model-*" -p "parse-clothes.*" -p "manifest.json" -D data
+          ls -la data
+      - name: Export the clothes-parsing model once (torch in this step only)
+        run: |
+          if [ ! -e data/parse-clothes.onnx ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install transformers huggingface_hub onnx onnxscript
+            python -m image_search.parse --export data
+            gh release upload "$TAG" data/parse-clothes.onnx data/parse-clothes.json --clobber
+          fi
+          cat data/parse-clothes.json | head -20
+      - name: The catalogue
+        run: |
+          url=$(python -c "from image_search import config; print(config.CATALOGUE_URL)")
+          curl -sSf --retry 3 -o catalogue.db.gz "$url" && gunzip catalogue.db.gz
+      - name: Collect the products and their two photos (politely)
+        run: python -m image_search.hard collect catalogue.db data photos "${{ inputs.per_kind }}"
+      - name: Search every hard photo three ways, on 2 CPUs
+        run: taskset -c 0,1 python -m image_search.hard run data photos data/parse-clothes.onnx data/parse-clothes.json hard.json
+      - name: Publish the numbers to the data branch
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch image-pilot-data "$remote" /tmp/data
+          mkdir -p /tmp/data/image_search/hard
+          cp hard.json data/parse-clothes.json /tmp/data/image_search/hard/
+          cd /tmp/data
+          git config user.name "image-pilot-bot"
+          git config user.email "image-pilot-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Image search: hard photos before and after cutting, run ${GITHUB_RUN_ID}"
+          git push -q origin HEAD:image-pilot-data
