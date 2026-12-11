@@ -64,7 +64,8 @@
       "buy_button_seen": true,
       "blocking_phrases": [],
       "home_phrases": []
-    }
+    },
+    "price_from_page": "product"
   },
   {
     "platform": "woocommerce",
@@ -132,7 +133,8 @@
         "החל מ"
       ],
       "home_phrases": []
-    }
+    },
+    "price_from_page": "product"
   },
   {
     "platform": "woocommerce",
