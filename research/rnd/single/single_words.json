@@ -1,0 +1,1612 @@
+{
+ "version": "2026-12-11",
+ "rule": "מילה בודדת = הסוג הנפוץ: לדרג קודם מוצרים מהסוג הנפוץ (לפי הדוגמאות), ואת push_to_end בסוף הרשימה; אם common_type_query מתחיל ב'(' – לא לנחש, להציג שאלת הבהרה.",
+ "words": [
+  {
+   "word": "כבל",
+   "common_type_query": "כבל טעינה USB-C",
+   "vertical": "electronics",
+   "representatives": [
+    "כבל מגנט מתכת לטעינה וסנכרון – מתאים לLightning, Micro USB Type-C — ₪8",
+    "כבל טעינה עם תאורת LED מסוג USB Type C, שינוי צבע RGB הדרגתי, — ₪9",
+    "כבל סנכרון וטעינה באורך 1.2 מטר עם חיבור USB Type-A לחיבור Micro USB מ — ₪10"
+   ],
+   "push_to_end": [
+    "כבל לחלק חילוף",
+    "כבל מתח פנימי",
+    "מתאם"
+   ]
+  },
+  {
+   "word": "אוזניות",
+   "common_type_query": "אוזניות אלחוטיות",
+   "vertical": "electronics",
+   "representatives": [
+    "אוזניות אלחוטיות OWS NOA — ₪30",
+    "אוזניות JBL Tune 530BT אלחוטיות עם Pure Bass ו-76 שעות- שחור — ₪150",
+    "אוזניות אלחוטיות דגם SONY WH-1000XM5P סוני ורוד — ₪746"
+   ],
+   "push_to_end": [
+    "רפידות",
+    "כיסוי לאוזניות",
+    "כבל"
+   ]
+  },
+  {
+   "word": "טלוויזיה",
+   "common_type_query": "טלוויזיה 55 אינץ'",
+   "vertical": "electronics",
+   "representatives": [
+    "טלוויזיה 55 אינץ’ Neo QLED 4K דגם QE55QN70HAUXIL SAMSUNG — ₪2200",
+    "טלוויזיה 55 אינץ׳ SONY BRAVIA 3 II K-55XR35M2 4K Google TV — ₪3790",
+    "טלוויזיה Haier H55K800UG 4K 55 אינץ' האייר — ₪1100"
+   ],
+   "push_to_end": [
+    "שלט",
+    "מתקן תלייה",
+    "חלקי חילוף"
+   ]
+  },
+  {
+   "word": "מקרר",
+   "common_type_query": "מקרר מקפיא עליון",
+   "vertical": "electronics",
+   "representatives": [
+    "מקרר עם מקפיא עליון 215 ליטר Galanz RDF-260-GA-SS — ₪699",
+    "מקרר מקפיא עליון Samsung RT42CG6004WW 420 ליטר סמסונג — ₪2269",
+    "מקרר שארפ מקפיא עליון SHARP SJ-2470-WH לבן 471 ליטר — ₪4099"
+   ],
+   "push_to_end": [
+    "מדפים ומגירות למקרר",
+    "פילטר מים"
+   ]
+  },
+  {
+   "word": "מזגן",
+   "common_type_query": "מזגן עילי",
+   "vertical": "electronics",
+   "representatives": [
+    "מזגן עילי Haier Ozz Inv WiFi 11 1.0 כ\"ס האייר — ₪854",
+    "מזגן עילי TOP-PRO-INV-16 X WIFI CARBON EU טורנדו — ₪1518",
+    "מזגן תדיראן עילי 3.5 כ\"ס Galaxy Plus Inv 36 — ₪4270"
+   ],
+   "push_to_end": [
+    "שלט",
+    "מאיץ",
+    "ממיר חכם"
+   ]
+  },
+  {
+   "word": "מכונת כביסה",
+   "common_type_query": "מכונת כביסה פתח חזית",
+   "vertical": "electronics",
+   "representatives": [
+    "מכונת כביסה PROVIEW PVWM6KQ7 – 6 ק״ג – פתח חזית — ₪749",
+    "מכונת כביסה פתח חזית 1200 סל\"ד - 8 ק\"ג PILOT PILWM8200W פיילוט - PILOT — ₪799",
+    "מכונת כביסה פתח חזית - 6 ק\"ג ProView PVWM6KQ7 פרו-ויו - ProView — ₪799"
+   ],
+   "push_to_end": [
+    "מעמד",
+    "חלקי חילוף",
+    "ארגונית מעל מכונה"
+   ]
+  },
+  {
+   "word": "שואב",
+   "common_type_query": "שואב אבק אלחוטי",
+   "vertical": "electronics",
+   "representatives": [
+    "שואב אבק ידני אלחוטי יניקה XO CZ007 לבן — ₪149",
+    "שואב אבק אלחוטי נטען שארק HYPER PLUS SHARK דגם IZ413 יבואן רשמי שריג — ₪1029",
+    "שואב אבק אלחוטי מתקדם DEERMA Z50 COMBO — ₪1990"
+   ],
+   "push_to_end": [
+    "פילטר",
+    "מברשת",
+    "סוללה לשואב"
+   ]
+  },
+  {
+   "word": "רמקול",
+   "common_type_query": "רמקול בלוטוס נייד",
+   "vertical": "electronics",
+   "representatives": [
+    "רמקול JBL נייד בלוטוס Go Essential 2 שחור — ₪110",
+    "רמקול בלוטוס BT458 נייד ונטען — ₪450",
+    "רמקול JBL נייד בלוטוס Go Essential 2 כחול — ₪110"
+   ],
+   "push_to_end": [
+    "כבל",
+    "מעמד לרמקול"
+   ]
+  },
+  {
+   "word": "עכבר",
+   "common_type_query": "עכבר אלחוטי",
+   "vertical": "electronics",
+   "representatives": [
+    "עכבר אלחוטי אופטי דגם MSW700 מבית Gold Touch – צבע שחור — ₪18",
+    "עכבר אנכי אלחוטי Lenovo Go Wireless Vertical Mouse GY51C33980 — ₪142",
+    "עכבר גיימינג אלחוטי Razer Basilisk V4 HyperSpeed בצבע לבן — ₪469"
+   ],
+   "push_to_end": [
+    "משטח עכבר"
+   ]
+  },
+  {
+   "word": "מקלדת",
+   "common_type_query": "מקלדת אלחוטית",
+   "vertical": "electronics",
+   "representatives": [
+    "מקלדת אלחוטית Ivory Peripherals K310 עברית ואנגלית בצבע שחור — ₪62",
+    "מקלדת אלחוטית Marshmallow KW100 ASUS — ₪135",
+    "מקלדת אלחוטית מלאה אפל Magic Keyboard with Touch ID — ₪789"
+   ],
+   "push_to_end": [
+    "מקלדת למחשב נייד (חלק חילוף)",
+    "כיסוי"
+   ]
+  },
+  {
+   "word": "מדפסת",
+   "common_type_query": "מדפסת משולבת",
+   "vertical": "electronics",
+   "representatives": [
+    "מדפסת הזרקת דיו משולבת Canon PIXMA MG2551S — ₪144",
+    "מדפסת משולבת HP Laser MFP 137fnw 4ZB84A — ₪678",
+    "מדפסת לייזר צבע משולבת Lexmark CX522ade — ₪2648"
+   ],
+   "push_to_end": [
+    "דיו",
+    "טונר",
+    "חלקים למדפסת תלת-ממד"
+   ]
+  },
+  {
+   "word": "נורה",
+   "common_type_query": "נורת לד",
+   "vertical": "electronics",
+   "representatives": [
+    "נורת פילמנט לד A60 שקופה 8W E27 אור חם 2700K OMEGA — ₪15",
+    "נורת לד פילמנט אמבר גלוב G80 8W אור חם 2200K E27 FSL — ₪40",
+    "נורת לד לבנה 230V ניסקו סוויץ' — ₪7"
+   ],
+   "push_to_end": [
+    "בית נורה",
+    "ממיר"
+   ]
+  },
+  {
+   "word": "חולצה",
+   "common_type_query": "חולצת טי",
+   "vertical": "fashion",
+   "representatives": [
+    "חולצת טי עם צווארון וי — ₪25"
+   ],
+   "push_to_end": [
+    "חולצת בובה",
+    "חולצת תינוק (אלא אם נשאל)"
+   ]
+  },
+  {
+   "word": "מכנסיים",
+   "common_type_query": "ג'ינס",
+   "vertical": "fashion",
+   "representatives": [
+    "NURIT KIMHI – ג'ינס D11 PANEL — ₪900"
+   ],
+   "push_to_end": [
+    "מכנסי תינוק"
+   ]
+  },
+  {
+   "word": "משקפיים",
+   "common_type_query": "משקפי שמש",
+   "vertical": "fashion",
+   "representatives": [
+    "משקפי שמש Erroca ERS 2431 B 56 — ₪149",
+    "משקפי שמש Tom Ford FT1099 56N 52 – KEVYN — ₪1199",
+    "משקפי שמש Erroca ERS 2432 C 48 — ₪149"
+   ],
+   "push_to_end": [
+    "נרתיק למשקפיים",
+    "מטלית"
+   ]
+  },
+  {
+   "word": "שעון",
+   "common_type_query": "שעון חכם Galaxy Watch",
+   "vertical": "electronics",
+   "representatives": [
+    "שעון חכם סמסונג גלקסי ווטש 8 כסוף Samsung Galaxy Watch 8 WIFI 40mm — ₪749",
+    "סמסונג - Samsung שעון חכם Galaxy Watch 8 BT L330 44mm — ₪850",
+    "שעון חכם Galaxy Watch Ultra 2 LTE L715 - אפור\\ירוק Samsung — ₪1999"
+   ],
+   "push_to_end": [
+    "רצועה",
+    "מטען לשעון",
+    "שעון קיר"
+   ]
+  },
+  {
+   "word": "תיק",
+   "common_type_query": "תיק גב",
+   "vertical": "fashion",
+   "representatives": [
+    "תיק גב ספרייגראונד — ₪453",
+    "תיק גב לאישה למחשב נייד 14.1\" סמסונייט Samsonite 4Pack + Handles — ₪662",
+    "NEW ERA Chicago White Sox MLB Patch Black Delaware Backpack – תיק גב נ — ₪99"
+   ],
+   "push_to_end": [
+    "מחזיק מפתחות",
+    "תיק קוסמטיקה קטן"
+   ]
+  },
+  {
+   "word": "מטען",
+   "common_type_query": "מטען קיר מהיר USB-C",
+   "vertical": "electronics",
+   "representatives": [
+    "מטען קיר מהיר GaN בהספק 67W עם 3 יציאות USB-C ו-USB-A שחור | ACEFAST A — ₪139",
+    "מטען קיר מהיר Samsung Super Fast Travel Charger 45W + כבל USB Type-C – — ₪169",
+    "מטען קיר מהיר PD 20W יציאת USB-C לבן SIGMA — ₪40"
+   ],
+   "push_to_end": [
+    "מטען מיקרו USB ישן",
+    "מטען לשואב"
+   ]
+  },
+  {
+   "word": "כיסוי",
+   "common_type_query": "כיסוי לאייפון",
+   "vertical": "electronics",
+   "representatives": [
+    "כיסוי לאייפון 14 ארנק שחור עם מקום לכרטיסי אשראי | Duo Premium — ₪14",
+    "כיסוי שקוף קשיח לאייפון Xs – מותג Venus — ₪19"
+   ],
+   "push_to_end": [
+    "כיסוי לארמטורה",
+    "כיסוי לרהיט"
+   ]
+  },
+  {
+   "word": "בושם",
+   "common_type_query": "בושם לאישה",
+   "vertical": "pharma",
+   "representatives": [
+    "בושם לאישה La Rive Metaphor E.D.P 90 ml — ₪49",
+    "בושם לאישה La Rive Saffira E.D.T 90 ml — ₪49",
+    "בושם לאישה La Rive Elixir E.D.P 100 ml — ₪49"
+   ],
+   "push_to_end": [
+    "בושם לילדים",
+    "דוגמית"
+   ]
+  },
+  {
+   "word": "ספר",
+   "common_type_query": "רומן",
+   "vertical": "books",
+   "representatives": [
+    "רומן שחור לבן — ₪25",
+    "רומן לגברת — ₪79",
+    "רומן מלכותי / פול רודניק — ₪98"
+   ],
+   "push_to_end": [
+    "קורא ספרים אלקטרוני",
+    "ספר עגלה לתינוק"
+   ]
+  },
+  {
+   "word": "משחק",
+   "common_type_query": "משחק קופסה",
+   "vertical": "games",
+   "representatives": [
+    "משחק קופסא ארבע בשורה קופסה 2024 בינוני – קודקוד — ₪39",
+    "משחק קופסה – רמי פיצה (הפרה הסגולה) — ₪80",
+    "משחק קופסה חתול ועכבר — ₪129"
+   ],
+   "push_to_end": [
+    "משחקי מחשב בקוד",
+    "חלקי חילוף"
+   ]
+  },
+  {
+   "word": "טלפון",
+   "common_type_query": "טלפון סלולרי סמארטפון",
+   "vertical": "electronics",
+   "representatives": [
+    "טלפון סלולרי Samsung Galaxy A36 5G 128GB אפור בהיר | סמארטפון עוצמתי ע — ₪979",
+    "טלפון סלולרי Samsung Galaxy S25 Ultra 12GB/256GB כחול טיטניום | סמארטפ — ₪2999",
+    "טלפון סלולרי Samsung Galaxy A36 5G 128GB שחור | סמארטפון עוצמתי עם מצל — ₪979"
+   ],
+   "push_to_end": [
+    "טלפון פשוט",
+    "טלפון קווי",
+    "כיסוי",
+    "מגן מסך"
+   ]
+  },
+  {
+   "word": "מחשב",
+   "common_type_query": "מחשב נייד",
+   "vertical": "electronics",
+   "representatives": [
+    "מחשב נייד Lenovo IdeaPad Slim 3 15IAN8 – Intel N200 (N-series) / 4 GB  — ₪1299",
+    "מחשב נייד 14″ ASUS Zenbook UX3480QA-U1142X Snapdragon X 16GB 512GB בצב — ₪5062",
+    "מחשב נייד Microsoft Surface Laptop 6 13\" I7/32/512 — ₪11350"
+   ],
+   "push_to_end": [
+    "מחשב השקיה",
+    "חלקי מחשב",
+    "מחשב זעיר"
+   ]
+  },
+  {
+   "word": "מצלמה",
+   "common_type_query": "מצלמה חסרת מראה",
+   "vertical": "electronics",
+   "representatives": [
+    "מצלמה חסרת מראה קנון Canon EOS R100 + 18-45mm — ₪1699",
+    "מצלמה חסרת מראה קנון Canon EOS R5C — ₪10499",
+    "מצלמה חסרת מראה קנון Canon EOS R100 + 18-45mm RF — ₪1969"
+   ],
+   "push_to_end": [
+    "מצלמת אבטחה",
+    "מצלמת מחזיק מפתחות",
+    "עדשה",
+    "תיק"
+   ]
+  },
+  {
+   "word": "מסך",
+   "common_type_query": "מסך מחשב",
+   "vertical": "electronics",
+   "representatives": [
+    "מסך מחשב MAG D22F100S 21.45 אינץ׳ — Full HD, 100Hz, רמקולים מובנים — ₪211",
+    "מסך מחשב גיימינג 27 אינץ׳ 2K 200Hz Xiaomi 2K Gaming Monitor G27Qi 2026 — ₪745",
+    "מסך מחשב קעור רחב 34 אינץ' Samsung ViewFinity S65VC | רזולוציה WQHD |  — ₪1990"
+   ],
+   "push_to_end": [
+    "מסך חלופי",
+    "מסך למדפסת",
+    "מגן מסך"
+   ]
+  },
+  {
+   "word": "מנוע",
+   "common_type_query": "(אין סוג נפוץ — לשאול: מנוע לשער/לאופניים/לדגם?)",
+   "vertical": "electronics",
+   "representatives": [],
+   "push_to_end": [
+    "מנוע צעד למדפסת"
+   ]
+  },
+  {
+   "word": "נעליים",
+   "common_type_query": "נעלי ריצה",
+   "vertical": "sports",
+   "representatives": [
+    "נעלי ריצה | GOrun 400 V2 - Goltran — ₪120",
+    "נעלי ריבוק לריצה REEBOK FLEXAGON ENERGY TR4 — ₪150",
+    "נעלי ריצה ל | GOrun Consistent Energize — ₪168"
+   ],
+   "push_to_end": [
+    "נעלי עבודה",
+    "שרוכים",
+    "משחת נעליים"
+   ]
+  },
+  {
+   "word": "כובע",
+   "common_type_query": "כובע מצחייה",
+   "vertical": "fashion",
+   "representatives": [
+    "כובע גברים מצחייה עם רקמה — ₪40",
+    "כובע מצחייה כותנה — ₪329",
+    "כובע מצחייה קורדרוי — ₪45"
+   ],
+   "push_to_end": [
+    "קסדה",
+    "כובע מגן"
+   ]
+  },
+  {
+   "word": "שמפו",
+   "common_type_query": "שמפו לשיער",
+   "vertical": "pharma",
+   "representatives": [
+    "הרבטינט | שמפו לשיער צבוע | מגן ומשפר צבע לשיער צבוע | לאיזון PH השיער — ₪45",
+    "שמפו לשיער פגום 'בן פורס ארכיטקט' רסיסטנס קרסטס 250ML — ₪129",
+    "שמפו משקם לשיער כנען אורגני — ₪20"
+   ],
+   "push_to_end": [
+    "צבע לשיער",
+    "שמפו לכלב"
+   ]
+  },
+  {
+   "word": "קרם",
+   "common_type_query": "קרם לחות לפנים",
+   "vertical": "pharma",
+   "representatives": [
+    "קרם לחות רימונים לפנים — ₪30",
+    "קרם לחות לפנים – סדרת הזרעים – 50 מ”ל – נייטשר נאט — ₪59",
+    "קרם לחות אנטי אייג'ינג לפנים לעור יבש עד מעורב 'סיקה באלאנסינג מויסטור — ₪207"
+   ],
+   "push_to_end": [
+    "קרם לכלב",
+    "קרם לנעליים"
+   ]
+  },
+  {
+   "word": "מסכה",
+   "common_type_query": "מסכה לפנים",
+   "vertical": "pharma",
+   "representatives": [
+    "מסכה לפנים | פיור אקטיב | לעור שומני | 28 גרם | מבית גרנייה — ₪30",
+    "מסכה זהב לפנים אגיבה 150 מ”ל Agiva Gold Mask — ₪62",
+    "מסכה מחדשת לפנים 'סות' & רגולייט מאסק' מסדרת קומודקס 75 מ\"ל - כריסטינה — ₪128"
+   ],
+   "push_to_end": [
+    "מסכת שינה",
+    "מסכת צלילה"
+   ]
+  },
+  {
+   "word": "מברשת",
+   "common_type_query": "מברשת שיניים חשמלית",
+   "vertical": "electronics",
+   "representatives": [
+    "מברשת שיניים חשמלית נטענת Seago מתאימה למבוגרים וכוללת 8 ראשים וסוללה  — ₪65",
+    "מברשת שיניים חשמלית Hoco HP60 — ₪129",
+    "מברשת שיניים חשמלית MOVA דגם Fresh20 Vision בצבע לבן — ₪699"
+   ],
+   "push_to_end": [
+    "מברשת לשואב",
+    "מברשת ניקוי"
+   ]
+  },
+  {
+   "word": "כסא",
+   "common_type_query": "כיסא משרדי",
+   "vertical": "furniture",
+   "representatives": [
+    "כיסא משרדי ארגונומי עם גב רשת ובסיס כרום — ₪216",
+    "כיסא משרדי Butterfly לבן — ₪1690",
+    "כיסא משרדי ארגונומי עם משענת ראש — ₪285"
+   ],
+   "push_to_end": [
+    "כיסא לבובה",
+    "כיסא אוכל לתינוק",
+    "חלקים"
+   ]
+  },
+  {
+   "word": "שולחן",
+   "common_type_query": "שולחן אוכל",
+   "vertical": "furniture",
+   "representatives": [
+    "שולחן אוכל, בעיצוב מודרני, פלטה עליונה מעץ מלא בוצ'ר בגוון אלון טבעי,  — ₪690",
+    "שולחן אוכל עגול נפתח, 2 הגדלות אמצע, פלטה בשילוב פורניר מעץ אלון, רגל  — ₪6990",
+    "שולחן אוכל קרמיקה שחור 140 ס\"מ — ₪616"
+   ],
+   "push_to_end": [
+    "רגל לשולחן",
+    "שולחן לבובה"
+   ]
+  },
+  {
+   "word": "ספה",
+   "common_type_query": "ספה תלת מושבית",
+   "vertical": "furniture",
+   "representatives": [
+    "ספה תלת מושבית נפתחת למיטה — ₪949",
+    "ספה תלת מושבית דגם פלרמו — ₪3565",
+    "ספה תלת מושבית דגם: דאמבו — ₪5391"
+   ],
+   "push_to_end": [
+    "ספת ילדים",
+    "כיסוי לספה"
+   ]
+  },
+  {
+   "word": "מזרן",
+   "common_type_query": "מזרן זוגי",
+   "vertical": "furniture",
+   "representatives": [
+    "מזרן זוגי אורתופדי קפיצים — ₪949",
+    "מזרן זוגי PURE BALANCE — ₪4380",
+    "מזרן קפיצים זוגי בגובה 26 סנטימטר דגם רוגע — ₪999"
+   ],
+   "push_to_end": [
+    "מגן מזרן",
+    "מזרן יוגה",
+    "מזרן מתנפח"
+   ]
+  },
+  {
+   "word": "טאבלט",
+   "common_type_query": "טאבלט Samsung Galaxy Tab",
+   "vertical": "electronics",
+   "representatives": [
+    "טאבלט Samsung Galaxy Tab A11 X130 8+128GB בצבע אפור — ₪799",
+    "טאבלט Samsung Galaxy Tab A11+ SM-X230 128GB 6GB Wi-fi סמסונג — ₪848",
+    "טאבלט Samsung Galaxy Tab S12 Ultra 14.6 אינץ' Wi-Fi 12+256GB SM-X940 — ₪4502"
+   ],
+   "push_to_end": [
+    "טאבלט לילדים",
+    "כיסוי",
+    "מקלדת לטאבלט"
+   ]
+  },
+  {
+   "word": "נתב",
+   "common_type_query": "נתב אלחוטי",
+   "vertical": "electronics",
+   "representatives": [
+    "נתב אלחוטי Mesh CUDY M3600 BE3600 Wi-Fi 7 – מארז 2 יחידות — ₪694",
+    "נתב אלחוטי CUDY WR300 300 Mbps Multi-Mode Wi-Fi Router — ₪96",
+    "נתב אלחוטי CUDY WR1200-IL AC1200 Dual-Band Wi-Fi Router — ₪117"
+   ],
+   "push_to_end": [
+    "מודם נייד",
+    "מתאם רשת"
+   ]
+  },
+  {
+   "word": "בלנדר",
+   "common_type_query": "בלנדר שולחני",
+   "vertical": "electronics",
+   "representatives": [
+    "בלנדר שולחני 500W דגם BXJB500E מבית BLACK&DECKER BLACK+DECKER דגם BXJB — ₪399",
+    "בלנדר מקצועי שולחני עוצמתי 800W BLACK+DECKER דגם BXJB800E — ₪447",
+    "בלנדר שולחני זכוכית BLACK&DECKER דגם BXJB1002E 1000W 1.5 ליטר — ₪698"
+   ],
+   "push_to_end": [
+    "מוט בלנדר",
+    "להב",
+    "קנקן חלופי"
+   ]
+  },
+  {
+   "word": "מייבש כביסה",
+   "common_type_query": "מייבש כביסה",
+   "vertical": "electronics",
+   "representatives": [
+    "מייבש כביסה 8 קג לבן PR-80WL1V פירלס Peerless — ₪888",
+    "מייבש כביסה AEG T9396OBCM 9 ק”ג — ₪3285",
+    "מייבש כביסה פתח חזית BOSCH בוש WTH9284IL — ₪4290"
+   ],
+   "push_to_end": [
+    "חלקי חילוף",
+    "מעמד"
+   ]
+  },
+  {
+   "word": "מדיח",
+   "common_type_query": "מדיח כלים",
+   "vertical": "electronics",
+   "representatives": [
+    "מדיח כלים רחב 60 ס\"מ דגם GALANZ GA-13DWS-J-WH לבן — ₪790",
+    "מדיח כלים אינטגרלי מלא BEKO בקו DIN36423 — ₪1485",
+    "מדיח כלים אינטגרלי מלא ASKO DFI544G עם 14 מערכות כלים וייבוש Turbo Com — ₪4639"
+   ],
+   "push_to_end": [
+    "טבליות למדיח",
+    "חלקי חילוף"
+   ]
+  },
+  {
+   "word": "מיקרוגל",
+   "common_type_query": "מיקרוגל",
+   "vertical": "electronics",
+   "representatives": [
+    "מיקרוגל מכני 20 ליטר ATL-1320W לבן יבואן רשמי ! — ₪179",
+    "מיקרוגל MIDEA EM9P032MX 28 ליטר מידאה — ₪379",
+    "מיקרוגל דלונגי DL2029 שחור — ₪590"
+   ],
+   "push_to_end": [
+    "צלחת למיקרוגל",
+    "מכסה"
+   ]
+  },
+  {
+   "word": "תנור",
+   "common_type_query": "תנור אפייה",
+   "vertical": "electronics",
+   "representatives": [
+    "תנור אפייה חופשי 45 ליטר SOL SL45L — ₪517",
+    "תנור אפייה בנוי מכני מידאה דגם MIDEA 65DME30004W /6772 צבע לבן — ₪748",
+    "תנור אפייה בנוי מכני 8 תכניות נירוסטה 65DME30007SS — ₪758"
+   ],
+   "push_to_end": [
+    "תנור חימום (אם לא נשאל)",
+    "תבנית"
+   ]
+  },
+  {
+   "word": "כיריים",
+   "common_type_query": "כיריים אינדוקציה",
+   "vertical": "electronics",
+   "representatives": [
+    "כיריים אינדוקציה Hemilton HEM2615 המילטון — ₪196",
+    "כיריים אינדוקציה Bosch PIE611BB5E – ברוחב 60 ס״מ עם PowerBoost ו-Touch — ₪1485",
+    "כיריים AEG אינדוקציה 90 ס\"מ MaxiSensePlus,,ProCook 3 FIEXI BRIDGE — ₪7790"
+   ],
+   "push_to_end": [
+    "מגן כיריים",
+    "סיר"
+   ]
+  },
+  {
+   "word": "קומקום",
+   "common_type_query": "קומקום חשמלי",
+   "vertical": "electronics",
+   "representatives": [
+    "קומקום חשמלי 1.7 ליטר שחור לבן משולב + תאורת LED דגם HC-9016B של HOME — ₪50",
+    "קומקום חשמלי Gorenje K17CLBK 1.7 ליטר גורנייה — ₪399",
+    "קומקום חשמלי 0.8 ליטר Smeg KLF05RDEU אדום סמג - Smeg — ₪789"
+   ],
+   "push_to_end": [
+    "מסנן אבנית"
+   ]
+  },
+  {
+   "word": "טוסטר",
+   "common_type_query": "טוסטר אובן",
+   "vertical": "electronics",
+   "representatives": [
+    "טוסטר אובן 10 ליטר Gold Line ATL-6610 — ₪96",
+    "טוסטר אובן Sol SL45L 45 ליטר — ₪516",
+    "טוסטר אובן 44456 טורבו 46 ליטר Morphy Richards — ₪569"
+   ],
+   "push_to_end": [
+    "פלטות לטוסטר"
+   ]
+  },
+  {
+   "word": "מאוורר",
+   "common_type_query": "מאוורר עמוד",
+   "vertical": "electronics",
+   "representatives": [
+    "מאוורר עמוד \"16 Arrow 600300-003 — ₪69",
+    "מאוורר עמוד \"20 דגם FS50-12P — ₪202",
+    "מאוורר עמוד 16\" Hemilton HEM-615 — ₪85"
+   ],
+   "push_to_end": [
+    "מאוורר למחשב",
+    "מאוורר לכרטיס מסך"
+   ]
+  },
+  {
+   "word": "מייבש שיער",
+   "common_type_query": "מייבש שיער",
+   "vertical": "electronics",
+   "representatives": [
+    "מייבש שיער Gold Line ATL568 גולד ליין — ₪58",
+    "מייבש שיער מקצועי 2200W Sassonic ESE4600 — ₪174",
+    "מייבש שיער מקצועי Valera Swiss Power4ever eQ 586.05 ולרה — ₪739"
+   ],
+   "push_to_end": [
+    "מפזר",
+    "מברשת"
+   ]
+  },
+  {
+   "word": "מחליק",
+   "common_type_query": "מחליק שיער",
+   "vertical": "electronics",
+   "representatives": [
+    "מחליק שיער מקצועי Gold Line ATL-455 ירוק גולד ליין - Gold Line — ₪63",
+    "מחליק שיער קרמי Sassonic ESE-295 ססוניק - Sassonic — ₪210",
+    "LIZZE -מחליק שיער מקצועי ליזי אקסטרים — ₪484"
+   ],
+   "push_to_end": [
+    "כפפה",
+    "מברשת"
+   ]
+  },
+  {
+   "word": "מכונת קפה",
+   "common_type_query": "מכונת קפה",
+   "vertical": "electronics",
+   "representatives": [
+    "מכונת קפה IN-1001 שחור אינפיניטי יבואן רשמי ! — ₪260",
+    "מכונת קפה DELONGHI דלונגי EXAM440.55W — ₪3328",
+    "מכונת קפה אוטומטית יורה Jura E8 Cosmic Black דור חדש (ED) — ₪6500"
+   ],
+   "push_to_end": [
+    "קפסולות",
+    "מסנן",
+    "מנקה אבנית"
+   ]
+  },
+  {
+   "word": "אוזניה",
+   "common_type_query": "אוזניות אלחוטיות",
+   "vertical": "electronics",
+   "representatives": [
+    "אוזניות אלחוטיות OWS NOA — ₪30",
+    "אוזניות JBL Tune 530BT אלחוטיות עם Pure Bass ו-76 שעות- שחור — ₪150",
+    "אוזניות אלחוטיות דגם SONY WH-1000XM5P סוני ורוד — ₪746"
+   ],
+   "push_to_end": [
+    "רפידות"
+   ]
+  },
+  {
+   "word": "סוללה",
+   "common_type_query": "סוללת גיבוי",
+   "vertical": "electronics",
+   "representatives": [
+    "סוללת גיבוי XFREE mAh 5000 — ₪30",
+    "סוללת גיבוי משטח טעינה Belkin MagSafe Magnetic Wireless — ₪350",
+    "סוללת גיבוי 10,000mAh ECO 600 שחור — ₪45"
+   ],
+   "push_to_end": [
+    "סוללה AA",
+    "סוללה לשעון"
+   ]
+  },
+  {
+   "word": "מגהץ",
+   "common_type_query": "מגהץ אדים",
+   "vertical": "electronics",
+   "representatives": [
+    "מגהץ אדים 1800W מדגם EI-8826 של HOME — ₪60",
+    "מגהץ אדים טפאל FV6832 — ₪341",
+    "מגהץ אדים 3000W Tefal FV8066E0 — ₪370"
+   ],
+   "push_to_end": [
+    "קרש גיהוץ"
+   ]
+  },
+  {
+   "word": "דוד",
+   "common_type_query": "דוד חשמל",
+   "vertical": "electronics",
+   "representatives": [],
+   "push_to_end": [
+    "מפסק דוד",
+    "טרמוסטט"
+   ]
+  },
+  {
+   "word": "רדיאטור",
+   "common_type_query": "רדיאטור שמן",
+   "vertical": "electronics",
+   "representatives": [
+    "רדיאטור שמן 9 צלעות 2000W בלרס Bellers BL9Q — ₪230",
+    "רדיאטור חכם ללא שמן FUTM2 מורפי ריצ'רדס - Morphy Richards — ₪799",
+    "רדיאטור שמן לחימום 7 צלעות 1500W דגם 600702-001 — ₪215"
+   ],
+   "push_to_end": [
+    "מסתור רדיאטור"
+   ]
+  },
+  {
+   "word": "מקרן",
+   "common_type_query": "מקרן",
+   "vertical": "electronics",
+   "representatives": [
+    "מקרן קריוקי ECO PJ-1500 — ₪420",
+    "מקרן Epson EB-2250U — ₪5099",
+    "מקרן Optoma ZU607T — ₪11600"
+   ],
+   "push_to_end": [
+    "מסך הקרנה",
+    "מעמד"
+   ]
+  },
+  {
+   "word": "קונסולה",
+   "common_type_query": "PlayStation 5",
+   "vertical": "electronics",
+   "representatives": [
+    "קונסולת PlayStation 5 (PS5) Digital Edition 825GB — ₪2199",
+    "Sony PlayStation 5 1TB Slim Blu-ray Edition — ₪3399",
+    "Sony PlayStation 5 1TB Slim Blu-ray + 2 Controllers + FC 27 — ₪4099"
+   ],
+   "push_to_end": [
+    "בקר",
+    "משחק",
+    "מעמד"
+   ]
+  },
+  {
+   "word": "שלט",
+   "common_type_query": "בקר PS5",
+   "vertical": "electronics",
+   "representatives": [
+    "בקר Sony DualSense V2 PS5 תכלת — ₪269",
+    "בקר אלחוטי שחור RAZER RAIJU V3 PRO PS5 — ₪819",
+    "בקר משחק אלחוטי סוני 5 מקורי Sony PlayStation PS5 — ₪279"
+   ],
+   "push_to_end": [
+    "שלט למזגן",
+    "שלט לטלוויזיה (אם לא נשאל)"
+   ]
+  },
+  {
+   "word": "רחפן",
+   "common_type_query": "רחפן DJI",
+   "vertical": "electronics",
+   "representatives": [
+    "רחפן DJI Neo ללא שלט — ₪899",
+    "רחפן Dji Mini 5 Pro Fly More Combo Plus — ₪3999",
+    "רחפן DJI Mini 5 Pro Fly More Combo — ₪4489"
+   ],
+   "push_to_end": [
+    "מדחפים",
+    "סוללה לרחפן"
+   ]
+  },
+  {
+   "word": "קורקינט",
+   "common_type_query": "קורקינט חשמלי",
+   "vertical": "electronics",
+   "representatives": [
+    "קורקינט חשמלי קל משקל 14 ק\"ג Navee EasyRide E20 — ₪1178",
+    "קורקינט חשמלי Xiaomi Electric Scooter 6 — ₪1845",
+    "קורקינט חשמלי OX קורקינט חשמלי Inokim — ₪7000"
+   ],
+   "push_to_end": [
+    "צמיג",
+    "מטען",
+    "קורקינט ילדים"
+   ]
+  },
+  {
+   "word": "אופניים",
+   "common_type_query": "אופני הרים",
+   "vertical": "sports",
+   "representatives": [
+    "אופני הרים Polygon Cascade 2 2026 גלגלי 27.5 אינץ׳ — ₪1690",
+    "אופני הרים חשמליים קלים 2025 Marin Rift Zone EL 2 — ₪24990",
+    "אופני הרים Polygon Cascade 3 2026 גלגלי 27.5 / 29 — ₪2200"
+   ],
+   "push_to_end": [
+    "חלקי אופניים",
+    "קסדה"
+   ]
+  },
+  {
+   "word": "סמארטפון",
+   "common_type_query": "טלפון סלולרי",
+   "vertical": "electronics",
+   "representatives": [
+    "טלפון סלולרי NOKIA דגם 110 בצבע כחול — ₪225",
+    "טלפון סלולרי iPhone 18 Pro Max 256GB Apple אפל — ₪5244",
+    "טלפון סלולרי מתקפל סמסונג גלקסי Z פולד 8 12GB/512GB שחור, עם מסך גדול  — ₪6699"
+   ],
+   "push_to_end": [
+    "כיסוי",
+    "מגן מסך"
+   ]
+  },
+  {
+   "word": "אייפון",
+   "common_type_query": "Apple iPhone",
+   "vertical": "electronics",
+   "representatives": [
+    "טלפון סלולרי Apple iPhone SE (2020) 64GB — ₪1255",
+    "טלפון סלולרי iPhone 18 Pro Max 256GB Apple אפל — ₪5244",
+    "טלפון סלולרי iPhone 18 Pro Max 512GB Apple אפל יבואן רשמי ESIM+סים פיז — ₪6650"
+   ],
+   "push_to_end": [
+    "כיסוי לאייפון",
+    "מגן מסך",
+    "מטען"
+   ]
+  },
+  {
+   "word": "גלקסי",
+   "common_type_query": "Samsung Galaxy",
+   "vertical": "electronics",
+   "representatives": [
+    "טלפון סלולרי Galaxy S26 Ultra SM-S948B/DS 512GB 12GB RAM Samsung סמסונ — ₪4240",
+    "טאבלט Samsung Galaxy Tab S12 Ultra 14.6 אינץ' Wi-Fi 12+256GB SM-X940 — ₪4502",
+    "סמארטפון Galaxy A17 / A175 4GB+128GB Samsung — ₪769"
+   ],
+   "push_to_end": [
+    "כיסוי",
+    "מגן מסך"
+   ]
+  },
+  {
+   "word": "אייפד",
+   "common_type_query": "Apple iPad",
+   "vertical": "electronics",
+   "representatives": [
+    "טאבלט Apple iPad 10.2 (2021) 64GB Wi-Fi אפל — ₪1261",
+    "אייפד Apple \"11 iPad Air Wi-Fi + Cellular 1TB Space Grey — ₪5559",
+    "טאבלט Apple iPad Mini 5 7.9 (2019) 64GB Wi-Fi אפל — ₪1389"
+   ],
+   "push_to_end": [
+    "כיסוי לאייפד",
+    "עט"
+   ]
+  },
+  {
+   "word": "מחשב נייד",
+   "common_type_query": "מחשב נייד",
+   "vertical": "electronics",
+   "representatives": [
+    "מחשב נייד Lenovo IdeaPad Slim 3 15IAN8 – Intel N200 (N-series) / 4 GB  — ₪1299",
+    "מחשב נייד 14″ ASUS Zenbook UX3480QA-U1142X Snapdragon X 16GB 512GB בצב — ₪5062",
+    "מחשב נייד Microsoft Surface Laptop 6 13\" I7/32/512 — ₪11350"
+   ],
+   "push_to_end": [
+    "מטען למחשב נייד",
+    "תיק",
+    "מקלדת חלופית"
+   ]
+  },
+  {
+   "word": "דיו",
+   "common_type_query": "דיו למדפסת",
+   "vertical": "electronics",
+   "representatives": [
+    "בקבוק דיו Canon GI-490 C ציאן למדפסת קנון — ₪38",
+    "בקבוק דיו Canon GI-490 Y צהוב למדפסת קנון — ₪38",
+    "בקבוק דיו מקורי HP GT52 ציאן (M0H54AE) למדפסת Smart Tank 515/615 – עד  — ₪38"
+   ],
+   "push_to_end": [
+    "נייר"
+   ]
+  },
+  {
+   "word": "מגבר",
+   "common_type_query": "מגבר לגיטרה",
+   "vertical": "music",
+   "representatives": [
+    "מגבר לגיטרה פועל גם ע\"י סוללות קסטומ KUSTOM KGBAT10 10W — ₪315",
+    "מגבר לגיטרה אקוסטית ווקס VOX VX50AG — ₪1250",
+    "מגבר לגיטרה אורנג' ORANGE CRUSH PRO CR-120 120W — ₪3703"
+   ],
+   "push_to_end": [
+    "מגבר שמיעה"
+   ]
+  },
+  {
+   "word": "גיטרה",
+   "common_type_query": "גיטרה קלאסית",
+   "vertical": "music",
+   "representatives": [
+    "גיטרה קלאסית 1/2 בצבע ורוד Armando AR C941 1/2 PINK — ₪220",
+    "גיטרה קלאסית 3/4 אלברטו מנצ'יני BLUE — ₪229",
+    "גיטרה קלאסית 1/2 אלברטו מנצ'יני SUNBURST [גיטרה פגומה] — ₪249"
+   ],
+   "push_to_end": [
+    "מיתרים",
+    "קאפו",
+    "רצועה"
+   ]
+  },
+  {
+   "word": "פסנתר",
+   "common_type_query": "פסנתר דיגיטלי",
+   "vertical": "music",
+   "representatives": [
+    "פסנתר דיגיטלי מדלי MEDELI SP201 BK — ₪1500",
+    "⁧פסנתר דיגיטלי נייח לבן כולל כיסא⁩ | ⁦Kurzweil CUP P1 WH⁩ — ₪6525",
+    "פסנתר דיגיטלי מדלי MEDELI SP- 4000 — ₪1650"
+   ],
+   "push_to_end": [
+    "כיסוי",
+    "סטנד",
+    "כיסא"
+   ]
+  },
+  {
+   "word": "קרם הגנה",
+   "common_type_query": "קרם הגנה",
+   "vertical": "pharma",
+   "representatives": [
+    "קרם גילוח לריכוך, הזנה והגנה | מכיל 75 מ\"ל | וולדה - Weleda — ₪28",
+    "SUN & GLOW קרם הגנה מינרלי אנטי אייג’ינג SPF50+ | ד”ר עור Doctor OR |  — ₪89",
+    "קרם לחות והגנה ליום 'בקצ'ויל דיי קרם' עם מקדם הגנה SPF-15 מסדרת נוטריי — ₪160"
+   ],
+   "push_to_end": [
+    "אחרי שמש"
+   ]
+  },
+  {
+   "word": "דאודורנט",
+   "common_type_query": "דאודורנט",
+   "vertical": "pharma",
+   "representatives": [
+    "דאודורנט סטיק ברברי הירו לגבר 75 גרם – BURBERRY Hero Deo Stick 75G — ₪99",
+    "דאודורנט ספריי לנקום בוקאג דאודורנט ספריי 125 מ\"ל – LANCOME BOCAGE DEO — ₪110",
+    "דאב דאודורנט ספריי אוריגינל 0% מלחי אלומיניום — ₪14"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "ויטמין",
+   "common_type_query": "ויטמין D",
+   "vertical": "pharma",
+   "representatives": [
+    "ויטמין D-400 טיפות 15 מ\"ל אלטמן — ₪14",
+    "ויטמין C&D בתוספת אבץ | Supherb C&D With Zinc | סופהרב | 100 כמוסות — ₪56",
+    "ויטמין C+ויטמין D+ אבץ לילדים — ₪76"
+   ],
+   "push_to_end": [
+    "ויטמינים לחיות"
+   ]
+  },
+  {
+   "word": "חיתולים",
+   "common_type_query": "חיתולים",
+   "vertical": "pharma",
+   "representatives": [
+    "חיתולים למבוגרים נועם ספיגה גבוהה מידה M — ₪45",
+    "חיתולים למבוגרים סופר סאני TRIO מידה S - סאני SENI — ₪50",
+    "חיתולים למבוגרים NATEEN COMBI S — ₪50"
+   ],
+   "push_to_end": [
+    "חיתולי בד",
+    "משטח החתלה"
+   ]
+  },
+  {
+   "word": "מגבונים",
+   "common_type_query": "מגבונים לחים",
+   "vertical": "pharma",
+   "representatives": [
+    "מגבונים לחים מבושמים לתינוק — ₪10",
+    "מגבונים לחים אינטימיים מכותנה אורגנית | אורגניק Organyc | 20 יחידות — ₪28",
+    "מגבונים לחים למבוגרים – אריזת 500 יחידות — ₪42"
+   ],
+   "push_to_end": [
+    "מגבונים לניקוי מסכים"
+   ]
+  },
+  {
+   "word": "סבון",
+   "common_type_query": "סבון גוף",
+   "vertical": "pharma",
+   "representatives": [
+    "סבון גוף Travel להזנה וטיפוח העור | אקו לאב | 100 מ\"ל — ₪17",
+    "שביט עץ התה סבון גוף עדין — ₪49",
+    "סבון גוף מי מעיינות חמים בניחוח תה דארג'ילינג — ₪70"
+   ],
+   "push_to_end": [
+    "מתקן סבון"
+   ]
+  },
+  {
+   "word": "מרכך",
+   "common_type_query": "מרכך שיער",
+   "vertical": "pharma",
+   "representatives": [
+    "מרכך שיער מינרלי - 40 מ\"ל — ₪20",
+    "מרכך קל לשיער דק וחסר נפח 'אקסטרה בודי קונדישינר' 1000 מ\"ל - פול מיטשל — ₪161",
+    "מרכך לעיבוי סיבי השיער קולגן ליפטר | L'OREAL ELVIVE — ₪20"
+   ],
+   "push_to_end": [
+    "מרכך כביסה"
+   ]
+  },
+  {
+   "word": "לק",
+   "common_type_query": "לק ציפורניים",
+   "vertical": "pharma",
+   "representatives": [
+    "לק מחזק ציפורניים בגוון אדום Cherry Kiss — ₪15",
+    "לק מחזק ציפורניים בגוון שמנת Milk Cloud — ₪15",
+    "מחזק ציפורניים – לק Chic 33 — ₪13"
+   ],
+   "push_to_end": [
+    "מסיר לק"
+   ]
+  },
+  {
+   "word": "שפתון",
+   "common_type_query": "שפתון",
+   "vertical": "pharma",
+   "representatives": [
+    "שפתון לחות מועשר בחומצה היאלורונית - לבלו — ₪8",
+    "שפתון Acu OR SPF 50+ – 4.5 מ”ל – דר עור — ₪24",
+    "שפתון נוזלי עם נצנצים עדינים למראה זוהר ומלא ברק - אינגלוט — ₪76"
+   ],
+   "push_to_end": [
+    "נרתיק לשפתון"
+   ]
+  },
+  {
+   "word": "מסקרה",
+   "common_type_query": "מסקרה",
+   "vertical": "pharma",
+   "representatives": [
+    "מסקרה אסנס קרייזי ווליום 12 מ\"ל – Essence Mascara Crazy Volume 12ml — ₪14",
+    "קליניק מסקרה היי אימפקט היי-פיי לנפח מקסימלי 10מ״ל Clinique High Impac — ₪89",
+    "בנפיט דייר ריל מגנט מסקרה שחורה 8.5 גרם – Benefit They're Real! Magnet — ₪119"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "איפור",
+   "common_type_query": "מייקאפ",
+   "vertical": "pharma",
+   "representatives": [
+    "מייקאפ קליל עם כיסוי עדין למראה עור חלק מושלם וקורן 30 מ\"ל - קטריס — ₪49",
+    "מייקאפ באלם 'דיילי קאלם' המאחד את הגוון ומסייע בהרגעה מהירה של העור 30 — ₪204",
+    "רבלון מייקאפ קולורסטיי לעור מעורב עד שמן גוון 110 אייב 30מ״ל – Revlon  — ₪54"
+   ],
+   "push_to_end": [
+    "מברשות איפור",
+    "תיק איפור"
+   ]
+  },
+  {
+   "word": "אקמול",
+   "common_type_query": "אקמול",
+   "vertical": "pharma",
+   "representatives": [
+    "אקמול טבע קפליות 500 מ\"ג — ₪12",
+    "אקמול להקלה בהצטננות שיעול וגודש באף המלווים בחום וכאבים — ₪47",
+    "אקמול קפליות פראצטמול 500 מ\"ג TO-GO — ₪19"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "מלטונין",
+   "common_type_query": "מלטונין",
+   "vertical": "pharma",
+   "representatives": [
+    "מלטונין, שחרור מושהה, חזק במיוחד, 10 מ”ג, 60 טבליות — ₪150",
+    "הורמון פריז מלטונין 6 מבשם גוף יוניסקס 100 מל – Hormone Paris Melatoni — ₪199",
+    "הורמון פריז מלטונין 3 מבשם גוף יוניסקס 100 מל – Hormone Paris Melatoni — ₪199"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "קולגן",
+   "common_type_query": "קולגן",
+   "vertical": "pharma",
+   "representatives": [
+    "טבליות קולגן ויטה פיז תוססות בטעם תות – 20 טבליות — ₪45",
+    "קולגן ספיישליסט קרם יום - מכיל 50 מ\"ל - LIFTACTIVE COLLAGEN SPECIALIST — ₪182",
+    "קולגן פלוס פרימיום טרו סטורי - אבקת קולגן פרימיום - יחידה — ₪300"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "משחת שיניים",
+   "common_type_query": "משחת שיניים",
+   "vertical": "pharma",
+   "representatives": [
+    "אקווה פרש משחת שיניים מנטה — ₪8",
+    "משחת שיניים להסרת כתמים מהשיניים | הימלאיה | 75 מ\"ל — ₪19",
+    "משחת שיניים אורגנית עם מלח לשיניים רגישות | אקודנטה | 75 מ\"ל – כשר — ₪32"
+   ],
+   "push_to_end": [
+    "משחת שיניים לכלב"
+   ]
+  },
+  {
+   "word": "סכין גילוח",
+   "common_type_query": "סכין גילוח",
+   "vertical": "pharma",
+   "representatives": [
+    "סכין גילוח רב שימושי לגבר 3 להבים 5 ראשים — ₪12",
+    "סכין גילוח ישר עם מגנט JRL® — ₪109",
+    "סכין גילוח רב שימושי לאישה 3 להבים 5 ראשים — ₪12"
+   ],
+   "push_to_end": [
+    "להבים"
+   ]
+  },
+  {
+   "word": "שמלה",
+   "common_type_query": "שמלה",
+   "vertical": "fashion",
+   "representatives": [
+    "שמלה דפוס סטן PROMO — ₪50",
+    "שמלה דפוס סטן PROMO — ₪50",
+    "שמלה דפוס סטן PROMO — ₪50"
+   ],
+   "push_to_end": [
+    "שמלת בובה"
+   ]
+  },
+  {
+   "word": "ג'ינס",
+   "common_type_query": "ג'ינס",
+   "vertical": "fashion",
+   "representatives": [
+    "NURIT KIMHI – ג'ינס D11 PANEL — ₪900"
+   ],
+   "push_to_end": [
+    "ג'ינס לתינוק"
+   ]
+  },
+  {
+   "word": "מעיל",
+   "common_type_query": "מעיל",
+   "vertical": "fashion",
+   "representatives": [
+    "מעיל חורף DOWN JACKET לנשים | 4F — ₪70",
+    "מעיל פארקה — ₪1150",
+    "מעיל פאפר בעיצוב קיווצים לגברים | 4F — ₪70"
+   ],
+   "push_to_end": [
+    "מעיל לכלב"
+   ]
+  },
+  {
+   "word": "סנדלים",
+   "common_type_query": "סנדלים",
+   "vertical": "fashion",
+   "representatives": [
+    "סנדלים שטוחים 2 רצועות — ₪60"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "כפכפים",
+   "common_type_query": "כפכפים",
+   "vertical": "sports",
+   "representatives": [
+    "REACTX REJUVEN8 SLIDE כפכפים — ₪189",
+    "כפכפים לגברים — ₪66"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "גרביים",
+   "common_type_query": "גרביים",
+   "vertical": "fashion",
+   "representatives": [
+    "גרביים חותלות UGG — ₪63"
+   ],
+   "push_to_end": [
+    "גרבי תינוק"
+   ]
+  },
+  {
+   "word": "פיג'מה",
+   "common_type_query": "פיג'מה",
+   "vertical": "fashion",
+   "representatives": [
+    "גופיית פיג'מה COLYN — ₪30",
+    "סט פיג'מה מכופתרת ארוכה | קנת קול — ₪140",
+    "גופיית פיג'מה COLYN — ₪30"
+   ],
+   "push_to_end": [
+    "פיג'מה לבובה"
+   ]
+  },
+  {
+   "word": "בגד ים",
+   "common_type_query": "בגד ים",
+   "vertical": "fashion",
+   "representatives": [
+    "בגד ים צנוע טקסטורה צבעונית וטייץ שחור — ₪459",
+    "בגד ים שלם פסים — ₪40"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "חגורה",
+   "common_type_query": "חגורה",
+   "vertical": "fashion",
+   "representatives": [
+    "Cuoieria Fiorentina DG0851G חגורה דו-צדדית לגבר מעור איטלקי — ₪379",
+    "חגורה — ₪60",
+    "חגורה עם אבזם מרובע — ₪60"
+   ],
+   "push_to_end": [
+    "חגורת הצלה",
+    "חגורת גב"
+   ]
+  },
+  {
+   "word": "מזוודה",
+   "common_type_query": "מזוודה",
+   "vertical": "fashion",
+   "representatives": [
+    "כיסוי מזוודה בינונית 23″-27″ Samsonite CO109009 — ₪188",
+    "כיסוי מזוודה בינונית 23″-27″ Samsonite CO111009 — ₪188",
+    "מזוודה טרולי מתרחבת עליה למטוס בד 55/37/23+4 TESLA San Francisco — ₪188"
+   ],
+   "push_to_end": [
+    "כיסוי למזוודה",
+    "תג"
+   ]
+  },
+  {
+   "word": "ארנק",
+   "common_type_query": "ארנק",
+   "vertical": "fashion",
+   "representatives": [
+    "ארנק קטן — ₪60",
+    "ארנק סמסונייט Pro-DLX 6 כחול עם הגנת RFID — ₪456",
+    "ארנק קטן — ₪60"
+   ],
+   "push_to_end": [
+    "ארנק לטלפון"
+   ]
+  },
+  {
+   "word": "טייץ",
+   "common_type_query": "טייץ",
+   "vertical": "fashion",
+   "representatives": [
+    "טייץ בייסיק חלק — ₪18",
+    "טייץ SOFT FEEL- FLARE — ₪130",
+    "טייץ בייסיק חלק — ₪18"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "מגבת",
+   "common_type_query": "מגבת",
+   "vertical": "home",
+   "representatives": [
+    "מיקרופייבר ממוחזר מגבת מטבח רב שימושית סט (2) — ₪75",
+    "מעמד שולחני לנייר מגבת בשילוב משאבת תרסיס לניקוי simplehuman — ₪489",
+    "מיקרופייבר ממוחזר מגבת לייבוש כלים סט (2) — ₪132"
+   ],
+   "push_to_end": [
+    "מגבת מטבח (אם לא נשאל)"
+   ]
+  },
+  {
+   "word": "מצעים",
+   "common_type_query": "סט מצעים",
+   "vertical": "furniture",
+   "representatives": [
+    "סט מצעים אל-קמט, גיא — ₪88",
+    "סט מצעים אל-קמט, שקד — ₪88",
+    "סט מצעים דגם ג’ואן בז’ — ₪89"
+   ],
+   "push_to_end": [
+    "מצעים לתינוק",
+    "מגן מזרן"
+   ]
+  },
+  {
+   "word": "שמיכה",
+   "common_type_query": "שמיכת פוך",
+   "vertical": "furniture",
+   "representatives": [
+    "שמיכת פוך לתינוק — ₪89",
+    "שמיכת פוך, פלומה ויקטורי — ₪560",
+    "שמיכת פוך אנטי אלרגית, דגם ריין — ₪108"
+   ],
+   "push_to_end": [
+    "שמיכת תינוק"
+   ]
+  },
+  {
+   "word": "כרית",
+   "common_type_query": "כרית שינה",
+   "vertical": "furniture",
+   "representatives": [
+    "כרית שינה — ₪29",
+    "כרית שינה, רב שכבתית דרים — ₪200",
+    "כרית שינה 50*70 — ₪30"
+   ],
+   "push_to_end": [
+    "כרית נוי",
+    "כרית ישיבה"
+   ]
+  },
+  {
+   "word": "וילון",
+   "common_type_query": "וילון",
+   "vertical": "furniture",
+   "representatives": [
+    "וילון חוטים קניה — ₪68",
+    "וילון דגם פאריס 280x260 ס\"מ צבע קפה — ₪350",
+    "וילון בד, דגם הלן - ורוד — ₪76"
+   ],
+   "push_to_end": [
+    "וילון אמבטיה",
+    "מוט"
+   ]
+  },
+  {
+   "word": "שטיח",
+   "common_type_query": "שטיח לסלון",
+   "vertical": "furniture",
+   "representatives": [
+    "שטיח טולדו 31104-04 | שטיח אפור צהוב נורדי לסלון — ₪200",
+    "שטיח חבל פטאיה D10 | שטיח בוהו שיק לסלון — ₪3900",
+    "שטיח כחול סטורי B093B | שטיח מודרני לסלון — ₪385"
+   ],
+   "push_to_end": [
+    "שטיח אמבטיה",
+    "שטיחון"
+   ]
+  },
+  {
+   "word": "מנורה",
+   "common_type_query": "מנורה תלויה",
+   "vertical": "furniture",
+   "representatives": [
+    "מנורה תלויה OLIVER-M — ₪180",
+    "מנורה תלויה AURA — ₪1080",
+    "מנורה תלויה זכוכית קוטר 13 ס\"מ AM792P — ₪216"
+   ],
+   "push_to_end": [
+    "נורה",
+    "מנורת שבת"
+   ]
+  },
+  {
+   "word": "ארון",
+   "common_type_query": "ארון בגדים",
+   "vertical": "furniture",
+   "representatives": [
+    "ארון בגדים 2 דלתות — ₪559",
+    "ארון בגדים ענק 9 דלתות ברוחב 3.6 מטר דגם MEROM במגוון צבעים — ₪3499",
+    "ארון בגדים 2 דלתות מדגם “ניר” ברוחב 80 — ₪660"
+   ],
+   "push_to_end": [
+    "ארון מיקרוגל",
+    "ארון חשמל"
+   ]
+  },
+  {
+   "word": "מיטה",
+   "common_type_query": "מיטה זוגית",
+   "vertical": "furniture",
+   "representatives": [
+    "מיטה זוגית ממתכת בעיצוב קלאסי — ₪569",
+    "מיטה זוגית מעוצבת 160×200 בריפוד בד רחיץ עם ארגז מצעים מעץ דגם סופה –  — ₪2240",
+    "מיטה זוגית 190*160 ס\"מ דמוי עור שחור משולב בד בגוון אפור דגם סטנפורד — ₪2899"
+   ],
+   "push_to_end": [
+    "מיטת תינוק",
+    "מיטה לכלב"
+   ]
+  },
+  {
+   "word": "שידה",
+   "common_type_query": "שידה",
+   "vertical": "furniture",
+   "representatives": [
+    "שידה לצד מיטה GAMI מדגם לבריק — ₪299",
+    "שידה דגם “גאיה” — ₪499",
+    "שידה דגם נטלי דלת זכוכית — ₪3200"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  },
+  {
+   "word": "מחבת",
+   "common_type_query": "מחבת",
+   "vertical": "home",
+   "representatives": [
+    "מחבת גריל מיני 20 ס”מ Piccolo סולתם — ₪69",
+    "מחבת גריל יציקת ברזל מלבנית 24*28 ס\"מ Chasseur — ₪399",
+    "מחבת שקשוקה בקוטר 20 ס\"מ — ₪49"
+   ],
+   "push_to_end": [
+    "מכסה"
+   ]
+  },
+  {
+   "word": "סיר",
+   "common_type_query": "סיר",
+   "vertical": "home",
+   "representatives": [
+    "סיר אורז חשמלי 1 ליטר BOSS — ₪99",
+    "סיר טיגון באוויר חם 4.7 ליטר | PRO — ₪499",
+    "סיר ג'חנון / קובנה 24 ס\"מ — ₪69"
+   ],
+   "push_to_end": [
+    "סיר חשמלי (אם לא נשאל)"
+   ]
+  },
+  {
+   "word": "עגלה",
+   "common_type_query": "עגלת תינוק",
+   "vertical": "baby",
+   "representatives": [
+    "מעמד לבקבוק וטלפון לעגלת תינוק שחור — ₪65"
+   ],
+   "push_to_end": [
+    "עגלת קניות",
+    "עגלת בובה",
+    "אביזרי עגלה"
+   ]
+  },
+  {
+   "word": "מוצץ",
+   "common_type_query": "מוצץ",
+   "vertical": "baby",
+   "representatives": [
+    "מחזיק למוצץ אפור בהיר — ₪17",
+    "מחזיק למוצץ ירוק זית — ₪17",
+    "קופסא למוצץ מסיליקון בז' — ₪40"
+   ],
+   "push_to_end": [
+    "מחזיק מוצץ",
+    "קופסה למוצץ"
+   ]
+  },
+  {
+   "word": "בקבוק",
+   "common_type_query": "בקבוק לתינוק",
+   "vertical": "baby",
+   "representatives": [],
+   "push_to_end": [
+    "בקבוק שתייה",
+    "בקבוק יין"
+   ]
+  },
+  {
+   "word": "סלקל",
+   "common_type_query": "סלקל",
+   "vertical": "baby",
+   "representatives": [],
+   "push_to_end": [
+    "כיסוי לסלקל"
+   ]
+  },
+  {
+   "word": "לגו",
+   "common_type_query": "לגו",
+   "vertical": "games",
+   "representatives": [
+    "לגו קריאטור – קונסולת משחק רטרו 31380 — ₪80",
+    "לגו קריאטור - טלפון בסגנון רטרו 31174 | Lego — ₪120",
+    "לגו אייקונס – טלסקופ החלל האבל 11382 — ₪499"
+   ],
+   "push_to_end": [
+    "מחזיק מפתחות לגו",
+    "תיק לגו"
+   ]
+  },
+  {
+   "word": "בובה",
+   "common_type_query": "בובה",
+   "vertical": "games",
+   "representatives": [
+    "בובה קטנה רכה ג'ורג' הלאמור — ₪49",
+    "בובה ילדה סוודר מעויינים — ₪299",
+    "בובה קטנה רכה ג'ק האריה — ₪49"
+   ],
+   "push_to_end": [
+    "בגדים לבובה"
+   ]
+  },
+  {
+   "word": "פאזל",
+   "common_type_query": "פאזל",
+   "vertical": "games",
+   "representatives": [
+    "פאזל 180 חלקים MICKEY MOUSE and FRIENDS — ₪39",
+    "פאזל תלת־ממד CARTONIC – מצלמה CAMERA — ₪200",
+    "פאזל מרהיב בנושא השכמת בוקר | מודה אני | בנים | פאזל מקסים לילדים | מש — ₪15"
+   ],
+   "push_to_end": [
+    ""
+   ]
+  }
+ ]
+}
