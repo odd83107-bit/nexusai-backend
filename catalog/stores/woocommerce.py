@@ -42,17 +42,20 @@ class WooStore:
                 return None
             if r.status_code != 200:
                 return None
+            if number > 1 and f"/page/{number}" not in str(r.url):   # past the last page the shop redirects (home page)
+                return None
             return _TILE.findall(r.text) or _TILE_LINKED.findall(r.text)
 
         number = 1
         while number <= PAGE_PRICE_MAX_PAGES:     # two listing pages at a time, at least a second between pairs
             pair = await asyncio.gather(*(one(n) for n in range(number, min(number + LISTING_AT_ONCE, PAGE_PRICE_MAX_PAGES + 1))))
+            before = len(found)
             for tiles in pair:
                 for link, block in tiles or []:
                     shown = _page_price(block)
                     if shown:
                         found[_same_page(link)] = shown
-            if not all(pair):                      # a page that failed or listed nothing ends the walk
+            if not all(pair) or len(found) == before:   # a failed, empty or repeated page ends the walk
                 break
             number += LISTING_AT_ONCE
             await asyncio.sleep(max(self.delay, 1.0))
