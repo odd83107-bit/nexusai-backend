@@ -152,7 +152,7 @@ _STAY_W = {"מלון", "מלונות", "לינה", "ללון", "צימר", "צי
 _STAY_WEAK = {"דירה", "דירת", "וילה", "אירוח", "חדר", "חדרים", "לישון", "stay", "apartment", "resort", "room", "rooms",
               "villa", "בקתה", "יחידת"}
 _BOTH_W = {"שניהם", "both", "חבילה", "חבילת", "package"}                      # all weak
-_TRAVEL_W = {"חופשה", "חופשת", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע"}
+_TRAVEL_W = {"חופשה", "חופשת", "נופש", "לנפוש", "לטייל", "vacation", "getaway", "לנסוע", "לברוח"}
 _TRAVEL_WEAK = {"טיול", "טיולים", "נסיעה", "חופש", "trip", "travel", "holiday", "weekend"}
 _PRODUCT_W = {"למכירה", "למכור", "נדלן", "משכנתא", "להשקעה", "נתב", "נתבים", "ראוטר", "שטיח", "וילון", "מנורה", "שידה", "כורסה", "דלת", "רהיט", "מדפסת", "router",
               "מזוודה", "מזוודות", "תיק", "תיקים", "מצלמה", "כרית", "מתאם", "מטען", "נעלי", "נעליים", "מקרר",
@@ -784,6 +784,14 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["adults"] = out["adults"] or plus_adults
         out["children"] = (out["children"] or 0) + plus_kids or None
     out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:בני אדם|אנשים|איש|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
+    if out["adults"] is None and out["people"] is None:           # spoken counts: "אנחנו שלושה", "חמישה אחים", "לארבעה", "לשתי נוסעות"
+        mw = (re.search(r"(?<![א-ת])(?:אנחנו|אנו|נהיה|נהיו)\s+(" + "|".join(k for k in _HE_NUM if k.isalpha() and not k.isascii()) + r")(?![א-ת])", w)
+              or re.search(r"(?<![א-ת])(" + "|".join(k for k in _HE_NUM if not k.isascii()) + r")\s+(?:אחים|אחיות|חברים|חברות|נוסעים|נוסעות|בני משפחה|אנשים|בנות|בנים)(?![א-ת])", w)
+              or re.search(r"(?<![א-ת])ל(" + "|".join(k for k in _HE_NUM if not k.isascii()) + r")(?![א-ת])(?=\s*(?:[,.!?]|$))", w)
+              or re.search(r"(?<![א-ת])ל(שתי|שני)\s+(?:נוסעות|נוסעים|אחיות|אחים|בנות|בנים|חברים|חברות)(?![א-ת])", w))
+        if mw and 1 <= _num(mw.group(1)) <= 9:
+            out["people"] = _num(mw.group(1))
+            w = _blank(w, mw.start(), mw.end())
     if out["adults"] is None and out["people"] is None:
         mf = re.search(r"(?<![a-z])for\s+" + _NUM + r"(?:\s+(?:people|persons|adults|pax|travell?ers|passengers|guests))?(?![a-z\d])"
                        r"(?!\s*(?:nights?|days?|weeks?|months?|%|usd|eur|ils))", w)
@@ -791,7 +799,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             out["adults"] = _num(mf.group(1))
             w = _blank(w, mf.start(), mf.end())
     if out["adults"] is None:
-        if re.search(r"(?<![א-ת])(?:ל?זוג|couple|ל?שנינו|ל?שניים|אני ו(?:אשתי|בעלי|בת זוגי|בן זוגי|חבר|חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
+        if re.search(r"(?<![א-ת])(?:ל?זוג|couple|ל?שנינו|ל?שניים|אני ו(?:ה?אישה|ה?אשה|אשתי|ה?בעל|בעלי|בת זוגי|בן זוגי|בת הזוג|בן הזוג|ה?חבר|ה?חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
             out["adults"] = 2
         elif re.search(r"(?<![א-ת])(?:לבד|solo|alone|עבורי)(?![א-ת])|just me|for me|only me", w):
             out["adults"] = 1

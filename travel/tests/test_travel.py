@@ -490,6 +490,30 @@ def test_expedia_link_carries_children():
     assert "children=1_5%2C1_8" in u and "adults=2" in u and "startDate=2027-03-10" in u
 
 
+def test_spoken_hebrew_phrasings():
+    from travel.tests.phrasings4 import CASES as PH
+    bad = []
+    for q, intent, dest, ex in PH:
+        r = parse(q, None, TODAY)
+        if not r["is_travel"]:
+            bad.append((q, "not travel")); continue
+        s = r["slots"]
+        if intent != "unknown" and r["intent"] != intent:
+            bad.append((q, "intent " + r["intent"]))
+        if dest != "?" and (s.get("destination") or {}).get("name_he") != dest:
+            bad.append((q, "dest %s" % (s.get("destination") or {}).get("name_he")))
+        for k, v in ex.items():
+            if k == "dm":
+                if not str(s.get("depart") or s.get("month") or "").startswith(v):
+                    bad.append((q, "date %s" % (s.get("depart") or s.get("month"))))
+            elif k == "q":
+                if not r.get("question"):
+                    bad.append((q, "no question"))
+            elif s.get(k) != v:
+                bad.append((q, "%s=%s" % (k, s.get(k))))
+    assert len(PH) >= 50 and not bad, bad[:10]
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u
