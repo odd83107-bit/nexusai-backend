@@ -10742,6 +10742,3986 @@
 "before": 0.0,
 "after": 1.0
 }
+},
+"סמארטפון בתקציב 500": {
+"rewrite": "טלפון סלולרי עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"מזגן שקט לחדר ילדים": {
+"rewrite": "מזגן שקט",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טוסטר מ-80 עד 250": {
+"rewrite": "טוסטר עד 250 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 250,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מגהץ מ-80 עד 300": {
+"rewrite": "מגהץ עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.17,
+"after": 0.67
+}
+},
+"עכבר מ-30 עד 150": {
+"rewrite": "עכבר עד 150 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 150,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"סוללה ניידת בתקציב 50": {
+"rewrite": "סוללת גיבוי עד 50 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 50,
+"gate": {
+"before": 0.33,
+"after": 0.89
+}
+},
+"סוללה ניידת מ-50 עד 200": {
+"rewrite": "סוללת גיבוי עד 200 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 200,
+"gate": {
+"before": 0.0,
+"after": 0.78
+}
+},
+"קולט אדים בתקציב 300": {
+"rewrite": "קולט אדים עד 300 שקל",
+"vertical": "furniture",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.44
+}
+},
+"סטרימר בתקציב 100": {
+"rewrite": "סטרימר עד 100 שקל",
+"vertical": "pharma",
+"typed_vertical": "electronics",
+"budget_max": 100,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מחפש איר פרייר ב-3000 ש״ח": {
+"rewrite": "סיר טיגון ללא שמן עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.4,
+"after": 0.8
+}
+},
+"איר פרייר דיגיטלי": {
+"rewrite": "סיר טיגון ללא שמן דיגיטלי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איר פרייר דיגיטלי עד 300": {
+"rewrite": "סיר טיגון ללא שמן דיגיטלי עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"איר פרייר דיגיטלי בתקציב 700": {
+"rewrite": "סיר טיגון ללא שמן דיגיטלי עד 700 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 700,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"רמקול נייד מ-80 עד 350": {
+"rewrite": "רמקול נייד עד 350 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 350,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"מקרר לדירה חדשה": {
+"rewrite": "מקרר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"סמארטפון לדירה חדשה": {
+"rewrite": "טלפון סלולרי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחשב נייד לדירה חדשה": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כמה עולה מכשיר קפה?": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"מכשיר קפה הכי נמכר": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"שעון חכם לאמא שלי": {
+"rewrite": "שעון חכם",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחשב נייד סטודנטים": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"hp מחשב נייד סטודנטים": {
+"rewrite": "HP מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחשב נייד שקט וחסכוני": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איר פרייר איכותי עד 3000": {
+"rewrite": "סיר טיגון ללא שמן עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.4,
+"after": 0.8
+}
+},
+"מכשיר קפה שקט וחסכוני": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב שמתאים למשפחה גדולה": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב שקט וחסכוני": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב לדירה חדשה": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת כביסה שמתאים למשפחה גדולה": {
+"rewrite": "מכונת כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"מייבש כביסה שמתאים למשפחה גדולה": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אפשר טלוויזיה ממש זול אבל טוב?": {
+"rewrite": "טלוויזיה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אני רוצה לקנות מחשב נייד ואין לי הרבה כסף": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה איר פרייר ללא תוספות עד 4000": {
+"rewrite": "סיר טיגון ללא שמן עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.8
+}
+},
+"בבקשה מכשיר קפה ללא תוספות עד 300": {
+"rewrite": "מכונת קפה עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"שעון חכם סטודנטים עד 300": {
+"rewrite": "שעון חכם עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מקרר שמתאים למשפחה גדולה": {
+"rewrite": "מקרר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"מכונת כביסה שקט וחסכוני": {
+"rewrite": "מכונת כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"מייבש כביסה שקט וחסכוני": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אפשר סמארטפון ממש זול אבל טוב?": {
+"rewrite": "טלפון סלולרי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סמארטפון סטודנטים עד 4000": {
+"rewrite": "טלפון סלולרי עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"אני רוצה לקנות סמארטפון ואין לי הרבה כסף": {
+"rewrite": "טלפון סלולרי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה מחשב נייד ללא תוספות עד 4000": {
+"rewrite": "מחשב נייד עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מיקרוגל לדירה חדשה": {
+"rewrite": "מיקרוגל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחפש איר פרייר ב-2000 ש״ח": {
+"rewrite": "סיר טיגון ללא שמן עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.4,
+"after": 0.8
+}
+},
+"איר פרייר שקט וחסכוני": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה איר פרייר ללא תוספות עד 500": {
+"rewrite": "סיר טיגון ללא שמן עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.8
+}
+},
+"אני רוצה לקנות איר פרייר ואין לי הרבה כסף": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מאוורר שמתאים למשפחה גדולה": {
+"rewrite": "מאוורר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אפשר מכשיר קפה ממש זול אבל טוב?": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב - מה המחיר הנמוך ביותר?": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סמארטפון משומש": {
+"rewrite": "טלפון סלולרי משומש",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.89
+}
+},
+"בבקשה מסך מחשב ללא תוספות עד 300": {
+"rewrite": "מסך מחשב עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מכונת כביסה לדירה חדשה": {
+"rewrite": "מכונת כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר בגודל בינוני שמתאים למשפחה גדולה": {
+"rewrite": "מקרר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"מחשב נייד סטודנטים עד 300": {
+"rewrite": "מחשב נייד עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.44
+}
+},
+"מיקרוגל סטודנטים עד 300": {
+"rewrite": "מיקרוגל עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"אפשר מדפסת ממש זול אבל טוב?": {
+"rewrite": "מדפסת",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אפשר לראות איר פרייר רק של מותג מוכר?": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה מחשב ללא תוספות עד 800": {
+"rewrite": "מחשב עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"אני צריך מכשיר קפה עד 3000 שקל": {
+"rewrite": "מכונת קפה עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"שעון חכם לדירה חדשה": {
+"rewrite": "שעון חכם",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר בגודל בינוני ב-4000 או פחות": {
+"rewrite": "מקרר עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"סמארטפון עם משלוח חינם": {
+"rewrite": "טלפון סלולרי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טאבלט - מה המחיר הנמוך ביותר?": {
+"rewrite": "טאבלט",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אני רוצה לקנות מיקרוגל ואין לי הרבה כסף": {
+"rewrite": "מיקרוגל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איר פרייר לדירה חדשה": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איר פרייר סטודנטים עד 1500": {
+"rewrite": "סיר טיגון ללא שמן עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.8
+}
+},
+"טלפון שקט וחסכוני": {
+"rewrite": "טלפון",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"טלפון - מה המחיר הנמוך ביותר?": {
+"rewrite": "טלפון",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"בבקשה טלפון ללא תוספות עד 4000": {
+"rewrite": "טלפון עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"בבקשה מכשיר קפה ללא תוספות עד 3000": {
+"rewrite": "מכונת קפה עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מייבש כביסה לחדר ילדים": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה מדיח כלים ללא תוספות עד 1500": {
+"rewrite": "מדיח כלים כלים עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.5,
+"after": 0.75
+}
+},
+"סמארטפון ב-1000 או פחות": {
+"rewrite": "טלפון סלולרי עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.0,
+"after": 0.44
+}
+},
+"מחשב נייד עם משלוח חינם": {
+"rewrite": "מחשב נייד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מיקרוגל סטודנטים עד 1000": {
+"rewrite": "מיקרוגל עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"איר פרייר לחדר ילדים": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מאוורר ב-1500 או פחות": {
+"rewrite": "מאוורר עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"טלפון עם משלוח חינם": {
+"rewrite": "טלפון",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אפשר לראות מכשיר קפה רק של מותג מוכר?": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שעון חכם לחדר ילדים": {
+"rewrite": "שעון חכם",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מייבש כביסה ב-1500 או פחות": {
+"rewrite": "מייבש כביסה עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"בבקשה מייבש כביסה ללא תוספות עד 4000": {
+"rewrite": "מייבש כביסה עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מדיח כלים ב-500 או פחות": {
+"rewrite": "מדיח כלים כלים עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.75
+}
+},
+"סמארטפון לחדר ילדים": {
+"rewrite": "טלפון סלולרי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מיקרוגל - מה המחיר הנמוך ביותר?": {
+"rewrite": "מיקרוגל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"צריך מיקרוגל דחוף": {
+"rewrite": "מיקרוגל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איר פרייר סטודנטים עד 3000": {
+"rewrite": "סיר טיגון ללא שמן עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.0,
+"after": 0.8
+}
+},
+"מקרר ב-500 או פחות": {
+"rewrite": "מקרר עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מחשב שמתאים למשפחה גדולה": {
+"rewrite": "מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"מכשיר קפה לדירה חדשה": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מה ההבדל בין מכשיר קפה יקר לזול?": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.5,
+"after": 1.0
+}
+},
+"אפשר לראות שעון חכם רק של מותג מוכר?": {
+"rewrite": "שעון חכם",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שעון חכם סטודנטים עד 4000": {
+"rewrite": "שעון חכם עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מסך מחשב סטודנטים עד 3000": {
+"rewrite": "מסך מחשב עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מסך מחשב עד 2000 בלי להתפשר על איכות": {
+"rewrite": "מסך מחשב עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.56
+}
+},
+"מסך מחשב ב-2000 או פחות": {
+"rewrite": "מסך מחשב עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.56
+}
+},
+"צריך מסך מחשב דחוף": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר ב-1500 או פחות": {
+"rewrite": "מקרר עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"יש סמארטפון ב-300 שקל?": {
+"rewrite": "טלפון סלולרי עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"מחשב נייד ב-800 או פחות": {
+"rewrite": "מחשב נייד עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.44
+}
+},
+"אפשר לראות טאבלט רק של מותג מוכר?": {
+"rewrite": "טאבלט",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אוזניות ב-1500 או פחות": {
+"rewrite": "אוזניות עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מיקרוגל עד 300 בלי להתפשר על איכות": {
+"rewrite": "מיקרוגל עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"איר פרייר מומלץ ללא אקסטרות": {
+"rewrite": "סיר טיגון ללא שמן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יש איר פרייר ב-3000 שקל?": {
+"rewrite": "סיר טיגון ללא שמן עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.4,
+"after": 0.8
+}
+},
+"מחשב ב-2000 או פחות": {
+"rewrite": "מחשב עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מכשיר קפה מומלץ ללא אקסטרות": {
+"rewrite": "מכונת קפה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכשיר קפה איכותי עד 3000": {
+"rewrite": "מכונת קפה עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.33,
+"after": 0.67
+}
+},
+"שעון חכם עד 300 בלי להתפשר על איכות": {
+"rewrite": "שעון חכם עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מסך מחשב עם משלוח חינם": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב ב-800 או פחות": {
+"rewrite": "מסך מחשב עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.56
+}
+},
+"עכבר גיימינג מ-50 עד 200": {
+"rewrite": "עכבר גיימינג עד 200 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 200,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"בלנדר ב-800 או פחות": {
+"rewrite": "בלנדר עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"בלנדר עד 1000 בלי להתפשר על איכות": {
+"rewrite": "בלנדר עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"בבקשה מקרן ללא תוספות עד 300": {
+"rewrite": "מקרן עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מה ההבדל בין מקרן יקר לזול?": {
+"rewrite": "מקרן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"מקרן ב-300 או פחות": {
+"rewrite": "מקרן עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מקרן מומלץ ללא אקסטרות": {
+"rewrite": "מקרן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אני רוצה לקנות מצלמה ואין לי הרבה כסף": {
+"rewrite": "מצלמה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"דוד ב-4000 או פחות": {
+"rewrite": "דוד עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"קולט אדים סטודנטים עד 4000": {
+"rewrite": "קולט אדים עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"אני רוצה לקנות מקפיא ואין לי הרבה כסף": {
+"rewrite": "מקפיא",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"מייבש שיער עד 3000 בלי להתפשר על איכות": {
+"rewrite": "מייבש שיער עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מייבש שיער שלא מתקלקל": {
+"rewrite": "מייבש שיער",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מייבש שיער שמתאים למשפחה גדולה": {
+"rewrite": "מייבש שיער",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אני רוצה לקנות מכונת גילוח ואין לי הרבה כסף": {
+"rewrite": "מכונת גילוח",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגהץ אדים מ-80 עד 300": {
+"rewrite": "מגהץ אדים עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.22,
+"after": 0.78
+}
+},
+"מכונת תספורת מ-80 עד 400": {
+"rewrite": "מכונת תספורת עד 400 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 400,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"פאוורבנק בתקציב 50": {
+"rewrite": "סוללת גיבוי עד 50 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 50,
+"gate": {
+"before": 0.33,
+"after": 0.89
+}
+},
+"פאוורבנק עד 120": {
+"rewrite": "סוללת גיבוי עד 120 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 120,
+"gate": {
+"before": 0.22,
+"after": 0.67
+}
+},
+"בבקשה עכבר ללא תוספות עד 2000": {
+"rewrite": "עכבר עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"מה ההבדל בין רמקול יקר לזול?": {
+"rewrite": "רמקול",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"רמקול לחדר ילדים": {
+"rewrite": "רמקול",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אפשר לראות דוד רק של מותג מוכר?": {
+"rewrite": "דוד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בבקשה דוד ללא תוספות עד 1500": {
+"rewrite": "דוד עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"קולט אדים ב-2000 או פחות": {
+"rewrite": "קולט אדים עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מייבש שיער לדירה חדשה": {
+"rewrite": "מייבש שיער",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר עד 1000 בלי להתפשר על איכות": {
+"rewrite": "מקרר עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"קומקום עד 4000 בלי להתפשר על איכות": {
+"rewrite": "קומקום עד 4000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 4000,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"בבקשה מגהץ ללא תוספות עד 800": {
+"rewrite": "מגהץ עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"בלנדר ב-1500 או פחות": {
+"rewrite": "בלנדר עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"אפשר לראות מקרן רק של מותג מוכר?": {
+"rewrite": "מקרן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אני רוצה לקנות מקלדת ואין לי הרבה כסף": {
+"rewrite": "מקלדת",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"בבקשה עכבר ללא תוספות עד 300": {
+"rewrite": "עכבר עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"מצלמה עם משלוח חינם": {
+"rewrite": "מצלמה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אפשר דוד ממש זול אבל טוב?": {
+"rewrite": "דוד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אפשר לראות קולט אדים רק של מותג מוכר?": {
+"rewrite": "קולט אדים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כיריים שמתאים למשפחה גדולה": {
+"rewrite": "כיריים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"בבקשה כיריים ללא תוספות עד 1000": {
+"rewrite": "כיריים עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.17,
+"after": 0.5
+}
+},
+"מייבש שיער סטודנטים עד 500": {
+"rewrite": "מייבש שיער עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מכונת גילוח מומלץ ללא אקסטרות": {
+"rewrite": "מכונת גילוח",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר עד 300 בלי להתפשר על איכות": {
+"rewrite": "מקרר עד 300 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"בלנדר ב-2000 או פחות": {
+"rewrite": "בלנדר עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"אני רוצה לקנות מקרן ואין לי הרבה כסף": {
+"rewrite": "מקרן",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"אפשר לראות עכבר רק של מותג מוכר?": {
+"rewrite": "עכבר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אני רוצה לקנות דוד ואין לי הרבה כסף": {
+"rewrite": "דוד",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"דוד סטודנטים עד 800": {
+"rewrite": "דוד עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"אפשר קולט אדים ממש זול אבל טוב?": {
+"rewrite": "קולט אדים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קולט אדים ב-1000 או פחות": {
+"rewrite": "קולט אדים עד 1000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1000,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"כיריים לחדר ילדים": {
+"rewrite": "כיריים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"אפשר כיריים ממש זול אבל טוב?": {
+"rewrite": "כיריים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגהץ ב-800 או פחות": {
+"rewrite": "מגהץ עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"אפשר לראות בלנדר רק של מותג מוכר?": {
+"rewrite": "בלנדר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.67,
+"after": 1.0
+}
+},
+"עכבר מומלץ ללא אקסטרות": {
+"rewrite": "עכבר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"עכבר ב-2000 או פחות": {
+"rewrite": "עכבר עד 2000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 2000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"בבקשה דוד ללא תוספות עד 500": {
+"rewrite": "דוד עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"קולט אדים עם משלוח חינם": {
+"rewrite": "קולט אדים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת גילוח עד 800 בלי להתפשר על איכות": {
+"rewrite": "מכונת גילוח עד 800 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 800,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מכונת גילוח ב-500 או פחות": {
+"rewrite": "מכונת גילוח עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מקלדת ב-3000 או פחות": {
+"rewrite": "מקלדת עד 3000 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 3000,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"דוד ב-500 או פחות": {
+"rewrite": "דוד עד 500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מחפש קולט אדים ב-300 ש״ח": {
+"rewrite": "קולט אדים עד 300 שקל",
+"vertical": "furniture",
+"typed_vertical": "electronics",
+"budget_max": 300,
+"gate": {
+"before": 0.0,
+"after": 0.44
+}
+},
+"מכונת גילוח - מה המחיר הנמוך ביותר?": {
+"rewrite": "מכונת גילוח",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר עד 1500 בלי להתפשר על איכות": {
+"rewrite": "מקרר עד 1500 שקל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": 1500,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"ספה לחדר ילדים": {
+"rewrite": "ספה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.33,
+"after": 1.0
+}
+},
+"ציוד לחדר ילדים": {
+"rewrite": "ציוד",
+"vertical": "electronics",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת כביסה ורודה": {
+"rewrite": "מכונת כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"akuzniot": {
+"rewrite": "אוזניות",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת אספרסו עם מקצף חלב": {
+"rewrite": "מכונת אספרסו מקציף חלב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"ראוטר לבית גדול": {
+"rewrite": "נתב Mesh",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"mekarer": {
+"rewrite": "מקרר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעבד מזון עם קערה גדולה": {
+"rewrite": "מעבד מזון",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת כביסה 10 קילו סיבובים 1400": {
+"rewrite": "מכונת כביסה 10 ק\"ג 1400",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.93
+}
+},
+"מזגן ל-30 מ״ר": {
+"rewrite": "מזגן 1.5 כ\"ס",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך 34 אינץ אולטרה וייד": {
+"rewrite": "מסך מחשב 34 אינץ'",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טלוויזה הכי זולה שיש": {
+"rewrite": "טלוויזיה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שואב רובוטי עם מיפוי": {
+"rewrite": "שואב אבק רובוטי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שואב רובוטי לבית עם חיות": {
+"rewrite": "שואב אבק רובוטי",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר עם פריזר גדול למשפחה של 6": {
+"rewrite": "מקרר 4 דלתות",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מקרר שמתאים לדירת 2 חדרים": {
+"rewrite": "מקרר",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מתנה לחתונה מכשיר חשמלי": {
+"rewrite": "מתנה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אייפון 15 הכי זול": {
+"rewrite": "Apple iPhone 15",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מיקרוגל באיכות גבוהה ללא הגבלת תקציב": {
+"rewrite": "מיקרוגל",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מייבש כביסה ליום האם": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסך מחשב באיכות גבוהה ללא הגבלת תקציב": {
+"rewrite": "מסך מחשב",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מייבש כביסה באיכות גבוהה ללא הגבלת תקציב": {
+"rewrite": "מייבש כביסה",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אייפון 16 זול": {
+"rewrite": "Apple iPhone 16",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פלייסטיישן 5 זול": {
+"rewrite": "PlayStation 5",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"סימנס מייבש כביסה קונדנסר": {
+"rewrite": "מייבש כביסה Siemens",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סמסונג תנור אפייה 90 סמ": {
+"rewrite": "תנור אפייה Samsung",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קולט אדים באיכות גבוהה ללא הגבלת תקציב": {
+"rewrite": "קולט אדים",
+"vertical": "electronics",
+"typed_vertical": "electronics",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עניבה לקיץ": {
+"rewrite": "עניבה",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"reebok חולצת טי": {
+"rewrite": "חולצת Reebok",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"אייר פורס 1": {
+"rewrite": "Nike Air Force 1",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"sports bra women": {
+"rewrite": "חזיית ספורט",
+"vertical": "fashion",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בגד ים צנוע לנשים": {
+"rewrite": "בגד ים צנוע",
+"vertical": "fashion",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חליפת סקי": {
+"rewrite": "חליפת סקי",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כובע שמש": {
+"rewrite": "כובע שמש",
+"vertical": "sports",
+"typed_vertical": "fashion",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ערסל קמפינג": {
+"rewrite": "ערסל",
+"vertical": "sports",
+"typed_vertical": "sports",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סט מצעים 160x200": {
+"rewrite": "סט מצעים 160*200",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"מחבת טפלון": {
+"rewrite": "מחבת",
+"vertical": "home",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סטפלר": {
+"rewrite": "שדכן",
+"vertical": "office",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טיולון": {
+"rewrite": "טיולון",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחליף חיתולים": {
+"rewrite": "משטח החתלה",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כסא אוכל": {
+"rewrite": "כיסא אוכל לתינוק",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"גדר בטיחות": {
+"rewrite": "שער בטיחות",
+"vertical": "fashion",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מרכז פעילות": {
+"rewrite": "מרכז פעילות",
+"vertical": "games",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נדנדת תינוק": {
+"rewrite": "נדנדה לתינוק",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סופה פינתית": {
+"rewrite": "ספה פינתית",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עגלת טיול מתקפלת": {
+"rewrite": "טיולון",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספת ריקליינר": {
+"rewrite": "כורסת טלוויזיה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מדף": {
+"rewrite": "מדף",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שטיחון": {
+"rewrite": "שטיחון",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תיקיה": {
+"rewrite": "תיקייה",
+"vertical": "office",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרייה פורניר": {
+"rewrite": "ספרייה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספה ל4 אנשים": {
+"rewrite": "ספה 4 מושבים",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כיסא 45 ס\"מ גובה": {
+"rewrite": "כיסא 45",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"פרגוד": {
+"rewrite": "מחיצה",
+"vertical": "electronics",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טונר": {
+"rewrite": "טונר",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אגרטל משרד": {
+"rewrite": "אגרטל",
+"vertical": "furniture",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מסעדה לתינוק": {
+"rewrite": "כיסא אוכל לתינוק",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחמם בקבוקים": {
+"rewrite": "מחמם בקבוקים",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעקה בטיחות": {
+"rewrite": "מעקה למיטה",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שער בטיחות": {
+"rewrite": "שער בטיחות",
+"vertical": "fashion",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לה בבה מיטה": {
+"rewrite": "מיטת תינוק",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כסא אוכל מתקפל": {
+"rewrite": "כיסא אוכל מתקפל",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ציוד לחדר שינה": {
+"rewrite": "חדר שינה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ציוד לפינת אוכל": {
+"rewrite": "פינת אוכל",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרייה קלאסי": {
+"rewrite": "ספרייה קלאסית",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"bookshelf": {
+"rewrite": "ספרייה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"tv stand": {
+"rewrite": "מזנון טלוויזיה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"shulchan": {
+"rewrite": "שולחן",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"kursa": {
+"rewrite": "כורסה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סלון": {
+"rewrite": "ספה",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שמיכת פליז": {
+"rewrite": "שמיכת פליז",
+"vertical": "fashion",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פנקס רשימות": {
+"rewrite": "פנקס",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חותמת": {
+"rewrite": "חותמת",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עגלות": {
+"rewrite": "עגלת תינוק",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טיולון מתקפל": {
+"rewrite": "טיולון",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בוסטר": {
+"rewrite": "בוסטר",
+"vertical": "electronics",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגבוני לחים": {
+"rewrite": "מגבונים לחים",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שידת מגירות ממתכת": {
+"rewrite": "שידת מתכת",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספריית קיר שחור": {
+"rewrite": "ספרייה שחור",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"ספריית קיר לדירה קטנה": {
+"rewrite": "ספרייה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספריית קיר לבן": {
+"rewrite": "ספרייה לבן",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מיטת יחיד גדול": {
+"rewrite": "מיטת יחיד",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שידת לילה גדול": {
+"rewrite": "שידת לילה",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מזנון 1.5 מטר": {
+"rewrite": "מזנון 150",
+"vertical": "furniture",
+"typed_vertical": "furniture",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מצעי זוגי": {
+"rewrite": "מצעים זוגי",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סדין מיטה": {
+"rewrite": "סדין",
+"vertical": "furniture",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עציצים קטנים": {
+"rewrite": "עציץ",
+"vertical": "home",
+"typed_vertical": "home",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"עיפרון מכני": {
+"rewrite": "עיפרון מכני",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קלסר 3 טבעות": {
+"rewrite": "קלסר",
+"vertical": "office",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגן דפים": {
+"rewrite": "שמרדף",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחורר 2 חורים": {
+"rewrite": "מחורר",
+"vertical": "office",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת תיוק": {
+"rewrite": "מכונת למינציה",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"יומן 2027": {
+"rewrite": "יומן 2027",
+"vertical": "electronics",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אגרטל": {
+"rewrite": "אגרטל",
+"vertical": "furniture",
+"typed_vertical": "office",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טיולון קטן": {
+"rewrite": "טיולון",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"טיולון לטיסה": {
+"rewrite": "טיולון",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כסא אוכל לתינוק מתקפל": {
+"rewrite": "כיסא אוכל מתקפל",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כסא אוכל עץ": {
+"rewrite": "כיסא אוכל עץ",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בוסטר לאוכל": {
+"rewrite": "בוסטר",
+"vertical": "electronics",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חיתולים מידה 3": {
+"rewrite": "חיתולים מידה 3",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חיתולים מידה 4": {
+"rewrite": "חיתולים מידה 4",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מעקה לתינוק": {
+"rewrite": "מעקה למיטה",
+"vertical": "pharma",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שער בטיחות למדרגות": {
+"rewrite": "שער בטיחות",
+"vertical": "fashion",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחליף חיתולים נייד": {
+"rewrite": "משטח החתלה",
+"vertical": "baby",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שולחן החתלה": {
+"rewrite": "שידת החתלה",
+"vertical": "furniture",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ערסל לעגלה": {
+"rewrite": "ערסל",
+"vertical": "electronics",
+"typed_vertical": "baby",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קלפי יוגי או": {
+"rewrite": "Yu-Gi-Oh",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי הכנה לפסיכומטרי": {
+"rewrite": "פסיכומטרי",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"דוד גרוסמן": {
+"rewrite": "דויד גרוסמן",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ההומו סאפיינס": {
+"rewrite": "קיצור תולדות האנושות",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"המסתורין של הדוב": {
+"rewrite": "הדוב",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אסתר ספרי נוער": {
+"rewrite": "אסתר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"חתול תעתועים": {
+"rewrite": "חתול",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מדריך טיולים לאיטליה": {
+"rewrite": "איטליה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קפו לגיטרה": {
+"rewrite": "קאפו",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פיגורת ספיידרמן": {
+"rewrite": "ספיידרמן",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פאוו פטרול": {
+"rewrite": "מפרץ ההרפתקאות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פאזל 750 חלקים": {
+"rewrite": "פאזל 750",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.5
+}
+},
+"קלפי יוגיאו": {
+"rewrite": "Yu-Gi-Oh",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בובת אנגלית ברבי": {
+"rewrite": "ברבי",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פאזל 4000 חלקים": {
+"rewrite": "פאזל 4000",
+"vertical": "books",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מגן ברכיים לילדים": {
+"rewrite": "מגני ברכיים",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קרוסמוטור": {
+"rewrite": "אופנוע ממונע לילדים",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כדורגל גודל 4": {
+"rewrite": "כדורגל מידה 4",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הארי פוטר בלשון עברית": {
+"rewrite": "הארי פוטר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הארי פוטר באנגלית": {
+"rewrite": "Harry Potter",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי מימון": {
+"rewrite": "כלכלה",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי אקשן": {
+"rewrite": "אקשן",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי בישול איטלקי": {
+"rewrite": "מטבח איטלקי",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ברבי 2026": {
+"rewrite": "ברבי",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בקר dj": {
+"rewrite": "קונטרולר DJ",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קפו": {
+"rewrite": "קאפו",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קפו גיטרה": {
+"rewrite": "קאפו",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"yamaha guitar": {
+"rewrite": "גיטרה Yamaha",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"casio keyboard": {
+"rewrite": "קלידים Casio",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הארי פוטר 2 עברית": {
+"rewrite": "הארי פוטר וחדר הסודות",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הארי פוטר בלשון": {
+"rewrite": "הארי פוטר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי ילדים על חברות": {
+"rewrite": "חברות",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"שירי רחל": {
+"rewrite": "רחל",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שירי אלתרמן": {
+"rewrite": "אלתרמן",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי יהודה עמיחי": {
+"rewrite": "יהודה עמיחי",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ספרי אורלי קסטל בלום": {
+"rewrite": "אורלי קסטל-בלום",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"ספרי אגנון": {
+"rewrite": "עגנון",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הרי פוטר": {
+"rewrite": "הארי פוטר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"האריה פוטר": {
+"rewrite": "הארי פוטר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו 2000 חלקים": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פופ איט": {
+"rewrite": "פופ איט",
+"vertical": "fashion",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"ספרי פסיכומטרי למבוגרים": {
+"rewrite": "פסיכומטרי",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מה כדאי לקנות לילד בן 8 שרוצה ללמוד": {
+"rewrite": "גיטרה לילדים",
+"vertical": "music",
+"typed_vertical": "music",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו בית לגיל 6": {
+"rewrite": "לגו בית",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ג'יפ משטרה פליימוביל": {
+"rewrite": "פליימוביל משטרה",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"ליגו לגיל 6": {
+"rewrite": "לגו",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"לגו משטרה לילד בן 6": {
+"rewrite": "לגו סיטי משטרה",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פליימוביל לילדה בת 5": {
+"rewrite": "פליימוביל",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"משאית חילוץ צעצוע": {
+"rewrite": "משאית גרר",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"רחפן לילד בן 10": {
+"rewrite": "רחפן",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"רובוט לילד בן 6": {
+"rewrite": "רובוט",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מנקלה אפריקאי": {
+"rewrite": "מנקלה",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מטקות מעץ": {
+"rewrite": "מטקות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מטקות ושקית": {
+"rewrite": "מטקות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מטקות לילדים": {
+"rewrite": "מטקות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מטקות פלסטיק": {
+"rewrite": "מטקות",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ארבע בשורה מעץ": {
+"rewrite": "ארבע בשורה",
+"vertical": "games",
+"typed_vertical": "games",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הארי פוטר והאבן": {
+"rewrite": "הארי פוטר ואבן החכמים",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סאפיינס קורות האנושות": {
+"rewrite": "קיצור תולדות האנושות",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"הומו דאוס": {
+"rewrite": "ההיסטוריה של המחר",
+"vertical": "books",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"המיליונר שבפנים": {
+"rewrite": "המיליונר",
+"vertical": "pharma",
+"typed_vertical": "books",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"איו דה טואלט": {
+"rewrite": "או דה טואלט",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"קונדומים": {
+"rewrite": "קונדומים",
+"vertical": "games",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"ערכת בושם": {
+"rewrite": "מארז בושם",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"הרבל לילדים": {
+"rewrite": "הרבל",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"גרביים לדליות": {
+"rewrite": "גרבי לחץ",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שרביט לחתול": {
+"rewrite": "חכה לחתול",
+"vertical": "pets",
+"typed_vertical": "pets",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מחסום גב": {
+"rewrite": "חגורת גב",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"lancome la vie est belle 75ml": {
+"rewrite": "Lancome La Vie Est Belle",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"מגהץ שיער": {
+"rewrite": "מחליק שיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"mac ruby woo": {
+"rewrite": "שפתון MAC",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ביוטין 5000": {
+"rewrite": "ביוטין",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אלרגיה תרופה ללא מרשם": {
+"rewrite": "אלרגיה",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"משלשל": {
+"rewrite": "עצירות",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה לכאבי ראש": {
+"rewrite": "כאב ראש",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"כדורי שינה": {
+"rewrite": "שינה",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"פרוטאין ברים 12 יחידות": {
+"rewrite": "חטיף חלבון",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אופטימום נוטרישן גולד סטנדרט": {
+"rewrite": "Optimum Nutrition",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"optimum nutrition gold standard 5lb": {
+"rewrite": "Optimum Nutrition Gold Standard",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.92
+}
+},
+"מטרנה שלב 2 800 גרם": {
+"rewrite": "מטרנה 2",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"נוטרילון שלב 1 800 גרם": {
+"rewrite": "נוטרילון 1",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"דמעות מלאכותיות": {
+"rewrite": "טיפות עיניים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"כדורים לשיעול": {
+"rewrite": "שיעול",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אפיק טבליות למציצה": {
+"rewrite": "אפיק",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תה לגרון": {
+"rewrite": "תה צמחים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"ערכת בדיקת שתן": {
+"rewrite": "בדיקת שתן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"בדיקת דם לכולסטרול ביתית": {
+"rewrite": "כולסטרול",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"רולר קצף": {
+"rewrite": "רולר עיסוי",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מנורה לטיפול באור": {
+"rewrite": "מנורת לד",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"פאודר כיווץ נקבוביות": {
+"rewrite": "פודרה",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"שיער ארוך ויטמינים": {
+"rewrite": "ויטמינים לשיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.83
+}
+},
+"acqua di gio profumo": {
+"rewrite": "Acqua di Gio",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"dove deodorant roll on": {
+"rewrite": "דאודורנט Dove רול און",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"nivea men deodorant": {
+"rewrite": "דאודורנט Nivea Men",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"בייס לאיפור": {
+"rewrite": "פריימר",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה לגרון": {
+"rewrite": "גרון",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה לעצירות": {
+"rewrite": "עצירות",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה לכאבי בטן": {
+"rewrite": "כאבי בטן",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"תרופה לצינון": {
+"rewrite": "הצטננות",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"baby wipes": {
+"rewrite": "מגבונים לחים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"pregnancy test": {
+"rewrite": "בדיקת היריון",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"hair dryer": {
+"rewrite": "מייבש שיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"curling iron": {
+"rewrite": "מסלסל שיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"תרופה לכאב ראש": {
+"rewrite": "כאב ראש",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"ריחן לרכב": {
+"rewrite": "מטהר אוויר לרכב",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.33
+}
+},
+"לה רוש פוזה לייפאקט": {
+"rewrite": "La Roche-Posay Effaclar",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אקמול 500 מ\"ג 100 כדורים": {
+"rewrite": "אקמול 500",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אלרגיה כדורים": {
+"rewrite": "אלרגיה",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"אבקת חלב סימילאק": {
+"rewrite": "סימילאק",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"סרגל גילוח": {
+"rewrite": "סכין גילוח",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מכונת הסרת שיער ביתית": {
+"rewrite": "מכשיר להסרת שיער",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"מארז פורמולה סימילאק גולד": {
+"rewrite": "סימילאק גולד",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"אבקת חלב מטרנה שלב 1": {
+"rewrite": "מטרנה 1",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"ויטמין c ליל": {
+"rewrite": "ויטמין C לילדים",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 0.67
+}
+},
+"פורמולה לתינוק מטרנה שלב 1": {
+"rewrite": "מטרנה 1",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"huggies": {
+"rewrite": "האגיס",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
+},
+"diapers size 4": {
+"rewrite": "חיתולים מידה 4",
+"vertical": "pharma",
+"typed_vertical": "pharma",
+"budget_max": null,
+"gate": {
+"before": 0.0,
+"after": 1.0
+}
 }
 },
 "phrases": {
