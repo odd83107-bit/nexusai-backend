@@ -365,9 +365,9 @@ public_summary() {
   mkdir -p "$PUB/public"
   python3 - "$PUB/status/rounds.log" "$STATE/pending.json" "$IL_LOG" "$WORK/fresh.out" "$STATE/fresh_running" \
             "$STATE/crawl.parallel" "$STATE/crawl.konimbo" "$STATE/grocery.done" "$FRESH_PARALLEL" "$FRESH_KONIMBO" \
-            > "$PUB/public/summary.json.tmp" 2>/dev/null <<'PY' && mv "$PUB/public/summary.json.tmp" "$PUB/public/summary.json"
-import json, re, sys, time
-rounds, pend_path, il_log, fresh_out, running_path, par, kon, groc, fpar, fkon = sys.argv[1:11]
+            "$STATE/store_seen.json" > "$PUB/public/summary.json.tmp" 2>/dev/null <<'PY' && mv "$PUB/public/summary.json.tmp" "$PUB/public/summary.json"
+import json, os, re, sys, time
+rounds, pend_path, il_log, fresh_out, running_path, par, kon, groc, fpar, fkon, seen_path = sys.argv[1:12]
 def text(p, tail=0):
     try:
         t = open(p, encoding="utf-8", errors="replace").read()
@@ -398,12 +398,36 @@ def classify(msg):
     return {"ok": False, "error": kind, "http": int(code.group(1)) if code else None, "seconds": secs,
             "kept_old": msg.startswith("KEPT OLD")}
 stores = {}
-for source, body in (("round", text(il_log, 600000)), ("new-store lane", text(fresh_out))):
+# When each store was last crawled and last saved: the logs carry no time per store, so an outcome is stamped when
+# this summary first sees it (it runs every minute). A new outcome = a new log line, or the same line in a new
+# round / new-store run. Kept in $STATE/store_seen.json across rounds.
+seen = load(seen_path)
+il_body = text(il_log, 600000)
+starts = re.findall(r"^\[round\] start (\S+)", il_body, re.M)
+fresh_run = ""   # fresh.out grows during a run (its time changes): a repeat of the exact line, seconds included, is rare
+now = time.time()
+for source, body, run in (("round", il_body, starts[-1] if starts else ""), ("new-store lane", text(fresh_out), fresh_run)):
     for key, msg in re.findall(r"^\[crawl\] ([a-z0-9_\-]+): (.*)$", body, re.M):
         c = classify(msg)
         if c:
             c["from"] = source
             stores[key] = c
+            sig = "%s|%s|%s" % (source, run, msg)
+            e = seen.setdefault(key, {})
+            if e.get("sig") != sig:
+                e["sig"] = sig
+                e["crawled"] = now
+                if c.get("ok"):
+                    e["saved"] = now
+for key, c in stores.items():
+    e = seen.get(key, {})
+    c["last_crawled_at"] = fmt(e.get("crawled"))
+    c["last_saved_at"] = fmt(e.get("saved"))
+try:
+    json.dump(seen, open(seen_path + ".tmp", "w"))
+    os.replace(seen_path + ".tmp", seen_path)
+except OSError:
+    pass
 pending = load(pend_path)
 untried = {k: v for k, v in pending.items() if not v.get("last_try")}
 per = {}
