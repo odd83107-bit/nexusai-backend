@@ -49,6 +49,7 @@ def public_slots(s: Dict[str, Any]) -> Dict[str, Any]:
         "cheapest": True, "cheapest_said": bool(s.get("cheapest_said")), "budget": s.get("budget"),
         "cabin": s.get("cabin"), "extra_places": s.get("extra_places") or [],
         "boards": s.get("boards") or [], "amenities": s.get("amenities") or [], "requests": s.get("requests") or [], "intent_assumed": bool(s.get("intent_assumed")),
+        "same_day": bool(s.get("same_day")), "people_total_only": s.get("people_total_only"),
     }
     if s.get("holiday"):
         from .hebcal import HOLIDAY_HE
@@ -89,6 +90,8 @@ def summary(sl: Dict[str, Any]) -> str:
         parts.append(("יציאה " if sl["intent"] == "flight" else "כניסה ") + _fd(sl["depart"]))
     if sl["return"]:
         parts.append(("חזרה " if sl["intent"] == "flight" else "יציאה ") + _fd(sl["return"]))
+    if sl.get("same_day"):
+        parts.append("חזרה באותו יום")
     if sl["intent"] == "stay" and sl["nights"]:
         parts.append("לילה אחד" if sl["nights"] == 1 else "%d לילות" % sl["nights"])
     for h in sl.get("heb_dates") or []:                 # the person sees how the Hebrew date was converted
@@ -157,6 +160,8 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
     if sl.get("intent_assumed"):
         notes.append("הנחנו שאתם מחפשים טיסה. אם מלון או שניהם — כתבו זאת (למשל \"מלון בברלין\" או \"טיסה ומלון\").")
     who = "חברת התעופה" if r["intent"] == "flight" else "המלון"
+    if sl.get("people_total_only") and sl["children"] == 0 and sl["infants"] == 0:
+        notes.append("הנחנו ש-%d האנשים כולם מבוגרים. אם יש ילדים או תינוקות — כתבו כמה ובני כמה (המחיר משתנה לפי הגיל)." % sl["people_total_only"])
     if r["intent"] == "flight" and sl.get("cabin") in CABIN_HE:        # said at once, also while a question is still open
         notes.append("ביקשתם %s. נחפש רק בישראייר (אצלה אפשר לסנן לפי מחלקה); באל על ובקישורים לאתרים האחרים לא סיננו — צריך לבדוק שם בעצמכם."
                      % CABIN_HE[sl["cabin"]] if sl["cabin"] != "first" else

@@ -324,7 +324,7 @@ _REQUESTS = [
 ]
 _REQUEST_HE = {"pets": "בעל חיים", "access": "נגישות", "parking": "חניה", "kosher": "כשרות", "cot": "עריסה", "view": "נוף"}
 
-_EMPTY = ["requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
+_EMPTY = ["people_total_only", "same_day", "requests", "time_out", "time_ret", "extra_places", "window", "holiday_label", "hmonth", "heb", "holiday_range", "boards", "amenities", "holiday", "ret_day", "intent", "also_stay", "origin", "destination", "anywhere", "depart", "ret", "nights", "month", "approx",
           "one_way", "adults", "children", "infants", "child_ages", "rooms", "flexible", "direct_only", "cheapest",
           "budget", "cabin", "family", "people"]
 
@@ -333,7 +333,7 @@ def _time_role(t: str, pos: int) -> str:
     """A time of day belongs to the return if a return word came shortly before it with no departure word after it."""
     ctx = t[max(0, pos - 32):pos]
     m = None
-    for m in re.finditer(r"חזרה|חוזר|חוזרים|return|back", ctx):
+    for m in re.finditer(r"חזרה|חזור|חוזר|חוזרים|return|back", ctx):
         pass
     if m is None:
         return "out"
@@ -600,6 +600,11 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
                 depart = max(hd[0], today)                               # the first day of the holiday
                 out["holiday_range"] = [hd[0].isoformat(), hd[1].isoformat()]
                 approx = True
+    msd = re.search(r"(?<![א-ת])ו?(?:ל?חזור|חוזר|חוזרים|חזרה|return(?:ing)?|back)\s+(?:ב)?(?:אותו יום|אותו היום|היום עצמו|same day)(?![א-ת])"
+                    r"|(?<![א-ת])(?:חזרה |ו)?(?:ב)?אותו יום(?![א-ת])|(?<![a-z])(?:return(?:ing)? )?(?:the )?same day(?![a-z])", w)
+    if msd and depart is not None and ret is None:
+        out["same_day"] = True
+        w = _blank(w, msd.start(), msd.end())
     if ret is None:                                   # "חזרה ב-25", "עד ה-25": a day without a month
         dm = re.search(r"(?:חזרה|חוזרת|חוזרים|חוזר|return(?:ing)?|back|עד)\s*(?:on\s+|the\s+)?[בל]?\s*ה?\s*(\d{1,2})(?:st|nd|rd|th)?"
                        r"(?![\d./:])(?!\s*(?:לילות|לילה|ימים|יום|שבועות|שקל|ils|usd|eur|נוסעים|אנשים|מבוגרים|ילדים|חדרים|nights?|days?|weeks?))", w)
@@ -737,7 +742,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     if plus_adults is not None:
         out["adults"] = out["adults"] or plus_adults
         out["children"] = (out["children"] or 0) + plus_kids or None
-    out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:אנשים|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
+    out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:בני אדם|אנשים|איש|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
     if out["adults"] is None and out["people"] is None:
         mf = re.search(r"(?<![a-z])for\s+" + _NUM + r"(?:\s+(?:people|persons|adults|pax|travell?ers|passengers|guests))?(?![a-z\d])"
                        r"(?!\s*(?:nights?|days?|weeks?|months?|%|usd|eur|ils))", w)
@@ -983,6 +988,10 @@ def _ctx_load(ctx: Dict[str, Any]) -> Dict[str, Any]:
                 out[k] = [_dt.date.fromisoformat(x).isoformat() for x in v]
             except (TypeError, ValueError):
                 pass
+        elif k == "people_total_only" and isinstance(v, int) and 2 <= v <= 60:
+            out[k] = v
+        elif k == "same_day" and isinstance(v, bool):
+            out[k] = v
         elif k == "requests" and isinstance(v, list):
             out[k] = [x for x in v if x in ("pets", "access", "parking", "kosher", "cot", "view")][:6]
         elif k in ("time_out", "time_ret") and isinstance(v, dict):
@@ -1113,6 +1122,8 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
         new.update(bare)
     if x["people"] and x["adults"] is None:
         new["adults"] = max(1, x["people"] - (x["children"] or 0) - (x["infants"] or 0))
+        if not x["children"] and not x["infants"] and not x["child_ages"] and x["people"] >= 2:
+            new["people_total_only"] = x["people"]         # "4 אנשים": we assume adults and say so
 
     # Inside an open conversation a message continues it ONLY if it answers it: a date, a place, a traveller count,
     # "כיוון אחד", a travel word... and nothing unexplained around it. Anything else ("מרשל", "כרטיס קול", "דייסון")
@@ -1233,11 +1244,14 @@ def _finish(e: Dict[str, Any], intent: str) -> Tuple[Dict[str, Any], List[str]]:
     if e.get("window") and not dep and nights:         # inside a window: start at its beginning, for N nights
         dep = _dt.date.fromisoformat(e["window"][0])
         s["window_start_used"] = True
-    if dep and ret and not nights:
+    if e.get("same_day") and dep and not ret and not s["one_way"]:
+        ret, nights = dep, 0                              # a day trip: back on the same day (the time of day is a separate slot)
+        s["same_day"] = True
+    if dep and ret and not nights and not s.get("same_day"):
         nights = (ret - dep).days
     if dep and nights and not ret and not s["one_way"]:
         ret = dep + _dt.timedelta(days=nights)
-    if dep and ret and ret <= dep:
+    if dep and ret and ret <= dep and not s.get("same_day"):
         ret, nights = None, None
         s["date_conflict"] = True
     s["depart"], s["ret"], s["nights"] = dep, ret, nights

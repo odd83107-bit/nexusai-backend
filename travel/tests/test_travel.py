@@ -332,10 +332,21 @@ def test_unsupported_transport_is_answered_not_misread_as_a_stay():
 def test_cabin_is_stated_at_once():
     a = answer("טיסה לניו יורק באוקטובר ל-3 אנשים במחלקת עסקים", None, TODAY)
     assert a["status"] == "needs_clarification" and "מחלקת עסקים" in a["understood"]
-    assert a["notes"] == ["ביקשתם מחלקת עסקים. נחפש רק בישראייר (אצלה אפשר לסנן לפי מחלקה); באל על ובקישורים לאתרים האחרים לא סיננו — צריך לבדוק שם בעצמכם."]
+    assert a["notes"] == ["הנחנו ש-3 האנשים כולם מבוגרים. אם יש ילדים או תינוקות — כתבו כמה ובני כמה (המחיר משתנה לפי הגיל).",
+                          "ביקשתם מחלקת עסקים. נחפש רק בישראייר (אצלה אפשר לסנן לפי מחלקה); באל על ובקישורים לאתרים האחרים לא סיננו — צריך לבדוק שם בעצמכם."]
     assert answer("טיסה לניו יורק באוקטובר מחלקה ראשונה", None, TODAY)["notes"][0].startswith("ביקשתם מחלקה ראשונה")
     assert answer("טיסה לניו יורק באוקטובר", None, TODAY)["notes"] == []
     assert answer("מלון באילת 19-21.1", None, TODAY)["notes"] == []
+
+
+def test_same_day_return_and_people_total_notes():
+    a = answer("טיסה לאתונה ביום חמישי הבא ולחזור באותו יום בערב", None, TODAY)
+    assert a["status"] == "ready" and a["slots"]["return"] == a["slots"]["depart"] == "2026-12-17" and a["slots"]["nights"] == 0
+    assert "חזרה באותו יום" in a["understood"] and "חזרה בערב" in a["understood"]
+    b = answer("מלון לארבעה בני אדם באילת בינואר", None, TODAY)
+    assert b["slots"]["adults"] == 4 and b["notes"] == ["הנחנו ש-4 האנשים כולם מבוגרים. אם יש ילדים או תינוקות — כתבו כמה ובני כמה (המחיר משתנה לפי הגיל)."]
+    assert answer("מלון באילת 19-21.1 לארבעה מבוגרים", None, TODAY)["notes"] == []
+    assert answer("מלון ל-3 אנשים כולל ילד בן 5 באילת 19-21.1", None, TODAY)["notes"] == []
 
 
 def test_wording_singular_forms():

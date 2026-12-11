@@ -588,6 +588,16 @@ CASES = [
     ("טיסה לאתונה לאחר החגים כיוון אחד", dict(intent=F, dep="2027-04-29", oneway=True)),
     ("מלון באילת לאחר פסח 3 לילות", dict(intent=S, dep="2027-04-29", nights=3)),
     ("טיסה לאתונה לאחר שבוע כיוון אחד", dict(intent=F, aw="depart")),
+    # ---- tester round 24
+    ("טיסה לאתונה ביום חמישי הבא ולחזור באותו יום בערב", dict(intent=F, dest="city:ATH", dep="2026-12-17", ret="2026-12-17", nights=0, aw=None, tret=("18:00", "22:59"), tout=None)),
+    ("טיסה לאתונה ב-21 בינואר וחוזר באותו יום", dict(intent=F, dep="2027-01-21", ret="2027-01-21", aw=None)),
+    ("טיסה לאתונה ב-21 בינואר חזרה באותו יום בבוקר", dict(intent=F, ret="2027-01-21", tret=("05:00", "11:59"))),
+    ("flight to athens jan 21 return the same day", dict(intent=F, dep="2027-01-21", ret="2027-01-21")),
+    ("טיסה לאתונה ב-21 בינואר כיוון אחד באותו יום", dict(intent=F, oneway=True, ret=None)),
+    ("מלון לארבעה בני אדם באילת בינואר", dict(intent=S, dest=ETM, adults=4, month="2027-01", aw="depart")),
+    ("מלון ל-4 איש באילת 19-21.1", dict(intent=S, adults=4, dep="2027-01-19")),
+    ("מלון לחמישה אנשים באילת 19-21.1", dict(intent=S, adults=5)),
+    ("מלון ל-4 אנשים כולל 2 ילדים בני 5 ו-8 באילת 19-21.1", dict(intent=S, adults=2, kids=2, ages=[5, 8], aw=None)),
     # ---- weak words without a travel signal are product searches
     ('כרטיס זיכרון 128', dict(travel=False)),
     ('כרטיס זיכרון', dict(travel=False)),
