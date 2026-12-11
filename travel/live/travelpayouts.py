@@ -106,6 +106,8 @@ class TravelpayoutsAdapter(FareAdapter):
         return super().enabled() and bool(_token())
 
     def covers(self, q: FareQuery) -> bool:
+        if q.premium_cabin:                       # cached cheapest fares are not cabin-specific
+            return False
         return len(q.origin) == 3 and len(q.destination) == 3
 
     def _get(self, q: FareQuery, dep: str, ret: Optional[str], limit: int, http: Callable[..., Any]) -> str:

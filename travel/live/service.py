@@ -220,7 +220,7 @@ def query_from_answer(ans: Dict[str, Any]) -> Optional[FareQuery]:
         return None
     ad, ch, inf = _party(s)
     return FareQuery(o["code"], d["code"], dep, None if s.get("one_way") else ret, ad, ch, inf,
-                     s.get("direct_only") is True)
+                     s.get("direct_only") is True, s.get("cabin") or "")
 
 
 def stay_query_from_answer(ans: Dict[str, Any]) -> Optional[StayQuery]:
@@ -420,6 +420,11 @@ def add_live(ans: Dict[str, Any], service: Optional[LiveService] = None, live: b
                         block["time_note"] = tnote
                     if any(i.get("near_dates") for i in ans[field]):
                         block["near_header"] = NEAR_HEADER
+                if kind == "flights" and q.premium_cabin:
+                    names = {"business": "מחלקת עסקים", "premium": "פרימיום אקונומי", "first": "מחלקה ראשונה"}[q.cabin]
+                    block["cabin_note"] = ("ביקשתם %s. חיפשנו רק בישראייר (אצלה אפשר לסנן לפי מחלקה); אל על ו-Aviasales לא נבדקו כי איננו "
+                                           "יכולים לסנן אצלם לפי מחלקה — בדקו באתריהם." % names) if q.cabin != "first" else (
+                        "ביקשתם מחלקה ראשונה. אין לנו מקור שמסנן לפי מחלקה זו — בדקו באתרי החברות.")
                 if kind == "stays" and "pets" in (s.get("requests") or []):
                     for it in ans[field]:                      # what the hotel's own text says, or that we do not know
                         it["pets_info"] = ("בתיאור המלון מופיע: «%s»" % it["pets_mention"]) if it.get("pets_mention") else \

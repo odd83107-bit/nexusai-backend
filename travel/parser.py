@@ -182,6 +182,9 @@ _FILLER = {"אני", "אנחנו", "רוצה", "רוצים", "צריך", "צרי
            "people", "persons", "of", "us", "me", "next", "this", "budget", "under", "max", "per", "aged", "age", "ages"}
 NO_AIRPORT = {"TIB", "DSE", "JRS"}            # Israeli places that are cities in our list but have no airport of their own
 _COMMON = set(_COMMON_HE.split()) | set(_COMMON_EN) | _FILLER | _NOT_PLACE
+_TRANSPORT = {"רכבת", "רכבות", "train", "trains", "אוטובוס", "אוטובוסים", "bus", "buses", "מונית", "מוניות", "taxi"}
+_TRANSPORT_KEY = {"רכבת": "train", "רכבות": "train", "train": "train", "trains": "train", "אוטובוס": "bus",
+                  "אוטובוסים": "bus", "bus": "bus", "buses": "bus", "מונית": "taxi", "מוניות": "taxi", "taxi": "taxi"}
 _PREFIX = "בלמוהש"
 
 
@@ -431,7 +434,21 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
                 out["holiday_label"] = "בין %s ל%s" % (HOLIDAY_HE[h1], HOLIDAY_HE[h2])
                 approx = True
                 w = _blank(w, mm.start(), mm.end())
-    mm = re.search(r"(?<![א-ת])אחרי\s+(?:חג\s+ה?)?" + hol_alt + r"(?![א-תa-z])", w)
+    mh = re.search(r"(?<![א-ת])(?:אחרי|לאחר)\s+ה?חגים(?![א-ת])", w)          # "after the holidays": the nearest holiday season
+    if mh:
+        ends = []
+        for hk in ("sukkot", "pesach"):
+            hd0 = holiday_dates(hk, today)
+            if hd0:
+                ends.append((hd0[1], hk, hd0[0]))
+        if ends:
+            e1, hk, s1 = min(ends)
+            found.append((mh.start(), ("d", max(e1 + _dt.timedelta(days=1), today))))
+            out["holiday"], out["holiday_range"] = hk, [s1.isoformat(), e1.isoformat()]
+            out["holiday_label"] = "אחרי החגים (אחרי %s)" % HOLIDAY_HE[hk]
+            approx = True
+            w = _blank(w, mh.start(), mh.end())
+    mm = re.search(r"(?<![א-ת])(?:אחרי|לאחר)\s+(?:חג\s+ה?)?" + hol_alt + r"(?![א-תa-z])", w)
     if mm:
         hd = holiday_dates(_HOLIDAYS[mm.group(1)], today)
         if hd:
@@ -500,6 +517,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         last = (_dt.date(today.year + (today.month == 12), today.month % 12 + 1, 1) - _dt.timedelta(days=1))
         return min(max(_dt.date(today.year, today.month, 25), today), last)
     rel(r"(?<![א-ת])[בל]?סוף החודש(?![א-ת])", end_of_month, True)
+    rel(r"(?<![א-ת])מ(?:ה)?יום\s+ה?(ראשון|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
+        lambda g: _next_weekday(today, _WD[g.group(1)]), False, "w")
     rel(r"(?<![א-ת])ב(ראשון|שלישי|רביעי|חמישי|שישי)(?:\s+(?:הקרוב|הבא))?(?![א-ת])",
         lambda g: _next_weekday(today, _WD[g.group(1)]), False, "w")
     rel(r"(?<![א-ת])ב?יום\s+(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?:\s+(?:הקרוב|הבא))?(?![א-ת])|(?<![a-z])(?:on\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)(?![a-z])",
@@ -657,7 +676,7 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
             w = _blank(w, mm3.start(), mm3.end())
         return mm3
 
-    mm = take(r"אחרי\s+(?:" + _NUM + r"\s+)?(שבועיים|שבועות|שבוע|ימים|יום|לילות|לילה)(?![א-ת])")
+    mm = take(r"(?:אחרי|לאחר)\s+(?:" + _NUM + r"\s+)?(שבועיים|שבועות|שבוע|ימים|יום|לילות|לילה)(?![א-ת])")
     if mm:
         n = _num(mm.group(1)) if mm.group(1) else 1
         u = mm.group(2)
@@ -719,6 +738,12 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
         out["adults"] = out["adults"] or plus_adults
         out["children"] = (out["children"] or 0) + plus_kids or None
     out["people"] = count_of(r"(?<![א-ת\d])(?:ל\s*)?" + _NUM + r"\s*(?:אנשים|נוסעים|נפשות|people|persons|pax|travell?ers|passengers|guests|אורחים)(?![א-תa-z])")
+    if out["adults"] is None and out["people"] is None:
+        mf = re.search(r"(?<![a-z])for\s+" + _NUM + r"(?:\s+(?:people|persons|adults|pax|travell?ers|passengers|guests))?(?![a-z\d])"
+                       r"(?!\s*(?:nights?|days?|weeks?|months?|%|usd|eur|ils))", w)
+        if mf and 1 <= _num(mf.group(1)) <= 9:
+            out["adults"] = _num(mf.group(1))
+            w = _blank(w, mf.start(), mf.end())
     if out["adults"] is None:
         if re.search(r"(?<![א-ת])(?:ל?זוג|couple|ל?שנינו|ל?שניים|אני ו(?:אשתי|בעלי|בת זוגי|בן זוגי|חבר|חברה|אחי|אחותי|אמא|אבא)|לי ול(?:אשתי|בעלי|חברה|חבר))(?![א-ת])|for two|two of us|us two", w):
             out["adults"] = 2
@@ -804,6 +829,8 @@ def _extract(text0: str, today: _dt.date, has_ctx: bool) -> Dict[str, Any]:
     f = any(_is_word(x, _FLIGHT_W) for x in eff)
     s = any(_is_word(x, _STAY_W) for x in eff)
     tw = any(_is_word(x, _TRAVEL_W) for x in eff)
+    tr = next((x for x in eff if _is_word(x, _TRANSPORT)), None)
+    out["_transport"] = _TRANSPORT_KEY.get(tr) if tr else None
     prod = any(_is_word(x, _PRODUCT_W) for x in toks)        # words already explained as a request ("כיסא גלגלים") do not count
     places = _find_places(toks, False)
     # weak words need a travel signal next to them (see the vocabulary note)
@@ -1044,11 +1071,15 @@ def parse(query: str, context: Optional[Dict[str, Any]] = None, today: Optional[
     x = _extract(text, today, bool(ctx))
     org_e, dst_e = x.pop("_origin"), x.pop("_dest")
     others_refs = x.pop("_others")
+    transport = x.pop("_transport")
     f, s, b, tw, prod = x.pop("_flags")
     only_place = x.pop("_bare")
     unknown, strong_word = x.pop("_unknown"), x.pop("_strong")
     x.pop("_purpose", None)
 
+    if transport and not strong_word and not prod:        # a train, a bus or a taxi: we do not search those, and say so
+        return {"is_travel": True, "unsupported": transport, "intent": "unknown", "slots": {}, "context": {},
+                "question": None, "awaiting": None, "defaults_used": []}
     if prod:
         msg_intent = None
     elif f:

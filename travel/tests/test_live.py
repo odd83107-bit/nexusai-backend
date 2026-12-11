@@ -695,6 +695,21 @@ def test_pets_info_on_fattal_cards():
         assert "pets_info" not in b["stays"][0]
 
 
+def test_cabin_class_goes_to_israir_only_and_is_stated():
+    with env(TRAVELPAYOUTS_TOKEN="t0k"):
+        http = FakeHttp(ALL)
+        a = add_live(answer("טיסה לאילת ב-21 בינואר חזרה ב-24 בינואר מחלקת עסקים", None, TODAY), svc(http))
+        assert a["itineraries"] == [] and http.calls == []                  # Eilat is economy only: nothing is asked
+        b = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר מחלקת עסקים", None, TODAY), svc(http))
+        assert [c["url"] for c in http.calls] == [ISRAIR_URL]               # El Al and Aviasales are not asked
+        assert http.calls[0]["body"]["params"]["arguments"]["classType"] == "BUSINESS"
+        assert b["live_status"]["flights"]["cabin_note"].startswith("ביקשתם מחלקת עסקים. חיפשנו רק בישראייר")
+        c = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר", None, TODAY), svc(FakeHttp(ALL)))
+        assert "cabin_note" not in c["live_status"]["flights"]
+        d = add_live(answer("טיסה לאתונה ב-21 בינואר חזרה ב-25 בינואר מחלקה ראשונה", None, TODAY), svc(FakeHttp({})))
+        assert d["live_status"]["flights"]["cabin_note"] == "ביקשתם מחלקה ראשונה. אין לנו מקור שמסנן לפי מחלקה זו — בדקו באתרי החברות."
+
+
 def test_covers_label_says_what_the_price_is_for():
     with env(TRAVEL_LIVE_ISRAIR="0"):
         out = svc(FakeHttp(ALL)).search(Q_ATH)

@@ -75,6 +75,8 @@ class ElAlAdapter(FareAdapter):
                                      # a slower answer still lands in the cache for the retry.
 
     def covers(self, q: FareQuery) -> bool:
+        if q.premium_cabin:                       # the El Al tool has no cabin filter: its economy fares must not answer a business request
+            return False
         return (q.origin == "TLV") != (q.destination == "TLV") and len(q.origin) == 3 and len(q.destination) == 3 \
             and "ETM" not in (q.origin, q.destination) and q.adults + q.children + q.infants <= 9
 

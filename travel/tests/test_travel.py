@@ -316,6 +316,19 @@ def test_weekend_depends_on_the_weekday_we_are_in():
     assert (f["depart"], f["ret"]) == (D(2026, 12, 17), D(2026, 12, 19))
 
 
+def test_unsupported_transport_is_answered_not_misread_as_a_stay():
+    a = answer("רכבת לירושלים מחר", None, TODAY)
+    assert a["is_travel"] is True and a["status"] == "unsupported" and a["question"] is None and a["providers"] == []
+    assert a["notes"] == ["אין לנו חיפוש רכבות. לוחות זמנים וכרטיסים אצל רכבת ישראל."]
+    assert a["other"][0]["url"].startswith("https://www.rail.co.il?utm_source=actolyx") and a["other"][0]["name"] == "רכבת ישראל"
+    assert answer("אוטובוס לאילת", None, TODAY)["notes"][0].startswith("אין לנו חיפוש אוטובוסים")
+    assert answer("מונית משדה התעופה", None, TODAY)["other"] == []
+    assert answer("מלון בירושלים ליד הרכבת", None, TODAY)["intent"] == "stay"          # a stay word keeps it a stay
+    assert answer("כרטיס רכבת לתל אביב", None, TODAY)["status"] == "unsupported"
+    for q in ("צעצוע רכבת", "רכבת צעצוע לילדים", "מזרן לאוטובוס"):                    # product searches stay products
+        assert answer(q, None, TODAY)["is_travel"] is False, q
+
+
 def test_wording_singular_forms():
     u = answer("מלון באילת 15.1 לילה אחד 2 מבוגרים ותינוק וילד בן 5", None, TODAY)["understood"]
     assert "לילה אחד" in u and "תינוק אחד" in u and "ילד אחד" in u

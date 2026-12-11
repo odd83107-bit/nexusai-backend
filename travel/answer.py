@@ -128,6 +128,18 @@ def answer(query: str, context: Optional[Dict[str, Any]] = None, today: Optional
                 "slots": {}, "defaults_used": [], "question": None, "context": {}, "providers": [], "other": [],
                 "extras": [], "notes": [],
                 "price_note": PRICE_NOTE, "disclosure": DISCLOSURE}
+    if r.get("unsupported"):
+        kind = r["unsupported"]
+        text, card = {
+            "train": ("אין לנו חיפוש רכבות. לוחות זמנים וכרטיסים אצל רכבת ישראל.", ("rail", "רכבת ישראל", "https://www.rail.co.il")),
+            "bus": ("אין לנו חיפוש אוטובוסים. לוחות זמנים וכרטיסים אצל חברות האוטובוסים.", ("egged", "אגד", "https://www.egged.co.il")),
+            "taxi": ("אין לנו חיפוש מוניות או הסעות מקומיות. אפשר לחפש טיסה או מלון.", None)}[kind]
+        from .links import UTM, _card
+        from urllib.parse import urlencode
+        others = [_card(card[0], card[1], card[2] + "?" + urlencode(UTM), "האתר הרשמי; החיפוש וההזמנה נעשים שם.", False, "other")] if card else []
+        return {"type": "travel", "is_travel": True, "status": "unsupported", "intent": "unknown", "understood": "",
+                "slots": {}, "defaults_used": [], "question": None, "context": {}, "providers": [], "other": others,
+                "extras": [], "notes": [text], "price_note": PRICE_NOTE, "disclosure": DISCLOSURE}
     s = r["slots"]
     sl = public_slots(s)
     cards = {"providers": [], "other": []}

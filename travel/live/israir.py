@@ -93,6 +93,8 @@ class IsrairAdapter(FareAdapter):
 
     def covers(self, q: FareQuery) -> bool:
         o, d = _code(q.origin), _code(q.destination)
+        if q.cabin == "first" or (q.premium_cabin and "ETM" in (o, d)):        # Israir has no first class; Eilat is economy only
+            return False
         if q.adults > 7 or q.children > 3 or q.infants > 2 or q.infants > q.adults or q.adults + q.children + q.infants > 9:
             return False
         if o == "TLV":
@@ -103,8 +105,12 @@ class IsrairAdapter(FareAdapter):
         exact = {"departureDate": q.depart.isoformat()}
         if q.return_date:
             exact["returnDate"] = q.return_date.isoformat()
-        return {"origin": _code(q.origin), "destination": [_code(q.destination)], "oneWay": q.return_date is None,
-                "exactSearch": exact, "adults": q.adults, "children": q.children, "infants": q.infants}
+        a = {"origin": _code(q.origin), "destination": [_code(q.destination)], "oneWay": q.return_date is None,
+             "exactSearch": exact, "adults": q.adults, "children": q.children, "infants": q.infants}
+        cls = {"economy": "ECONOMY", "premium": "PREMIUM_ECONOMY", "business": "BUSINESS"}.get(q.cabin)
+        if cls:
+            a["classType"] = cls                       # the tool's documented filter: "only return flights in this cabin"
+        return a
 
     def fetch(self, q: FareQuery, http: Callable[..., Any]) -> List[Itinerary]:
         try:

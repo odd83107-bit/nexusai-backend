@@ -25,9 +25,15 @@ class FareQuery:
     children: int = 0
     infants: int = 0
     direct_only: bool = False
+    cabin: str = ""                  # "" / economy / premium / business / first
 
     def key(self) -> tuple:
-        return (self.origin, self.destination, self.depart, self.return_date, self.adults, self.children, self.infants)
+        return (self.origin, self.destination, self.depart, self.return_date, self.adults, self.children, self.infants,
+                self.cabin)
+
+    @property
+    def premium_cabin(self) -> bool:
+        return self.cabin in ("premium", "business", "first")
 
 
 @dataclass
